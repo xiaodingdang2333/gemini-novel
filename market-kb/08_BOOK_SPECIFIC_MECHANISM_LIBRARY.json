@@ -1,3 +1,35 @@
 {
-  "mechanisms": {}
+  "schema_version": "1.1",
+  "mechanisms": {
+    "MULTI_FUNCTION_BOOK_SPECIFIC_MECHANISM": {
+      "knowledge_role": "STRUCTURAL_KNOWLEDGE",
+      "platform_sources": ["起点"],
+      "channel": "男频",
+      "source_samples": ["从红月开始"],
+      "quality_test": {
+        "generates_plot": true,
+        "generates_relationship_or_identity": true,
+        "generates_cost_or_risk": true,
+        "supports_long_mystery": true,
+        "supports_scale_growth": true
+      },
+      "rule": "强书籍专属机制至少承担剧情生成、人物关系/身份、成本/风险中的三项；最好还能承载长期谜题与尺度升级。",
+      "anti_copy_boundary": "只能复用多功能机制评估法，不得复用样本具体家人体系、能力、污染分类或身份谜。"
+    },
+    "CONSTRAINT_AS_MECHANISM": {
+      "knowledge_role": "STRUCTURAL_KNOWLEDGE",
+      "platform_sources": ["起点"],
+      "channel": "男频",
+      "source_samples": ["没钱修什么仙？"],
+      "quality_test": {
+        "generates_plot": true,
+        "generates_resource_choices": true,
+        "generates_institutions": true,
+        "generates_social_conflict": true,
+        "supports_scale_growth": true
+      },
+      "rule": "专属机制不一定是外挂；若一个底层约束能持续生成资源选择、制度、组织与社会冲突，本身就可成为整书机制。",
+      "anti_copy_boundary": "不得复用具体金融化修仙桥段和名词，只能复用‘约束即机制’的设计方法。"
+    }
+  }
 }
