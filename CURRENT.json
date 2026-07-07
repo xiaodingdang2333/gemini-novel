@@ -8,29 +8,34 @@
   },
   "market_kb": {
     "version": "1.1",
-    "snapshot_id": "KB-FOUNDATION-023",
+    "snapshot_id": "KB-FOUNDATION-023-SATURATED",
     "path": "market-kb",
     "sample_count": 23,
     "selected_sample_count": 24,
     "waived_sample_count": 1,
-    "status": "FOUNDATION_READY",
-    "latest_transaction": "KBM-FOUNDATION-REMAINDER-20260707",
+    "status": "KNOWLEDGE_SATURATED_FOR_CURRENT_SCOPE",
+    "deep_synthesis_passes": 3,
+    "promoted_cross_sample_pattern_count": 16,
+    "marginal_gain_history": [7, 6, 3, 0],
+    "operating_mode": "ON_DEMAND_INCREMENTAL_KB",
+    "latest_transaction": "KB-KNOWLEDGE-SATURATION-FOUNDATION-23-20260708",
     "tracked_open_gaps": ["OPEN_KNOWLEDGE_GAP_FAST_TRANSMIGRATION_RECENT_NEW_BOOK_SIGNAL"]
   },
   "novels": {},
   "current_task": {
     "status": "COMPLETED",
-    "type": "CROSS_PLATFORM_FOUNDATION_KB_BUILD",
+    "type": "CROSS_PLATFORM_FOUNDATION_KB_DEEPENING",
     "handoff_path": "handoff/CURRENT_TASK.md",
     "progress_handoff_path": "handoff/CROSS_PLATFORM_KB_PROGRESS_2026-07-07.md",
-    "next_action": "USE_FOUNDATION_KB_FOR_MARKET_OPPORTUNITY_SCAN_OR_RUN_EXPLICIT_INCREMENTAL_TREND_REFRESH"
+    "next_action": "USE_SATURATED_FOUNDATION_KB; ONLY EXPAND ON COVERAGE_GAP, TREND_REFRESH, UNHANDLED_QA_FAILURE, DIFFERENT_CAUSAL_STRUCTURE_SAMPLE OR SPECIAL_TOPIC_RESEARCH"
   },
   "execution_policy": {
     "entrypoint": "CURRENT.json",
     "new_book": "load workflow then market-kb and run MARKET_OPPORTUNITY_SCAN/SAMPLE_COVERAGE_CHECK",
     "continue_novel": "resolve novel from novels registry, recover unfinished commit, then MILLION_WORD_RESUME",
-    "knowledge_update": "after MARKET_SAMPLE_TEARDOWN run KB_BATCH_MERGE then update CURRENT.json",
+    "knowledge_update": "default ON_DEMAND_INCREMENTAL_KB; after justified MARKET_SAMPLE_TEARDOWN run KB_BATCH_MERGE then update CURRENT.json",
+    "same_foundation_deep_teardown": "STOP_BY_DEFAULT_AT_CURRENT_SCOPE_SATURATION",
     "workflow_change": "only evidence-based LTS change; update workflow and CURRENT.json"
   },
-  "updated_at": "2026-07-08T00:02:00+08:00"
+  "updated_at": "2026-07-08T01:03:00+08:00"
 }
