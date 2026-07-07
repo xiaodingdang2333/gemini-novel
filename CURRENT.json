@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "repository": "xiaodingdang2333/chatgpt-novel-production-system",
+  "system": {
+    "workflow_version": "2.2-LTS",
+    "workflow_path": "workflow/v2.2-LTS",
+    "status": "LTS"
+  },
+  "market_kb": {
+    "version": "KB-EMPTY-1.0",
+    "snapshot_id": "KB-EMPTY-001",
+    "path": "market-kb",
+    "sample_count": 0,
+    "status": "READY"
+  },
+  "novels": {},
+  "execution_policy": {
+    "entrypoint": "CURRENT.json",
+    "new_book": "load workflow then market-kb and run MARKET_OPPORTUNITY_SCAN/SAMPLE_COVERAGE_CHECK",
+    "continue_novel": "resolve novel from novels registry, recover unfinished commit, then MILLION_WORD_RESUME",
+    "knowledge_update": "after MARKET_SAMPLE_TEARDOWN run KB_BATCH_MERGE then update CURRENT.json",
+    "workflow_change": "only evidence-based LTS change; update workflow and CURRENT.json"
+  },
+  "updated_at": "2026-07-07T14:40:00+08:00"
+}
