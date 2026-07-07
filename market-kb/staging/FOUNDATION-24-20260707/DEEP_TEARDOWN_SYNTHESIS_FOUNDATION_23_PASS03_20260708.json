@@ -1,0 +1,53 @@
+{
+  "synthesis_id": "DEEP-FOUNDATION-23-PASS03-20260708",
+  "source_snapshot": "KB-FOUNDATION-023-DEEP02",
+  "sample_scope": 23,
+  "focus": ["book_specific_mechanism_load", "opening_compression", "competence_cost"],
+  "status": "COMPLETE",
+  "candidate_findings_reviewed": 11,
+  "promoted_count": 3,
+  "alias_or_overlap_count": 6,
+  "bounded_count": 2,
+  "promoted_patterns": [
+    {
+      "id": "MECHANISM_DECISION_SPACE_MUTATION",
+      "evidence_samples": ["从红月开始", "没钱修什么仙？", "攀高枝", "异种[未来变异战争]", "每天六千万，只能在县城花？"],
+      "cross_platform": ["起点", "晋江", "番茄"],
+      "finding": "强专属机制不能只重复提供同一种解法；随着阶段推进，它应改变主角可选方案、必须考虑的代价或参与决策的主体，使决策空间本身发生变化。",
+      "qa_rule": "若核心机制连续三个阶段都只以同一种按钮式方式解决问题，标记MECHANISM_STATIC_USE。"
+    },
+    {
+      "id": "OPENING_THREE_SIGNAL_COMPRESSION",
+      "evidence_samples": ["攀高枝", "惹金枝", "异种[未来变异战争]", "砸锅卖铁去上学", "盖世神医", "什么叫高考满分，但人失踪了？"],
+      "cross_platform": ["番茄", "晋江", "七猫"],
+      "finding": "高效开篇通常尽早给出三种信号：当前矛盾或异常、主角可行动方向、第一项能力/机制/价值证据。三者不要求同一段出现，但若长期缺一，开篇容易只有设定、只有惨或只有口号。",
+      "qa_rule": "前三章检查CONTRADICTION、ACTION_DIRECTION、FIRST_PROOF三项是否均出现；缺失项需说明其延迟是否有明确结构理由。"
+    },
+    {
+      "id": "COMPETENCE_NEEDS_DECISION_COST_OR_BLIND_SPOT",
+      "evidence_samples": ["坤宁", "异种[未来变异战争]", "攀高枝", "观鹤笔记", "天人图谱", "归国留洋水货？叫我芯片之父！"],
+      "cross_platform": ["晋江", "番茄", "起点"],
+      "finding": "高能力角色保持可写性的关键不是降低能力，而是让能力附带判断盲区、信息义务、关系代价、执行约束或更高责任，使‘知道/能做’不等于‘无成本得到正确结果’。",
+      "qa_rule": "主角连续三次依靠同一核心能力获得正确结果且没有新增代价、盲区或责任时，标记COMPETENCE_FLATTENING_RISK。"
+    }
+  ],
+  "aliases_not_promoted": [
+    {"candidate":"opening_info_delay","covered_by":["INFORMATION_MUST_CHANGE_ACTION", "EXPLANATION_AFTER_DECISION_SIGNAL"]},
+    {"candidate":"mechanism_must_generate_plot","covered_by":["MULTI_FUNCTION_BOOK_SPECIFIC_MECHANISM"]},
+    {"candidate":"payoff_creates_new_goal","covered_by":["PAYOFF_GENERATES_NEXT_PROBLEM_CLASS"]},
+    {"candidate":"smart_character_needs_proof","covered_by":["VALUE_PROOF_REQUIRES_EVIDENCE_CARRIER"]},
+    {"candidate":"identity_upgrade_needs_cost","covered_by":["PERMISSION_OBLIGATION_SCALE_SYNC"]},
+    {"candidate":"relationship_scene_must_progress","covered_by":["STATE_VARIABLE_PROGRESS_TEST", "CHOICE_CHANGES_RELATIONSHIP_STATE"]}
+  ],
+  "bounded_findings": [
+    {"candidate":"first_chapter_must_end_on_core_mechanism","decision":"NOT_UNIVERSAL","reason":"Strong character-driven and mystery openings can delay explicit mechanism proof if contradiction and action direction are already active."},
+    {"candidate":"every_chapter_requires_hard_hook","decision":"REJECTED","reason":"Existing evidence supports micro state debt and partial closure; forcing a hard hook each chapter creates template endings."}
+  ],
+  "marginal_gain_signal": {
+    "pass_01_promoted": 7,
+    "pass_02_promoted": 6,
+    "pass_03_promoted": 3,
+    "trend": "DECLINING",
+    "note": "Most new candidate findings now map to existing promoted rules rather than forming independent causal knowledge."
+  }
+}
