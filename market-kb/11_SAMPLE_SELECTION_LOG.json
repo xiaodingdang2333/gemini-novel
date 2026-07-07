@@ -1,17 +1,42 @@
 {
   "schema_version": "1.1",
   "selection_run_contract": {
-    "required_fields": [
-      "run_id",
-      "selection_window",
-      "platform",
-      "channel",
-      "platform_role",
-      "sample_duty",
-      "title",
-      "source_ref",
-      "gap_filled"
-    ]
+    "required_fields": ["run_id", "selection_window", "platform", "channel", "platform_role", "sample_duty", "title", "source_ref", "gap_filled"]
   },
-  "selection_runs": []
+  "selection_runs": [
+    {
+      "run_id": "FOUNDATION-24-20260707",
+      "selection_window": "2026-07",
+      "selection_document": "market-kb/FOUNDATION_SAMPLE_SELECTION_2026-07.md",
+      "selected_count": 24,
+      "effective_merged_count": 23,
+      "waived_count": 1,
+      "status": "COMPLETED_WITH_EXPLICIT_SOURCE_WAIVER",
+      "platform_role_distribution": {
+        "起点|男频|CREATIVE_SOURCE": 5,
+        "七猫|男频|COMMERCIAL_TRANSFORMATION": 3,
+        "番茄|男频|TARGET_PLATFORM": 4,
+        "晋江|女频|CREATIVE_SOURCE": 5,
+        "七猫|女频|COMMERCIAL_TRANSFORMATION": 3,
+        "番茄|女频|TARGET_PLATFORM": 3
+      },
+      "waived_sample": {
+        "platform": "番茄",
+        "channel": "女频",
+        "platform_role": "TARGET_PLATFORM",
+        "sample_duty": "近期新书信号",
+        "title": "心机勾引快穿：女主心上人归我了",
+        "source_ref": "SOURCE_UNAVAILABLE",
+        "gap_filled": "OPEN_KNOWLEDGE_GAP_FAST_TRANSMIGRATION_RECENT_NEW_BOOK_SIGNAL",
+        "decision": "WAIVED_NO_COUNT_ONLY_REPLACEMENT"
+      },
+      "source_audit": "market-kb/staging/FOUNDATION-24-20260707/SAMPLE_DEDUP_CHECK_REPO_BATCH_03_FINAL.json",
+      "merge_transactions": [
+        "market-kb/transactions/KB_BATCH_MERGE_FOUNDATION_24_BATCH_01_20260707.json",
+        "market-kb/transactions/KB_BATCH_MERGE_FANQIE_MALE_20260707.json",
+        "market-kb/transactions/KB_BATCH_MERGE_FOUNDATION_REMAINDER_20260707.json"
+      ],
+      "completed_at": "2026-07-07T23:58:00+08:00"
+    }
+  ]
 }
