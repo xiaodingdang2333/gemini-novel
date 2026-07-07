@@ -1,0 +1,13 @@
+{
+  "workflow_version": "2.2-LTS",
+  "storage_format": "text bundles for cross-session connector retrieval",
+  "bundles": {
+    "WORKFLOW_BUNDLE_01.md": ["00_作品总控", "01_世界观索引", "02_人物状态库", "03_时间线", "04_伏笔与谜题库", "05_物品流转表", "06_人物认知权限", "07_章节功能与合同协议", "08_章节事实账本", "09_QA问题与修复记录", "CHAPTER_COMMIT_TRANSACTION", "CRITIC_ROUTE", "CHAPTER_STRONG_QA", "LOCAL_10_CHAPTER_AUDIT", "VOLUME_CONVERGENCE"],
+    "WORKFLOW_BUNDLE_02.md": ["轻量检查点与快照", "错误码", "新书启动", "续写执行", "LOCAL_PROJECT_RECOVERY", "SNAPSHOT_DISPATCH", "跨会话续写", "TOMATO_PUBLICATION_SETUP"],
+    "WORKFLOW_BUNDLE_03.md": ["番茄标签词典", "L0永久圣经", "L1", "L2", "ARC_END_AUDIT", "L4热状态", "RETCON", "成长锁", "尺度审计", "ARC相似度", "GLOBAL_100_CHAPTER_AUDIT", "MILLION_WORD_RESUME", "工程目录"],
+    "WORKFLOW_BUNDLE_04.md": ["V2_TO_V2_2_MIGRATION", "TRIGGER_DISPATCH", "MARKET_KB", "SAMPLE_COVERAGE_CHECK", "SAMPLE_SELECTION_REQUEST", "SAMPLE_DEDUP_CHECK", "MARKET_SAMPLE_TEARDOWN", "样本结构化账本", "MARKET_TROPE_BASE", "PLOT_NOVELTY_REVIEW"],
+    "WORKFLOW_BUNDLE_05.md": ["去AI味分层审查", "LEGACY_TEXT_V2_2_AUDIT", "MATERIAL_GAP_CHECK", "职责矩阵", "完整流程总览", "常用指令", "L1模板", "README"]
+  },
+  "machine_config": "workflow.json",
+  "entry_rule": "Read CURRENT.json first, then workflow.json, then only the bundle(s) required by the requested protocol."
+}
