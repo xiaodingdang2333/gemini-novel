@@ -1,13 +1,22 @@
 # 第一期跨平台创作知识库样本名单 — 2026-07
 
 selection_run_id: FOUNDATION-24-20260707
-status: SELECTED_WAITING_SOURCE_TXT
+status: COMPLETED_WITH_EXPLICIT_SOURCE_WAIVER
+
+## 完成状态
+
+- 原始选样：24本。
+- 有效拆书并合并：23本。
+- 源不可得豁免：1本，《心机勾引快穿：女主心上人归我了》｜织音。
+- 不为凑数临时换书；缺失职责登记为 `OPEN_KNOWLEDGE_GAP_FAST_TRANSMIGRATION_RECENT_NEW_BOOK_SIGNAL`。
+- 最终快照：`KB-FOUNDATION-023`。
+- 最终交易：`KBM-FOUNDATION-REMAINDER-20260707`。
 
 ## 选择原则
 
 第一期共24本，男频12本、女频12本。起点与晋江承担 `CREATIVE_SOURCE`，不以当前榜首作为唯一标准，而按结构研究职责选代表样本；七猫承担 `COMMERCIAL_TRANSFORMATION`，按当前官网大热/长篇免费模型/典型套路对照选样；番茄承担 `TARGET_PLATFORM`，按2026-07公开官网排行榜的近期高热、新书信号和高饱和套路对照选样。
 
-下载TXT后仍必须执行 `SAMPLE_DEDUP_CHECK` 与作品身份核验；名单选择不等于拆书完成。
+下载TXT后仍必须执行 `SAMPLE_DEDUP_CHECK` 与作品身份核验；名单选择不等于拆书完成。本批已按该流程完成，具体状态以 `01_SAMPLE_REGISTRY.json` 和批次交易为准。
 
 ---
 
@@ -166,6 +175,7 @@ status: SELECTED_WAITING_SOURCE_TXT
 - 入选理由：番茄官网女频快穿新书榜第1，页面显示29.7万在读；以反传统道德预期和单元身份冲突直接包装差异。
 - 补知识缺口：2026快穿新书的单元命名、首屏立场、角色欲望与反剧情行为信号。
 - source_ref: 番茄小说官网女频快穿新书榜，页面统计窗口截至2026-06-29 24:00。
+- final_status: `SOURCE_UNAVAILABLE_WAIVED`；不为凑数临时替换。
 
 ### 24. 《笨蛋美人替嫁后被疯批王爷宠上天》｜莫栖君
 - 样本职责：高饱和套路对照
@@ -175,15 +185,21 @@ status: SELECTED_WAITING_SOURCE_TXT
 
 ---
 
-## 下载与拆书顺序
+## 原计划下载与拆书顺序
 
-建议按6个包下载，每包4本，便于身份核验和失败隔离：
+1. 起点包A：诡秘之主、吞噬星空、从红月开始、天人图谱。
+2. 起点包B+晋江A：没钱修什么仙？、观鹤笔记、难哄、坤宁。
+3. 晋江包B：砸锅卖铁去上学、异种[未来变异战争]，加七猫男频前2本。
+4. 七猫包：剩余七猫4本。
+5. 番茄男频4本。
+6. 番茄女频4本。
 
-1. 起点包A：诡秘之主、吞噬星空、从红月开始、天人图谱
-2. 起点包B+晋江A：没钱修什么仙？、观鹤笔记、难哄、坤宁
-3. 晋江包B：砸锅卖铁去上学、异种[未来变异战争]，加七猫男频前2本
-4. 七猫包：剩余七猫4本
-5. 番茄男频4本
-6. 番茄女频4本
+实际执行过程中根据文件到达顺序分批处理，但始终执行：`SAMPLE_DEDUP_CHECK → MARKET_SAMPLE_TEARDOWN → STAGING → KB_BATCH_MERGE`。
 
-TXT收到后严格执行：`SAMPLE_DEDUP_CHECK → MARKET_SAMPLE_TEARDOWN → STAGING → KB_BATCH_MERGE`。
+## 最终指针
+
+- Registry：`market-kb/01_SAMPLE_REGISTRY.json`
+- Coverage：`market-kb/02_GENRE_COVERAGE_MATRIX.json`
+- Final source audit：`market-kb/staging/FOUNDATION-24-20260707/SAMPLE_DEDUP_CHECK_REPO_BATCH_03_FINAL.json`
+- Final transaction：`market-kb/transactions/KB_BATCH_MERGE_FOUNDATION_REMAINDER_20260707.json`
+- Snapshot：`KB-FOUNDATION-023`
