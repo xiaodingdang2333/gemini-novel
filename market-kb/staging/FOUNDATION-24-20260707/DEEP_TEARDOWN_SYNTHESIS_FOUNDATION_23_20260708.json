@@ -1,0 +1,119 @@
+{
+  "synthesis_id": "DEEP-FOUNDATION-23-20260708",
+  "source_snapshot": "KB-FOUNDATION-023",
+  "sample_scope": 23,
+  "method": "SECOND_PASS_CROSS_SAMPLE_SYNTHESIS",
+  "status": "COMPLETE",
+  "promotion_rule": "Only patterns supported by at least three relevant samples or by two platforms with equivalent causal function are promoted as high-confidence cross-sample knowledge.",
+  "high_confidence_patterns": [
+    {
+      "id": "STATE_VARIABLE_PROGRESS_TEST",
+      "confidence": "HIGH",
+      "evidence_samples": ["难哄", "观鹤笔记", "坤宁", "砸锅卖铁去上学", "从红月开始", "无敌六皇子", "封总，太太想跟你离婚很久了"],
+      "cross_platform": ["晋江", "起点", "七猫"],
+      "finding": "有效推进不是场景热闹或情绪强，而是场景结束后至少一个关键状态变量发生变化。",
+      "state_variables": ["relationship_distance", "trust", "knowledge", "identity_evaluation", "permission", "resource_control", "task_state", "foreshadow_state"],
+      "qa_rule": "若连续两个场景仅重复情绪、争执、震惊或行动表面，而关键状态变量全部不变，应判为疑似注水。"
+    },
+    {
+      "id": "PAYOFF_MUST_GENERATE_NEXT_PROBLEM_CLASS",
+      "confidence": "HIGH",
+      "evidence_samples": ["每天六千万，只能在县城花？", "归国留洋水货？叫我芯片之父！", "无敌六皇子", "吞噬星空", "诡秘之主", "离婚后她惊艳了世界"],
+      "cross_platform": ["番茄", "七猫", "起点"],
+      "finding": "长生命周期兑现不能只结束问题；强兑现会改变资源、权限、身份或规模，从而自然生成不同类别的新问题。",
+      "problem_class_examples": [
+        "personal_to_organization",
+        "resource_to_execution",
+        "skill_to_industry",
+        "identity_to_permission",
+        "local_answer_to_higher_question",
+        "relationship_break_to_independent_value"
+      ],
+      "qa_rule": "重大PAYOFF之后若下一阶段只是同类敌人、同类误会或更大数值，应判为问题类型未升级。"
+    },
+    {
+      "id": "VALUE_PROOF_REQUIRES_EVIDENCE_CARRIER",
+      "confidence": "HIGH",
+      "evidence_samples": ["惹金枝", "什么叫高考满分，但人失踪了？", "归国留洋水货？叫我芯片之父！", "砸锅卖铁去上学", "异种[未来变异战争]", "盖世神医"],
+      "cross_platform": ["番茄", "晋江", "七猫"],
+      "finding": "聪明、技术、能力、身份价值必须通过可观察或可验证载体进入剧情，不能长期依赖作者评价和配角口头认证。",
+      "evidence_carriers": ["document", "test_result", "product", "battle_result", "diagnosis", "task_decision", "institutional_action", "resource_change"],
+      "qa_rule": "凡出现‘主角很聪明/很强/很专业/价值惊人’类判断，检查前后是否存在证据载体；无载体时降低可信度并标记AI式代答风险。"
+    },
+    {
+      "id": "PERMISSION_OBLIGATION_SCALE_SYNC",
+      "confidence": "HIGH",
+      "evidence_samples": ["无敌六皇子", "吞噬星空", "天人图谱", "诡秘之主", "每天六千万，只能在县城花？", "归国留洋水货？叫我芯片之父！"],
+      "cross_platform": ["七猫", "起点", "番茄"],
+      "finding": "身份或事业升级之所以能续命，是因为同时增加可做的事和必须承担的事；只有权限没有义务会迅速万能化。",
+      "sync_dimensions": ["permission", "obligation", "resource", "opponent_scale", "decision_scope"],
+      "qa_rule": "每个大升级节点至少检查新增权限与新增义务各一项；只有称号、财富或战力上升而责任不变，应判为假升级风险。"
+    },
+    {
+      "id": "INFORMATION_MUST_CHANGE_ACTION",
+      "confidence": "HIGH",
+      "evidence_samples": ["异种[未来变异战争]", "诡秘之主", "从红月开始", "观鹤笔记", "攀高枝", "坤宁"],
+      "cross_platform": ["晋江", "起点", "番茄"],
+      "finding": "世界观、历史、秘密和专业知识只有在改变路线、边界、风险判断、身份策略或关系选择时才具备剧情价值。",
+      "qa_rule": "连续解释性信息若删除后不改变任何角色选择或后果，应判为低功能信息块并考虑压缩。"
+    },
+    {
+      "id": "REASSESSMENT_LADDER_NOT_SHOCK_LOOP",
+      "confidence": "HIGH",
+      "evidence_samples": ["封总，太太想跟你离婚很久了", "离婚后她惊艳了世界", "砸锅卖铁去上学", "攀高枝", "什么叫高考满分，但人失踪了？", "归国留洋水货？叫我芯片之父！"],
+      "cross_platform": ["七猫", "晋江", "番茄"],
+      "finding": "持续追读来自认知模型逐层失效，而不是围观者反复震惊；每次重估必须新增证据并改变决策。",
+      "ladder": ["initial_model", "anomaly", "partial_reinterpretation", "new_evidence", "decision_change", "new_model"],
+      "qa_rule": "出现第二次以上同功能震惊场景时，必须指出新增证据和决策变化，否则判为SHOCK_LOOP。"
+    },
+    {
+      "id": "DUAL_ENGINE_LONGEVITY",
+      "confidence": "MEDIUM_HIGH",
+      "evidence_samples": ["离婚后她惊艳了世界", "封总，太太想跟你离婚很久了", "砸锅卖铁去上学", "异种[未来变异战争]", "从红月开始"],
+      "cross_platform": ["七猫", "晋江", "起点"],
+      "finding": "单一高频引擎容易疲劳；稳定长篇常由两个可交替反馈的引擎承担不同阅读需求，例如关系债务+事业价值、任务闭环+身份真相、比赛结果+能力认知。",
+      "qa_rule": "连续三轮核心冲突若由同一反馈方式解决，应检查是否需要第二引擎接管或交替。"
+    }
+  ],
+  "downgraded_or_bounded_findings": [
+    {
+      "pattern": "OPENING_LOSS_STACK",
+      "decision": "BOUNDED",
+      "reason": "Only useful when losses share one causal chain. Random misery stacking creates mechanical sympathy bait and AI checklist feel.",
+      "positive_samples": ["盖世神医"],
+      "negative_control_samples": ["笨蛋美人替嫁后被疯批王爷宠上天", "大佬十代单传，我为他一胎生四宝"]
+    },
+    {
+      "pattern": "PUBLIC_AUTHORITY_AMPLIFICATION",
+      "decision": "BOUNDED",
+      "reason": "Authority ladder is effective only when each level adds permission, resource or problem scope. Repeated expert praise is a shock loop.",
+      "positive_samples": ["什么叫高考满分，但人失踪了？", "归国留洋水货？叫我芯片之父！"],
+      "risk_controls": ["experts_only_praise", "institutions_have_no_function"]
+    },
+    {
+      "pattern": "MISIDENTIFICATION",
+      "decision": "HIGH_RISK",
+      "reason": "Dramatic irony can hook early, but stacked coincidences and prolonged identity delay damage character intelligence and credibility.",
+      "control_samples": ["大佬十代单传，我为他一胎生四宝"]
+    },
+    {
+      "pattern": "VICTIM_STACK",
+      "decision": "ORIGINALITY_GATE_CONTROL_ONLY",
+      "reason": "Rapid sympathy is commercially legible but high saturation and weak agency risk make it unsuitable as a positive default template.",
+      "control_samples": ["笨蛋美人替嫁后被疯批王爷宠上天"]
+    }
+  ],
+  "deep_qa_implications": [
+    "Add state-variable progress checks to scene/chapter review logic.",
+    "After major payoff, require next-problem-class evidence in arc planning.",
+    "Require evidence carriers for explicit smart/strong/professional/value claims.",
+    "At status upgrades, validate permission-obligation synchronization.",
+    "Compress information blocks that do not change action or consequence.",
+    "Detect repeated shock scenes without evidence and decision delta.",
+    "Monitor single-engine repetition across three conflict cycles."
+  ],
+  "next_deepening_priority": [
+    "Apply these high-confidence rules to existing novel QA as market-knowledge references without changing v2.2-LTS protocol until MATERIAL_GAP_CHECK finds an evidence-based workflow gap.",
+    "Future sample acquisition should target uncovered genres and counterexamples rather than more copies of already saturated identity-reversal and replacement-marriage patterns."
+  ]
+}
