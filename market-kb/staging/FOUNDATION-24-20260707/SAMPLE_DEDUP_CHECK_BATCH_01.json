@@ -1,0 +1,109 @@
+{
+  "run_id": "FOUNDATION-24-20260707",
+  "batch_id": "BATCH-01-QIDIAN-5",
+  "checked_at": "2026-07-07T16:00:00+08:00",
+  "status": "COMPLETED_WITH_SOURCE_QUALITY_BLOCKERS",
+  "samples": [
+    {
+      "title": "没钱修什么仙？",
+      "author": "熊狼狗",
+      "platform": "起点",
+      "channel": "男频",
+      "platform_role": "CREATIVE_SOURCE",
+      "sample_duty": "近期新结构",
+      "sha256": "8f7e794869f3f71ff571e1c5a74746fb4025f145d3c2dd1894f4e76a77456599",
+      "file_bytes": 12312185,
+      "detected_chapter_headings": 938,
+      "dedup_status": "NEW_SAMPLE",
+      "identity_status": "PASS",
+      "source_quality_status": "PARTIAL_USABLE",
+      "issues": [
+        "detected foreign-book contamination inside heading 第932章 张羽来了，我和你一起上（求月票）",
+        "foreign markers include 叶飞, 陆修衍, 秋芳, 秦玲 and 沈江桥"
+      ],
+      "teardown_policy": "USE_VERIFIED_CLEAN_CHAPTER_WINDOWS_ONLY"
+    },
+    {
+      "title": "天人图谱",
+      "author": "误道者",
+      "platform": "起点",
+      "channel": "男频",
+      "platform_role": "CREATIVE_SOURCE",
+      "sample_duty": "强世界/升级结构",
+      "sha256": "e362bd2b4e5f9f1956e8403098d615a11720c47baa7fec9ba6d15935c9213243",
+      "file_bytes": 19891083,
+      "detected_chapter_headings": 2043,
+      "dedup_status": "NEW_SAMPLE",
+      "identity_status": "PASS",
+      "source_quality_status": "PARTIAL_USABLE",
+      "issues": [
+        "detected foreign-book contamination in late file segment under heading 第三百五十二章 渡界争一神",
+        "foreign markers include 楚凌寻, 墨阳, 轩辕离舟, 乌金友 and 白裕"
+      ],
+      "teardown_policy": "USE_VERIFIED_CLEAN_CHAPTER_WINDOWS_ONLY"
+    },
+    {
+      "title": "从红月开始",
+      "author": "黑山老鬼",
+      "platform": "起点",
+      "channel": "男频",
+      "platform_role": "CREATIVE_SOURCE",
+      "sample_duty": "强书籍专属机制",
+      "sha256": "bb75a1e215fe780ab483efc2bd1e3443a5092570e37078f3e366ef741543c7d7",
+      "file_bytes": 9858367,
+      "detected_chapter_headings": 896,
+      "dedup_status": "NEW_SAMPLE",
+      "identity_status": "PASS",
+      "source_quality_status": "PASS",
+      "issues": [],
+      "teardown_policy": "NORMAL_SELECTED_CHAPTER_TEARDOWN"
+    },
+    {
+      "title": "吞噬星空",
+      "author": "我吃西红柿",
+      "platform": "起点",
+      "channel": "男频",
+      "platform_role": "CREATIVE_SOURCE",
+      "sample_duty": "长生命周期模型 B",
+      "sha256": "a7a0e621e9876c44b72ec45699fda4a89e43ae4e28016cc8bcebd7da290a5fa7",
+      "file_bytes": 15168457,
+      "detected_chapter_headings": 114,
+      "dedup_status": "NEW_SAMPLE",
+      "identity_status": "PASS",
+      "source_quality_status": "BLOCKED_REPAIR_REQUIRED",
+      "issues": [
+        "chapters 1-13 contain JSON placeholder response instead of novel body",
+        "placeholder text is {\"code\":200,\"val\":{}}",
+        "opening and early lifecycle evidence is therefore missing"
+      ],
+      "teardown_policy": "BLOCK_UNTIL_CLEAN_SOURCE_REPLACEMENT"
+    },
+    {
+      "title": "诡秘之主",
+      "author": "爱潜水的乌贼",
+      "platform": "起点",
+      "channel": "男频",
+      "platform_role": "CREATIVE_SOURCE",
+      "sample_duty": "长生命周期模型 A",
+      "sha256": "4da12fe7e6b20424f5b9d4b954a5a03713d620a872ff7a4dc943fb181d40c826",
+      "file_bytes": 14284696,
+      "detected_chapter_headings": 1417,
+      "dedup_status": "NEW_SAMPLE",
+      "identity_status": "PASS",
+      "source_quality_status": "PASS_WITH_METADATA_NOISE",
+      "issues": [
+        "chapter heading text contains duplicated chapter number formatting in early chapters",
+        "tail includes author/system explanatory chapter rather than story body"
+      ],
+      "teardown_policy": "NORMAL_SELECTED_CHAPTER_TEARDOWN_EXCLUDING_AUTHOR_NOTES"
+    }
+  ],
+  "summary": {
+    "received": 5,
+    "new_samples": 5,
+    "direct_pass": 2,
+    "partial_usable": 2,
+    "blocked_repair_required": 1
+  },
+  "next_action": "MARKET_SAMPLE_TEARDOWN_FOR_4_USABLE_SAMPLES_AND_REQUEST_CLEAN_TUNSHI_XINGKONG_SOURCE"
+}
