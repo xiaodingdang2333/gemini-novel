@@ -7,18 +7,23 @@
     "status": "LTS"
   },
   "market_kb": {
-    "version": "KB-EMPTY-1.0",
-    "snapshot_id": "KB-EMPTY-001",
+    "version": "1.1",
+    "snapshot_id": "KB-FOUNDATION-023",
     "path": "market-kb",
-    "sample_count": 0,
-    "status": "READY"
+    "sample_count": 23,
+    "selected_sample_count": 24,
+    "waived_sample_count": 1,
+    "status": "FOUNDATION_READY",
+    "latest_transaction": "KBM-FOUNDATION-REMAINDER-20260707",
+    "tracked_open_gaps": ["OPEN_KNOWLEDGE_GAP_FAST_TRANSMIGRATION_RECENT_NEW_BOOK_SIGNAL"]
   },
   "novels": {},
   "current_task": {
-    "status": "PENDING",
-    "type": "CROSS_PLATFORM_FOUNDATION_KB_SELECTION",
+    "status": "COMPLETED",
+    "type": "CROSS_PLATFORM_FOUNDATION_KB_BUILD",
     "handoff_path": "handoff/CURRENT_TASK.md",
-    "next_action": "MATERIAL_GAP_CHECK_THEN_CROSS_PLATFORM_KB_SCHEMA_UPDATE_AND_SELECT_24_SAMPLES"
+    "progress_handoff_path": "handoff/CROSS_PLATFORM_KB_PROGRESS_2026-07-07.md",
+    "next_action": "USE_FOUNDATION_KB_FOR_MARKET_OPPORTUNITY_SCAN_OR_RUN_EXPLICIT_INCREMENTAL_TREND_REFRESH"
   },
   "execution_policy": {
     "entrypoint": "CURRENT.json",
@@ -27,5 +32,5 @@
     "knowledge_update": "after MARKET_SAMPLE_TEARDOWN run KB_BATCH_MERGE then update CURRENT.json",
     "workflow_change": "only evidence-based LTS change; update workflow and CURRENT.json"
   },
-  "updated_at": "2026-07-07T15:00:00+08:00"
+  "updated_at": "2026-07-08T00:02:00+08:00"
 }
