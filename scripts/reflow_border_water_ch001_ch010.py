@@ -26,34 +26,67 @@ def is_transition(s: str) -> bool:
     return s.strip().startswith(time_starts)
 
 
+def is_emphasis(s: str) -> bool:
+    return charlen(s) <= 7 and sent_count(s) <= 1 and not any(ch.isdigit() for ch in s)
+
+
+def joinable(buf: str, p: str, para_count: int, dialogue_count: int) -> bool:
+    if is_transition(p) or is_emphasis(p):
+        return False
+    if charlen(buf) + charlen(p) > 220:
+        return False
+    if sent_count(buf) >= 6 or para_count >= 4:
+        return False
+    # Allow short dialogue exchanges to live in one semantic paragraph group,
+    # but cap pure dialogue accumulation so speaker changes stay readable.
+    if is_dialogue(p) and is_dialogue(buf) and dialogue_count >= 2:
+        return False
+    return True
+
+
 def reflow(text: str) -> str:
     lines = text.replace('\r\n','\n').split('\n')
     title = lines[0]
     paras = [p.strip() for p in '\n'.join(lines[1:]).strip().split('\n\n') if p.strip()]
     out: list[str] = []
     buf: str | None = None
+    para_count = 0
+    dialogue_count = 0
+
+    def flush() -> None:
+        nonlocal buf, para_count, dialogue_count
+        if buf is not None:
+            out.append(buf)
+        buf = None
+        para_count = 0
+        dialogue_count = 0
+
     for p in paras:
-        if is_dialogue(p):
-            if buf is not None:
-                out.append(buf); buf = None
+        if is_emphasis(p):
+            flush()
             out.append(p)
             continue
-        emphasis = charlen(p) <= 7 and sent_count(p) <= 1 and not any(ch.isdigit() for ch in p)
-        if emphasis:
-            if buf is not None:
-                out.append(buf); buf = None
-            out.append(p)
+        if is_transition(p):
+            flush()
+            buf = p
+            para_count = 1
+            dialogue_count = int(is_dialogue(p))
             continue
-        if is_transition(p) and buf is not None:
-            out.append(buf); buf = p; continue
         if buf is None:
             buf = p
-        elif sent_count(buf) < 4 and charlen(buf) + charlen(p) <= 180:
+            para_count = 1
+            dialogue_count = int(is_dialogue(p))
+            continue
+        if joinable(buf, p, para_count, dialogue_count):
             buf += p
+            para_count += 1
+            dialogue_count += int(is_dialogue(p))
         else:
-            out.append(buf); buf = p
-    if buf is not None:
-        out.append(buf)
+            flush()
+            buf = p
+            para_count = 1
+            dialogue_count = int(is_dialogue(p))
+    flush()
     return title + '\n\n' + '\n\n'.join(out) + '\n'
 
 
