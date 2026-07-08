@@ -1,0 +1,101 @@
+{
+  "profile_run_id": "ERA-FEMALE-CHAPTER-LENGTH-PROFILE-20260709",
+  "profiles": [
+    {
+      "sample_id": "ERA-FEMALE-SAMPLE-001",
+      "title": "上交系统后，我挺着孕肚在七零搞科研",
+      "author": "妖二凌",
+      "source_path": "source-samples/inbox-large/上交系统后，我挺着孕肚在七零搞科研(妖二凌).txt",
+      "encoding": "utf-8-sig",
+      "count_method": "NON_WHITESPACE_BODY_CHARACTERS",
+      "detected_chapter_count": 232,
+      "valid_chapter_count": 231,
+      "invalid_chapter_count": 1,
+      "invalid_chapters": [
+        {
+          "chapter_index": 2,
+          "heading": "第004章 发错了，跳过此章，抱歉",
+          "body_chars": 2245,
+          "valid": false,
+          "invalid_reasons": [
+            "PLACEHOLDER_OR_ERRONEOUS_CHAPTER"
+          ],
+          "placeholder_hits": [
+            "发错了",
+            "跳过此章",
+            "正在手打中",
+            "内容更新后"
+          ],
+          "site_noise_hits": []
+        }
+      ],
+      "p10": 2020.0,
+      "p25": 2059.0,
+      "median": 2136.0,
+      "mean": 2153.4,
+      "p75": 2227.5,
+      "p90": 2291.0,
+      "min_observed": 1948,
+      "max_observed": 4159,
+      "early_10_mean": 2159.2,
+      "early_30_mean": 2161.6,
+      "source_quality_status": "PASS_WITH_SCOPED_EXCLUSIONS",
+      "chapter_function_length_notes": "Length profile only; chapter-function classes were not inferred from raw sample text."
+    },
+    {
+      "sample_id": "ERA-FEMALE-SAMPLE-002",
+      "title": "七零：科研大佬带飞签到锦鲤躺赢",
+      "author": "归嫣",
+      "source_path": "source-samples/inbox-large/七零：科研大佬带飞签到锦鲤躺赢(归嫣).txt",
+      "encoding": "utf-8-sig",
+      "count_method": "NON_WHITESPACE_BODY_CHARACTERS",
+      "detected_chapter_count": 207,
+      "valid_chapter_count": 207,
+      "invalid_chapter_count": 0,
+      "invalid_chapters": [],
+      "p10": 2257.4,
+      "p25": 2395.5,
+      "median": 2865.0,
+      "mean": 3095.6,
+      "p75": 3353.0,
+      "p90": 3844.6,
+      "min_observed": 481,
+      "max_observed": 22538,
+      "early_10_mean": 2332.1,
+      "early_30_mean": 2311.4,
+      "source_quality_status": "PASS_WITH_SCOPED_EXCLUSIONS",
+      "chapter_function_length_notes": "Length profile only; chapter-function classes were not inferred from raw sample text."
+    }
+  ],
+  "project_recommendation": {
+    "recommendation_id": "LL-BJ-WATER-LENGTH-RECOMMENDATION-002",
+    "source_sample_set": [
+      "ERA-FEMALE-SAMPLE-001",
+      "ERA-FEMALE-SAMPLE-002"
+    ],
+    "channel": "女频",
+    "genre": "年代 / 专业能力成长 / 建设",
+    "pacing_type": "ABILITY_CREATES_NEXT_PROBLEM",
+    "target_total_words": 1000000,
+    "planned_chapter_count": 360,
+    "arithmetic_average_target": 2777.8,
+    "sample_length_evidence": {
+      "sample_median_center": 2500.5,
+      "sample_p10_center": 2138.7,
+      "sample_p25_center": 2227.2,
+      "sample_p75_center": 2790.2,
+      "sample_p90_center": 3067.8,
+      "early_30_mean_center": 2236.5
+    },
+    "normal_target_min": 2200,
+    "normal_target_max": 3100,
+    "hard_min": 2200,
+    "short_exception_min": 1800,
+    "pivot_payoff_preferred_min": 2800,
+    "pivot_payoff_preferred_max": 3300,
+    "soft_max_review_threshold": 3600,
+    "rationale": "Derived from two audited era-female samples plus 1,000,000/360 arithmetic target. Samples are used for length distribution only; semantic exclusions from prior SOURCE_QUALITY_AUDIT remain active.",
+    "retroactivity": "NON_RETROACTIVE_IF_CONTRACT_TIGHTENS_AFTER_CH001_CH010_STRONG_QA",
+    "effective_scope": "CH011_AND_LATER_IF_ADOPTED"
+  }
+}
