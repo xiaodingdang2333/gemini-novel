@@ -1,0 +1,79 @@
+name: Fix paragraph outliers
+
+on:
+  pull_request:
+    paths:
+      - 'exports/TRIGGER_PARAGRAPH_OUTLIER_FIX.txt'
+      - '.github/workflows/fix-paragraph-outliers.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - name: Fix CH030 and CH038 action-dialogue splits
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          root = Path('novels/离婚当天我接手了他的烂尾楼/formal')
+          fixes = {
+              'CH030_十章以后.md': {
+                  '许知遥看他。\n\n“怎么？”': '许知遥看他：“怎么？”',
+                  '姜梨抬头。\n\n“许总，你是不是最近看小说了？”': '姜梨抬头：“许总，你是不是最近看小说了？”',
+                  '周衍还想笑。许知遥看他。\n\n“顾问费。”': '周衍还想笑，许知遥已经看向他：“顾问费。”',
+                  '周衍点头。\n\n“这个我听见了。”': '周衍点头：“这个我听见了。”',
+                  '许知遥抬头。\n\n“这算项目动作？”': '许知遥抬头：“这算项目动作？”',
+                  '周衍停。许知遥看他。\n\n“继续。”': '周衍说到一半停下。许知遥抬眼：“继续。”',
+                  '姜梨愣住。\n\n“我？”': '姜梨愣住：“我？”',
+                  '唐莹点头。\n\n“好。”': '唐莹点头：“好。”',
+                  '周衍摇头。\n\n“他只说。”': '周衍摇头：“他只说。”',
+                  '许知遥点头。\n\n“好。”': '许知遥点头：“好。”',
+                  '魏承海摇头。\n\n“我不知道名字。”': '魏承海摇头：“我不知道名字。”',
+                  '魏承海抬头。\n\n“你知道他？”': '魏承海抬头：“你知道他？”'
+              },
+              'CH038_先把活干完.md': {
+                  '她起身。\n\n“什么？”': '她起身：“什么？”',
+                  '周价没抬头。\n\n“阴角。”': '周价没抬头：“阴角。”',
+                  '周价把铲刀放下。\n\n“气泡在转角里面。”': '周价把铲刀放下：“气泡在转角里面。”',
+                  '周价抬头。\n\n“我已经让人拆了。”': '周价抬头：“我已经让人拆了。”',
+                  '许知遥看他。\n\n“比如？”': '许知遥看他：“比如？”',
+                  '许知遥看他。周衍点头。\n\n“果然。”': '许知遥看过去，周衍点头：“果然。”',
+                  '许知遥没笑。\n\n“林语桐说顾言策死于实验室火灾。”': '许知遥没笑：“林语桐说顾言策死于实验室火灾。”',
+                  '周衍不说话。许知遥低头。\n\n“所以先把活干完。”': '周衍没接话。许知遥低头：“所以先把活干完。”',
+                  '许知遥看他。高磊不让。最后，她点头。\n\n“七点半。”': '许知遥看他，高磊没让。最后，她点头：“七点半。”',
+                  '高磊皱眉。周衍在后面笑。\n\n“你们连这个都谈判？”': '高磊皱眉，周衍在后面笑：“你们连这个都谈判？”',
+                  '许知遥转头。\n\n“七点四十五。”': '许知遥转头：“七点四十五。”'
+              }
+          }
+
+          changed = []
+          for name, mapping in fixes.items():
+              p = root / name
+              text = p.read_text(encoding='utf-8').replace('\r\n', '\n')
+              original = text
+              for old, new in mapping.items():
+                  text = text.replace(old, new)
+              if text != original:
+                  p.write_text(text, encoding='utf-8')
+                  changed.append(name)
+          print('changed=', changed)
+          PY
+      - name: Commit targeted fixes
+        run: |
+          git config user.name 'novel-workflow-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add 'novels/离婚当天我接手了他的烂尾楼/formal/CH030_十章以后.md' 'novels/离婚当天我接手了他的烂尾楼/formal/CH038_先把活干完.md'
+          if git diff --cached --quiet; then
+            echo 'No changes'
+          else
+            git commit -m 'Fix CH030 CH038 paragraph action-dialogue outliers'
+            git push origin HEAD:${{ github.head_ref }}
+          fi
