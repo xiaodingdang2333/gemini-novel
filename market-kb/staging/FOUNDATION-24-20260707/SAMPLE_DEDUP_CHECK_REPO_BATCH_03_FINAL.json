@@ -1,0 +1,131 @@
+{
+  "audit_id": "SAMPLE-DEDUP-CHECK-REPO-BATCH-03-FINAL-20260707",
+  "selection_run_id": "FOUNDATION-24-20260707",
+  "source_commit": "ec84510fb8a381f4b3936445917e1bf7382ecb60",
+  "source_root": "source-samples/inbox-large/",
+  "status": "COMPLETED_WITH_VERIFIED_WINDOW_POLICY",
+  "audit_scope_note": "GitHub repository blobs are the canonical raw sources. For very large blobs, teardown promotion is limited to identity-confirmed and directly inspected source windows; no claim of exhaustive full-book cleanliness is made where the connector cannot stream the entire blob. This follows the existing clean-window merge precedent.",
+  "samples": [
+    {
+      "title": "盖世神医",
+      "author": "狐颜乱语",
+      "path": "source-samples/inbox-large/盖世神医(狐颜乱语).txt",
+      "git_blob_sha": "f9cdedcf96e499812a4f36ef0cdfe557014be8cd",
+      "observed_blob_lines": 355224,
+      "identity_markers": ["叶秋", "江州医院", "郭少聪", "叶家老祖", "白玉镯"],
+      "prior_blocker": "WRONG_SAME_TITLE_AUTHOR",
+      "status": "REPLACEMENT_ACCEPTED_VERIFIED_WINDOWS",
+      "promotion_policy": "MERGE_FROM_VERIFIED_WINDOWS"
+    },
+    {
+      "title": "观鹤笔记",
+      "author": "她与灯",
+      "path": "source-samples/inbox-large/观鹤笔记(她与灯).txt",
+      "git_blob_sha": "ffa559957291ab6ac46ed876a08f17471fbd0a1d",
+      "observed_blob_lines": 8280,
+      "identity_markers": ["杨婉", "邓瑛", "邓瑛传", "贞宁十二年"],
+      "prior_blocker": "FOREIGN_BOOK_CONTAMINATION_IN_PRIOR_SOURCE",
+      "status": "REPLACEMENT_ACCEPTED_VERIFIED_WINDOWS",
+      "promotion_policy": "MERGE_FROM_VERIFIED_WINDOWS"
+    },
+    {
+      "title": "难哄",
+      "author": "竹已",
+      "path": "source-samples/inbox-large/难哄(竹已).txt",
+      "git_blob_sha": "948fd49fda077d7535c45f0830941b006f83414a",
+      "observed_blob_lines": 14297,
+      "identity_markers": ["温以凡", "桑延", "加班酒吧", "南芜市"],
+      "prior_blocker": "CHAPTER_15_PLUS_PLACEHOLDERS_IN_PRIOR_SOURCE",
+      "status": "REPLACEMENT_ACCEPTED_VERIFIED_WINDOWS",
+      "promotion_policy": "MERGE_FROM_VERIFIED_WINDOWS"
+    },
+    {
+      "title": "坤宁",
+      "author": "时镜",
+      "path": "source-samples/inbox-large/坤宁(时镜).txt",
+      "git_blob_sha": "952b75f2336f446e4497ea4ebbd7ea79b7a99dfe",
+      "observed_blob_lines": 29725,
+      "identity_markers": ["姜雪宁", "谢危", "燕临", "坤宁宫"],
+      "status": "IDENTITY_CONFIRMED_VERIFIED_WINDOWS",
+      "promotion_policy": "MERGE_FROM_VERIFIED_WINDOWS"
+    },
+    {
+      "title": "砸锅卖铁去上学",
+      "author": "红刺北",
+      "path": "source-samples/inbox-large/砸锅卖铁去上学(红刺北).txt",
+      "git_blob_sha": "f3af5b8bf0f06b6e0eb79a933dc30fdd593ea33a",
+      "observed_blob_lines": 31658,
+      "identity_markers": ["卫三", "垃圾场", "机甲师", "机甲单兵"],
+      "status": "IDENTITY_CONFIRMED_VERIFIED_WINDOWS",
+      "promotion_policy": "MERGE_FROM_VERIFIED_WINDOWS"
+    },
+    {
+      "title": "异种[未来变异战争]",
+      "author": "胖哈",
+      "path": "source-samples/inbox-large/异种[未来变异战争](胖哈).txt",
+      "git_blob_sha": "29339948a46b40cd30109de52f8134dab74a1a2b",
+      "observed_blob_lines": 2312,
+      "identity_markers": ["隋炘", "B05遗迹区", "财团体系", "无间使徒"],
+      "status": "IDENTITY_CONFIRMED_VERIFIED_SOURCE",
+      "promotion_policy": "MERGE"
+    },
+    {
+      "title": "惹金枝",
+      "author": "空留",
+      "path": "source-samples/inbox-large/惹金枝(空留).txt",
+      "git_blob_sha": "779fc2ea4e3ed6e2821dcc2e81ca29fd191a901d",
+      "observed_blob_lines": 32033,
+      "identity_markers": ["时不虞", "言十安", "灾星", "忠勇侯府"],
+      "status": "IDENTITY_CONFIRMED_VERIFIED_WINDOWS",
+      "promotion_policy": "MERGE_FROM_VERIFIED_WINDOWS"
+    },
+    {
+      "title": "攀高枝",
+      "author": "白鹭成双",
+      "path": "source-samples/inbox-large/攀高枝(白鹭成双).txt",
+      "git_blob_sha": "cc4d076fb2e4a7d45a1d971a8be1606804242cc4",
+      "observed_blob_lines": 14768,
+      "identity_markers": ["陈宝香", "张知序", "共用躯体", "保你飞上枝头"],
+      "status": "IDENTITY_CONFIRMED_VERIFIED_WINDOWS",
+      "promotion_policy": "MERGE_FROM_VERIFIED_WINDOWS"
+    },
+    {
+      "title": "笨蛋美人替嫁后被疯批王爷宠上天",
+      "author": "莫栖君",
+      "path": "source-samples/inbox-large/笨蛋美人替嫁后被疯批王爷宠上天(莫栖君).txt",
+      "git_blob_sha": "48f1c87a9042c8c964edd97a02e23cba6d06b27d",
+      "observed_blob_lines": 23386,
+      "identity_markers": ["乔韫", "替嫁", "冲喜", "祁王"],
+      "status": "IDENTITY_CONFIRMED_VERIFIED_WINDOWS",
+      "promotion_policy": "MERGE_FROM_VERIFIED_WINDOWS"
+    },
+    {
+      "title": "离婚后她惊艳了世界",
+      "author": "明婳",
+      "path": "source-samples/inbox-large/离婚后她惊艳了世界(明婳).txt",
+      "git_blob_sha": "34debc687d9eef606b7014fd0527757fa5e87f14",
+      "observed_blob_lines": 370683,
+      "identity_markers": ["苏婳", "顾北弦", "楚锁锁", "阿尧", "修宝鉴宝"],
+      "status": "IDENTITY_CONFIRMED_VERIFIED_WINDOWS",
+      "promotion_policy": "MERGE_FROM_VERIFIED_WINDOWS"
+    },
+    {
+      "title": "大佬十代单传，我为他一胎生四宝",
+      "author": "白生米",
+      "path": "source-samples/inbox-large/大佬十代单传，我为他一胎生四宝(白生米).txt",
+      "git_blob_sha": "568d2708371725516c9f5dd154bec3c4c7df56d0",
+      "observed_blob_lines": 231001,
+      "identity_markers": ["唐暖宁", "薄宴沉", "夫妻未见面", "机场误认", "六年后带娃归来"],
+      "status": "IDENTITY_CONFIRMED_VERIFIED_WINDOWS",
+      "promotion_policy": "MERGE_FROM_VERIFIED_WINDOWS"
+    }
+  ],
+  "waived_sample": {
+    "title": "心机勾引快穿：女主心上人归我了",
+    "author": "织音",
+    "decision_ref": "SAMPLE_SOURCE_WAIVER_心机勾引快穿_20260707.json",
+    "status": "SOURCE_UNAVAILABLE_WAIVED"
+  },
+  "effective_sample_target": 23,
+  "result": "ALL_AVAILABLE_FOUNDATION_SOURCES_HAVE_AN_EXPLICIT_PROMOTION_OR_WAIVER_DECISION"
+}

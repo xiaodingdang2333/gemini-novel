@@ -1,0 +1,82 @@
+{
+  "audit_id": "SOURCE-INGEST-REPO-BATCH-03-20260707",
+  "selection_run_id": "FOUNDATION-24-20260707",
+  "source_commit": "ec84510fb8a381f4b3936445917e1bf7382ecb60",
+  "source_root": "source-samples/inbox-large/",
+  "status": "IDENTITY_PASS_WITH_DEEP_SCAN_IN_PROGRESS",
+  "policy": {
+    "raw_source_role": "TEARDOWN_INPUT_ONLY",
+    "raw_text_not_merged_into_kb": true,
+    "formal_merge_requires": [
+      "SAMPLE_DEDUP_CHECK",
+      "SOURCE_QUALITY_AUDIT",
+      "MARKET_SAMPLE_TEARDOWN",
+      "STAGING_VALIDATION"
+    ]
+  },
+  "samples": [
+    {
+      "title": "难哄",
+      "author": "竹已",
+      "path": "source-samples/inbox-large/难哄(竹已).txt",
+      "git_blob_sha": "948fd49fda077d7535c45f0830941b006f83414a",
+      "observed_blob_lines": 14297,
+      "identity_markers": ["温以凡", "桑延", "加班酒吧"],
+      "previous_blocker": "chapter_15_plus_placeholder_source",
+      "current_status": "REPLACEMENT_IDENTITY_CONFIRMED_DEEP_PLACEHOLDER_SCAN_REQUIRED"
+    },
+    {
+      "title": "观鹤笔记",
+      "author": "她与灯",
+      "path": "source-samples/inbox-large/观鹤笔记(她与灯).txt",
+      "git_blob_sha": "ffa559957291ab6ac46ed876a08f17471fbd0a1d",
+      "observed_blob_lines": 8280,
+      "identity_markers": ["杨婉", "邓瑛", "邓瑛传", "贞宁十二年"],
+      "previous_blocker": "foreign_book_contamination_after_mid_source",
+      "current_status": "REPLACEMENT_IDENTITY_CONFIRMED_DEEP_CONTAMINATION_SCAN_REQUIRED"
+    },
+    {
+      "title": "坤宁",
+      "author": "时镜",
+      "path": "source-samples/inbox-large/坤宁(时镜).txt",
+      "git_blob_sha": "952b75f2336f446e4497ea4ebbd7ea79b7a99dfe",
+      "observed_blob_lines": 29725,
+      "identity_markers": ["姜雪宁", "谢危", "燕临", "坤宁宫"],
+      "current_status": "IDENTITY_CONFIRMED_DEEP_SCAN_REQUIRED"
+    },
+    {
+      "title": "砸锅卖铁去上学",
+      "author": "红刺北",
+      "path": "source-samples/inbox-large/砸锅卖铁去上学(红刺北).txt",
+      "git_blob_sha": "f3af5b8bf0f06b6e0eb79a933dc30fdd593ea33a",
+      "observed_blob_lines": 31658,
+      "identity_markers": ["卫三", "机甲师", "机甲单兵", "垃圾场"],
+      "current_status": "IDENTITY_CONFIRMED_DEEP_SCAN_REQUIRED"
+    },
+    {
+      "title": "异种[未来变异战争]",
+      "author": "胖哈",
+      "path": "source-samples/inbox-large/异种[未来变异战争](胖哈).txt",
+      "git_blob_sha": "29339948a46b40cd30109de52f8134dab74a1a2b",
+      "identity_markers": ["隋炘", "B05遗迹区", "财团体系", "无间使徒"],
+      "current_status": "IDENTITY_CONFIRMED_STAGING_ALLOWED",
+      "note": "Repository source identity matches prior directly uploaded source used for structural analysis."
+    },
+    {
+      "title": "攀高枝",
+      "author": "白鹭成双",
+      "path": "source-samples/inbox-large/攀高枝(白鹭成双).txt",
+      "git_blob_sha": "cc4d076fb2e4a7d45a1d971a8be1606804242cc4",
+      "observed_blob_lines": 14768,
+      "identity_markers": ["陈宝香", "张知序", "共用躯体", "保你飞上枝头"],
+      "current_status": "IDENTITY_CONFIRMED_STAGING_ALLOWED",
+      "note": "Repository source identity matches prior directly uploaded source used for target-platform mechanism analysis."
+    }
+  ],
+  "next_actions": [
+    "Run deep placeholder scan for 难哄.",
+    "Run late-source foreign-character contamination scan for 观鹤笔记.",
+    "Complete deep scan and teardown for 坤宁 and 砸锅卖铁去上学.",
+    "Stage 异种 and 攀高枝 now; do not formal-merge platform batches until batch integrity is satisfied."
+  ]
+}

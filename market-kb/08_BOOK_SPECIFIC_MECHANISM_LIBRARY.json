@@ -1,35 +1,11 @@
 {
   "schema_version": "1.1",
   "mechanisms": {
-    "MULTI_FUNCTION_BOOK_SPECIFIC_MECHANISM": {
-      "knowledge_role": "STRUCTURAL_KNOWLEDGE",
-      "platform_sources": ["起点"],
-      "channel": "男频",
-      "source_samples": ["从红月开始"],
-      "quality_test": {
-        "generates_plot": true,
-        "generates_relationship_or_identity": true,
-        "generates_cost_or_risk": true,
-        "supports_long_mystery": true,
-        "supports_scale_growth": true
-      },
-      "rule": "强书籍专属机制至少承担剧情生成、人物关系/身份、成本/风险中的三项；最好还能承载长期谜题与尺度升级。",
-      "anti_copy_boundary": "只能复用多功能机制评估法，不得复用样本具体家人体系、能力、污染分类或身份谜。"
-    },
-    "CONSTRAINT_AS_MECHANISM": {
-      "knowledge_role": "STRUCTURAL_KNOWLEDGE",
-      "platform_sources": ["起点"],
-      "channel": "男频",
-      "source_samples": ["没钱修什么仙？"],
-      "quality_test": {
-        "generates_plot": true,
-        "generates_resource_choices": true,
-        "generates_institutions": true,
-        "generates_social_conflict": true,
-        "supports_scale_growth": true
-      },
-      "rule": "专属机制不一定是外挂；若一个底层约束能持续生成资源选择、制度、组织与社会冲突，本身就可成为整书机制。",
-      "anti_copy_boundary": "不得复用具体金融化修仙桥段和名词，只能复用‘约束即机制’的设计方法。"
-    }
+    "MULTI_FUNCTION_BOOK_SPECIFIC_MECHANISM": {"knowledge_role":"STRUCTURAL_KNOWLEDGE","platform_sources":["起点"],"channel":"男频","source_samples":["从红月开始"],"quality_test":{"generates_plot":true,"generates_relationship_or_identity":true,"generates_cost_or_risk":true,"supports_long_mystery":true,"supports_scale_growth":true},"rule":"强书籍专属机制至少承担剧情生成、人物关系/身份、成本/风险中的三项；最好还能承载长期谜题与尺度升级。","anti_copy_boundary":"只能复用多功能机制评估法，不得复用样本具体家人体系、能力、污染分类或身份谜。"},
+    "CONSTRAINT_AS_MECHANISM": {"knowledge_role":"STRUCTURAL_KNOWLEDGE","platform_sources":["起点"],"channel":"男频","source_samples":["没钱修什么仙？"],"quality_test":{"generates_plot":true,"generates_resource_choices":true,"generates_institutions":true,"generates_social_conflict":true,"supports_scale_growth":true},"rule":"专属机制不一定是外挂；若一个底层约束能持续生成资源选择、制度、组织与社会冲突，本身就可成为整书机制。","anti_copy_boundary":"不得复用具体金融化修仙桥段和名词，只能复用‘约束即机制’的设计方法。"},
+    "SHARED_ACTION_CARRIER_RELATIONSHIP_MECHANISM": {"knowledge_role":"TARGET_PLATFORM_TREND_KNOWLEDGE","platform_sources":["番茄"],"channel":"女频","source_samples":["攀高枝"],"quality_test":{"generates_plot":true,"generates_relationship_or_identity":true,"generates_privacy_boundary":true,"requires_complementary_resources":true,"supports_long_term_goal_change":true},"rule":"双主体共享同一行动载体时，机制必须持续改变行动权、隐私边界、信息获取和决策责任；双方各自拥有不可替代资源，关系推进与剧情解题共用同一机制。","anti_copy_boundary":"不得复制高门男主魂入拜金村女身体、张知序陈宝香和攀高枝具体目标。"},
+    "MASKED_IDENTITY_INFORMATION_DUTY_MECHANISM": {"knowledge_role":"STRUCTURAL_KNOWLEDGE","platform_sources":["晋江"],"channel":"女频","source_samples":["异种[未来变异战争]"],"quality_test":{"generates_plot":true,"generates_identity_risk":true,"generates_information_choices":true,"supports_layered_reveal":true,"supports_faction_conflict":true},"rule":"多重身份机制的核心不是身份数量，而是每层身份带来不同信息义务、隐瞒成本和阵营风险；‘何时说、说多少、对谁说’本身持续生成剧情。","anti_copy_boundary":"不得复制隋炘、双重内奸、财团、无间使徒和遗迹阵营体系。"},
+    "PUBLIC_LABEL_AS_ACTION_PERMISSION": {"knowledge_role":"TARGET_PLATFORM_TREND_KNOWLEDGE","platform_sources":["番茄"],"channel":"女频","source_samples":["惹金枝"],"quality_test":{"generates_plot":true,"generates_social_pressure":true,"can_be_repurposed_by_protagonist":true,"changes_external_decisions":true},"rule":"公众负面标签如果能被主角主动转化为威慑、伪装、谈判筹码或行动许可，就能从背景设定升级为剧情机制。","anti_copy_boundary":"不得复制灾星、早夭身份、时家叛国舆论和具体夺位交易。"},
+    "MECHANISM_DECISION_SPACE_MUTATION": {"knowledge_role":"STRUCTURAL_KNOWLEDGE","platform_sources":["起点","晋江","番茄"],"channel":"双频适用","source_samples":["从红月开始","没钱修什么仙？","攀高枝","异种[未来变异战争]","每天六千万，只能在县城花？"],"quality_test":{"changes_available_options":true,"changes_cost_structure":true,"can_add_decision_participants":true,"supports_stage_mutation":true},"rule":"强专属机制随着阶段推进应改变主角可选方案、必须考虑的代价或参与决策的主体，使决策空间本身变化；不能长期只作为同一种按钮式解法。","anti_copy_boundary":"不得复制样本具体能力、约束、共用身体、身份体系或消费限制。"}
   }
 }

@@ -1,0 +1,35 @@
+{
+  "transaction_id": "KBM-FOUNDATION-REMAINDER-20260707",
+  "selection_run_id": "FOUNDATION-24-20260707",
+  "status": "COMMITTED",
+  "effective_result": {
+    "selected": 24,
+    "merged": 23,
+    "waived_source_unavailable": 1,
+    "replacement_for_count_only": false
+  },
+  "merged_batches": [
+    {"scope":"七猫|男频|COMMERCIAL_TRANSFORMATION","sample_count":3,"result":"MERGED"},
+    {"scope":"晋江|女频|CREATIVE_SOURCE","sample_count":5,"result":"MERGED"},
+    {"scope":"七猫|女频|COMMERCIAL_TRANSFORMATION","sample_count":3,"result":"MERGED"},
+    {"scope":"番茄|女频|TARGET_PLATFORM","sample_count":3,"result":"MERGED_WITH_EXPLICIT_WAIVER"}
+  ],
+  "source_audit_ref": "market-kb/staging/FOUNDATION-24-20260707/SAMPLE_DEDUP_CHECK_REPO_BATCH_03_FINAL.json",
+  "waiver_ref": "market-kb/staging/FOUNDATION-24-20260707/SAMPLE_SOURCE_WAIVER_心机勾引快穿_20260707.json",
+  "updated_core_files": [
+    "01_SAMPLE_REGISTRY.json",
+    "02_GENRE_COVERAGE_MATRIX.json",
+    "03_STRUCTURAL_TROPE_LIBRARY.json",
+    "04_WIN_METHOD_LIBRARY.json",
+    "05_OPENING_PATTERN_LIBRARY.json",
+    "06_HOOK_PATTERN_LIBRARY.json",
+    "07_CHARACTER_ENGINE_LIBRARY.json",
+    "08_BOOK_SPECIFIC_MECHANISM_LIBRARY.json",
+    "09_LIFECYCLE_MODEL_LIBRARY.json",
+    "10_MARKET_TREND_INDEX.json"
+  ],
+  "promotion_policy": "Large repository sources are merged only from directly inspected identity-confirmed windows when exhaustive connector streaming is unavailable; registry records MERGED_FROM_VERIFIED_WINDOWS.",
+  "integrity_exception_count": 1,
+  "integrity_exception_ref": "01_SAMPLE_REGISTRY.json#integrity_exceptions",
+  "committed_at": "2026-07-07T23:55:00+08:00"
+}

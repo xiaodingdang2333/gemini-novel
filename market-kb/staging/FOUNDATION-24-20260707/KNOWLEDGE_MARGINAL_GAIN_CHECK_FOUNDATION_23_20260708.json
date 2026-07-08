@@ -1,0 +1,69 @@
+{
+  "check_id": "KNOWLEDGE-MARGINAL-GAIN-FOUNDATION-23-20260708",
+  "source_snapshot": "KB-FOUNDATION-023-DEEP02",
+  "sample_scope": 23,
+  "deep_passes_reviewed": 3,
+  "status": "SATURATION_CHECK_COMPLETE",
+  "promotion_history": {
+    "pass_01_promoted": 7,
+    "pass_02_promoted": 6,
+    "pass_03_promoted": 3,
+    "trend": "7_TO_6_TO_3"
+  },
+  "final_adversarial_candidate_scan": {
+    "candidate_findings_tested": 14,
+    "new_independent_patterns_promoted": 0,
+    "aliases_to_existing_rules": 11,
+    "bounded_or_genre_specific": 3,
+    "alias_examples": [
+      {"candidate":"scene_must_leave_consequence","covered_by":["STATE_VARIABLE_PROGRESS_TEST"]},
+      {"candidate":"big_win_should_open_bigger_problem","covered_by":["PAYOFF_GENERATES_NEXT_PROBLEM_CLASS"]},
+      {"candidate":"competence_should_not_be_free","covered_by":["COMPETENCE_NEEDS_DECISION_COST_OR_BLIND_SPOT","PERMISSION_OBLIGATION_SCALE_SYNC"]},
+      {"candidate":"hooks_need_real unresolved pressure","covered_by":["HOOK_IS_STATE_DEBT_NOT_SENTENCE_SHAPE"]},
+      {"candidate":"relationships need different interaction functions","covered_by":["CONFLICT_FUNCTION_ROTATION","CHOICE_CHANGES_RELATIONSHIP_STATE"]},
+      {"candidate":"multiple people should not react identically","covered_by":["ROLE_MODEL_DISTRIBUTED_REACTION"]},
+      {"candidate":"worldbuilding should enter through decisions","covered_by":["INFORMATION_MUST_CHANGE_ACTION","EXPLANATION_AFTER_DECISION_SIGNAL"]},
+      {"candidate":"ability reveal should be evidence based","covered_by":["VALUE_PROOF_REQUIRES_EVIDENCE_CARRIER","REASSESSMENT_LADDER_NOT_SHOCK_LOOP"]},
+      {"candidate":"arc ending must matter later","covered_by":["IRREVERSIBLE_ARC_STATE_CHANGE"]},
+      {"candidate":"one mechanism should evolve across stages","covered_by":["MECHANISM_DECISION_SPACE_MUTATION"]},
+      {"candidate":"openings need contradiction goal and proof","covered_by":["OPENING_THREE_SIGNAL_COMPRESSION"]}
+    ],
+    "bounded_examples": [
+      {"candidate":"every_three_chapters_require_major_payoff","decision":"NOT_UNIVERSAL","reason":"Genre and chapter length differences make fixed numeric spacing unreliable; partial-closure debt balance is the stronger rule."},
+      {"candidate":"every_arc_requires_map_change","decision":"NOT_UNIVERSAL","reason":"Relationship, governance and fixed-map mechanisms can achieve irreversible state change without changing physical map."},
+      {"candidate":"all protagonists need explicit fatal flaw","decision":"NOT_UNIVERSAL","reason":"Decision cost, blind spot, information obligation or responsibility can preserve uncertainty without a classical fatal flaw."}
+    ]
+  },
+  "coverage_assessment": {
+    "long_lifecycle": "HIGH",
+    "opening_structure": "HIGH",
+    "hook_and_payoff_rhythm": "HIGH",
+    "character_agency_and_relationship": "HIGH",
+    "mechanism_design": "HIGH",
+    "commercial_transformation": "HIGH",
+    "anti_ai_production_pattern": "HIGH",
+    "target_platform_2026_07_male": "HIGH",
+    "target_platform_2026_07_female": "MEDIUM_HIGH_WITH_ONE_EXPLICIT_GAP",
+    "known_gap": "OPEN_KNOWLEDGE_GAP_FAST_TRANSMIGRATION_RECENT_NEW_BOOK_SIGNAL"
+  },
+  "stop_decision": {
+    "decision": "KNOWLEDGE_SATURATED_FOR_CURRENT_SCOPE",
+    "scope": "CURRENT_23_FOUNDATION_SAMPLES_AND_CURRENT_GENERAL_LONG_FORM_WEB_NOVEL_WORKFLOW",
+    "reason": [
+      "Promoted independent patterns declined from 7 to 6 to 3 across three passes.",
+      "The final adversarial candidate scan produced zero independent promoted patterns from 14 candidates.",
+      "Most candidate findings now collapse into existing state-change, evidence, problem-class, permission-obligation, information-action, hook-debt, conflict-rotation and mechanism-mutation rules.",
+      "Further re-reading of the same 23-sample set is more likely to create duplicate wording than materially new reusable knowledge."
+    ],
+    "do_not_continue": "Do not continue generic deep teardown of the same 23-sample foundation set by default.",
+    "resume_conditions": [
+      "NEW_GENRE_OR_NICHE_COVERAGE_GAP",
+      "TARGET_PLATFORM_TREND_REFRESH",
+      "REAL_QA_FAILURE_NOT_HANDLED_BY_EXISTING_KB",
+      "NEW_SAMPLE_WITH_DIFFERENT_CAUSAL_STRUCTURE",
+      "EXPLICIT_SPECIAL_TOPIC_DEEP_RESEARCH"
+    ]
+  },
+  "recommended_operating_mode": "ON_DEMAND_INCREMENTAL_KB",
+  "created_at": "2026-07-08T00:58:00+08:00"
+}

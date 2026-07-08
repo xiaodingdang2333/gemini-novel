@@ -1,0 +1,292 @@
+name: Reflow novel semantic paragraphs
+
+on:
+  pull_request:
+    paths:
+      - 'exports/TRIGGER_PARAGRAPH_REFLOW.txt'
+      - '.github/workflows/reflow-novel-paragraphs.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  reflow:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - name: Reflow CH002-CH040
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path('novels/离婚当天我接手了他的烂尾楼/formal')
+          audit = Path('novels/离婚当天我接手了他的烂尾楼/audits/PARAGRAPH_FRAGMENTATION_REVIEW_CH001_CH040.md')
+          files = sorted(root.glob('CH*.md'))
+
+          speech_re = re.compile(r'^[“【]')
+          time_re = re.compile(r'^(上午|下午|晚上|中午|凌晨|第二天|当天|傍晚|早上|清晨|黎明|七点|八点|九点|十点|十一点|十二点|一点|两点|三点|四点|五点|六点)')
+          names = '许知遥|陆沉舟|周衍|赵忠海|林语桐|姜梨|纪白|唐莹|韩正|魏承海|高磊|沈砚|严珩|陶志明|付建国|乔曼|周价|她|他|男人|女人|律师|助理|项目组|众人|所有人'
+          attribution_re = re.compile(rf'^({names}).{{0,10}}(说|问|答|提醒|解释|开口|回)[。！？]?$')
+          emphasis_re = re.compile(r'^(烂尾资产|选择|这不是一个冲动的玩具|这不是[^。！？]{1,18}|这就是[^。！？]{1,18}|第一次[^。！？]{0,16}|只有[^。！？]{0,16}|不是[^，。！？]{1,14}，是[^。！？]{1,18}|安全优先|待核|开始|完成|到账|通过)[。！？]$')
+          embedded_label_re = re.compile(r'(交割联系人|到账金额|付款方|摘要|收款方|发件人|收件人|借阅人|归还栏|用途|结论|结果|状态)[。]$')
+          list_intro_re = re.compile(r'(?:([一二三四五六七八九十百]+)(样东西|个节点|个模块|类|件事|条|项|组|个名字|个人名|个方案|个条件|问|层|份资料|批|句话)|逐项对|逐项核对)$')
+          list_item_stop_prefixes = ('每', '全部', '所有', '谁', '哪里', '怎么', '为什么', '什么时候', '如果', '因为', '所以', '然后', '现在', '以后', '后来', '其中')
+          list_item_verb_re = re.compile(r'(已经|正在|可以|不能|没有|需要|开始|完成|发现|进入|收到|出现|负责|确认|核验|处理|同意|拒绝|认为|觉得|知道|要求|留下|站着|坐着|笑了|皱眉|盯着|听见|等待|继续|决定|联系|安排|打开|关闭|拿起|放下|走进|走出|回到|发来|拍下|翻开|推开|递给|只有|都是|都在|就在|还在|不在|属于|形成|意味着|代表)')
+          context_fragment_re = re.compile(r'^(第一遍|第二遍|第三遍|第一轮|第二轮|第三轮|最后一版|第一版|第二版|第三版|第一天|第二天|第三天|第[一二三四五六七八九十百0-9]+阶段|第[一二三四五六七八九十百0-9]+项)[。]$')
+          count_item_re = re.compile(r'^.+[一二三四五六七八九十百千万0-9]+起[。]$')
+          colon_fragments = {'提出', '逐项对', '逐项核对', '核心一句', '第一项', '第二项', '第三项', '最后一项'}
+
+          exact_replacements = {
+              '每个节点只有三句话。\n\n哪里容易错。\n\n错了会发生什么。\n\n项目怎么验。': '每个节点只有三句话：哪里容易错，错了会发生什么，项目怎么验。',
+              '不是永久免费。\n\n不是慈善。\n\n前期合作保证金。\n\n后续按实际场地和运营条件谈服务采购或场地合作。': '不是永久免费，也不是慈善，而是前期合作保证金；后续再按实际场地和运营条件谈服务采购或场地合作。',
+              '三十二万四千。\n\n很少。\n\n和项目上亿债务比。\n\n几乎没有意义。': '三十二万四千，很少。和项目上亿债务相比，几乎没有意义。',
+              '唐莹把资金表拉下来。\n\n在“外部资金”下面。\n\n原来只有。\n\n衡川阶段借款。\n\n她新开一栏。\n\n经营/合作回款。\n\n第一笔。\n\n324,000。': '唐莹把资金表拉下来。在“外部资金”下面，原来只有“衡川阶段借款”。她新开一栏：经营/合作回款。第一笔，324,000。',
+              '周衍站在后面。\n\n半天。': '周衍站在后面，半天没动。',
+              '这次。\n\n许知遥切得还是不好。\n\n一块大。\n\n一块小。': '这次许知遥切得还是不好，一块大，一块小。',
+              '走到门口。\n\n陆沉舟叫住。': '走到门口，陆沉舟叫住他。',
+              '因为他知道。\n\n这是许知遥接手澜庭以后。\n\n第一次不是向别人要钱。\n\n是有人因为她做出来的东西。\n\n把钱付给澜庭。': '因为他知道，这是许知遥接手澜庭以后，第一次不是向别人要钱，而是有人因为她做出来的东西，把钱付给澜庭。',
+              '晚上六点。\n\n许知遥最后一个离开售楼部。\n\n走到门口。\n\n灯还亮着。': '晚上六点，许知遥最后一个离开售楼部。走到门口时，灯还亮着。',
+              '是售楼部。\n\n是项目办公室。\n\n是一号房临时工作照明。\n\n都有人管。\n\n都有记录。': '售楼部、项目办公室、一号房临时工作照明，都有人管，也都有记录。',
+              '第一次觉得。\n\n澜庭可能真的开始活了。': '她第一次觉得，澜庭可能真的开始活了。',
+              '项目情况她讲。\n\n资金情况唐莹给了底表。\n\n周衍留在澜庭跟南嘉核第一批欠薪。': '项目情况由她讲，资金情况唐莹给了底表；周衍留在澜庭，跟南嘉核第一批欠薪。',
+              '手里拿着许知遥的四十三页材料。\n\n纸边贴了十几张便签。': '他手里拿着许知遥的四十三页材料，纸边贴了十几张便签。',
+              '他没有让她介绍项目。\n\n第一问。': '他没有让她介绍项目，开口就是第一问。',
+              '许知遥没说话。\n\n第三问。': '许知遥没接话。沈砚已经问到第三个问题。',
+              '二十六岁。\n\n不是姜禾介绍的。\n\n是周衍从原澜庭项目群里捞出来的。': '姜梨二十六岁，不是姜禾介绍的，是周衍从原澜庭项目群里捞出来的。',
+              '昨晚周衍给她打电话。\n\n她听见“澜庭”两个字，第一反应是挂。\n\n第二反应是问。': '昨晚周衍给她打电话。她听见“澜庭”两个字，第一反应是挂，第二反应才是问。',
+              '附件。\n\n十二个。': '附件一共十二个。',
+              '扫描件。\n\n没问题。\n\n再看合同编号。\n\n连续。\n\n签订日期。\n\n对应付款前。\n\n付款路径初看也对。': '扫描件没问题。再看合同编号，连续；签订日期在对应付款前，付款路径初看也对。',
+              '三百万。\n\n五百八十万。\n\n金额刚好对应。': '三百万、五百八十万，金额刚好对应。',
+              '没人回答。\n\n售楼部里没有数字沙盘。\n\n没有VR设备。\n\n客户平台账号也没有移交。': '没人回答。售楼部里没有数字沙盘，也没有VR设备，客户平台账号同样没有移交。',
+              '企业信息显示。\n\n公司还存续。\n\n但近一年没有社保人数。': '企业信息显示，公司还存续，但近一年没有社保人数。',
+              '成果交付要求包括。\n\n全套施工图。\n\n材料样板。\n\n软装清单。\n\n三维表现文件。': '成果交付要求包括全套施工图、材料样板、软装清单和三维表现文件。'
+          }
+
+          def sentence_count(s: str) -> int:
+              return max(1, len(re.findall(r'[。！？]', s)))
+
+          def is_dialogue(s: str) -> bool:
+              return bool(speech_re.match(s.strip()))
+
+          def is_emphasis(s: str) -> bool:
+              return bool(emphasis_re.match(s.strip()))
+
+          def is_list_item(s: str) -> bool:
+              t = s.strip()
+              if not t.endswith('。') or is_dialogue(t) or time_re.match(t):
+                  return False
+              core = t[:-1]
+              if not (1 <= len(core) <= 32):
+                  return False
+              if core.startswith(list_item_stop_prefixes) or core.endswith(('里', '时', '后', '前')):
+                  return False
+              if re.search(r'[“”【】？！：；，]', core):
+                  return False
+              if re.match(rf'^({names})', core):
+                  return False
+              return not bool(list_item_verb_re.search(core))
+
+          def preprocess(paras):
+              out = [paras[0]]
+              i = 1
+              while i < len(paras):
+                  cur = paras[i]
+                  nxt = paras[i + 1] if i + 1 < len(paras) else ''
+                  nxt2 = paras[i + 2] if i + 2 < len(paras) else ''
+
+                  if cur.endswith('。') and embedded_label_re.search(cur) and nxt and is_list_item(nxt):
+                      out.append(cur[:-1] + '：' + nxt)
+                      i += 2
+                      continue
+
+                  if cur.startswith('不是') and nxt.startswith('不是') and nxt2.startswith('是') and not any(is_dialogue(x) for x in (cur, nxt, nxt2)):
+                      out.append(cur[:-1] + '，也' + nxt[:-1] + '，' + nxt2)
+                      i += 3
+                      continue
+
+                  if cur.startswith(('没有', '也没有')):
+                      run = [cur[:-1]]
+                      j = i + 1
+                      while j < len(paras) and paras[j].startswith(('没有', '也没有')) and paras[j].endswith('。'):
+                          run.append(paras[j][:-1])
+                          j += 1
+                      if len(run) >= 2:
+                          out.append('，'.join(run) + '。')
+                          i = j
+                          continue
+
+                  if cur == '提出。' and nxt.endswith(('以后。', '之后。', '后。')) and nxt2 and not is_dialogue(nxt2):
+                      out.append('提出：' + nxt[:-1] + '，' + nxt2)
+                      i += 3
+                      continue
+
+                  intro_core = cur[:-1] if cur.endswith('。') else cur
+                  if cur.endswith('。') and list_intro_re.search(intro_core):
+                      items = []
+                      j = i + 1
+                      while j < len(paras) and len(items) < 14 and is_list_item(paras[j]):
+                          items.append(paras[j][:-1])
+                          j += 1
+                      if len(items) >= 2:
+                          out.append(intro_core + '：' + '、'.join(items) + '。')
+                          i = j
+                          continue
+
+                  if cur.endswith('里。'):
+                      items = []
+                      j = i + 1
+                      while j < len(paras) and len(items) < 12 and count_item_re.match(paras[j]):
+                          items.append(paras[j][:-1])
+                          j += 1
+                      if len(items) >= 2:
+                          out.append(cur[:-1] + '，' + '，'.join(items) + '。')
+                          i = j
+                          continue
+
+                  if cur[:-1] in colon_fragments and cur.endswith('。') and nxt and not is_dialogue(nxt):
+                      out.append(cur[:-1] + '：' + nxt)
+                      i += 2
+                      continue
+
+                  if (context_fragment_re.match(cur) or (time_re.match(cur) and len(cur) <= 16) or (cur.endswith(('后。', '以后。', '之后。')) and len(cur) <= 20)) and nxt and not is_dialogue(nxt):
+                      out.append(cur[:-1] + '，' + nxt)
+                      i += 2
+                      continue
+
+                  out.append(cur)
+                  i += 1
+              return out
+
+          def flush(out, group):
+              if group:
+                  out.append(''.join(group))
+                  group.clear()
+
+          changed = 0
+          audit_rows = []
+          for p in files:
+              m = re.match(r'CH(\d{3})_', p.name)
+              if not m:
+                  continue
+              n = int(m.group(1))
+              raw = p.read_text(encoding='utf-8').replace('\r\n', '\n').strip()
+
+              if 2 <= n <= 40:
+                  for old, new in exact_replacements.items():
+                      raw = raw.replace(old, new)
+
+                  paras = [x.strip() for x in re.split(r'\n\s*\n', raw) if x.strip()]
+                  paras = preprocess(paras)
+                  out = [paras[0]]
+                  group = []
+                  group_chars = 0
+                  group_sents = 0
+                  i = 1
+
+                  while i < len(paras):
+                      cur = paras[i]
+                      nxt = paras[i + 1] if i + 1 < len(paras) else ''
+
+                      if is_dialogue(cur) and nxt and attribution_re.match(nxt):
+                          flush(out, group)
+                          out.append(cur + nxt)
+                          group_chars = group_sents = 0
+                          i += 2
+                          continue
+                      if is_dialogue(cur):
+                          flush(out, group)
+                          out.append(cur)
+                          group_chars = group_sents = 0
+                          i += 1
+                          continue
+                      if is_emphasis(cur):
+                          flush(out, group)
+                          out.append(cur)
+                          group_chars = group_sents = 0
+                          i += 1
+                          continue
+
+                      cur_sents = sentence_count(cur)
+                      starts_new_scene = bool(time_re.match(cur) and len(cur) <= 40)
+                      if starts_new_scene:
+                          flush(out, group)
+                          group_chars = group_sents = 0
+                      if group and (group_sents + cur_sents > 4 or group_chars + len(cur) > 150):
+                          flush(out, group)
+                          group_chars = group_sents = 0
+
+                      group.append(cur)
+                      group_chars += len(cur)
+                      group_sents += cur_sents
+
+                      if group_sents >= 2 and (not nxt or is_dialogue(nxt) or is_emphasis(nxt) or (time_re.match(nxt) and len(nxt) <= 40)):
+                          flush(out, group)
+                          group_chars = group_sents = 0
+                      elif group_sents >= 4:
+                          flush(out, group)
+                          group_chars = group_sents = 0
+                      i += 1
+
+                  flush(out, group)
+                  new = '\n\n'.join(out).strip() + '\n'
+                  if new != p.read_text(encoding='utf-8').replace('\r\n', '\n').strip() + '\n':
+                      p.write_text(new, encoding='utf-8')
+                      changed += 1
+                  raw = new.strip()
+
+              paras_final = [x.strip() for x in re.split(r'\n\s*\n', raw) if x.strip() and not x.startswith('# ')]
+              single = sum(1 for x in paras_final if sentence_count(x) == 1)
+              short = sum(1 for x in paras_final if len(x) <= 16)
+              max_chain = 0
+              chain = 0
+              suspects = []
+              for idx, x in enumerate(paras_final, 1):
+                  if sentence_count(x) == 1 and len(x) <= 16:
+                      chain += 1
+                      max_chain = max(max_chain, chain)
+                  else:
+                      chain = 0
+                  # only report non-dialogue prose fragments; dialogue shortness is often intentional
+                  if not is_dialogue(x) and len(x) <= 12 and sentence_count(x) == 1 and not is_emphasis(x):
+                      suspects.append(f'{idx}:{x}')
+              ratio = single / len(paras_final) if paras_final else 0
+              audit_rows.append((n, len(paras_final), single, short, max_chain, ratio, suspects[:12]))
+
+          audit_lines = [
+              '# PARAGRAPH_FRAGMENTATION_REVIEW CH001—CH040', '',
+              'patch_id: V2_2_PARAGRAPH_FRAGMENTATION_REAL_FAILURE_001',
+              'review_pass: V6_CONSERVATIVE_SEMANTIC_GROUPING', '',
+              '| CH | paragraphs | single_sentence | short_para | max_short_chain | single_ratio |',
+              '|---|---:|---:|---:|---:|---:|'
+          ]
+          for n, total, single, short, chain, ratio, suspects in audit_rows:
+              audit_lines.append(f'| {n:03d} | {total} | {single} | {short} | {chain} | {ratio:.2%} |')
+          audit_lines += ['', '## Non-dialogue short-fragment suspects']
+          for n, total, single, short, chain, ratio, suspects in audit_rows:
+              if suspects:
+                  audit_lines.append(f'### CH{n:03d}')
+                  audit_lines.extend(f'- {s}' for s in suspects)
+          audit_lines += ['', '## Gate', '',
+              'This report is diagnostic. Formal merge requires sampled manual review of CH002, CH011, CH020, CH030 and CH040 plus no obvious systematic prose-fragment chain in the suspect list.',
+              'paragraph_breathing_status: PENDING_MANUAL_SAMPLE_REVIEW',
+              'upload_status: NOT_READY_UNTIL_MERGE_REVIEW'
+          ]
+          audit.write_text('\n'.join(audit_lines) + '\n', encoding='utf-8')
+          print(f'reflowed_files={changed} audit_rows={len(audit_rows)}')
+          PY
+      - name: Commit paragraph reflow and diagnostic audit
+        run: |
+          git config user.name 'novel-workflow-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add 'novels/离婚当天我接手了他的烂尾楼/formal' 'novels/离婚当天我接手了他的烂尾楼/audits/PARAGRAPH_FRAGMENTATION_REVIEW_CH001_CH040.md'
+          if git diff --cached --quiet; then
+            echo 'No changes'
+          else
+            git commit -m 'Reflow CH002-CH040 paragraph breathing v6 and audit fragments'
+            git push origin HEAD:${{ github.head_ref }}
+          fi

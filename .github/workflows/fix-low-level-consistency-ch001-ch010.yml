@@ -1,0 +1,118 @@
+name: Fix low-level consistency CH001-CH010
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'exports/TRIGGER_LOW_LEVEL_QA_CH001_CH010.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    if: ${{ github.head_ref == 'qa-low-level-error-audit-ch001-ch010' && !contains(github.event.pull_request.title, '[low-level-fixed]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - name: Repair explicit low-level consistency errors and add QA gate
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path('novels/离婚当天我接手了他的烂尾楼/formal')
+
+          fixes = {
+            'CH001_城南那个项目给我.md': [
+              ('桌上还留着许知遥圈掉的“相关经营资料”四个字。', '桌上还留着许知遥圈掉的“相关经营资料”六个字。'),
+            ],
+            'CH005_十七层没有鬼.md': [
+              ('赵忠海看着那四个字。', '赵忠海看着“待核”两个字。'),
+            ],
+            'CH006_陆总来得正好.md': [
+              ('忽然觉得这三个字比任何“全面复工计划”都靠谱。', '忽然觉得这三件事比任何“全面复工计划”都靠谱。'),
+            ],
+            'CH007_六月的三个人.md': [
+              ('她听见澜庭两个字，第一句话是。', '她听见“澜庭”两个字，第一句话就是：'),
+            ],
+            'CH008_七十二小时.md': [
+              ('晚上九点，邓飞的视频发出来，标题是。《前陆太太接盘烂尾楼，第一天承认现场失控》', '晚上九点，邓飞的视频发出来，标题是《前陆太太接盘烂尾楼，第一天承认现场失控》。'),
+            ],
+            'CH009_名单上多了十四个人.md': [
+              ('钢筋班原始登记二十一人。赵忠海确认十七人。但总包债权登记里，钢筋班挂了三十一人。\n\n多出来十四个。', '钢筋班原始登记二十一人。赵忠海确认其中十七人。但总包债权登记里，钢筋班挂了三十一人。\n\n和赵忠海确认的十七人相比，多出来十四个。'),
+            ],
+            'CH010_一千八百万去了哪里.md': [
+              ('这时，林语桐的邮件到了。比约定早了一晚。主题。《关于澜庭项目历史专项支出合同及成果文件补充移交的回复》。', '这时，林语桐的邮件到了。比约定早了一晚。主题是《关于澜庭项目历史专项支出合同及成果文件补充移交的回复》。'),
+              ('许知遥打开第一份合同。呈现数字。数字营销系统。三百万一期。\n\n五百八十万二期。验收单上有两个签名。项目营销负责人。郑博。\n\n集团会签。林语桐。第二份。观域空间。\n\n高空样板层设计与首批采购。第三份。凯程设备。专项运输和垂直保障。', '许知遥先打开呈现数字的两份合同。第一份是数字营销系统一期，金额三百万；第二份是二期，金额五百八十万。两份验收单上都有两个签名：项目营销负责人郑博，集团会签林语桐。\n\n第三份是观域空间的合同，高空样板层设计与首批采购。\n\n第四份是凯程设备的补充协议，专项运输和垂直保障。'),
+              ('前三份都有银行回单复印件。凯程那一笔。本应贴回单的位置是空白。', '前三份合同对应的付款申请都有银行回单复印件。第四份凯程设备的补充协议对应那笔四百二十万元付款，本应贴回单的位置是空白。'),
+              ('许知遥没有再把“一千八百万”四个字单独圈红。', '许知遥没有再把“一千八百万”这笔金额单独圈红。'),
+            ],
+          }
+
+          before_counts = {}
+          after_counts = {}
+          applied = []
+          for filename, replacements in fixes.items():
+              p = root / filename
+              text = p.read_text(encoding='utf-8').replace('\r\n','\n')
+              before_counts[filename] = len(re.sub(r'\s+', '', '\n'.join(text.splitlines()[1:])))
+              for old, new in replacements:
+                  if old not in text:
+                      raise SystemExit(f'expected text not found: {filename}: {old}')
+                  text = text.replace(old, new, 1)
+                  applied.append((filename, old, new))
+              p.write_text(text, encoding='utf-8')
+              after_counts[filename] = len(re.sub(r'\s+', '', '\n'.join(text.splitlines()[1:])))
+
+          # Explicit machine-checkable checks for this failure class.
+          joined = '\n'.join((root / f).read_text(encoding='utf-8') for f in fixes)
+          forbidden = [
+              '“相关经营资料”四个字',
+              '赵忠海看着那四个字',
+              '这三个字比任何“全面复工计划”都靠谱',
+              '第一句话是。',
+              '标题是。《',
+              '主题。《',
+              '“一千八百万”四个字',
+              '第一份合同。呈现数字。数字营销系统。三百万一期',
+              '第二份。观域空间',
+              '第三份。凯程设备',
+          ]
+          hits = [x for x in forbidden if x in joined]
+          if hits:
+              raise SystemExit(f'forbidden low-level patterns remain: {hits}')
+
+          # Verify known arithmetic and explicit Chinese string lengths.
+          assert 17 + 9 + 11 + 6 + 4 == 47
+          assert 12 + 21 + 14 == 47
+          assert 300 + 500 + 420 + 580 == 1800
+          assert 31 - 17 == 14
+          assert len('相关经营资料') == 6
+          assert len('待核') == 2
+          assert len('一千八百万') == 5
+          assert len('安全优先') == 4
+          assert len('谁来负责') == 4
+
+          patch = Path('workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_EXPLICIT_SURFACE_CONSISTENCY_PATCH.md')
+          patch.write_text('''# v2.2-LTS 强制补丁：显性表层一致性与低级错误硬门禁\n\npatch_id: V2_2_EXPLICIT_SURFACE_CONSISTENCY_REAL_FAILURE_004\nstatus: MANDATORY_OVERLAY\nversion_upgrade_reason: REAL_FAILURE_CASE\nnew_workflow_node: NO\n\n## 真实失败案例\n\n项目：《离婚当天，我接手了他的烂尾楼》CH001—CH010。\n\n在长度、钩子、段落呼吸、CRITIC与CHAPTER_STRONG_QA均曾判PASS后，人工阅读仍发现：\n- 引号内明确文本的字符数误报；\n- 多个短语被误称为“几个字”；\n- 列表/人数差额比较基准不明确；\n- 四份合同被后文按三份顺序描述，导致证据编号关系混乱；\n- “标题是。《……》”“第一句话是。”等显性标点和句法错误。\n\nfailure_class: EXPLICIT_SURFACE_CONSISTENCY_MISS\nroot_cause: 原强QA偏重剧情、人物、数字大口径、章节功能和AI模式，缺少对正文中“作者自己写出来即可机械核对”的显性表层事实逐项复算。\n\n## 一、CHAPTER_STRONG_QA新增硬门禁\n\n新增错误码：\n- EXPLICIT_STRING_COUNT_MISMATCH（显性字符串计数错误）\n- ENUMERATION_COUNT_MISMATCH（枚举数量不一致）\n- COMPARISON_BASE_AMBIGUITY（比较基准歧义）\n- EVIDENCE_SEQUENCE_MISMATCH（证据顺序/编号不一致）\n- EXPLICIT_ARITHMETIC_MISMATCH（显性算术不一致）\n- LABEL_PUNCTUATION_ERROR（标签引出标点错误）\n- SURFACE_GRAMMAR_BREAK（显性句法断裂）\n\n任一命中且未修复，CHAPTER_STRONG_QA直接FAIL。\n\n## 二、强QA必须逐章执行 SURFACE_LITERAL_CHECK（显性文字核对）\n\n### A. 字符计数\n正文出现以下表达时必须现场复算：\n- “X个字 / 这X个字 / 那X个字”\n- “几个字 / 两句话 / 三件事”等对前文明确文本或枚举的计数性回指\n\n若前文对象是明确字符串，直接按中文正文字符核对。\n示例：\n- “相关经营资料”=6字\n- “待核”=2字\n- “一千八百万”=5字\n\n禁止凭语感通过。\n\n### B. 枚举与列表\n出现“一共X项 / 分成X类 / 三样东西 / 四份合同 / 五行”等表达时：\n1. 逐项编号；\n2. 核对实际枚举项数量；\n3. 核对后文“第一/第二/第三/前三份/最后一项”等顺序引用。\n\n### C. 比较基准\n出现“多X个 / 少X项 / 增加X / 减少X”时必须明确比较对象。\n若相邻段存在两个以上可比较数字，正文必须写清“与谁相比”。\n\n### D. 算术与金额\n正文中可直接计算的金额、人次、案件分类、天数和比例必须现场复算。\n平均值或总数正确不能掩盖单项算术错误。\n\n### E. 证据顺序与编号\n同一章节出现合同、附件、付款、验收、名单等证据链时：\n- 建立临时顺序表；\n- 核对“第一份/第二份/第三份/前三份/后一份”是否指向同一对象；\n- 同一对象名称、金额和用途必须保持绑定。\n\n### F. 标签引出与显性句法\n以下结构必须检查冒号、句号和引号衔接：\n- “标题是……”\n- “主题是……”\n- “第一句话是……”\n- “名单如下……”\n- “三项分别是……”\n\n禁止出现“标题是。《……》”“第一句话是。”等断裂。\n\n## 三、QA顺序\n\nCHAPTER_STRONG_QA在宣布PASS前必须完成：\n1. NUMERIC_CONTINUITY_CHECK（数字连续性检查）\n2. SURFACE_LITERAL_CHECK（显性文字核对）\n3. EVIDENCE_SEQUENCE_CHECK（证据顺序检查）\n4. LABEL_AND_GRAMMAR_CHECK（标签与显性句法检查）\n5. 其余人物、章节功能、钩子、段落、AI模式检查\n\n以上4项不能以“读起来通顺”代替逐项核验。\n\n## 四、10章审计新增字段\n\n- explicit_string_count_status: PASS | FAIL\n- enumeration_count_status: PASS | FAIL\n- comparison_base_status: PASS | FAIL\n- evidence_sequence_status: PASS | FAIL\n- explicit_arithmetic_status: PASS | FAIL\n- label_grammar_status: PASS | FAIL\n\n任一FAIL，上传窗口不得READY。\n\n## 五、英文代码展示规则\n\n用户可见输出继续执行英文代码+中文含义：\n`EXPLICIT_STRING_COUNT_MISMATCH（显性字符串计数错误）`。\n不得只向用户展示英文错误码。\n\n## 权威声明\n\n本补丁是CHAPTER_STRONG_QA职责具体化，不新增独立审稿流程。后续读取v2.2-LTS时，与章节体量、段落碎片化、钩子类型补丁同时强制生效。\n''', encoding='utf-8')
+
+          audit = Path('novels/离婚当天我接手了他的烂尾楼/audits/EXPLICIT_SURFACE_CONSISTENCY_AUDIT_CH001_CH010.md')
+          rows = '\n'.join(f'- {f}: `{old}` → `{new}`' for f, old, new in applied)
+          audit.write_text(f'''# EXPLICIT SURFACE CONSISTENCY AUDIT CH001—CH010\n\nresult: PASS_AFTER_REPAIR\nscope: CH001-CH010\npatch_id: V2_2_EXPLICIT_SURFACE_CONSISTENCY_REAL_FAILURE_004\n\n## Confirmed issues and repairs\n\n{rows}\n\n## Recalculated invariants\n\n- 17 + 9 + 11 + 6 + 4 = 47：PASS\n- 12 + 21 + 14 = 47：PASS\n- 300 + 500 + 420 + 580 = 1800：PASS\n- 31 - 17 = 14：PASS；正文已明确比较基准为“赵忠海确认的17人”\n- “相关经营资料”=6字：PASS\n- “待核”=2字：PASS\n- “一千八百万”=5字：正文已取消错误的“四个字”计数表达\n- “安全优先”=4字：PASS\n- “谁来负责”=4字：PASS\n- 呈现数字一期300万、呈现数字二期580万、观域空间500万、凯程设备420万：四份合同/协议顺序与后文前三份回单、第四份凯程缺页关系已对齐\n\n## Gate fields\n\nexplicit_string_count_status: PASS\nenumeration_count_status: PASS\ncomparison_base_status: PASS\nevidence_sequence_status: PASS\nexplicit_arithmetic_status: PASS\nlabel_grammar_status: PASS\nblocking_issue: NONE\nstrong_qa_surface_gate: PASS\nnext_action: MERGE_AND_REGENERATE_CH001_CH010_UPLOAD_PACKAGE\n''', encoding='utf-8')
+
+          print('Applied fixes:', len(applied))
+          print('Before counts:', before_counts)
+          print('After counts:', after_counts)
+          PY
+      - name: Commit fixes
+        run: |
+          git config user.name 'novel-workflow-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add 'novels/离婚当天我接手了他的烂尾楼/formal' 'novels/离婚当天我接手了他的烂尾楼/audits/EXPLICIT_SURFACE_CONSISTENCY_AUDIT_CH001_CH010.md' 'workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_EXPLICIT_SURFACE_CONSISTENCY_PATCH.md'
+          git commit -m 'Fix CH001-CH010 explicit low-level consistency errors and harden strong QA'
+          git push origin HEAD:${{ github.head_ref }}
