@@ -1,0 +1,121 @@
+name: Audit paragraph fragmentation
+
+on:
+  pull_request:
+    paths:
+      - 'exports/TRIGGER_PARAGRAPH_AUDIT.txt'
+      - '.github/workflows/audit-paragraph-fragmentation.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - name: Audit CH001-CH040 paragraph breathing
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path('novels/离婚当天我接手了他的烂尾楼/formal')
+          audit = Path('novels/离婚当天我接手了他的烂尾楼/audits/PARAGRAPH_FRAGMENTATION_REVIEW_CH001_CH040.md')
+
+          speech_re = re.compile(r'^[“【]')
+          emphasis_re = re.compile(r'^(烂尾资产|选择|这不是一个冲动的玩具|这不是[^。！？]{1,18}|这就是[^。！？]{1,18}|第一次[^。！？]{0,16}|只有[^。！？]{0,16}|不是[^，。！？]{1,14}，是[^。！？]{1,18}|安全优先|待核|开始|完成|到账|通过)[。！？]$')
+          pure_action_re = re.compile(r'^(许知遥|陆沉舟|周衍|赵忠海|林语桐|姜梨|纪白|唐莹|韩正|魏承海|高磊|沈砚|严珩|陶志明|付建国|乔曼|周价|她|他|男人|女人|律师|助理).{0,18}(抬头|低头|点头|摇头|看他|看她|看着|笑|皱眉|转头|回头|起身|坐下|站起|停住|愣住|沉默|没说话|拿起|放下|推开|递过|走过去|走进|走出)[。！？]$')
+
+          def sent_count(s):
+              return max(1, len(re.findall(r'[。！？]', s)))
+
+          rows = []
+          all_suspects = []
+          fail_chapters = []
+
+          for p in sorted(root.glob('CH*.md')):
+              m = re.match(r'CH(\d{3})_', p.name)
+              if not m:
+                  continue
+              n = int(m.group(1))
+              if not (1 <= n <= 40):
+                  continue
+              text = p.read_text(encoding='utf-8').replace('\r\n', '\n')
+              paras = [x.strip() for x in re.split(r'\n\s*\n', text) if x.strip() and not x.startswith('# ')]
+              prose = [x for x in paras if not speech_re.match(x) and not emphasis_re.match(x)]
+              one_sentence = [x for x in prose if sent_count(x) == 1]
+              short_prose = [x for x in prose if len(x) <= 20]
+
+              chain = max_chain = 0
+              suspects = []
+              for idx, x in enumerate(paras, 1):
+                  if speech_re.match(x) or emphasis_re.match(x):
+                      chain = 0
+                      continue
+                  if len(x) <= 20 and sent_count(x) == 1:
+                      chain += 1
+                      max_chain = max(max_chain, chain)
+                  else:
+                      chain = 0
+                  if pure_action_re.match(x):
+                      suspects.append(f'{idx}:{x}')
+
+              ratio = len(one_sentence) / len(prose) if prose else 0.0
+              action_ratio = len(suspects) / len(prose) if prose else 0.0
+              status = 'PASS'
+              if max_chain >= 5 or action_ratio >= 0.18:
+                  status = 'FAIL'
+                  fail_chapters.append(n)
+              elif max_chain >= 3 or action_ratio >= 0.10 or ratio >= 0.75:
+                  status = 'MINOR_RISK'
+
+              rows.append((n, len(paras), len(prose), len(one_sentence), len(short_prose), max_chain, ratio, action_ratio, status))
+              if suspects:
+                  all_suspects.append((n, suspects[:15]))
+
+          overall = 'PASS' if not fail_chapters else 'FAIL'
+          lines = [
+              '# PARAGRAPH_FRAGMENTATION_REVIEW CH001—CH040', '',
+              'patch_id: V2_2_PARAGRAPH_FRAGMENTATION_REAL_FAILURE_001',
+              'review_pass: V7_NON_DIALOGUE_SEMANTIC_AUDIT',
+              'reference_style: USER_APPROVED_CH001', '',
+              '说明：对白短段、关键重音段不计入碎片化比例；只统计非对话正文段、连续短正文段链和纯动作独立段。', '',
+              '| CH | all_para | prose_para | one_sentence_prose | short_prose | max_short_prose_chain | prose_single_ratio | pure_action_ratio | status |',
+              '|---|---:|---:|---:|---:|---:|---:|---:|---|'
+          ]
+          for row in rows:
+              n, total, prose, one, short, chain, ratio, aratio, status = row
+              lines.append(f'| {n:03d} | {total} | {prose} | {one} | {short} | {chain} | {ratio:.2%} | {aratio:.2%} | {status} |')
+
+          lines += ['', '## Pure-action paragraph suspects']
+          for n, suspects in all_suspects:
+              lines.append(f'### CH{n:03d}')
+              lines.extend(f'- {s}' for s in suspects)
+
+          lines += ['', '## Gate result', '',
+              f'paragraph_breathing_status: {overall}',
+              'single_sentence_paragraph_trend: NON_DIALOGUE_ONLY',
+              f'short_paragraph_chain_risk: {"SYSTEMIC" if fail_chapters else "NONE"}',
+              f'semantic_grouping_quality: {"NEEDS_REVISION" if fail_chapters else "PASS"}',
+              f'fail_chapters: {fail_chapters}',
+              f'upload_status: {"NOT_READY" if fail_chapters else "READY_AFTER_HARD_QA"}'
+          ]
+          audit.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+          print(f'overall={overall} fail_chapters={fail_chapters}')
+          PY
+      - name: Commit audit
+        run: |
+          git config user.name 'novel-workflow-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add 'novels/离婚当天我接手了他的烂尾楼/audits/PARAGRAPH_FRAGMENTATION_REVIEW_CH001_CH040.md'
+          if git diff --cached --quiet; then
+            echo 'No changes'
+          else
+            git commit -m 'Audit CH001-CH040 non-dialogue paragraph breathing'
+            git push origin HEAD:${{ github.head_ref }}
+          fi
