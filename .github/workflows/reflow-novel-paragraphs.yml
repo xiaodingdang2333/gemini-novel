@@ -1,0 +1,159 @@
+name: Reflow novel semantic paragraphs
+
+on:
+  pull_request:
+    paths:
+      - 'exports/TRIGGER_PARAGRAPH_REFLOW.txt'
+      - '.github/workflows/reflow-novel-paragraphs.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  reflow:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - name: Reflow CH002-CH040
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path('novels/离婚当天我接手了他的烂尾楼/formal')
+          files = sorted(root.glob('CH*.md'))
+
+          speech_re = re.compile(r'^[“【]')
+          heading_re = re.compile(r'^# ')
+          time_re = re.compile(r'^(上午|下午|晚上|中午|凌晨|第二天|当天|傍晚|早上|清晨|七点|八点|九点|十点|十一点|十二点|一点|两点|三点|四点|五点|六点)')
+          generic_action_re = re.compile(r'^(许知遥|陆沉舟|周衍|赵忠海|林语桐|姜梨|纪白|唐莹|韩正|魏承海|高磊|沈砚|严珩|陶志明|付建国|乔曼|周价|她|他|男人|女人|律师|助理).{0,18}(说|问|答|点头|摇头|抬头|低头|笑|皱眉|转头|回头|起身|坐下|走|看|拿|放|推|递|开口|提醒|解释|停|顿|沉默|没说话)[。！？]?$')
+          attribution_re = re.compile(r'^(许知遥|陆沉舟|周衍|赵忠海|林语桐|姜梨|纪白|唐莹|韩正|魏承海|高磊|沈砚|严珩|陶志明|付建国|乔曼|周价|她|他).{0,8}(说|问|答|提醒|解释|开口)[。！？]?$')
+
+          def sentence_count(s: str) -> int:
+              return max(1, len(re.findall(r'[。！？]', s)))
+
+          def is_dialogue(s: str) -> bool:
+              return bool(speech_re.match(s.strip()))
+
+          def is_emphasis(s: str) -> bool:
+              t = s.strip()
+              if len(t) <= 6 and not generic_action_re.match(t):
+                  return True
+              if len(t) <= 16 and re.match(r'^(不是|是|只有|第一次|最后|这不是|这就是|烂尾|开始|完成|到账|通过|待核|未知|事实|问题|结果|停。|走。|查。)', t):
+                  return True
+              return False
+
+          def join_text(a: str, b: str) -> str:
+              if not a:
+                  return b
+              # Chinese prose generally does not need an inserted space.
+              return a + b
+
+          def flush_group(out, group):
+              if not group:
+                  return
+              out.append(''.join(group))
+              group.clear()
+
+          changed = 0
+          for p in files:
+              m = re.match(r'CH(\d{3})_', p.name)
+              if not m:
+                  continue
+              n = int(m.group(1))
+              if n < 2 or n > 40:
+                  continue
+
+              raw = p.read_text(encoding='utf-8').replace('\r\n', '\n').strip()
+              paras = [x.strip() for x in re.split(r'\n\s*\n', raw) if x.strip()]
+              if not paras:
+                  continue
+
+              out = [paras[0]]
+              group = []
+              group_chars = 0
+              group_sents = 0
+
+              i = 1
+              while i < len(paras):
+                  cur = paras[i]
+                  nxt = paras[i+1] if i + 1 < len(paras) else ''
+
+                  # Attach a simple speech attribution to the preceding dialogue.
+                  if is_dialogue(cur) and nxt and attribution_re.match(nxt):
+                      flush_group(out, group)
+                      out.append(join_text(cur, nxt))
+                      i += 2
+                      group_chars = group_sents = 0
+                      continue
+
+                  if is_dialogue(cur):
+                      flush_group(out, group)
+                      out.append(cur)
+                      group_chars = group_sents = 0
+                      i += 1
+                      continue
+
+                  # Time/location markers naturally lead into the following narration.
+                  if time_re.match(cur) and len(cur) <= 18 and nxt and not is_dialogue(nxt):
+                      flush_group(out, group)
+                      merged = join_text(cur, nxt)
+                      # Pull one more ordinary narrative sentence when compact.
+                      if i + 2 < len(paras):
+                          nxt2 = paras[i+2]
+                          if not is_dialogue(nxt2) and not is_emphasis(nxt2) and len(merged) + len(nxt2) <= 125:
+                              merged = join_text(merged, nxt2)
+                              i += 1
+                      out.append(merged)
+                      i += 2
+                      group_chars = group_sents = 0
+                      continue
+
+                  # Keep genuine short emphasis, but not generic micro-actions.
+                  if is_emphasis(cur) and not generic_action_re.match(cur):
+                      flush_group(out, group)
+                      out.append(cur)
+                      group_chars = group_sents = 0
+                      i += 1
+                      continue
+
+                  cur_sents = sentence_count(cur)
+                  # Narrative semantic grouping: 2-4 sentences, usually <=150 chars.
+                  if group and (group_sents + cur_sents > 4 or group_chars + len(cur) > 150):
+                      flush_group(out, group)
+                      group_chars = group_sents = 0
+
+                  group.append(cur)
+                  group_chars += len(cur)
+                  group_sents += cur_sents
+
+                  # If a coherent group has reached 3 sentences, close before a new dialogue/emphasis.
+                  if group_sents >= 3 and (not nxt or is_dialogue(nxt) or (is_emphasis(nxt) and not generic_action_re.match(nxt))):
+                      flush_group(out, group)
+                      group_chars = group_sents = 0
+
+                  i += 1
+
+              flush_group(out, group)
+              new = '\n\n'.join(out).strip() + '\n'
+              if new != raw + '\n':
+                  p.write_text(new, encoding='utf-8')
+                  changed += 1
+
+          print(f'reflowed_files={changed}')
+          PY
+      - name: Commit paragraph reflow
+        run: |
+          git config user.name 'novel-workflow-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add 'novels/离婚当天我接手了他的烂尾楼/formal'
+          if git diff --cached --quiet; then
+            echo 'No changes'
+          else
+            git commit -m 'Reflow CH002-CH040 semantic paragraph breathing'
+            git push origin HEAD:${{ github.head_ref }}
+          fi
