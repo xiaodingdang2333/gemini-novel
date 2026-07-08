@@ -1,0 +1,38 @@
+{
+  "audit_id": "SOURCE-QUALITY-ERA-FEMALE-20260708",
+  "status": "PASS_WITH_SCOPED_EXCLUSIONS",
+  "samples": [
+    {
+      "title": "上交系统后，我挺着孕肚在七零搞科研",
+      "author": "妖二凌",
+      "source_ref": "repo:source-samples/inbox-large/上交系统后，我挺着孕肚在七零搞科研(妖二凌).txt",
+      "sha256": "6df7158113f32e6888bc270284e14443894a680de25a67487738e798d32892b4",
+      "identity_status": "CONFIRMED",
+      "encoding_status": "PASS_UTF8_SIG",
+      "chapter_signal": "232 headings; first 第001章; last sampled index 第231章",
+      "noise": [
+        "site metadata in opening",
+        "explicit erroneous/placeholder chapter marker: 第004章 发错了，跳过此章，抱歉"
+      ],
+      "contamination_status": "NO_CROSS_BOOK_CONTAMINATION_FOUND_IN_DISTRIBUTED_PACKET",
+      "allowed_use": "VERIFIED_WINDOWS_ONLY",
+      "teardown_role": "POSITIVE_WITH_LIMITS"
+    },
+    {
+      "title": "七零：科研大佬带飞签到锦鲤躺赢",
+      "author": "归嫣",
+      "source_ref": "repo:source-samples/inbox-large/七零：科研大佬带飞签到锦鲤躺赢(归嫣).txt",
+      "sha256": "f38141550142affca61a313f1cd7ab6eae882802a72d1b3d3429d15e5bf5431c",
+      "identity_status": "CONFIRMED",
+      "encoding_status": "PASS_UTF8_SIG",
+      "chapter_signal": "207 headings; first 第1章; last detected heading 第199章",
+      "noise": ["site metadata/page prompt noise"],
+      "contamination_status": "NO_CROSS_BOOK_CONTAMINATION_FOUND_IN_DISTRIBUTED_PACKET",
+      "allowed_use": "VERIFIED_WINDOWS_ONLY",
+      "teardown_role": "MIXED_POSITIVE_AND_NEGATIVE_CONTROL",
+      "semantic_exclusion": "Do not learn high-dimensional/reality-structure/sci-fi escalation as an era-research realism template."
+    }
+  ],
+  "gate_result": "MARKET_SAMPLE_TEARDOWN_ALLOWED",
+  "raw_text_merge": false
+}
