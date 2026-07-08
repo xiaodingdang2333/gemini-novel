@@ -28,12 +28,15 @@ jobs:
           files = sorted(root.glob('CH*.md'))
 
           speech_re = re.compile(r'^[“【]')
-          time_re = re.compile(r'^(上午|下午|晚上|中午|凌晨|第二天|当天|傍晚|早上|清晨|七点|八点|九点|十点|十一点|十二点|一点|两点|三点|四点|五点|六点)')
-          names = '许知遥|陆沉舟|周衍|赵忠海|林语桐|姜梨|纪白|唐莹|韩正|魏承海|高磊|沈砚|严珩|陶志明|付建国|乔曼|周价|她|他|男人|女人|律师|助理'
-          attribution_re = re.compile(rf'^({names}).{{0,8}}(说|问|答|提醒|解释|开口)[。！？]?$')
-          action_re = re.compile(rf'^({names}).{{0,24}}(说|问|答|点头|摇头|抬头|低头|笑|皱眉|转头|回头|起身|坐下|走|看|拿|放|推|递|开口|提醒|解释|停|顿|沉默|没说话|站|靠|翻|写|拍|收|抓|盯|听|进|出)[。！？]?$')
-          emphasis_re = re.compile(r'^(烂尾资产|这不是[^。！？]{1,18}|这就是[^。！？]{1,18}|选择|第一次[^。！？]{0,14}|最后[^。！？]{0,14}|只有[^。！？]{0,14}|不是[^，。！？]{1,12}，是[^。！？]{1,16}|问题|事实|未知|待核|开始|完成|到账|通过)[。！？]$')
-          noun_verb_chars = set('说问看拿放走来去做打写查找开关停坐站笑哭想知道觉得听给让把有是会能要在进出回发收拍翻推递改换等')
+          time_re = re.compile(r'^(上午|下午|晚上|中午|凌晨|第二天|当天|傍晚|早上|清晨|黎明|七点|八点|九点|十点|十一点|十二点|一点|两点|三点|四点|五点|六点)')
+          names = '许知遥|陆沉舟|周衍|赵忠海|林语桐|姜梨|纪白|唐莹|韩正|魏承海|高磊|沈砚|严珩|陶志明|付建国|乔曼|周价|她|他|男人|女人|律师|助理|项目组|众人|所有人'
+          attribution_re = re.compile(rf'^({names}).{{0,10}}(说|问|答|提醒|解释|开口|回)[。！？]?$')
+          emphasis_re = re.compile(r'^(烂尾资产|选择|这不是一个冲动的玩具|这不是[^。！？]{1,18}|这就是[^。！？]{1,18}|第一次[^。！？]{0,16}|只有[^。！？]{0,16}|不是[^，。！？]{1,14}，是[^。！？]{1,18}|安全优先|待核|开始|完成|到账|通过)[。！？]$')
+          label_re = re.compile(r'^(到账金额|付款方|摘要|项目|状态|原因|时间|地点|结论|结果|责任人|复核|用途|金额|日期|收款方|发件人|收件人|借阅人|归还栏)[。]$')
+          list_intro_re = re.compile(r'([一二三四五六七八九十百]+)(样东西|个节点|个模块|类|件事|条|项|组|个名字|个人名|个方案|个条件|问|层|份资料|批)$')
+          list_item_verb_re = re.compile(r'(是|有|看|说|问|做|开始|完成|发现|进入|收到|出现|需要|已经|可以|不能|没有|仍然|仍|让|把|给|去|来|走|拿|放|写|查|找|改|停|开|关|回|发|收|拍|翻|推|递|想|觉得|知道|认为|要求|同意|拒绝|负责|判断|确认|核验|处理|留下|站|坐|笑|皱|盯|听|等)')
+          context_fragment_re = re.compile(r'^(第一遍|第二遍|第三遍|第一轮|第二轮|第三轮|最后一版|第一版|第二版|第三版|第一天|第二天|第三天|第[一二三四五六七八九十百0-9]+阶段|第[一二三四五六七八九十百0-9]+项)[。]$')
+          count_item_re = re.compile(r'^.+[一二三四五六七八九十百千万0-9]+起[。]$')
 
           def sentence_count(s: str) -> int:
               return max(1, len(re.findall(r'[。！？]', s)))
@@ -44,50 +47,70 @@ jobs:
           def is_emphasis(s: str) -> bool:
               return bool(emphasis_re.match(s.strip()))
 
-          def is_noun_fragment(s: str) -> bool:
+          def is_list_item(s: str) -> bool:
               t = s.strip()
-              if not t.endswith('。'):
+              if not t.endswith('。') or is_dialogue(t) or time_re.match(t):
                   return False
               core = t[:-1]
-              if not (2 <= len(core) <= 22):
+              if not (1 <= len(core) <= 32):
                   return False
               if re.search(r'[“”【】？！：；，]', core):
                   return False
               if re.match(rf'^({names})', core):
                   return False
-              return not any(ch in noun_verb_chars for ch in core)
+              return not bool(list_item_verb_re.search(core))
 
-          def normalize_fragment_run(text: str) -> str:
-              # Collapse adjacent noun-phrase sentence fragments inside one paragraph into a natural list.
-              parts = re.findall(r'[^。！？]+[。！？]', text)
-              if len(parts) < 2 or ''.join(parts) != text:
-                  return text
-              out = []
-              i = 0
-              while i < len(parts):
-                  if is_noun_fragment(parts[i]):
-                      run = [parts[i][:-1]]
-                      j = i + 1
-                      while j < len(parts) and is_noun_fragment(parts[j]):
-                          run.append(parts[j][:-1])
-                          j += 1
-                      if len(run) >= 2:
-                          out.append('、'.join(run) + '。')
-                          i = j
-                          continue
-                  # Two ultra-short adjective/state fragments should not occupy separate sentence beats.
-                  if i + 1 < len(parts) and len(parts[i]) <= 5 and len(parts[i+1]) <= 5 and not re.search(r'[“”【】？！]', parts[i] + parts[i+1]):
-                      out.append(parts[i][:-1] + '，' + parts[i+1])
+          def preprocess(paras):
+              out = [paras[0]]
+              i = 1
+              while i < len(paras):
+                  cur = paras[i]
+                  nxt = paras[i + 1] if i + 1 < len(paras) else ''
+
+                  # Structured label + value: “付款方。” “某公司。” -> “付款方：某公司。”
+                  if label_re.match(cur) and nxt and not is_dialogue(nxt):
+                      out.append(cur[:-1] + '：' + nxt)
                       i += 2
                       continue
-                  out.append(parts[i])
+
+                  # Explicit list introduction followed by noun-like fragments.
+                  intro_core = cur[:-1] if cur.endswith('。') else cur
+                  if cur.endswith('。') and list_intro_re.search(intro_core):
+                      items = []
+                      j = i + 1
+                      while j < len(paras) and len(items) < 12 and is_list_item(paras[j]):
+                          items.append(paras[j][:-1])
+                          j += 1
+                      if len(items) >= 2:
+                          out.append(intro_core + '：' + '、'.join(items) + '。')
+                          i = j
+                          continue
+
+                  # “四十七起诉讼里。” + category counts -> one natural count sentence.
+                  if cur.endswith('里。'):
+                      items = []
+                      j = i + 1
+                      while j < len(paras) and len(items) < 12 and count_item_re.match(paras[j]):
+                          items.append(paras[j][:-1])
+                          j += 1
+                      if len(items) >= 2:
+                          out.append(cur[:-1] + '，' + '，'.join(items) + '。')
+                          i = j
+                          continue
+
+                  # Short contextual fragment naturally leads into the next narration.
+                  if (context_fragment_re.match(cur) or (time_re.match(cur) and len(cur) <= 16)) and nxt and not is_dialogue(nxt):
+                      out.append(cur[:-1] + '，' + nxt)
+                      i += 2
+                      continue
+
+                  out.append(cur)
                   i += 1
-              return ''.join(out)
+              return out
 
           def flush(out, group):
               if group:
-                  text = ''.join(group)
-                  out.append(normalize_fragment_run(text))
+                  out.append(''.join(group))
                   group.clear()
 
           changed = 0
@@ -103,6 +126,7 @@ jobs:
               paras = [x.strip() for x in re.split(r'\n\s*\n', raw) if x.strip()]
               if not paras:
                   continue
+              paras = preprocess(paras)
 
               out = [paras[0]]
               group = []
@@ -112,7 +136,7 @@ jobs:
 
               while i < len(paras):
                   cur = paras[i]
-                  nxt = paras[i+1] if i + 1 < len(paras) else ''
+                  nxt = paras[i + 1] if i + 1 < len(paras) else ''
 
                   if is_dialogue(cur) and nxt and attribution_re.match(nxt):
                       flush(out, group)
@@ -136,18 +160,12 @@ jobs:
                       continue
 
                   cur_sents = sentence_count(cur)
-
-                  # A time marker starts a fresh narrative paragraph and is grouped with its immediate scene narration.
-                  if time_re.match(cur) and len(cur) <= 22:
+                  starts_new_scene = bool(time_re.match(cur) and len(cur) <= 40)
+                  if starts_new_scene:
                       flush(out, group)
-                      group = [cur]
-                      group_chars = len(cur)
-                      group_sents = cur_sents
-                      i += 1
-                      continue
+                      group_chars = group_sents = 0
 
-                  # Keep ordinary narration in 2-4 sentence semantic groups. Generic micro-actions are never isolated by rule.
-                  if group and (group_sents + cur_sents > 4 or group_chars + len(cur) > 145):
+                  if group and (group_sents + cur_sents > 4 or group_chars + len(cur) > 150):
                       flush(out, group)
                       group_chars = group_sents = 0
 
@@ -155,8 +173,7 @@ jobs:
                   group_chars += len(cur)
                   group_sents += cur_sents
 
-                  # Close a coherent paragraph before dialogue, time change, or genuine emphasis.
-                  if group_sents >= 2 and (not nxt or is_dialogue(nxt) or is_emphasis(nxt) or (time_re.match(nxt) and len(nxt) <= 22)):
+                  if group_sents >= 2 and (not nxt or is_dialogue(nxt) or is_emphasis(nxt) or (time_re.match(nxt) and len(nxt) <= 40)):
                       flush(out, group)
                       group_chars = group_sents = 0
                   elif group_sents >= 4:
@@ -181,6 +198,6 @@ jobs:
           if git diff --cached --quiet; then
             echo 'No changes'
           else
-            git commit -m 'Reflow CH002-CH040 semantic paragraph breathing v2'
+            git commit -m 'Reflow CH002-CH040 semantic paragraph breathing v3'
             git push origin HEAD:${{ github.head_ref }}
           fi
