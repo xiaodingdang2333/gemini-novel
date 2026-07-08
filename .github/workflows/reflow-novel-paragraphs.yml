@@ -32,13 +32,13 @@ jobs:
           names = '许知遥|陆沉舟|周衍|赵忠海|林语桐|姜梨|纪白|唐莹|韩正|魏承海|高磊|沈砚|严珩|陶志明|付建国|乔曼|周价|她|他|男人|女人|律师|助理|项目组|众人|所有人'
           attribution_re = re.compile(rf'^({names}).{{0,10}}(说|问|答|提醒|解释|开口|回)[。！？]?$')
           emphasis_re = re.compile(r'^(烂尾资产|选择|这不是一个冲动的玩具|这不是[^。！？]{1,18}|这就是[^。！？]{1,18}|第一次[^。！？]{0,16}|只有[^。！？]{0,16}|不是[^，。！？]{1,14}，是[^。！？]{1,18}|安全优先|待核|开始|完成|到账|通过)[。！？]$')
-          label_re = re.compile(r'^(到账金额|付款方|摘要|项目|状态|原因|时间|地点|结论|结果|责任人|复核|用途|金额|日期|收款方|发件人|收件人|借阅人|归还栏|交割联系人)[。]$')
-          list_intro_re = re.compile(r'(?:([一二三四五六七八九十百]+)(样东西|个节点|个模块|类|件事|条|项|组|个名字|个人名|个方案|个条件|问|层|份资料|批)|逐项对|逐项核对)$')
-          list_item_verb_re = re.compile(r'(已经|正在|可以|不能|没有|需要|开始|完成|发现|进入|收到|出现|负责|确认|核验|处理|同意|拒绝|认为|觉得|知道|要求|留下|站着|坐着|笑了|皱眉|盯着|听见|等待|继续|决定|联系|安排|打开|关闭|拿起|放下|走进|走出|回到|发来|收到|拍下|翻开|推开|递给)')
+          embedded_label_re = re.compile(r'(交割联系人|到账金额|付款方|摘要|收款方|发件人|收件人|借阅人|归还栏|用途|结论|结果|状态)[。]$')
+          list_intro_re = re.compile(r'(?:([一二三四五六七八九十百]+)(样东西|个节点|个模块|类|件事|条|项|组|个名字|个人名|个方案|个条件|问|层|份资料|批|句话)|逐项对|逐项核对)$')
+          list_item_stop_prefixes = ('每', '全部', '所有', '谁', '哪里', '怎么', '为什么', '什么时候', '如果', '因为', '所以', '然后', '现在', '以后', '后来', '其中')
+          list_item_verb_re = re.compile(r'(已经|正在|可以|不能|没有|需要|开始|完成|发现|进入|收到|出现|负责|确认|核验|处理|同意|拒绝|认为|觉得|知道|要求|留下|站着|坐着|笑了|皱眉|盯着|听见|等待|继续|决定|联系|安排|打开|关闭|拿起|放下|走进|走出|回到|发来|拍下|翻开|推开|递给|只有|都是|都在|就在|还在|不在|属于|形成|意味着|代表)')
           context_fragment_re = re.compile(r'^(第一遍|第二遍|第三遍|第一轮|第二轮|第三轮|最后一版|第一版|第二版|第三版|第一天|第二天|第三天|第[一二三四五六七八九十百0-9]+阶段|第[一二三四五六七八九十百0-9]+项)[。]$')
           count_item_re = re.compile(r'^.+[一二三四五六七八九十百千万0-9]+起[。]$')
           colon_fragments = {'提出', '逐项对', '逐项核对', '核心一句', '第一项', '第二项', '第三项', '最后一项'}
-          question_words = ('哪里', '什么', '怎么', '为什么', '谁', '多少', '多久', '是否', '能否', '会不会', '有没有', '哪')
 
           def sentence_count(s: str) -> int:
               return max(1, len(re.findall(r'[。！？]', s)))
@@ -56,6 +56,8 @@ jobs:
               core = t[:-1]
               if not (1 <= len(core) <= 32):
                   return False
+              if core.startswith(list_item_stop_prefixes) or core.endswith(('里', '时', '后', '前')):
+                  return False
               if re.search(r'[“”【】？！：；，]', core):
                   return False
               if re.match(rf'^({names})', core):
@@ -68,10 +70,36 @@ jobs:
               while i < len(paras):
                   cur = paras[i]
                   nxt = paras[i + 1] if i + 1 < len(paras) else ''
+                  nxt2 = paras[i + 2] if i + 2 < len(paras) else ''
 
-                  if label_re.match(cur) and nxt and not is_dialogue(nxt):
+                  # Embedded labels such as “发来交割联系人。” + “林语桐。”
+                  if cur.endswith('。') and embedded_label_re.search(cur) and nxt and is_list_item(nxt):
                       out.append(cur[:-1] + '：' + nxt)
                       i += 2
+                      continue
+
+                  # “不是A。不是B。是C。” is one contrast sentence.
+                  if cur.startswith('不是') and nxt.startswith('不是') and nxt2.startswith('是') and not any(is_dialogue(x) for x in (cur, nxt, nxt2)):
+                      out.append(cur[:-1] + '，也' + nxt[:-1] + '，' + nxt2)
+                      i += 3
+                      continue
+
+                  # Consecutive negative descriptions belong to one information group.
+                  if cur.startswith(('没有', '也没有')):
+                      run = [cur[:-1]]
+                      j = i + 1
+                      while j < len(paras) and paras[j].startswith(('没有', '也没有')) and paras[j].endswith('。'):
+                          run.append(paras[j][:-1])
+                          j += 1
+                      if len(run) >= 2:
+                          out.append('，'.join(run) + '。')
+                          i = j
+                          continue
+
+                  # “提出。” + “……以后。” + following proposal sentence.
+                  if cur == '提出。' and nxt.endswith(('以后。', '之后。', '后。')) and nxt2 and not is_dialogue(nxt2):
+                      out.append('提出：' + nxt[:-1] + '，' + nxt2)
+                      i += 3
                       continue
 
                   intro_core = cur[:-1] if cur.endswith('。') else cur
@@ -97,7 +125,13 @@ jobs:
                           i = j
                           continue
 
-                  if (context_fragment_re.match(cur) or (time_re.match(cur) and len(cur) <= 16)) and nxt and not is_dialogue(nxt):
+                  if cur[:-1] in colon_fragments and cur.endswith('。') and nxt and not is_dialogue(nxt):
+                      out.append(cur[:-1] + '：' + nxt)
+                      i += 2
+                      continue
+
+                  # Time/context fragments lead into the following narration; no general comma-splicing elsewhere.
+                  if (context_fragment_re.match(cur) or (time_re.match(cur) and len(cur) <= 16) or (cur.endswith(('后。', '以后。', '之后。')) and len(cur) <= 20)) and nxt and not is_dialogue(nxt):
                       out.append(cur[:-1] + '，' + nxt)
                       i += 2
                       continue
@@ -106,76 +140,9 @@ jobs:
                   i += 1
               return out
 
-          def smooth_plain(text: str) -> str:
-              if '“' in text or '”' in text or '【' in text or '】' in text:
-                  return text
-
-              text = re.sub(r'不是([^。！？]{1,24})。不是([^。！？]{1,24})。是([^。！？]{1,36})。', r'不是\1，也不是\2，是\3。', text)
-              parts = re.findall(r'([^。！？]+)([。！？])', text)
-              if not parts or ''.join(a + b for a, b in parts) != text:
-                  return text
-
-              result = []
-              i = 0
-              while i < len(parts):
-                  core, punct = parts[i]
-
-                  if core in colon_fragments and punct == '。' and i + 1 < len(parts):
-                      nxt_core, nxt_punct = parts[i + 1]
-                      result.append(core + '：' + nxt_core + nxt_punct)
-                      i += 2
-                      continue
-
-                  if (len(core) <= 20 and re.search(r'(以后|之前|之后|当天|当晚|当天下午|当天上午|第[一二三四五六七八九十百0-9]+天|上午[一二三四五六七八九十百0-9]*点|下午[一二三四五六七八九十百0-9]*点|晚上[一二三四五六七八九十百0-9]*点)$', core)) and punct == '。' and i + 1 < len(parts):
-                      nxt_core, nxt_punct = parts[i + 1]
-                      result.append(core + '，' + nxt_core + nxt_punct)
-                      i += 2
-                      continue
-
-                  if core.startswith(('没有', '也没有')) and punct == '。':
-                      run = [core]
-                      j = i + 1
-                      while j < len(parts) and parts[j][1] == '。' and parts[j][0].startswith(('没有', '也没有')):
-                          run.append(parts[j][0])
-                          j += 1
-                      if len(run) >= 2:
-                          result.append('，'.join(run) + '。')
-                          i = j
-                          continue
-
-                  if punct == '。' and any(w in core for w in question_words) and len(core) <= 16:
-                      run = [core]
-                      j = i + 1
-                      while j < len(parts) and parts[j][1] == '。' and len(parts[j][0]) <= 16 and any(w in parts[j][0] for w in question_words):
-                          run.append(parts[j][0])
-                          j += 1
-                      if len(run) >= 3:
-                          result.append('，'.join(run) + '。')
-                          i = j
-                          continue
-
-                  if punct == '。' and len(core) <= 12 and not is_emphasis(core + '。') and not core.startswith(('没有', '也没有', '不是')):
-                      run = [core]
-                      j = i + 1
-                      while j < len(parts):
-                          c2, p2 = parts[j]
-                          if p2 != '。' or len(c2) > 12 or is_emphasis(c2 + '。') or c2.startswith(('没有', '也没有', '不是')) or any(w in c2 for w in question_words):
-                              break
-                          run.append(c2)
-                          j += 1
-                      if len(run) >= 3:
-                          result.append('，'.join(run) + '。')
-                          i = j
-                          continue
-
-                  result.append(core + punct)
-                  i += 1
-
-              return ''.join(result)
-
           def flush(out, group):
               if group:
-                  out.append(smooth_plain(''.join(group)))
+                  out.append(''.join(group))
                   group.clear()
 
           changed = 0
@@ -263,6 +230,6 @@ jobs:
           if git diff --cached --quiet; then
             echo 'No changes'
           else
-            git commit -m 'Reflow CH002-CH040 semantic paragraph breathing v4'
+            git commit -m 'Reflow CH002-CH040 semantic paragraph breathing v5'
             git push origin HEAD:${{ github.head_ref }}
           fi
