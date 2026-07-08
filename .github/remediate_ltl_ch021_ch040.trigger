@@ -1,0 +1,4 @@
+patch=LTL_V22_TARGETED_REMEDIATION_CH021_CH040_20260709
+requested_at=2026-07-09
+scope=CH021-CH040
+require_below_hard_min_empty=true
