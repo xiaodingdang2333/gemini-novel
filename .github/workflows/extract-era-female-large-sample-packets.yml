@@ -1,0 +1,36 @@
+name: Extract era-female large sample packets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'source-samples/inbox-large/上交系统后，我挺着孕肚在七零搞科研(妖二凌).txt'
+      - 'source-samples/inbox-large/七零：科研大佬带飞签到锦鲤躺赢(归嫣).txt'
+      - 'scripts/extract_large_sample_packets.py'
+      - '.github/workflows/extract-era-female-large-sample-packets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Extract auditable packets
+        run: python3 scripts/extract_large_sample_packets.py
+      - name: Commit generated packets
+        run: |
+          git config user.name 'novel-workflow-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add market-kb/staging/ERA-FEMALE-20260708
+          if git diff --cached --quiet; then
+            echo 'No packet changes'
+          else
+            git commit -m 'Extract era female large sample audit packets'
+            git push origin HEAD:main
+          fi
