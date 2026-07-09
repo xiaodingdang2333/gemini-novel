@@ -9,7 +9,7 @@
     ],
     "target_window": [
       1,
-      34
+      35
     ]
   },
   "check_method": "current git blobs; blank-line paragraphs; quote/message dialogue chars; dialogue-only/dialogue-led; short20/short40; one-sentence; pure-dialogue and sawtooth runs",
@@ -1152,21 +1152,56 @@
         "REFERENCE_DRIFT:short20_ratio",
         "REFERENCE_DRIFT:max_sawtooth_run"
       ]
+    },
+    {
+      "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH035_旧护石下没有BM3.md",
+      "blob_sha": "f390853ef01b6db52f88d6279c57b1134288626a",
+      "total_body_chars": 1938,
+      "total_paragraphs": 141,
+      "single_sentence_paragraph_count": 107,
+      "single_sentence_paragraph_ratio": 0.7589,
+      "short_paragraph_le20_count": 117,
+      "short_paragraph_le20_ratio": 0.8298,
+      "short_paragraph_le40_count": 137,
+      "short_paragraph_le40_ratio": 0.9716,
+      "dialogue_only_paragraph_count": 30,
+      "dialogue_only_paragraph_ratio": 0.2128,
+      "dialogue_led_paragraph_count": 32,
+      "dialogue_led_paragraph_ratio": 0.227,
+      "dialogue_character_ratio": 0.1522,
+      "non_dialogue_narrative_character_ratio": 0.8478,
+      "max_dialogue_only_run": 8,
+      "max_short_paragraph_le20_run": 17,
+      "max_short_paragraph_le40_run": 93,
+      "max_sawtooth_run": 93,
+      "chapter": "CH035",
+      "result": "FAIL",
+      "absolute_failures": [
+        "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_short40_run>=24",
+        "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_sawtooth_run>=20"
+      ],
+      "reference_band_review_hits": [
+        "REFERENCE_DRIFT:short20_ratio",
+        "REFERENCE_DRIFT:max_dialogue_only_run",
+        "REFERENCE_DRIFT:max_sawtooth_run"
+      ]
     }
   ],
   "core_metrics": {
-    "target_chapter_count": 34,
+    "target_chapter_count": 35,
     "absolute_failures": [
       "CH031",
       "CH032",
       "CH033",
-      "CH034"
+      "CH034",
+      "CH035"
     ],
     "mandatory_body_review_chapters": [
       "CH031",
       "CH032",
       "CH033",
-      "CH034"
+      "CH034",
+      "CH035"
     ],
     "missing_metric_chapters": [],
     "reference_band": {
@@ -1180,7 +1215,8 @@
     "novels/六零边疆：我把荒漠修成粮仓/formal/CH031_纸不能再翻第二次.md",
     "novels/六零边疆：我把荒漠修成粮仓/formal/CH032_往北四里线进了七连.md",
     "novels/六零边疆：我把荒漠修成粮仓/formal/CH033_水口的工不是白出的.md",
-    "novels/六零边疆：我把荒漠修成粮仓/formal/CH034_第三块苗先黄了.md"
+    "novels/六零边疆：我把荒漠修成粮仓/formal/CH034_第三块苗先黄了.md",
+    "novels/六零边疆：我把荒漠修成粮仓/formal/CH035_旧护石下没有BM3.md"
   ],
   "stale_blob_chapters": [],
   "post_fix_recalculation": "REQUIRED",
