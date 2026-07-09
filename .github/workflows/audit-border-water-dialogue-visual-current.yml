@@ -26,4 +26,10 @@ jobs:
           git config user.name 'novel-workflow-bot'
           git config user.email 'actions@users.noreply.github.com'
           git add 'novels/六零边疆：我把荒漠修成粮仓/audits/P0_DIALOGUE_VISUAL_HARD_GATE_CURRENT_BLOBS.json'
-          if git diff --cached --quiet; then echo 'No manifest changes'; else git commit -m 'Record border water current-blob dialogue visual P0'; git push origin HEAD:main; fi
+          if git diff --cached --quiet; then
+            echo 'No manifest changes'
+          else
+            git commit -m 'Record border water current-blob dialogue visual P0'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
