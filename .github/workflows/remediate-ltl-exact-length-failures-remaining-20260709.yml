@@ -1,0 +1,46 @@
+name: Remediate remaining LTL exact length failures 20260709
+
+on:
+  push:
+    paths:
+      - '.github/remediate_ltl_exact_length_failures_remaining_20260709.trigger'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  remediate-recount:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Apply remaining four targeted remediations
+        run: python3 scripts/remediate_ltl_exact_length_failures_remaining_20260709.py
+
+      - name: Exact recount current blobs
+        id: recount
+        continue-on-error: true
+        run: python3 scripts/recount_ltl_ch011_ch040_current_blobs.py
+
+      - name: Commit fixes and recount evidence
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add novels/离婚当天我接手了他的烂尾楼/formal \
+                  novels/离婚当天我接手了他的烂尾楼/audits/CH011_CH040_EXACT_LENGTH_RECOUNT_CURRENT_BLOBS_20260709.json \
+                  novels/离婚当天我接手了他的烂尾楼/audits/CH011_CH040_EXACT_LENGTH_RECOUNT_CURRENT_BLOBS_20260709.md
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Complete remaining LTL exact length remediation and recount"
+            git push
+          fi
+
+      - name: Enforce hard minimum
+        if: steps.recount.outcome == 'failure'
+        run: exit 1
