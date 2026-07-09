@@ -1,0 +1,94 @@
+# Server Worker Runbook
+
+This runbook describes the server scripts that consume the Git handoff contract.
+
+## Scripts
+
+Server-side scripts live in `/home/admin/ai/scripts/`:
+
+- `novel-git-poller.py`: read-only queue and upload candidate scanner.
+- `novel-git-sample-worker.py`: processes `sample-requests/pending/*.json`.
+- `novel-git-upload-worker.py`: uploads projects marked `ready_for_draft_upload`.
+
+The scripts do not use the deprecated custom GPT Action service.
+
+## Dry Run
+
+```bash
+python3 /home/admin/ai/scripts/novel-git-poller.py \
+  --repo /home/admin/chatgpt-novel-production-system --json
+
+python3 /home/admin/ai/scripts/novel-git-sample-worker.py \
+  --repo /home/admin/chatgpt-novel-production-system --json
+
+python3 /home/admin/ai/scripts/novel-git-upload-worker.py \
+  --repo /home/admin/chatgpt-novel-production-system --json
+```
+
+Dry run is read-only.
+
+## Execute Mode
+
+Sample requests:
+
+```bash
+python3 /home/admin/ai/scripts/novel-git-sample-worker.py \
+  --repo /home/admin/chatgpt-novel-production-system \
+  --execute --git-commit --git-push --limit 3 --json
+```
+
+Upload-ready projects:
+
+```bash
+python3 /home/admin/ai/scripts/novel-git-upload-worker.py \
+  --repo /home/admin/chatgpt-novel-production-system \
+  --execute --git-commit --git-push --limit 1 --json
+```
+
+## Legal Gate
+
+Sample automation runs only when the request or book declares:
+
+- `automation_allowed: true`
+- `legal_access_basis` is one of:
+  - `public_domain`
+  - `open_license`
+  - `official_download`
+  - `user_authorized_material`
+  - `automation_allowed`
+
+Otherwise the worker marks the material as `manual_required`.
+
+## Git Safety
+
+Workers commit only files they generate or update. They do not force-push.
+
+If `origin/main` advances before push, the worker records
+`remote_changed_not_pushed`; a later safe rebase or manual retry is required.
+
+## Fanqie Upload Safety
+
+Upload worker only processes projects whose `00_PROJECT.json` declares:
+
+- `auto_upload_to_drafts: true`
+- `upload_status: ready_for_draft_upload`
+- `fanqie_account`
+- `expected_author_name`
+- `fanqie_book_id`
+- `ai_use`
+- `ready_evidence.qa_passed: true`
+- `ready_evidence.current_blob_validated: true`
+
+It exports web project chapters from `formal/CHxxx_*.md` to a temporary
+uploader-compatible directory under:
+
+`/home/admin/ai/output/novel-git-upload/`
+
+Then it calls the existing Fanqie uploader:
+
+1. `scan`
+2. `drafts`
+3. `verify`
+
+It uploads drafts only. It does not publish.
+

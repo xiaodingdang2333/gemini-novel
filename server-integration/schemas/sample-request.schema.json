@@ -33,6 +33,18 @@
     "analysis_engine": { "enum": ["web_chatgpt", "server_scripts", "server_codex"] },
     "allow_codex": { "type": "boolean" },
     "codex_scope": { "enum": ["none", "packet_deep_teardown"] },
+    "legal_access_basis": {
+      "enum": [
+        "public_domain",
+        "open_license",
+        "official_download",
+        "user_authorized_material",
+        "automation_allowed",
+        "manual_review_required",
+        "unknown"
+      ]
+    },
+    "automation_allowed": { "type": "boolean" },
     "books": {
       "type": "array",
       "minItems": 1,
@@ -45,6 +57,18 @@
           "author": { "type": "string", "minLength": 1 },
           "channel": { "type": "string", "minLength": 1 },
           "identity_confidence": { "enum": ["exact", "high", "medium", "low", "unknown"] },
+          "legal_access_basis": {
+            "enum": [
+              "public_domain",
+              "open_license",
+              "official_download",
+              "user_authorized_material",
+              "automation_allowed",
+              "manual_review_required",
+              "unknown"
+            ]
+          },
+          "automation_allowed": { "type": "boolean" },
           "source_hint": { "type": "string" },
           "notes": { "type": "string" }
         }
@@ -52,4 +76,3 @@
     }
   }
 }
-

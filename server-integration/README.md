@@ -24,6 +24,10 @@ Web sessions add one JSON file per sample request under:
 Every requested book must include both title and author. If a book cannot be
 legally and automatically acquired, the server must mark it as manual material.
 
+The request must also declare a legal acquisition basis. Server automation only
+runs when the request or book declares an allowed basis and
+`automation_allowed: true`.
+
 ### Sample Results
 
 Server workers write results under:
@@ -56,6 +60,10 @@ Polling should fetch remote changes, inspect JSON files, and skip work already
 claimed by another worker. High-frequency polling must not perform expensive
 network downloads or uploads unless a new request is detected.
 
+Operational commands are documented in:
+
+`server-integration/SERVER_WORKER_RUNBOOK.md`
+
 ## Cost Policy
 
 The default server sample pipeline is script-only:
@@ -83,4 +91,3 @@ Server workers must not:
 - overwrite web session branches
 - upload to Fanqie without account and work identity verification
 - treat filename similarity as book identity
-

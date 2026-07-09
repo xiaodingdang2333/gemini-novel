@@ -25,6 +25,15 @@ AI_USE = {"yes", "no"}
 SAMPLE_STATUS = {"pending", "claimed", "running", "completed", "failed", "manual_material_required"}
 PRIORITIES = {"low", "normal", "high", "urgent"}
 IDENTITY = {"exact", "high", "medium", "low", "unknown"}
+LEGAL_ACCESS = {
+    "public_domain",
+    "open_license",
+    "official_download",
+    "user_authorized_material",
+    "automation_allowed",
+    "manual_review_required",
+    "unknown",
+}
 RESULT_STATUS = {"running", "completed", "failed", "manual_material_required", "partially_completed"}
 UPLOAD_STATUS = {
     "not_ready",
@@ -96,12 +105,25 @@ def validate_sample_request(path: Path, errors: list[str]) -> None:
                     errors.append(f"{path}: books[{index}].{field} must be a non-empty string")
             if book.get("identity_confidence") not in IDENTITY:
                 errors.append(f"{path}: books[{index}].identity_confidence is invalid")
+            if "legal_access_basis" in book and book.get("legal_access_basis") not in LEGAL_ACCESS:
+                errors.append(f"{path}: books[{index}].legal_access_basis is invalid")
+            if book.get("automation_allowed") is True:
+                basis = book.get("legal_access_basis", data.get("legal_access_basis"))
+                if basis in {None, "unknown", "manual_review_required"}:
+                    errors.append(f"{path}: books[{index}] automation_allowed=true requires an allowed legal_access_basis")
 
     if data.get("analysis_engine") == "server_codex":
         if data.get("allow_codex") is not True:
             errors.append(f"{path}: server_codex requires allow_codex=true")
         if data.get("codex_scope") != "packet_deep_teardown":
             errors.append(f"{path}: server_codex requires codex_scope=packet_deep_teardown")
+
+    if "legal_access_basis" in data and data.get("legal_access_basis") not in LEGAL_ACCESS:
+        errors.append(f"{path}: invalid legal_access_basis {data.get('legal_access_basis')!r}")
+    if data.get("automation_allowed") is True:
+        basis = data.get("legal_access_basis")
+        if basis in {None, "unknown", "manual_review_required"}:
+            errors.append(f"{path}: automation_allowed=true requires an allowed legal_access_basis")
 
 
 def validate_sample_status(path: Path, errors: list[str]) -> None:
@@ -199,4 +221,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-

@@ -21,6 +21,16 @@
     "packet_dir": { "type": "string" },
     "teardown_dir": { "type": "string" },
     "commit_hash": { "type": "string" },
+    "dry_run": { "type": "boolean" },
+    "server_codex_deep_teardown": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "requested": { "type": "boolean" },
+        "status": { "type": "string" },
+        "scope": { "type": "string" }
+      }
+    },
     "books": {
       "type": "array",
       "items": {
@@ -57,4 +67,3 @@
     }
   }
 }
-
