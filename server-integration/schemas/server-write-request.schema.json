@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Server Write Request",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "request_id",
+    "status",
+    "created_at",
+    "requested_by",
+    "project_path",
+    "target_mode",
+    "chapter_count",
+    "quality_profile",
+    "allow_server_codex"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "request_id": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "claimed", "running", "completed", "failed"]
+    },
+    "created_at": { "type": "string", "minLength": 1 },
+    "updated_at": { "type": "string" },
+    "requested_by": { "type": "string", "minLength": 1 },
+    "project_path": { "type": "string", "minLength": 1 },
+    "target_mode": { "const": "continue_formal" },
+    "start_after_chapter": { "type": "integer", "minimum": 0 },
+    "chapter_count": { "type": "integer", "minimum": 1, "maximum": 4 },
+    "quality_profile": { "const": "v2.2-LTS-strong" },
+    "allow_server_codex": { "const": true },
+    "auto_upload_to_drafts_after_write": { "type": "boolean" },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}

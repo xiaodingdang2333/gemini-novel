@@ -11,6 +11,8 @@ server Codex exchange work through committed repository files.
 - Web ChatGPT is the default writing engine.
 - Server scripts watch this repository for machine-readable work requests.
 - Server Codex may do deep teardown only when a request explicitly allows it.
+- Server Codex may write chapters only when a server write request explicitly
+  allows it.
 - Fanqie draft upload is performed by the server after a project is marked ready.
 
 ## Queues
@@ -49,11 +51,23 @@ Required upload fields are documented in:
 
 `server-integration/schemas/project-upload-fields.schema.json`
 
+### Server Write Requests
+
+Web sessions may ask the server to continue a project by adding one JSON file
+under:
+
+`server-write-requests/pending/<request_id>.json`
+
+The request must point to an existing project path, request 1 to 4 chapters, and
+declare `allow_server_codex: true`. This path consumes server Codex quota and is
+reserved for explicit server-side handoff tests or production overflow.
+
 ## Polling
 
 Recommended server polling interval:
 
 - sample queue: every 5 minutes
+- server write queue: every 2 minutes
 - upload-ready scan: every 1 minute
 
 Polling should fetch remote changes, inspect JSON files, and skip work already
@@ -81,6 +95,12 @@ Deep teardown with Codex is optional and must be explicitly requested with:
 - `analysis_engine`: `server_codex`
 - `allow_codex`: `true`
 - `codex_scope`: `packet_deep_teardown`
+
+Server-side writing is optional and must be explicitly requested with:
+
+- `allow_server_codex`: `true`
+- `target_mode`: `continue_formal`
+- `quality_profile`: `v2.2-LTS-strong`
 
 ## Safety
 

@@ -44,6 +44,7 @@ UPLOAD_STATUS = {
     "uploaded_to_drafts",
     "upload_failed",
 }
+WRITE_STATUS = {"pending", "claimed", "running", "completed", "failed"}
 
 
 def load_json(path: Path) -> tuple[Any | None, str | None]:
@@ -197,6 +198,55 @@ def validate_project_upload(path: Path, errors: list[str]) -> None:
                 errors.append(f"{path}: human review is required but not approved")
 
 
+def validate_server_write_request(path: Path, errors: list[str]) -> None:
+    data, err = load_json(path)
+    if err:
+        errors.append(f"{path}: invalid JSON: {err}")
+        return
+    if not isinstance(data, dict):
+        errors.append(f"{path}: top-level value must be an object")
+        return
+
+    for field in [
+        "schema_version",
+        "request_id",
+        "status",
+        "created_at",
+        "requested_by",
+        "project_path",
+        "target_mode",
+        "chapter_count",
+        "quality_profile",
+        "allow_server_codex",
+    ]:
+        require(data, field, path, errors)
+
+    if data.get("schema_version") != "1.0":
+        errors.append(f"{path}: schema_version must be 1.0")
+    if data.get("status") not in WRITE_STATUS:
+        errors.append(f"{path}: invalid status {data.get('status')!r}")
+    if data.get("target_mode") != "continue_formal":
+        errors.append(f"{path}: target_mode must be continue_formal")
+    if data.get("quality_profile") != "v2.2-LTS-strong":
+        errors.append(f"{path}: quality_profile must be v2.2-LTS-strong")
+    if data.get("allow_server_codex") is not True:
+        errors.append(f"{path}: allow_server_codex must be true")
+    if not isinstance(data.get("chapter_count"), int) or not 1 <= data.get("chapter_count", 0) <= 4:
+        errors.append(f"{path}: chapter_count must be an integer from 1 to 4")
+    if "start_after_chapter" in data and (
+        not isinstance(data.get("start_after_chapter"), int) or data.get("start_after_chapter", -1) < 0
+    ):
+        errors.append(f"{path}: start_after_chapter must be a non-negative integer")
+    project_path = data.get("project_path")
+    if isinstance(project_path, str) and project_path.strip():
+        target = (ROOT / project_path).resolve()
+        novels_root = (ROOT / "novels").resolve()
+        if not target.is_relative_to(novels_root):
+            errors.append(f"{path}: project_path must point under novels/")
+        elif not (target / "00_PROJECT.json").exists():
+            errors.append(f"{path}: project_path does not contain 00_PROJECT.json")
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -205,6 +255,9 @@ def main() -> int:
 
     for path in sorted((ROOT / "sample-results").glob("*/status.json")):
         validate_sample_status(path, errors)
+
+    for path in sorted((ROOT / "server-write-requests" / "pending").glob("*.json")):
+        validate_server_write_request(path, errors)
 
     for path in sorted((ROOT / "novels").glob("*/00_PROJECT.json")):
         validate_project_upload(path, errors)

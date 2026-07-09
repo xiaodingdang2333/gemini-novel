@@ -8,6 +8,7 @@ Server-side scripts live in `/home/admin/ai/scripts/`:
 
 - `novel-git-poller.py`: read-only queue and upload candidate scanner.
 - `novel-git-sample-worker.py`: processes `sample-requests/pending/*.json`.
+- `novel-git-write-worker.py`: processes explicit `server-write-requests/pending/*.json`.
 - `novel-git-upload-worker.py`: uploads projects marked `ready_for_draft_upload`.
 
 The scripts do not use the deprecated custom GPT Action service.
@@ -22,6 +23,9 @@ python3 /home/admin/ai/scripts/novel-git-sample-worker.py \
   --repo /home/admin/chatgpt-novel-production-system --json
 
 python3 /home/admin/ai/scripts/novel-git-upload-worker.py \
+  --repo /home/admin/chatgpt-novel-production-system --json
+
+python3 /home/admin/ai/scripts/novel-git-write-worker.py \
   --repo /home/admin/chatgpt-novel-production-system --json
 ```
 
@@ -60,6 +64,17 @@ python3 /home/admin/ai/scripts/novel-git-upload-worker.py \
   --repo /home/admin/chatgpt-novel-production-system \
   --execute --git-commit --git-push --limit 1 --json
 ```
+
+Explicit server-side writing:
+
+```bash
+python3 /home/admin/ai/scripts/novel-git-write-worker.py \
+  --repo /home/admin/chatgpt-novel-production-system \
+  --execute --git-commit --git-push --limit 1 --json
+```
+
+This command consumes server Codex quota. It only processes requests that
+declare `allow_server_codex: true`.
 
 ## Legal Gate
 
@@ -114,6 +129,7 @@ The server timer templates are in `/home/admin/ai/systemd/` and are installed as
 
 - `novel-git-poller.timer`: every 1 minute
 - `novel-git-upload-worker.timer`: every 1 minute
+- `novel-git-write-worker.timer`: every 2 minutes
 - `novel-git-sample-worker.timer`: every 5 minutes
 
 The installed timers run without `--run-codex` by default.
