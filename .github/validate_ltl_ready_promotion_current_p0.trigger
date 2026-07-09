@@ -1,4 +1,6 @@
-requested_at=2026-07-09T10:35:00+08:00
+requested_at=2026-07-09T15:58:00+08:00
 scope=CH011-CH040
 require_current_blob_p0_manifest=true
-expected_result=FAIL_UNTIL_BODY_REMEDIATION
+expected_result=PASS_AFTER_FULL_P0
+length_contract=LTL_CHAPTER_LENGTH_V2_QUALITY_FIRST
+execution_path=PR_READY_PROMOTION_VALIDATOR
