@@ -3,7 +3,7 @@
   "patch_ref": "V2_2_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE_REAL_FAILURE_007",
   "input_scope": {
     "from": 1,
-    "to": 48,
+    "to": 50,
     "formal_dir": "novels/六零边疆：我把荒漠修成粮仓/formal"
   },
   "p0_manifest": "novels/六零边疆：我把荒漠修成粮仓/audits/P0_DIALOGUE_VISUAL_HARD_GATE_CURRENT_BLOBS.json",
@@ -247,17 +247,28 @@
       "chapter": "CH048",
       "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH048_荒地里埋着一层芦苇根.md",
       "blob_sha": "ad0e88f736d35152055af4d2ef335ed4c4e10bd5"
+    },
+    {
+      "chapter": "CH049",
+      "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH049_北盐洼东边先别插终点旗.md",
+      "blob_sha": "56aa84e773b6de5978f8fc1fa822d92a0021ffcf"
+    },
+    {
+      "chapter": "CH050",
+      "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH050_半尺湿斑吃掉一整天.md",
+      "blob_sha": "fcfbb92b05f957e0c2b48ef431acaf1cb95d8686"
     }
   ],
   "stale_blob_chapters": [],
-  "missing_metric_chapters": [
-    "CH048"
-  ],
+  "missing_metric_chapters": [],
   "absolute_failures": [],
-  "mandatory_body_review_chapters": [],
+  "mandatory_body_review_chapters": [
+    "CH049"
+  ],
   "promotion_result": "FAIL",
   "ready_after_strong_qa_allowed": false,
   "blocking_reasons": [
-    "missing_metric_chapters=['CH048']"
+    "p0_manifest_result=MANDATORY_BODY_REVIEW",
+    "mandatory_body_review_chapters=['CH049']"
   ]
 }
