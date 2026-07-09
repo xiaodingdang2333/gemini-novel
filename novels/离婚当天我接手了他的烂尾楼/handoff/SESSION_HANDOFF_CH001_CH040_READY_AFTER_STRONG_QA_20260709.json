@@ -1,0 +1,100 @@
+{
+  "snapshot_id": "LTL-SESSION-HANDOFF-CH001-CH040-READY-AFTER-STRONG-QA-20260709",
+  "book_title": "离婚当天，我接手了他的烂尾楼",
+  "author": "桃枝醒醒",
+  "workflow_version": "v2.2-LTS",
+  "repository_authority": "xiaodingdang2333/chatgpt-novel-production-system",
+  "authoritative_branch": "main",
+  "formal_until": "CH040",
+  "latest_ready_chapter": "CH040_第一笔真正的回款",
+  "ready_window": "CH001-CH040",
+  "ready_status": "READY_AFTER_STRONG_QA",
+  "upload_status": "READY_CH001_CH040",
+  "qa_status": "PASS_CH001_CH040_READY_AFTER_STRONG_QA",
+  "blocking_issue": "NONE",
+  "exact_length_evidence": {
+    "count_method": "NON_WHITESPACE_BODY_CHARACTERS",
+    "check_method": "remove first markdown title line; remove all whitespace with regex \\s+; count remaining Unicode characters",
+    "hard_min": 3000,
+    "normal_target": "3500-4500",
+    "ch001_ch010_total_body_chars": 37948,
+    "ch011_ch040_total_body_chars": 104320,
+    "ch001_ch040_total_body_chars": 142268,
+    "ch011_ch040_below_hard_min": [],
+    "chapter_length_below_hard_min_count_ch001_ch040": 0,
+    "final_repaired_counts": {
+      "CH029": 3247,
+      "CH033": 3247,
+      "CH036": 3107,
+      "CH037": 3203,
+      "CH038": 3224
+    },
+    "evidence_file": "audits/CH011_CH040_EXACT_LENGTH_RECOUNT_CURRENT_BLOBS_20260709.json"
+  },
+  "passed_gates": [
+    "CH001-CH010 READY_AFTER_STRONG_QA",
+    "P0_PROSE_AUTHENTICITY_GATE CH011-CH040: PASS",
+    "P0_CRITIC_DELTA_RESCAN exact-length fixes: PASS",
+    "LTL_CHAPTER_LENGTH_V1 CH011-CH040: PASS",
+    "CRITIC CH011-CH040: PASS",
+    "HARD_CONTINUITY: PASS",
+    "PROFESSIONAL_BOUNDARY: PASS",
+    "CHARACTER_RELATIONSHIP_BOUNDARY: PASS",
+    "CAUSALITY_ACTION_CONSEQUENCE: PASS_AFTER_REMEDIATION",
+    "MONEY_NUMBER_CONTINUITY: PASS",
+    "HOOK_TYPE_AUDIT CH031-CH040: PASS",
+    "LOCAL_10_CHAPTER_AUDIT CH011-CH020: PASS + length blocker resolved",
+    "LOCAL_10_CHAPTER_AUDIT CH021-CH030: PASS + length blocker resolved",
+    "LOCAL_10_CHAPTER_AUDIT CH031-CH040: PASS + length blocker resolved",
+    "CHAPTER_STRONG_QA CH011-CH040: PASS"
+  ],
+  "authoritative_audits": [
+    "audits/P0_PROSE_AUTHENTICITY_AUDIT_CH001_CH010_POST_REMEDIATION.md",
+    "audits/CHAPTER_STRONG_QA_CH001_CH010_P0_POST_REMEDIATION.md",
+    "audits/P0_PROSE_AUTHENTICITY_AUDIT_CH011_CH040_POST_REMEDIATION_20260709.md",
+    "audits/P0_CRITIC_DELTA_RESCAN_EXACT_LENGTH_FIXES_20260709.md",
+    "audits/CH011_CH040_EXACT_LENGTH_RECOUNT_CURRENT_BLOBS_20260709.json",
+    "audits/HOOK_TYPE_AUDIT_CH031_CH040_POST_REMEDIATION_20260709.md",
+    "audits/LOCAL_10_CHAPTER_AUDIT_CH011_CH020_POST_REMEDIATION_20260709.md",
+    "audits/LOCAL_10_CHAPTER_AUDIT_CH021_CH030_POST_REMEDIATION_20260709.md",
+    "audits/LOCAL_10_CHAPTER_AUDIT_CH031_CH040_POST_REMEDIATION_20260709.md",
+    "audits/CRITIC_CH011_CH040_POST_REMEDIATION_20260709.md",
+    "audits/CHAPTER_STRONG_QA_CH011_CH040_POST_REMEDIATION_20260709.md"
+  ],
+  "locked_story_state_after_ch040": {
+    "project": "澜庭已完成配套楼一号房十八天节点验收。衡川300万元、500万元、700万元三笔阶段借款按条件推进并累计到账。项目收到32.4万元社区合作保证金，该款不是商品房销售回款、不是自由现金。经营与社区合作责任线已建立，当前负责人待定。",
+    "cash_and_debt": "873.42万元账户余额不得等于全部自由现金。CH019形成602万元自由现金口径。第一批实名欠薪118.6万元已支付。南嘉9600万元仍为历史工程债权主张，不因局部复工或继续履约自动整体确认。",
+    "team": "许知遥不再是每条消息的终点。姜梨主责公开事实版本和版本治理；唐莹主责资金性质与台账；纪白主责法律边界；韩正、魏承海、周衍承担现场/技术/协调接口；高磊保持安全边界。负责人本人进入逾期提醒，无负责人豁免。",
+    "career_progression": "许知遥已从第一阶段拆问题升级到合同成果核验、现金性质、债务优先、施工承接体系、团队搭建、规则固化和可执行恢复路径。她必须继续依赖法律、财务、检测、成本、安全和现场专业角色，不得写成全能审计/刑侦/法务专家。",
+    "qz017": "QZ-017 remains unresolved. HCR-01历史变更分类复核规则已建立并优先服务当前复工相关性。PI-01专业意见施工触发留痕规则已从12字段压到6字段V2并在外窗节点实跑。林语桐书面确认其曾将‘暂缓施工’理解为未彻底否定可行性，同时V1.1补充保留其从未向现场下达施工指令的异议。陆沉舟被记录为第二递图路径实际转交人；现无证据证明其形成施工指令。17F设备移出确认单为外部提供，原件待核。十七层继续断电、隔离，主体楼安全边界未开放。",
+    "relationship": "许知遥与陆沉舟仍为离婚状态，复婚不是默认方向。关系处于认知位置重新校准。陆沉舟没有追妻、舔狗化或私人兜底，只开始承认其‘替她判断是否有必要知道’和‘高效转交’行为的客观影响。",
+    "supporting_characters": "周衍仍是有限授权的现场协作者，有独立判断并会质疑许知遥；赵忠海仍是债权人/班组长，不因收到第一批欠薪成为女主追随者；林语桐没有阵营反转；南嘉因为项目重新具有复工可能而重新计算自身利益，不是被女主收服。"
+  },
+  "rules_locked_for_next_writing": [
+    "Preserve CH001 user-approved prose breathing reference.",
+    "Do not default to one-sentence-one-paragraph sawtooth pages.",
+    "Dialogue is included in ALL_PARAGRAPH_VISUAL_SCAN; no pure transcript mode or mechanical short-QA chains.",
+    "Normal chapter target 3500-4500 non-whitespace body characters; hard minimum 3000. Short exception requires pre-approved RECOVERY/BRIDGE contract and does not apply automatically.",
+    "Expansion must add real consequence, next action, effective resistance, interest divergence, relationship/cognition change or career/project payoff. No padding.",
+    "Chapter titles must vary in length and sentence structure; use concrete objects, numbers, quotes, result contrast or suspense where natural. Do not repeat a mechanical title template.",
+    "QZ-017/17F remains a slow parallel line and cannot consume the project-recovery mainline for 3+ consecutive chapters.",
+    "Do not criminalize Lin Yutong without evidence, do not write Kai Cheng 4.2 million attachment gap as missing money, and do not break main-tower/basement/distribution-room safety boundaries.",
+    "Do not turn Lu Chenzhou into wife-chasing rescue or jealousy competition.",
+    "Continue the protagonist's professional growth through team systems, outside professionals and actual consequences."
+  ],
+  "next_production_window": "CH041-CH050_WRITING",
+  "next_stage_direction": [
+    "Resume from CH041 only after loading this handoff and 00_PROJECT.json.",
+    "Project mainline: stabilize the first live workface, convert one-room proof into owner-credit and executable next workface decisions, advance supply chain/monitoring/operation interfaces, and test whether the growing team can operate without Xu Zhiyao becoming the single point again.",
+    "QZ-017 may advance through verified original-document/equipment/control-right evidence, but must remain parallel and cannot override current safety or project priorities.",
+    "Relationship movement may only arise from project fact cooperation and cognitive recalibration; no sudden remarriage or wife-chasing arc."
+  ],
+  "must_not": [
+    "Do not restart NEW_BOOK_BOOTSTRAP.",
+    "Do not re-review or rewrite CH001-CH040 unless a new provable hard-continuity conflict is found.",
+    "Do not reuse the obsolete pre-remediation CHAPTER_LENGTH_AUDIT counts for current rewritten blobs.",
+    "Do not regress to investigation-hook clustering, pure dialogue transcript or mechanical paragraph fragmentation.",
+    "Do not mechanically pad chapters to hit 3500."
+  ],
+  "resume_command": "继续《离婚当天，我接手了他的烂尾楼》，从最新READY工程快照恢复。读取main的SESSION_HANDOFF_CH001_CH040_READY_AFTER_STRONG_QA_20260709、00_PROJECT.json和当前CH038-CH040正式正文。CH001-CH040已READY_AFTER_STRONG_QA，不要重审旧窗口，除非发现新的可证明硬一致性冲突。从CH041进入CH041-CH050_WRITING，执行v2.2-LTS、LTL_CHAPTER_LENGTH_V1、P0_PROSE_AUTHENTICITY_GATE、CRITIC、CHAPTER_STRONG_QA和10章趋势审计。保持QZ-017为慢线，项目恢复为主线，陆沉舟只允许通过项目事实合作产生认知变化。"
+}
