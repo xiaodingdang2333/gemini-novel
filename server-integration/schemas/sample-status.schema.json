@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "server-integration/schemas/sample-status.schema.json",
+  "title": "Novel Sample Result Status",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "status",
+    "updated_at",
+    "effective_sample_count",
+    "books"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "request_id": { "type": "string", "minLength": 8 },
+    "status": { "enum": ["running", "completed", "failed", "manual_material_required", "partially_completed"] },
+    "updated_at": { "type": "string", "minLength": 10 },
+    "effective_sample_count": { "type": "integer", "minimum": 0 },
+    "packet_dir": { "type": "string" },
+    "teardown_dir": { "type": "string" },
+    "commit_hash": { "type": "string" },
+    "books": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "author", "acquisition_status", "legal_access_status", "quality_status"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "author": { "type": "string", "minLength": 1 },
+          "acquisition_status": {
+            "enum": ["pending", "downloaded", "packet_ready", "teardown_ready", "skipped", "failed", "manual_required"]
+          },
+          "legal_access_status": {
+            "enum": [
+              "public_domain",
+              "open_license",
+              "official_download",
+              "user_authorized_material",
+              "automation_allowed",
+              "manual_review_required",
+              "disallowed_automated_acquisition",
+              "unknown"
+            ]
+          },
+          "quality_status": {
+            "enum": ["unchecked", "effective", "low_quality", "wrong_book", "duplicate", "too_short", "failed"]
+          },
+          "identity_confidence": { "enum": ["exact", "high", "medium", "low", "unknown"] },
+          "failure_reason": { "type": "string" },
+          "packet_path": { "type": "string" },
+          "teardown_path": { "type": "string" }
+        }
+      }
+    }
+  }
+}
+

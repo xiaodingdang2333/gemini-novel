@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "server-integration/schemas/project-upload-fields.schema.json",
+  "title": "Novel Project Fanqie Upload Fields",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "book_id",
+    "book_title",
+    "workflow_version",
+    "fanqie_account",
+    "expected_author_name",
+    "fanqie_book_id",
+    "ai_use",
+    "auto_upload_to_drafts",
+    "upload_status"
+  ],
+  "properties": {
+    "book_id": { "type": "string", "minLength": 1 },
+    "book_title": { "type": "string", "minLength": 1 },
+    "workflow_version": { "type": "string", "minLength": 1 },
+    "fanqie_account": { "enum": ["account-a", "account-b", "account-c"] },
+    "expected_author_name": { "enum": ["西大水怪", "桃枝醒醒", "泡芙软呼呼"] },
+    "fanqie_book_id": { "type": "string", "minLength": 6 },
+    "ai_use": { "enum": ["yes", "no"] },
+    "auto_upload_to_drafts": { "type": "boolean" },
+    "upload_status": {
+      "enum": [
+        "not_ready",
+        "qa_pending",
+        "ready_for_draft_upload",
+        "upload_claimed",
+        "upload_running",
+        "uploaded_to_drafts",
+        "upload_failed"
+      ]
+    },
+    "upload_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from_chapter", "to_chapter"],
+      "properties": {
+        "from_chapter": { "type": "integer", "minimum": 1 },
+        "to_chapter": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "ready_evidence": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "qa_passed": { "type": "boolean" },
+        "current_blob_validated": { "type": "boolean" },
+        "human_review_required": { "type": "boolean" },
+        "human_review_status": { "enum": ["not_required", "pending", "approved", "rejected"] }
+      }
+    }
+  }
+}
+

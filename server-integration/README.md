@@ -1,0 +1,86 @@
+# Server Integration Contract
+
+This directory defines the Git-based handoff between web ChatGPT writing sessions
+and the server production node.
+
+The old custom GPT Action workflow is not part of this contract. Web sessions and
+server Codex exchange work through committed repository files.
+
+## Roles
+
+- Web ChatGPT is the default writing engine.
+- Server scripts watch this repository for machine-readable work requests.
+- Server Codex may do deep teardown only when a request explicitly allows it.
+- Fanqie draft upload is performed by the server after a project is marked ready.
+
+## Queues
+
+### Sample Requests
+
+Web sessions add one JSON file per sample request under:
+
+`sample-requests/pending/<request_id>.json`
+
+Every requested book must include both title and author. If a book cannot be
+legally and automatically acquired, the server must mark it as manual material.
+
+### Sample Results
+
+Server workers write results under:
+
+`sample-results/<request_id>/status.json`
+
+Allowed result artifacts include acquisition manifests, normalized packets,
+basic statistics, and optional deep teardown outputs. Raw copyrighted full text
+must not be committed unless the material is legally allowed to be stored in this
+repository.
+
+### Upload Readiness
+
+Each novel project may declare Fanqie upload readiness in its `00_PROJECT.json`.
+The server only uploads when all required fields are present and local project
+QA has promoted the text to an upload-ready state.
+
+Required upload fields are documented in:
+
+`server-integration/schemas/project-upload-fields.schema.json`
+
+## Polling
+
+Recommended server polling interval:
+
+- sample queue: every 5 minutes
+- upload-ready scan: every 1 minute
+
+Polling should fetch remote changes, inspect JSON files, and skip work already
+claimed by another worker. High-frequency polling must not perform expensive
+network downloads or uploads unless a new request is detected.
+
+## Cost Policy
+
+The default server sample pipeline is script-only:
+
+1. source discovery
+2. legal/access classification
+3. SoNovel or other allowed acquisition adapter
+4. normalization
+5. packet extraction
+6. basic statistics
+7. Git result commit
+
+Deep teardown with Codex is optional and must be explicitly requested with:
+
+- `analysis_engine`: `server_codex`
+- `allow_codex`: `true`
+- `codex_scope`: `packet_deep_teardown`
+
+## Safety
+
+Server workers must not:
+
+- bypass paywalls, login controls, CAPTCHA, DRM, or anti-crawl controls
+- force-push this repository
+- overwrite web session branches
+- upload to Fanqie without account and work identity verification
+- treat filename similarity as book identity
+
