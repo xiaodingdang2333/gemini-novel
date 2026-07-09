@@ -248,40 +248,29 @@
   "chapters": [
     {
       "path": "novels/离婚当天我接手了他的烂尾楼/formal/CH011_一页空白付款凭证.md",
-      "blob_sha": "8d8e19e476842a0445a54b310b5fa5a9700e47a2",
-      "total_body_chars": 3874,
-      "total_paragraphs": 285,
-      "single_sentence_paragraph_count": 48,
-      "single_sentence_paragraph_ratio": 0.1684,
-      "short_paragraph_le20_count": 233,
-      "short_paragraph_le20_ratio": 0.8175,
-      "short_paragraph_le40_count": 273,
-      "short_paragraph_le40_ratio": 0.9579,
-      "dialogue_only_paragraph_count": 178,
-      "dialogue_only_paragraph_ratio": 0.6246,
-      "dialogue_led_paragraph_count": 196,
-      "dialogue_led_paragraph_ratio": 0.6877,
-      "dialogue_character_ratio": 0.404,
-      "non_dialogue_narrative_character_ratio": 0.596,
-      "max_dialogue_only_run": 11,
-      "max_short_paragraph_le20_run": 19,
-      "max_short_paragraph_le40_run": 82,
-      "max_sawtooth_run": 38,
+      "blob_sha": "a303ff6f60dbaf6d79b7983860945fcb73230ef6",
+      "total_body_chars": 4614,
+      "total_paragraphs": 102,
+      "single_sentence_paragraph_count": 28,
+      "single_sentence_paragraph_ratio": 0.2745,
+      "short_paragraph_le20_count": 31,
+      "short_paragraph_le20_ratio": 0.3039,
+      "short_paragraph_le40_count": 50,
+      "short_paragraph_le40_ratio": 0.4902,
+      "dialogue_only_paragraph_count": 7,
+      "dialogue_only_paragraph_ratio": 0.0686,
+      "dialogue_led_paragraph_count": 22,
+      "dialogue_led_paragraph_ratio": 0.2157,
+      "dialogue_character_ratio": 0.1881,
+      "non_dialogue_narrative_character_ratio": 0.8119,
+      "max_dialogue_only_run": 2,
+      "max_short_paragraph_le20_run": 3,
+      "max_short_paragraph_le40_run": 4,
+      "max_sawtooth_run": 4,
       "chapter": "CH011",
-      "result": "FAIL",
-      "absolute_failures": [
-        "CHAT_LOG_PAGE_TEXTURE:dialogue_only_paragraph_ratio>0.55",
-        "SERIAL_DIALOGUE_ABSOLUTE_FAIL:max_dialogue_only_run>=10",
-        "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_short40_run>=24",
-        "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_sawtooth_run>=20"
-      ],
-      "reference_band_review_hits": [
-        "REFERENCE_DRIFT:dialogue_character_ratio",
-        "REFERENCE_DRIFT:dialogue_only_paragraph_ratio",
-        "REFERENCE_DRIFT:short20_ratio",
-        "REFERENCE_DRIFT:max_dialogue_only_run",
-        "REFERENCE_DRIFT:max_sawtooth_run"
-      ]
+      "result": "PASS_NUMERIC",
+      "absolute_failures": [],
+      "reference_band_review_hits": []
     },
     {
       "path": "novels/离婚当天我接手了他的烂尾楼/formal/CH012_红色停工告知.md",
@@ -1314,7 +1303,6 @@
   "core_metrics": {
     "target_chapter_count": 30,
     "absolute_failures": [
-      "CH011",
       "CH012",
       "CH013",
       "CH014",
@@ -1346,7 +1334,6 @@
       "CH040"
     ],
     "mandatory_body_review_chapters": [
-      "CH011",
       "CH012",
       "CH013",
       "CH014",
@@ -1386,7 +1373,6 @@
     }
   },
   "hit_locations": [
-    "novels/离婚当天我接手了他的烂尾楼/formal/CH011_一页空白付款凭证.md",
     "novels/离婚当天我接手了他的烂尾楼/formal/CH012_红色停工告知.md",
     "novels/离婚当天我接手了他的烂尾楼/formal/CH013_不求通融.md",
     "novels/离婚当天我接手了他的烂尾楼/formal/CH014_九千六百万.md",
