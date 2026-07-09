@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Validate Border Water READY promotion against the latest current-blob P0 manifest."""
+"""Validate Border Water READY promotion against the latest current-blob P0 manifest.
+
+The scope is resolved dynamically from CH001 through the latest formal chapter.
+"""
 from __future__ import annotations
 import re
 import subprocess
