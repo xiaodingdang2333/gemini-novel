@@ -3,7 +3,7 @@
   "patch_ref": "V2_2_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE_REAL_FAILURE_007",
   "input_scope": {
     "from": 1,
-    "to": 30,
+    "to": 31,
     "formal_dir": "novels/六零边疆：我把荒漠修成粮仓/formal"
   },
   "p0_manifest": "novels/六零边疆：我把荒漠修成粮仓/audits/P0_DIALOGUE_VISUAL_HARD_GATE_CURRENT_BLOBS.json",
@@ -157,13 +157,22 @@
       "chapter": "CH030",
       "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH030_第一张工单上没有粮仓.md",
       "blob_sha": "d561ef3c21a09f0791f48acbb7d595d0edbe29a2"
+    },
+    {
+      "chapter": "CH031",
+      "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH031_纸不能再翻第二次.md",
+      "blob_sha": "895b47eab14005e89f308672e7a16ae495a8a446"
     }
   ],
   "stale_blob_chapters": [],
-  "missing_metric_chapters": [],
+  "missing_metric_chapters": [
+    "CH031"
+  ],
   "absolute_failures": [],
   "mandatory_body_review_chapters": [],
-  "promotion_result": "PASS",
-  "ready_after_strong_qa_allowed": true,
-  "blocking_reasons": []
+  "promotion_result": "FAIL",
+  "ready_after_strong_qa_allowed": false,
+  "blocking_reasons": [
+    "missing_metric_chapters=['CH031']"
+  ]
 }
