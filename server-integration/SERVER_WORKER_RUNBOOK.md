@@ -37,6 +37,20 @@ python3 /home/admin/ai/scripts/novel-git-sample-worker.py \
   --execute --git-commit --git-push --limit 3 --json
 ```
 
+Optional server Codex deep teardown:
+
+```bash
+python3 /home/admin/ai/scripts/novel-git-sample-worker.py \
+  --repo /home/admin/chatgpt-novel-production-system \
+  --execute --git-commit --git-push --run-codex \
+  --limit 1 --json
+```
+
+`--run-codex` consumes server Codex quota and is intentionally not enabled in
+the default timer. It only runs when the request also declares
+`analysis_engine: server_codex`, `allow_codex: true`, and
+`codex_scope: packet_deep_teardown`.
+
 Upload-ready projects:
 
 ```bash
@@ -92,3 +106,12 @@ Then it calls the existing Fanqie uploader:
 
 It uploads drafts only. It does not publish.
 
+## Installed Timers
+
+The server timer templates are in `/home/admin/ai/systemd/` and are installed as:
+
+- `novel-git-poller.timer`: every 1 minute
+- `novel-git-upload-worker.timer`: every 1 minute
+- `novel-git-sample-worker.timer`: every 5 minutes
+
+The installed timers run without `--run-codex` by default.
