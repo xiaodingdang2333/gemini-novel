@@ -1,39 +1,39 @@
 # Server Adoption Backlog
 
-## P0: Fix Custom GPT Action Surface
+## P0: Retire Old Custom GPT Action Mainline
 
 Problem:
 
-- `custom-gpt-instructions.md` says public operations are `runNovelWorkflow`, `runFanqieWorkflow`, `getNovelJob`, `saveNovelAssets`.
-- Current `openapi.json` exposes 30 path operations.
-- `services/novel-actions/openapi-gpt.json` is absent.
+- The old "web Custom GPT + `services/novel-actions` server Action + server-side prose save/upload" workflow performed worse in practice than the current 2.2-LTS Git workflow.
+- Treating `openapi-gpt.json` or a 4-operation Action surface as P0 would invest in the wrong path.
+- The authoritative web workflow is now the latest `main` of `/home/admin/chatgpt-novel-production-system`.
 
 Impact:
 
-- Custom GPT import can hit operation limits.
-- Web model sees too many low-level operations.
-- The "single GPT can write and upload" goal stays fragile.
+- Server adoption work must be designed around Git artifacts, not the abandoned Action service.
+- Old `novel-actions` issues may remain useful as failure history, but not as the target workflow.
 
 Required implementation:
 
-1. Generate or restore a 4-operation `openapi-gpt.json`.
-2. Keep detailed endpoints internal.
-3. Make setup docs point to the 4-operation URL.
-4. Add a test that operation count <= 4.
-5. Add a smoke test that all workflow stages route through `/v1/actions/novel` and `/v1/actions/fanqie`.
+1. Mark old Action workflow as deprecated in shared memory and mirrored AI docs.
+2. Stop listing 4-operation `openapi-gpt.json` repair as current P0.
+3. Build future server integration around `CURRENT.json`, active ruleset, chapter artifacts, current-blob P0 evidence, handoff snapshots, sample registry and Git commits.
+4. Do not revive `runNovelWorkflow` / `runFanqieWorkflow` as the main writing path unless the user explicitly requests legacy maintenance.
 
-## P0: Response Size and Resume Capsule Hardening
+## P0: Git Artifact Mapping For Server Alignment
 
 Problem:
 
-Past web failures were caused by oversized restore snapshots and missing executable `next_action.action/payload_schema`.
+Server/Codex cannot safely absorb web workflow capabilities until the Git artifacts that represent state, QA, promotion and handoff are mapped.
 
 Required implementation:
 
-1. Add a compact `resume_capsule` response mode.
-2. Enforce `next_action.action` and `payload_schema` for every non-terminal state.
-3. Keep full context behind paginated `context_get`.
-4. Add regression tests for writing, revision, QA, and upload resume.
+1. Read `CURRENT.json` as the canonical pointer.
+2. Resolve active version, overlays and patches.
+3. Identify machine-readable chapter/project state.
+4. Identify current-blob P0 artifacts and promotion validators.
+5. Define server-readable inputs and server-written outputs as files committed to Git.
+6. Keep old response-size/next-action failures as lessons for any new job API, not as reasons to repair the old Action mainline.
 
 ## P1: Import Web Current-Blob P0 Gate Into Server QA
 
@@ -58,7 +58,7 @@ Required implementation:
 
 1. Create `required_sample_queue.jsonl`.
 2. Store title, author, platform, channel, purpose, priority, identity confidence, legal status, acquisition status, quality status, teardown status, KB merge status.
-3. Expose queue through `novel-actions`.
+3. Expose queue through the chosen Git-aware server tool or manifest, not through deprecated `novel-actions` by default.
 4. Require title+author on every user-facing sample request.
 
 ## P1: Legal Source and Source Quality Manifests
@@ -93,4 +93,3 @@ Required implementation:
 4. Server commits/pushes.
 5. Web sees `NEW_SAMPLE_BATCH`.
 6. Web decides whether KB teardown or saturation check is needed.
-

@@ -1,6 +1,10 @@
 # Long Running Production Offload Plan
 
-Feasibility: `HIGH`
+Feasibility: `MEDIUM_TO_HIGH`
+
+Scope correction, 2026-07-09:
+
+The deprecated "web Custom GPT + `services/novel-actions` Action" workflow is not the offload target. Any long-running production offload should be redesigned around the current 2.2-LTS Git repository workflow and its auditable artifacts.
 
 ## Server Should Own
 
@@ -25,7 +29,7 @@ Feasibility: `HIGH`
 
 ## Minimal Offload Contract
 
-Server job start:
+Possible future server job start, based on Git artifacts rather than old Action state:
 
 ```json
 {
@@ -72,4 +76,3 @@ Server final:
 - no full-response dumps;
 - no hidden schema;
 - no upload unless QA and approval mode allow it.
-

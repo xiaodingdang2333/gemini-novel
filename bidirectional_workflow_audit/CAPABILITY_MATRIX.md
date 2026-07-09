@@ -16,8 +16,8 @@
 | Long-session rotation | Strong protocol | Medium | Server naturally avoids browser UI, but needs resume capsules per job |
 | Current-blob P0 gate | Strong scripts | Weak in server current QA | Server should import/adapt P0 metric scripts |
 | Chapter transaction | Strong protocol | Medium | Server has checkpoint/revision/db workflow; not same as full commit transaction |
-| `next_action` schema discipline | Strong target | Medium | Implemented in server tests, but past failures show fragility |
-| Custom GPT API surface | Intended strong | Current mismatch | Fix needed: 4-operation OpenAPI absent |
+| `next_action` schema discipline | Deprecated for current web flow | Historical server lesson | Keep as failure history only; do not drive current workflow from old Action API |
+| Custom GPT API surface | Deprecated | Deprecated mainline | Old 4-operation OpenAPI repair is no longer current P0 |
 | Draft upload | Not core | Strong | Server owns Fanqie upload |
 | Upload polling | Protocol present | Medium-to-strong | Server jobs exist; web must keep polling |
 | Legacy local novel import | Not core | Strong | Server advantage |
@@ -29,5 +29,4 @@ Web has better protocol strictness; server has better execution primitives.
 
 Web has stronger QA theory; server has upload and filesystem authority.
 
-Server can run batch jobs; web should design and approve, then consume concise status.
-
+Server can run batch jobs, but future integration should be Git-artifact driven rather than based on the abandoned Custom GPT Action mainline.

@@ -4,6 +4,10 @@
 
 `xiaodingdang2333/chatgpt-novel-production-system`
 
+2026-07-09 scope correction:
+
+This repository's 2.2-LTS Git workflow is the authoritative current web workflow. The older Custom GPT + `services/novel-actions` server Action writing/upload workflow is deprecated and should not be treated as the implementation target for this discovery.
+
 最新 commit：
 
 `04123e5d2c0747d397b2a57dae689182dd860a26`
@@ -45,7 +49,7 @@
 
 可行性：
 
-- `LONG_RUNNING_PRODUCTION_OFFLOAD_FEASIBILITY = HIGH`
+- `LONG_RUNNING_PRODUCTION_OFFLOAD_FEASIBILITY = MEDIUM_TO_HIGH`
 - `SERVER_SAMPLE_ACQUISITION_FEASIBILITY = MEDIUM`
 
 完整中文版报告见：

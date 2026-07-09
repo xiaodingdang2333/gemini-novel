@@ -1,17 +1,17 @@
 # Web Improvement Proposals From Server Evidence
 
-## 1. Treat Server Jobs As Primary For Long Runs
+## 1. Treat Git Artifacts As Primary For Long Runs
 
-Web should avoid carrying long execution loops in chat. For 8-10 chapter windows or larger, the web node should:
+Web should avoid carrying long execution loops in chat. For 8-10 chapter windows or larger, the current 2.2-LTS Git workflow should remain authoritative, and any future server offload should work from committed repository artifacts:
 
 - design or approve the run;
-- call server job start;
-- poll concise job status;
-- read final artifacts only.
+- hand off explicit Git artifacts or job manifests;
+- let server jobs write auditable outputs back to the repository;
+- read concise final artifacts only.
 
-## 2. Make Action Responses Small By Default
+## 2. Make Future Job Responses Small By Default
 
-The server has repeatedly hit response-size issues. Web workflow should require:
+The deprecated Custom GPT Action flow repeatedly hit response-size issues. If a new Git-aware server job API is built, it should require:
 
 - summary-first job responses;
 - paginated context;
@@ -20,7 +20,7 @@ The server has repeatedly hit response-size issues. Web workflow should require:
 
 ## 3. Separate Design Protocol From Execution Protocol
 
-Web's rules are excellent as canonical design. But execution should not require the web model to guess hidden schemas or carry large JSON. Every server action must return a directly executable payload template.
+Web's rules are excellent as canonical design. But execution should not require the web model to guess hidden schemas or carry large JSON. New server tooling should consume repository files and explicit job manifests instead of resurrecting the old Action schema.
 
 ## 4. Promote Current-Blob Evidence To Universal Rule
 
@@ -43,4 +43,3 @@ Human approval should remain for:
 - legal/authorization ambiguity;
 - first three chapter trial;
 - publishing decisions.
-
