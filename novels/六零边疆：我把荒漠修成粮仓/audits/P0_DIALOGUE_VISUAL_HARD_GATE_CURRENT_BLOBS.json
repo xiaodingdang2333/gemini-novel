@@ -9,7 +9,7 @@
     ],
     "target_window": [
       1,
-      32
+      34
     ]
   },
   "check_method": "current git blobs; blank-line paragraphs; quote/message dialogue chars; dialogue-only/dialogue-led; short20/short40; one-sentence; pure-dialogue and sawtooth runs",
@@ -1088,17 +1088,85 @@
         "REFERENCE_DRIFT:short20_ratio",
         "REFERENCE_DRIFT:max_sawtooth_run"
       ]
+    },
+    {
+      "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH033_水口的工不是白出的.md",
+      "blob_sha": "2eb56093b5b7c38d92691774fcfaf3eb445e8868",
+      "total_body_chars": 2302,
+      "total_paragraphs": 143,
+      "single_sentence_paragraph_count": 123,
+      "single_sentence_paragraph_ratio": 0.8601,
+      "short_paragraph_le20_count": 110,
+      "short_paragraph_le20_ratio": 0.7692,
+      "short_paragraph_le40_count": 135,
+      "short_paragraph_le40_ratio": 0.9441,
+      "dialogue_only_paragraph_count": 11,
+      "dialogue_only_paragraph_ratio": 0.0769,
+      "dialogue_led_paragraph_count": 14,
+      "dialogue_led_paragraph_ratio": 0.0979,
+      "dialogue_character_ratio": 0.0504,
+      "non_dialogue_narrative_character_ratio": 0.9496,
+      "max_dialogue_only_run": 5,
+      "max_short_paragraph_le20_run": 19,
+      "max_short_paragraph_le40_run": 28,
+      "max_sawtooth_run": 28,
+      "chapter": "CH033",
+      "result": "FAIL",
+      "absolute_failures": [
+        "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_short40_run>=24",
+        "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_sawtooth_run>=20"
+      ],
+      "reference_band_review_hits": [
+        "REFERENCE_DRIFT:max_dialogue_only_run",
+        "REFERENCE_DRIFT:max_sawtooth_run"
+      ]
+    },
+    {
+      "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH034_第三块苗先黄了.md",
+      "blob_sha": "7e38ac7b896effc1b81225d6a5d77b8aac681706",
+      "total_body_chars": 2131,
+      "total_paragraphs": 139,
+      "single_sentence_paragraph_count": 107,
+      "single_sentence_paragraph_ratio": 0.7698,
+      "short_paragraph_le20_count": 116,
+      "short_paragraph_le20_ratio": 0.8345,
+      "short_paragraph_le40_count": 131,
+      "short_paragraph_le40_ratio": 0.9424,
+      "dialogue_only_paragraph_count": 21,
+      "dialogue_only_paragraph_ratio": 0.1511,
+      "dialogue_led_paragraph_count": 22,
+      "dialogue_led_paragraph_ratio": 0.1583,
+      "dialogue_character_ratio": 0.1093,
+      "non_dialogue_narrative_character_ratio": 0.8907,
+      "max_dialogue_only_run": 4,
+      "max_short_paragraph_le20_run": 17,
+      "max_short_paragraph_le40_run": 28,
+      "max_sawtooth_run": 23,
+      "chapter": "CH034",
+      "result": "FAIL",
+      "absolute_failures": [
+        "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_short40_run>=24",
+        "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_sawtooth_run>=20"
+      ],
+      "reference_band_review_hits": [
+        "REFERENCE_DRIFT:short20_ratio",
+        "REFERENCE_DRIFT:max_sawtooth_run"
+      ]
     }
   ],
   "core_metrics": {
-    "target_chapter_count": 32,
+    "target_chapter_count": 34,
     "absolute_failures": [
       "CH031",
-      "CH032"
+      "CH032",
+      "CH033",
+      "CH034"
     ],
     "mandatory_body_review_chapters": [
       "CH031",
-      "CH032"
+      "CH032",
+      "CH033",
+      "CH034"
     ],
     "missing_metric_chapters": [],
     "reference_band": {
@@ -1110,7 +1178,9 @@
   },
   "hit_locations": [
     "novels/六零边疆：我把荒漠修成粮仓/formal/CH031_纸不能再翻第二次.md",
-    "novels/六零边疆：我把荒漠修成粮仓/formal/CH032_往北四里线进了七连.md"
+    "novels/六零边疆：我把荒漠修成粮仓/formal/CH032_往北四里线进了七连.md",
+    "novels/六零边疆：我把荒漠修成粮仓/formal/CH033_水口的工不是白出的.md",
+    "novels/六零边疆：我把荒漠修成粮仓/formal/CH034_第三块苗先黄了.md"
   ],
   "stale_blob_chapters": [],
   "post_fix_recalculation": "REQUIRED",
