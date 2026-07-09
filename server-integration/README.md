@@ -36,6 +36,15 @@ Server workers write results under:
 
 `sample-results/<request_id>/status.json`
 
+The status file is also the progress file. Web sessions should poll or reread it
+after submitting a sample request:
+
+- missing file: request has not been written back by the server yet
+- `running`: server worker has claimed the request and is processing it
+- `completed` / `partially_completed`: usable result artifacts may be available
+- `failed` / `manual_material_required`: web workflow must choose an allowed
+  replacement sample or ask the user for manual material
+
 Allowed result artifacts include acquisition manifests, normalized packets,
 basic statistics, and optional deep teardown outputs. Raw copyrighted full text
 must not be committed unless the material is legally allowed to be stored in this

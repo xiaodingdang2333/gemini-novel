@@ -90,6 +90,19 @@ updated_at: 2026-07-09T23:35:00+08:00
 
 不得只给书名。
 
+## 样本任务进度查看规则
+
+网页 ChatGPT 提交样本请求后，不应只等待聊天会话持续运行。后续任意会话都必须通过 Git 状态文件恢复进度：
+
+1. 先读取 `sample-requests/pending/<request_id>.json`。
+2. 再读取 `sample-results/<request_id>/status.json`。
+3. 如果 `status.json` 不存在，说明服务器尚未回写结果，状态仍按请求文件中的 `status` 判断。
+4. 如果 `status.json` 存在且 `status=running`，说明服务器 worker 已认领并正在处理，向用户展示 `progress.stage`、`progress.message` 和已排队书目。
+5. 如果 `status=completed` 或 `partially_completed`，读取 packet/teardown/统计结果继续新书流程。
+6. 如果 `status=failed`、`manual_material_required` 或有效样本数不足，必须按 2.2-LTS 缺口规则换同类替代样本或扩大搜索范围，不得停在“等服务器”。
+
+当前 E2E 测试的样本请求如果失败，网页应继续补同一缺口：`OPEN_KNOWLEDGE_GAP_FAST_TRANSMIGRATION_RECENT_NEW_BOOK_SIGNAL`，优先选择同题材、同平台、近期新书信号明确且能通过身份校验的替代样本。
+
 ## 服务器代写请求要求
 
 当需要服务器续写 1 章时，网页应创建：
