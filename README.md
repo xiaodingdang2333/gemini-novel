@@ -16,6 +16,7 @@
 ## 跨会话读取规则
 
 1. 先读取根目录 `CURRENT.json`。
+   - 如果 `current_task.status` 为 `ACTIVE`，必须读取 `current_task.handoff_path` 指向的交接文件，并按其中的当前任务执行。
 2. 根据 `system.workflow_path` 读取 `workflow.json` 与 `PROTOCOL_INDEX.json`。
 3. 只加载本次任务需要的 `WORKFLOW_BUNDLE_*.md` 协议文本，不全量读取所有流程。
 4. 新书市场研究读取 `market-kb/` 的最新可变核心文件。
