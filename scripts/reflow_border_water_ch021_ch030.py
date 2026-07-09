@@ -9,6 +9,24 @@ def charlen(s): return len(re.sub(r'\s+','',s))
 def is_transition(s): return s.strip().startswith(time_starts)
 def is_emphasis(s):
  s=s.strip(); return charlen(s)<=7 and sent_count(s)<=1 and not any(ch.isdigit() for ch in s) and not s.startswith(('“','「','『'))
+def repair_fragmentation(paras):
+ out=[]; i=0
+ while i<len(paras):
+  if charlen(paras[i])>20:
+   out.append(paras[i]); i+=1; continue
+  j=i
+  while j<len(paras) and charlen(paras[j])<=20: j+=1
+  run=paras[i:j]
+  if len(run)<12:
+   out.extend(run); i=j; continue
+  buf=''; pc=0
+  for p in run:
+   if buf and (charlen(buf)+charlen(p)>220 or pc>=8):
+    out.append(buf); buf=''; pc=0
+   buf+=p; pc+=1
+  if buf: out.append(buf)
+  i=j
+ return out
 def reflow(text):
  lines=text.replace('\r\n','\n').split('\n'); title=lines[0]; paras=[p.strip() for p in '\n'.join(lines[1:]).strip().split('\n\n') if p.strip()]; out=[]; buf=None; pc=0
  def flush():
@@ -21,7 +39,7 @@ def reflow(text):
   if buf is None: buf=p; pc=1; continue
   if charlen(buf)+charlen(p)<=360 and sent_count(buf)<10 and pc<8: buf+=p; pc+=1
   else: flush(); buf=p; pc=1
- flush(); return title+'\n\n'+'\n\n'.join(out)+'\n'
+ flush(); out=repair_fragmentation(out); return title+'\n\n'+'\n\n'.join(out)+'\n'
 for n in range(21,31):
  files=sorted(FORMAL.glob(f'CH{n:03d}_*.md'))
  if len(files)!=1: raise SystemExit(f'chapter file count error CH{n:03d}: {len(files)}')
