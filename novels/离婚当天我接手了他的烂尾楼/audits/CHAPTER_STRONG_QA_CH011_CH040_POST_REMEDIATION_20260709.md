@@ -1,139 +1,147 @@
 # CHAPTER STRONG QA CH011—CH040 POST REMEDIATION
 
-result: BLOCKED_BY_EXACT_LENGTH_RECOUNT
+result: PASS
 scope: CH011-CH040
 workflow: v2.2-LTS
 audit_date: 2026-07-09
+promotion_status: READY_AFTER_STRONG_QA
 
 ## Input scope
 
 - latest `main` formal chapters CH011—CH040;
 - `P0_PROSE_AUTHENTICITY_AUDIT_CH011_CH040_POST_REMEDIATION_20260709.md`;
+- `P0_CRITIC_DELTA_RESCAN_EXACT_LENGTH_FIXES_20260709.md`;
 - `CRITIC_CH011_CH040_POST_REMEDIATION_20260709.md`;
 - three post-remediation 10-chapter audits;
 - `HOOK_TYPE_AUDIT_CH031_CH040_POST_REMEDIATION_20260709.md`;
+- `CH011_CH040_EXACT_LENGTH_RECOUNT_CURRENT_BLOBS_20260709.json`;
 - locked continuity from `SESSION_HANDOFF_CH001_CH010.json`.
 
-## Gate order
-
-1. P0_PROSE_AUTHENTICITY_GATE
-2. LTL_CHAPTER_LENGTH_V1
-3. HARD_CONTINUITY
-4. CHARACTER / KNOWLEDGE / RELATIONSHIP boundaries
-5. CAUSALITY and action consequence
-6. MONEY / NUMBER continuity
-7. TITLE / HOOK / 10-chapter trend
-8. final Strong QA promotion
-
-## Current gate results
+## Gate order and result
 
 ### P0_PROSE_AUTHENTICITY_GATE
 
-PASS_MANUAL_SCAN.
+PASS.
 
-Evidence: `P0_PROSE_AUTHENTICITY_AUDIT_CH011_CH040_POST_REMEDIATION_20260709.md`.
+Base post-remediation scan passed. The five exact-length body additions in CH029、CH033、CH036、CH037、CH038 were separately rescanned after insertion and also passed P0/CRITIC delta review.
+
+Evidence:
+- `P0_PROSE_AUTHENTICITY_AUDIT_CH011_CH040_POST_REMEDIATION_20260709.md`
+- `P0_CRITIC_DELTA_RESCAN_EXACT_LENGTH_FIXES_20260709.md`
 
 ### LTL_CHAPTER_LENGTH_V1
 
-BLOCKED / NOT CALCULATED ON CURRENT BLOBS.
+PASS.
 
-Required method: `NON_WHITESPACE_BODY_CHARACTERS`.
+count_method: NON_WHITESPACE_BODY_CHARACTERS
+check_method: remove first markdown title line; remove all whitespace with regex `\s+`; count remaining Unicode characters.
 
-Contract:
-- normal target: 3500—4500;
-- hard minimum: 3000;
-- no retroactive short-chapter exception for this legacy window.
+contract:
+- hard_min: 3000
+- normal_target: 3500—4500
 
-Old `CHAPTER_LENGTH_AUDIT_CH001_CH040.md` cannot be used for rewritten chapter blobs because CH016、CH020—CH023、CH026—CH027、CH029—CH031、CH033—CH040 changed after that audit.
+exact current-blob evidence:
+- chapter_count: 30
+- total_body_chars: 104320
+- below_hard_min: []
+- hit_locations: []
 
-The v2.2 QA evidence contract forbids unsupported PASS on a calculable gate. Therefore this Strong QA file does NOT infer PASS from visible expansion.
+Final repaired hard-min failures:
+- CH029: 2976 -> 3247
+- CH033: 2899 -> 3247
+- CH036: 2486 -> 3107
+- CH037: 2677 -> 3203
+- CH038: 2699 -> 3224
+
+CH034 current exact count is 3000 and passes hard_min.
+
+Evidence: `CH011_CH040_EXACT_LENGTH_RECOUNT_CURRENT_BLOBS_20260709.json`.
 
 ### HARD_CONTINUITY
 
 PASS.
 
-No TIMELINE_CONFLICT, LOCATION_CONFLICT, LOCKED_CANON_BREAK or NUMBER_CONFLICT found in the three current window audits.
+No TIMELINE_CONFLICT, LOCATION_CONFLICT, KNOWLEDGE_LEAK, LOCKED_CANON_BREAK or NUMBER_CONFLICT found.
 
-### KNOWLEDGE / PROFESSIONAL BOUNDARY
+Key continuity retained:
+- 47 lawsuits;
+- 873.42万元 account balance not equal to free cash;
+- 602万元 free cash after CH019 accounting boundary;
+- 118.6万元 first verified wage payment;
+- 300/500/700万元 Hengchuan stage borrowings;
+- 9600万元 Nan Jia claim not automatically confirmed;
+- 1800万元 special fund four-payment history preserved;
+- 420万元 Kai Cheng payment exists in bank flow and remains an attachment/material gap issue;
+- 32.4万元 community cooperation deposit is not sales revenue or free cash.
+
+### PROFESSIONAL / KNOWLEDGE BOUNDARY
 
 PASS.
 
-No protagonist all-expert jump. Legal, finance, testing, safety, cost and site functions remain assigned to distinct professional interfaces.
+Legal, finance, testing, safety, cost and site decisions remain assigned to distinct professional interfaces. Xu Zhiyao integrates facts and owns project decisions; she does not become an all-purpose lawyer/auditor/structural engineer/investigator.
 
 ### CHARACTER / RELATIONSHIP
 
 PASS.
 
-- Xu Zhiyao's growth is project-action backed.
+- Xu Zhiyao's capability growth is project-action backed.
 - Lu Chenzhou remains in cognitive recalibration, not wife-chasing rescue.
-- Lin Yutong is not directly criminalized or converted into a loyal follower.
-- Zhou Yan and Zhao Zhonghai retain independent interests.
+- Lin Yutong is not criminalized or converted into an unconditional follower; her V1.1 supplemental objection is preserved.
+- Zhou Yan, Zhao Zhonghai and Nan Jia retain independent interests.
 
 ### CAUSALITY / ACTION CONSEQUENCE
 
 PASS_AFTER_REMEDIATION.
 
-Early-cut chapters now carry real consequences, next action, resistance or project/career payoff.
+Previously early-cut chapters now carry real consequence, next action, resistance, interest divergence or career/project payoff.
 
-### MONEY / NUMBER CONTINUITY
+The final five length fixes are not padding:
+- CH029 proves cross-day entry-rule consistency;
+- CH033 makes HCR-01 prioritize current restart relevance;
+- CH036 adds real PI-01 adoption resistance and a usable six-field V2;
+- CH037 adds fact-record version governance and preserves Lin Yutong's independent position;
+- CH038 makes resource ordering pay the opportunity cost of delayed historical knowledge while current workface preconditions complete.
 
-PASS.
-
-Key locked figures preserved:
-- 47 lawsuits;
-- 873.42万元 account balance not equal to free cash;
-- 602万元 free cash after CH019 accounting boundary;
-- 118.6万元 first wage payment;
-- 300/500/700万元 Hengchuan stage borrowings;
-- 9600万元 Nan Jia claim not automatically confirmed;
-- 1800万元 special fund four-payment history preserved;
-- 420万元 Kai Cheng payment exists in bank flow;
-- 32.4万元 cooperation deposit is not sales revenue/free cash.
-
-### TITLE / HOOK / WINDOW TREND
+### HOOK / TITLE / 10-CHAPTER TREND
 
 PASS.
+
+- CH033—CH037 old `DEEPER_MYSTERY_ON_SAME_THREAD` cluster is resolved.
+- QZ-017 remains a slow parallel line.
+- CH038—CH040 restore site payoff, safety decision and operating/career payoff.
+- chapter titles remain varied in length and structure; no continuous mechanical title template.
 
 Evidence:
-- `HOOK_TYPE_AUDIT_CH031_CH040_POST_REMEDIATION_20260709.md`;
-- three post-remediation local 10-chapter audits.
+- `HOOK_TYPE_AUDIT_CH031_CH040_POST_REMEDIATION_20260709.md`
+- `LOCAL_10_CHAPTER_AUDIT_CH011_CH020_POST_REMEDIATION_20260709.md`
+- `LOCAL_10_CHAPTER_AUDIT_CH021_CH030_POST_REMEDIATION_20260709.md`
+- `LOCAL_10_CHAPTER_AUDIT_CH031_CH040_POST_REMEDIATION_20260709.md`
 
-## Per-window Strong QA status
+## Per-window final Strong QA
 
-| window | P0 | continuity | causal/action | hook/trend | exact length | final |
+| window | P0 | exact length | continuity | causal/action | hook/trend | final |
 |---|---|---|---|---|---|---|
-| CH011—CH020 | PASS | PASS | PASS | PASS | BLOCKED | BLOCKED |
-| CH021—CH030 | PASS | PASS | PASS | PASS | BLOCKED | BLOCKED |
-| CH031—CH040 | PASS | PASS | PASS | PASS | BLOCKED | BLOCKED |
+| CH011—CH020 | PASS | PASS | PASS | PASS | PASS | READY |
+| CH021—CH030 | PASS | PASS | PASS | PASS | PASS | READY |
+| CH031—CH040 | PASS | PASS | PASS | PASS | PASS | READY |
 
-## Strong QA verdict
+## Final verdict
 
 P0: PASS
-CRITIC: PASS_WITH_LENGTH_RECOUNT_BLOCKER
+LTL_CHAPTER_LENGTH_V1: PASS
+CRITIC: PASS
 HARD_CONTINUITY: PASS
 CHARACTER_BOUNDARY: PASS
 PROFESSIONAL_BOUNDARY: PASS
 CAUSALITY: PASS_AFTER_REMEDIATION
 MONEY_CONTINUITY: PASS
 HOOK_TREND: PASS
-LOCAL_10_CHAPTER_AUDITS: PASS_EXCEPT_EXACT_LENGTH_RECOUNT
+LOCAL_10_CHAPTER_AUDITS: PASS
+P0_CRITIC_DELTA_RESCAN: PASS
 
-CHAPTER_STRONG_QA: BLOCKED_BY_EXACT_LENGTH_RECOUNT
-UPLOAD_STATUS_CH011_CH040: NOT_READY_YET
-READY_AFTER_STRONG_QA: NO
+CHAPTER_STRONG_QA: PASS
+READY_AFTER_STRONG_QA: YES
+UPLOAD_STATUS_CH011_CH040: READY
+blocking_issue: NONE
 
-## Required next action
-
-Exact recount must be run against current chapter blobs. Retain:
-
-- input_scope;
-- chapter path + blob SHA;
-- check_method;
-- body_chars per chapter;
-- hard-min and normal-target gate;
-- hit_locations for failures;
-- post_fix_recalculation after any failure rewrite.
-
-If `below_hard_min` is empty, rerun this final promotion gate and create a new SESSION_HANDOFF through CH040.
-
-If any chapter remains below 3000, return only that chapter to BODY_LEVEL_EFFECTIVE_REMEDIATION; do not reopen already passed prose/continuity windows without a new hard conflict.
+CH011—CH040 are formally promoted. Do not reopen this window unless a new provable hard-continuity conflict is discovered.
