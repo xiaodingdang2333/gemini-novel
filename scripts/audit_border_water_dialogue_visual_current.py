@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""Run the mandatory current-blob dialogue/page-texture P0 gate for Border Water."""
 from __future__ import annotations
 import re
 import subprocess
