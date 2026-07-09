@@ -1,6 +1,6 @@
 # CH011—CH040 EXACT LENGTH RECOUNT CURRENT BLOBS
 
-result: FAIL
+result: PASS
 scope: CH011-CH040
 workflow: v2.2-LTS
 count_method: NON_WHITESPACE_BODY_CHARACTERS
@@ -28,27 +28,27 @@ normal_target: 3500—4500
 | CH026 | 3673 | PASS_NORMAL_TARGET | `1522a2d9c71ade8e01e68fd036ee475575005c45` | `novels/离婚当天我接手了他的烂尾楼/formal/CH026_她带着孩子闯进来.md` |
 | CH027 | 3582 | PASS_NORMAL_TARGET | `0189daa6b051a8858591eecb4fc3773e25ee2522` | `novels/离婚当天我接手了他的烂尾楼/formal/CH027_两年前的视频.md` |
 | CH028 | 3357 | PASS_HARD_MIN_BELOW_NORMAL_TARGET | `72a301f6c03f7395a22950da5599a4064de2cd68` | `novels/离婚当天我接手了他的烂尾楼/formal/CH028_问题清单公开了.md` |
-| CH029 | 2976 | FAIL_BELOW_HARD_MIN | `f0a89f038c14c58a05eac246673563d7b3199c85` | `novels/离婚当天我接手了他的烂尾楼/formal/CH029_第一批人重新进场.md` |
+| CH029 | 3247 | PASS_HARD_MIN_BELOW_NORMAL_TARGET | `b9373b669ef562a9d8d8d137403bee750e661bed` | `novels/离婚当天我接手了他的烂尾楼/formal/CH029_第一批人重新进场.md` |
 | CH030 | 3170 | PASS_HARD_MIN_BELOW_NORMAL_TARGET | `f1c6dedf6342c1486ebd7db3547b4730fe4d2c7b` | `novels/离婚当天我接手了他的烂尾楼/formal/CH030_十章以后.md` |
 | CH031 | 3222 | PASS_HARD_MIN_BELOW_NORMAL_TARGET | `e3af7cbe29a0e91a18d04ade5c2689a98064fe18` | `novels/离婚当天我接手了他的烂尾楼/formal/CH031_同一批钢筋两个结果.md` |
 | CH032 | 3295 | PASS_HARD_MIN_BELOW_NORMAL_TARGET | `a3c1ac6683c4ab9a40427bf2389269389346f9f1` | `novels/离婚当天我接手了他的烂尾楼/formal/CH032_第三方说不一样.md` |
-| CH033 | 2899 | FAIL_BELOW_HARD_MIN | `96637d13c5cb87c4b61f5dd1b2e6618bbb7bd1ef` | `novels/离婚当天我接手了他的烂尾楼/formal/CH033_十七号变更单.md` |
+| CH033 | 3247 | PASS_HARD_MIN_BELOW_NORMAL_TARGET | `89602d7761312511b1470a66f78240431d4d79de` | `novels/离婚当天我接手了他的烂尾楼/formal/CH033_十七号变更单.md` |
 | CH034 | 3000 | PASS_HARD_MIN_BELOW_NORMAL_TARGET | `f173c3fad3d238b43c50c89c9bd53119ae28a44a` | `novels/离婚当天我接手了他的烂尾楼/formal/CH034_三年前那句批注.md` |
 | CH035 | 3054 | PASS_HARD_MIN_BELOW_NORMAL_TARGET | `c8eaa6d683fd5adb023c0a2791fd5b301026c29f` | `novels/离婚当天我接手了他的烂尾楼/formal/CH035_原来她三年前已经来过.md` |
-| CH036 | 2486 | FAIL_BELOW_HARD_MIN | `b750f4de804f0359ca0a73203d88de68d32193ef` | `novels/离婚当天我接手了他的烂尾楼/formal/CH036_谁改了那句话.md` |
-| CH037 | 2677 | FAIL_BELOW_HARD_MIN | `fc0b5f40bc827bf7e173a799bdc09ad84678a23e` | `novels/离婚当天我接手了他的烂尾楼/formal/CH037_不是所有人都在撒谎.md` |
-| CH038 | 2699 | FAIL_BELOW_HARD_MIN | `82ce68ec9eca77496e10bb26e35b39fec7fa6ea3` | `novels/离婚当天我接手了他的烂尾楼/formal/CH038_先把活干完.md` |
+| CH036 | 3107 | PASS_HARD_MIN_BELOW_NORMAL_TARGET | `27aa0b536aafc25c2945111b2118e7ca5a41a2b1` | `novels/离婚当天我接手了他的烂尾楼/formal/CH036_谁改了那句话.md` |
+| CH037 | 3203 | PASS_HARD_MIN_BELOW_NORMAL_TARGET | `06bc5f3fe8ed8d4972634a2f85ec35f50aca737f` | `novels/离婚当天我接手了他的烂尾楼/formal/CH037_不是所有人都在撒谎.md` |
+| CH038 | 3224 | PASS_HARD_MIN_BELOW_NORMAL_TARGET | `50ab5c99813969f93ea2a4568854468927f161cc` | `novels/离婚当天我接手了他的烂尾楼/formal/CH038_先把活干完.md` |
 | CH039 | 3202 | PASS_HARD_MIN_BELOW_NORMAL_TARGET | `41a505b100eaa92075f48c9683a53a1eb93b81c1` | `novels/离婚当天我接手了他的烂尾楼/formal/CH039_二次闭水.md` |
 | CH040 | 3482 | PASS_HARD_MIN_BELOW_NORMAL_TARGET | `db6442e7a3693b0408c336ed29edb389b6fc38ba` | `novels/离婚当天我接手了他的烂尾楼/formal/CH040_第一笔真正的回款.md` |
 
 ## Core metrics
 
 chapter_count: 30
-total_body_chars: 102029
-below_hard_min: ['CH029', 'CH033', 'CH036', 'CH037', 'CH038']
+total_body_chars: 104320
+below_hard_min: []
 below_normal_target: ['CH013', 'CH014', 'CH017', 'CH021', 'CH022', 'CH023', 'CH025', 'CH028', 'CH029', 'CH030', 'CH031', 'CH032', 'CH033', 'CH034', 'CH035', 'CH036', 'CH037', 'CH038', 'CH039', 'CH040']
-hit_locations: ['novels/离婚当天我接手了他的烂尾楼/formal/CH029_第一批人重新进场.md', 'novels/离婚当天我接手了他的烂尾楼/formal/CH033_十七号变更单.md', 'novels/离婚当天我接手了他的烂尾楼/formal/CH036_谁改了那句话.md', 'novels/离婚当天我接手了他的烂尾楼/formal/CH037_不是所有人都在撒谎.md', 'novels/离婚当天我接手了他的烂尾楼/formal/CH038_先把活干完.md']
-post_fix_recalculation: REQUIRED_AFTER_FAILED_CHAPTER_REMEDIATION
+hit_locations: []
+post_fix_recalculation: NOT_REQUIRED
 
 ## Evidence rule
 
