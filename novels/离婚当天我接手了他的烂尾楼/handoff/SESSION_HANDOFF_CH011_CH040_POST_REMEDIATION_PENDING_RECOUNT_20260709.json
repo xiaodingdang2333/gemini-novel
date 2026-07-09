@@ -1,0 +1,63 @@
+{
+  "snapshot_id": "LTL-SESSION-HANDOFF-CH011-CH040-POST-REMEDIATION-PENDING-RECOUNT-20260709",
+  "book_title": "离婚当天，我接手了他的烂尾楼",
+  "author": "桃枝醒醒",
+  "workflow_version": "v2.2-LTS",
+  "repository_authority": "xiaodingdang2333/chatgpt-novel-production-system",
+  "authoritative_branch": "main",
+  "formal_draft_exists_through": "CH040",
+  "body_remediation_scope": "CH011-CH040",
+  "body_remediation_status": "COMPLETE",
+  "ready_after_strong_qa": false,
+  "upload_status_ch011_ch040": "NOT_READY_YET",
+  "sole_current_blocker": "EXACT_NON_WHITESPACE_BODY_CHARACTER_RECOUNT_ON_CURRENT_GIT_BLOBS",
+  "passed_gates": [
+    "P0_PROSE_AUTHENTICITY_GATE: PASS_MANUAL_SCAN",
+    "CRITIC: PASS_WITH_LENGTH_RECOUNT_BLOCKER",
+    "HARD_CONTINUITY: PASS",
+    "PROFESSIONAL_BOUNDARY: PASS",
+    "CHARACTER_RELATIONSHIP_BOUNDARY: PASS",
+    "CAUSALITY_ACTION_CONSEQUENCE: PASS_AFTER_REMEDIATION",
+    "MONEY_NUMBER_CONTINUITY: PASS",
+    "HOOK_TYPE_AUDIT_CH031_CH040: PASS",
+    "LOCAL_10_CHAPTER_AUDIT_CH011_CH020: PASS_EXCEPT_EXACT_LENGTH_RECOUNT",
+    "LOCAL_10_CHAPTER_AUDIT_CH021_CH030: PASS_EXCEPT_EXACT_LENGTH_RECOUNT",
+    "LOCAL_10_CHAPTER_AUDIT_CH031_CH040: PASS_EXCEPT_EXACT_LENGTH_RECOUNT"
+  ],
+  "authoritative_audits": [
+    "audits/BODY_REMEDIATION_COMPLETE_CH011_CH040_20260709.md",
+    "audits/P0_PROSE_AUTHENTICITY_AUDIT_CH011_CH040_POST_REMEDIATION_20260709.md",
+    "audits/HOOK_TYPE_AUDIT_CH031_CH040_POST_REMEDIATION_20260709.md",
+    "audits/LOCAL_10_CHAPTER_AUDIT_CH011_CH020_POST_REMEDIATION_20260709.md",
+    "audits/LOCAL_10_CHAPTER_AUDIT_CH021_CH030_POST_REMEDIATION_20260709.md",
+    "audits/LOCAL_10_CHAPTER_AUDIT_CH031_CH040_POST_REMEDIATION_20260709.md",
+    "audits/CRITIC_CH011_CH040_POST_REMEDIATION_20260709.md",
+    "audits/CHAPTER_STRONG_QA_CH011_CH040_POST_REMEDIATION_20260709.md"
+  ],
+  "locked_story_state_after_ch040": {
+    "project": "澜庭已完成配套楼一号房十八天节点验收；衡川300万、500万、700万三笔阶段借款按条件推进并累计到账；项目收到32.4万元社区合作保证金，该款不是商品房销售回款、不是自由现金；经营与社区合作责任线已建立，负责人待定。",
+    "team": "许知遥不再是每条消息的终点。姜梨负责公开事实版本，唐莹负责资金性质和台账，纪白负责法律边界，韩正/魏承海/周衍承担现场及技术接口，高磊保持安全边界。",
+    "career_progression": "许知遥已从拆问题升级到资金性质、债务优先、承接体系、团队搭建、规则固化和可执行恢复路径；仍不得写成全能审计/刑侦/法务专家。",
+    "qz017": "QZ-017 remains unresolved. HCR-01 historical classification review and PI-01 professional-opinion construction-trigger trace rule have been created. Lin Yutong has written-confirmed her interpretation of 'pause construction'; Lu Chenzhou is recorded as an objective second delivery-path transfer person, with no evidence he formed the construction instruction. Residual 17F structures/equipment form is external-provided and original pending verification. 17F remains power-off, isolated and outside unsafe-access permissions.",
+    "relationship": "许知遥与陆沉舟仍为离婚状态，关系处于认知位置重新校准。陆沉舟没有追妻或私人兜底，只开始承认其信息判断和高效转交行为的客观影响。",
+    "next_stage": "Do not write CH041 yet. First close exact chapter-length recount and Strong QA promotion for CH011-CH040."
+  },
+  "exact_next_action": [
+    "Read latest main formal CH011-CH040 current blob contents.",
+    "For each chapter remove title line and all whitespace; calculate NON_WHITESPACE_BODY_CHARACTERS.",
+    "Retain chapter path, current blob SHA, body_chars and length gate.",
+    "If any chapter body_chars < 3000, remediate only those failed chapters with effective content and record post-fix recalculation.",
+    "If below_hard_min is empty, update CHAPTER_STRONG_QA_CH011_CH040_POST_REMEDIATION_20260709.md to PASS, promote CH011-CH040 to READY_AFTER_STRONG_QA, and create final CH001-CH040 SESSION_HANDOFF.",
+    "Do not reopen P0, Critic or already-passed 10-chapter windows unless recount or a new provable hard-continuity conflict exposes a new failure."
+  ],
+  "must_not": [
+    "Do not restart NEW_BOOK_BOOTSTRAP.",
+    "Do not write CH041 before CH011-CH040 Strong QA promotion.",
+    "Do not reuse old CHAPTER_LENGTH_AUDIT counts for rewritten chapter blobs.",
+    "Do not claim READY_AFTER_STRONG_QA without exact recount evidence.",
+    "Do not mechanically pad chapters to 3500.",
+    "Do not turn Lin Yutong into an illegal villain or Kai Cheng 4.2 million attachment gap into missing funds.",
+    "Do not break main-tower safety boundary or turn Lu Chenzhou into wife-chasing rescue."
+  ],
+  "resume_command": "继续《离婚当天，我接手了他的烂尾楼》。读取main最新SESSION_HANDOFF_CH011_CH040_POST_REMEDIATION_PENDING_RECOUNT_20260709、当前CH011-CH040正式正文blob和修后P0/CRITIC/三个10章审计。不要再回修已通过正文，先按NON_WHITESPACE_BODY_CHARACTERS精确重算当前blob；低于3000只返修失败章，全部通过后重跑最终CHAPTER_STRONG_QA并生成CH001-CH040 READY工程快照。不要写CH041。"
+}
