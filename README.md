@@ -2,6 +2,14 @@
 
 这是 zheng zhang 的私有长篇小说生产系统权威仓库。
 
+## 最短启动口令
+
+以后在网页 ChatGPT 中开始当前小说生产任务，只需要说：
+
+`启动当前小说生产任务`
+
+网页 ChatGPT 收到这句话后，必须从 `CURRENT.json` 开始读取；如果 `current_task.status` 为 `ACTIVE`，立即读取 `current_task.handoff_path`，并按当前任务执行。不得要求用户重复解释长期目标、网页/服务器分工、Git 队列或旧 Action 废弃原因。
+
 - `CURRENT.json`：全局入口与权威版本路由
 - `workflow/`：本地长篇小说工作流
 - `market-kb/`：共享番茄小说市场拆书知识库
