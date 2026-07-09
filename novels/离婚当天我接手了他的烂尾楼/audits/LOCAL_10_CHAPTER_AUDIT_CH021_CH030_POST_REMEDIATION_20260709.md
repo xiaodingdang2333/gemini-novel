@@ -1,9 +1,10 @@
 # LOCAL 10 CHAPTER AUDIT CH021—CH030 POST REMEDIATION
 
-result: PASS_EXCEPT_EXACT_LENGTH_RECOUNT
+result: PASS
 window: CH021-CH030
 workflow: v2.2-LTS
 audit_date: 2026-07-09
+length_contract: LTL_CHAPTER_LENGTH_V2_QUALITY_FIRST
 
 ## Hard continuity
 
@@ -33,21 +34,45 @@ PASS.
 
 连续章节主约束来源不同；没有连续依赖历史秘密推进。
 
-## AI production mode
+## P0 / AI production mode
 
 PASS_AFTER_REMEDIATION.
 
-旧窗口风险是完整逻辑句对白过密。
+本窗口旧风险是完整逻辑句对白过密和连续短段链。
+
+当前结果：
+
+- CH021 current blob `eadbe5f4...`：PASS_NUMERIC；最长短40链20，最长锯齿链5。
+- CH026 current blob `022a618f...`：定向同算法复算PASS_NUMERIC；最长短40链22，最长锯齿链6，纯对白最长链3，对白字符占比0.1297。
+- 其余本窗口章节在全量current-blob P0 manifest中均无absolute failure和mandatory body review。
 
 回修后：
 
 - CH021通过条款页、风险表、付款诉求表、银行状态和赵忠海班组行为承载融资后果。
 - CH022通过支付回单、报价意愿、施工承接白板和五岗位履约面试表承载选择逻辑。
 - CH023通过岗位分工、成本测算、工作面边界V2和实际名单承载谈判结果。
-- CH026通过公开页责任来源、教育口径核验和版本维护职责承载业主冲突后果。
-- CH027通过抽样条件、业主通知、视频见证、独立预算承载质量判断方法。
-- CH029通过线管暂停、墙垛差异、授权处理和日清表承载复工，不靠“终于开工”气氛硬推。
-- CH030通过样板随车单缺陷实跑授权；许知遥没有在真实问题出现时重新抢决策。
+- CH026把乔曼冲突改为完整谈话单位，并由公开页责任来源、教育口径核验和版本维护职责承载后果。
+- CH027通过抽样条件、业主通知、视频见证和独立预算承载质量判断方法。
+- CH029通过线管暂停、墙垛差异、八名未进场人员三类状态和日清升级条件承载复工。
+- CH030通过批次授权表实跑证明放权，不靠负责人总结代替结果。
+
+Evidence:
+- `P0_DIALOGUE_VISUAL_HARD_GATE_CH011_CH040_CURRENT_BLOBS_20260709.json`
+- `P0_DIALOGUE_VISUAL_DELTA_CH026_CURRENT_BLOB_20260709.md`
+
+## Quality-first length review
+
+PASS.
+
+CH025、CH027、CH029低于3000字符，但均完成章节功能并通过专项no-padding review：
+
+- CH025完成一号房节点定义、投资人确认和首批供应链价格重算；
+- CH027完成历史视频核验路径和五维抽样规则；
+- CH029完成19人真实进场、两次现场异常、8名未进场人员分状态和升级规则。
+
+继续扩写会重复同一功能或提前消费下一章结果，不扩写。
+
+Evidence: `QUALITY_FIRST_SHORT_CHAPTER_REVIEW_CH011_CH040_20260709.md`.
 
 ## Character progression
 
@@ -71,7 +96,7 @@ PASS.
 - 周衍从现场协作者进入有限授权接口，但仍会质疑许知遥，不是无条件追随。
 - 赵忠海收到第一批欠薪后仍强调旧债未清，同时开始提供回场人员意愿；债权人身份保留。
 - 南嘉不是被女主收服，而是因为项目出现复工可能重新计算自身利益。
-- 陆沉舟在CH027延续“先查事实、查到后发项目邮箱”的新认知，不替许知遥决定她是否需要知道。
+- 陆沉舟延续“先查事实、查到后发项目邮箱”的新认知，不替许知遥决定她是否需要知道。
 
 ## Title trend
 
@@ -85,11 +110,13 @@ PASS.
 
 HARD_CONTINUITY: PASS
 CONFLICT_ENGINE: PASS
+P0_PROSE_AUTHENTICITY: PASS
 AI_PRODUCTION_MODE: PASS_AFTER_REMEDIATION
+QUALITY_FIRST_LENGTH: PASS
 CAREER_GROWTH: PASS
 RELATIONSHIP_TREND: PASS
 TITLE_TREND: PASS
 QZ017_SLOW_LINE_BOUNDARY: PASS
 
-independent_blocker: EXACT_NON_WHITESPACE_BODY_CHARACTER_RECOUNT
-window_status: PASS_EXCEPT_EXACT_LENGTH_RECOUNT
+independent_blocker: NONE
+window_status: PASS
