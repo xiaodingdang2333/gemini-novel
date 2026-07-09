@@ -25,7 +25,9 @@ python3 /home/admin/ai/scripts/novel-git-upload-worker.py \
   --repo /home/admin/chatgpt-novel-production-system --json
 ```
 
-Dry run is read-only.
+Dry run is read-only unless `--fetch` is used. With `--fetch`, the poller fetches
+`origin/main` and fast-forwards the local worktree only when it is clean and has
+no local commits ahead of origin. It never force-resets.
 
 ## Execute Mode
 
