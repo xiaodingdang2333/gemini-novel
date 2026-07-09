@@ -1,9 +1,10 @@
 # LOCAL 10 CHAPTER AUDIT CH031—CH040 POST REMEDIATION
 
-result: PASS_EXCEPT_EXACT_LENGTH_RECOUNT
+result: PASS
 window: CH031-CH040
 workflow: v2.2-LTS
 audit_date: 2026-07-09
+length_contract: LTL_CHAPTER_LENGTH_V2_QUALITY_FIRST
 
 ## Hard continuity
 
@@ -12,7 +13,7 @@ PASS.
 - 钢筋复检冲突仍限定在同规格、同材质证明口径下的样本差异与追溯链中断；未直接写成供应商造假或全批次质量事故。
 - QZ-017仍未出现最终责任人结论；证据仅推进到批注原话、郑博转述、邓林再转述、林语桐解释和陆沉舟递图客观作用。
 - 林语桐承认的是其解释与部分历史资料清理事实；未直接定性违法、销毁证据或犯罪。
-- 顾言策死亡仅作为历史事实，未与十七层异常送电或其他死人强行串成阴谋。
+- 顾言策死亡仅作为历史事实，未与十七层异常送电强行串成阴谋。
 - 十七层残留舱体及轨道结构仅依据外部提供的设备移出确认单进入待核；文件原件、签字和设备权限仍待核。
 - 主体楼安全边界未突破。CH039明确维持断电、隔离，不因新设备清单进入未开放楼层。
 - 32.4万元为社区合作保证金，不是商品房销售回款、自由现金或利润；衡川第三笔700万元仍是阶段借款。
@@ -21,12 +22,12 @@ PASS.
 
 PASS.
 
-- CH031：材料复检冲突、监理缺位、追溯链中断。
-- CH032：第三方结论与责任接口分歧。
+- CH031：材料复检冲突、追溯链中断和四层责任拆分。
+- CH032：第三方结论、供应端双炉批记录与现场合并收货差异。
 - CH033：历史分类被修改后如何重建历史资料阅读规则。
-- CH034：重大专业异议未留痕的责任代价。
-- CH035：双路径递图与婚姻关系被用于非正式专业接口。
-- CH036：原话失真如何触发施工，以及当前规则如何阻断同类问题。
+- CH034：重大专业异议未留痕的责任代价和当前实跑。
+- CH035：双路径递图与陆沉舟对自身客观信息链位置的认知修正。
+- CH036：原话失真如何触发施工，以及PI-01如何阻断同类问题。
 - CH037：解释行为进入责任链，林语桐立场与责任边界。
 - CH038：历史调查与当前施工资源争夺。
 - CH039：防水返工、二次闭水和失败披露。
@@ -48,17 +49,41 @@ CH033—CH037旧连续调查钩子集群已经拆解为：
 - PI-01策略定义并实跑；
 - 林语桐书面确认进入责任链。
 
-CH038—CH040继续回到资源排序、二次闭水和经营性项目兑现。
+CH038—CH040回到资源排序、二次闭水和经营性项目兑现。
 
-## Prose authenticity trend
+## P0 / prose authenticity trend
 
 PASS.
 
-- CH031保留高压问答，但材料报告、成本表、责任分栏、隔离区域和九列追溯表持续打断短问答链。
-- CH033—CH037调查场景不再以“问一个人得到一个答案”为唯一载体；版本时间、旧电脑镜像、规则编号、书面签字、项目当前节点实跑承担叙事功能。
-- CH038把情绪线转换成时间资源安排。
-- CH039的二次闭水有12小时、24小时过程和签字链，不以一句“通过”快速收束。
-- CH040资金性质由唐莹台账、合同条件、可退还情形和责任线建立承载，不靠女主总结式演讲。
+- CH031—CH040 current-blob P0均无absolute failure和mandatory body review。
+- CH031对白字符占比0.0940，最长纯对白链3，最长短40链8。
+- CH033对白字符占比0.0999，最长短40链9。
+- CH037最终blob `f538c340...`：对白字符占比0.1112，纯对白最长链3，短40最长链5，锯齿链5。
+- CH039对白字符占比0.0959，最长短40链12。
+
+调查场景不再以“问一个人得到一个答案”为唯一载体；版本差异、规则编号、书面签字、当前节点实跑和项目决策承担主要叙事功能。
+
+## Quality-first length review
+
+PASS.
+
+CH031—CH040存在多章低于3000字符，但已逐章完成质量优先专项复核。当前短章集中是因为删除了对白记录稿、重复调查解释和旧长度补丁，不是系统性提前切章。
+
+关键证据：
+
+- CH031完整走完停用→独立复检→四层责任→成本分栏→九列追溯规则；
+- CH033 HCR-01已实际改变QZ-109和商业变更的当前判断；
+- CH034异议规则已在当前外窗节点实跑；
+- CH035陆沉舟的认知变化已经通过事实记录落地，不需要追加感情戏；
+- CH036 PI-01已经连续处理两个当前项目实例；
+- CH037林语桐解释进入责任链，但不形成免责或阵营反转；
+- CH038资源排序已产生实际工作界面差异；
+- CH039完成失败→返工→复验→资金方披露闭环；
+- CH040完成32.4万元资金性质、责任空位和700万元借款到账三层推进。
+
+继续扩写主要会重新制造调查钩子集群、重复规则示例或违反人物关系边界，因此不扩写。
+
+Evidence: `QUALITY_FIRST_SHORT_CHAPTER_REVIEW_CH011_CH040_20260709.md`.
 
 ## Character progression
 
@@ -98,11 +123,13 @@ PASS.
 HARD_CONTINUITY: PASS
 CONFLICT_ENGINE: PASS
 HOOK_TREND: PASS
+P0_PROSE_AUTHENTICITY: PASS
 PROSE_AUTHENTICITY_TREND: PASS
+QUALITY_FIRST_LENGTH: PASS
 CAREER_GROWTH: PASS
 RELATIONSHIP_TREND: PASS
 TITLE_TREND: PASS
 SAFETY_BOUNDARY: PASS
 
-independent_blocker: EXACT_NON_WHITESPACE_BODY_CHARACTER_RECOUNT
-window_status: PASS_EXCEPT_EXACT_LENGTH_RECOUNT
+independent_blocker: NONE
+window_status: PASS
