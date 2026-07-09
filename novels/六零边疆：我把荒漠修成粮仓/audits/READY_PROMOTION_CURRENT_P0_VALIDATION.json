@@ -3,7 +3,7 @@
   "patch_ref": "V2_2_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE_REAL_FAILURE_007",
   "input_scope": {
     "from": 1,
-    "to": 31,
+    "to": 34,
     "formal_dir": "novels/六零边疆：我把荒漠修成粮仓/formal"
   },
   "p0_manifest": "novels/六零边疆：我把荒漠修成粮仓/audits/P0_DIALOGUE_VISUAL_HARD_GATE_CURRENT_BLOBS.json",
@@ -162,17 +162,42 @@
       "chapter": "CH031",
       "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH031_纸不能再翻第二次.md",
       "blob_sha": "895b47eab14005e89f308672e7a16ae495a8a446"
+    },
+    {
+      "chapter": "CH032",
+      "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH032_往北四里线进了七连.md",
+      "blob_sha": "b10802d57b33819ad9ebe40cb083f423d6bc1d1b"
+    },
+    {
+      "chapter": "CH033",
+      "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH033_水口的工不是白出的.md",
+      "blob_sha": "2eb56093b5b7c38d92691774fcfaf3eb445e8868"
+    },
+    {
+      "chapter": "CH034",
+      "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH034_第三块苗先黄了.md",
+      "blob_sha": "7e38ac7b896effc1b81225d6a5d77b8aac681706"
     }
   ],
   "stale_blob_chapters": [],
   "missing_metric_chapters": [
-    "CH031"
+    "CH033",
+    "CH034"
   ],
-  "absolute_failures": [],
-  "mandatory_body_review_chapters": [],
+  "absolute_failures": [
+    "CH031",
+    "CH032"
+  ],
+  "mandatory_body_review_chapters": [
+    "CH031",
+    "CH032"
+  ],
   "promotion_result": "FAIL",
   "ready_after_strong_qa_allowed": false,
   "blocking_reasons": [
-    "missing_metric_chapters=['CH031']"
+    "p0_manifest_result=FAIL",
+    "absolute_failures=['CH031', 'CH032']",
+    "mandatory_body_review_chapters=['CH031', 'CH032']",
+    "missing_metric_chapters=['CH033', 'CH034']"
   ]
 }
