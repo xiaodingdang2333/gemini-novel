@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "request_id": "sample-20260710-web-e2e-fast-transmigration-r1",
   "status": "running",
-  "updated_at": "2026-07-10T00:40:03+08:00",
+  "updated_at": "2026-07-10T00:40:08+08:00",
   "effective_sample_count": 0,
   "packet_dir": "sample-results/sample-20260710-web-e2e-fast-transmigration-r1/packets",
   "progress": {
-    "stage": "acquiring_sample",
-    "message": "Attempting candidate 1/5.",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 1/5.",
     "current_index": 1,
     "total_candidates": 5,
     "effective_sample_count": 0,
@@ -25,8 +25,9 @@
       "author": "岁岁儿",
       "legal_access_status": "automation_allowed",
       "identity_confidence": "medium",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "failed",
+      "quality_status": "failed",
+      "failure_reason": "sonovel-client: fetch failed"
     }
   ],
   "dry_run": false
