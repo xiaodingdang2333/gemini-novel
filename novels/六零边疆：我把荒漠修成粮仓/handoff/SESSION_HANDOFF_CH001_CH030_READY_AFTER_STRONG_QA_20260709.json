@@ -9,6 +9,13 @@
   "latest_completed_window": "CH021-CH030",
   "completed_window_status": "READY_AFTER_STRONG_QA",
   "current_latest_chapter": "CH030_第一张工单上没有粮仓",
+  "prose_reference_band": "CH001-CH010",
+  "p0_dialogue_visual_gate": "V2_2_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE_REAL_FAILURE_007",
+  "current_p0_manifest": "novels/六零边疆：我把荒漠修成粮仓/audits/P0_DIALOGUE_VISUAL_HARD_GATE_CURRENT_BLOBS.json",
+  "current_p0_semantic_review": "novels/六零边疆：我把荒漠修成粮仓/audits/P0_DIALOGUE_VISUAL_SEMANTIC_REVIEW_CH001_CH030.md",
+  "current_strong_qa_revalidation": "novels/六零边疆：我把荒漠修成粮仓/audits/CHAPTER_STRONG_QA_REVALIDATION_CH001_CH030_AFTER_DIALOGUE_HARD_GATE.md",
+  "ready_promotion_validator": "scripts/validate_border_water_ready_current.py",
+  "ready_promotion_requires_current_p0_manifest": true,
   "current_story_position": "岔口二十天证据窗口已完成并在第23天形成正式汇总。200米代表性试挖把5.9里新支渠人工从单一粗判修正为带组织条件的区间；红柳滩三亩完成更完整灌排观察，半亩四小区麦种均见不齐出苗但尚未证明苗期和产量；五千工经生产科与连队共同决策分为共同段1500工、红柳滩扩大试验2500工、新支渠准备1000工。红柳滩扩大到30亩后，西二区局部整平暴露盐性下层土与运土距离成本，东一区则因天然洼地受到外来季节性来水影响，受纳水位抬高约3寸、排水落差缩小。沿老榆树滩/BM3方向旧路痕向北追测约3里，总体下降，终点较天然洼地低近2尺但中间有两处小反坡；现场发现无编号护石和破损油布纸片，仅辨出‘北排试线……’字样。",
   "protagonist_state": {
     "name": "沈砚秋",
@@ -81,11 +88,15 @@
     "hard_min": 2200,
     "soft_max_review_threshold": 3900,
     "paragraph_rule": "保持CH001-CH030正式正文当前自然阅读呼吸；禁止一句一段连续锯齿化、纯对白记录稿、短问短答链；允许现场高压动作和关键反应保留有限短节拍，但必须由动作、判断、关系变化或结果承载。",
-    "p0_gate": "PROSE_AUTHENTICITY_P0 must pass before ordinary Strong QA"
+    "dialogue_absolute_rule": "串行聊天记录式、采访/问卷式、客服式、会议纪要转对白式事实搬运均属于PROSE_AUTHENTICITY_P0硬风险；对白字符占比、纯对白段占比、短段/单句比例、纯对白链与sawtooth链必须由V2_2_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE_REAL_FAILURE_007对当前Git blob量化。机器数值PASS不能覆盖人工语义失败。",
+    "repair_rule": "命中硬失败或MANDATORY_BODY_REVIEW时必须做正文级语义修复，恢复场景状态、判断来源、第三人称组织、背景限制、信息成本、动作结果或责任/关系位置变化；禁止仅删空行、机械并段、拼接说话人、逗号串句或添加无功能动作。",
+    "automatic_reflow_rule": "自动prose reflow不得作为P0通过证据；本项目审计流水线不得自动修改formal正文。",
+    "p0_gate": "CURRENT_BLOB P0_DIALOGUE_VISUAL_HARD_GATE_V2 plus manual semantic dialogue review must pass before ordinary Strong QA",
+    "stale_rule": "任何formal正文blob变化立即使该章旧P0绑定失效；必须重生成动态current-blob manifest并通过READY promotion validator。"
   },
   "title_style_constraints": "章节标题长度和结构继续变化，避免机械统一格式和AI感；优先具体物件、数字、人物话语、工作结果、反差或悬念，不连续复制同一句式。",
   "next_window": "CH031-CH040",
-  "next_chapter_entry": "CH031从保护和辨读破损‘北排试线’材料、现场继续追踪向北旧线开始。必须先确认约3里总体下降之后线路是否继续、终止、穿过七连土地/运输路或进入其他受纳地，同时维持30亩扩大试验记录；不要直接把旧线认定为现成排水渠，更不能让破纸一次性解释BM3和旧反坡。",
+  "next_chapter_entry": "CH031从保护和辨读破损‘北排试线’材料、现场继续追踪向北旧线开始。必须先确认约3里总体下降之后线路是否继续、终止、穿过七连土地/运输路或进入其他受纳地，同时维持30亩扩大试验记录；不要直接把旧线认定为现成排水渠，更不能让破纸一次性解释BM3和旧反坡。写作时先遵守当前对话/页面质感P0硬门禁，禁止把测量调查、跨连协调或生产会议写成采访、问卷、客服或会议纪要式轮流对白。",
   "next_window_must_do": [
     "调查北排试线的真实用途、线路连续性与无编号护石/BM3可能关系，但保留历史材料残缺和误判可能",
     "推进30亩扩大试验至少一个更完整灌排周期，并让麦种观察从出苗进入苗情存活或返盐压力阶段",
@@ -94,7 +105,8 @@
     "实际执行至少一次十一连分水时段与老鸦河公共引水口清障工交换，让长期水源成本进入剧情",
     "继续推进旧渠洪水缺口永久处理、夹砂渗漏或风沙维护中的至少一项，不得让共同段问题凭空消失",
     "继续推进李秀梅/许平生的真实责任、错误与复核，许平生学习路线逻辑不能突然越级",
-    "周野川与沈砚秋感情线仅小幅推进，可加深‘看见异常但选择不问’的信任与压力，不得确定关系"
+    "周野川与沈砚秋感情线仅小幅推进，可加深‘看见异常但选择不问’的信任与压力，不得确定关系",
+    "CH031及以后每次formal正文新增或修改后，必须先更新动态current-blob P0 manifest；任何绝对失败或MANDATORY_BODY_REVIEW都必须正文级返修后重跑，禁止直接进入Strong QA或READY"
   ],
   "next_window_must_not_do": [
     "不得在CH031-CH040内直接把红柳滩写成成熟良田或高产粮仓",
@@ -105,7 +117,9 @@
     "不得突然出现系统、空间、未来仪器或科幻技术",
     "不得让生产科、吴铁生、马成虎或其他连队脸谱化成纯反派",
     "不得用大段技术说明书替代现场剧情",
-    "不得回退到一句一段、纯对白链或页面锯齿化正文"
+    "不得回退到一句一段、纯对白链或页面锯齿化正文",
+    "不得用采访/问卷/客服式连续问答搬运技术事实，不得把生产协调会直接写成多人轮流念方案的会议纪要",
+    "不得用自动reflow、删空行或机械并段伪造P0通过"
   ],
-  "resume_command": "继续《六零边疆：我把荒漠修成粮仓》，从最新工程快照恢复。读取main最新SESSION_HANDOFF、00_PROJECT.json、LL-BJ-WATER-002、CH021-CH030 Strong QA结果和CH028-CH030正式正文，然后从CH031开始生产CH031-CH040。不要重启NEW_BOOK_BOOTSTRAP，不要重审CH001-CH030。"
+  "resume_command": "继续《六零边疆：我把荒漠修成粮仓》，从最新工程快照恢复。读取main最新SESSION_HANDOFF、00_PROJECT.json、LL-BJ-WATER-002、P0_DIALOGUE_VISUAL_HARD_GATE_CURRENT_BLOBS.json、P0_DIALOGUE_VISUAL_SEMANTIC_REVIEW_CH001_CH030.md、CH001-CH030 dialogue-hard-gate Strong QA revalidation和CH028-CH030正式正文，然后从CH031开始生产CH031-CH040。不要重启NEW_BOOK_BOOTSTRAP，不要重审CH001-CH030。每次formal正文新增或修改后，先运行动态current-blob P0 dialogue visual gate；绝对失败、MANDATORY_BODY_REVIEW、missing或stale任一非空时必须正文级返修并重跑，禁止进入普通Strong QA或READY。自动prose reflow不得作为P0证据。"
 }
