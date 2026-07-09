@@ -9,7 +9,7 @@
     ],
     "target_window": [
       1,
-      37
+      39
     ]
   },
   "check_method": "current git blobs; blank-line paragraphs; quote/message dialogue chars; dialogue-only/dialogue-led; short20/short40; one-sentence; pure-dialogue and sawtooth runs",
@@ -1249,10 +1249,74 @@
       "reference_band_review_hits": [
         "REFERENCE_DRIFT:max_sawtooth_run"
       ]
+    },
+    {
+      "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH038_洪水口要石头.md",
+      "blob_sha": "38e5a827149f73dbc272a7e6c1b8015ca62ac31d",
+      "total_body_chars": 2197,
+      "total_paragraphs": 155,
+      "single_sentence_paragraph_count": 127,
+      "single_sentence_paragraph_ratio": 0.8194,
+      "short_paragraph_le20_count": 132,
+      "short_paragraph_le20_ratio": 0.8516,
+      "short_paragraph_le40_count": 151,
+      "short_paragraph_le40_ratio": 0.9742,
+      "dialogue_only_paragraph_count": 20,
+      "dialogue_only_paragraph_ratio": 0.129,
+      "dialogue_led_paragraph_count": 22,
+      "dialogue_led_paragraph_ratio": 0.1419,
+      "dialogue_character_ratio": 0.0806,
+      "non_dialogue_narrative_character_ratio": 0.9194,
+      "max_dialogue_only_run": 3,
+      "max_short_paragraph_le20_run": 33,
+      "max_short_paragraph_le40_run": 104,
+      "max_sawtooth_run": 64,
+      "chapter": "CH038",
+      "result": "FAIL",
+      "absolute_failures": [
+        "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_short40_run>=24",
+        "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_sawtooth_run>=20"
+      ],
+      "reference_band_review_hits": [
+        "REFERENCE_DRIFT:short20_ratio",
+        "REFERENCE_DRIFT:max_sawtooth_run"
+      ]
+    },
+    {
+      "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH039_那条旧线只差半里.md",
+      "blob_sha": "150482834bf4d8abfc142501151293a56048a92f",
+      "total_body_chars": 1949,
+      "total_paragraphs": 135,
+      "single_sentence_paragraph_count": 122,
+      "single_sentence_paragraph_ratio": 0.9037,
+      "short_paragraph_le20_count": 113,
+      "short_paragraph_le20_ratio": 0.837,
+      "short_paragraph_le40_count": 132,
+      "short_paragraph_le40_ratio": 0.9778,
+      "dialogue_only_paragraph_count": 6,
+      "dialogue_only_paragraph_ratio": 0.0444,
+      "dialogue_led_paragraph_count": 8,
+      "dialogue_led_paragraph_ratio": 0.0593,
+      "dialogue_character_ratio": 0.059,
+      "non_dialogue_narrative_character_ratio": 0.941,
+      "max_dialogue_only_run": 2,
+      "max_short_paragraph_le20_run": 17,
+      "max_short_paragraph_le40_run": 87,
+      "max_sawtooth_run": 39,
+      "chapter": "CH039",
+      "result": "FAIL",
+      "absolute_failures": [
+        "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_short40_run>=24",
+        "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_sawtooth_run>=20"
+      ],
+      "reference_band_review_hits": [
+        "REFERENCE_DRIFT:short20_ratio",
+        "REFERENCE_DRIFT:max_sawtooth_run"
+      ]
     }
   ],
   "core_metrics": {
-    "target_chapter_count": 37,
+    "target_chapter_count": 39,
     "absolute_failures": [
       "CH031",
       "CH032",
@@ -1260,7 +1324,9 @@
       "CH034",
       "CH035",
       "CH036",
-      "CH037"
+      "CH037",
+      "CH038",
+      "CH039"
     ],
     "mandatory_body_review_chapters": [
       "CH031",
@@ -1269,7 +1335,9 @@
       "CH034",
       "CH035",
       "CH036",
-      "CH037"
+      "CH037",
+      "CH038",
+      "CH039"
     ],
     "missing_metric_chapters": [],
     "reference_band": {
@@ -1286,7 +1354,9 @@
     "novels/六零边疆：我把荒漠修成粮仓/formal/CH034_第三块苗先黄了.md",
     "novels/六零边疆：我把荒漠修成粮仓/formal/CH035_旧护石下没有BM3.md",
     "novels/六零边疆：我把荒漠修成粮仓/formal/CH036_马成虎不让水过路.md",
-    "novels/六零边疆：我把荒漠修成粮仓/formal/CH037_两寸水把三十亩分成两半.md"
+    "novels/六零边疆：我把荒漠修成粮仓/formal/CH037_两寸水把三十亩分成两半.md",
+    "novels/六零边疆：我把荒漠修成粮仓/formal/CH038_洪水口要石头.md",
+    "novels/六零边疆：我把荒漠修成粮仓/formal/CH039_那条旧线只差半里.md"
   ],
   "stale_blob_chapters": [],
   "post_fix_recalculation": "REQUIRED",
