@@ -1,0 +1,47 @@
+name: P0 hard gate LTL CH011-CH040
+
+on:
+  push:
+    paths:
+      - '.github/p0_hard_gate_ltl_ch011_ch040.trigger'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  p0-hard-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run current-blob P0 dialogue visual hard gate
+        id: p0
+        continue-on-error: true
+        run: |
+          python3 scripts/p0_dialogue_visual_hard_gate_v2.py \
+            --formal-dir 'novels/离婚当天我接手了他的烂尾楼/formal' \
+            --reference-from 1 \
+            --reference-to 10 \
+            --target-from 11 \
+            --target-to 40 \
+            --output-json 'novels/离婚当天我接手了他的烂尾楼/audits/P0_DIALOGUE_VISUAL_HARD_GATE_CH011_CH040_CURRENT_BLOBS_20260709.json'
+
+      - name: Commit P0 manifest even on failure
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 'novels/离婚当天我接手了他的烂尾楼/audits/P0_DIALOGUE_VISUAL_HARD_GATE_CH011_CH040_CURRENT_BLOBS_20260709.json'
+          if git diff --cached --quiet; then
+            echo 'No P0 manifest changes'
+          else
+            git commit -m 'Record current-blob P0 dialogue visual hard gate for LTL CH011-CH040'
+            git push
+          fi
+
+      - name: Enforce P0 result
+        if: steps.p0.outcome == 'failure'
+        run: exit 1
