@@ -1,8 +1,8 @@
-requested_at=2026-07-09T15:18:00+08:00
+requested_at=2026-07-09T15:31:00+08:00
 scope=CH011-CH040
 reference=CH001-CH010
 absolute_serial_dialogue_prohibition=true
-changed=CH021,CH026,CH037
+changed=CH026
 final_p0_targeted_remediation=true
 length_contract=LTL_CHAPTER_LENGTH_V2_QUALITY_FIRST
 require_current_blob_sha=true
