@@ -9,7 +9,7 @@
     ],
     "target_window": [
       1,
-      30
+      31
     ]
   },
   "check_method": "current git blobs; blank-line paragraphs; quote/message dialogue chars; dialogue-only/dialogue-led; short20/short40; one-sentence; pure-dialogue and sawtooth runs",
@@ -1025,12 +1025,47 @@
       "result": "PASS_NUMERIC",
       "absolute_failures": [],
       "reference_band_review_hits": []
+    },
+    {
+      "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH031_纸不能再翻第二次.md",
+      "blob_sha": "895b47eab14005e89f308672e7a16ae495a8a446",
+      "total_body_chars": 1892,
+      "total_paragraphs": 93,
+      "single_sentence_paragraph_count": 65,
+      "single_sentence_paragraph_ratio": 0.6989,
+      "short_paragraph_le20_count": 67,
+      "short_paragraph_le20_ratio": 0.7204,
+      "short_paragraph_le40_count": 82,
+      "short_paragraph_le40_ratio": 0.8817,
+      "dialogue_only_paragraph_count": 11,
+      "dialogue_only_paragraph_ratio": 0.1183,
+      "dialogue_led_paragraph_count": 17,
+      "dialogue_led_paragraph_ratio": 0.1828,
+      "dialogue_character_ratio": 0.0809,
+      "non_dialogue_narrative_character_ratio": 0.9191,
+      "max_dialogue_only_run": 4,
+      "max_short_paragraph_le20_run": 10,
+      "max_short_paragraph_le40_run": 49,
+      "max_sawtooth_run": 34,
+      "chapter": "CH031",
+      "result": "FAIL",
+      "absolute_failures": [
+        "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_short40_run>=24",
+        "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_sawtooth_run>=20"
+      ],
+      "reference_band_review_hits": [
+        "REFERENCE_DRIFT:max_sawtooth_run"
+      ]
     }
   ],
   "core_metrics": {
-    "target_chapter_count": 30,
-    "absolute_failures": [],
-    "mandatory_body_review_chapters": [],
+    "target_chapter_count": 31,
+    "absolute_failures": [
+      "CH031"
+    ],
+    "mandatory_body_review_chapters": [
+      "CH031"
+    ],
     "missing_metric_chapters": [],
     "reference_band": {
       "dialogue_character_ratio_max": 0.4224,
@@ -1039,8 +1074,10 @@
       "max_sawtooth_run_max": 8.0
     }
   },
-  "hit_locations": [],
+  "hit_locations": [
+    "novels/六零边疆：我把荒漠修成粮仓/formal/CH031_纸不能再翻第二次.md"
+  ],
   "stale_blob_chapters": [],
-  "post_fix_recalculation": "NOT_REQUIRED",
-  "p0_manifest_result": "PASS"
+  "post_fix_recalculation": "REQUIRED",
+  "p0_manifest_result": "FAIL"
 }
