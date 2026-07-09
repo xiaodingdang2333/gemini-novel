@@ -1,31 +1,34 @@
-name: Reflow and audit border water CH011-CH020
+name: Audit border water CH011-CH020 structure
 on:
   push:
     branches: [main]
     paths:
       - 'novels/六零边疆：我把荒漠修成粮仓/formal/CH01*.md'
       - 'novels/六零边疆：我把荒漠修成粮仓/formal/CH020_*.md'
-      - 'scripts/reflow_border_water_ch011_ch020.py'
       - 'scripts/audit_border_water_ch011_ch020.py'
       - '.github/workflows/reflow-audit-border-water-ch011-ch020.yml'
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  reflow_audit:
+  structural_audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
-      - name: Reflow prose
-        run: python3 scripts/reflow_border_water_ch011_ch020.py
-      - name: Audit structure
+      - name: Audit structure without mutating prose
         run: python3 scripts/audit_border_water_ch011_ch020.py
-      - name: Commit results
+      - name: Commit audit result
         run: |
           git config user.name 'novel-workflow-bot'
           git config user.email 'actions@users.noreply.github.com'
-          git add 'novels/六零边疆：我把荒漠修成粮仓/formal' 'novels/六零边疆：我把荒漠修成粮仓/audits/AUTO_STRUCTURAL_AUDIT_CH011_CH020.json'
-          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'Reflow and audit border water CH011-CH020'; git push origin HEAD:main; fi
+          git add 'novels/六零边疆：我把荒漠修成粮仓/audits/AUTO_STRUCTURAL_AUDIT_CH011_CH020.json'
+          if git diff --cached --quiet; then
+            echo 'No audit changes'
+          else
+            git commit -m 'Audit border water CH011-CH020 structure without prose reflow'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
