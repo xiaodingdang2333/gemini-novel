@@ -90,6 +90,19 @@ Sample automation runs only when the request or book declares:
 
 Otherwise the worker marks the material as `manual_required`.
 
+## Sample Candidate Pool
+
+For sample acquisition, request files should contain five times the desired
+effective sample count:
+
+- need 1 effective sample: provide 5 candidates
+- need 2 effective samples: provide 10 candidates
+- need 3 effective samples: provide 15 candidates
+
+The worker attempts candidates in order and stops once `min_effective_samples`
+is reached. Each candidate attempt updates `sample-results/<request_id>/status.json`
+so `/novel-jobs` on the 8090 page can show live progress.
+
 ## Git Safety
 
 Workers commit only files they generate or update. They do not force-push.

@@ -91,11 +91,25 @@ def validate_sample_request(path: Path, errors: list[str]) -> None:
         errors.append(f"{path}: invalid status {data.get('status')!r}")
     if data.get("priority") not in PRIORITIES:
         errors.append(f"{path}: invalid priority {data.get('priority')!r}")
+    min_effective = data.get("min_effective_samples")
+    max_attempts = data.get("max_attempts")
+    if min_effective is not None and (not isinstance(min_effective, int) or min_effective < 1):
+        errors.append(f"{path}: min_effective_samples must be a positive integer")
+    if max_attempts is not None and (not isinstance(max_attempts, int) or max_attempts < 1):
+        errors.append(f"{path}: max_attempts must be a positive integer")
+    active_request = data.get("status") in {"pending", "claimed", "running"}
+    if active_request and isinstance(min_effective, int) and isinstance(max_attempts, int) and max_attempts < min_effective * 5:
+        errors.append(f"{path}: max_attempts must be at least min_effective_samples * 5")
+    fallback_round = data.get("fallback_round", 0)
+    if not isinstance(fallback_round, int) or not 0 <= fallback_round <= 3:
+        errors.append(f"{path}: fallback_round must be an integer from 0 to 3")
 
     books = data.get("books")
     if not isinstance(books, list) or not books:
         errors.append(f"{path}: books must be a non-empty array")
     else:
+        if active_request and isinstance(max_attempts, int) and len(books) < max_attempts:
+            errors.append(f"{path}: books must contain at least max_attempts candidates")
         for index, book in enumerate(books):
             if not isinstance(book, dict):
                 errors.append(f"{path}: books[{index}] must be an object")

@@ -30,6 +30,11 @@ The request must also declare a legal acquisition basis. Server automation only
 runs when the request or book declares an allowed basis and
 `automation_allowed: true`.
 
+Sample requests must use an oversized fallback pool. If the web workflow needs
+`N` effective samples, it should set `min_effective_samples: N`,
+`max_attempts: N * 5`, and provide at least `N * 5` candidate books sorted by
+priority. The server stops as soon as the effective target is reached.
+
 ### Sample Results
 
 Server workers write results under:
@@ -44,6 +49,12 @@ after submitting a sample request:
 - `completed` / `partially_completed`: usable result artifacts may be available
 - `failed` / `manual_material_required`: web workflow must choose an allowed
   replacement sample or ask the user for manual material
+
+When a request fails or returns too few effective samples, web ChatGPT should
+submit a replacement request with `fallback_round` incremented by 1 and
+`parent_request_id` set to the failed request. The default automatic fallback
+limit is 3 rounds. Fallback selection should stay in the same genre first, then
+expand to adjacent lists/platforms.
 
 Allowed result artifacts include acquisition manifests, normalized packets,
 basic statistics, and optional deep teardown outputs. Raw copyrighted full text

@@ -30,6 +30,8 @@
     "priority": { "enum": ["low", "normal", "high", "urgent"] },
     "min_effective_samples": { "type": "integer", "minimum": 1 },
     "max_attempts": { "type": "integer", "minimum": 1 },
+    "fallback_round": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "parent_request_id": { "type": "string" },
     "analysis_engine": { "enum": ["web_chatgpt", "server_scripts", "server_codex"] },
     "allow_codex": { "type": "boolean" },
     "codex_scope": { "enum": ["none", "packet_deep_teardown"] },

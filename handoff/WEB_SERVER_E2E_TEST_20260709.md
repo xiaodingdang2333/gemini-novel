@@ -79,6 +79,20 @@ updated_at: 2026-07-09T23:35:00+08:00
 
 `sample-requests/pending/<request_id>.json`
 
+样本请求必须使用 5 倍候选池：
+
+- 需要 1 本有效样本：提交 5 本候选。
+- 需要 2 本有效样本：提交 10 本候选。
+- 需要 3 本有效样本：提交 15 本候选。
+
+字段要求：
+
+- `min_effective_samples = N`
+- `max_attempts = N * 5`
+- `books.length >= max_attempts`
+- `fallback_round` 从 0 开始；补样请求每轮加 1。
+- 如果是补样请求，必须设置 `parent_request_id` 指向上一轮失败或不足的请求。
+
 每本样本必须写：
 
 - `title`
@@ -100,6 +114,13 @@ updated_at: 2026-07-09T23:35:00+08:00
 4. 如果 `status.json` 存在且 `status=running`，说明服务器 worker 已认领并正在处理，向用户展示 `progress.stage`、`progress.message` 和已排队书目。
 5. 如果 `status=completed` 或 `partially_completed`，读取 packet/teardown/统计结果继续新书流程。
 6. 如果 `status=failed`、`manual_material_required` 或有效样本数不足，必须按 2.2-LTS 缺口规则换同类替代样本或扩大搜索范围，不得停在“等服务器”。
+7. 自动补样最多 3 轮。第 3 轮仍不足时，停止自动补样，汇总失败原因，建议换相邻题材、扩大平台或由用户提供人工样本。
+
+默认不要让 ChatGPT 高频轮询。用户需要实时看进度时，优先打开 8090 网页：
+
+`/novel-jobs`
+
+该页面从 Git 状态文件读取 sample / upload / server-write 进度，只读展示，不触发任务。
 
 当前 E2E 测试的样本请求如果失败，网页应继续补同一缺口：`OPEN_KNOWLEDGE_GAP_FAST_TRANSMIGRATION_RECENT_NEW_BOOK_SIGNAL`，优先选择同题材、同平台、近期新书信号明确且能通过身份校验的替代样本。
 
