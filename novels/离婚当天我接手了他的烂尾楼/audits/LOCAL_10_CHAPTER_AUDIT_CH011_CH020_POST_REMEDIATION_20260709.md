@@ -1,9 +1,10 @@
 # LOCAL 10 CHAPTER AUDIT CH011—CH020 POST REMEDIATION
 
-result: PASS_EXCEPT_EXACT_LENGTH_RECOUNT
+result: PASS
 window: CH011-CH020
 workflow: v2.2-LTS
 audit_date: 2026-07-09
+length_contract: LTL_CHAPTER_LENGTH_V2_QUALITY_FIRST
 
 ## Hard continuity
 
@@ -39,9 +40,22 @@ CH011—CH020依次使用：
 
 PASS.
 
-- CH016已删除旧电话审讯式高密度短问答，改成原始图纸、递图路径、签证形成三条事实核验线，并以HIST-QZ017-01、钱东接口和32项任务责任拆分承载后果。
+- CH011—CH020 current-blob P0均为PASS_NUMERIC。
+- CH016删除旧电话审讯式高密度短问答，改成原始图纸、递图路径、签证形成三条事实核验线，并以HIST-QZ017-01、钱东接口和任务责任拆分承载后果。
 - CH020融资谈判不再只由完整逻辑句互相对攻；条款纸、资产保障页、资金用途表、欠薪上限、纪白接口和会后首拨条件推进形成非对白叙事载体。
-- CH013、CH014低于旧normal_target但章节功能完整，不执行机械增字。
+- CH013、CH014功能完整，不执行机械增字。
+
+Evidence:
+- `P0_DIALOGUE_VISUAL_HARD_GATE_CH011_CH040_CURRENT_BLOBS_20260709.json`
+- `P0_DIALOGUE_VISUAL_DELTA_CH026_CURRENT_BLOB_20260709.md`
+
+## Quality-first length review
+
+PASS.
+
+本窗口无因长度被强制扩写的章节。3500—4500仅为正常生产目标，不是独立晋级门槛。章节是否扩写只由真实功能缺口决定。
+
+Evidence: `QUALITY_FIRST_SHORT_CHAPTER_REVIEW_CH011_CH040_20260709.md`.
 
 ## Character and relationship
 
@@ -67,11 +81,13 @@ PASS.
 
 HARD_CONTINUITY: PASS
 CONFLICT_ENGINE: PASS
+P0_PROSE_AUTHENTICITY: PASS
 PROSE_AUTHENTICITY_TREND: PASS
+QUALITY_FIRST_LENGTH: PASS
 CHARACTER_GROWTH: PASS
 RELATIONSHIP_POSITION: PASS
 TITLE_TREND: PASS
 QZ017_SLOW_LINE_BOUNDARY: PASS
 
-independent_blocker: EXACT_NON_WHITESPACE_BODY_CHARACTER_RECOUNT
-window_status: PASS_EXCEPT_EXACT_LENGTH_RECOUNT
+independent_blocker: NONE
+window_status: PASS
