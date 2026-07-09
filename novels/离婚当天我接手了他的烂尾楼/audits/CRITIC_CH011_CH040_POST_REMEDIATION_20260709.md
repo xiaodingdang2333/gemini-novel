@@ -1,29 +1,33 @@
 # CRITIC CH011—CH040 POST REMEDIATION
 
-result: PASS_WITH_LENGTH_RECOUNT_BLOCKER
+result: PASS
 scope: CH011-CH040
 workflow: v2.2-LTS
 audit_date: 2026-07-09
+length_contract: LTL_CHAPTER_LENGTH_V2_QUALITY_FIRST
 
 ## Critic input
 
-- Latest `main` formal chapters CH011—CH040.
-- `P0_PROSE_AUTHENTICITY_AUDIT_CH011_CH040_POST_REMEDIATION_20260709.md`.
-- Three post-remediation 10-chapter audits.
-- `HOOK_TYPE_AUDIT_CH031_CH040_POST_REMEDIATION_20260709.md`.
-- Locked continuity in `SESSION_HANDOFF_CH001_CH010.json`.
+- current `main` formal chapters CH011—CH040;
+- `P0_DIALOGUE_VISUAL_HARD_GATE_CH011_CH040_CURRENT_BLOBS_20260709.json`;
+- `P0_DIALOGUE_VISUAL_DELTA_CH026_CURRENT_BLOB_20260709.md`;
+- `QUALITY_FIRST_SHORT_CHAPTER_REVIEW_CH011_CH040_20260709.md`;
+- three final post-remediation 10-chapter audits;
+- `HOOK_TYPE_AUDIT_CH031_CH040_POST_REMEDIATION_20260709.md`;
+- locked continuity in `SESSION_HANDOFF_CH001_CH010.json`.
 
 ## Critic questions
 
 1. Does the protagonist gain capability without paying project/action cost?
-2. Does QZ-017 become a detective novel engine and displace the female-career/project-recovery premise?
+2. Does QZ-017 become a detective-novel engine and displace the female-career/project-recovery premise?
 3. Are legal, finance, safety, testing and cost conclusions being produced by Xu Zhiyao alone?
 4. Does Lu Chenzhou become a wife-chasing resource provider or cartoon ex-husband?
 5. Do historical-material gaps get upgraded into crime conclusions without evidence?
-6. Are chapters padded only to satisfy length?
-7. Do chapter endings repeat the same deeper-mystery hook?
-8. Do money figures change meaning without accounting explanation?
-9. Does the project advance through speeches rather than executable rules and consequences?
+6. Are chapters expanded only to satisfy a fixed character count?
+7. Do paragraph consolidation and short chapters cause functional early cuts?
+8. Do chapter endings repeat the same deeper-mystery hook?
+9. Do money figures change meaning without accounting explanation?
+10. Does the project advance through speeches rather than executable rules and consequences?
 
 ## Findings
 
@@ -34,11 +38,11 @@ PASS.
 Xu Zhiyao's progression is action-backed:
 
 - CH016 leaves testing lead blank and explicitly searches for qualified third-party units.
-- CH020 introduces Ji Bai for financing/legal clauses rather than letting Xu Zhiyao self-certify law.
+- CH020/CH021 introduces Ji Bai for financing/legal clauses rather than letting Xu Zhiyao self-certify law.
 - CH021 separates legal advice from project decision: Ji Bai may advise waiting on wage payment, but Xu Zhiyao owns the project decision and cannot transfer responsibility to counsel.
 - CH023 distributes Nan Jia performance review across Han Zheng, Gao Lei, Tang Ying, Ji Bai, Zhou Yan and Jiang Li.
 - CH027 uses third-party testing and owner witness process.
-- CH030 proves delegation by letting a material-delivery defect close without Xu Zhiyao.
+- CH029/CH030 proves delegation by letting current-site problems close under delegated authority and escalation rules.
 - CH031 converts a steel traceability failure into a usable nine-field process after cost is already incurred.
 - CH040 again leaves community-operation owner TBD instead of self-assigning.
 
@@ -50,17 +54,18 @@ PASS_AFTER_REMEDIATION.
 
 Old failure: CH033—CH037 repeatedly deepened the same historical mystery.
 
-Post-remediation:
+Current structure:
 
-- historical evidence produces HCR-01;
-- oral objection failure produces written-close rule;
+- historical classification difference produces HCR-01 and immediately changes current QZ-109 / commercial-change reading;
+- old oral objection failure produces written-close rule and a current exterior-window live use;
 - dual delivery produces Lu Chenzhou cognition shift;
-- wording distortion produces PI-01 and current-site trial run;
-- Lin Yutong's interpretation enters responsibility chain;
+- wording distortion produces PI-01 and two current project uses;
+- Lin Yutong's interpretation enters responsibility chain without exoneration;
 - CH038 explicitly orders resources so current workface outranks immediate historical curiosity;
-- CH039 refuses unsafe 17F access despite new residual-equipment evidence.
+- CH039 refuses unsafe 17F access despite new residual-equipment evidence and completes the water-test failure loop;
+- CH040 moves into operating cash nature and missing operating capability.
 
-QZ-017 remains unresolved and useful, but does not own the only forward engine.
+QZ-017 remains unresolved and useful, but it is a slow parallel line rather than the only forward engine.
 
 ### 3. Professional role boundaries
 
@@ -100,30 +105,53 @@ PASS.
 - QZ-017 classification change is proven as a version difference; modifier identity remains unproven.
 - Zheng Bo's presence and Chengxian Digital companion do not prove he changed the ledger.
 - Gu Yance's death is not linked to the project's night light or abnormal power.
-- residual equipment form is labeled external-provided / original pending verification.
+- Residual equipment form is labeled external-provided / original pending verification.
 
-### 6. Padding risk
+### 6. Padding / fixed-count pressure
 
-PASS_MANUAL_REVIEW.
+PASS.
 
-Added material performs at least one of the allowed functions:
+The old `hard_min=3000` rule is superseded by `LTL_CHAPTER_LENGTH_V2_QUALITY_FIRST` because the old rule could force expansion after P0 paragraph consolidation even when chapter function was complete.
 
-- real consequence;
-- next executable action;
-- effective resistance;
-- interest divergence;
-- relationship/cognition change;
-- career/project-theme payoff.
+Current Critic does not ask “how to restore lost character count”. It asks whether the shorter chapter lacks a real function.
 
-No remediation section was added solely as weather, scenery, microexpression, repeated explanation or one-off fake resistance.
+`QUALITY_FIRST_SHORT_CHAPTER_REVIEW_CH011_CH040_20260709.md` reviews every current chapter below 3000 and records:
 
-### 7. Ending repetition
+- chapter_function;
+- completion_evidence;
+- consequence_or_next_action;
+- critic_no_padding_finding;
+- why_no_expansion.
+
+For the reviewed chapters, further expansion would mainly create repeated explanation, second scenes with identical rule function, QZ-017 mystery re-escalation, prohibited relationship inflation or project terminology padding.
+
+No expansion is ordered solely for character count.
+
+### 7. Paragraph consolidation / early-cut risk
+
+PASS.
+
+The post-P0 shorter chapters are not repeatedly cut immediately after discovery.
+
+Examples:
+
+- CH031 reaches cost separation and traceability-system change after the steel conflict;
+- CH033 applies HCR-01 to current decisions after discovering classification changes;
+- CH034 runs the objection rule on a current node;
+- CH036 runs PI-01 on current project cases;
+- CH038 turns resource ordering into actual work-interface behavior;
+- CH039 closes failure→rework→retest→funder disclosure;
+- CH040 completes acceptance, cooperation deposit nature, missing operations owner and third borrowing arrival.
+
+The CH031—CH040 short-chapter concentration comes from removing transcript-style dialogue and repeated investigation explanation, not from systematic premature chapter cuts.
+
+### 8. Ending repetition
 
 PASS.
 
 See hook audit. The old CH033—CH037 investigation cluster has been structurally diversified.
 
-### 8. Money/accounting continuity
+### 9. Money/accounting continuity
 
 PASS.
 
@@ -134,11 +162,11 @@ PASS.
 - 32.4万元 is a cooperation deposit, not sales revenue or free cash.
 - 9600万元 is a claimed historical debt amount, not automatically confirmed liability.
 
-### 9. Speech-vs-action test
+### 10. Speech-vs-action test
 
 PASS_AFTER_REMEDIATION.
 
-Key ideas are now followed by actions:
+Key ideas are followed by actions:
 
 - “facts/decision layers” -> recorded fact tables;
 - “team building” -> blank role, professional search and role distribution;
@@ -146,12 +174,28 @@ Key ideas are now followed by actions:
 - “Nan Jia may return” -> five-role capability review and workface boundary V2;
 - “public facts” -> source-owner responsibility system;
 - “sampling” -> five-unit residential sample and owner witness process;
-- “delegation” -> material-document defect closes without Xu Zhiyao;
-- “traceability” -> nine-field table and three physical isolation zones;
-- “professional opinions must remain original” -> PI-01 and exterior-window live trial;
-- “finish the work first” -> morning/afternoon resource ordering;
+- “delegation” -> workface issue and material-document defects close under delegated authority;
+- “traceability” -> nine-field table and material isolation;
+- “professional opinions must remain original” -> objection rule / PI-01 and current-site trial runs;
+- “finish the work first” -> morning/afternoon resource ordering that changes information flow;
 - “failure can be disclosed” -> failed water test included in Hengchuan acceptance package;
-- “project can receive its own money” -> deposit nature ledger and new operation responsibility line.
+- “project can receive its own money” -> deposit-nature ledger and new operation responsibility line.
+
+## P0 evidence status
+
+Base full-manifest current-blob scan had only one remaining blocker, CH026, and no mandatory body review chapters.
+
+CH026 was then rewritten to current blob `022a618fe20bb55dbeee35dea9eaee33e1f68fca` and remeasured with the same executable script algorithm:
+
+- max_short_paragraph_le40_run: 22 (<24 hard-fail line)
+- max_sawtooth_run: 6 (<20)
+- max_dialogue_only_run: 3 (<10)
+- dialogue_character_ratio: 0.1297 (<0.45)
+- reference-band drift hits: []
+
+Evidence: `P0_DIALOGUE_VISUAL_DELTA_CH026_CURRENT_BLOB_20260709.md`.
+
+Effective P0 result for CH011—CH040: PASS.
 
 ## Critic verdict
 
@@ -162,12 +206,13 @@ CHARACTER_ARC: PASS
 RELATIONSHIP_ARC: PASS
 INVESTIGATION_BALANCE: PASS_AFTER_REMEDIATION
 HOOK_TREND: PASS
+QUALITY_FIRST_LENGTH: PASS
 PADDING_RISK: PASS
+EARLY_CUT_TREND: PASS
 MONEY_CONTINUITY: PASS
 ACTION_CONSEQUENCE: PASS_AFTER_REMEDIATION
 
-CRITIC: PASS_WITH_LENGTH_RECOUNT_BLOCKER
+CRITIC: PASS
+blocking_issue: NONE
 
-blocking_issue: EXACT_NON_WHITESPACE_BODY_CHARACTER_RECOUNT
-
-No further prose/body rewrite is ordered by Critic at this stage unless exact recount identifies a chapter below hard_min=3000 or a later numeric scan locates a new calculable P0 failure.
+No further prose/body rewrite is ordered by Critic for CH011—CH040. Reopen only for a new provable hard-continuity conflict or a new current-blob P0 failure.
