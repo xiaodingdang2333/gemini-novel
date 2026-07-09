@@ -3,7 +3,7 @@
   "patch_ref": "V2_2_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE_REAL_FAILURE_007",
   "input_scope": {
     "from": 1,
-    "to": 40,
+    "to": 42,
     "formal_dir": "novels/六零边疆：我把荒漠修成粮仓/formal"
   },
   "p0_manifest": "novels/六零边疆：我把荒漠修成粮仓/audits/P0_DIALOGUE_VISUAL_HARD_GATE_CURRENT_BLOBS.json",
@@ -207,13 +207,27 @@
       "chapter": "CH040",
       "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH040_排出去的盐落到谁家.md",
       "blob_sha": "1c24567e9acb93632a1f303f00de03a13f3ce67d"
+    },
+    {
+      "chapter": "CH041",
+      "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH041_旧沟往东不等于水往东.md",
+      "blob_sha": "be02a30c4c5801f7a7999ed095ab2d29ac596144"
+    },
+    {
+      "chapter": "CH042",
+      "path": "novels/六零边疆：我把荒漠修成粮仓/formal/CH042_三道缺口水走了两条路.md",
+      "blob_sha": "e478eeb90059467d96a805e06b840214e0348f17"
     }
   ],
   "stale_blob_chapters": [],
-  "missing_metric_chapters": [],
+  "missing_metric_chapters": [
+    "CH042"
+  ],
   "absolute_failures": [],
   "mandatory_body_review_chapters": [],
-  "promotion_result": "PASS",
-  "ready_after_strong_qa_allowed": true,
-  "blocking_reasons": []
+  "promotion_result": "FAIL",
+  "ready_after_strong_qa_allowed": false,
+  "blocking_reasons": [
+    "missing_metric_chapters=['CH042']"
+  ]
 }
