@@ -1,0 +1,46 @@
+name: Validate LTL READY promotion current P0 manifest
+
+on:
+  push:
+    paths:
+      - '.github/validate_ltl_ready_promotion_current_p0.trigger'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate-ready:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate current blob P0 manifest before READY
+        id: validate
+        continue-on-error: true
+        run: |
+          python3 scripts/validate_ready_promotion_v22.py \
+            --formal-dir 'novels/离婚当天我接手了他的烂尾楼/formal' \
+            --p0-manifest 'novels/离婚当天我接手了他的烂尾楼/audits/P0_DIALOGUE_VISUAL_HARD_GATE_CH011_CH040_CURRENT_BLOBS_20260709.json' \
+            --from-chapter 11 \
+            --to-chapter 40 \
+            --output-json 'novels/离婚当天我接手了他的烂尾楼/audits/READY_PROMOTION_VALIDATION_CH011_CH040_CURRENT_P0_20260709.json'
+
+      - name: Commit validation evidence even on failure
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 'novels/离婚当天我接手了他的烂尾楼/audits/READY_PROMOTION_VALIDATION_CH011_CH040_CURRENT_P0_20260709.json'
+          if git diff --cached --quiet; then
+            echo 'No validation evidence changes'
+          else
+            git commit -m 'Record LTL READY promotion validation against current P0 manifest'
+            git push
+          fi
+
+      - name: Enforce READY validation
+        if: steps.validate.outcome == 'failure'
+        run: exit 1
