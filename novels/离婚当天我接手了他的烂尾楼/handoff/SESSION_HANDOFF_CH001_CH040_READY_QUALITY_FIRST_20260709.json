@@ -1,0 +1,171 @@
+{
+  "snapshot_id": "LTL-SESSION-HANDOFF-CH001-CH040-QUALITY-FIRST-READY-20260709",
+  "project": "离婚当天，我接手了他的烂尾楼",
+  "author": "桃枝醒醒",
+  "workflow_version": "2.2-LTS",
+  "authoritative_branch": "main",
+  "minimum_verified_ref": "d86dc89bbb889b37e0b548486038dfb6702e5257",
+  "formal_until": "CH040",
+  "ready_window": "CH001-CH040",
+  "status": "READY_AFTER_STRONG_QA",
+  "upload_status": "READY_CH001_CH040",
+  "resume_from": "CH041",
+  "do_not_restart_new_book_bootstrap": true,
+  "do_not_reopen_ch001_ch040_without_new_hard_conflict_or_current_blob_p0_failure": true,
+  "quality_incident": {
+    "incident": "CH011-CH040 developed dialogue-transcript and sawtooth short-paragraph page texture despite prior Strong QA/READY text",
+    "root_cause": [
+      "old QA reused semantic PASS without a current-blob machine dialogue/page-texture manifest",
+      "old length hard minimum could push remediation toward padding after paragraph consolidation",
+      "trigger-push Actions execution was unreliable for connector-created pushes"
+    ],
+    "remediation": [
+      "body-level rewrite of CH011-CH040 against CH001-CH010 prose reference band",
+      "second-pass paragraph organization remediation for CH020-CH040",
+      "targeted final consolidation of CH021, CH026 and CH037",
+      "hook rebalance for CH033, CH034, CH035, CH036, CH037 and CH039",
+      "full current-blob machine P0 rerun through PR-triggered GitHub Actions",
+      "READY promotion validator run against the full current-blob manifest"
+    ],
+    "system_fix": [
+      "P0 hard-gate workflow now supports same-repo pull_request execution and commits manifest evidence back to PR head",
+      "READY promotion validation workflow now supports same-repo pull_request execution and commits validation evidence back to PR head",
+      "chapter length contract upgraded to LTL_CHAPTER_LENGTH_V2_QUALITY_FIRST"
+    ]
+  },
+  "length_contract": {
+    "id": "LTL_CHAPTER_LENGTH_V2_QUALITY_FIRST",
+    "normal_target": "3500-4500 non-whitespace body characters",
+    "strong_review_below": 3000,
+    "quality_exception_review_below": 2600,
+    "hard_principle": "length alone cannot force expansion or produce independent promotion failure",
+    "expansion_rule": "expand only for a real chapter-function gap, real consequence, next action, effective resistance/interest divergence, relationship/cognition payoff or career/project payoff",
+    "anti_padding": "if further expansion only repeats explanation, duplicates a same-function scene, manufactures fake resistance, adds useless microexpression/scenery, re-escalates the old mystery cluster or pads with project terminology, retain the shorter version",
+    "evidence_ref": "novels/离婚当天我接手了他的烂尾楼/CHAPTER_LENGTH_CONTRACT.md"
+  },
+  "p0_gate": {
+    "manifest_ref": "novels/离婚当天我接手了他的烂尾楼/audits/P0_DIALOGUE_VISUAL_HARD_GATE_CH011_CH040_CURRENT_BLOBS_20260709.json",
+    "result": "PASS",
+    "target_chapter_count": 30,
+    "absolute_failures": [],
+    "mandatory_body_review_chapters": [],
+    "missing_metric_chapters": [],
+    "stale_blob_chapters": [],
+    "hit_locations": [],
+    "post_fix_recalculation": "NOT_REQUIRED",
+    "serial_dialogue_absolute_prohibition": true,
+    "important_rule": "any formal body blob change invalidates that chapter's old P0 evidence and requires a full machine P0 rerun before READY restoration"
+  },
+  "ready_promotion_lock": {
+    "validation_ref": "novels/离婚当天我接手了他的烂尾楼/audits/READY_PROMOTION_VALIDATION_CH011_CH040_CURRENT_P0_20260709.json",
+    "promotion_result": "PASS",
+    "ready_after_strong_qa_allowed": true,
+    "stale_blob_chapters": [],
+    "missing_metric_chapters": [],
+    "absolute_failures": [],
+    "mandatory_body_review_chapters": [],
+    "blocking_reasons": []
+  },
+  "qa_evidence": {
+    "strong_qa_ref": "novels/离婚当天我接手了他的烂尾楼/audits/CHAPTER_STRONG_QA_CH011_CH040_POST_REMEDIATION_20260709.md",
+    "strong_qa_result": "PASS",
+    "critic_ref": "novels/离婚当天我接手了他的烂尾楼/audits/CRITIC_CH011_CH040_POST_REMEDIATION_20260709.md",
+    "critic_result": "PASS",
+    "quality_first_short_review_ref": "novels/离婚当天我接手了他的烂尾楼/audits/QUALITY_FIRST_SHORT_CHAPTER_REVIEW_CH011_CH040_20260709.md",
+    "quality_first_short_review_result": "PASS",
+    "local_10_chapter_audits": {
+      "CH011_CH020": "PASS",
+      "CH021_CH030": "PASS",
+      "CH031_CH040": "PASS"
+    },
+    "hook_audit_ref": "novels/离婚当天我接手了他的烂尾楼/audits/HOOK_TYPE_AUDIT_CH031_CH040_POST_REMEDIATION_20260709.md",
+    "hook_audit_result": "PASS"
+  },
+  "current_story_state": {
+    "project": "澜庭",
+    "xu_zhiyao": {
+      "age": 29,
+      "background": "top architecture background, national competition gold medal, former Qiheng scheme lead, away from formal workplace for three years",
+      "current_growth": [
+        "completed first-stage problem splitting",
+        "can separate fact layer, decision layer and responsibility layer",
+        "can leave missing professional roles blank instead of self-filling",
+        "can delegate current-site decisions through explicit escalation rules",
+        "can separate historical responsibility from current performance evaluation",
+        "can separate money arrival, payment, output, material evidence and responsibility"
+      ],
+      "prohibited_jump": "must not become an all-purpose lawyer, auditor, structural engineer, accountant or criminal investigator"
+    },
+    "lu_chenzhou": {
+      "age": 33,
+      "role": "陆氏地产集团副总裁",
+      "relationship_state": "cognitive recalibration only",
+      "locked_boundary": "no sudden wife-chasing, licking-dog behavior, jealousy-project plot or automatic bailout",
+      "current_change": "accepts that his second delivery-route transfer behavior objectively belongs in the information chain and uses project channels rather than deciding what Xu Zhiyao needs to know"
+    },
+    "zhou_yan": "limited project/site coordination interface; still questions Xu Zhiyao and retains independent judgment",
+    "zhao_zhonghai": "creditor and fact collaborator; first verified wage batch changed return willingness but did not erase debt identity",
+    "lin_yutong": "historical handover interface; her interpretation of 暂缓施工 is written into the responsibility chain; no crime conclusion and no faction flip",
+    "gao_lei": "third-party safety consultant; main tower/basement/distribution-room safety boundary remains active",
+    "wei_chenghai": "historical chief engineer and current trial technical interface; old oral objection cost is recorded; historical responsibility and current performance are evaluated separately"
+  },
+  "locked_money_and_case_facts": {
+    "public_lawsuits": 47,
+    "historical_engineering_claim": "about 1.86亿元",
+    "project_account_balance": "873.42万元, not all freely spendable",
+    "free_cash_after_ch019": "602万元",
+    "first_verified_wage_payment": "118.6万元",
+    "hengchuan_stage_borrowing": ["300万元", "500万元", "700万元"],
+    "nan_jia_claim": "9600万元 historical claim, not automatically confirmed",
+    "special_fund_1800": {
+      "arrival": "three years ago March 15",
+      "payments": ["March 17 300万", "March 18 500万", "March 21 420万", "March 25 580万"],
+      "total": "1800万"
+    },
+    "kaicheng_420": "bank flow confirms payment existed; missing bank receipt attachment is a material/attachment gap, not missing funds",
+    "community_cooperation_deposit": "32.4万元; cooperation deposit, not sales revenue, profit or free cash"
+  },
+  "qz017_slow_line": {
+    "status": "OPEN_SLOW_PARALLEL_LINE",
+    "confirmed": [
+      "QZ-017 annotation source found and handwriting verified",
+      "Lu Chenzhou confirms he handed over a drawing and is the actual transfer person in the second delivery route",
+      "same-day direct local express route from Lin Tong/Lin Yutong side to Xu Zhiyao exists",
+      "QZ-017 category changed from design change to structural repair/quality rectification in a post-stoppage ledger version",
+      "12 of 117 visa items had classification changes in the same modification window",
+      "HCR-01 historical classification review rule is active",
+      "Xu Zhiyao original wording was 暂缓施工",
+      "Zheng Bo transmitted 技术上可继续深化准备",
+      "Deng Lin transmitted 许知遥说可以先做准备",
+      "PI-01 professional-opinion construction-trigger rule is active",
+      "Lin Yutong signed her interpretation that 暂缓施工 meant feasibility was not directly rejected, but did not equal formal construction permission",
+      "external equipment-removal confirmation says residual fixed cabin and track structures were left for site disposal"
+    ],
+    "not_confirmed": [
+      "who modified the visa ledger classification",
+      "complete seven-box destruction/cleanup range and basis",
+      "full relationship among Aurora Interactive, Chengxian Digital and the high-altitude project",
+      "whether remote-control/system-account/debug rights remained",
+      "whether recent abnormal peripheral energization targeted residual 17F structures",
+      "final historical responsibility conclusion"
+    ],
+    "safety_boundary": "17F remains isolated and powered off; no testing and no entry into unopened floors until safety conditions are satisfied"
+  },
+  "current_project_payoff": {
+    "support_building": "one号房 accepted on day 18 after steel stop and waterproof rework; failure/rework/retest evidence was disclosed to Hengchuan",
+    "owner_credit": "public status page uses source-owner responsibility and does not promise unknown time",
+    "site_management": "current issues are handled through delegated authority and escalation conditions rather than all messages ending at Xu Zhiyao",
+    "operations": "经营与社区合作 line opened; first cooperation deposit formed; operations owner intentionally remains TBD pending recruitment/external adviser and role scope",
+    "next_stage_target": "先把能活的，活稳"
+  },
+  "next_production_rules": [
+    "resume from CH041; do not rewrite CH001-CH040 unless a new provable hard continuity conflict or current-blob machine P0 failure appears",
+    "preserve quality-first length contract; do not expand solely for character count",
+    "serial dialogue absolute prohibition remains true",
+    "after any formal body edit, old P0/Strong QA/window prose evidence for affected scope is invalid until full current-blob machine P0 rerun",
+    "QZ-017 remains a slow parallel line and must not regain a continuous deeper-mystery ending cluster",
+    "next professional upgrade should continue through contract output verification, cash nature, debt priority, team building and executable recovery path",
+    "legal/finance/cost/safety/material/operations specialists remain necessary",
+    "no full-project magical restart, no mysterious boss or windfall, no Lu Chenzhou private bailout"
+  ]
+}
