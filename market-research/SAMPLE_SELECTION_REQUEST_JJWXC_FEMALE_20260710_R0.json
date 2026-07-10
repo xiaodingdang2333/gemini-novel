@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "1.3",
   "request_id": "sample-20260710-web-isolated-jjwxc-female-r0",
   "branch": "web-newbook-female-20260710",
-  "status": "OFFICIAL_PUBLIC_FREE_WINDOWS_READY_SCOPED_PARTIAL_TEARDOWN",
+  "status": "TOP3_READY_FOR_USER_SELECTION",
   "platform": "晋江",
   "channel": "女频",
   "selection_window": "2026-07-10 current new-book ranking",
@@ -70,16 +70,30 @@
     "result_impact": "NONE_THIS_RUN_ALL_SELECTED_SAMPLES_HAVE_14_TO_17_USABLE_CHAPTERS",
     "required_future_fix": "Do not declare full OPENING_DEEP_TEARDOWN readiness below 10 contiguous usable opening chapters."
   },
-  "next_actions": [
-    "SOURCE_QUALITY_AUDIT on four scoped partial evidence windows",
-    "SAMPLE_DEDUP_CHECK against existing registry by title/author and available window fingerprints",
-    "MARKET_SURFACE_SCAN",
-    "OPENING_DEEP_TEARDOWN CH001-CH010",
-    "early-promise supplement on available CH011+",
-    "write branch-local staging synthesis only",
-    "do not KB_BATCH_MERGE into shared mutable market-kb while server Codex LTS optimization is active",
-    "generate 12 concepts across the three selected opportunity tracks",
-    "internal novelty and commercial screening",
-    "show the best 3 to the user"
-  ]
+  "completed_actions": [
+    "SOURCE_QUALITY_AUDIT PASS_FOR_SCOPED_PARTIAL_TEARDOWN",
+    "SAMPLE_DEDUP_CHECK 4_NEW_PARTIAL_EVIDENCE_SAMPLES",
+    "MARKET_SURFACE_SCAN x4",
+    "OPENING_DEEP_TEARDOWN CH001-CH010 x4",
+    "EARLY_PROMISE_SUPPLEMENT on available CH011+ x4",
+    "branch-local CROSS_SAMPLE_SYNTHESIS",
+    "generated 12 concepts across three selected opportunity tracks",
+    "internal novelty, commercial, long-run, trend and Fanqie-fit screening",
+    "selected best concept per opportunity track for user choice"
+  ],
+  "staging_refs": [
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/SOURCE_QUALITY_AUDIT.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/SAMPLE_DEDUP_CHECK.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/CROSS_SAMPLE_SYNTHESIS.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/SAMPLE_PARTIAL_7965143.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/SAMPLE_PARTIAL_10780873.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/SAMPLE_PARTIAL_10757937.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/SAMPLE_PARTIAL_10311068.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/CONCEPT_CANDIDATES_12_INTERNAL.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/CONCEPT_SCREENING_TOP3.json"
+  ],
+  "shared_kb_merge_status": "DEFERRED_BRANCH_ISOLATION_SERVER_CODEX_LTS_OPTIMIZATION_ACTIVE",
+  "top3_ids": ["E01", "N01", "H01"],
+  "formal_project_creation_allowed": false,
+  "next_action": "USER_SELECT_ONE_CONCEPT_THEN_CONFIRM_PUBLICATION_ACCOUNT_AUTHOR_NAME"
 }
