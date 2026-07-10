@@ -1,11 +1,9 @@
 name: JJWXC New Book Market Scan
 
 on:
-  push:
+  pull_request:
     branches:
-      - web-newbook-female-20260710
-    paths:
-      - .github/workflows/jjwxc-newbook-scan.yml
+      - web-market-scan-base-20260710
   workflow_dispatch:
 
 permissions:
