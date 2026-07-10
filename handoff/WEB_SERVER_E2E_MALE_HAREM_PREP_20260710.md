@@ -1,7 +1,7 @@
 # WEB/SERVER E2E 男频后宫项目初始化恢复点
 
-status: PUBLICATION_SETUP_READY_PROJECT_INITIALIZED
-updated_at: 2026-07-10T10:35:00+08:00
+status: FANQIE_WORK_CREATED_READY_FOR_WEB_CHAPTER_1
+updated_at: 2026-07-10T14:48:00+08:00
 workflow_version: 2.2-LTS
 current_task: WEB_SERVER_E2E_MALE_HAREM_NOVEL_PRODUCTION_TEST
 fanqie_account: account-a
@@ -55,8 +55,11 @@ project_path: novels/她们都以为我只救了她
 
 ## 番茄建书状态
 
-publication_setup_status: PUBLICATION_SETUP_READY
-fanqie_book_id: PENDING_SERVER_CREATION
+publication_setup_status: FANQIE_WORK_CREATED
+fanqie_book_id: 7660787631877278744
+creation_url: https://fanqienovel.com/main/writer/book-info/7660787631877278744?type=1
+creation_readback: title、账号、男频、标签、主角、简介和书号均已在番茄后台回读确认。
+cover_source: fanqie_template_cover
 formal_until: 0
 formal_text_created: false
 auto_upload_to_drafts: false
@@ -88,16 +91,14 @@ ARC001 已执行 PLOT_NOVELTY_REVIEW，结果 NOVELTY_CONDITIONAL_PASS。正式�
 ## 禁止事项
 
 当前阶段禁止：
-- 写任何 formal 正文；
 - 把规划事实当成已发生事实；
-- 标记 ready_for_draft_upload；
-- 上传草稿；
+- 在 CH001 质量门禁通过前标记 ready_for_draft_upload；
 - 自动发布；
 - 使用 server Codex 进行默认样本分析；
 - 声称《重燃2003》语义拆书已完成。
 
 ## 后续唯一动作
 
-SERVER_CREATE_FANQIE_WORK_THEN_WEB_WRITE_CHAPTER_1
+WEB_WRITE_CHAPTER_1_THROUGH_V22_CHAPTER_TRANSACTION
 
-服务器应先用 PUBLICATION_SETUP_READY 字段在 account-a / 西大水怪下创建番茄作品，并把真实 fanqie_book_id 回写 00_PROJECT.json 和 00_作品总控.md。服务器创建成功并提交 Git 后，WEB 再恢复项目，执行 CH001 章节合同 -> draft_candidate -> CRITIC_ROUTE -> QA -> COMMIT；不得跳过建书创建直接写 formal 正文。
+WEB 先恢复本项目并执行 CH001 章节合同 -> draft_candidate -> CRITIC_ROUTE -> QA -> COMMIT。只有 formal 与 P0/READY 证据均真实存在时，才可按本次用户授权 E2E 测试将 CH001 标记 ready_for_draft_upload；服务器随后独立复验后只上传番茄草稿，绝不自动发布。
