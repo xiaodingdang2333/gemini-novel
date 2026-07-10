@@ -1,0 +1,130 @@
+name: JJWXC New Book Market Scan
+
+on:
+  push:
+    branches:
+      - web-newbook-female-20260710
+    paths:
+      - .github/workflows/jjwxc-newbook-scan.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch current JJWXC ranking data
+        shell: bash
+        run: |
+          mkdir -p market-research
+          python - <<'PY'
+          import json
+          import time
+          import urllib.parse
+          import urllib.request
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
+
+          UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 JJWXC-Market-Research/1.0"
+
+          def get_json(urls):
+              errors = []
+              for url in urls:
+                  try:
+                      req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json,text/plain,*/*"})
+                      with urllib.request.urlopen(req, timeout=25) as resp:
+                          raw = resp.read()
+                      for enc in ("utf-8", "gb18030"):
+                          try:
+                              return json.loads(raw.decode(enc)), url
+                          except Exception:
+                              pass
+                      errors.append(f"{url}: undecodable/json-invalid length={len(raw)}")
+                  except Exception as exc:
+                      errors.append(f"{url}: {type(exc).__name__}: {exc}")
+              raise RuntimeError(" | ".join(errors))
+
+          new_list, new_source = get_json([
+              "https://app.jjwxc.org/androidapi/newDayList",
+              "http://app.jjwxc.org/androidapi/newDayList",
+              "https://app-cdn.jjwxc.net/androidapi/newDayList",
+              "http://app-cdn.jjwxc.net/androidapi/newDayList",
+          ])
+
+          month_list = None
+          month_source = None
+          month_error = None
+          try:
+              month_list, month_source = get_json([
+                  "https://app.robook.com/bookstore/getTop?channel=700001&offset=0&limit=100&versionCode=133",
+                  "http://app.robook.com/bookstore/getTop?channel=700001&offset=0&limit=100&versionCode=133",
+              ])
+          except Exception as exc:
+              month_error = str(exc)
+
+          if isinstance(new_list, dict):
+              candidates = new_list.get("items") or new_list.get("data") or new_list.get("list") or []
+          else:
+              candidates = new_list
+
+          enriched = []
+          detail_errors = []
+          for rank, item in enumerate(candidates[:100], start=1):
+              novel_id = item.get("novelId") or item.get("novelid")
+              row = {"rank": rank, "ranking_item": item, "detail": None}
+              if novel_id:
+                  try:
+                      detail, detail_source = get_json([
+                          f"https://app-cdn.jjwxc.net/androidapi/novelbasicinfo?novelId={urllib.parse.quote(str(novel_id))}",
+                          f"https://app.jjwxc.net/androidapi/novelbasicinfo?novelId={urllib.parse.quote(str(novel_id))}",
+                          f"http://app.jjwxc.net/androidapi/novelbasicinfo?novelId={urllib.parse.quote(str(novel_id))}",
+                      ])
+                      row["detail"] = detail
+                      row["detail_source"] = detail_source
+                  except Exception as exc:
+                      detail_errors.append({"rank": rank, "novel_id": novel_id, "error": str(exc)})
+              enriched.append(row)
+              time.sleep(0.08)
+
+          tz = timezone(timedelta(hours=8))
+          output = {
+              "schema_version": "1.0",
+              "purpose": "isolated current JJWXC new-book ranking market scan for female-novel ideation",
+              "fetched_at": datetime.now(tz).isoformat(),
+              "source": {
+                  "new_book_rank_endpoint": new_source,
+                  "monthly_romance_rank_endpoint": month_source,
+                  "monthly_romance_rank_error": month_error,
+              },
+              "new_book_rank_count": len(candidates),
+              "new_book_rank_enriched": enriched,
+              "detail_error_count": len(detail_errors),
+              "detail_errors": detail_errors,
+              "monthly_romance_rank_raw": month_list,
+          }
+          Path("market-research/jjwxc_newbook_scan_20260710.json").write_text(
+              json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8"
+          )
+          print(json.dumps({
+              "new_source": new_source,
+              "new_count": len(candidates),
+              "enriched": len(enriched),
+              "detail_errors": len(detail_errors),
+              "month_source": month_source,
+              "month_error": month_error,
+          }, ensure_ascii=False, indent=2))
+          PY
+      - name: Upload market scan artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jjwxc-newbook-scan-20260710
+          path: market-research/jjwxc_newbook_scan_20260710.json
+          if-no-files-found: error
+          retention-days: 7
