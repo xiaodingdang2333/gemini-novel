@@ -11,6 +11,8 @@ updated_at: 2026-07-09T23:35:00+08:00
 
 网页 ChatGPT 必须自动按本文件继续执行当前 ACTIVE 任务，不得要求用户重复说明终极目标或本轮测试链路。
 
+本口令的语义是 `EXECUTE_CURRENT_NEXT_ACTION_TO_TERMINAL_STATE`。不得只做恢复说明或进度汇报。本轮当 `next_action=WEB_NEW_CHAT_RESUME_AND_WRITE_CH003` 时，必须实际完成 CH003 候选、Critic、返修、Strong QA、提交事务、Git push 和草稿待上传标记后再结束回复。
+
 ## 用户当前目标
 
 用户要测试一条完整的网页 ChatGPT + 服务器 Git 队列小说生产链路，不希望再向网页 ChatGPT 重复解释整套任务。

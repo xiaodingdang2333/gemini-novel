@@ -58,6 +58,18 @@
     "ready_evidence_path": "novels/她们都以为我只救了她/audits/READY_PROMOTION_CH002_CURRENT_BLOB_20260710.json",
     "next_action": "WEB_NEW_CHAT_RESUME_AND_WRITE_CH003"
   },
+  "short_command_protocol": {
+    "command": "启动当前小说生产任务",
+    "mode": "EXECUTE_CURRENT_NEXT_ACTION_TO_TERMINAL_STATE",
+    "status_only_response_forbidden": true,
+    "current_required_terminal_state": "CH003_COMMITTED_READY_FOR_DRAFT_UPLOAD",
+    "stop_only_for": [
+      "LOGIN_REQUIRED",
+      "USER_EXCLUSIVE_AUTHORIZATION_REQUIRED",
+      "PLATFORM_HARD_ERROR",
+      "GIT_CONFLICT_REQUIRING_USER_DECISION"
+    ]
+  },
   "execution_policy": {
     "entrypoint": "CURRENT.json",
     "new_book": "load workflow then market-kb and run MARKET_OPPORTUNITY_SCAN/SAMPLE_COVERAGE_CHECK",

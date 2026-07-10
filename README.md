@@ -10,6 +10,8 @@
 
 网页 ChatGPT 收到这句话后，必须从 `CURRENT.json` 开始读取；如果 `current_task.status` 为 `ACTIVE`，立即读取 `current_task.handoff_path`，并按当前任务执行。不得要求用户重复解释长期目标、网页/服务器分工、Git 队列或旧 Action 废弃原因。
 
+“启动”是执行口令，不是状态查询。只要 `current_task.next_action` 是网页侧可执行动作，必须在本次会话中实际执行到该动作的终态，例如完成正文、Critic/Strong QA、章节提交事务、Git 提交和 `ready_for_draft_upload` 标记；不得只复述当前状态后结束。只有账号登录、用户专属授权、平台硬错误或仓库冲突确实需要人工时才停下。
+
 - `CURRENT.json`：全局入口与权威版本路由
 - `workflow/`：本地长篇小说工作流
 - `market-kb/`：共享番茄小说市场拆书知识库
