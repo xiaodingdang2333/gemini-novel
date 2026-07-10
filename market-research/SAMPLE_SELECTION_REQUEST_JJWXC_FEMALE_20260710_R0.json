@@ -1,86 +1,83 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "request_id": "sample-20260710-web-isolated-jjwxc-female-r0",
   "branch": "web-newbook-female-20260710",
-  "status": "WAITING_FOR_USER_SAMPLE_UPLOAD",
+  "status": "OFFICIAL_PUBLIC_FREE_WINDOWS_READY_SCOPED_PARTIAL_TEARDOWN",
   "platform": "晋江",
   "channel": "女频",
   "selection_window": "2026-07-10 current new-book ranking",
-  "purpose": "Refresh current JJWXC creative-source signal before generating 12 female-novel concepts for eventual Fanqie publication.",
+  "purpose": "Refresh current JJWXC creative-source opening and early-promise signals before generating 12 female-novel concepts for eventual Fanqie publication.",
   "shared_kb_write_policy": "READ_ONLY_DURING_SERVER_CODEX_LTS_OPTIMIZATION",
   "main_write_forbidden": true,
   "need_new_sample_count": 4,
-  "upload_branch_required": "web-newbook-female-20260710",
-  "recommended_upload_path": "source-samples/inbox-isolated/jjwxc-female-20260710/",
-  "download_rule": {
-    "required_duties": 4,
-    "per_duty": "Download the primary sample first; if unavailable, use the first accessible backup in order.",
-    "minimum_success": "One usable text per sample duty. Do not mechanically download all backups.",
-    "overlap_policy": "A sample may provide supplementary evidence for adjacent duties, but the four duties remain separately audited."
+  "manual_upload_required": false,
+  "manual_download_failure_observed": "User reported that all recommended current-ranking primary and backup titles were unavailable in SoNovel; do not continue blind backup expansion for this acquisition route.",
+  "acquisition_resolution": "OFFICIAL_PUBLIC_FREE_EVIDENCE_WINDOW",
+  "acquisition_resolution_ref": "web_workflow_discovery/JJWXC_CURRENT_NEW_BOOK_SAMPLE_ACQUISITION_LESSONS_20260710.md",
+  "evidence_window_audit_ref": "market-research/JJWXC_PARTIAL_EVIDENCE_WINDOW_AUDIT_20260710.json",
+  "evidence_scope": "CURRENT_JJWXC_2026_07_OPENING_AND_EARLY_PROMISE_SIGNAL",
+  "sample_status_required": "SAMPLE_PARTIAL",
+  "teardown_scope": {
+    "market_surface_scan": true,
+    "opening_deep_teardown_ch001_ch010": true,
+    "early_promise_supplement_available_chapters": true,
+    "early_arc_ch001_ch030": false,
+    "full_lifecycle_model": false,
+    "forbid_inference_of_unavailable_mid_late_stage": true
   },
-  "samples": [
+  "source_boundary": {
+    "allowed": ["official public chapter-list metadata", "official chapterContent for isvip=0 chapters"],
+    "forbidden": ["VIP download endpoint", "token-authenticated download", "decryption path"],
+    "raw_text_merge_policy": "Do not merge raw copyrighted chapter windows into main or shared market-kb; preserve metadata, fingerprints, structured teardown and evidence references."
+  },
+  "selected_samples": [
     {
       "ranking_position": 1,
       "title": "千禧年，拆迁分了十栋楼！",
       "author": "夜晚与星空",
       "sample_duty": "CURRENT_JJWXC_ERA_ASSET_LIFE_SIGNAL_A",
-      "selection_reason": "Current top-ranked original romance female-view signal; needed to separate resource-state reversal from ordinary era nostalgia and inspect how windfall resources transition into daily-life and long-line growth.",
-      "backups": [
-        {"ranking_position": 16, "title": "八十年代家属院", "author": "雁回书", "replacement_strength": "HIGH", "reason": "年代生活流、家属院群像、家庭职业与婚配资源同时进入日常因果。"},
-        {"ranking_position": 24, "title": "下乡知青回城咯", "author": "哇又", "replacement_strength": "HIGH", "reason": "回城改变资源与家庭位置，熟人家庭结构直接生成后续冲突。"},
-        {"ranking_position": 25, "title": "七零知青爹被认回豪门后", "author": "姜丝煮酒", "replacement_strength": "HIGH", "reason": "亲缘身份与家庭资源翻转，资源收益伴随家庭责任和角色重估。"},
-        {"ranking_position": 39, "title": "向往灿烂的嘉禾", "author": "江曲峤", "replacement_strength": "MEDIUM_HIGH", "reason": "失业主动转入松弛生活，再由生活状态转化为新事业和公开/私人关系机制。"},
-        {"ranking_position": 47, "title": "我家超市通末日副本", "author": "今天一块肉", "replacement_strength": "MEDIUM", "reason": "虽非年代文，但固定生活资产超市既是资源载体又持续生成义务、家人保护和长线问题。"}
-      ]
+      "usable_free_chapters": 15,
+      "scope": "CH001-CH010 opening deep teardown + CH011-CH015 early-promise supplement"
     },
     {
       "ranking_position": 3,
       "title": "六零之成了卷王的妹妹",
       "author": "长欣",
       "sample_duty": "CURRENT_JJWXC_ERA_FAMILY_ROLE_INVERSION_SIGNAL_B",
-      "selection_reason": "Top-three original romance female-view signal; needed to inspect family-role inversion, group dynamics and how a control-coded relationship is reframed as reader-positive support without copying the exact sister setup.",
-      "backups": [
-        {"ranking_position": 25, "title": "七零知青爹被认回豪门后", "author": "姜丝煮酒", "replacement_strength": "HIGH", "reason": "女儿、父亲、祖辈身份关系重新定价，家庭角色与全家资源走向绑定。"},
-        {"ranking_position": 24, "title": "下乡知青回城咯", "author": "哇又", "replacement_strength": "HIGH", "reason": "中间子女回城后重新进入家庭秩序，天然观察家庭排序、偏爱和角色反转。"},
-        {"ranking_position": 16, "title": "八十年代家属院", "author": "雁回书", "replacement_strength": "HIGH", "reason": "父母职业变化、女儿接班与婚配安排共同改变家庭分工，且有家属院群像。"},
-        {"ranking_position": 39, "title": "向往灿烂的嘉禾", "author": "江曲峤", "replacement_strength": "MEDIUM", "reason": "从高管到主动失业，个人角色重定义后迫使周围关系重新解释她的生活选择。"},
-        {"ranking_position": 65, "title": "娘子常青", "author": "和牛堡", "replacement_strength": "MEDIUM", "reason": "罪女、皇命之刀与世子刀鞘的角色定义不断反转，可补充负面角色编码被重新资源化的方法证据。"}
-      ]
+      "usable_free_chapters": 17,
+      "scope": "CH001-CH010 opening deep teardown + CH011-CH017 early-promise supplement"
     },
     {
       "ranking_position": 7,
       "title": "纯白乌鸦",
       "author": "春风榴火",
       "sample_duty": "CURRENT_JJWXC_NONHUMAN_RULE_RELATION_SIGNAL",
-      "selection_reason": "Top-ten nonhuman romance signal; needed to inspect how fantasy rules directly mutate protection, cohabitation, danger and intimacy boundaries rather than serving as decorative species tags.",
-      "backups": [
-        {"ranking_position": 38, "title": "一路货色[人外]", "author": "雷鹃和美", "replacement_strength": "VERY_HIGH", "reason": "外星人身份、任务报告与人类情感形成直接规则冲突，非人设定持续改变关系认知。"},
-        {"ranking_position": 20, "title": "背叛魔头夫君后", "author": "安南以南", "replacement_strength": "VERY_HIGH", "reason": "无窍心、动情后可被杀与妻子身份绑定，世界规则直接生成爱、背叛、危险和信息义务。"},
-        {"ranking_position": 41, "title": "安全屋求生法师有游戏攻略", "author": "北宸MCSW", "replacement_strength": "HIGH", "reason": "女主创造的智能生命获得真实生命，底层代码、创造者关系与情感成长共用同一规则载体。"},
-        {"ranking_position": 14, "title": "法师就该骑骑士", "author": "虫", "replacement_strength": "MEDIUM_HIGH", "reason": "神明所有物印记随女主变强扩展，身体规则、所有权风险和角色目标直接相互作用。"},
-        {"ranking_position": 67, "title": "一根能改变世界线的红线", "author": "蜡笔可乐", "replacement_strength": "MEDIUM", "reason": "世界线锚点与神秘力量持续改变人物行动和关系选择，可补规则与关系共因果设计证据。"}
-      ]
+      "usable_free_chapters": 15,
+      "scope": "CH001-CH010 opening deep teardown + CH011-CH015 early-promise supplement"
     },
     {
       "ranking_position": 9,
       "title": "蓄意上位[先婚后爱]",
       "author": "金裕",
       "sample_duty": "CURRENT_JJWXC_PUBLIC_PRIVATE_RELATION_SIGNAL",
-      "selection_reason": "Top-ten contemporary relationship signal; needed to inspect how private marriage status, public misrecognition, professional events and old information repeatedly reprice the relationship state.",
-      "backups": [
-        {"ranking_position": 32, "title": "暧昧期", "author": "又绵子", "replacement_strength": "VERY_HIGH", "reason": "镜头前死对头、私下长期亲密，同一综艺公开事件直接击穿公众误判。"},
-        {"ranking_position": 62, "title": "翡冷地", "author": "江知檀", "replacement_strength": "HIGH", "reason": "卧底、商战、马甲与先婚后爱叠加，公开身份和私人协作边界持续变化。"},
-        {"ranking_position": 37, "title": "错认闺蜜crush后的修罗场", "author": "有厌", "replacement_strength": "HIGH", "reason": "错误识别、公开社交场景与真实暧昧对象不断重估关系身份。"},
-        {"ranking_position": 15, "title": "初婚日记", "author": "寄欢", "replacement_strength": "HIGH", "reason": "合约婚姻、外界对高岭之花的认知与婚后私人状态形成持续反差。"},
-        {"ranking_position": 31, "title": "就爱你恃宠生娇", "author": "西呱几", "replacement_strength": "MEDIUM_HIGH", "reason": "公众地位、准妹夫前女友标签与私下关系形成高压身份差，外部评价持续改变关系成本。"}
-      ]
+      "usable_free_chapters": 14,
+      "scope": "CH001-CH010 opening deep teardown + CH011-CH014 early-promise supplement"
     }
   ],
-  "after_upload": [
-    "SAMPLE_DEDUP_CHECK",
-    "SOURCE_QUALITY_AUDIT",
-    "MARKET_SAMPLE_TEARDOWN only for new evidence windows",
-    "write branch-local staging synthesis",
+  "temporary_collector_threshold_finding": {
+    "temporary_min_free": 8,
+    "lts_opening_deep_teardown_required_chapters": 10,
+    "result_impact": "NONE_THIS_RUN_ALL_SELECTED_SAMPLES_HAVE_14_TO_17_USABLE_CHAPTERS",
+    "required_future_fix": "Do not declare full OPENING_DEEP_TEARDOWN readiness below 10 contiguous usable opening chapters."
+  },
+  "next_actions": [
+    "SOURCE_QUALITY_AUDIT on four scoped partial evidence windows",
+    "SAMPLE_DEDUP_CHECK against existing registry by title/author and available window fingerprints",
+    "MARKET_SURFACE_SCAN",
+    "OPENING_DEEP_TEARDOWN CH001-CH010",
+    "early-promise supplement on available CH011+",
+    "write branch-local staging synthesis only",
+    "do not KB_BATCH_MERGE into shared mutable market-kb while server Codex LTS optimization is active",
     "generate 12 concepts across the three selected opportunity tracks",
     "internal novelty and commercial screening",
     "show the best 3 to the user"
