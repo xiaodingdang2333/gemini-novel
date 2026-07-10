@@ -1,0 +1,222 @@
+name: JJWXC Official Free Chapter Window Scan
+
+on:
+  pull_request:
+    branches:
+      - web-market-scan-base-20260710
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect official free chapter windows only
+        shell: bash
+        run: |
+          mkdir -p market-research/jjwxc-free-windows
+          python - <<'PY'
+          import json
+          import time
+          import urllib.parse
+          import urllib.request
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
+
+          UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 JJWXC-Free-Window-Research/1.0"
+          OUT = Path("market-research/jjwxc-free-windows")
+          MIN_FREE = 8
+          MAX_FETCH = 20
+
+          duties = [
+              {
+                  "duty": "CURRENT_JJWXC_ERA_ASSET_LIFE_SIGNAL_A",
+                  "candidates": [
+                      ("千禧年，拆迁分了十栋楼！", "夜晚与星空", 7965143),
+                      ("八十年代家属院", "雁回书", 9160530),
+                      ("下乡知青回城咯", "哇又", 9138709),
+                      ("七零知青爹被认回豪门后", "姜丝煮酒", 10513818),
+                      ("向往灿烂的嘉禾", "江曲峤", 8599935),
+                      ("我家超市通末日副本", "今天一块肉", 9675315),
+                  ],
+              },
+              {
+                  "duty": "CURRENT_JJWXC_ERA_FAMILY_ROLE_INVERSION_SIGNAL_B",
+                  "candidates": [
+                      ("六零之成了卷王的妹妹", "长欣", 10780873),
+                      ("七零知青爹被认回豪门后", "姜丝煮酒", 10513818),
+                      ("下乡知青回城咯", "哇又", 9138709),
+                      ("八十年代家属院", "雁回书", 9160530),
+                      ("向往灿烂的嘉禾", "江曲峤", 8599935),
+                      ("娘子常青", "和牛堡", 9290486),
+                  ],
+              },
+              {
+                  "duty": "CURRENT_JJWXC_NONHUMAN_RULE_RELATION_SIGNAL",
+                  "candidates": [
+                      ("纯白乌鸦", "春风榴火", 10757937),
+                      ("一路货色[人外]", "雷鹃和美", 10450728),
+                      ("背叛魔头夫君后", "安南以南", 10371527),
+                      ("安全屋求生法师有游戏攻略", "北宸MCSW", 10623881),
+                      ("法师就该骑骑士", "虫", 10640257),
+                      ("一根能改变世界线的红线", "蜡笔可乐", 10704348),
+                  ],
+              },
+              {
+                  "duty": "CURRENT_JJWXC_PUBLIC_PRIVATE_RELATION_SIGNAL",
+                  "candidates": [
+                      ("蓄意上位[先婚后爱]", "金裕", 10311068),
+                      ("暧昧期", "又绵子", 9662082),
+                      ("翡冷地", "江知檀", 9164137),
+                      ("错认闺蜜crush后的修罗场", "有厌", 9707988),
+                      ("初婚日记", "寄欢", 9418568),
+                      ("就爱你恃宠生娇", "西呱几", 10790221),
+                  ],
+              },
+          ]
+
+          def get_json(url):
+              req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json,text/plain,*/*"})
+              with urllib.request.urlopen(req, timeout=25) as resp:
+                  raw = resp.read()
+              last = None
+              for enc in ("utf-8", "gb18030"):
+                  try:
+                      return json.loads(raw.decode(enc))
+                  except Exception as exc:
+                      last = exc
+              raise RuntimeError(f"JSON decode failed for {url}: {last}")
+
+          def chapter_list(novel_id):
+              urls = [
+                  f"https://app-cdn.jjwxc.net/androidapi/chapterList?novelId={novel_id}&more=0&whole=1",
+                  f"https://app.jjwxc.net/androidapi/chapterList?novelId={novel_id}&more=0&whole=1",
+              ]
+              errors = []
+              for url in urls:
+                  try:
+                      data = get_json(url)
+                      arr = data.get("chapterlist") or data.get("chapterList") or data.get("data") or []
+                      return arr, url
+                  except Exception as exc:
+                      errors.append(f"{url}: {type(exc).__name__}: {exc}")
+              raise RuntimeError(" | ".join(errors))
+
+          def chapter_content(novel_id, chapter_id):
+              urls = [
+                  f"https://app-cdn.jjwxc.net/androidapi/chapterContent?novelId={novel_id}&chapterId={chapter_id}",
+                  f"https://app.jjwxc.net/androidapi/chapterContent?novelId={novel_id}&chapterId={chapter_id}",
+              ]
+              errors = []
+              for url in urls:
+                  try:
+                      data = get_json(url)
+                      content = data.get("content")
+                      if isinstance(content, str) and content.strip():
+                          return data, url
+                      errors.append(f"{url}: empty content")
+                  except Exception as exc:
+                      errors.append(f"{url}: {type(exc).__name__}: {exc}")
+              raise RuntimeError(" | ".join(errors))
+
+          audit = {
+              "schema_version": "1.0",
+              "purpose": "Use only official public JJWXC free chapters as current-trend evidence windows; never request VIP/token/decryption paths.",
+              "fetched_at": datetime.now(timezone(timedelta(hours=8))).isoformat(),
+              "min_free_chapters": MIN_FREE,
+              "max_fetch_per_selected_sample": MAX_FETCH,
+              "duties": [],
+          }
+
+          selected_count = 0
+          for duty in duties:
+              duty_result = {"duty": duty["duty"], "candidate_audit": [], "selected": None}
+              for title, author, novel_id in duty["candidates"]:
+                  row = {"title": title, "author": author, "novel_id": novel_id}
+                  try:
+                      chapters, list_source = chapter_list(novel_id)
+                      normal = [c for c in chapters if int(c.get("chaptertype", 0) or 0) != 1]
+                      free = [c for c in normal if int(c.get("isvip", 0) or 0) == 0]
+                      vip = [c for c in normal if int(c.get("isvip", 0) or 0) != 0]
+                      row.update({
+                          "list_source": list_source,
+                          "normal_chapter_count": len(normal),
+                          "free_chapter_count": len(free),
+                          "vip_or_nonfree_chapter_count": len(vip),
+                      })
+                      duty_result["candidate_audit"].append(row)
+                      if duty_result["selected"] is not None or len(free) < MIN_FREE:
+                          continue
+
+                      fetched = []
+                      text_parts = [f"书名：{title}\n作者：{author}\n晋江 novel_id：{novel_id}\n样本职责：{duty['duty']}\n来源：晋江官方公开免费章节接口\n限制：仅 isvip=0；未请求 VIP/token/解密接口\n"]
+                      for c in free[:MAX_FETCH]:
+                          chapter_id = c.get("chapterid") or c.get("chapterId")
+                          chapter_name = c.get("chaptername") or c.get("chapterName") or f"chapter-{chapter_id}"
+                          if not chapter_id:
+                              continue
+                          try:
+                              data, content_source = chapter_content(novel_id, chapter_id)
+                              content = data.get("content", "")
+                              say_body = data.get("sayBody") or ""
+                              fetched.append({
+                                  "chapter_id": chapter_id,
+                                  "chapter_name": chapter_name,
+                                  "content_chars": len(content),
+                                  "content_source": content_source,
+                              })
+                              text_parts.append(f"\n\n===== {chapter_name} =====\n\n{content}")
+                              if isinstance(say_body, str) and say_body.strip():
+                                  text_parts.append(f"\n\n[作者有话说]\n{say_body}")
+                          except Exception as exc:
+                              fetched.append({
+                                  "chapter_id": chapter_id,
+                                  "chapter_name": chapter_name,
+                                  "error": f"{type(exc).__name__}: {exc}",
+                              })
+                          time.sleep(0.08)
+
+                      usable = [x for x in fetched if "error" not in x and x.get("content_chars", 0) > 0]
+                      safe_name = str(novel_id)
+                      txt_path = OUT / f"{safe_name}_{title}.txt"
+                      txt_path.write_text("".join(text_parts), encoding="utf-8")
+                      duty_result["selected"] = {
+                          "title": title,
+                          "author": author,
+                          "novel_id": novel_id,
+                          "free_chapter_count": len(free),
+                          "requested_free_window": min(MAX_FETCH, len(free)),
+                          "usable_free_chapters_fetched": len(usable),
+                          "text_path": str(txt_path),
+                          "chapter_fetch_audit": fetched,
+                      }
+                      selected_count += 1
+                  except Exception as exc:
+                      row["error"] = f"{type(exc).__name__}: {exc}"
+                      duty_result["candidate_audit"].append(row)
+                  time.sleep(0.1)
+              audit["duties"].append(duty_result)
+
+          audit["selected_duty_count"] = selected_count
+          audit["status"] = "READY_FOR_TEARDOWN" if selected_count == len(duties) else "PARTIAL_EVIDENCE_WINDOW"
+          (OUT / "FREE_WINDOW_AUDIT.json").write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
+          print(json.dumps({
+              "status": audit["status"],
+              "selected_duty_count": selected_count,
+              "selected": [d.get("selected") and {k: d["selected"].get(k) for k in ("title", "author", "free_chapter_count", "usable_free_chapters_fetched")} for d in audit["duties"]],
+          }, ensure_ascii=False, indent=2))
+          PY
+      - name: Upload official free chapter evidence windows
+        uses: actions/upload-artifact@v4
+        with:
+          name: jjwxc-official-free-windows-20260710
+          path: market-research/jjwxc-free-windows/
+          if-no-files-found: error
+          retention-days: 7
