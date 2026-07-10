@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "request_id": "sample-20260710-web-isolated-jjwxc-female-r0",
+  "branch": "web-newbook-female-20260710",
+  "status": "WAITING_FOR_USER_SAMPLE_UPLOAD",
+  "platform": "晋江",
+  "channel": "女频",
+  "selection_window": "2026-07-10 current new-book ranking",
+  "purpose": "Refresh current JJWXC creative-source signal before generating 12 female-novel concepts for eventual Fanqie publication.",
+  "shared_kb_write_policy": "READ_ONLY_DURING_SERVER_CODEX_LTS_OPTIMIZATION",
+  "main_write_forbidden": true,
+  "need_new_sample_count": 4,
+  "upload_branch_required": "web-newbook-female-20260710",
+  "recommended_upload_path": "source-samples/inbox-isolated/jjwxc-female-20260710/",
+  "samples": [
+    {
+      "ranking_position": 1,
+      "title": "千禧年，拆迁分了十栋楼！",
+      "author": "夜晚与星空",
+      "sample_duty": "CURRENT_JJWXC_ERA_ASSET_LIFE_SIGNAL_A",
+      "selection_reason": "Current top-ranked original romance female-view signal; needed to separate resource-state reversal from ordinary era nostalgia and inspect how windfall resources transition into daily-life and long-line growth."
+    },
+    {
+      "ranking_position": 3,
+      "title": "六零之成了卷王的妹妹",
+      "author": "长欣",
+      "sample_duty": "CURRENT_JJWXC_ERA_FAMILY_ROLE_INVERSION_SIGNAL_B",
+      "selection_reason": "Top-three original romance female-view signal; needed to inspect family-role inversion, group dynamics and how a control-coded relationship is reframed as reader-positive support without copying the exact sister setup."
+    },
+    {
+      "ranking_position": 7,
+      "title": "纯白乌鸦",
+      "author": "春风榴火",
+      "sample_duty": "CURRENT_JJWXC_NONHUMAN_RULE_RELATION_SIGNAL",
+      "selection_reason": "Top-ten nonhuman romance signal; needed to inspect how fantasy rules directly mutate protection, cohabitation, danger and intimacy boundaries rather than serving as decorative species tags."
+    },
+    {
+      "ranking_position": 9,
+      "title": "蓄意上位[先婚后爱]",
+      "author": "金裕",
+      "sample_duty": "CURRENT_JJWXC_PUBLIC_PRIVATE_RELATION_SIGNAL",
+      "selection_reason": "Top-ten contemporary relationship signal; needed to inspect how private marriage status, public misrecognition, professional events and old information repeatedly reprice the relationship state."
+    }
+  ],
+  "after_upload": [
+    "SAMPLE_DEDUP_CHECK",
+    "SOURCE_QUALITY_AUDIT",
+    "MARKET_SAMPLE_TEARDOWN only for new evidence windows",
+    "write branch-local staging synthesis",
+    "generate 12 concepts across the three selected opportunity tracks",
+    "internal novelty and commercial screening",
+    "show the best 3 to the user"
+  ]
+}
