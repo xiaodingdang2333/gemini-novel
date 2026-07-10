@@ -1,45 +1,52 @@
 # 十章热状态 / L4
 
-状态：PRE-STORY
-formal_until：0
+状态：ACTIVE_CH001_COMMITTED
+formal_until：1
 
 ## 当前时间
 
 current_date：2027-03-08
-current_time：07:40
-最近10章时间跨度：NONE / 正式正文尚未开始
+current_time：11:00
+最近10章时间跨度：2027-03-08 07:43 -> 2027-03-08 11:00
 
 ## 人物实时状态
 
 人物：周既明
-位置：既明风险办公室
+位置：澄川金融港十七楼消防通道 / 公共区域
 伤势：无已建立伤势
-体力：正常
-精神：警觉、控制感稳定
-短期目标：等待首个 formal 灾厄触发；服务器先创建番茄作品
-正在执行：PROJECT_INITIALIZATION_COMPLETE
-未完成动作：[SERVER_CREATE_FANQIE_WORK, CH001_CONTRACT, CH001_WEB_WRITE]
-最近承诺：[]
-当前关系温度引用：[REL-001=0, REL-002=0, REL-003=0]
+体力：正常；早晨短距离跑步后无异常
+精神：高度警觉；确认自身信息过滤习惯被沈见夏直接识别
+短期目标：调查 11:00 携银色U盘男人及其与签约风险的关系
+正在执行：观察会议室风险节点；已向沈见夏发出“别让他碰电脑”的提醒
+未完成动作：[确认银色U盘用途, 确认男人身份与社会入口, 继续切断沈见夏签约灾厄链]
+最近承诺：[对沈见夏仅声称自己只知道当前明确节点；未完整说明能力机制]
+当前关系温度引用：[REL-001=FIRST_CONTACT_LIMITED_COOPERATION_STRONG_DISTRUST, REL-002=0, REL-003=0]
 
 人物：沈见夏
-位置：PRE-STORY 未在 formal 正文建立
+位置：澄川金融港十七楼会议室
 伤势：无已建立伤势
-体力：未知
-精神：未知
-短期目标：以人物基线长期目标为规划参考，正式短期目标待 CH001 ledger 建立
-正在执行：NONE
-未完成动作：[]
-最近承诺：[]
-当前关系温度引用：[REL-001=0]
+体力：无异常
+精神：对周既明保持强警惕；确认其知道得不正常，但拒绝交出完整决策权
+短期目标：验证周既明判断并继续推进自己的并购签约
+正在执行：主动把笔记本推给携银色U盘男人，未按周既明指令行动
+未完成动作：[确认周既明风险判断来源, 完成或暂停当前并购签约决策]
+最近承诺：[只向周既明提供 11:00 / 金融港十七楼一个节点]
+当前关系温度引用：[REL-001=FIRST_CONTACT_LIMITED_COOPERATION_STRONG_DISTRUST]
 
 ## 当前实时动作
 
-- 无 formal 章节事实。
-- 禁止把 ARC 规划写成已发生事件。
+- 11:00，一名本章未建立姓名的中年男人携银色U盘进入沈见夏所在会议室。
+- 七日因果感知灰线指向会议室内已开启的笔记本电脑；该现象不等于已确认U盘用途或后台身份。
+- 周既明发出“别让他碰电脑”的提醒；沈见夏没有服从，主动把笔记本推给该男人。
 
 ## 热风险
 
-- CH001 必须先生成章节合同，不得直接写正文。
-- fanqie_book_id 当前为 PENDING_SERVER_CREATION；禁止标记 ready_for_draft_upload。
-- ARC001 为 NOVELTY_CONDITIONAL_PASS，章节合同必须引用三条条件风险。
+- fanqie_book_id 已由 CURRENT.json、00_PROJECT.json、00_作品总控.md 和番茄创建回读证据确认为 7660787631877278744；旧 PENDING_SERVER_CREATION 初始化提示已清除。
+- CH002 必须从 CH001 formal 章尾恢复，不得把“U盘男人是后台执行层”直接写成确认事实。
+- 沈见夏当前只 PARTIAL 知道周既明存在异常风险判断，不知道七日能力机制。
+- ARC001 三条 NOVELTY_CONDITIONAL_PASS 风险继续有效；CH001 只建立首次反制种子，未完成 ARC 高潮条件。
+
+## 已应用提交增量
+
+- COMMIT_CH001_R3 + CHLEDGER-CH001.runtime
+- COMMIT_CH001_R3 + CHLEDGER-CH001.relationships_runtime.REL-001
