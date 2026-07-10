@@ -70,15 +70,15 @@
 
 ## 合并要求
 
-### 不要直接合并的临时资产
+### 已清理、不要从历史提交恢复到 Main 的临时资产
 
 `.github/workflows/jjwxc-newbook-scan.yml`
 
-`.github/workflows/jjwxc-official-free-window-scan.yml`
+`.github/workflows/jjwxc-free-window-scan.yml`
 
 它们是网页侧为了验证假设临时创建的研究 workflow，不应原样进入 LTS/Main。
 
-请从最终 diff 中排除或确认本分支已清理。
+截至本交接更新时，这两个文件均已从 `web-newbook-female-20260710` 的最终分支状态删除。请在最终 diff 中再次确认不存在，不要因查看历史提交而将其恢复。
 
 ### 应学习但不一定原样合并的资产
 
