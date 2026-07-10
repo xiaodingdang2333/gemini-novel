@@ -6,6 +6,7 @@ platform: 番茄小说
 channel: 男频
 fanqie_account: account-a
 expected_author_name: 西大水怪
+ai_use: no
 
 ## 书名
 
