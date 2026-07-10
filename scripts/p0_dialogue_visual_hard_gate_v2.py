@@ -178,18 +178,21 @@ def evaluate(row: dict[str, Any], ref: list[dict[str, Any]]) -> dict[str, Any]:
         hard.append("SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_sawtooth_run>=20")
 
     # Reference-band drift requires body-level review; it cannot be a text-only PASS.
-    if row["dialogue_character_ratio"] > ref_max(ref, "dialogue_character_ratio") + 0.08:
-        review.append("REFERENCE_DRIFT:dialogue_character_ratio")
-    if row["dialogue_only_paragraph_ratio"] > ref_max(ref, "dialogue_only_paragraph_ratio") + 0.10:
-        review.append("REFERENCE_DRIFT:dialogue_only_paragraph_ratio")
-    if row["short_paragraph_le20_ratio"] > ref_max(ref, "short_paragraph_le20_ratio") + 0.12:
-        review.append("REFERENCE_DRIFT:short20_ratio")
-    # CH001 may hold a scoped exception; do not use it as the ordinary run template.
-    ordinary_ref_run = max(r["max_dialogue_only_run"] for r in ref if r.get("chapter") != "CH001")
-    if row["max_dialogue_only_run"] > ordinary_ref_run + 2:
-        review.append("REFERENCE_DRIFT:max_dialogue_only_run")
-    if row["max_sawtooth_run"] > ref_max(ref, "max_sawtooth_run") + 4:
-        review.append("REFERENCE_DRIFT:max_sawtooth_run")
+    # For CH001 there is no previous ordinary chapter.  Absolute P0 limits above
+    # still apply, while relative drift is intentionally deferred until CH002.
+    if ref:
+        if row["dialogue_character_ratio"] > ref_max(ref, "dialogue_character_ratio") + 0.08:
+            review.append("REFERENCE_DRIFT:dialogue_character_ratio")
+        if row["dialogue_only_paragraph_ratio"] > ref_max(ref, "dialogue_only_paragraph_ratio") + 0.10:
+            review.append("REFERENCE_DRIFT:dialogue_only_paragraph_ratio")
+        if row["short_paragraph_le20_ratio"] > ref_max(ref, "short_paragraph_le20_ratio") + 0.12:
+            review.append("REFERENCE_DRIFT:short20_ratio")
+        # CH001 may hold a scoped exception; do not use it as the ordinary run template.
+        ordinary_refs = [r for r in ref if r.get("chapter") != "CH001"]
+        if ordinary_refs and row["max_dialogue_only_run"] > max(r["max_dialogue_only_run"] for r in ordinary_refs) + 2:
+            review.append("REFERENCE_DRIFT:max_dialogue_only_run")
+        if row["max_sawtooth_run"] > ref_max(ref, "max_sawtooth_run") + 4:
+            review.append("REFERENCE_DRIFT:max_sawtooth_run")
 
     result = "FAIL" if hard else ("MANDATORY_BODY_REVIEW" if review else "PASS_NUMERIC")
     return {"result": result, "absolute_failures": hard, "reference_band_review_hits": review}

@@ -1,0 +1,85 @@
+{
+  "gate": "P0_DIALOGUE_VISUAL_HARD_GATE_V2",
+  "patch_ref": "V2_2_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE_REAL_FAILURE_007",
+  "input_scope": {
+    "formal_dir": "novels/她们都以为我只救了她/formal",
+    "reference_window": [
+      1,
+      1
+    ],
+    "target_window": [
+      1,
+      1
+    ]
+  },
+  "check_method": "current git blobs; blank-line paragraphs; quote/message dialogue chars; dialogue-only/dialogue-led; short20/short40; one-sentence; pure-dialogue and sawtooth runs",
+  "reference_metrics": [
+    {
+      "path": "novels/她们都以为我只救了她/formal/CH001_七天以后，她会死在一场稳赢的签约里.md",
+      "blob_sha": "dae4a9f586be0a1ca55cd918c7a0fe74067832f0",
+      "total_body_chars": 5290,
+      "total_paragraphs": 97,
+      "single_sentence_paragraph_count": 9,
+      "single_sentence_paragraph_ratio": 0.0928,
+      "short_paragraph_le20_count": 16,
+      "short_paragraph_le20_ratio": 0.1649,
+      "short_paragraph_le40_count": 18,
+      "short_paragraph_le40_ratio": 0.1856,
+      "dialogue_only_paragraph_count": 11,
+      "dialogue_only_paragraph_ratio": 0.1134,
+      "dialogue_led_paragraph_count": 33,
+      "dialogue_led_paragraph_ratio": 0.3402,
+      "dialogue_character_ratio": 0.2809,
+      "non_dialogue_narrative_character_ratio": 0.7191,
+      "max_dialogue_only_run": 2,
+      "max_short_paragraph_le20_run": 3,
+      "max_short_paragraph_le40_run": 5,
+      "max_sawtooth_run": 3,
+      "chapter": "CH001"
+    }
+  ],
+  "chapters": [
+    {
+      "path": "novels/她们都以为我只救了她/formal/CH001_七天以后，她会死在一场稳赢的签约里.md",
+      "blob_sha": "dae4a9f586be0a1ca55cd918c7a0fe74067832f0",
+      "total_body_chars": 5290,
+      "total_paragraphs": 97,
+      "single_sentence_paragraph_count": 9,
+      "single_sentence_paragraph_ratio": 0.0928,
+      "short_paragraph_le20_count": 16,
+      "short_paragraph_le20_ratio": 0.1649,
+      "short_paragraph_le40_count": 18,
+      "short_paragraph_le40_ratio": 0.1856,
+      "dialogue_only_paragraph_count": 11,
+      "dialogue_only_paragraph_ratio": 0.1134,
+      "dialogue_led_paragraph_count": 33,
+      "dialogue_led_paragraph_ratio": 0.3402,
+      "dialogue_character_ratio": 0.2809,
+      "non_dialogue_narrative_character_ratio": 0.7191,
+      "max_dialogue_only_run": 2,
+      "max_short_paragraph_le20_run": 3,
+      "max_short_paragraph_le40_run": 5,
+      "max_sawtooth_run": 3,
+      "chapter": "CH001",
+      "result": "PASS_NUMERIC",
+      "absolute_failures": [],
+      "reference_band_review_hits": []
+    }
+  ],
+  "core_metrics": {
+    "target_chapter_count": 1,
+    "absolute_failures": [],
+    "mandatory_body_review_chapters": [],
+    "missing_metric_chapters": [],
+    "reference_band": {
+      "dialogue_character_ratio_max": 0.2809,
+      "dialogue_only_paragraph_ratio_max": 0.1134,
+      "short20_ratio_max": 0.1649,
+      "max_sawtooth_run_max": 3.0
+    }
+  },
+  "hit_locations": [],
+  "stale_blob_chapters": [],
+  "post_fix_recalculation": "NOT_REQUIRED",
+  "p0_manifest_result": "PASS"
+}
