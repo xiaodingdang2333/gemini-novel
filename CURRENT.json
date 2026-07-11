@@ -33,7 +33,7 @@
     "male-harem-e2e-001": {
       "title": "她们都以为我只救了她",
       "project_path": "novels/她们都以为我只救了她",
-      "status": "CH003_FORMAL_REVISED_PENDING_SERVER_MACHINE_P0",
+      "status": "CH003_MACHINE_P0_PASSED_WEB_STATE_APPLY_REQUIRED",
       "fanqie_account": "account-a",
       "expected_author_name": "西大水怪",
       "fanqie_book_id": "7660787631877278744",
@@ -41,14 +41,14 @@
       "current_volume_id": "VOL01",
       "current_arc_id": "ARC001",
       "latest_commit_id": "COMMIT_CH002_R1",
-      "next_action": "SERVER_RUN_MACHINE_P0_FOR_CH003_CURRENT_BLOB"
+      "next_action": "WEB_APPLY_CH003_STATE_AND_CLOSE_TRANSACTION"
     }
   },
   "current_task": {
     "status": "ACTIVE",
     "type": "WEB_SERVER_E2E_MALE_HAREM_NOVEL_PRODUCTION_TEST",
-    "phase": "CH003_FORMAL_REVISED_PENDING_SERVER_MACHINE_P0",
-    "handoff_path": "novels/她们都以为我只救了她/handoff/SESSION_HANDOFF_CH003_FORMAL_REVISED_PENDING_MACHINE_P0_20260711.json",
+    "phase": "CH003_MACHINE_P0_PASSED_WEB_STATE_APPLY_REQUIRED",
+    "handoff_path": "novels/她们都以为我只救了她/handoff/SESSION_HANDOFF_CH003_MACHINE_P0_PASSED_20260711.json",
     "previous_handoff_path": "novels/她们都以为我只救了她/handoff/SESSION_HANDOFF_CH003_MACHINE_P0_REPAIR_20260711.json",
     "selected_title": "她们都以为我只救了她",
     "project_path": "novels/她们都以为我只救了她",
@@ -64,13 +64,13 @@
     "pending_formal_path": "novels/她们都以为我只救了她/formal/CH003_她把稳赢的交易重新算了一遍.md",
     "pending_formal_utf8_sha256": "b3e4e9453539cb65d435aaaf81358c6c612b697fe65b7acc6e78e7cbb48fdfa6",
     "pending_formal_git_blob_sha": "e06a95810e34b57d0eff09db8ddc72f96cf78266",
-    "next_action": "SERVER_RUN_MACHINE_P0_FOR_CH003_CURRENT_BLOB"
+    "next_action": "WEB_APPLY_CH003_STATE_AND_CLOSE_TRANSACTION"
   },
   "short_command_protocol": {
     "command": "启动当前小说生产任务",
     "mode": "EXECUTE_CURRENT_NEXT_ACTION_TO_TERMINAL_STATE",
     "status_only_response_forbidden": true,
-    "current_required_terminal_state": "CH003_FORMAL_REVISED_PENDING_SERVER_MACHINE_P0",
+    "current_required_terminal_state": "CH003_COMMITTED_READY_FOR_DRAFT_UPLOAD",
     "stop_only_for": [
       "LOGIN_REQUIRED",
       "USER_EXCLUSIVE_AUTHORIZATION_REQUIRED",
@@ -96,5 +96,5 @@
     "current_sample_semantic_claim_policy": "STRUCTURAL_METADATA_ONLY_DO_NOT_CLAIM_FULL_TEXT_OR_SEMANTIC_TEARDOWN",
     "formal_write_gate": "SATISFIED_REAL_FANQIE_BOOK_ID_7660787631877278744_COMMITTED_BEFORE_WEB_WRITES_CHAPTER_1"
   },
-  "updated_at": "2026-07-11T10:10:00+08:00"
+  "updated_at": "2026-07-11T10:22:00+08:00"
 }
