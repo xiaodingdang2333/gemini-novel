@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "SAMPLE_AND_FINAL_AUDIT_POLICY_CANDIDATE_20260711_V1",
+  "status": "CANDIDATE_FOR_CODEX_MATERIAL_GAP_CHECK",
+  "sample_candidate_pool_policy": {
+    "user_visible_pool": {
+      "minimum_multiplier_when_enough_verified_sources_exist": 2,
+      "purpose": "Give the user ranked verified title+author alternatives without forcing one unavailable title."
+    },
+    "automation_candidate_pool": {
+      "default_multiplier": 5,
+      "purpose": "Provide enough machine fallback attempts for server acquisition workers.",
+      "min_effective_samples_field": "min_effective_samples",
+      "max_attempts_default_formula": "min_effective_samples * 5"
+    },
+    "invariant": "USER_VISIBLE_POOL_AND_AUTOMATION_CANDIDATE_POOL_ARE_DISTINCT_VIEWS_OF_THE_SAME_VERIFIED_CANDIDATE_SET",
+    "server_request_rule": "AUTOMATION_REQUEST_MUST_SATISFY_AUTOMATION_POOL_POLICY_EVEN_IF_USER_VISIBLE_LIST_SHOWS_ONLY_TOP_2N"
+  },
+  "legal_access_policy": {
+    "legal_access_basis_values": [
+      "public_domain",
+      "open_license",
+      "official_download",
+      "user_authorized_material"
+    ],
+    "automation_allowed_type": "boolean",
+    "automation_allowed_is_legal_basis": false,
+    "unknown_or_manual_review_behavior": "NO_AUTOMATED_ACQUISITION",
+    "invariant": "SOURCE_OR_LEGAL_AUTHORITY_AND_AUTOMATION_PERMISSION_ARE_SEPARATE_FIELDS"
+  },
+  "partial_sample_evidence_scope": {
+    "required_fields": [
+      "teardown_status",
+      "available_chapter_ranges",
+      "complete_chapter_boundary_status",
+      "supported_teardown_layers",
+      "evidence_duties",
+      "unsupported_claims",
+      "confidence_by_layer",
+      "lifecycle_claim_allowed"
+    ],
+    "supported_layer_codes": [
+      "MARKET_SURFACE_SCAN",
+      "PARTIAL_OPENING_SIGNAL",
+      "OPENING_DEEP_TEARDOWN",
+      "EARLY_ARC_TEARDOWN",
+      "LIFECYCLE_ADAPTIVE_SAMPLING",
+      "FULL_CHAPTER_TEARDOWN"
+    ],
+    "coverage_rules": [
+      {
+        "condition": "CONTIGUOUS_CH001_CH010_AVAILABLE",
+        "allows": ["OPENING_DEEP_TEARDOWN"]
+      },
+      {
+        "condition": "CONTIGUOUS_CH001_CH030_AVAILABLE",
+        "allows": ["EARLY_ARC_TEARDOWN"]
+      },
+      {
+        "condition": "HEAD_MIDDLE_TAIL_WINDOWS_PLUS_TRANSITION_EXPANSION_AVAILABLE",
+        "allows": ["LIFECYCLE_ADAPTIVE_SAMPLING"]
+      }
+    ],
+    "partial_rules": [
+      "SAMPLE_PARTIAL_MUST_DECLARE_UNSUPPORTED_CLAIMS",
+      "SAMPLE_PARTIAL_CANNOT_POPULATE_UNSUPPORTED_MID_STAGE_OR_LATE_STAGE_AS_FACT",
+      "LIFECYCLE_MODEL_FIELDS_MUST_BE_NULL_OR_EXPLICITLY_UNSUPPORTED_WHEN_LIFECYCLE_CLAIM_ALLOWED_IS_FALSE",
+      "PARTIAL_SAMPLE_CANNOT_ALONE_SUPPORT_FULL_LIFECYCLE_OR_MARKET_SATURATION_CLAIMS",
+      "CONFIDENCE_IS_PER_LAYER_NOT_ONE_GLOBAL_LABEL"
+    ]
+  },
+  "production_goal_completion_policy": {
+    "trigger": "PRODUCTION_GOAL_REACHED_OR_FINAL_BOOK_COMPLETION_DECLARED",
+    "required_actions_in_order": [
+      "AUDIT_TRAILING_PARTIAL_LOCAL_WINDOW_ON_CURRENT_BLOBS",
+      "ARC_END_AUDIT_IF_CURRENT_ARC_OPEN",
+      "VOLUME_CONVERGENCE_FOR_FINAL_VOLUME",
+      "GLOBAL_AUDIT_RESPONSIBILITIES_WITH_FINAL_BOOK_SCOPE",
+      "READER_PROMISE_FINAL_AUDIT",
+      "FINAL_HOLISTIC_CURRENT_BLOB_READY_VALIDATION",
+      "FINAL_RECOVERY_OR_HANDOFF_PACKAGE"
+    ],
+    "trailing_window_rule": {
+      "description": "A final chapter range shorter than ten chapters must still receive the local trend responsibilities against its exact current blobs.",
+      "examples": [
+        "CH061_CH067_FINAL_TRAILING_WINDOW",
+        "CH061_CH070_NORMAL_TEN_CHAPTER_WINDOW"
+      ]
+    },
+    "final_global_audit_rule": {
+      "minimum_chapter_count": 1,
+      "requires_100_chapters": false,
+      "scope_code": "FINAL_BOOK_SCOPE",
+      "responsibilities": [
+        "LOCKED_CANON_INTEGRITY",
+        "MAINLINE_STAGNATION",
+        "GLOBAL_GROWTH_STAGNATION",
+        "WORLD_SCALE_IMBALANCE",
+        "GLOBAL_ARC_PATTERN_REUSE",
+        "LONG_FORESHADOW_DEBT",
+        "READER_PROMISE_DRIFT",
+        "AI_LONG_FORM_DRIFT"
+      ]
+    },
+    "reader_promise_final_audit": {
+      "compare": [
+        "BOOK_TITLE_PROMISE",
+        "SYNOPSIS_PROMISE",
+        "PLATFORM_TAG_PROMISE",
+        "OPENING_CH001_CH003_PROMISE",
+        "PROJECT_MARKET_SLICE_CORE_ENGINE"
+      ],
+      "against": [
+        "FORMAL_BOOK_ARC_AND_END_STATE",
+        "MAJOR_PAYOFFS",
+        "ROMANCE_OR_RELATIONSHIP_END_STATE",
+        "GENRE_ENGINE_LIFECYCLE",
+        "FINAL_MAINLINE_RESOLUTION"
+      ],
+      "fail_when": "CORE_PROMISE_WAS_MARKETED_BUT_NEVER_MEANINGFULLY_PAID_OFF"
+    }
+  },
+  "goal_count_authority_policy": {
+    "required_goal_fields": [
+      "total_target_count_method",
+      "total_target_value",
+      "arithmetic_average_diagnostic",
+      "not_chapter_length_contract"
+    ],
+    "chapter_length_authority": "PROJECT_CHAPTER_LENGTH_CONTRACT_ONLY",
+    "user_reporting_rule": "EVERY_LENGTH_NUMBER_MUST_NAME_ITS_COUNT_METHOD_OR_EXPLICITLY_STATE_APPROXIMATION"
+  }
+}
