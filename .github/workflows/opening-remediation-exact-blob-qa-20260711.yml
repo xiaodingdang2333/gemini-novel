@@ -1,0 +1,55 @@
+name: Opening remediation exact-blob QA 20260711
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    paths:
+      - '.github/workflows/opening-remediation-exact-blob-qa-20260711.yml'
+      - 'novels/夜班户籍员：我给非人办身份证/正文/**'
+      - 'scripts/candidate_quality_runtime/**'
+
+permissions:
+  contents: read
+
+jobs:
+  opening-metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.ref }}
+      - name: Compile candidate runtime exact blobs
+        run: python3 -m py_compile scripts/candidate_quality_runtime/*.py
+      - name: Run CH001-CH003 exact-blob metrics
+        run: |
+          python3 scripts/candidate_quality_runtime/chapter_metrics_gate.py \
+            --project-dir 'novels/夜班户籍员：我给非人办身份证' \
+            --from-chapter 1 --to-chapter 3 \
+            --p0-mode ABSOLUTE_ONLY_BOOTSTRAP \
+            --output-json opening-remediation-metrics.json
+      - name: Assert project length contract ranges and numeric P0 closure
+        run: |
+          python3 - <<'PY'
+          import json
+          p=json.load(open('opening-remediation-metrics.json',encoding='utf-8'))
+          rows={r['chapter']:r for r in p['chapters']}
+          expected={
+            'CH001':(3200,4200),
+            'CH002':(2800,3600),
+            'CH003':(3200,4200),
+          }
+          for chapter,(lo,hi) in expected.items():
+            row=rows[chapter]
+            assert lo <= row['body_non_whitespace_chars'] <= hi, (chapter,row['body_non_whitespace_chars'],lo,hi)
+            assert not row['absolute_failures'], (chapter,row['absolute_failures'])
+            assert row['max_dialogue_only_run'] < 10, (chapter,row['max_dialogue_only_run'])
+          assert p['p0_numeric_manifest_result']=='PASS_NUMERIC_ONLY', p
+          assert p['semantic_pass_claimed'] is False, p
+          print(json.dumps(p,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opening-remediation-metrics-20260711
+          path: opening-remediation-metrics.json
+          retention-days: 7
