@@ -16,7 +16,12 @@
     "status": "KNOWLEDGE_SATURATED_FOR_CURRENT_SCOPE",
     "deep_synthesis_passes": 3,
     "promoted_cross_sample_pattern_count": 16,
-    "marginal_gain_history": [7, 6, 3, 0],
+    "marginal_gain_history": [
+      7,
+      6,
+      3,
+      0
+    ],
     "operating_mode": "ON_DEMAND_INCREMENTAL_KB",
     "latest_transaction": "KB-KNOWLEDGE-SATURATION-FOUNDATION-23-20260708",
     "tracked_open_gaps": [
@@ -28,7 +33,7 @@
     "male-harem-e2e-001": {
       "title": "她们都以为我只救了她",
       "project_path": "novels/她们都以为我只救了她",
-      "status": "CH003_MACHINE_P0_FAILED_WEB_REPAIR_REQUIRED",
+      "status": "CH003_FORMAL_REVISED_PENDING_SERVER_MACHINE_P0",
       "fanqie_account": "account-a",
       "expected_author_name": "西大水怪",
       "fanqie_book_id": "7660787631877278744",
@@ -36,15 +41,15 @@
       "current_volume_id": "VOL01",
       "current_arc_id": "ARC001",
       "latest_commit_id": "COMMIT_CH002_R1",
-      "next_action": "WEB_REVISE_CH003_FROM_MACHINE_P0_FAILURE"
+      "next_action": "SERVER_RUN_MACHINE_P0_FOR_CH003_CURRENT_BLOB"
     }
   },
   "current_task": {
     "status": "ACTIVE",
     "type": "WEB_SERVER_E2E_MALE_HAREM_NOVEL_PRODUCTION_TEST",
-    "phase": "CH003_MACHINE_P0_FAILED_WEB_REPAIR_REQUIRED",
-    "handoff_path": "novels/她们都以为我只救了她/handoff/SESSION_HANDOFF_CH003_MACHINE_P0_REPAIR_20260711.json",
-    "previous_handoff_path": "handoff/WEB_SERVER_E2E_MALE_HAREM_PREP_20260710.md",
+    "phase": "CH003_FORMAL_REVISED_PENDING_SERVER_MACHINE_P0",
+    "handoff_path": "novels/她们都以为我只救了她/handoff/SESSION_HANDOFF_CH003_FORMAL_REVISED_PENDING_MACHINE_P0_20260711.json",
+    "previous_handoff_path": "novels/她们都以为我只救了她/handoff/SESSION_HANDOFF_CH003_MACHINE_P0_REPAIR_20260711.json",
     "selected_title": "她们都以为我只救了她",
     "project_path": "novels/她们都以为我只救了她",
     "fanqie_account": "account-a",
@@ -56,7 +61,10 @@
     "formal_until": 2,
     "latest_commit_id": "COMMIT_CH002_R1",
     "ready_evidence_path": "novels/她们都以为我只救了她/audits/READY_PROMOTION_CH002_CURRENT_BLOB_20260710.json",
-    "next_action": "WEB_REVISE_CH003_FROM_MACHINE_P0_FAILURE"
+    "pending_formal_path": "novels/她们都以为我只救了她/formal/CH003_她把稳赢的交易重新算了一遍.md",
+    "pending_formal_utf8_sha256": "b3e4e9453539cb65d435aaaf81358c6c612b697fe65b7acc6e78e7cbb48fdfa6",
+    "pending_formal_git_blob_sha": "e06a95810e34b57d0eff09db8ddc72f96cf78266",
+    "next_action": "SERVER_RUN_MACHINE_P0_FOR_CH003_CURRENT_BLOB"
   },
   "short_command_protocol": {
     "command": "启动当前小说生产任务",
@@ -78,10 +86,15 @@
     "same_foundation_deep_teardown": "STOP_BY_DEFAULT_AT_CURRENT_SCOPE_SATURATION",
     "workflow_change": "only evidence-based LTS change; update workflow and CURRENT.json",
     "fanqie_publish_policy": "DRAFT_UPLOAD_ONLY_NEVER_AUTO_PUBLISH",
-    "sample_source_priority_for_current_task": ["起点", "飞卢", "七猫", "番茄"],
+    "sample_source_priority_for_current_task": [
+      "起点",
+      "飞卢",
+      "七猫",
+      "番茄"
+    ],
     "server_codex_for_sample_default": false,
     "current_sample_semantic_claim_policy": "STRUCTURAL_METADATA_ONLY_DO_NOT_CLAIM_FULL_TEXT_OR_SEMANTIC_TEARDOWN",
     "formal_write_gate": "SATISFIED_REAL_FANQIE_BOOK_ID_7660787631877278744_COMMITTED_BEFORE_WEB_WRITES_CHAPTER_1"
   },
-  "updated_at": "2026-07-11T10:01:18+08:00"
+  "updated_at": "2026-07-11T10:10:00+08:00"
 }
