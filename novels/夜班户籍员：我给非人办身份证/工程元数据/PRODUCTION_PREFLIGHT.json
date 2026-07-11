@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.3",
-  "preflight_id": "YB-HJ-PRODUCTION-PREFLIGHT-20260711-R3",
+  "schema_version": "1.4",
+  "preflight_id": "YB-HJ-PRODUCTION-PREFLIGHT-20260711-R4",
   "gate": "PROJECT_PRODUCTION_PREFLIGHT_CANDIDATE_V1_1",
   "project": "夜班户籍员：我给非人办身份证",
   "branch": "web-newbook-female-20260710",
@@ -31,8 +31,10 @@
   "opening_remediation_allowed": true,
   "candidate_drafting_allowed_by_project_authority": true,
   "chapter_quality_gate_authority": "工程元数据/QUALITY_GATE_REGISTRY.json + HOLISTIC_READY_PROMOTION",
-  "first_three_manual_review_gate": "SEPARATE_ROUTE_GATE_BEFORE_CH004",
+  "opening_quality_status": "CH001_CH003_HOLISTIC_PASS_AND_CH003_COMMITTED",
+  "opening_holistic_receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH003_R5_20260711.json",
+  "first_three_manual_review_gate": "ACTIVE_BEFORE_CH004",
   "publication_or_upload_allowed": false,
-  "next_required_action": "RUN_HOLISTIC_READY_PROMOTION_FOR_CH001_CH003; IF PASS, COMMIT_CURRENT_CH003_BLOB; THEN OPEN_FIRST_THREE_MANUAL_REVIEW_GATE. PUBLICATION RECEIPT MAY BE REVALIDATED SEPARATELY BEFORE PLATFORM/UPLOAD ACTIONS.",
-  "evidence_note": "F25 circular dependency removed: project production preflight no longer depends on chapter quality completion, while holistic chapter promotion still requires production preflight PASS."
+  "next_required_action": "FIRST_3_CHAPTER_MANUAL_REVIEW_REQUIRED_ON_REVISED_EXACT_BLOBS_BEFORE_CH004. PUBLICATION RECEIPT MAY BE REVALIDATED SEPARATELY BEFORE PLATFORM/UPLOAD ACTIONS.",
+  "evidence_note": "F25 circular dependency removed. Project production authority PASS is stable independently of chapter quality; revised CH001-CH003 exact blobs have separately passed holistic promotion."
 }
