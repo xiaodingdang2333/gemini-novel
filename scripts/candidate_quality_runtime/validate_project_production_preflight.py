@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Fail-closed project production preflight candidate."""
+"""Fail-closed project production preflight candidate.
+
+Production quality gates and publication/upload gates are intentionally scoped
+separately. A missing cover approval receipt blocks publication/setup/upload,
+but must not block prose remediation or chapter drafting once story-production
+authorities are valid.
+"""
 from __future__ import annotations
 
 import argparse
@@ -48,12 +54,18 @@ def main() -> None:
     root = repo_root_from_script(__file__)
     project = root / args.project_dir
     checks: list[dict[str, Any]] = []
-    blockers: list[str] = []
+    production_blockers: list[str] = []
+    publication_blockers: list[str] = []
 
-    def add(code: str, ok: bool, evidence: Any) -> None:
-        checks.append({"code": code, "result": "PASS" if ok else "FAIL", "evidence": evidence})
+    def add(code: str, ok: bool, evidence: Any, scope: str = "PRODUCTION") -> None:
+        checks.append({"code": code, "scope": scope, "result": "PASS" if ok else "FAIL", "evidence": evidence})
         if not ok:
-            blockers.append(code)
+            if scope == "PRODUCTION":
+                production_blockers.append(code)
+            elif scope == "PUBLICATION":
+                publication_blockers.append(code)
+            else:
+                raise ValueError(f"Unsupported preflight scope: {scope}")
 
     receipt_path = project / "工程元数据" / "EFFECTIVE_RULESET_LOAD_RECEIPT.json"
     receipt = read_json(receipt_path) if receipt_path.exists() else {}
@@ -96,7 +108,12 @@ def main() -> None:
     ]
     publication_receipt_path = next((p for p in publication_receipt_candidates if p.exists()), None)
     publication_receipt = read_json(publication_receipt_path) if publication_receipt_path else {}
-    add("PUBLICATION_SETUP_RECEIPT_PASS", publication_receipt.get("publication_setup_result") == "PASS", str(publication_receipt_path) if publication_receipt_path else None)
+    add(
+        "PUBLICATION_SETUP_RECEIPT_PASS",
+        publication_receipt.get("publication_setup_result") == "PASS",
+        str(publication_receipt_path) if publication_receipt_path else None,
+        scope="PUBLICATION",
+    )
 
     router_path = project / str(layout.get("workflow_router_path", "00_作品总控.md"))
     add("WORKFLOW_ROUTER_EXISTS", router_path.exists(), str(router_path))
@@ -109,18 +126,21 @@ def main() -> None:
         add(code, path.exists() and any(path.iterdir()), str(path))
 
     payload = {
-        "gate": "PROJECT_PRODUCTION_PREFLIGHT_CANDIDATE_V1",
+        "gate": "PROJECT_PRODUCTION_PREFLIGHT_CANDIDATE_V1_1",
         "project": project.name,
         "project_dir": args.project_dir,
         "input_router_blob_sha": git_blob_sha(router_path, root) if router_path.exists() else None,
         "checks": checks,
-        "blocking_codes": blockers,
-        "preflight_result": "PASS" if not blockers else "BLOCKED",
-        "candidate_drafting_allowed": not blockers,
+        "production_blocking_codes": production_blockers,
+        "publication_blocking_codes": publication_blockers,
+        "production_preflight_result": "PASS" if not production_blockers else "BLOCKED",
+        "publication_preflight_result": "PASS" if not publication_blockers else "BLOCKED",
+        "candidate_drafting_allowed": not production_blockers,
+        "publication_or_upload_allowed": not publication_blockers,
     }
     write_json(root / args.output_json, payload)
-    if blockers:
-        raise SystemExit("Project production preflight blocked: " + ", ".join(blockers))
+    if production_blockers:
+        raise SystemExit("Project production preflight blocked: " + ", ".join(production_blockers))
 
 
 if __name__ == "__main__":
