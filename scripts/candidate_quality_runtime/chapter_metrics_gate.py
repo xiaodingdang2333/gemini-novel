@@ -108,7 +108,7 @@ def main() -> None:
         "p0_numeric_manifest_result": "FAIL" if absolute else (
             "MANDATORY_BODY_REVIEW" if mandatory_review else "PASS_NUMERIC_ONLY"
         ),
-        "semantic_pass_claimed": false,
+        "semantic_pass_claimed": False,
         "post_fix_recalculation": "REQUIRED" if absolute or mandatory_review else "REQUIRED_AFTER_ANY_BODY_EDIT"
     }
     write_json(root / args.output_json, payload)
