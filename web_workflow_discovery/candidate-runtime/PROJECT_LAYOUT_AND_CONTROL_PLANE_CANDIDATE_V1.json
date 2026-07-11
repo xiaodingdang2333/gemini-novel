@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "model_id": "PROJECT_LAYOUT_AND_CONTROL_PLANE_CANDIDATE_20260711_V1",
+  "status": "CANDIDATE_FOR_CODEX_MATERIAL_GAP_CHECK",
+  "project_layout_manifest_path": "工程元数据/PROJECT_LAYOUT.json",
+  "required_layout_fields": [
+    "project_root",
+    "workflow_router_path",
+    "formal_dir",
+    "candidate_dir",
+    "checkpoint_dir",
+    "commit_transaction_dir",
+    "audit_dir",
+    "chapter_filename_patterns",
+    "chapter_title_detection",
+    "quality_gate_registry_path"
+  ],
+  "chapter_filename_patterns_supported_by_candidate_runtime": [
+    "^CH(?P<num>\\d{3})_.*\\.md$",
+    "^第(?P<num>\\d{1,4})章_.*\\.md$",
+    "^第(?P<num>\\d{1,4})章.*\\.md$"
+  ],
+  "chapter_title_detection": {
+    "remove_first_nonblank_line_when_matches": [
+      "^#\\s*第?\\s*\\d+\\s*章",
+      "^第\\s*\\d+\\s*章",
+      "^CH\\d{3}\\b"
+    ],
+    "must_record_extracted_title": true,
+    "must_record_title_removed": true
+  },
+  "control_plane_ownership": {
+    "00_作品总控.md": {
+      "authority": "STORY_WORKFLOW_ROUTER",
+      "owns": [
+        "formal_until",
+        "candidate_chapters",
+        "current_volume_id",
+        "current_arc_id",
+        "current_hot_state_id",
+        "current_contract_id",
+        "next_action",
+        "latest_checkpoint",
+        "latest_chapter_ledger",
+        "latest_commit_id",
+        "latest_commit_status"
+      ]
+    },
+    "00_PROJECT.json": {
+      "authority": "SERVER_INTEGRATION_TRANSPORT_STATE",
+      "owns": [
+        "book_id",
+        "fanqie_account",
+        "expected_author_name",
+        "fanqie_book_id",
+        "ai_use",
+        "auto_upload_to_drafts",
+        "upload_status",
+        "upload_range",
+        "last_upload"
+      ],
+      "must_reference": [
+        "workflow_router_ref",
+        "workflow_router_blob_sha",
+        "quality_gate_registry_ref",
+        "quality_gate_registry_blob_sha",
+        "ready_receipt_ref",
+        "ready_receipt_blob_sha",
+        "effective_ruleset_id",
+        "effective_ruleset_manifest_sha",
+        "project_layout_ref"
+      ],
+      "must_not_independently_own": [
+        "next_action",
+        "current_arc_id",
+        "current_volume_id",
+        "story_state",
+        "chapter_contract"
+      ],
+      "derived_cache_fields_allowed": {
+        "formal_until": "ONLY_WITH_DERIVED_FROM_ROUTER_BLOB_SHA",
+        "current_latest_chapter": "ONLY_WITH_DERIVED_FROM_ROUTER_BLOB_SHA"
+      }
+    }
+  },
+  "server_adapter_rules": [
+    "SERVER_UPLOAD_AND_SERVER_WRITE_RESOLVE_FORMAL_FILES_FROM_PROJECT_LAYOUT",
+    "NO_HARDCODED_FORMAL_DIR_OR_CHXXX_FILENAME_PATTERN",
+    "SERVER_TRANSPORT_STATE_CANNOT_OVERRIDE_STORY_ROUTER",
+    "UPLOAD_READY_DERIVES_FROM_HOLISTIC_READY_RECEIPT"
+  ],
+  "server_write_request_pinning": [
+    "target_branch",
+    "base_commit_sha",
+    "project_path",
+    "workflow_router_blob_sha",
+    "expected_formal_until",
+    "latest_commit_id",
+    "effective_ruleset_id",
+    "effective_ruleset_manifest_sha",
+    "quality_gate_registry_blob_sha",
+    "project_layout_blob_sha"
+  ],
+  "stale_request_policy": "FAIL_OR_REQUEUE_WITH_STALE_BASE_STATUS; NEVER_WRITE_ON_NEWER_UNVERIFIED_PROJECT_STATE"
+}
