@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "registry_id": "YB-HJ-QUALITY-GATE-REGISTRY-20260711-V1",
+  "project": "夜班户籍员：我给非人办身份证",
+  "branch": "web-newbook-female-20260710",
+  "quality_model_ref": "web_workflow_discovery/candidate-runtime/QUALITY_PROMOTION_MODEL_CANDIDATE_V1.json",
+  "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_CANDIDATE_20260711_V1",
+  "effective_ruleset_manifest_ref": "web_workflow_discovery/candidate-runtime/EFFECTIVE_RULESET_CANDIDATE_V1.json",
+  "registry_status": "REVALIDATION_REQUIRED",
+  "production_ready": false,
+  "open_project_blocking_incidents": [
+    "audits/CHAPTER_LENGTH_GATE_INCIDENT_CH001_CH003_20260711.md",
+    "audits/P0_DIALOGUE_VISUAL_GATE_INCIDENT_CH001_CH003_20260711.md",
+    "../../web_workflow_discovery/EFFECTIVE_RULESET_CLOSURE_FAILURE_20260711.md"
+  ],
+  "chapters": {
+    "CH001": {
+      "current_formal_path": "正文/第001章_凌晨零点，17号窗口来了个死人.md",
+      "current_blob_sha": "457b709c886ba2e0149cda38bd12fa37434135e9",
+      "historical_transaction_state": "COMMITTED",
+      "historical_commit_id": "COMMIT_CH001_R2",
+      "contract_ref": "07_章节功能与合同协议.md#CONTRACT_CH001_CH003#CH001",
+      "contract_schema_version": "LEGACY_BASE_TEMPLATE_MISSING_ACTIVE_OVERLAY_FIELDS",
+      "quality_state": "REVALIDATION_REQUIRED",
+      "blocking_codes": [
+        "CHAPTER_LENGTH_CONTRACT_MISS",
+        "P0_METRIC_MANIFEST_MISSING",
+        "SERIAL_DIALOGUE_ABSOLUTE_FAIL",
+        "READY_PROMOTION_WITHOUT_CURRENT_P0_MANIFEST",
+        "QA_EVIDENCE_MISSING"
+      ],
+      "length_gate": {"result": "MISSING", "blob_sha": "457b709c886ba2e0149cda38bd12fa37434135e9"},
+      "p0_numeric_gate": {"result": "REVALIDATION_REQUIRED", "blob_sha": "457b709c886ba2e0149cda38bd12fa37434135e9", "known_hard_failure": "max_dialogue_only_run>=10"},
+      "p0_semantic_gate": {"result": "REVALIDATION_REQUIRED", "blob_sha": "457b709c886ba2e0149cda38bd12fa37434135e9", "known_risk": "window-style identity inquiry rendered as serial pure-dialogue transcript"},
+      "surface_gate": {"result": "MISSING", "blob_sha": "457b709c886ba2e0149cda38bd12fa37434135e9"},
+      "strong_qa": {"result": "INVALIDATED_EVIDENCE_INCOMPLETE", "blob_sha": "457b709c886ba2e0149cda38bd12fa37434135e9", "evidence_complete": false},
+      "local_window_required": false
+    },
+    "CH002": {
+      "current_formal_path": "正文/第002章_这个“同住人”，删不掉.md",
+      "current_blob_sha": "e673f3a8ef93edfa2b4f39294cced2e395e6efe0",
+      "historical_transaction_state": "COMMITTED",
+      "historical_commit_id": "COMMIT_CH002_R2",
+      "contract_ref": "07_章节功能与合同协议.md#CONTRACT_CH001_CH003#CH002",
+      "contract_schema_version": "LEGACY_BASE_TEMPLATE_MISSING_ACTIVE_OVERLAY_FIELDS",
+      "quality_state": "REVALIDATION_REQUIRED",
+      "blocking_codes": [
+        "CHAPTER_LENGTH_CONTRACT_MISS",
+        "P0_METRIC_MANIFEST_MISSING",
+        "DIALOGUE_TRANSCRIPT_MODE_REVIEW_REQUIRED",
+        "SHORT_QA_CHAIN_REVIEW_REQUIRED",
+        "READY_PROMOTION_WITHOUT_CURRENT_P0_MANIFEST",
+        "QA_EVIDENCE_MISSING"
+      ],
+      "length_gate": {"result": "MISSING", "blob_sha": "e673f3a8ef93edfa2b4f39294cced2e395e6efe0"},
+      "p0_numeric_gate": {"result": "MISSING", "blob_sha": "e673f3a8ef93edfa2b4f39294cced2e395e6efe0"},
+      "p0_semantic_gate": {"result": "REVALIDATION_REQUIRED", "blob_sha": "e673f3a8ef93edfa2b4f39294cced2e395e6efe0", "known_risk": "mechanism explanation scene repeatedly uses short question-answer information extraction"},
+      "surface_gate": {"result": "MISSING", "blob_sha": "e673f3a8ef93edfa2b4f39294cced2e395e6efe0"},
+      "strong_qa": {"result": "INVALIDATED_EVIDENCE_INCOMPLETE", "blob_sha": "e673f3a8ef93edfa2b4f39294cced2e395e6efe0", "evidence_complete": false},
+      "local_window_required": false
+    },
+    "CH003": {
+      "current_formal_path": "正文/第003章_我给他开了交通权限，然后我被禁行了.md",
+      "current_blob_sha": "17243753524623ce14a650a2fa66eb9beeb40a43",
+      "historical_transaction_state": "FORMAL_WRITTEN",
+      "historical_commit_id": "COMMIT_CH003_R3",
+      "contract_ref": "07_章节功能与合同协议.md#CONTRACT_CH001_CH003#CH003",
+      "contract_schema_version": "LEGACY_BASE_TEMPLATE_MISSING_ACTIVE_OVERLAY_FIELDS",
+      "quality_state": "REVALIDATION_REQUIRED",
+      "blocking_codes": [
+        "CHAPTER_LENGTH_CONTRACT_MISS",
+        "P0_METRIC_MANIFEST_MISSING",
+        "SHORT_QA_CHAIN_REVIEW_REQUIRED",
+        "SAWTOOTH_SHORT_PARAGRAPH_PAGE_REVIEW_REQUIRED",
+        "CHAPTER_LENGTH_OVERLOAD_REVIEW_REQUIRED",
+        "READY_PROMOTION_WITHOUT_CURRENT_P0_MANIFEST",
+        "QA_EVIDENCE_MISSING"
+      ],
+      "length_gate": {"result": "MISSING", "blob_sha": "17243753524623ce14a650a2fa66eb9beeb40a43"},
+      "p0_numeric_gate": {"result": "MISSING", "blob_sha": "17243753524623ce14a650a2fa66eb9beeb40a43"},
+      "p0_semantic_gate": {"result": "REVALIDATION_REQUIRED", "blob_sha": "17243753524623ce14a650a2fa66eb9beeb40a43", "known_risk": "fold-movement and guarantor-risk explanations contain repeated Q&A ladders"},
+      "surface_gate": {"result": "MISSING", "blob_sha": "17243753524623ce14a650a2fa66eb9beeb40a43"},
+      "strong_qa": {"result": "INVALIDATED_EVIDENCE_INCOMPLETE", "blob_sha": "17243753524623ce14a650a2fa66eb9beeb40a43", "evidence_complete": false},
+      "local_window_required": false
+    }
+  },
+  "quality_history_policy": "Historical COMMITTED/FORMAL_WRITTEN transaction states are preserved. Quality promotion state is independently demoted when current evidence is incomplete or invalid.",
+  "next_required_action": "RUN_PROJECT_PRODUCTION_PREFLIGHT_AND_CURRENT_BLOB_METRICS_THEN_REMEDIATE_CH001_CH003"
+}
