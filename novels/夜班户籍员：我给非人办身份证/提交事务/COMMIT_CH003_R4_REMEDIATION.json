@@ -10,12 +10,18 @@
   "quality_registry_ref": "工程元数据/QUALITY_GATE_REGISTRY.json",
   "holistic_promotion_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH003_R5_20260711.json",
   "holistic_promotion_result": "PASS",
-  "status": "STATE_APPLIED",
+  "status": "ROUTE_UPDATED",
   "formal_written": true,
   "state_applied": true,
-  "route_updated": false,
+  "route_updated": true,
   "state_apply_targets": ["L4", "03", "04", "05", "06", "尺度账本", "L1", "L3"],
   "state_apply_completed_targets": ["L4", "03", "04", "05", "06", "尺度账本", "L1", "L3"],
+  "route_evidence": {
+    "router_ref": "00_作品总控.md",
+    "router_formal_until": 3,
+    "l1_formal_until": 3,
+    "next_action": "FIRST_3_CHAPTER_MANUAL_REVIEW_REQUIRED_ON_REVISED_EXACT_BLOBS_BEFORE_CH004"
+  },
   "started_at": "2026-07-11T11:31:00+08:00",
   "completed_at": "",
   "precondition": "Exact current formal blob has holistic READY promotion PASS; stale COMMIT_CH003_R3 is superseded and may not apply state."
