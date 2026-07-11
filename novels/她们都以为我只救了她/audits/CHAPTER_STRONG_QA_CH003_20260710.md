@@ -1,16 +1,18 @@
-# CHAPTER_STRONG_QA — CH003
+# CHAPTER_STRONG_QA — CH003（已被机器 P0 否决）
 
 - chapter: CH003
 - formal_version: CH003-R1
 - checkpoint_id: CHECKPOINT_CH003_R1
 - critic_mode: DEEP
-- critic_result: NO_EFFECTIVE_ISSUE
+- critic_result: INVALIDATED_BY_MACHINE_P0
 - chinese_hanzi_count: 3487
-- formal_utf8_sha256: 24b90f8316abbf20c76cc52d56932316a80d3ae28a1e9d7b15dbe901a7bfd793
+- formal_utf8_sha256: d1f766727951b5c286c04d36010993770a29410e4256d3830d7b64f076718c8e
+- formal_git_blob_sha: 324b6353e1bf6278191b859f3bf0f47dbe78fb59
+- machine_p0_manifest: audits/P0_DIALOGUE_VISUAL_CH003_CURRENT_BLOB_20260711.json
 
 ## Deep Critic
 
-结论：NO_EFFECTIVE_ISSUE。
+原网页审稿结论为 `NO_EFFECTIVE_ISSUE`，但该结论没有绑定机器 P0，现已失效。
 
 CH003 延续 CH002 的正式数据室披露与双栏风险提示规则；核心推进不是重复 U 盘取证，而是由沈见夏主动拆解客户最低采购量、返利、上游阶梯采购成本与估值联动，完成交易结构重算。周既明只指出 G17 为可能风险动作节点，不获得参数真值或未来答案。沈见夏仍以自身专业、流程和权限规则改变结果，未退化为服从提示。
 
@@ -30,13 +32,14 @@ CH003 延续 CH002 的正式数据室披露与双栏风险提示规则；核心�
 12. NUMBER_CONFLICT: PASS — 12万/7万采购量、7/9/11万敏感性、6.8%收入、19.4% EBITDA与1.9亿估值影响均作为本章正式材料/模型初算建立，无冲突。
 13. LOCKED_CANON_BREAK: PASS — 未改写七日能力边界。
 14. RETCON_RISK: PASS — 新建嘉林零售、郭诚及模型细节均为 CH003 新披露，不静默覆盖旧事实。
-15. BASIC_PROSE_QUALITY: PASS — 对话、模型拆解和动作镜头交替；段落呼吸充分；无不可上传级流水账或机械复读。
+15. BASIC_PROSE_QUALITY: FAIL — 服务器对当前 Blob 实测 249 段，单句段比例 69.88%，40字以内短段比例 90.76%，连续短段链和锯齿链均达到 40，构成不可上传级页面碎片化。
 16. TITLE_CHAPTER_MISMATCH: PASS — 标题直接对应沈见夏亲手重算“稳赢交易”的核心记忆点。
 
 ## 绝对失败项
 
-[]
+- `SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_short40_run>=24`
+- `SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_sawtooth_run>=20`
 
 ## 结论
 
-PASS
+FAIL。必须实际回修正文并重新生成当前 Blob 的机器 P0/READY 清单；不得修改本报告文字后直接晋级。

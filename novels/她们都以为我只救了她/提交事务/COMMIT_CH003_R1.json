@@ -4,14 +4,23 @@
   "formal_version": "CH003-R1",
   "ledger_id": "CHLEDGER-CH003",
   "checkpoint_id": "CHECKPOINT_CH003_R1",
-  "status": "FORMAL_WRITTEN",
+  "status": "FORMAL_WRITTEN_PENDING_MACHINE_P0",
   "formal_written": true,
   "state_applied": false,
   "route_updated": false,
-  "qa_result": "PASS",
+  "qa_result": "FAIL",
   "formal_path": "formal/CH003_她把稳赢的交易重新算了一遍.md",
-  "formal_utf8_sha256": "24b90f8316abbf20c76cc52d56932316a80d3ae28a1e9d7b15dbe901a7bfd793",
+  "formal_utf8_sha256": "d1f766727951b5c286c04d36010993770a29410e4256d3830d7b64f076718c8e",
   "chinese_hanzi_count": 3487,
+  "machine_p0": {
+    "result": "FAIL",
+    "formal_git_blob_sha": "324b6353e1bf6278191b859f3bf0f47dbe78fb59",
+    "manifest_path": "audits/P0_DIALOGUE_VISUAL_CH003_CURRENT_BLOB_20260711.json",
+    "absolute_failures": [
+      "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_short40_run>=24",
+      "SAWTOOTH_SHORT_PARAGRAPH_PAGE:max_sawtooth_run>=20"
+    ]
+  },
   "started_at": "2026-07-10T19:48:00+08:00",
   "completed_at": ""
 }

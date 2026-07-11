@@ -71,6 +71,14 @@ Required upload fields are documented in:
 
 `server-integration/schemas/project-upload-fields.schema.json`
 
+Web-written formal text is not upload-ready merely because a Markdown audit
+says PASS. Before project state can advance, the server must produce current
+blob P0 and READY JSON evidence. New chapter ledgers are written as independent
+`章节事实账本/CHxxx.json` shards using
+`server-integration/schemas/chapter-ledger-shard.schema.json`; the accumulated
+`08_章节事实账本.md` is a legacy readable aggregate and is not a required web
+whole-file write target.
+
 ### Server Write Requests
 
 Web sessions may ask the server to continue a project by adding one JSON file

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "chapter-ledger-shard.schema.json",
+  "title": "Chapter ledger shard",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "ledger_id",
+    "chapter",
+    "formal_version",
+    "formal_path",
+    "formal_utf8_sha256",
+    "checkpoint_id",
+    "qa_result",
+    "timeline_delta",
+    "facts",
+    "state_delta",
+    "irreversible_events",
+    "state_apply_plan"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "ledger_id": {"type": "string", "pattern": "^CHLEDGER-CH[0-9]{3}$"},
+    "chapter": {"type": "string", "pattern": "^CH[0-9]{3}$"},
+    "formal_version": {"type": "string", "minLength": 1},
+    "formal_path": {"type": "string", "pattern": "^formal/CH[0-9]{3}_.+\\.md$"},
+    "formal_utf8_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "checkpoint_id": {"type": "string", "minLength": 1},
+    "qa_result": {"enum": ["PENDING_MACHINE_P0", "PASS", "FAIL"]},
+    "timeline_delta": {"type": "object"},
+    "facts": {
+      "type": "object",
+      "required": ["confirmed", "suspected", "disproved"],
+      "properties": {
+        "confirmed": {"type": "array"},
+        "suspected": {"type": "array"},
+        "disproved": {"type": "array"}
+      }
+    },
+    "state_delta": {"type": "object"},
+    "irreversible_events": {"type": "array"},
+    "state_apply_plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target", "delta_ref"],
+        "properties": {
+          "target": {"type": "string", "minLength": 1},
+          "delta_ref": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "created_at": {"type": "string"}
+  },
+  "additionalProperties": true
+}
