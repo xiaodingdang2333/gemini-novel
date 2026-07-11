@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "audit_ref": "web_workflow_discovery/SYSTEMIC_QUALITY_AND_WORKFLOW_AUDIT_20260711.md",
   "branch": "web-newbook-female-20260710",
   "status": "BRANCH_CONTAINMENT_AND_CANDIDATE_FIX_PACKAGE_COMPLETE_PENDING_CODEX_CORE_MIGRATION",
@@ -28,16 +28,17 @@
     "F21": {"risk":"FINAL_GOAL_AUDIT_TRIGGER_MISSING","status":"CANDIDATE_POLICY_AND_PROTOCOL_BINDING_FIX","fix_refs":["web_workflow_discovery/candidate-runtime/SAMPLE_AND_FINAL_AUDIT_POLICY_CANDIDATE_V1.json","web_workflow_discovery/candidate-runtime/PROTOCOL_GATE_BINDINGS_CANDIDATE_V1.json","novels/夜班户籍员：我给非人办身份证/工程元数据/GOAL_200K_20260711.json"]},
     "F22": {"risk":"ROUTER_SCOPE_AMBIGUITY","status":"CANDIDATE_SCOPE_MODEL_FIX_PENDING_CURRENT_SCHEMA_MIGRATION","fix_refs":["web_workflow_discovery/candidate-runtime/WORKFLOW_IDENTITY_REGISTRY_AND_PUBLICATION_CANDIDATE_V1.json"]},
     "F23": {"risk":"PROJECT_DISCOVERY_AUTHORITY_GAP","status":"CANDIDATE_REGISTRY_MODEL_DEFINED_REPO_WIDE_INVENTORY_REQUIRED","fix_refs":["web_workflow_discovery/candidate-runtime/WORKFLOW_IDENTITY_REGISTRY_AND_PUBLICATION_CANDIDATE_V1.json"],"remaining_requirement":"Codex must inventory novels/ and reconcile a complete project registry or explicitly redefine CURRENT.novels as cache."},
-    "F24": {"risk":"COUNT_METHOD_AND_TARGET_AUTHORITY_AMBIGUITY","status":"CURRENT_PROJECT_REMEDIATED_CANDIDATE_POLICY","fix_refs":["novels/夜班户籍员：我给非人办身份证/工程元数据/GOAL_200K_20260711.json","novels/夜班户籍员：我给非人办身份证/CHAPTER_LENGTH_CONTRACT.md","web_workflow_discovery/candidate-runtime/SAMPLE_AND_FINAL_AUDIT_POLICY_CANDIDATE_V1.json"]}
+    "F24": {"risk":"COUNT_METHOD_AND_TARGET_AUTHORITY_AMBIGUITY","status":"CURRENT_PROJECT_REMEDIATED_CANDIDATE_POLICY","fix_refs":["novels/夜班户籍员：我给非人办身份证/工程元数据/GOAL_200K_20260711.json","novels/夜班户籍员：我给非人办身份证/CHAPTER_LENGTH_CONTRACT.md","web_workflow_discovery/candidate-runtime/SAMPLE_AND_FINAL_AUDIT_POLICY_CANDIDATE_V1.json"]},
+    "F25": {"risk":"QUALITY_PREFLIGHT_CIRCULAR_DEPENDENCY","status":"BRANCH_RUNTIME_FIXED_CORE_DEPENDENCY_LAYERING_MIGRATION_REQUIRED","fix_refs":["web_workflow_discovery/QUALITY_PREFLIGHT_CIRCULAR_DEPENDENCY_F25_20260711.md","scripts/candidate_quality_runtime/validate_project_production_preflight.py","scripts/candidate_quality_runtime/validate_ready_promotion_holistic.py","novels/夜班户籍员：我给非人办身份证/工程元数据/PRODUCTION_PREFLIGHT.json"]}
   },
   "current_project_remaining_blockers": [
-    "PUBLICATION_SETUP_RECEIPT_PASS",
-    "CURRENT_BLOB_QUALITY_REVALIDATION_COMPLETE_CH001_CH003"
+    "PUBLICATION_SETUP_RECEIPT_PASS_FOR_PUBLICATION_OR_UPLOAD_ONLY",
+    "FIRST_3_CHAPTER_MANUAL_REVIEW_BEFORE_CH004_AFTER_CH003_COMMIT"
   ],
   "core_migration_required": [
     "canonical effective ruleset loader",
     "merged contract schema registry",
-    "production preflight integration",
+    "production preflight integration with dependency-layer ownership",
     "generic project-layout quality tooling",
     "holistic quality registry/promotion/commit lock",
     "server control-plane and evidence binding migration",
