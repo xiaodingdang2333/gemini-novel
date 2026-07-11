@@ -32,6 +32,17 @@ def gate_passes(gate: Any, blob_sha: str, gate_name: str) -> tuple[bool, str | N
     return True, None
 
 
+def production_preflight_passes(preflight: dict[str, Any]) -> bool:
+    """Accept scoped candidate preflight or legacy unscoped candidate preflight.
+
+    Publication/upload scope must not be allowed to block prose quality promotion.
+    """
+    scoped = preflight.get("production_preflight_result")
+    if scoped is not None:
+        return scoped == "PASS"
+    return preflight.get("preflight_result") == "PASS"
+
+
 def main() -> None:
     args = parse_args()
     root = repo_root_from_script(__file__)
@@ -50,7 +61,7 @@ def main() -> None:
 
     preflight_path = project / "工程元数据" / "PRODUCTION_PREFLIGHT.json"
     preflight = read_json(preflight_path) if preflight_path.exists() else {}
-    if preflight.get("preflight_result") != "PASS":
+    if not production_preflight_passes(preflight):
         blockers.append("PROJECT_PRODUCTION_PREFLIGHT_NOT_PASS")
 
     open_incidents = registry.get("open_project_blocking_incidents", [])
@@ -83,10 +94,13 @@ def main() -> None:
 
     result = "PASS" if not blockers else "FAIL"
     payload = {
-        "gate": "HOLISTIC_READY_PROMOTION_CANDIDATE_V1",
+        "gate": "HOLISTIC_READY_PROMOTION_CANDIDATE_V1_1",
         "input_scope": {"project_dir": args.project_dir, "from_chapter": args.from_chapter, "to_chapter": args.to_chapter},
         "quality_registry_ref": str(registry_path.relative_to(root)),
         "quality_registry_blob_sha": git_blob_sha(registry_path, root),
+        "production_preflight_ref": str(preflight_path.relative_to(root)),
+        "production_preflight_result_seen": preflight.get("production_preflight_result", preflight.get("preflight_result")),
+        "publication_preflight_result_ignored_for_prose_promotion": preflight.get("publication_preflight_result"),
         "current_blob_set_id": blob_set_id(rows),
         "chapters": rows,
         "blocking_reasons": blockers,
