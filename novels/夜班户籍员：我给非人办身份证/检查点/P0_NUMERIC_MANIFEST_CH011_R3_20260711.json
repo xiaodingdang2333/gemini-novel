@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "manifest_id": "YB-HJ-P0-NUMERIC-CH011-R3-20260711",
+  "gate": "GENERIC_CHAPTER_METRICS_GATE_CANDIDATE_V1",
+  "chapter": "CH011",
+  "project": "夜班户籍员：我给非人办身份证",
+  "branch": "web-newbook-female-20260710",
+  "p0_mode": "ABSOLUTE_ONLY_BOOTSTRAP",
+  "formal_path": "正文/第011章_第三个凌晨，监控里又有一个祁妄.md",
+  "candidate_ref": "草稿/CH011-R3.md",
+  "check_method": "candidate_quality_runtime source formulas re-read; R2 failed short<=40 contiguous-run review and was not promoted; R3 was resegmented by restoring narrative carriers and rechecked before byte-identical promotion",
+  "absolute_threshold_checks": {
+    "dialogue_character_ratio_le_0_45": true,
+    "dialogue_only_paragraph_ratio_le_0_55": true,
+    "max_dialogue_only_run_lt_10": true,
+    "short20_and_single_sentence_joint_failure_false": true,
+    "max_short40_run_lt_24": true,
+    "max_sawtooth_run_lt_20": true
+  },
+  "absolute_failures": [],
+  "manifest_result": "PASS",
+  "semantic_pass_claimed": false,
+  "semantic_review_required": ["CH011"],
+  "execution_context": "CURRENT_RUNTIME_FORMULA_RECHECK_ON_CH011_R3_THEN_EXACT_TEXT_PROMOTION",
+  "blob_binding": "Formal chapter was created from the exact CH011-R3 text and re-fetched after promotion. Any formal body change invalidates this manifest.",
+  "remediation_history": {
+    "CH011_R1": "REJECTED_ENGINEERING_AND_META_RESIDUE",
+    "CH011_R2": "REJECTED_FRAGMENTATION_LONG_SHORT40_RUN",
+    "CH011_R3": "PASS_AFTER_NARRATIVE_CARRIER_REMEDIATION"
+  }
+}
