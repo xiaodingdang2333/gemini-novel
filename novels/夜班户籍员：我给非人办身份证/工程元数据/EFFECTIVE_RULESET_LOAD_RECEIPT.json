@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "receipt_id": "YB-HJ-EFFECTIVE-RULESET-LOAD-20260711-R0",
+  "project": "夜班户籍员：我给非人办身份证",
+  "branch": "web-newbook-female-20260710",
+  "effective_ruleset_claim": "2.2-LTS plus mandatory/active overlays",
+  "source_manifest": "web_workflow_discovery/ACTIVE_RULESET_MANIFEST.md",
+  "expected_rule_file_count": 19,
+  "expected_rule_files": [
+    "workflow/v2.2-LTS/workflow.json",
+    "workflow/v2.2-LTS/PROTOCOL_INDEX.json",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_01.md",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_02.md",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_04.md",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05.md",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PARAGRAPH_FRAGMENTATION_PATCH.md",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CHAPTER_LENGTH_CONTRACT_PATCH.md",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_HOOK_TYPE_AND_CAUSAL_SOURCE_PATCH.md",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_EXPLICIT_SURFACE_CONSISTENCY_PATCH.md",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PROSE_AUTHENTICITY_P0_PATCH.md",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md",
+    "workflow/v2.2-LTS/WORKFLOW_SAMPLE_IDENTITY_AND_FALLBACK_POOL_PATCH_20260708.md",
+    "workflow/v2.2-LTS/WORKFLOW_TOMATO_COVER_PROMPT_APPROVAL_GATE_PATCH_20260708.md",
+    "workflow/v2.2-LTS/WORKFLOW_TOMATO_TAG_DICTIONARY_VALIDATION_GATE_PATCH_20260708.md",
+    "workflow/v2.2-LTS/WORKFLOW_CHAT_SESSION_ROTATION_AND_HANDOFF_PATCH_20260709.md"
+  ],
+  "resolved_rule_files": [
+    "workflow/v2.2-LTS/workflow.json",
+    "workflow/v2.2-LTS/PROTOCOL_INDEX.json",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CHAPTER_LENGTH_CONTRACT_PATCH.md",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PROSE_AUTHENTICITY_P0_PATCH.md",
+    "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md"
+  ],
+  "unresolved_rule_file_count": 14,
+  "load_status": "INCOMPLETE_FAIL_CLOSED",
+  "production_gate": "BLOCKED",
+  "blocked_actions": [
+    "DRAFT_NEW_CHAPTER",
+    "CHAPTER_STRONG_QA_PASS",
+    "READY_PROMOTION",
+    "CH003_COMMIT_RECOVERY",
+    "FIRST_3_CHAPTER_MANUAL_APPROVAL",
+    "CH004_PRODUCTION"
+  ],
+  "next_required_action": "RESOLVE_AND_RECORD_ALL_EXPECTED_RULE_FILES_THEN_BUILD_PROTOCOL_APPLICABILITY_MAP",
+  "notes": [
+    "This receipt is a branch-local containment control, not a replacement for repairing the canonical LTS ruleset loader.",
+    "A remembered list in chat is not valid evidence.",
+    "Missing or unread mandatory rule file must fail closed."
+  ]
+}
