@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "qa_id": "YB-HJ-STRONG-QA-CH001-CH003-R5-20260711",
+  "protocol": "CHAPTER_STRONG_QA",
+  "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_CANDIDATE_20260711_V1",
+  "ruleset_load_receipt_ref": "工程元数据/EFFECTIVE_RULESET_LOAD_RECEIPT.json",
+  "length_gate_ref": "检查点/LENGTH_GATE_CH001_CH003_R5_20260711.json",
+  "p0_numeric_ref": "检查点/P0_NUMERIC_MANIFEST_CH001_CH003_R5_20260711.json",
+  "p0_semantic_ref": "audits/P0_SEMANTIC_REVIEW_CH001_CH003_R5_20260711.md",
+  "surface_gate_ref": "检查点/SURFACE_GATE_CH001_CH003_R5_20260711.json",
+  "critic_ref": "audits/CRITIC_DEEP_CH001_CH003_REMEDIATION_R5_20260711.md",
+  "chapters": {
+    "CH001": {
+      "blob_sha": "61619b9e530ecb0fae5f3c8134dfe0accb330e78",
+      "contract_ref": "07_章节功能与合同协议.md#CONTRACT_CH001_CH003#CH001",
+      "checks": {
+        "contract_completion": "PASS",
+        "timeline_and_location": "PASS",
+        "locked_facts_and_ledger_match": "PASS",
+        "character_knowledge_permissions": "PASS",
+        "ability_and_scale_bounds": "PASS",
+        "active_action_and_consequence": "PASS",
+        "hook_type_source_target_causality": "PASS",
+        "chapter_length_gate": "PASS",
+        "p0_numeric_current_blob": "PASS",
+        "p0_semantic_transcript_mode": "PASS",
+        "dialogue_visual_absolute_gate": "PASS",
+        "surface_literal_arithmetic_evidence_order": "PASS",
+        "critic_deep": "PASS",
+        "ai_first_response_path_review": "PASS"
+      },
+      "failure_codes": [],
+      "evidence_complete": true,
+      "result": "PASS"
+    },
+    "CH002": {
+      "blob_sha": "aec99bce864a9a91eeab691539c9cf938e88420f",
+      "contract_ref": "07_章节功能与合同协议.md#CONTRACT_CH001_CH003#CH002",
+      "checks": {
+        "contract_completion": "PASS",
+        "timeline_and_location": "PASS",
+        "locked_facts_and_ledger_match": "PASS",
+        "character_knowledge_permissions": "PASS",
+        "ability_and_scale_bounds": "PASS",
+        "active_action_and_consequence": "PASS",
+        "hook_type_source_target_causality": "PASS",
+        "chapter_length_gate": "PASS",
+        "p0_numeric_current_blob": "PASS",
+        "p0_semantic_transcript_mode": "PASS",
+        "dialogue_visual_absolute_gate": "PASS",
+        "surface_literal_arithmetic_evidence_order": "PASS",
+        "critic_deep": "PASS",
+        "ai_first_response_path_review": "PASS"
+      },
+      "failure_codes": [],
+      "evidence_complete": true,
+      "result": "PASS"
+    },
+    "CH003": {
+      "blob_sha": "dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109",
+      "contract_ref": "07_章节功能与合同协议.md#CONTRACT_CH001_CH003#CH003",
+      "checks": {
+        "contract_completion": "PASS",
+        "timeline_and_location": "PASS",
+        "locked_or_pending_ledger_fact_match": "PASS",
+        "character_knowledge_permissions": "PASS",
+        "ability_and_scale_bounds": "PASS",
+        "ordinary_rescue_nonreplacement": "PASS",
+        "active_choice_and_mirror_cost": "PASS",
+        "hook_type_source_target_causality": "PASS",
+        "chapter_length_gate": "PASS",
+        "p0_numeric_current_blob": "PASS",
+        "p0_semantic_transcript_mode": "PASS",
+        "dialogue_visual_absolute_gate": "PASS",
+        "surface_literal_arithmetic_evidence_order": "PASS",
+        "critic_deep": "PASS",
+        "ai_first_response_path_review": "PASS_WITH_FORWARD_RISK_CONTROL"
+      },
+      "forward_risk_codes": ["RANDOM_CIVILIAN_EMERGENCY_AS_PERMISSION_DEMO_PATTERN"],
+      "failure_codes": [],
+      "evidence_complete": true,
+      "result": "PASS"
+    }
+  },
+  "qa_result": "PASS",
+  "evidence_complete": true,
+  "ready_claim": "NOT_YET; HOLISTIC_PROMOTION_AND_CH003_COMMIT_TRANSACTION_STILL_REQUIRED",
+  "invalidation_rule": "Any formal body blob SHA change invalidates Strong QA for the changed chapter."
+}
