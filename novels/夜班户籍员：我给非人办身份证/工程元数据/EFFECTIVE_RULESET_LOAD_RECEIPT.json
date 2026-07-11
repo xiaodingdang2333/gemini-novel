@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.1",
-  "receipt_id": "YB-HJ-EFFECTIVE-RULESET-LOAD-20260711-R1",
+  "schema_version": "1.2",
+  "receipt_id": "YB-HJ-EFFECTIVE-RULESET-LOAD-20260711-R2",
   "project": "夜班户籍员：我给非人办身份证",
   "branch": "web-newbook-female-20260710",
   "effective_ruleset_claim": "2.2-LTS plus mandatory/active overlays",
@@ -34,19 +34,12 @@
   "unresolved_rule_file_count": 0,
   "load_status": "COMPLETE_FOR_BRANCH_CANDIDATE_RULESET",
   "ruleset_load_result": "PASS",
-  "production_gate": "BLOCKED_BY_DOWNSTREAM_PROJECT_PREFLIGHT_AND_QUALITY_INCIDENTS",
-  "blocked_actions": [
-    "DRAFT_NEW_CHAPTER",
-    "CHAPTER_STRONG_QA_PASS",
-    "READY_PROMOTION",
-    "CH003_COMMIT_RECOVERY",
-    "FIRST_3_CHAPTER_MANUAL_APPROVAL",
-    "CH004_PRODUCTION"
-  ],
-  "next_required_action": "RUN_PROJECT_PRODUCTION_PREFLIGHT_THEN_REMEDIATE_CH001_CH003",
+  "ruleset_scope_gate": "PASS",
+  "downstream_production_gate_authority": "工程元数据/PRODUCTION_PREFLIGHT.json + 工程元数据/QUALITY_GATE_REGISTRY.json + 00_作品总控.md",
   "notes": [
-    "This is a branch-local exact-blob candidate closure receipt; it does not repair the canonical main/LTS loader by itself.",
+    "This receipt only proves exact effective-ruleset closure for the isolated branch candidate runtime.",
+    "It does not own chapter quality, manual review, publication, upload, or next_action state.",
     "All 19 active rule files were individually resolved during the 2026-07-11 systemic audit.",
-    "Ruleset closure PASS does not imply project quality/preflight PASS."
+    "This does not mean main/LTS canonical loader migration is complete; Codex core migration remains pending."
   ]
 }
