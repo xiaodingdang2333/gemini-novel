@@ -25,6 +25,13 @@ state before server evidence exists is:
 
 `FORMAL_WRITTEN_PENDING_MACHINE_P0`
 
+The same web commit must include a provisional semantic Strong QA file bound to
+the new formal SHA-256 and Git blob. It may record `critic_result =
+NO_EFFECTIVE_ISSUE` for continuity, causality, originality and character review,
+but its final result must remain `PENDING_MACHINE_P0`. This lets the script-only
+server distinguish “semantic review completed, machine evidence pending” from
+an unreviewed body without spending Codex tokens.
+
 The web session must not set any of these values from prose review alone:
 
 - `qa_result = PASS`
@@ -100,4 +107,3 @@ blocked by machine P0, that means reading the committed machine failure,
 revising the formal body, committing a new candidate blob and stopping at
 `FORMAL_WRITTEN_PENDING_MACHINE_P0`. It must not report completion or upload
 readiness until the server has committed passing machine evidence.
-
