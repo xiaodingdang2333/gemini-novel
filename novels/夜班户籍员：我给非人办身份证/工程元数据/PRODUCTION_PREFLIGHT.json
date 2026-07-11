@@ -1,43 +1,43 @@
 {
-  "schema_version": "1.1",
-  "preflight_id": "YB-HJ-PRODUCTION-PREFLIGHT-20260711-R1",
-  "gate": "PROJECT_PRODUCTION_PREFLIGHT_CANDIDATE_V1",
+  "schema_version": "1.2",
+  "preflight_id": "YB-HJ-PRODUCTION-PREFLIGHT-20260711-R2",
+  "gate": "PROJECT_PRODUCTION_PREFLIGHT_CANDIDATE_V1_1",
   "project": "夜班户籍员：我给非人办身份证",
   "branch": "web-newbook-female-20260710",
   "input_router_ref": "novels/夜班户籍员：我给非人办身份证/00_作品总控.md",
+  "scope_correction": "PUBLICATION_SETUP_RECEIPT is a PUBLICATION/UPLOAD gate, not a prose production gate. It must not block chapter remediation or new prose production after story-production authorities are valid.",
   "checks": [
-    {"code":"EFFECTIVE_RULESET_LOAD_RECEIPT_PASS","result":"PASS","evidence":"工程元数据/EFFECTIVE_RULESET_LOAD_RECEIPT.json -> ruleset_load_result PASS; 19/19 exact rule blobs resolved"},
-    {"code":"PROJECT_LAYOUT_MANIFEST_PASS","result":"PASS","evidence":"工程元数据/PROJECT_LAYOUT.json"},
-    {"code":"PROJECT_MARKET_SLICE_EXISTS","result":"PASS","evidence":"市场引用/PROJECT_MARKET_SLICE.json"},
-    {"code":"PROJECT_CHAPTER_LENGTH_RECOMMENDATION_PRESENT","result":"PASS","evidence":"市场引用/PROJECT_MARKET_SLICE.json#PROJECT_CHAPTER_LENGTH_RECOMMENDATION"},
-    {"code":"CHAPTER_LENGTH_CONTRACT_EXISTS","result":"PASS","evidence":"CHAPTER_LENGTH_CONTRACT.md"},
-    {"code":"CHAPTER_LENGTH_CONTRACT_LOCKED","result":"PASS","evidence":"CHAPTER_LENGTH_CONTRACT.md -> status LOCKED"},
-    {"code":"QUALITY_GATE_REGISTRY_EXISTS","result":"PASS","evidence":"工程元数据/QUALITY_GATE_REGISTRY.json"},
-    {"code":"P0_REFERENCE_POLICY_DECLARED","result":"PASS","evidence":"工程元数据/PROJECT_LAYOUT.json -> ABSOLUTE_ONLY_BOOTSTRAP"},
-    {"code":"ACTIVE_CONTRACT_MERGED_SCHEMA_FIELDS_PRESENT","result":"PASS","evidence":"07_章节功能与合同协议.md migrated to V2_2_LTS_MERGED_ACTIVE_OVERLAYS_CANDIDATE_20260711_V1"},
-    {"code":"PUBLICATION_SETUP_RECEIPT_PASS","result":"FAIL","evidence":"publication-setup/夜班户籍员：我给非人办身份证/PUBLICATION_SETUP_RECEIPT.json -> REVALIDATION_REQUIRED"},
-    {"code":"WORKFLOW_ROUTER_EXISTS","result":"PASS","evidence":"00_作品总控.md"},
-    {"code":"L0_EXISTS","result":"PASS","evidence":"L0_永久圣经/"},
-    {"code":"L1_EXISTS","result":"PASS","evidence":"L1_全书主状态.md"},
-    {"code":"L2_EXISTS","result":"PASS","evidence":"L2_分卷状态/"},
-    {"code":"L3_EXISTS","result":"PASS","evidence":"L3_ARC状态/"},
-    {"code":"L4_EXISTS","result":"PASS","evidence":"L4_热状态/"},
-    {"code":"CURRENT_BLOB_QUALITY_REVALIDATION_COMPLETE_CH001_CH003","result":"FAIL","evidence":"工程元数据/QUALITY_GATE_REGISTRY.json -> CH001/CH002/CH003 REVALIDATION_REQUIRED"}
+    {"code":"EFFECTIVE_RULESET_LOAD_RECEIPT_PASS","scope":"PRODUCTION","result":"PASS","evidence":"工程元数据/EFFECTIVE_RULESET_LOAD_RECEIPT.json -> ruleset_load_result PASS; 19/19 exact rule blobs resolved"},
+    {"code":"PROJECT_LAYOUT_MANIFEST_PASS","scope":"PRODUCTION","result":"PASS","evidence":"工程元数据/PROJECT_LAYOUT.json"},
+    {"code":"PROJECT_MARKET_SLICE_EXISTS","scope":"PRODUCTION","result":"PASS","evidence":"市场引用/PROJECT_MARKET_SLICE.json"},
+    {"code":"PROJECT_CHAPTER_LENGTH_RECOMMENDATION_PRESENT","scope":"PRODUCTION","result":"PASS","evidence":"市场引用/PROJECT_MARKET_SLICE.json#PROJECT_CHAPTER_LENGTH_RECOMMENDATION"},
+    {"code":"CHAPTER_LENGTH_CONTRACT_EXISTS","scope":"PRODUCTION","result":"PASS","evidence":"CHAPTER_LENGTH_CONTRACT.md"},
+    {"code":"CHAPTER_LENGTH_CONTRACT_LOCKED","scope":"PRODUCTION","result":"PASS","evidence":"CHAPTER_LENGTH_CONTRACT.md -> status LOCKED"},
+    {"code":"QUALITY_GATE_REGISTRY_EXISTS","scope":"PRODUCTION","result":"PASS","evidence":"工程元数据/QUALITY_GATE_REGISTRY.json"},
+    {"code":"P0_REFERENCE_POLICY_DECLARED","scope":"PRODUCTION","result":"PASS","evidence":"工程元数据/PROJECT_LAYOUT.json -> ABSOLUTE_ONLY_BOOTSTRAP"},
+    {"code":"ACTIVE_CONTRACT_MERGED_SCHEMA_FIELDS_PRESENT","scope":"PRODUCTION","result":"PASS","evidence":"07_章节功能与合同协议.md migrated to V2_2_LTS_MERGED_ACTIVE_OVERLAYS_CANDIDATE_20260711_V1"},
+    {"code":"PUBLICATION_SETUP_RECEIPT_PASS","scope":"PUBLICATION","result":"FAIL","evidence":"publication-setup/夜班户籍员：我给非人办身份证/PUBLICATION_SETUP_RECEIPT.json -> REVALIDATION_REQUIRED"},
+    {"code":"WORKFLOW_ROUTER_EXISTS","scope":"PRODUCTION","result":"PASS","evidence":"00_作品总控.md"},
+    {"code":"L0_EXISTS","scope":"PRODUCTION","result":"PASS","evidence":"L0_永久圣经/"},
+    {"code":"L1_EXISTS","scope":"PRODUCTION","result":"PASS","evidence":"L1_全书主状态.md"},
+    {"code":"L2_EXISTS","scope":"PRODUCTION","result":"PASS","evidence":"L2_分卷状态/"},
+    {"code":"L3_EXISTS","scope":"PRODUCTION","result":"PASS","evidence":"L3_ARC状态/"},
+    {"code":"L4_EXISTS","scope":"PRODUCTION","result":"PASS","evidence":"L4_热状态/"},
+    {"code":"CURRENT_BLOB_QUALITY_REVALIDATION_COMPLETE_CH001_CH003","scope":"PRODUCTION","result":"FAIL","evidence":"工程元数据/QUALITY_GATE_REGISTRY.json -> CH001/CH002/CH003 REVALIDATION_REQUIRED"}
   ],
-  "resolved_since_r0": [
-    "PROJECT_CHAPTER_LENGTH_RECOMMENDATION_PRESENT",
-    "CHAPTER_LENGTH_CONTRACT_EXISTS",
-    "CHAPTER_LENGTH_CONTRACT_LOCKED",
-    "ACTIVE_CONTRACT_MERGED_SCHEMA_FIELDS_PRESENT"
-  ],
-  "blocking_codes": [
-    "PUBLICATION_SETUP_RECEIPT_PASS",
+  "production_blocking_codes": [
     "CURRENT_BLOB_QUALITY_REVALIDATION_COMPLETE_CH001_CH003"
   ],
-  "preflight_result": "BLOCKED",
+  "publication_blocking_codes": [
+    "PUBLICATION_SETUP_RECEIPT_PASS"
+  ],
+  "production_preflight_result": "BLOCKED_PENDING_OPENING_REMEDIATION",
+  "publication_preflight_result": "BLOCKED",
+  "opening_remediation_allowed": true,
   "candidate_drafting_allowed": false,
   "chapter_commit_recovery_allowed": false,
   "manual_first_three_approval_allowed": false,
-  "next_required_action": "REVALIDATE_PUBLICATION_SETUP_EVIDENCE_AND_REMEDIATE_CH001_CH003_CURRENT_BLOB_QUALITY",
-  "evidence_note": "Four project authority blockers from R0 are now remediated. Production remains fail-closed on publication setup evidence and current-blob chapter quality."
+  "publication_or_upload_allowed": false,
+  "next_required_action": "REMEDIATE_CH001_CH003_CURRENT_BLOBS; RUN EXACT-BLOB LENGTH/P0-NUMERIC/P0-SEMANTIC/SURFACE/CRITIC/STRONG-QA/HOLISTIC-PROMOTION; THEN ALLOW CH004 PRODUCTION. PUBLICATION RECEIPT MAY BE REVALIDATED SEPARATELY BEFORE PLATFORM/UPLOAD ACTIONS.",
+  "evidence_note": "Prose production and publication gate scopes are separated. Publication evidence cannot reduce prose quality requirements and cannot unnecessarily stop writing throughput."
 }
