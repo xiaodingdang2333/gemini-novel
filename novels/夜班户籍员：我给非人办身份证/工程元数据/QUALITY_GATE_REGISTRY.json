@@ -1,18 +1,22 @@
 {
-  "schema_version": "1.1",
-  "registry_id": "YB-HJ-QUALITY-GATE-REGISTRY-20260711-V2",
+  "schema_version": "1.2",
+  "registry_id": "YB-HJ-QUALITY-GATE-REGISTRY-20260711-V3",
   "project": "夜班户籍员：我给非人办身份证",
   "branch": "web-newbook-female-20260710",
   "quality_model_ref": "web_workflow_discovery/candidate-runtime/QUALITY_PROMOTION_MODEL_CANDIDATE_V1.json",
   "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_CANDIDATE_20260711_V1",
   "effective_ruleset_manifest_ref": "web_workflow_discovery/candidate-runtime/EFFECTIVE_RULESET_CANDIDATE_V1.json",
-  "registry_status": "PASS_NOT_READY_PENDING_HOLISTIC_PROMOTION",
-  "production_ready": false,
+  "registry_status": "OPENING_CH001_CH003_HOLISTIC_READY",
+  "production_ready": true,
+  "opening_blob_set_id": "2a1747beff1fa20155366f6e9235476545f0d9b502d4f697b4b6a115e681676a",
+  "holistic_ready_receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH003_R5_20260711.json",
+  "holistic_ready_receipt_result": "PASS",
   "open_project_blocking_incidents": [],
   "branch_contained_or_resolved_incidents": [
     "audits/CHAPTER_LENGTH_GATE_INCIDENT_CH001_CH003_20260711.md -> REMEDIATED_FOR_CURRENT_BLOBS",
     "audits/P0_DIALOGUE_VISUAL_GATE_INCIDENT_CH001_CH003_20260711.md -> REMEDIATED_FOR_CURRENT_BLOBS",
-    "../../web_workflow_discovery/EFFECTIVE_RULESET_CLOSURE_FAILURE_20260711.md -> BRANCH_CONTAINED_BY_19_OF_19_EXACT_RULESET_RECEIPT; CORE_MIGRATION_PENDING_CODEX"
+    "../../web_workflow_discovery/EFFECTIVE_RULESET_CLOSURE_FAILURE_20260711.md -> BRANCH_CONTAINED_BY_19_OF_19_EXACT_RULESET_RECEIPT; CORE_MIGRATION_PENDING_CODEX",
+    "../../web_workflow_discovery/QUALITY_PREFLIGHT_CIRCULAR_DEPENDENCY_F25_20260711.md -> BRANCH_RUNTIME_FIXED; CORE_DEPENDENCY_LAYERING_MIGRATION_PENDING_CODEX"
   ],
   "publication_scope_blockers": [
     "publication-setup/夜班户籍员：我给非人办身份证/PUBLICATION_SETUP_RECEIPT.json -> REVALIDATION_REQUIRED"
@@ -25,13 +29,14 @@
       "historical_commit_id": "COMMIT_CH001_R2",
       "contract_ref": "07_章节功能与合同协议.md#CONTRACT_CH001_CH003#CH001",
       "contract_schema_version": "V2_2_LTS_MERGED_ACTIVE_OVERLAYS_CANDIDATE_20260711_V1",
-      "quality_state": "PASS_NOT_READY",
+      "quality_state": "READY",
       "blocking_codes": [],
       "length_gate": {"manifest_ref":"检查点/LENGTH_GATE_CH001_CH003_R5_20260711.json","result":"PASS","blob_sha":"61619b9e530ecb0fae5f3c8134dfe0accb330e78","count_method":"NON_WHITESPACE_BODY_CHARACTERS","body_non_whitespace_chars":3222},
       "p0_numeric_gate": {"manifest_ref":"检查点/P0_NUMERIC_MANIFEST_CH001_CH003_R5_20260711.json","result":"PASS","blob_sha":"61619b9e530ecb0fae5f3c8134dfe0accb330e78","absolute_failures":[],"mandatory_body_review":false},
       "p0_semantic_gate": {"review_ref":"audits/P0_SEMANTIC_REVIEW_CH001_CH003_R5_20260711.md","result":"PASS","blob_sha":"61619b9e530ecb0fae5f3c8134dfe0accb330e78","serial_dialogue_status":"PASS","narrative_carrier_status":"PASS"},
       "surface_gate": {"manifest_ref":"检查点/SURFACE_GATE_CH001_CH003_R5_20260711.json","result":"PASS","blob_sha":"61619b9e530ecb0fae5f3c8134dfe0accb330e78","failure_codes":[]},
       "strong_qa": {"qa_ref":"检查点/STRONG_QA_CH001_CH003_R5_20260711.json","result":"PASS","blob_sha":"61619b9e530ecb0fae5f3c8134dfe0accb330e78","failure_codes":[],"evidence_complete":true},
+      "ready_validator": {"receipt_ref":"检查点/HOLISTIC_READY_PROMOTION_CH001_CH003_R5_20260711.json","result":"PASS","blob_sha":"61619b9e530ecb0fae5f3c8134dfe0accb330e78","blob_set_id":"2a1747beff1fa20155366f6e9235476545f0d9b502d4f697b4b6a115e681676a"},
       "local_window_required": false
     },
     "CH002": {
@@ -41,33 +46,38 @@
       "historical_commit_id": "COMMIT_CH002_R2",
       "contract_ref": "07_章节功能与合同协议.md#CONTRACT_CH001_CH003#CH002",
       "contract_schema_version": "V2_2_LTS_MERGED_ACTIVE_OVERLAYS_CANDIDATE_20260711_V1",
-      "quality_state": "PASS_NOT_READY",
+      "quality_state": "READY",
       "blocking_codes": [],
       "length_gate": {"manifest_ref":"检查点/LENGTH_GATE_CH001_CH003_R5_20260711.json","result":"PASS","blob_sha":"aec99bce864a9a91eeab691539c9cf938e88420f","count_method":"NON_WHITESPACE_BODY_CHARACTERS","body_non_whitespace_chars":2996},
       "p0_numeric_gate": {"manifest_ref":"检查点/P0_NUMERIC_MANIFEST_CH001_CH003_R5_20260711.json","result":"PASS","blob_sha":"aec99bce864a9a91eeab691539c9cf938e88420f","absolute_failures":[],"mandatory_body_review":false},
       "p0_semantic_gate": {"review_ref":"audits/P0_SEMANTIC_REVIEW_CH001_CH003_R5_20260711.md","result":"PASS","blob_sha":"aec99bce864a9a91eeab691539c9cf938e88420f","serial_dialogue_status":"PASS","narrative_carrier_status":"PASS"},
       "surface_gate": {"manifest_ref":"检查点/SURFACE_GATE_CH001_CH003_R5_20260711.json","result":"PASS","blob_sha":"aec99bce864a9a91eeab691539c9cf938e88420f","failure_codes":[]},
       "strong_qa": {"qa_ref":"检查点/STRONG_QA_CH001_CH003_R5_20260711.json","result":"PASS","blob_sha":"aec99bce864a9a91eeab691539c9cf938e88420f","failure_codes":[],"evidence_complete":true},
+      "ready_validator": {"receipt_ref":"检查点/HOLISTIC_READY_PROMOTION_CH001_CH003_R5_20260711.json","result":"PASS","blob_sha":"aec99bce864a9a91eeab691539c9cf938e88420f","blob_set_id":"2a1747beff1fa20155366f6e9235476545f0d9b502d4f697b4b6a115e681676a"},
       "local_window_required": false
     },
     "CH003": {
       "current_formal_path": "正文/第003章_我给他开了交通权限，然后我被禁行了.md",
       "current_blob_sha": "dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109",
-      "historical_transaction_state": "FORMAL_WRITTEN_STALE_TRANSACTION",
+      "historical_transaction_state": "PREPARED_STALE_TRANSACTION_TO_BE_SUPERSEDED",
       "historical_commit_id": "COMMIT_CH003_R3",
+      "current_checkpoint_id": "CP_CH003_R4_REMEDIATION_20260711",
+      "current_ledger_ref": "章节账本/CHLEDGER-CH003-R4.md",
+      "current_commit_id": "COMMIT_CH003_R4_REMEDIATION",
       "contract_ref": "07_章节功能与合同协议.md#CONTRACT_CH001_CH003#CH003",
       "contract_schema_version": "V2_2_LTS_MERGED_ACTIVE_OVERLAYS_CANDIDATE_20260711_V1",
-      "quality_state": "PASS_NOT_READY",
+      "quality_state": "READY",
       "blocking_codes": [],
       "length_gate": {"manifest_ref":"检查点/LENGTH_GATE_CH001_CH003_R5_20260711.json","result":"PASS","blob_sha":"dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109","count_method":"NON_WHITESPACE_BODY_CHARACTERS","body_non_whitespace_chars":3370},
       "p0_numeric_gate": {"manifest_ref":"检查点/P0_NUMERIC_MANIFEST_CH001_CH003_R5_20260711.json","result":"PASS","blob_sha":"dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109","absolute_failures":[],"mandatory_body_review":false},
       "p0_semantic_gate": {"review_ref":"audits/P0_SEMANTIC_REVIEW_CH001_CH003_R5_20260711.md","result":"PASS","blob_sha":"dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109","serial_dialogue_status":"PASS","narrative_carrier_status":"PASS"},
       "surface_gate": {"manifest_ref":"检查点/SURFACE_GATE_CH001_CH003_R5_20260711.json","result":"PASS","blob_sha":"dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109","failure_codes":[]},
       "strong_qa": {"qa_ref":"检查点/STRONG_QA_CH001_CH003_R5_20260711.json","result":"PASS","blob_sha":"dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109","failure_codes":[],"evidence_complete":true},
+      "ready_validator": {"receipt_ref":"检查点/HOLISTIC_READY_PROMOTION_CH001_CH003_R5_20260711.json","result":"PASS","blob_sha":"dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109","blob_set_id":"2a1747beff1fa20155366f6e9235476545f0d9b502d4f697b4b6a115e681676a"},
       "local_window_required": false,
       "forward_risk_codes": ["RANDOM_CIVILIAN_EMERGENCY_AS_PERMISSION_DEMO_PATTERN"]
     }
   },
-  "quality_history_policy": "Historical COMMITTED transaction states are preserved. Current exact-blob quality may be revalidated independently. CH003 stale old transaction must not resume against the revised blob.",
-  "next_required_action": "RUN_HOLISTIC_READY_PROMOTION_FOR_CH001_CH003_EXACT_BLOBS_THEN_CREATE_CURRENT_CH003_COMMIT_TRANSACTION"
+  "quality_history_policy": "Historical COMMITTED transaction states are preserved. Current exact-blob quality is independently revalidated. CH003 stale old transaction cannot resume against the revised blob.",
+  "next_required_action": "SUPERSEDE_STALE_COMMIT_CH003_R3_THEN_RUN_COMMIT_CH003_R4_REMEDIATION"
 }
