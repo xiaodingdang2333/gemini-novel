@@ -1,0 +1,127 @@
+name: Candidate quality runtime exact-blob selftest
+
+on:
+  push:
+    paths:
+      - '.github/workflows/candidate-quality-runtime-selftest-20260711.yml'
+      - 'scripts/candidate_quality_runtime/**'
+      - 'web_workflow_discovery/candidate-runtime/**'
+  pull_request:
+    paths:
+      - '.github/workflows/candidate-quality-runtime-selftest-20260711.yml'
+      - 'scripts/candidate_quality_runtime/**'
+      - 'web_workflow_discovery/candidate-runtime/**'
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref }}
+
+      - name: Compile exact committed candidate Python blobs
+        run: python3 -m py_compile scripts/candidate_quality_runtime/*.py
+
+      - name: Validate exact effective ruleset closure
+        run: |
+          python3 scripts/candidate_quality_runtime/validate_effective_ruleset_preflight.py \
+            --manifest web_workflow_discovery/candidate-runtime/EFFECTIVE_RULESET_CANDIDATE_V1.json \
+            --output-json /tmp/effective-ruleset-selftest.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open('/tmp/effective-ruleset-selftest.json',encoding='utf-8'))
+          assert p['ruleset_load_result']=='PASS', p
+          assert p['resolved_rule_file_count']==19, p
+          PY
+
+      - name: Build layout and UI/dialogue classification fixture
+        run: |
+          mkdir -p 'novels/__candidate_quality_fixture/工程元数据' 'novels/__candidate_quality_fixture/正文'
+          cat > 'novels/__candidate_quality_fixture/工程元数据/PROJECT_LAYOUT.json' <<'JSON'
+          {
+            "formal_dir":"正文",
+            "quality_gate_registry_path":"工程元数据/QUALITY_GATE_REGISTRY.json",
+            "chapter_filename_patterns":["^第(?P<num>\\d{1,4})章_.*\\.md$"],
+            "chapter_title_detection":{"remove_first_nonblank_line_when_matches":["^第\\s*\\d+\\s*章"]}
+          }
+          JSON
+          cat > 'novels/__candidate_quality_fixture/正文/第001章_界面不是对白.md' <<'EOF'
+          第1章 界面不是对白
+
+          【异常居民身份受理】
+
+          “姓名？”
+
+          “林照夜。”
+
+          她把工作证重新贴回读卡器，屏幕上的当前受理人字段随即更新。
+          EOF
+          cat > 'novels/__candidate_quality_fixture/正文/第002章_十段纯对白必须失败.md' <<'EOF'
+          第2章 十段纯对白必须失败
+
+          “一。”
+
+          “二。”
+
+          “三。”
+
+          “四。”
+
+          “五。”
+
+          “六。”
+
+          “七。”
+
+          “八。”
+
+          “九。”
+
+          “十。”
+          EOF
+
+      - name: Verify title removal and UI/dialogue separation
+        run: |
+          python3 scripts/candidate_quality_runtime/chapter_metrics_gate.py \
+            --project-dir 'novels/__candidate_quality_fixture' \
+            --from-chapter 1 --to-chapter 1 \
+            --p0-mode ABSOLUTE_ONLY_BOOTSTRAP \
+            --output-json /tmp/ch001-metrics.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open('/tmp/ch001-metrics.json',encoding='utf-8'))
+          row=p['chapters'][0]
+          assert row['title_removed'] is True, row
+          assert row['extracted_title']=='第1章 界面不是对白', row
+          assert row['interface_only_paragraph_count']==1, row
+          assert row['dialogue_only_paragraph_count']==2, row
+          assert row['max_dialogue_only_run']==2, row
+          assert row['interface_message_character_count']>0, row
+          assert row['spoken_dialogue_character_count']>0, row
+          assert p['semantic_pass_claimed'] is False, p
+          PY
+
+      - name: Verify ten pure-dialogue paragraphs fail closed
+        run: |
+          set +e
+          python3 scripts/candidate_quality_runtime/chapter_metrics_gate.py \
+            --project-dir 'novels/__candidate_quality_fixture' \
+            --from-chapter 2 --to-chapter 2 \
+            --p0-mode ABSOLUTE_ONLY_BOOTSTRAP \
+            --output-json /tmp/ch002-metrics.json
+          rc=$?
+          set -e
+          test "$rc" -ne 0
+          python3 - <<'PY'
+          import json
+          p=json.load(open('/tmp/ch002-metrics.json',encoding='utf-8'))
+          row=p['chapters'][0]
+          assert row['max_dialogue_only_run']==10, row
+          assert any('SERIAL_DIALOGUE_ABSOLUTE_FAIL' in x for x in row['absolute_failures']), row
+          assert p['p0_numeric_manifest_result']=='FAIL', p
+          PY
