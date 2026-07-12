@@ -1,13 +1,13 @@
 {
-  "schema_version": "1.3",
+  "schema_version": "1.4",
   "repository": "xiaodingdang2333/chatgpt-novel-production-system",
   "system": {
     "workflow_version": "2.2-LTS",
     "workflow_path": "workflow/v2.2-LTS",
     "status": "LTS",
     "effective_ruleset_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-    "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260713_V3",
-    "effective_ruleset_manifest_blob_sha": "349cc784748a41b81106eba3b28b21d0a7442ddf",
+    "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260713_V5",
+    "effective_ruleset_manifest_blob_sha": "ba80c79746a820f314477d9739867cde1dab2bac",
     "project_registry": "workflow/PROJECT_REGISTRY.json",
     "execution_ownership_patch": "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
     "execution_ownership_mode": "ENTRY_SURFACE_SELECTS_SESSION_OWNER"
@@ -63,7 +63,7 @@
       "next_action": "WEB_CANONICAL_REBIND_EXISTING_CH011_CH019_THEN_RUN_EXACT_BLOB_P0_READY_AND_CLOSE_EXISTING_CH020",
       "execution_origin": "web_chatgpt",
       "execution_owner": "web_chatgpt",
-      "ownership_started_at": "2026-07-12T22:00:00+02:00",
+      "ownership_started_at": "2026-07-13",
       "ownership_entry_event": "USER_CONTINUED_BOOK_IN_WEB_CHATGPT",
       "server_listener_scope": [
         "market_sample_book_download",
@@ -139,6 +139,9 @@
       "per_chapter_web_handoff_required": false
     },
     "cross_executor_takeover": "SAFE_CHECKPOINT_AND_EXPLICIT_USER_COMMAND_OR_ACCEPTED_HANDOFF_REQUIRED",
+    "auto_upload_to_drafts_default": true,
+    "draft_upload_trigger": "NEW_READY_RANGE_WITH_VALID_ACCOUNT_AUTHOR_BOOK_BINDING",
+    "draft_upload_requires_per_batch_user_command": false,
     "draft_upload_policy": "READY_VALIDATED_EXACT_RANGE_DRAFT_ONLY_NEVER_AUTO_PUBLISH",
     "fanqie_publish_policy": "DRAFT_UPLOAD_ONLY_NEVER_AUTO_PUBLISH",
     "new_book": "active session owner loads workflow, market-kb and executes the complete NEW_BOOK_BOOTSTRAP route",
@@ -160,5 +163,5 @@
       }
     }
   },
-  "updated_at": "2026-07-13T00:30:00+02:00"
+  "updated_at": "2026-07-13"
 }
