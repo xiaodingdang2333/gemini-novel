@@ -1,45 +1,114 @@
 {
-  "schema_version": "1.2",
-  "receipt_id": "YB-HJ-EFFECTIVE-RULESET-LOAD-20260711-R2",
-  "project": "夜班户籍员：我给非人办身份证",
-  "branch": "web-newbook-female-20260710",
-  "effective_ruleset_claim": "2.2-LTS plus mandatory/active overlays",
-  "candidate_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_CANDIDATE_20260711_V1",
-  "candidate_ruleset_ref": "web_workflow_discovery/candidate-runtime/EFFECTIVE_RULESET_CANDIDATE_V1.json",
-  "candidate_ruleset_manifest_blob_sha": "f0bdaef85fceeda8c5821fd143fa95e1f818537e",
-  "source_manifest": "web_workflow_discovery/ACTIVE_RULESET_MANIFEST.md",
-  "expected_rule_file_count": 19,
-  "resolved_rule_file_count": 19,
+  "gate": "EFFECTIVE_RULESET_CLOSURE_PREFLIGHT_CANDIDATE_V1",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260712_V1",
+  "manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+  "manifest_blob_sha": "b05c3f29083ae9871a288f874c8bbc8fc79c224d",
+  "expected_rule_file_count": 20,
+  "resolved_rule_file_count": 20,
   "resolved_rule_files": [
-    {"path":"workflow/v2.2-LTS/workflow.json","blob_sha":"213bf06ab82dcb7da4291f2828f0d6a551abb871"},
-    {"path":"workflow/v2.2-LTS/PROTOCOL_INDEX.json","blob_sha":"dc58626d4d9156a025b2253d69a2df48afe14b9e"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_BUNDLE_01.md","blob_sha":"3ef82d706c48b4ad0da5fcf8abac9800e667f8bb"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_BUNDLE_02.md","blob_sha":"79cd7a055e9b54040d82cdd1d9f7432d48f22d5c"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md","blob_sha":"45c7812e2a723964e1bc5317d8a5ea6a70b7c2ac"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_BUNDLE_04.md","blob_sha":"ddf100a23eb80f6218418e866f8a7dd39beee819"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_BUNDLE_05.md","blob_sha":"fdd4d1d820b1208b02b91a0e04c9ccd9ed980fa0"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PARAGRAPH_FRAGMENTATION_PATCH.md","blob_sha":"b766724b12a3ed4833665730a75ffd4b911ea09c"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CHAPTER_LENGTH_CONTRACT_PATCH.md","blob_sha":"73fab6218c2fc81f6fa2fb8631e4a661f8946518"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_HOOK_TYPE_AND_CAUSAL_SOURCE_PATCH.md","blob_sha":"5f6bd3749ecd263fd8cb1b0cdd5855a036d5b5f7"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_EXPLICIT_SURFACE_CONSISTENCY_PATCH.md","blob_sha":"c4e345b5f24e9caf858c426ebc3aec13bae11102"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PROSE_AUTHENTICITY_P0_PATCH.md","blob_sha":"6db16f95024089acaf30fe7b820088c174b0c01e"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md","blob_sha":"f21b51938352a8fbfff00a1c08a878c4204d217d"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md","blob_sha":"486534cad7f5d650f1b340ab0c2153e751e8c2dc"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md","blob_sha":"f53099f5a78c380bafa54a6bfa7522df1ccd99a8"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_SAMPLE_IDENTITY_AND_FALLBACK_POOL_PATCH_20260708.md","blob_sha":"ab3a9b2e6cb59ad9b832d039500a148a9628c658"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_TOMATO_COVER_PROMPT_APPROVAL_GATE_PATCH_20260708.md","blob_sha":"c886ba468c8ab146e447c231f68c941ff53a4ce2"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_TOMATO_TAG_DICTIONARY_VALIDATION_GATE_PATCH_20260708.md","blob_sha":"10fb0bfb5f6b78a479b8de16773b4c92d8782253"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_CHAT_SESSION_ROTATION_AND_HANDOFF_PATCH_20260709.md","blob_sha":"412e4b8406ef87fc08666baf9dd1192d15ecddc8"}
+    {
+      "path": "workflow/v2.2-LTS/workflow.json",
+      "expected_blob_sha": "a922ff239a4759cdd09860bc2ca6ac16db6e9501",
+      "actual_blob_sha": "a922ff239a4759cdd09860bc2ca6ac16db6e9501"
+    },
+    {
+      "path": "workflow/v2.2-LTS/PROTOCOL_INDEX.json",
+      "expected_blob_sha": "2c035a32a3c2329b1b78db97d38071906040bcbb",
+      "actual_blob_sha": "2c035a32a3c2329b1b78db97d38071906040bcbb"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_01.md",
+      "expected_blob_sha": "3ef82d706c48b4ad0da5fcf8abac9800e667f8bb",
+      "actual_blob_sha": "3ef82d706c48b4ad0da5fcf8abac9800e667f8bb"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_02.md",
+      "expected_blob_sha": "79cd7a055e9b54040d82cdd1d9f7432d48f22d5c",
+      "actual_blob_sha": "79cd7a055e9b54040d82cdd1d9f7432d48f22d5c"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md",
+      "expected_blob_sha": "45c7812e2a723964e1bc5317d8a5ea6a70b7c2ac",
+      "actual_blob_sha": "45c7812e2a723964e1bc5317d8a5ea6a70b7c2ac"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_04.md",
+      "expected_blob_sha": "ddf100a23eb80f6218418e866f8a7dd39beee819",
+      "actual_blob_sha": "ddf100a23eb80f6218418e866f8a7dd39beee819"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05.md",
+      "expected_blob_sha": "fdd4d1d820b1208b02b91a0e04c9ccd9ed980fa0",
+      "actual_blob_sha": "fdd4d1d820b1208b02b91a0e04c9ccd9ed980fa0"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PARAGRAPH_FRAGMENTATION_PATCH.md",
+      "expected_blob_sha": "b766724b12a3ed4833665730a75ffd4b911ea09c",
+      "actual_blob_sha": "b766724b12a3ed4833665730a75ffd4b911ea09c"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CHAPTER_LENGTH_CONTRACT_PATCH.md",
+      "expected_blob_sha": "73fab6218c2fc81f6fa2fb8631e4a661f8946518",
+      "actual_blob_sha": "73fab6218c2fc81f6fa2fb8631e4a661f8946518"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_HOOK_TYPE_AND_CAUSAL_SOURCE_PATCH.md",
+      "expected_blob_sha": "5f6bd3749ecd263fd8cb1b0cdd5855a036d5b5f7",
+      "actual_blob_sha": "5f6bd3749ecd263fd8cb1b0cdd5855a036d5b5f7"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_EXPLICIT_SURFACE_CONSISTENCY_PATCH.md",
+      "expected_blob_sha": "c4e345b5f24e9caf858c426ebc3aec13bae11102",
+      "actual_blob_sha": "c4e345b5f24e9caf858c426ebc3aec13bae11102"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PROSE_AUTHENTICITY_P0_PATCH.md",
+      "expected_blob_sha": "6db16f95024089acaf30fe7b820088c174b0c01e",
+      "actual_blob_sha": "6db16f95024089acaf30fe7b820088c174b0c01e"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md",
+      "expected_blob_sha": "f21b51938352a8fbfff00a1c08a878c4204d217d",
+      "actual_blob_sha": "f21b51938352a8fbfff00a1c08a878c4204d217d"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md",
+      "expected_blob_sha": "486534cad7f5d650f1b340ab0c2153e751e8c2dc",
+      "actual_blob_sha": "486534cad7f5d650f1b340ab0c2153e751e8c2dc"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md",
+      "expected_blob_sha": "f53099f5a78c380bafa54a6bfa7522df1ccd99a8",
+      "actual_blob_sha": "f53099f5a78c380bafa54a6bfa7522df1ccd99a8"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_SAMPLE_IDENTITY_AND_FALLBACK_POOL_PATCH_20260708.md",
+      "expected_blob_sha": "ab3a9b2e6cb59ad9b832d039500a148a9628c658",
+      "actual_blob_sha": "ab3a9b2e6cb59ad9b832d039500a148a9628c658"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_TOMATO_COVER_PROMPT_APPROVAL_GATE_PATCH_20260708.md",
+      "expected_blob_sha": "c886ba468c8ab146e447c231f68c941ff53a4ce2",
+      "actual_blob_sha": "c886ba468c8ab146e447c231f68c941ff53a4ce2"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_TOMATO_TAG_DICTIONARY_VALIDATION_GATE_PATCH_20260708.md",
+      "expected_blob_sha": "10fb0bfb5f6b78a479b8de16773b4c92d8782253",
+      "actual_blob_sha": "10fb0bfb5f6b78a479b8de16773b4c92d8782253"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_CHAT_SESSION_ROTATION_AND_HANDOFF_PATCH_20260709.md",
+      "expected_blob_sha": "412e4b8406ef87fc08666baf9dd1192d15ecddc8",
+      "actual_blob_sha": "412e4b8406ef87fc08666baf9dd1192d15ecddc8"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md",
+      "expected_blob_sha": "f37659d8560a91779aa5ccd59788de7ec14ac82f",
+      "actual_blob_sha": "f37659d8560a91779aa5ccd59788de7ec14ac82f"
+    }
   ],
-  "unresolved_rule_file_count": 0,
-  "load_status": "COMPLETE_FOR_BRANCH_CANDIDATE_RULESET",
+  "missing_rule_files": [],
+  "stale_rule_files": [],
   "ruleset_load_result": "PASS",
-  "ruleset_scope_gate": "PASS",
-  "downstream_production_gate_authority": "工程元数据/PRODUCTION_PREFLIGHT.json + 工程元数据/QUALITY_GATE_REGISTRY.json + 00_作品总控.md",
-  "notes": [
-    "This receipt only proves exact effective-ruleset closure for the isolated branch candidate runtime.",
-    "It does not own chapter quality, manual review, publication, upload, or next_action state.",
-    "All 19 active rule files were individually resolved during the 2026-07-11 systemic audit.",
-    "This does not mean main/LTS canonical loader migration is complete; Codex core migration remains pending."
-  ]
+  "production_gate": "OPEN_FOR_NEXT_PREFLIGHT"
 }

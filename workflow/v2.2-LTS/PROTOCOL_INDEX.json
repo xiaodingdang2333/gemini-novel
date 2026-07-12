@@ -12,5 +12,7 @@
     "WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md"
   ],
   "machine_config": "workflow.json",
-  "entry_rule": "Read CURRENT.json first, then workflow.json, then only the bundle(s) required by the requested protocol."
+  "effective_ruleset_manifest": "EFFECTIVE_RULESET.json",
+  "protocol_gate_bindings": "PROTOCOL_GATE_BINDINGS.json",
+  "entry_rule": "Read CURRENT.json, workflow.json, EFFECTIVE_RULESET.json and PROTOCOL_GATE_BINDINGS.json before any protocol bundle. Missing or stale effective-ruleset entries fail closed."
 }
