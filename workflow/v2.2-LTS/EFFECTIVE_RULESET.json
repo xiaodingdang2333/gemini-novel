@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.3",
-  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260713_V3",
+  "schema_version": "1.4",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260713_V4",
   "status": "CANONICAL_ACTIVE",
   "base_version": "2.2-LTS",
   "source_active_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
@@ -26,7 +26,7 @@
     {"path":"workflow/v2.2-LTS/WORKFLOW_TOMATO_TAG_DICTIONARY_VALIDATION_GATE_PATCH_20260708.md","role":"active_overlay","git_blob_sha":"10fb0bfb5f6b78a479b8de16773b4c92d8782253"},
     {"path":"workflow/v2.2-LTS/WORKFLOW_CHAT_SESSION_ROTATION_AND_HANDOFF_PATCH_20260709.md","role":"active_overlay","git_blob_sha":"412e4b8406ef87fc08666baf9dd1192d15ecddc8"},
     {"path":"workflow/v2.2-LTS/WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md","role":"mandatory_overlay","git_blob_sha":"f37659d8560a91779aa5ccd59788de7ec14ac82f"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md","role":"mandatory_overlay","git_blob_sha":"1fcb1b60f697e4700ea6cb2010300d4e79e073dc"},
+    {"path":"workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md","role":"mandatory_overlay","git_blob_sha":"db1b91f790911f6275586e7bfce7b32277f744b2"},
     {"path":"workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS.json","role":"protocol_gate_bindings","git_blob_sha":"dffa76b4b364a929816a987d20eea05486e558a3"},
     {"path":"workflow/v2.2-LTS/QUALITY_PROMOTION_MODEL.json","role":"quality_promotion_model","git_blob_sha":"d78f095adce3914f5d25c8fd17fd8b68f2ba7aa2"},
     {"path":"workflow/v2.2-LTS/SAMPLE_AND_FINAL_AUDIT_POLICY.json","role":"sample_and_final_audit_policy","git_blob_sha":"e33944e4f91f81d9e1769d63775d6cf8ffe7501d"},
@@ -44,6 +44,7 @@
     "SERVER_ORIGIN_OWNS_COMPLETE_END_TO_END_PRODUCTION",
     "NO_SILENT_CROSS_EXECUTOR_TAKEOVER",
     "EXACT_CURRENT_BLOB_QUALITY_EVIDENCE_REQUIRED_REGARDLESS_OF_EXECUTOR",
+    "NEW_READY_RANGES_AUTO_UPLOAD_IDEMPOTENTLY_WHEN_PROJECT_GATES_PASS",
     "DRAFT_UPLOAD_NEVER_IMPLIES_PUBLICATION"
   ],
   "candidate_manifest_policy": {
