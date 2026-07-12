@@ -1,20 +1,20 @@
 {
-  "schema_version": "1.1",
-  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260712_V1",
+  "schema_version": "1.2",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260713_V2",
   "status": "CANONICAL_ACTIVE",
   "base_version": "2.2-LTS",
   "source_active_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-  "required_rule_file_count": 26,
+  "required_rule_file_count": 27,
   "required_rule_files": [
     {
       "path": "workflow/v2.2-LTS/workflow.json",
       "role": "machine_config",
-      "git_blob_sha": "a922ff239a4759cdd09860bc2ca6ac16db6e9501"
+      "git_blob_sha": "2eafbba5fa885ab9add202ca21ab53c7a28f22d7"
     },
     {
       "path": "workflow/v2.2-LTS/PROTOCOL_INDEX.json",
       "role": "protocol_index",
-      "git_blob_sha": "2c035a32a3c2329b1b78db97d38071906040bcbb"
+      "git_blob_sha": "a244c90d8c6682ff28d21b6dfa1b16f6c5cf1a98"
     },
     {
       "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_01.md",
@@ -107,9 +107,14 @@
       "git_blob_sha": "f37659d8560a91779aa5ccd59788de7ec14ac82f"
     },
     {
+      "path": "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
+      "role": "mandatory_overlay",
+      "git_blob_sha": "1054fd1d75cfd9c29b9f0c40f608efe4768b85af"
+    },
+    {
       "path": "workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS.json",
       "role": "protocol_gate_bindings",
-      "git_blob_sha": "5aa76fd7e228f82cefe259b8da5b0f88845649be"
+      "git_blob_sha": "2e7d07975f171cd28f5bf464b2623fe1286f00f2"
     },
     {
       "path": "workflow/v2.2-LTS/QUALITY_PROMOTION_MODEL.json",
@@ -124,7 +129,7 @@
     {
       "path": "server-integration/schemas/server-write-request.schema.json",
       "role": "server_write_request_schema",
-      "git_blob_sha": "afba71d281b69b5ceb6a941c353e05b15b6d67b1"
+      "git_blob_sha": "7f8db189a3e20c81453b9748657483799ee5d904"
     },
     {
       "path": "server-integration/schemas/sample-request.schema.json",
@@ -141,7 +146,11 @@
     "CANONICAL_ENTRYPOINT_REACHES_FULL_EFFECTIVE_RULESET",
     "MISSING_REQUIRED_RULE_FAILS_CLOSED",
     "RULESET_ID_AND_MANIFEST_SHA_PERSIST_ACROSS_PROJECT_HANDOFF_AND_SERVER_WRITE",
-    "MANDATORY_OVERLAY_DISCOVERY_DOES_NOT_DEPEND_ON_MODEL_MEMORY"
+    "MANDATORY_OVERLAY_DISCOVERY_DOES_NOT_DEPEND_ON_MODEL_MEMORY",
+    "WEB_CHATGPT_IS_DEFAULT_COMPLETE_PRODUCTION_EXECUTOR",
+    "SERVER_DEFAULT_SCOPE_IS_SAMPLE_DOWNLOAD_PACKET_UPLOAD_AND_DRAFT_BOX_UPLOAD_ONLY",
+    "NON_DEFAULT_SERVER_TASK_REQUIRES_CURRENT_CONVERSATION_EXPLICIT_USER_AUTHORIZATION",
+    "DRAFT_UPLOAD_NEVER_IMPLIES_PUBLICATION"
   ],
   "candidate_manifest_policy": {
     "on_blob_sha_change": "FAIL_PRECHECK_UNTIL_MANIFEST_REVIEWED_OR_REGENERATED",
@@ -149,5 +158,6 @@
     "new_overlay_requires_protocol_binding_review": true,
     "new_overlay_requires_base_schema_and_error_registry_sync_review": true
   },
-  "canonical_runtime": "scripts/novel_quality_runtime"
+  "canonical_runtime": "scripts/novel_quality_runtime",
+  "canonicalized_at": "2026-07-13"
 }
