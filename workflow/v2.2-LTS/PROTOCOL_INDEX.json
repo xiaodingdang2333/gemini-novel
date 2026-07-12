@@ -9,10 +9,16 @@
     "WORKFLOW_BUNDLE_05.md": ["去AI味分层审查", "LEGACY_TEXT_V2_2_AUDIT", "MATERIAL_GAP_CHECK", "职责矩阵", "完整流程总览", "常用指令", "L1模板", "README"]
   },
   "active_supplemental_patches": [
-    "WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md"
+    "WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md",
+    "WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
   ],
+  "executor_precedence": {
+    "default": "web_chatgpt",
+    "server_default_scope": ["market_sample_book_download", "sample_packet_upload", "fanqie_draft_box_upload"],
+    "server_other_scope": "CURRENT_CONVERSATION_EXPLICIT_USER_AUTHORIZATION_REQUIRED"
+  },
   "machine_config": "workflow.json",
   "effective_ruleset_manifest": "EFFECTIVE_RULESET.json",
   "protocol_gate_bindings": "PROTOCOL_GATE_BINDINGS.json",
-  "entry_rule": "Read CURRENT.json, workflow.json, EFFECTIVE_RULESET.json and PROTOCOL_GATE_BINDINGS.json before any protocol bundle. Missing or stale effective-ruleset entries fail closed."
+  "entry_rule": "Read CURRENT.json, workflow.json, EFFECTIVE_RULESET.json and PROTOCOL_GATE_BINDINGS.json before any protocol bundle. Missing or stale effective-ruleset entries fail closed. Apply the 20260713 execution-ownership patch after the 20260711 machine-gate patch when executor rules conflict."
 }
