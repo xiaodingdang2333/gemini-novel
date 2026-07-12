@@ -1,15 +1,16 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "1.3",
   "repository": "xiaodingdang2333/chatgpt-novel-production-system",
   "system": {
     "workflow_version": "2.2-LTS",
     "workflow_path": "workflow/v2.2-LTS",
     "status": "LTS",
     "effective_ruleset_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-    "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260713_V2",
-    "effective_ruleset_manifest_blob_sha": "cf169783523b56c63dc59abed3e2f9ae16694883",
+    "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260713_V3",
+    "effective_ruleset_manifest_blob_sha": "349cc784748a41b81106eba3b28b21d0a7442ddf",
     "project_registry": "workflow/PROJECT_REGISTRY.json",
-    "execution_ownership_patch": "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
+    "execution_ownership_patch": "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
+    "execution_ownership_mode": "ENTRY_SURFACE_SELECTS_SESSION_OWNER"
   },
   "market_kb": {
     "version": "1.1",
@@ -60,7 +61,15 @@
       "latest_historical_commit_id": "COMMIT_CH019_R1",
       "recovery_rebind_ref": "novels/夜班户籍员：我给非人办身份证/handoff/RECOVERY_REBIND_CH011_CH019_20260712.json",
       "next_action": "WEB_CANONICAL_REBIND_EXISTING_CH011_CH019_THEN_RUN_EXACT_BLOB_P0_READY_AND_CLOSE_EXISTING_CH020",
+      "execution_origin": "web_chatgpt",
       "execution_owner": "web_chatgpt",
+      "ownership_started_at": "2026-07-12T22:00:00+02:00",
+      "ownership_entry_event": "USER_CONTINUED_BOOK_IN_WEB_CHATGPT",
+      "server_listener_scope": [
+        "market_sample_book_download",
+        "sample_packet_upload",
+        "fanqie_draft_box_upload"
+      ],
       "cancelled_server_request_ref": "server-write-requests/cancelled/write-20260712-night-registrar-ch020-machine-r1.json",
       "publication_upload_status": "BLOCKED_PENDING_PUBLICATION_SETUP_RECEIPT_REVALIDATION",
       "prose_production_status": "ALLOWED"
@@ -73,8 +82,15 @@
     "selected_title": "夜班户籍员：我给非人办身份证",
     "project_id": "night-registrar-001",
     "project_path": "novels/夜班户籍员：我给非人办身份证",
+    "execution_origin": "web_chatgpt",
     "execution_owner": "web_chatgpt",
-    "server_dependency": false,
+    "ownership_entry_event": "USER_CONTINUED_BOOK_IN_WEB_CHATGPT",
+    "server_writing_dependency": false,
+    "server_listener_scope": [
+      "market_sample_book_download",
+      "sample_packet_upload",
+      "fanqie_draft_box_upload"
+    ],
     "canonical_formal_until": 10,
     "formal_until": 10,
     "historical_transaction_material_until": 19,
@@ -98,33 +114,38 @@
       "GIT_CONFLICT_REQUIRING_USER_DECISION"
     ]
   },
-  "web_entry_commands": {
-    "reference": "WEB_ENTRY_COMMANDS.md",
-    "new_book": "新开<男频或女频><类型/方向>小说，账号<西大水怪或桃枝醒醒>",
-    "continue_current": "启动当前小说生产任务",
-    "read_only_progress": "查看当前小说生产进度",
-    "rule": "Web ChatGPT and server tools must read this CURRENT.json first and must not ask the user to restate workflow mechanics. Web ChatGPT is the default complete production executor."
+  "entry_commands": {
+    "web_new_book": "在Web ChatGPT发出新开小说命令 => execution_origin=web_chatgpt, execution_owner=web_chatgpt",
+    "web_continue": "在Web ChatGPT发出续写/启动当前小说生产任务 => execution_origin=web_chatgpt, execution_owner=web_chatgpt",
+    "server_new_book": "在服务器Codex发出新开小说命令 => execution_origin=server_codex, execution_owner=server_codex",
+    "server_continue": "在服务器Codex发出续写/启动当前小说生产任务 => execution_origin=server_codex, execution_owner=server_codex",
+    "ownership_rule": "Entry surface selects complete session owner; takeover requires a safe checkpoint and explicit user command or accepted handoff."
   },
   "execution_policy": {
     "entrypoint": "CURRENT.json",
-    "default_execution_owner": "web_chatgpt",
-    "web_default_scope": "ALL_NOVEL_PRODUCTION_STEPS_EXCEPT_SERVER_DEFAULT_TRANSPORT_SCOPE",
-    "server_default_scope": [
-      "market_sample_book_download",
-      "sample_packet_upload",
-      "fanqie_draft_box_upload"
-    ],
-    "server_non_default_task_requires_current_conversation_explicit_user_authorization": true,
-    "server_write_request_legacy_authorization_invalid": true,
+    "selection_rule": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
+    "web_origin": {
+      "execution_owner": "web_chatgpt",
+      "owner_scope": "COMPLETE_NOVEL_PRODUCTION_WORKFLOW",
+      "server_listener_scope": [
+        "market_sample_book_download",
+        "sample_packet_upload",
+        "fanqie_draft_box_upload"
+      ]
+    },
+    "server_origin": {
+      "execution_owner": "server_codex",
+      "owner_scope": "COMPLETE_NOVEL_PRODUCTION_WORKFLOW_END_TO_END",
+      "per_chapter_web_handoff_required": false
+    },
+    "cross_executor_takeover": "SAFE_CHECKPOINT_AND_EXPLICIT_USER_COMMAND_OR_ACCEPTED_HANDOFF_REQUIRED",
     "draft_upload_policy": "READY_VALIDATED_EXACT_RANGE_DRAFT_ONLY_NEVER_AUTO_PUBLISH",
-    "new_book": "load workflow then market-kb and run MARKET_OPPORTUNITY_SCAN/SAMPLE_COVERAGE_CHECK",
-    "continue_novel": "resolve novel from novels registry, execute recovery_rebind_ref when present, recover unfinished commit, then MILLION_WORD_RESUME under web ownership",
-    "knowledge_update": "default ON_DEMAND_INCREMENTAL_KB; server may acquire samples and upload Packets; web performs teardown/merge unless user explicitly delegates otherwise",
-    "same_foundation_deep_teardown": "STOP_BY_DEFAULT_AT_CURRENT_SCOPE_SATURATION",
-    "workflow_change": "only evidence-based LTS change; update workflow and CURRENT.json",
     "fanqie_publish_policy": "DRAFT_UPLOAD_ONLY_NEVER_AUTO_PUBLISH",
+    "new_book": "active session owner loads workflow, market-kb and executes the complete NEW_BOOK_BOOTSTRAP route",
+    "continue_novel": "active session owner resolves the project, recovers unfinished state and executes MILLION_WORD_RESUME",
+    "knowledge_update": "server listener may acquire samples and upload Packets; teardown and merge belong to the active session owner",
+    "same_foundation_deep_teardown": "STOP_BY_DEFAULT_AT_CURRENT_SCOPE_SATURATION",
     "sample_source_priority_for_current_task": ["起点", "飞卢", "七猫", "番茄"],
-    "server_codex_for_sample_default": false,
     "current_sample_semantic_claim_policy": "STRUCTURAL_METADATA_ONLY_DO_NOT_CLAIM_FULL_TEXT_OR_SEMANTIC_TEARDOWN",
     "scoped_execution_gates": {
       "male-harem-e2e-001": {
@@ -134,9 +155,10 @@
         "recovery_gate": "WEB_EXECUTE_RECOVERY_REBIND_CH011_CH019_BEFORE_NEW_PROSE_AFTER_CH020",
         "publication_gate": "BLOCKED_PENDING_PUBLICATION_SETUP_RECEIPT_REVALIDATION",
         "prose_gate": "ALLOWED",
-        "machine_gate_executor": "web_chatgpt"
+        "machine_gate_executor": "web_chatgpt",
+        "server_listener_only": true
       }
     }
   },
-  "updated_at": "2026-07-13T00:00:00+02:00"
+  "updated_at": "2026-07-13T00:30:00+02:00"
 }
