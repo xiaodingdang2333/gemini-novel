@@ -1,12 +1,12 @@
 {
-  "gate": "EFFECTIVE_RULESET_CLOSURE_PREFLIGHT_V3",
-  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260713_V3",
+  "gate": "EFFECTIVE_RULESET_CLOSURE_PREFLIGHT_V5",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260713_V5",
   "manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-  "manifest_blob_sha": "349cc784748a41b81106eba3b28b21d0a7442ddf",
+  "manifest_blob_sha": "ba80c79746a820f314477d9739867cde1dab2bac",
   "expected_rule_file_count": 27,
   "resolved_rule_file_count": 27,
   "resolved_rule_files": [
-    {"path":"workflow/v2.2-LTS/workflow.json","expected_blob_sha":"c1a318d73bbec3b21487403fb401fae82772ef02","actual_blob_sha":"c1a318d73bbec3b21487403fb401fae82772ef02"},
+    {"path":"workflow/v2.2-LTS/workflow.json","expected_blob_sha":"fafbdd1ca4afdb198af05ad110b7e610d3675e7c","actual_blob_sha":"fafbdd1ca4afdb198af05ad110b7e610d3675e7c"},
     {"path":"workflow/v2.2-LTS/PROTOCOL_INDEX.json","expected_blob_sha":"aaa8bb626019c51bafc8a45ddda88cf699ff5d6e","actual_blob_sha":"aaa8bb626019c51bafc8a45ddda88cf699ff5d6e"},
     {"path":"workflow/v2.2-LTS/WORKFLOW_BUNDLE_01.md","expected_blob_sha":"3ef82d706c48b4ad0da5fcf8abac9800e667f8bb","actual_blob_sha":"3ef82d706c48b4ad0da5fcf8abac9800e667f8bb"},
     {"path":"workflow/v2.2-LTS/WORKFLOW_BUNDLE_02.md","expected_blob_sha":"79cd7a055e9b54040d82cdd1d9f7432d48f22d5c","actual_blob_sha":"79cd7a055e9b54040d82cdd1d9f7432d48f22d5c"},
@@ -26,7 +26,7 @@
     {"path":"workflow/v2.2-LTS/WORKFLOW_TOMATO_TAG_DICTIONARY_VALIDATION_GATE_PATCH_20260708.md","expected_blob_sha":"10fb0bfb5f6b78a479b8de16773b4c92d8782253","actual_blob_sha":"10fb0bfb5f6b78a479b8de16773b4c92d8782253"},
     {"path":"workflow/v2.2-LTS/WORKFLOW_CHAT_SESSION_ROTATION_AND_HANDOFF_PATCH_20260709.md","expected_blob_sha":"412e4b8406ef87fc08666baf9dd1192d15ecddc8","actual_blob_sha":"412e4b8406ef87fc08666baf9dd1192d15ecddc8"},
     {"path":"workflow/v2.2-LTS/WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md","expected_blob_sha":"f37659d8560a91779aa5ccd59788de7ec14ac82f","actual_blob_sha":"f37659d8560a91779aa5ccd59788de7ec14ac82f"},
-    {"path":"workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md","expected_blob_sha":"1fcb1b60f697e4700ea6cb2010300d4e79e073dc","actual_blob_sha":"1fcb1b60f697e4700ea6cb2010300d4e79e073dc"},
+    {"path":"workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md","expected_blob_sha":"db1b91f790911f6275586e7bfce7b32277f744b2","actual_blob_sha":"db1b91f790911f6275586e7bfce7b32277f744b2"},
     {"path":"workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS.json","expected_blob_sha":"dffa76b4b364a929816a987d20eea05486e558a3","actual_blob_sha":"dffa76b4b364a929816a987d20eea05486e558a3"},
     {"path":"workflow/v2.2-LTS/QUALITY_PROMOTION_MODEL.json","expected_blob_sha":"d78f095adce3914f5d25c8fd17fd8b68f2ba7aa2","actual_blob_sha":"d78f095adce3914f5d25c8fd17fd8b68f2ba7aa2"},
     {"path":"workflow/v2.2-LTS/SAMPLE_AND_FINAL_AUDIT_POLICY.json","expected_blob_sha":"e33944e4f91f81d9e1769d63775d6cf8ffe7501d","actual_blob_sha":"e33944e4f91f81d9e1769d63775d6cf8ffe7501d"},
@@ -44,5 +44,7 @@
     "sample_packet_upload",
     "fanqie_draft_box_upload"
   ],
+  "auto_upload_to_drafts_default": true,
+  "draft_upload_requires_per_batch_user_command": false,
   "production_gate": "OPEN_FOR_NEXT_PREFLIGHT"
 }
