@@ -4,10 +4,7 @@
 
 This mandatory workflow/v2.2-LTS overlay defines who owns a novel-production session according to where the user starts or resumes it.
 
-It supersedes both of these incorrect global assumptions:
-
-- that Web ChatGPT always owns all production work;
-- that the user's server always owns machine P0 or continuation work.
+It supersedes both incorrect global assumptions that Web ChatGPT always owns all production work or that the user's server always owns machine P0/continuation work.
 
 Quality gates, exact-current-blob evidence, state transactions and draft-only publication safety remain unchanged. This patch changes executor routing only.
 
@@ -35,7 +32,7 @@ When the user starts or resumes a book in Web ChatGPT, Web ChatGPT owns the comp
 In a web-origin session, the server runs only its repository-listener automation:
 
 1. when Git contains a new eligible sample request, download/acquire the requested books and upload the resulting Packet artifacts through Git handoff;
-2. when Git contains a newly READY-validated and upload-authorized formal range, upload that exact range to the corresponding Fanqie account's draft box.
+2. when Git contains a newly READY-validated formal range whose project has valid Fanqie account/author/book binding and `auto_upload_to_drafts: true`, automatically upload that exact new range to the corresponding account's draft box.
 
 The server must not take over prose, P0, QA, state application or continuation merely because it detected repository changes.
 
@@ -50,32 +47,35 @@ When the user starts or resumes a book directly in the server Codex session, the
 - machine P0, critic review, Strong QA and READY promotion;
 - ledger/checkpoint/state writes, transaction closure and recovery;
 - continuation, audits and upload-ready preparation;
-- draft-box upload after the applicable READY and authorization gates.
+- automatic draft-box upload after the applicable READY and project upload gates.
 
 A server-origin session does not require a separate web-created server-write request for every chapter. The user's server-side new-book or continuation command is the session authorization, and the server must persist the origin/owner in the project handoff and CURRENT state.
 
 ## 3. Repository-listener responsibilities
 
-Regardless of who owns the active writing session, the server may continuously listen for these eligible queues:
+Regardless of who owns the active writing session, the server may continuously listen for these eligible repository events:
 
-- sample acquisition and Packet handoff;
-- Fanqie draft-box upload.
+- a new sample acquisition request, followed by Packet Git handoff;
+- a new READY formal range that has not yet been uploaded and belongs to a project with valid destination binding and automatic draft upload enabled.
 
 In web-origin sessions these are the server's only automatic production actions.
 
 In server-origin sessions they are part of the server-owned end-to-end workflow.
 
-## 4. Draft-box upload safety
+## 4. Draft-box upload safety and automation
 
-Draft upload is transport only and must satisfy all of the following:
+A new READY range may be uploaded automatically without a new per-batch user command when all of the following hold:
 
-- exact approved chapter range;
-- exact current Git blob set;
-- READY evidence for that range;
-- correct Fanqie account, author identity and book ID;
-- workflow-required upload authorization or approval receipt.
+- project metadata declares `auto_upload_to_drafts: true`;
+- the exact new chapter range and current Git blob set are known;
+- READY evidence matches that exact range/blob set;
+- Fanqie account, expected author name and book ID are valid;
+- the range has not already been uploaded;
+- any project-specific human-review gate explicitly configured as required has passed.
 
-The server may upload drafts automatically when these repository gates are present. It must never publish, release, schedule publication, alter prose during upload, or expand the approved range.
+The upload worker must record the uploaded range/blob set so polling is idempotent.
+
+The server must never publish, release, schedule publication, alter prose during upload, re-upload an already verified range, or expand the READY range.
 
 ## 5. Ownership persistence and takeover
 
@@ -108,7 +108,7 @@ The executor may be web or server; the evidence standard is identical.
 
 - `sample-requests/` may be consumed by the server listener by default.
 - Packet result/handoff queues may be written by the server listener by default.
-- draft-upload queues may be consumed by the server listener for an exact READY-authorized range.
+- draft-upload queues or upload-ready project state may be consumed automatically for a new exact READY range with valid project destination binding.
 - `server-write-requests/` are used only when a web-origin session explicitly hands a named non-listener task to the server; they are not required for server-origin sessions.
 
 ## 8. Current migration
@@ -117,16 +117,14 @@ For `夜班户籍员：我给非人办身份证`, the current continuation was i
 
 The old pending request `write-20260712-night-registrar-ch020-machine-r1` remains cancelled. The server must not execute it.
 
-The server continues listening for:
-
-- future eligible sample-book/Packet requests;
-- future READY and authorized draft-upload ranges for the correct Fanqie account.
+The server continues listening for future eligible sample-book/Packet requests and future new READY draft-upload ranges for the correct Fanqie account after the project's account/book binding gates are satisfied.
 
 ## 9. Invariants
 
 - Entry surface selects the full workflow owner.
-- Web-origin means web-owned production plus server sample/Packet and draft-upload listeners.
+- Web-origin means web-owned production plus server sample/Packet and automatic READY draft-upload listeners.
 - Server-origin means server-owned end-to-end production.
 - No silent cross-executor takeover.
 - Exact-current-blob quality evidence is mandatory regardless of executor.
+- New READY ranges are uploaded idempotently to drafts when project automatic upload gates are satisfied.
 - Draft upload never means publication.
