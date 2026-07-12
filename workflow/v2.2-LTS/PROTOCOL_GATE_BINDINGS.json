@@ -1,20 +1,29 @@
 {
-  "schema_version": "1.1",
-  "binding_id": "V2_2_LTS_PROTOCOL_GATE_BINDINGS_20260713_V2",
+  "schema_version": "1.2",
+  "binding_id": "V2_2_LTS_PROTOCOL_GATE_BINDINGS_20260713_V3",
   "ruleset_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
   "status": "CANONICAL_ACTIVE",
   "fail_closed": true,
   "execution_ownership": {
-    "default_executor": "web_chatgpt",
-    "server_default_scope": [
-      "market_sample_book_download",
-      "sample_packet_upload",
-      "fanqie_draft_box_upload"
-    ],
-    "server_non_default_scope_gate": "CURRENT_CONVERSATION_EXPLICIT_USER_AUTHORIZATION"
+    "selection_rule": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
+    "allowed_origins": ["web_chatgpt", "server_codex"],
+    "web_origin": {
+      "owner": "web_chatgpt",
+      "server_listener_scope": [
+        "market_sample_book_download",
+        "sample_packet_upload",
+        "fanqie_draft_box_upload"
+      ]
+    },
+    "server_origin": {
+      "owner": "server_codex",
+      "scope": "COMPLETE_NOVEL_PRODUCTION_WORKFLOW_END_TO_END"
+    },
+    "takeover_gate": "SAFE_CHECKPOINT_PLUS_EXPLICIT_USER_COMMAND_OR_ACCEPTED_HANDOFF"
   },
   "bindings": {
     "NEW_BOOK_BOOTSTRAP": {
+      "executor": "ACTIVE_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_02.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md",
@@ -28,6 +37,7 @@
       ]
     },
     "SAMPLE_COVERAGE_CHECK": {
+      "executor": "ACTIVE_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_04.md",
         "workflow/v2.2-LTS/WORKFLOW_SAMPLE_IDENTITY_AND_FALLBACK_POOL_PATCH_20260708.md",
@@ -35,24 +45,37 @@
       ]
     },
     "SAMPLE_SELECTION_REQUEST": {
+      "executor": "ACTIVE_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_04.md",
         "workflow/v2.2-LTS/WORKFLOW_SAMPLE_IDENTITY_AND_FALLBACK_POOL_PATCH_20260708.md",
         "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ]
     },
+    "MARKET_SAMPLE_ACQUISITION_AND_PACKET": {
+      "executor": "SERVER_LISTENER_OR_SERVER_SESSION_OWNER",
+      "required": [
+        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_04.md",
+        "workflow/v2.2-LTS/WORKFLOW_SAMPLE_IDENTITY_AND_FALLBACK_POOL_PATCH_20260708.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
+      ],
+      "additional_candidate_controls": [
+        "LEGAL_ACCESS_BASIS",
+        "TITLE_AND_AUTHOR_REQUIRED",
+        "PACKET_GIT_HANDOFF"
+      ]
+    },
     "MARKET_SAMPLE_TEARDOWN": {
+      "executor": "ACTIVE_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_04.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CHAPTER_LENGTH_CONTRACT_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
-      "additional_candidate_controls": [
-        "SAMPLE_EVIDENCE_SCOPE_VALIDATION",
-        "SERVER_DEFAULT_SCOPE_LIMITED_TO_ACQUISITION_AND_PACKET_HANDOFF"
-      ]
+      "additional_candidate_controls": ["SAMPLE_EVIDENCE_SCOPE_VALIDATION"]
     },
     "TOMATO_PUBLICATION_SETUP": {
+      "executor": "ACTIVE_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_02.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md",
@@ -60,11 +83,10 @@
         "workflow/v2.2-LTS/WORKFLOW_TOMATO_TAG_DICTIONARY_VALIDATION_GATE_PATCH_20260708.md",
         "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
-      "additional_candidate_controls": [
-        "PUBLICATION_SETUP_RECEIPT"
-      ]
+      "additional_candidate_controls": ["PUBLICATION_SETUP_RECEIPT"]
     },
     "PROJECT_PRODUCTION_PREFLIGHT": {
+      "executor": "ACTIVE_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/workflow.json",
         "workflow/v2.2-LTS/PROTOCOL_INDEX.json",
@@ -82,6 +104,7 @@
       ]
     },
     "CHAPTER_FUNCTION_AND_CONTRACT": {
+      "executor": "ACTIVE_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_01.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CHAPTER_LENGTH_CONTRACT_PATCH.md",
@@ -94,6 +117,7 @@
       ]
     },
     "CRITIC_ROUTE": {
+      "executor": "ACTIVE_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_01.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PARAGRAPH_FRAGMENTATION_PATCH.md",
@@ -104,6 +128,7 @@
       ]
     },
     "CHAPTER_STRONG_QA": {
+      "executor": "ACTIVE_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_01.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CHAPTER_LENGTH_CONTRACT_PATCH.md",
@@ -121,10 +146,10 @@
         "CURRENT_BLOB_P0_SEMANTIC_REVIEW",
         "CURRENT_BLOB_LENGTH_GATE_RESULT",
         "CURRENT_BLOB_SURFACE_CHECK_RESULT"
-      ],
-      "default_machine_executor": "web_chatgpt"
+      ]
     },
     "CHAPTER_COMMIT_TRANSACTION": {
+      "executor": "ACTIVE_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_01.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md",
@@ -133,11 +158,10 @@
         "workflow/v2.2-LTS/WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md",
         "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
-      "required_machine_artifacts": [
-        "QUALITY_PROMOTION_PREFLIGHT_PASS_FOR_EXACT_BLOB"
-      ]
+      "required_machine_artifacts": ["QUALITY_PROMOTION_PREFLIGHT_PASS_FOR_EXACT_BLOB"]
     },
     "LOCAL_10_CHAPTER_AUDIT": {
+      "executor": "ACTIVE_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_01.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PARAGRAPH_FRAGMENTATION_PATCH.md",
@@ -151,6 +175,7 @@
       ]
     },
     "MILLION_WORD_RESUME": {
+      "executor": "ACTIVE_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_02.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md",
@@ -160,10 +185,12 @@
       "required_machine_artifacts": [
         "EFFECTIVE_RULESET_LOAD_RECEIPT_PASS",
         "PROJECT_LAYOUT_MANIFEST_PASS",
-        "QUALITY_GATE_REGISTRY_READABLE"
+        "QUALITY_GATE_REGISTRY_READABLE",
+        "EXECUTION_ORIGIN_AND_OWNER_RECORDED"
       ]
     },
     "SESSION_RESUME": {
+      "executor": "RECORDED_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_02.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md",
@@ -173,10 +200,12 @@
       "required_machine_artifacts": [
         "HANDOFF_RULESET_ID_MATCH",
         "HANDOFF_RULESET_MANIFEST_SHA_MATCH",
-        "HANDOFF_QUALITY_REGISTRY_SHA_MATCH"
+        "HANDOFF_QUALITY_REGISTRY_SHA_MATCH",
+        "HANDOFF_EXECUTION_OWNER_MATCH_OR_SAFE_TAKEOVER_RECEIPT"
       ]
     },
     "READY_PROMOTION": {
+      "executor": "ACTIVE_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md",
@@ -187,18 +216,19 @@
       "required_machine_artifacts": [
         "QUALITY_GATE_REGISTRY_EXACT_BLOB_CLOSURE",
         "HOLISTIC_READY_PROMOTION_RECEIPT"
-      ],
-      "default_executor": "web_chatgpt"
+      ]
     },
     "SERVER_WRITE_REQUEST": {
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
         "server-integration/schemas/server-write-request.schema.json"
       ],
+      "routing": {
+        "web_origin": "EXPLICIT_NAMED_HANDOFF_REQUIRED",
+        "server_origin": "OPTIONAL_RECORD_ONLY_NOT_REQUIRED_PER_CHAPTER"
+      },
       "additional_candidate_controls": [
-        "CURRENT_CONVERSATION_USER_EXPLICIT_SERVER_AUTHORIZATION",
-        "NARROW_AUTHORIZED_SCOPE",
-        "AUTHORIZATION_TIMESTAMP_NOT_EARLIER_THAN_USER_INSTRUCTION",
+        "PIN_EXECUTION_ORIGIN_AND_SESSION_OWNER",
         "PIN_BASE_COMMIT_SHA",
         "PIN_ROUTER_SHA",
         "PIN_EXPECTED_FORMAL_UNTIL",
@@ -209,6 +239,7 @@
       ]
     },
     "SERVER_DRAFT_UPLOAD": {
+      "executor": "SERVER_LISTENER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
@@ -216,12 +247,13 @@
         "PROJECT_LAYOUT_ADAPTER",
         "HOLISTIC_READY_PROMOTION_RECEIPT",
         "UPLOAD_RANGE_BLOB_SET_ID",
+        "CORRECT_ACCOUNT_AUTHOR_AND_BOOK_ID",
         "HUMAN_REVIEW_GATE_WHEN_REQUIRED",
         "DRAFT_UPLOAD_ONLY_NEVER_AUTO_PUBLISH"
-      ],
-      "default_server_responsibility": true
+      ]
     },
     "PRODUCTION_GOAL_REACHED": {
+      "executor": "ACTIVE_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_01.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md",
