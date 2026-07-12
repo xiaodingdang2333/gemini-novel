@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Validate exact effective-ruleset closure from a candidate manifest."""
+"""Validate exact effective-ruleset closure from the canonical manifest."""
 from __future__ import annotations
 
 import argparse
@@ -37,7 +37,7 @@ def main() -> None:
 
     result = "PASS" if not missing and not stale and len(resolved) == manifest.get("required_rule_file_count") else "FAIL"
     payload = {
-        "gate": "EFFECTIVE_RULESET_CLOSURE_PREFLIGHT_CANDIDATE_V1",
+        "gate": "EFFECTIVE_RULESET_CLOSURE_PREFLIGHT_V1",
         "ruleset_id": manifest.get("ruleset_id"),
         "manifest_ref": args.manifest,
         "manifest_blob_sha": git_blob_sha(manifest_path, root),

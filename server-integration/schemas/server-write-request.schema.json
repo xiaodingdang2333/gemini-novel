@@ -12,10 +12,19 @@
     "target_mode",
     "chapter_count",
     "quality_profile",
-    "allow_server_codex"
+    "allow_server_codex",
+    "target_branch",
+    "base_commit_sha",
+    "workflow_router_blob_sha",
+    "expected_formal_until",
+    "latest_commit_id",
+    "effective_ruleset_id",
+    "effective_ruleset_manifest_sha",
+    "quality_gate_registry_blob_sha",
+    "project_layout_blob_sha"
   ],
   "properties": {
-    "schema_version": { "const": "1.0" },
+    "schema_version": { "const": "1.1" },
     "request_id": { "type": "string", "minLength": 1 },
     "status": {
       "type": "string",
@@ -30,6 +39,15 @@
     "chapter_count": { "type": "integer", "minimum": 1, "maximum": 4 },
     "quality_profile": { "const": "v2.2-LTS-strong" },
     "allow_server_codex": { "const": true },
+    "target_branch": { "const": "main" },
+    "base_commit_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "workflow_router_blob_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "expected_formal_until": { "type": "integer", "minimum": 0 },
+    "latest_commit_id": { "type": "string", "minLength": 1 },
+    "effective_ruleset_id": { "type": "string", "minLength": 1 },
+    "effective_ruleset_manifest_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "quality_gate_registry_blob_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "project_layout_blob_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
     "auto_upload_to_drafts_after_write": { "type": "boolean" },
     "notes": { "type": "string" }
   },

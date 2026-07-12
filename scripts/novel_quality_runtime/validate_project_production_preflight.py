@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Fail-closed project production preflight candidate.
+"""Fail-closed project production preflight.
 
 Production quality gates and publication/upload gates are intentionally scoped
 separately. A missing cover approval receipt blocks publication/setup/upload,
@@ -126,7 +126,7 @@ def main() -> None:
         add(code, path.exists() and any(path.iterdir()), str(path))
 
     payload = {
-        "gate": "PROJECT_PRODUCTION_PREFLIGHT_CANDIDATE_V1_1",
+        "gate": "PROJECT_PRODUCTION_PREFLIGHT_V1_1",
         "project": project.name,
         "project_dir": args.project_dir,
         "input_router_blob_sha": git_blob_sha(router_path, root) if router_path.exists() else None,

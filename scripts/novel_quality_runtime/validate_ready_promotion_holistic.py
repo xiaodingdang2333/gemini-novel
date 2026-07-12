@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Holistic exact-blob READY promotion validator candidate."""
+"""Holistic exact-blob READY promotion validator."""
 from __future__ import annotations
 
 import argparse
@@ -39,7 +39,7 @@ def gate_passes(gate: Any, blob_sha: str, gate_name: str, entry: dict[str, Any])
 
 
 def production_preflight_passes(preflight: dict[str, Any]) -> bool:
-    """Accept scoped candidate preflight or legacy unscoped candidate preflight.
+    """Accept scoped production preflight or a legacy unscoped preflight.
 
     Publication/upload scope must not be allowed to block prose quality promotion.
     """
@@ -115,7 +115,7 @@ def main() -> None:
 
     result = "PASS" if not blockers else "FAIL"
     payload = {
-        "gate": "HOLISTIC_READY_PROMOTION_CANDIDATE_V1_1",
+        "gate": "HOLISTIC_READY_PROMOTION_V1_1",
         "input_scope": {"project_dir": args.project_dir, "from_chapter": args.from_chapter, "to_chapter": args.to_chapter},
         "quality_registry_ref": str(registry_path.relative_to(root)),
         "quality_registry_blob_sha": git_blob_sha(registry_path, root),

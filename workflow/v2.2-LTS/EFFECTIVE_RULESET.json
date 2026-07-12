@@ -4,7 +4,7 @@
   "status": "CANONICAL_ACTIVE",
   "base_version": "2.2-LTS",
   "source_active_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-  "required_rule_file_count": 20,
+  "required_rule_file_count": 26,
   "required_rule_files": [
     {
       "path": "workflow/v2.2-LTS/workflow.json",
@@ -105,6 +105,36 @@
       "path": "workflow/v2.2-LTS/WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md",
       "role": "mandatory_overlay",
       "git_blob_sha": "f37659d8560a91779aa5ccd59788de7ec14ac82f"
+    },
+    {
+      "path": "workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS.json",
+      "role": "protocol_gate_bindings",
+      "git_blob_sha": "5aa76fd7e228f82cefe259b8da5b0f88845649be"
+    },
+    {
+      "path": "workflow/v2.2-LTS/QUALITY_PROMOTION_MODEL.json",
+      "role": "quality_promotion_model",
+      "git_blob_sha": "d78f095adce3914f5d25c8fd17fd8b68f2ba7aa2"
+    },
+    {
+      "path": "workflow/v2.2-LTS/SAMPLE_AND_FINAL_AUDIT_POLICY.json",
+      "role": "sample_and_final_audit_policy",
+      "git_blob_sha": "e33944e4f91f81d9e1769d63775d6cf8ffe7501d"
+    },
+    {
+      "path": "server-integration/schemas/server-write-request.schema.json",
+      "role": "server_write_request_schema",
+      "git_blob_sha": "afba71d281b69b5ceb6a941c353e05b15b6d67b1"
+    },
+    {
+      "path": "server-integration/schemas/sample-request.schema.json",
+      "role": "sample_request_schema",
+      "git_blob_sha": "a2d855e2a1ef5b5933de343bbe09b2ed595c3224"
+    },
+    {
+      "path": "server-integration/schemas/project-upload-fields.schema.json",
+      "role": "project_upload_schema",
+      "git_blob_sha": "2648439015a40ab5505afa3a1359af0257e60904"
     }
   ],
   "required_invariants": [

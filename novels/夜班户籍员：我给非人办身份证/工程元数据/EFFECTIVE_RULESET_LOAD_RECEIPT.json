@@ -1,10 +1,10 @@
 {
-  "gate": "EFFECTIVE_RULESET_CLOSURE_PREFLIGHT_CANDIDATE_V1",
+  "gate": "EFFECTIVE_RULESET_CLOSURE_PREFLIGHT_V1",
   "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260712_V1",
   "manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-  "manifest_blob_sha": "b05c3f29083ae9871a288f874c8bbc8fc79c224d",
-  "expected_rule_file_count": 20,
-  "resolved_rule_file_count": 20,
+  "manifest_blob_sha": "434635723e82eabc49a23914d4480a9b062f0cdf",
+  "expected_rule_file_count": 26,
+  "resolved_rule_file_count": 26,
   "resolved_rule_files": [
     {
       "path": "workflow/v2.2-LTS/workflow.json",
@@ -105,6 +105,36 @@
       "path": "workflow/v2.2-LTS/WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md",
       "expected_blob_sha": "f37659d8560a91779aa5ccd59788de7ec14ac82f",
       "actual_blob_sha": "f37659d8560a91779aa5ccd59788de7ec14ac82f"
+    },
+    {
+      "path": "workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS.json",
+      "expected_blob_sha": "5aa76fd7e228f82cefe259b8da5b0f88845649be",
+      "actual_blob_sha": "5aa76fd7e228f82cefe259b8da5b0f88845649be"
+    },
+    {
+      "path": "workflow/v2.2-LTS/QUALITY_PROMOTION_MODEL.json",
+      "expected_blob_sha": "d78f095adce3914f5d25c8fd17fd8b68f2ba7aa2",
+      "actual_blob_sha": "d78f095adce3914f5d25c8fd17fd8b68f2ba7aa2"
+    },
+    {
+      "path": "workflow/v2.2-LTS/SAMPLE_AND_FINAL_AUDIT_POLICY.json",
+      "expected_blob_sha": "e33944e4f91f81d9e1769d63775d6cf8ffe7501d",
+      "actual_blob_sha": "e33944e4f91f81d9e1769d63775d6cf8ffe7501d"
+    },
+    {
+      "path": "server-integration/schemas/server-write-request.schema.json",
+      "expected_blob_sha": "afba71d281b69b5ceb6a941c353e05b15b6d67b1",
+      "actual_blob_sha": "afba71d281b69b5ceb6a941c353e05b15b6d67b1"
+    },
+    {
+      "path": "server-integration/schemas/sample-request.schema.json",
+      "expected_blob_sha": "a2d855e2a1ef5b5933de343bbe09b2ed595c3224",
+      "actual_blob_sha": "a2d855e2a1ef5b5933de343bbe09b2ed595c3224"
+    },
+    {
+      "path": "server-integration/schemas/project-upload-fields.schema.json",
+      "expected_blob_sha": "2648439015a40ab5505afa3a1359af0257e60904",
+      "actual_blob_sha": "2648439015a40ab5505afa3a1359af0257e60904"
     }
   ],
   "missing_rule_files": [],
