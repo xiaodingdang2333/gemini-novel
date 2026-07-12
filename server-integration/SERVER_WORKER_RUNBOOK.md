@@ -1,60 +1,47 @@
 # Server Worker Runbook
 
-This runbook describes the server scripts that consume the Git handoff contract.
+This runbook describes the server scripts and execution routing for the Git handoff contract.
 
-## Execution ownership
+## 1. Resolve execution origin first
 
-Default novel-production owner is Web ChatGPT.
+Before any novel-production action, read `CURRENT.json` and the active project handoff.
 
-The user's server has exactly three default responsibilities:
+The active session must declare:
 
-1. acquire/download books requested for market-sample teardown;
-2. build, stage and upload the corresponding Packet artifacts through Git handoff;
-3. upload READY-validated and workflow-authorized chapters to the Fanqie draft box.
+- `execution_origin`: `web_chatgpt` or `server_codex`;
+- `execution_owner`: matching the origin unless a safe explicit handoff exists;
+- `ownership_started_at`;
+- the entry command/event that established ownership.
 
-The server does not, by default, write or revise prose, run chapter P0/QA/READY gates, apply story state, close chapter transactions, advance routes, or perform recovery/rebind.
+### Web-origin session
 
-Any non-default server task requires a request created after explicit user authorization in the current conversation. The request must pass the current `server-write-request.schema.json`, including:
+When `execution_origin == web_chatgpt`, server timers may automatically perform only:
 
-- `user_explicit_server_authorization: true`;
-- `authorization_source: current_conversation`;
-- a narrow `authorized_scope`;
-- `authorization_timestamp` not earlier than the user's instruction.
+1. eligible sample-book acquisition and Packet Git upload;
+2. exact READY-authorized Fanqie draft-box upload.
 
-`allow_server_codex: true` by itself is insufficient.
+They must not run prose generation, chapter revision, P0, Strong QA, READY promotion, state application, recovery or continuation.
 
-## Scripts
+### Server-origin session
+
+When the user starts or resumes the book in the server Codex session and the project records `execution_origin == server_codex`, the server executes the complete workflow end to end. This includes research, bootstrap, writing, P0, QA, state, recovery, continuation and upload-ready preparation.
+
+A server-origin session does not need one web-created server-write request per chapter. The recorded server-side user command establishes session ownership.
+
+## 2. Scripts
 
 Server-side scripts live in `/home/admin/ai/scripts/`:
 
-- `novel-git-poller.py`: read-only queue and upload candidate scanner.
-- `novel-git-sample-worker.py`: processes `sample-requests/pending/*.json`.
-- `novel-git-write-worker.py`: processes only explicitly authorized non-default `server-write-requests/pending/*.json`.
-- `novel-git-upload-worker.py`: uploads projects marked `ready_for_draft_upload` to drafts only.
+- `novel-git-poller.py`: read-only queue, ownership and upload-candidate scanner;
+- `novel-git-sample-worker.py`: processes `sample-requests/pending/*.json`;
+- `novel-git-write-worker.py`: processes explicit web-to-server handoffs and may support server-origin execution records;
+- `novel-git-upload-worker.py`: uploads exact READY-authorized ranges to drafts only.
 
-The scripts do not use the deprecated custom GPT Action service.
+The deprecated custom GPT Action service is not used.
 
-## Dry run
+## 3. Listener commands
 
-```bash
-python3 /home/admin/ai/scripts/novel-git-poller.py \
-  --repo /home/admin/chatgpt-novel-production-system --json
-
-python3 /home/admin/ai/scripts/novel-git-sample-worker.py \
-  --repo /home/admin/chatgpt-novel-production-system --json
-
-python3 /home/admin/ai/scripts/novel-git-upload-worker.py \
-  --repo /home/admin/chatgpt-novel-production-system --json
-
-python3 /home/admin/ai/scripts/novel-git-write-worker.py \
-  --repo /home/admin/chatgpt-novel-production-system --json
-```
-
-Dry run is read-only unless `--fetch` is used. With `--fetch`, the poller fetches `origin/main` and fast-forwards the local worktree only when it is clean and has no local commits ahead of origin. It never force-resets.
-
-## Execute mode
-
-### Sample acquisition and Packet handoff — default server responsibility
+### Sample acquisition and Packet upload
 
 ```bash
 python3 /home/admin/ai/scripts/novel-git-sample-worker.py \
@@ -62,7 +49,7 @@ python3 /home/admin/ai/scripts/novel-git-sample-worker.py \
   --execute --git-commit --git-push --limit 3 --json
 ```
 
-Optional server Codex deep teardown consumes server Codex quota and remains off by default:
+Optional server Codex deep teardown remains request-controlled:
 
 ```bash
 python3 /home/admin/ai/scripts/novel-git-sample-worker.py \
@@ -71,9 +58,7 @@ python3 /home/admin/ai/scripts/novel-git-sample-worker.py \
   --limit 1 --json
 ```
 
-It only runs when the request declares `analysis_engine: server_codex`, `allow_codex: true`, and `codex_scope: packet_deep_teardown`.
-
-### Fanqie draft-box upload — default server responsibility
+### Fanqie draft-box upload
 
 ```bash
 python3 /home/admin/ai/scripts/novel-git-upload-worker.py \
@@ -81,73 +66,64 @@ python3 /home/admin/ai/scripts/novel-git-upload-worker.py \
   --execute --git-commit --git-push --limit 1 --json
 ```
 
-This is transport only. It uploads drafts and never publishes, releases or schedules publication.
+The upload worker performs `scan`, `drafts`, then `verify`. It never publishes.
 
-### Non-default server execution — explicit user authorization only
+## 4. Full server-owned production
 
-```bash
-python3 /home/admin/ai/scripts/novel-git-write-worker.py \
-  --repo /home/admin/chatgpt-novel-production-system \
-  --execute --git-commit --git-push --limit 1 --json
-```
+Use the full server workflow only after the user starts or resumes the book in the server session and ownership has been persisted as `server_codex`.
 
-The worker must reject or skip any request that lacks the explicit current-conversation authorization fields required by schema version 1.2. Pending legacy requests without those fields must not be executed.
+The server must then read the latest repository state, finish or recover any safe recorded transaction, and execute all workflow gates itself. It must not depend on Web ChatGPT for P0, QA, state or continuation during that server-owned session.
 
-## Legal gate for sample acquisition
+A server-origin request record, when used, must satisfy schema version 1.3 and include:
 
-Sample automation runs only when the request or book declares:
+- `execution_origin: server_codex`;
+- `session_owner: server_codex`;
+- `server_session_user_command_recorded: true`;
+- the actual `server_session_entry_command`.
 
-- `automation_allowed: true`;
-- `legal_access_basis` is one of `public_domain`, `open_license`, `official_download`, `user_authorized_material`, or `automation_allowed`.
+## 5. Web-to-server delegated task
 
-Otherwise the worker marks the material as `manual_required`.
+In a web-origin session, a non-listener server task is allowed only through an explicit named handoff. The request must satisfy schema version 1.3 and include:
 
-## Sample candidate pool
+- `execution_origin: web_chatgpt`;
+- `session_owner: web_chatgpt`;
+- `user_explicit_server_authorization: true`;
+- `authorization_source: current_conversation`;
+- narrow `authorized_scope` and `authorization_timestamp`.
 
-For sample acquisition, request files should contain five times the desired effective sample count:
+`allow_server_codex: true` alone is insufficient.
 
-- need 1 effective sample: provide 5 candidates;
-- need 2 effective samples: provide 10 candidates;
-- need 3 effective samples: provide 15 candidates.
+## 6. Upload safety
 
-The worker attempts candidates in order and stops once `min_effective_samples` is reached. Each candidate attempt updates `sample-results/<request_id>/status.json` so `/novel-jobs` on the 8090 page can show live progress.
-
-## Git safety
-
-Workers commit only files they generate or update. They do not force-push.
-
-If `origin/main` advances before push, the worker records `remote_changed_not_pushed`; a later safe rebase or manual retry is required.
-
-## Fanqie upload safety
-
-Upload worker only processes projects whose project metadata declares the required upload controls, including:
+The upload worker requires:
 
 - `auto_upload_to_drafts: true`;
 - `upload_status: ready_for_draft_upload`;
-- `fanqie_account`;
-- `expected_author_name`;
-- `fanqie_book_id`;
-- `ai_use`;
+- correct `fanqie_account`, `expected_author_name` and `fanqie_book_id`;
+- exact approved upload range/blob set;
 - `ready_evidence.qa_passed: true`;
 - `ready_evidence.current_blob_validated: true`;
-- an exact approved upload range/blob set;
-- any workflow-required human approval receipt.
+- any workflow-required approval receipt.
 
-It exports formal chapters to a temporary uploader-compatible directory under `/home/admin/ai/output/novel-git-upload/`, then calls the existing Fanqie uploader in this order:
+It must never alter prose, broaden the range or publish.
 
-1. `scan`;
-2. `drafts`;
-3. `verify`.
+## 7. Sample legal gate
 
-It uploads drafts only. It never publishes.
+Sample automation runs only when the request or book declares `automation_allowed: true` and an allowed legal/access basis. Otherwise it writes `manual_material_required`.
 
-## Installed timers
+## 8. Git safety
 
-The server timer templates are in `/home/admin/ai/systemd/`:
+Workers commit only files they generate or update. They never force-push. If `origin/main` advances before push, record `remote_changed_not_pushed` and retry through a safe integration path.
 
-- `novel-git-poller.timer`: every 1 minute;
-- `novel-git-upload-worker.timer`: every 1 minute;
-- `novel-git-write-worker.timer`: every 2 minutes, but it must process only schema-valid explicitly authorized requests;
-- `novel-git-sample-worker.timer`: every 5 minutes.
+Neither executor may silently overwrite the other executor's unfinished transaction.
 
-Server availability is never a dependency for web-owned prose production, machine P0, QA, state application or route advancement.
+## 9. Timers
+
+Recommended timers:
+
+- poller: every 1 minute;
+- draft-upload worker: every 1 minute;
+- explicitly delegated write queue: every 2 minutes;
+- sample worker: every 5 minutes.
+
+In web-origin mode, the write timer must ignore ordinary repository changes and process only schema-valid explicitly delegated requests. In server-origin mode, full production is driven by the active server session/owner state rather than by inferring permission from a new Git commit.
