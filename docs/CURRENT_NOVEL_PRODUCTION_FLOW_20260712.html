@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>当前小说生产流程图</title>
+  <style>
+    :root { --ink:#1b2430; --muted:#5f6b76; --line:#c9d2d9; --paper:#f7f9fb; --web:#0f766e; --server:#a16207; --git:#4f46e5; --user:#b42318; --ok:#1f7a46; --block:#9f1239; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; }
+    main { max-width:1180px; margin:0 auto; padding:32px 20px 60px; }
+    h1 { margin:0; font-size:28px; font-weight:750; }
+    h2 { margin:32px 0 12px; font-size:19px; }
+    h3 { margin:0 0 5px; font-size:15px; }
+    p { margin:6px 0; }
+    .lead { color:var(--muted); max-width:860px; }
+    .notice { margin-top:16px; padding:12px 14px; border-left:4px solid var(--block); background:#fff1f2; color:#751a2f; }
+    .legend, .actual { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+    .tag { border-radius:999px; padding:4px 10px; color:#fff; font-size:13px; font-weight:650; }
+    .web { background:var(--web); } .server { background:var(--server); } .git { background:var(--git); } .user { background:var(--user); } .ok { background:var(--ok); } .block { background:var(--block); }
+    .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; margin:12px 0; }
+    .node { flex:1 1 150px; min-width:145px; position:relative; padding:13px; border:1px solid var(--line); border-radius:7px; background:#fff; box-shadow:0 1px 2px #1b243012; }
+    .node.web-node { border-top:4px solid var(--web); } .node.server-node { border-top:4px solid var(--server); } .node.git-node { border-top:4px solid var(--git); } .node.user-node { border-top:4px solid var(--user); } .node.block-node { border-top:4px solid var(--block); }
+    .arrow { align-self:center; color:#697784; font-size:25px; font-weight:700; }
+    .decision { border:2px solid #e0a11a; background:#fffbeb; }
+    .decision h3::before { content:"判断："; color:#925f00; }
+    .lane { display:grid; grid-template-columns:130px 1fr; gap:0; margin:10px 0; border:1px solid var(--line); border-radius:7px; overflow:hidden; background:#fff; }
+    .lane-label { padding:15px 12px; color:#fff; font-weight:750; display:flex; align-items:center; justify-content:center; text-align:center; }
+    .lane-body { padding:12px; display:flex; flex-wrap:wrap; align-items:center; gap:9px; }
+    .small { font-size:13px; color:var(--muted); }
+    .checklist { margin:8px 0 0; padding-left:20px; }
+    .checklist li { margin:3px 0; }
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .card { border:1px solid var(--line); background:#fff; border-radius:7px; padding:16px; }
+    .actual .node { flex:1 1 250px; }
+    code { background:#eef2f5; padding:1px 4px; border-radius:3px; font-size:.92em; }
+    @media (max-width:720px) { main { padding:22px 14px; } .split { grid-template-columns:1fr; } .lane { grid-template-columns:1fr; } .lane-label { justify-content:flex-start; } .arrow { transform:rotate(90deg); width:100%; text-align:center; height:18px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>当前小说生产流程图</h1>
+  <p class="lead">版本：2.2-LTS Git 工作流。核心原则是：<strong>网页 ChatGPT 主要负责思考和写作，服务器负责可脚本化的重活与草稿上传，Git 是两边共同的唯一事实来源。</strong></p>
+  <div class="notice"><strong>已废弃：</strong>旧“自定义 GPT Action / OpenAPI / services/novel-actions”流程不再参与写作、质检、上传或恢复。不要再按旧流程找 <code>book_id</code>、<code>next_action</code> 或网页 Action 任务。</div>
+  <div class="legend"><span class="tag web">网页 ChatGPT</span><span class="tag server">服务器脚本 / Codex</span><span class="tag git">Git 仓库状态</span><span class="tag user">你必须介入</span><span class="tag ok">可继续</span><span class="tag block">阻止推进</span></div>
+
+  <h2>先看总路线</h2>
+  <div class="flow">
+    <div class="node git-node"><h3>1. 读取入口</h3><p><code>CURRENT.json</code><br>找到当前书、下一动作、规则集和恢复点。</p></div><div class="arrow">→</div>
+    <div class="node decision"><h3>新开还是续写？</h3><p>新开走市场/建书；续写直接按项目快照恢复。</p></div><div class="arrow">→</div>
+    <div class="node web-node"><h3>2. 写作与审稿</h3><p>网页默认写；服务器只在显式代写请求时写。</p></div><div class="arrow">→</div>
+    <div class="node git-node"><h3>3. Git 留痕</h3><p>正文、合同、质量证据、状态快照、handoff 一起提交。</p></div><div class="arrow">→</div>
+    <div class="node server-node"><h3>4. 草稿上传</h3><p>服务器独立复验后上传番茄草稿箱。</p></div>
+  </div>
+
+  <h2>路线 A：新开一本书</h2>
+  <div class="lane"><div class="lane-label web">网页 ChatGPT</div><div class="lane-body"><div class="node web-node"><h3>输入简短命令</h3><p>例如：<code>新开女频快穿小说，账号桃枝醒醒</code></p></div><div class="arrow">→</div><div class="node web-node"><h3>读规则与市场 KB</h3><p>先看当前知识库是否覆盖该题材。</p></div><div class="arrow">→</div><div class="node decision"><h3>有真实知识缺口？</h3><p>无缺口：直接构思。<br>有缺口：提交样本请求。</p></div></div></div>
+  <div class="lane"><div class="lane-label git">Git 队列</div><div class="lane-body"><div class="node git-node"><h3>样本请求</h3><p><code>sample-requests/pending/*.json</code><br>每本必须“书名 + 作者”。需要 N 本有效样本时，放至少 5N 本候选。</p></div></div></div>
+  <div class="lane"><div class="lane-label server">服务器</div><div class="lane-body"><div class="node server-node"><h3>样本 worker</h3><p>每 5 分钟扫描。合法来源检查 → 下载尝试 → 清洗 → packet/统计 → 回写 Git。</p></div><div class="arrow">→</div><div class="node server-node"><h3>成功够 N 本即停止</h3><p>失败会记录原因；不足时网页自动补备用书，最多 3 轮后才提示你换赛道或提供材料。</p></div></div></div>
+  <div class="lane"><div class="lane-label web">网页 ChatGPT</div><div class="lane-body"><div class="node web-node"><h3>读取 packet</h3><p>只做结构/节奏/情绪回报拆书，不复制正文。</p></div><div class="arrow">→</div><div class="node web-node"><h3>12 → 3 → 你选 1</h3><p>先生成 12 个差异化方案，筛成 3 个；你确认方向才建项目。</p></div><div class="arrow">→</div><div class="node user-node"><h3>你确认书名与账号</h3><p>网页给出建书信息、标签、简介和封面提示词；可由你在番茄建书。</p></div></div></div>
+  <div class="lane"><div class="lane-label web">网页 ChatGPT</div><div class="lane-body"><div class="node web-node"><h3>前三章试读</h3><p>每章至少 2500 中文字，先走完整质量链。</p></div><div class="arrow">→</div><div class="node user-node"><h3>你人工确认前三章</h3><p>批准后才批量继续；未确认就只修订，不扩写。</p></div></div></div>
+
+  <h2>路线 B：每一章怎样写到“可以进入正式正文”</h2>
+  <div class="flow">
+    <div class="node git-node"><h3>恢复上下文</h3><p>读取项目路由、人物/时间线、最近章节、未解伏笔、最新 handoff。</p></div><div class="arrow">→</div>
+    <div class="node web-node"><h3>章节合同</h3><p>明确目标、阻力、选择、代价、状态变化、情绪回报、钩子和结构指纹。</p></div><div class="arrow">→</div>
+    <div class="node web-node"><h3>候选稿</h3><p>默认网页写；需要服务器接力时，网页提交带精确状态 pin 的代写请求。</p></div><div class="arrow">→</div>
+    <div class="node web-node"><h3>独立批评与实改</h3><p>检查背景、情感线、人物动机、场景因果、重复、AI 模板感和段落节奏。</p></div><div class="arrow">→</div>
+    <div class="node decision"><h3>有实质问题？</h3><p>有：最多修 3 轮；仍有中高风险则停下人工处理。<br>无：进入机器/证据门禁。</p></div>
+  </div>
+  <div class="flow">
+    <div class="node git-node"><h3>Exact-blob 质量门禁</h3><p>字数、标题与正文分离、P0 数值、P0 语义、表层一致性、强 QA。</p></div><div class="arrow">→</div>
+    <div class="node git-node"><h3>Holistic READY</h3><p>所有证据必须绑定当前正文 blob。正文改一个字，旧证据就失效，必须重验。</p></div><div class="arrow">→</div>
+    <div class="node git-node"><h3>正式提交事务</h3><p>正文 + 章节账本 + 人物/时间线/伏笔更新 + handoff 一起提交。</p></div><div class="arrow">→</div>
+    <div class="node ok-node"><h3>进入下一章</h3><p>每 5 章轻检查；每 10 章状态快照与跨章审稿；每 100 章全局审稿。</p></div>
+  </div>
+
+  <h2>网页与服务器怎样接力</h2>
+  <div class="split"><div class="card"><h3>默认：网页写</h3><ol class="checklist"><li>网页按 Git 项目状态写一章或一批。</li><li>网页把正文、质量证据和状态更新提交 Git。</li><li>下一次开新网页会话时，重新读 <code>CURRENT.json</code> 与项目 handoff 即可继续，不依赖旧聊天记录。</li></ol></div><div class="card"><h3>需要服务器写时</h3><ol class="checklist"><li>网页提交 <code>server-write-requests/pending/*.json</code>。</li><li>请求必须锁定 main、当前 commit、路由、质量注册表、规则集和项目布局。</li><li>服务器每 2 分钟扫描，写完仍要跑同一质量门禁；pin 过期就拒绝，防止覆盖网页刚写的新内容。</li></ol></div></div>
+
+  <h2>草稿上传：什么时候自动，什么时候停下</h2>
+  <div class="flow"><div class="node git-node"><h3>Git 项目达到上传就绪</h3><p>必须有 current-blob READY、人工审核（如要求）、账号/AI 声明/作品 ID、建书回执。</p></div><div class="arrow">→</div><div class="node server-node"><h3>上传 worker</h3><p>每 1 分钟扫描，并独立复验证据与账号；通过才上传草稿箱。</p></div><div class="arrow">→</div><div class="node user-node"><h3>你决定发布</h3><p>默认只上传草稿，<strong>不自动发布</strong>。账号掉线、平台硬错误、Git 冲突等才要求你介入。</p></div></div>
+
+  <h2>中断、卡顿或状态不动时怎么办</h2>
+  <div class="split"><div class="card"><h3>网页 ChatGPT 会话结束</h3><p>重新开会话后只需说 <code>启动当前小说生产任务</code>，或按书名续写。它从 Git 的 CURRENT、项目路由、handoff 和账本恢复，不要求重述剧情。</p></div><div class="card"><h3>服务器任务看似卡住</h3><p>看 8090 页的小说模块/最近 3 次任务。sample worker 有 15 分钟租约：进程异常后下一轮会回收或写失败终态，不应永久 <code>running</code>。</p></div></div>
+
+  <h2>此刻的真实状态</h2>
+  <div class="actual"><div class="node git-node"><h3>《她们都以为我只救了她》</h3><p>CH003 已上传草稿箱；下一步 CH004。</p></div><div class="node block-node"><h3>《夜班户籍员：我给非人办身份证》</h3><p>CH001—CH010 已 canonical READY；CH011—CH019 需先重新绑定质量证据，之后才处理 CH020。正文允许继续，草稿上传仍被建书回执复核阻止。</p></div></div>
+  <p class="small">事实来源：<code>CURRENT.json</code>、<code>workflow/v2.2-LTS/workflow.json</code>、<code>server-integration/README.md</code>。生成日期：2026-07-12。</p>
+</main>
+</body>
+</html>
