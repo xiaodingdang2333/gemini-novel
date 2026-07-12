@@ -12,13 +12,20 @@
     "WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md",
     "WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
   ],
-  "executor_precedence": {
-    "default": "web_chatgpt",
-    "server_default_scope": ["market_sample_book_download", "sample_packet_upload", "fanqie_draft_box_upload"],
-    "server_other_scope": "CURRENT_CONVERSATION_EXPLICIT_USER_AUTHORIZATION_REQUIRED"
+  "executor_routing": {
+    "selection_rule": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
+    "web_chatgpt_origin": {
+      "owner": "web_chatgpt",
+      "server_listener_scope": ["market_sample_book_download", "sample_packet_upload", "fanqie_draft_box_upload"]
+    },
+    "server_codex_origin": {
+      "owner": "server_codex",
+      "scope": "COMPLETE_NOVEL_PRODUCTION_WORKFLOW_END_TO_END"
+    },
+    "takeover": "EXPLICIT_USER_COMMAND_OR_ACCEPTED_SAFE_HANDOFF_REQUIRED"
   },
   "machine_config": "workflow.json",
   "effective_ruleset_manifest": "EFFECTIVE_RULESET.json",
   "protocol_gate_bindings": "PROTOCOL_GATE_BINDINGS.json",
-  "entry_rule": "Read CURRENT.json, workflow.json, EFFECTIVE_RULESET.json and PROTOCOL_GATE_BINDINGS.json before any protocol bundle. Missing or stale effective-ruleset entries fail closed. Apply the 20260713 execution-ownership patch after the 20260711 machine-gate patch when executor rules conflict."
+  "entry_rule": "Read CURRENT.json, workflow.json, EFFECTIVE_RULESET.json and PROTOCOL_GATE_BINDINGS.json before any protocol bundle. Determine execution_origin from where the user issued the new-book or continuation command. Missing or stale effective-ruleset entries fail closed. Apply the 20260713 ownership patch after the 20260711 machine-gate patch when executor rules conflict."
 }
