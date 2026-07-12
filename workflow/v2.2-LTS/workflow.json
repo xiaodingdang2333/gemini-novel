@@ -8,6 +8,15 @@
   "quality_promotion_model": "workflow/v2.2-LTS/QUALITY_PROMOTION_MODEL.json",
   "sample_and_final_audit_policy": "workflow/v2.2-LTS/SAMPLE_AND_FINAL_AUDIT_POLICY.json",
   "canonical_quality_runtime": "scripts/novel_quality_runtime",
+  "execution_ownership_patch": "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
+  "default_execution_owner": "web_chatgpt",
+  "server_default_responsibilities": [
+    "market_sample_book_download",
+    "sample_packet_upload",
+    "fanqie_draft_box_upload"
+  ],
+  "server_non_default_task_requires_current_user_explicit_authorization": true,
+  "server_draft_upload_policy": "READY_VALIDATED_EXACT_RANGE_DRAFT_ONLY_NEVER_AUTO_PUBLISH",
   "supported_length_words": {"recommended_min": 200000, "designed_max": 2000000},
   "million_word_architecture": true,
   "new_book_pre_worldbuilding_gate": "TOMATO_PUBLICATION_SETUP",
@@ -31,6 +40,8 @@
   "web_machine_gate_protocol": "WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711",
   "web_pre_machine_state": "FORMAL_WRITTEN_PENDING_MACHINE_P0",
   "model_written_pass_is_machine_evidence": false,
+  "machine_gate_default_executor": "web_chatgpt",
+  "machine_gate_server_fallback_requires_explicit_user_authorization": true,
   "chapter_ledger_storage": {
     "canonical_new_chapter_path": "章节事实账本/CHxxx.json",
     "schema": "server-integration/schemas/chapter-ledger-shard.schema.json",
