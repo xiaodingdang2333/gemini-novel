@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "gate_id": "YB-HJ-LENGTH-GATE-CH001-CH003-R5-20260711",
+  "contract_ref": "CHAPTER_LENGTH_CONTRACT.md#YB_HJ_CHAPTER_LENGTH_V1",
+  "count_method": "NON_WHITESPACE_BODY_CHARACTERS",
+  "source_numeric_manifest_ref": "检查点/P0_NUMERIC_MANIFEST_CH001_CH003_R5_20260711.json",
+  "chapters": {
+    "CH001": {"blob_sha":"61619b9e530ecb0fae5f3c8134dfe0accb330e78","chapter_function":"PIVOT","body_non_whitespace_chars":3222,"target_min":3200,"target_max":4200,"hard_min":2200,"soft_max_review_threshold":4500,"overload_review_required":false,"result":"PASS"},
+    "CH002": {"blob_sha":"aec99bce864a9a91eeab691539c9cf938e88420f","chapter_function":"ADVANCE","body_non_whitespace_chars":2996,"target_min":2800,"target_max":3600,"hard_min":2200,"soft_max_review_threshold":4500,"overload_review_required":false,"result":"PASS"},
+    "CH003": {"blob_sha":"dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109","chapter_function":"PIVOT","body_non_whitespace_chars":3370,"target_min":3200,"target_max":4200,"hard_min":2200,"soft_max_review_threshold":4500,"overload_review_required":false,"result":"PASS"}
+  },
+  "gate_result": "PASS",
+  "notes": [
+    "No chapter is below hard_min or above soft_max_review_threshold.",
+    "CH003 no longer requires CHAPTER_LENGTH_OVERLOAD_REVIEW under the current blob because it is 3370 body non-whitespace characters.",
+    "Any body blob SHA change invalidates the corresponding result."
+  ]
+}

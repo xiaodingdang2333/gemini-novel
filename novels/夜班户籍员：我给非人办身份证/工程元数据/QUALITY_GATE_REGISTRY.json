@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.5",
+  "registry_id": "YB-HJ-QUALITY-GATE-REGISTRY-20260711-V6",
+  "project": "夜班户籍员：我给非人办身份证",
+  "branch": "web-newbook-female-20260710",
+  "quality_model_ref": "web_workflow_discovery/candidate-runtime/QUALITY_PROMOTION_MODEL_CANDIDATE_V1.json",
+  "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260712_V1",
+  "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+  "registry_status": "CANONICAL_RULESET_REBOUND",
+  "production_ready": true,
+  "opening_blob_set_id": "2a1747beff1fa20155366f6e9235476545f0d9b502d4f697b4b6a115e681676a",
+  "opening_holistic_ready_receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH003_R5_20260711.json",
+  "opening_manual_review_receipt_ref": "检查点/MANUAL_REVIEW_APPROVAL_CH001_CH003_20260711.json",
+  "opening_manual_review_result": "APPROVED",
+  "current_window_blob_set_id": "dc3b866c1c84317a8518fd22a6a26d17f36410f52db49cb338197f5f3f59cdd8",
+  "current_window_holistic_ready_receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH004_CH010_R1_20260711.json",
+  "current_window_holistic_ready_result": "PASS",
+  "local_10_chapter_audit_ref": "检查点/LOCAL_10_CHAPTER_AUDIT_CH001_CH010_R1_20260711.json",
+  "local_10_chapter_audit_result": "PASS",
+  "p0_mode": "ABSOLUTE_ONLY_BOOTSTRAP",
+  "project_reference_band": "DEFERRED_UNTIL_CH020_WINDOW_AUDIT",
+  "open_project_blocking_incidents": [],
+  "route_gate": "CH011_PRODUCTION_ALLOWED_AFTER_MERGED_CONTRACT",
+  "branch_contained_or_resolved_incidents": [
+    "audits/CHAPTER_LENGTH_GATE_INCIDENT_CH001_CH003_20260711.md -> REMEDIATED_FOR_CURRENT_BLOBS",
+    "audits/P0_DIALOGUE_VISUAL_GATE_INCIDENT_CH001_CH003_20260711.md -> REMEDIATED_FOR_CURRENT_BLOBS",
+    "../../web_workflow_discovery/EFFECTIVE_RULESET_CLOSURE_FAILURE_20260711.md -> BRANCH_CONTAINED_BY_19_OF_19_EXACT_RULESET_RECEIPT; CORE_MIGRATION_PENDING_CODEX",
+    "../../web_workflow_discovery/QUALITY_PREFLIGHT_CIRCULAR_DEPENDENCY_F25_20260711.md -> BRANCH_RUNTIME_FIXED; CORE_DEPENDENCY_LAYERING_MIGRATION_PENDING_CODEX",
+    "RANDOM_CIVILIAN_EMERGENCY_AS_PERMISSION_DEMO_PATTERN -> CLOSED_BY_CH005_LEGAL_ASSOCIATED_ADDRESS_TRANSFER"
+  ],
+  "publication_scope_blockers": [
+    "publication-setup/夜班户籍员：我给非人办身份证/PUBLICATION_SETUP_RECEIPT.json -> REVALIDATION_REQUIRED"
+  ],
+  "chapters": {
+    "CH001": {
+      "current_formal_path": "正文/第001章_凌晨零点，17号窗口来了个死人.md",
+      "current_blob_sha": "61619b9e530ecb0fae5f3c8134dfe0accb330e78",
+      "historical_transaction_state": "COMMITTED",
+      "historical_commit_id": "COMMIT_CH001_R2",
+      "contract_ref": "07_章节功能与合同协议.md#CONTRACT_CH001_CH003#CH001",
+      "contract_schema_version": "V2_2_LTS_MERGED_ACTIVE_OVERLAYS_CANDIDATE_20260711_V1",
+      "quality_state": "READY",
+      "blocking_codes": [],
+      "length_gate": {
+        "manifest_ref": "检查点/LENGTH_GATE_CH001_CH003_R5_20260711.json",
+        "result": "PASS",
+        "blob_sha": "61619b9e530ecb0fae5f3c8134dfe0accb330e78",
+        "body_non_whitespace_chars": 3222
+      },
+      "p0_numeric_gate": {
+        "manifest_ref": "检查点/P0_NUMERIC_MANIFEST_CH001_CH003_R5_20260711.json",
+        "result": "PASS",
+        "blob_sha": "61619b9e530ecb0fae5f3c8134dfe0accb330e78",
+        "absolute_failures": []
+      },
+      "p0_semantic_gate": {
+        "review_ref": "audits/P0_SEMANTIC_REVIEW_CH001_CH003_R5_20260711.md",
+        "result": "PASS",
+        "blob_sha": "61619b9e530ecb0fae5f3c8134dfe0accb330e78"
+      },
+      "surface_gate": {
+        "manifest_ref": "检查点/SURFACE_GATE_CH001_CH003_R5_20260711.json",
+        "result": "PASS",
+        "blob_sha": "61619b9e530ecb0fae5f3c8134dfe0accb330e78"
+      },
+      "strong_qa": {
+        "qa_ref": "检查点/STRONG_QA_CH001_CH003_R5_20260711.json",
+        "result": "PASS",
+        "blob_sha": "61619b9e530ecb0fae5f3c8134dfe0accb330e78",
+        "evidence_complete": true
+      },
+      "ready_validator": {
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH003_R5_20260711.json",
+        "result": "PASS",
+        "blob_sha": "61619b9e530ecb0fae5f3c8134dfe0accb330e78",
+        "blob_set_id": "2a1747beff1fa20155366f6e9235476545f0d9b502d4f697b4b6a115e681676a"
+      },
+      "manual_review": {
+        "receipt_ref": "检查点/MANUAL_REVIEW_APPROVAL_CH001_CH003_20260711.json",
+        "result": "APPROVED"
+      },
+      "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260712_V1",
+      "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+      "effective_ruleset_manifest_sha": "434635723e82eabc49a23914d4480a9b062f0cdf"
+    },
+    "CH002": {
+      "current_formal_path": "正文/第002章_这个“同住人”，删不掉.md",
+      "current_blob_sha": "aec99bce864a9a91eeab691539c9cf938e88420f",
+      "historical_transaction_state": "COMMITTED",
+      "historical_commit_id": "COMMIT_CH002_R2",
+      "contract_ref": "07_章节功能与合同协议.md#CONTRACT_CH001_CH003#CH002",
+      "contract_schema_version": "V2_2_LTS_MERGED_ACTIVE_OVERLAYS_CANDIDATE_20260711_V1",
+      "quality_state": "READY",
+      "blocking_codes": [],
+      "length_gate": {
+        "manifest_ref": "检查点/LENGTH_GATE_CH001_CH003_R5_20260711.json",
+        "result": "PASS",
+        "blob_sha": "aec99bce864a9a91eeab691539c9cf938e88420f",
+        "body_non_whitespace_chars": 2996
+      },
+      "p0_numeric_gate": {
+        "manifest_ref": "检查点/P0_NUMERIC_MANIFEST_CH001_CH003_R5_20260711.json",
+        "result": "PASS",
+        "blob_sha": "aec99bce864a9a91eeab691539c9cf938e88420f",
+        "absolute_failures": []
+      },
+      "p0_semantic_gate": {
+        "review_ref": "audits/P0_SEMANTIC_REVIEW_CH001_CH003_R5_20260711.md",
+        "result": "PASS",
+        "blob_sha": "aec99bce864a9a91eeab691539c9cf938e88420f"
+      },
+      "surface_gate": {
+        "manifest_ref": "检查点/SURFACE_GATE_CH001_CH003_R5_20260711.json",
+        "result": "PASS",
+        "blob_sha": "aec99bce864a9a91eeab691539c9cf938e88420f"
+      },
+      "strong_qa": {
+        "qa_ref": "检查点/STRONG_QA_CH001_CH003_R5_20260711.json",
+        "result": "PASS",
+        "blob_sha": "aec99bce864a9a91eeab691539c9cf938e88420f",
+        "evidence_complete": true
+      },
+      "ready_validator": {
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH003_R5_20260711.json",
+        "result": "PASS",
+        "blob_sha": "aec99bce864a9a91eeab691539c9cf938e88420f",
+        "blob_set_id": "2a1747beff1fa20155366f6e9235476545f0d9b502d4f697b4b6a115e681676a"
+      },
+      "manual_review": {
+        "receipt_ref": "检查点/MANUAL_REVIEW_APPROVAL_CH001_CH003_20260711.json",
+        "result": "APPROVED"
+      },
+      "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260712_V1",
+      "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+      "effective_ruleset_manifest_sha": "434635723e82eabc49a23914d4480a9b062f0cdf"
+    },
+    "CH003": {
+      "current_formal_path": "正文/第003章_我给他开了交通权限，然后我被禁行了.md",
+      "current_blob_sha": "dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109",
+      "historical_transaction_state": "SUPERSEDED_STALE_BLOB_AND_STATE_DRIFT",
+      "historical_commit_id": "COMMIT_CH003_R3",
+      "current_checkpoint_id": "CP_CH003_R4_REMEDIATION_20260711",
+      "current_ledger_ref": "章节账本/CHLEDGER-CH003-R4.md",
+      "current_commit_id": "COMMIT_CH003_R4_REMEDIATION",
+      "current_transaction_state": "COMMITTED",
+      "contract_ref": "07_章节功能与合同协议.md#CONTRACT_CH001_CH003#CH003",
+      "contract_schema_version": "V2_2_LTS_MERGED_ACTIVE_OVERLAYS_CANDIDATE_20260711_V1",
+      "quality_state": "READY",
+      "blocking_codes": [],
+      "length_gate": {
+        "manifest_ref": "检查点/LENGTH_GATE_CH001_CH003_R5_20260711.json",
+        "result": "PASS",
+        "blob_sha": "dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109",
+        "body_non_whitespace_chars": 3370
+      },
+      "p0_numeric_gate": {
+        "manifest_ref": "检查点/P0_NUMERIC_MANIFEST_CH001_CH003_R5_20260711.json",
+        "result": "PASS",
+        "blob_sha": "dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109",
+        "absolute_failures": []
+      },
+      "p0_semantic_gate": {
+        "review_ref": "audits/P0_SEMANTIC_REVIEW_CH001_CH003_R5_20260711.md",
+        "result": "PASS",
+        "blob_sha": "dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109"
+      },
+      "surface_gate": {
+        "manifest_ref": "检查点/SURFACE_GATE_CH001_CH003_R5_20260711.json",
+        "result": "PASS",
+        "blob_sha": "dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109"
+      },
+      "strong_qa": {
+        "qa_ref": "检查点/STRONG_QA_CH001_CH003_R5_20260711.json",
+        "result": "PASS",
+        "blob_sha": "dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109",
+        "evidence_complete": true
+      },
+      "ready_validator": {
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH003_R5_20260711.json",
+        "result": "PASS",
+        "blob_sha": "dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109",
+        "blob_set_id": "2a1747beff1fa20155366f6e9235476545f0d9b502d4f697b4b6a115e681676a"
+      },
+      "manual_review": {
+        "receipt_ref": "检查点/MANUAL_REVIEW_APPROVAL_CH001_CH003_20260711.json",
+        "result": "APPROVED"
+      },
+      "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260712_V1",
+      "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+      "effective_ruleset_manifest_sha": "434635723e82eabc49a23914d4480a9b062f0cdf"
+    },
+    "CH004": {
+      "current_formal_path": "正文/第004章_先走回家，再谈七年前.md",
+      "current_blob_sha": "76dfe4f60b31e0e14e0f17db20114ae89b50b706",
+      "current_checkpoint_id": "CP_CH004_R1_20260711",
+      "current_ledger_ref": "章节账本/CHLEDGER-CH004.md",
+      "current_commit_id": "COMMIT_CH004_R1",
+      "current_transaction_state": "COMMITTED",
+      "contract_ref": "章节合同/CONTRACT_CH004_CH010.md#CH004",
+      "contract_schema_version": "V2_2_LTS_MERGED_ACTIVE_OVERLAYS_CANDIDATE_20260711_V1",
+      "quality_state": "READY",
+      "blocking_codes": [],
+      "length_gate": {
+        "manifest_ref": "检查点/LENGTH_GATE_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "body_non_whitespace_chars": 3215,
+        "blob_sha": "76dfe4f60b31e0e14e0f17db20114ae89b50b706"
+      },
+      "p0_numeric_gate": {
+        "manifest_ref": "检查点/P0_NUMERIC_MANIFEST_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "absolute_failures": [],
+        "blob_sha": "76dfe4f60b31e0e14e0f17db20114ae89b50b706"
+      },
+      "p0_semantic_gate": {
+        "review_ref": "audits/P0_SEMANTIC_REVIEW_CH004_CH010_R1_20260711.md",
+        "result": "PASS",
+        "blob_sha": "76dfe4f60b31e0e14e0f17db20114ae89b50b706"
+      },
+      "surface_gate": {
+        "manifest_ref": "检查点/SURFACE_GATE_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "blob_sha": "76dfe4f60b31e0e14e0f17db20114ae89b50b706"
+      },
+      "strong_qa": {
+        "qa_ref": "检查点/STRONG_QA_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "evidence_complete": true,
+        "blob_sha": "76dfe4f60b31e0e14e0f17db20114ae89b50b706"
+      },
+      "ready_validator": {
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "blob_set_id": "dc3b866c1c84317a8518fd22a6a26d17f36410f52db49cb338197f5f3f59cdd8"
+      },
+      "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260712_V1",
+      "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+      "effective_ruleset_manifest_sha": "434635723e82eabc49a23914d4480a9b062f0cdf"
+    },
+    "CH005": {
+      "current_formal_path": "正文/第005章_医院说：三个编号，只有一个孩子.md",
+      "current_blob_sha": "d1a96809cee4e7acab0e10d727941bf97005975f",
+      "current_checkpoint_id": "CP_CH005_R1_20260711",
+      "current_ledger_ref": "章节账本/CHLEDGER-CH005.md",
+      "current_commit_id": "COMMIT_CH005_R1",
+      "current_transaction_state": "COMMITTED",
+      "contract_ref": "章节合同/CONTRACT_CH004_CH010.md#CH005",
+      "contract_schema_version": "V2_2_LTS_MERGED_ACTIVE_OVERLAYS_CANDIDATE_20260711_V1",
+      "quality_state": "READY",
+      "blocking_codes": [],
+      "length_gate": {
+        "manifest_ref": "检查点/LENGTH_GATE_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "body_non_whitespace_chars": 3253,
+        "blob_sha": "d1a96809cee4e7acab0e10d727941bf97005975f"
+      },
+      "p0_numeric_gate": {
+        "manifest_ref": "检查点/P0_NUMERIC_MANIFEST_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "absolute_failures": [],
+        "blob_sha": "d1a96809cee4e7acab0e10d727941bf97005975f"
+      },
+      "p0_semantic_gate": {
+        "review_ref": "audits/P0_SEMANTIC_REVIEW_CH004_CH010_R1_20260711.md",
+        "result": "PASS",
+        "blob_sha": "d1a96809cee4e7acab0e10d727941bf97005975f"
+      },
+      "surface_gate": {
+        "manifest_ref": "检查点/SURFACE_GATE_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "blob_sha": "d1a96809cee4e7acab0e10d727941bf97005975f"
+      },
+      "strong_qa": {
+        "qa_ref": "检查点/STRONG_QA_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "evidence_complete": true,
+        "blob_sha": "d1a96809cee4e7acab0e10d727941bf97005975f"
+      },
+      "ready_validator": {
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "blob_set_id": "dc3b866c1c84317a8518fd22a6a26d17f36410f52db49cb338197f5f3f59cdd8"
+      },
+      "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260712_V1",
+      "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+      "effective_ruleset_manifest_sha": "434635723e82eabc49a23914d4480a9b062f0cdf"
+    },
+    "CH006": {
+      "current_formal_path": "正文/第006章_这管血，终于有了名字.md",
+      "current_blob_sha": "2ff6cc7e0c54939fbd3ce1ac88c6107f7a318c22",
+      "current_checkpoint_id": "CP_CH006_R1_20260711",
+      "current_ledger_ref": "章节账本/CHLEDGER-CH006.md",
+      "current_commit_id": "COMMIT_CH006_R1",
+      "current_transaction_state": "COMMITTED",
+      "contract_ref": "章节合同/CONTRACT_CH004_CH010.md#CH006",
+      "contract_schema_version": "V2_2_LTS_MERGED_ACTIVE_OVERLAYS_CANDIDATE_20260711_V1",
+      "quality_state": "READY",
+      "blocking_codes": [],
+      "length_gate": {
+        "manifest_ref": "检查点/LENGTH_GATE_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "body_non_whitespace_chars": 3280,
+        "blob_sha": "2ff6cc7e0c54939fbd3ce1ac88c6107f7a318c22"
+      },
+      "p0_numeric_gate": {
+        "manifest_ref": "检查点/P0_NUMERIC_MANIFEST_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "absolute_failures": [],
+        "blob_sha": "2ff6cc7e0c54939fbd3ce1ac88c6107f7a318c22"
+      },
+      "p0_semantic_gate": {
+        "review_ref": "audits/P0_SEMANTIC_REVIEW_CH004_CH010_R1_20260711.md",
+        "result": "PASS",
+        "blob_sha": "2ff6cc7e0c54939fbd3ce1ac88c6107f7a318c22"
+      },
+      "surface_gate": {
+        "manifest_ref": "检查点/SURFACE_GATE_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "blob_sha": "2ff6cc7e0c54939fbd3ce1ac88c6107f7a318c22"
+      },
+      "strong_qa": {
+        "qa_ref": "检查点/STRONG_QA_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "evidence_complete": true,
+        "blob_sha": "2ff6cc7e0c54939fbd3ce1ac88c6107f7a318c22"
+      },
+      "ready_validator": {
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "blob_set_id": "dc3b866c1c84317a8518fd22a6a26d17f36410f52db49cb338197f5f3f59cdd8"
+      },
+      "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260712_V1",
+      "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+      "effective_ruleset_manifest_sha": "434635723e82eabc49a23914d4480a9b062f0cdf"
+    },
+    "CH007": {
+      "current_formal_path": "正文/第007章_一个孩子的监护人，怎么会是排水井.md",
+      "current_blob_sha": "1978870a6b80ff1df2f144aa4a3bfc5d4b9b0112",
+      "current_checkpoint_id": "CP_CH007_R1_20260711",
+      "current_ledger_ref": "章节账本/CHLEDGER-CH007.md",
+      "current_commit_id": "COMMIT_CH007_R1",
+      "current_transaction_state": "COMMITTED",
+      "contract_ref": "章节合同/CONTRACT_CH004_CH010.md#CH007",
+      "contract_schema_version": "V2_2_LTS_MERGED_ACTIVE_OVERLAYS_CANDIDATE_20260711_V1",
+      "quality_state": "READY",
+      "blocking_codes": [],
+      "length_gate": {
+        "manifest_ref": "检查点/LENGTH_GATE_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "body_non_whitespace_chars": 3241,
+        "blob_sha": "1978870a6b80ff1df2f144aa4a3bfc5d4b9b0112"
+      },
+      "p0_numeric_gate": {
+        "manifest_ref": "检查点/P0_NUMERIC_MANIFEST_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "absolute_failures": [],
+        "blob_sha": "1978870a6b80ff1df2f144aa4a3bfc5d4b9b0112"
+      },
+      "p0_semantic_gate": {
+        "review_ref": "audits/P0_SEMANTIC_REVIEW_CH004_CH010_R1_20260711.md",
+        "result": "PASS_WITH_FORWARD_RISK_CONTROL",
+        "blob_sha": "1978870a6b80ff1df2f144aa4a3bfc5d4b9b0112"
+      },
+      "surface_gate": {
+        "manifest_ref": "检查点/SURFACE_GATE_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "blob_sha": "1978870a6b80ff1df2f144aa4a3bfc5d4b9b0112"
+      },
+      "strong_qa": {
+        "qa_ref": "检查点/STRONG_QA_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "evidence_complete": true,
+        "blob_sha": "1978870a6b80ff1df2f144aa4a3bfc5d4b9b0112"
+      },
+      "ready_validator": {
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "blob_set_id": "dc3b866c1c84317a8518fd22a6a26d17f36410f52db49cb338197f5f3f59cdd8"
+      },
+      "forward_risk_codes": [
+        "CH007_NEAR_THRESHOLD_ALTERNATING_DIALOGUE_RUN"
+      ],
+      "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260712_V1",
+      "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+      "effective_ruleset_manifest_sha": "434635723e82eabc49a23914d4480a9b062f0cdf"
+    },
+    "CH008": {
+      "current_formal_path": "正文/第008章_你可以不说是谁，但不能替我删证据.md",
+      "current_blob_sha": "46c82aa9379b503a7f0e3db31e21ea01d40da6c4",
+      "current_checkpoint_id": "CP_CH008_R1_20260711",
+      "current_ledger_ref": "章节账本/CHLEDGER-CH008.md",
+      "current_commit_id": "COMMIT_CH008_R1",
+      "current_transaction_state": "COMMITTED",
+      "contract_ref": "章节合同/CONTRACT_CH004_CH010.md#CH008",
+      "contract_schema_version": "V2_2_LTS_MERGED_ACTIVE_OVERLAYS_CANDIDATE_20260711_V1",
+      "quality_state": "READY",
+      "blocking_codes": [],
+      "length_gate": {
+        "manifest_ref": "检查点/LENGTH_GATE_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "body_non_whitespace_chars": 2859,
+        "blob_sha": "46c82aa9379b503a7f0e3db31e21ea01d40da6c4"
+      },
+      "p0_numeric_gate": {
+        "manifest_ref": "检查点/P0_NUMERIC_MANIFEST_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "absolute_failures": [],
+        "blob_sha": "46c82aa9379b503a7f0e3db31e21ea01d40da6c4"
+      },
+      "p0_semantic_gate": {
+        "review_ref": "audits/P0_SEMANTIC_REVIEW_CH004_CH010_R1_20260711.md",
+        "result": "PASS",
+        "blob_sha": "46c82aa9379b503a7f0e3db31e21ea01d40da6c4"
+      },
+      "surface_gate": {
+        "manifest_ref": "检查点/SURFACE_GATE_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "blob_sha": "46c82aa9379b503a7f0e3db31e21ea01d40da6c4"
+      },
+      "strong_qa": {
+        "qa_ref": "检查点/STRONG_QA_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "evidence_complete": true,
+        "blob_sha": "46c82aa9379b503a7f0e3db31e21ea01d40da6c4"
+      },
+      "ready_validator": {
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "blob_set_id": "dc3b866c1c84317a8518fd22a6a26d17f36410f52db49cb338197f5f3f59cdd8"
+      },
+      "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260712_V1",
+      "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+      "effective_ruleset_manifest_sha": "434635723e82eabc49a23914d4480a9b062f0cdf"
+    },
+    "CH009": {
+      "current_formal_path": "正文/第009章_二十三个人，我一个都不替系统猜.md",
+      "current_blob_sha": "ed462d39517a2e2a036d758207045fe8f69c4ad2",
+      "current_checkpoint_id": "CP_CH009_R1_20260711",
+      "current_ledger_ref": "章节账本/CHLEDGER-CH009.md",
+      "current_commit_id": "COMMIT_CH009_R1",
+      "current_transaction_state": "COMMITTED",
+      "contract_ref": "章节合同/CONTRACT_CH004_CH010.md#CH009",
+      "contract_schema_version": "V2_2_LTS_MERGED_ACTIVE_OVERLAYS_CANDIDATE_20260711_V1",
+      "quality_state": "READY",
+      "blocking_codes": [],
+      "length_gate": {
+        "manifest_ref": "检查点/LENGTH_GATE_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "body_non_whitespace_chars": 3448,
+        "blob_sha": "ed462d39517a2e2a036d758207045fe8f69c4ad2"
+      },
+      "p0_numeric_gate": {
+        "manifest_ref": "检查点/P0_NUMERIC_MANIFEST_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "absolute_failures": [],
+        "blob_sha": "ed462d39517a2e2a036d758207045fe8f69c4ad2"
+      },
+      "p0_semantic_gate": {
+        "review_ref": "audits/P0_SEMANTIC_REVIEW_CH004_CH010_R1_20260711.md",
+        "result": "PASS",
+        "blob_sha": "ed462d39517a2e2a036d758207045fe8f69c4ad2"
+      },
+      "surface_gate": {
+        "manifest_ref": "检查点/SURFACE_GATE_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "blob_sha": "ed462d39517a2e2a036d758207045fe8f69c4ad2"
+      },
+      "strong_qa": {
+        "qa_ref": "检查点/STRONG_QA_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "evidence_complete": true,
+        "blob_sha": "ed462d39517a2e2a036d758207045fe8f69c4ad2"
+      },
+      "ready_validator": {
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "blob_set_id": "dc3b866c1c84317a8518fd22a6a26d17f36410f52db49cb338197f5f3f59cdd8"
+      },
+      "forward_risk_codes": [
+        "BULK_QUEUE_SPREADSHEET_FICTION"
+      ],
+      "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260712_V1",
+      "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+      "effective_ruleset_manifest_sha": "434635723e82eabc49a23914d4480a9b062f0cdf"
+    },
+    "CH010": {
+      "current_formal_path": "正文/第010章_四点之前，我只签下能证明的名字.md",
+      "current_blob_sha": "ca7d53aaa124b7b4b03d6460dbfd168aca3578ae",
+      "current_checkpoint_id": "CP_CH010_R1_20260711",
+      "current_ledger_ref": "章节账本/CHLEDGER-CH010.md",
+      "current_commit_id": "COMMIT_CH010_R1",
+      "current_transaction_state": "COMMITTED",
+      "contract_ref": "章节合同/CONTRACT_CH004_CH010.md#CH010",
+      "contract_schema_version": "V2_2_LTS_MERGED_ACTIVE_OVERLAYS_CANDIDATE_20260711_V1",
+      "quality_state": "READY",
+      "blocking_codes": [],
+      "length_gate": {
+        "manifest_ref": "检查点/LENGTH_GATE_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "body_non_whitespace_chars": 4025,
+        "blob_sha": "ca7d53aaa124b7b4b03d6460dbfd168aca3578ae"
+      },
+      "p0_numeric_gate": {
+        "manifest_ref": "检查点/P0_NUMERIC_MANIFEST_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "absolute_failures": [],
+        "blob_sha": "ca7d53aaa124b7b4b03d6460dbfd168aca3578ae"
+      },
+      "p0_semantic_gate": {
+        "review_ref": "audits/P0_SEMANTIC_REVIEW_CH004_CH010_R1_20260711.md",
+        "result": "PASS",
+        "blob_sha": "ca7d53aaa124b7b4b03d6460dbfd168aca3578ae"
+      },
+      "surface_gate": {
+        "manifest_ref": "检查点/SURFACE_GATE_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "blob_sha": "ca7d53aaa124b7b4b03d6460dbfd168aca3578ae"
+      },
+      "strong_qa": {
+        "qa_ref": "检查点/STRONG_QA_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "evidence_complete": true,
+        "blob_sha": "ca7d53aaa124b7b4b03d6460dbfd168aca3578ae"
+      },
+      "ready_validator": {
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH004_CH010_R1_20260711.json",
+        "result": "PASS",
+        "blob_set_id": "dc3b866c1c84317a8518fd22a6a26d17f36410f52db49cb338197f5f3f59cdd8"
+      },
+      "local_window": {
+        "audit_ref": "检查点/LOCAL_10_CHAPTER_AUDIT_CH001_CH010_R1_20260711.json",
+        "result": "PASS"
+      },
+      "forward_risk_codes": [
+        "BULK_CASE_NUMBER_AS_FAKE_SCALE",
+        "EXACT_2019_TIMESTAMP_REVEAL_REPETITION"
+      ],
+      "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260712_V1",
+      "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+      "effective_ruleset_manifest_sha": "434635723e82eabc49a23914d4480a9b062f0cdf"
+    }
+  },
+  "quality_history_policy": "Historical transaction states are preserved. Current exact-blob quality is independently revalidated. Superseded CH003 R3 may not resume or apply state. CH004-CH010 are bound to current formal blob set dc3b866c... and invalidate on body blob drift.",
+  "next_required_action": "BUILD_MERGED_CH011_CONTRACT_FROM_ARC002_AND_WRITE_CH011_RECOVERY_INCITING",
+  "effective_ruleset_manifest_sha": "434635723e82eabc49a23914d4480a9b062f0cdf",
+  "canonical_runtime": "scripts/novel_quality_runtime"
+}

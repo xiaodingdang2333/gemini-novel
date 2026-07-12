@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "model_id": "WORKFLOW_IDENTITY_REGISTRY_AND_PUBLICATION_CANDIDATE_20260711_V1",
+  "status": "CANDIDATE_FOR_CODEX_MATERIAL_GAP_CHECK",
+  "workflow_identity": {
+    "required_fields": [
+      "workflow_base_version",
+      "effective_ruleset_id",
+      "effective_ruleset_manifest_ref",
+      "effective_ruleset_manifest_sha",
+      "protocol_binding_ref",
+      "protocol_binding_sha"
+    ],
+    "forbidden_as_complete_identity": [
+      "2.2",
+      "2.2-LTS",
+      "v2.2-LTS-strong"
+    ],
+    "invariant": "A_VERSION_LABEL_ALONE_DOES_NOT_IDENTIFY_THE_EFFECTIVE_RULESET"
+  },
+  "session_handoff_required_control_refs": [
+    "effective_ruleset_id",
+    "effective_ruleset_manifest_ref",
+    "effective_ruleset_manifest_sha",
+    "ruleset_load_receipt_ref",
+    "ruleset_load_receipt_sha",
+    "project_layout_ref",
+    "project_layout_sha",
+    "quality_gate_registry_ref",
+    "quality_gate_registry_sha",
+    "workflow_router_ref",
+    "workflow_router_sha",
+    "latest_commit_id",
+    "formal_until"
+  ],
+  "session_resume_rules": [
+    "HANDOFF_RULESET_MANIFEST_SHA_MUST_MATCH_CURRENT_RESOLVED_RULESET_OR_REQUIRE_MIGRATION",
+    "HANDOFF_QUALITY_REGISTRY_SHA_MUST_EXIST_AND_BE_READABLE",
+    "ROUTER_SHA_CHANGE_REQUIRES_RELOAD_BEFORE_RESUME",
+    "SESSION_RESUME_CANNOT_INHERIT_CHAT_MEMORY_AS_RULESET_EVIDENCE"
+  ],
+  "execution_policy_scope_model": {
+    "allowed_scopes": ["GLOBAL", "CURRENT_TASK", "PROJECT_ID", "PROTOCOL", "BRANCH"],
+    "required_gate_fields": ["gate_id", "scope", "scope_ref", "condition", "blocking_actions"],
+    "rule": "TASK_SPECIFIC_FORMAL_WRITE_OR_PLATFORM_GATES_MUST_NOT_LIVE_AS_UNSCOPED_GLOBAL_EXECUTION_POLICY_FIELDS",
+    "current_reproduction": "CURRENT.json execution_policy.formal_write_gate contains a real Fanqie book-id gate specific to the male-harem E2E current task."
+  },
+  "project_registry_model": {
+    "recommended_authority": "workflow/PROJECT_REGISTRY.json",
+    "registry_semantics": "COMPLETE_INDEX_OF_DISCOVERABLE_NOVEL_PROJECTS",
+    "required_fields_per_project": [
+      "project_id",
+      "title",
+      "project_path",
+      "workflow_router_ref",
+      "workflow_router_blob_sha",
+      "status",
+      "active_branch_or_ref"
+    ],
+    "CURRENT_json_role": "CURRENT_TASK_AND_ACTIVE_POINTER_CACHE",
+    "CURRENT_novels_role": "OPTIONAL_DERIVED_ACTIVE_PROJECT_CACHE_NOT_COMPLETE_REGISTRY",
+    "continue_novel_resolution_order": [
+      "EXACT_PROJECT_ID",
+      "EXACT_NORMALIZED_TITLE",
+      "PROJECT_REGISTRY_PATH",
+      "AMBIGUITY_FAIL_CLOSED"
+    ],
+    "migration_requirement": "CODEX_MUST_INVENTORY_NOVELS_DIRECTORY_AND_RECONCILE_REGISTRY_BEFORE_DECLARING COMPLETE"
+  },
+  "publication_setup_authority": {
+    "authority_file": "PUBLICATION_SETUP_RECEIPT.json",
+    "status_strings_are_derived": true,
+    "required_evidence": [
+      "tag_dictionary_ref",
+      "tag_dictionary_blob_sha",
+      "tag_validation_result",
+      "synopsis_promise_check",
+      "cover_prompt_ref",
+      "cover_prompt_sha256",
+      "cover_prompt_shown_to_user",
+      "prompt_approval_status",
+      "generation_after_approval",
+      "cover_artifact_ref",
+      "dimensions_verified",
+      "exact_title_text_verification",
+      "exact_author_text_verification",
+      "user_cover_acceptance_status"
+    ],
+    "ready_rule": "PUBLICATION_SETUP_READY_DERIVES_ONLY_FROM_PUBLICATION_SETUP_RECEIPT_PASS",
+    "historical_missing_evidence_rule": "MARK_REVALIDATION_REQUIRED; DO_NOT_FABRICATE_APPROVAL_OR_ARTIFACT_REFERENCES"
+  }
+}

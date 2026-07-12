@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "model_id": "QUALITY_PROMOTION_MODEL_CANDIDATE_20260711_V1",
+  "status": "CANDIDATE_FOR_CODEX_MATERIAL_GAP_CHECK",
+  "quality_authority_file": "工程元数据/QUALITY_GATE_REGISTRY.json",
+  "principles": [
+    "COMMIT_TRANSACTION_STATE_AND_QUALITY_PROMOTION_STATE_ARE_DISTINCT",
+    "A_HISTORICAL_COMMITTED_CHAPTER_CAN_BE_DEMOTED_TO_REVALIDATION_REQUIRED_WITHOUT_REWRITING_HISTORY",
+    "MARKDOWN_PASS_IS_NOT_MACHINE_AUTHORITY",
+    "BOOLEAN_READY_FLAGS_ARE_DERIVED_NOT_PRIMARY_EVIDENCE",
+    "EVERY_BODY_DEPENDENT_GATE_BINDS_TO_EXACT_CURRENT_BLOB_SHA",
+    "BODY_SHA_CHANGE_INVALIDATES_ALL_BODY_DEPENDENT_GATE_RESULTS",
+    "READY_REQUIRES_HOLISTIC_GATE_CLOSURE_NOT_ONLY_P0_NUMERIC_PASS"
+  ],
+  "chapter_quality_states": [
+    "UNCHECKED",
+    "REVALIDATION_REQUIRED",
+    "BLOCKED",
+    "PASS_NOT_READY",
+    "READY"
+  ],
+  "required_chapter_entry_fields": [
+    "chapter",
+    "current_formal_path",
+    "current_blob_sha",
+    "contract_ref",
+    "contract_schema_version",
+    "effective_ruleset_id",
+    "effective_ruleset_manifest_sha",
+    "quality_state",
+    "blocking_codes"
+  ],
+  "body_dependent_gates": {
+    "length_gate": {
+      "required": true,
+      "artifact_fields": ["manifest_ref", "result", "blob_sha", "count_method", "body_non_whitespace_chars"]
+    },
+    "p0_numeric_gate": {
+      "required": true,
+      "artifact_fields": ["manifest_ref", "result", "blob_sha", "absolute_failures", "mandatory_body_review"]
+    },
+    "p0_semantic_gate": {
+      "required": true,
+      "artifact_fields": ["review_ref", "result", "blob_sha", "serial_dialogue_status", "narrative_carrier_status"]
+    },
+    "surface_gate": {
+      "required": true,
+      "artifact_fields": ["manifest_ref", "result", "blob_sha", "failure_codes"]
+    },
+    "strong_qa": {
+      "required": true,
+      "artifact_fields": ["qa_ref", "result", "blob_sha", "failure_codes", "evidence_complete"]
+    }
+  },
+  "window_dependent_gates": {
+    "local_window_audit": {
+      "required_when": "CHAPTER_IS_WITHIN_COMPLETED_10_CHAPTER_WINDOW_OR_FINAL_TRAILING_WINDOW",
+      "artifact_fields": ["audit_ref", "result", "window_blob_set_id", "window_from", "window_to"]
+    }
+  },
+  "ready_requirements": [
+    "EFFECTIVE_RULESET_LOAD_RECEIPT_PASS",
+    "PROJECT_PRODUCTION_PREFLIGHT_PASS",
+    "CONTRACT_SCHEMA_VALID_FOR_CURRENT_RULESET",
+    "LENGTH_GATE_PASS_FOR_CURRENT_BLOB",
+    "P0_NUMERIC_GATE_PASS_FOR_CURRENT_BLOB",
+    "P0_SEMANTIC_GATE_PASS_FOR_CURRENT_BLOB",
+    "SURFACE_GATE_PASS_FOR_CURRENT_BLOB",
+    "STRONG_QA_PASS_WITH_COMPLETE_EVIDENCE_FOR_CURRENT_BLOB",
+    "LOCAL_WINDOW_GATE_PASS_WHEN_APPLICABLE",
+    "NO_OPEN_BLOCKING_INCIDENT_FOR_CHAPTER",
+    "HOLISTIC_READY_PROMOTION_RECEIPT_PASS"
+  ],
+  "invalidation_rules": [
+    {
+      "event": "FORMAL_BODY_BLOB_SHA_CHANGED",
+      "invalidate": ["length_gate", "p0_numeric_gate", "p0_semantic_gate", "surface_gate", "strong_qa", "local_window_audit", "ready_receipt"],
+      "new_quality_state": "REVALIDATION_REQUIRED"
+    },
+    {
+      "event": "EFFECTIVE_RULESET_ID_OR_MANIFEST_SHA_CHANGED",
+      "invalidate": ["contract_schema_validation", "all_gate_applicability", "ready_receipt"],
+      "new_quality_state": "REVALIDATION_REQUIRED"
+    },
+    {
+      "event": "PROJECT_CHAPTER_LENGTH_CONTRACT_CHANGED",
+      "invalidate": ["length_gate", "strong_qa", "ready_receipt"],
+      "new_quality_state": "REVALIDATION_REQUIRED"
+    }
+  ],
+  "commit_precondition": {
+    "required_receipt": "QUALITY_PROMOTION_PREFLIGHT",
+    "receipt_result": "PASS",
+    "must_match_current_blob_sha": true,
+    "strong_qa_markdown_pass_alone_allowed": false
+  },
+  "server_upload_projection": {
+    "qa_passed": "DERIVE_FROM_QUALITY_GATE_REGISTRY",
+    "current_blob_validated": "DERIVE_FROM_HOLISTIC_READY_PROMOTION_RECEIPT",
+    "ready_for_draft_upload": "DERIVE_FROM_READY_RECEIPT_PLUS_HUMAN_REVIEW_PLUS_PLATFORM_IDENTITY"
+  }
+}

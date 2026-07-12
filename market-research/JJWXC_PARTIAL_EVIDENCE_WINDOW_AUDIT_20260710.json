@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "evidence_id": "JJWXC-PARTIAL-WINDOW-20260710",
+  "branch": "web-newbook-female-20260710",
+  "observed_at": "2026-07-10T23:01:46.788929+08:00",
+  "purpose": "Refresh current JJWXC female new-book opening and early-promise signals without claiming full-book teardown evidence.",
+  "source_policy": {
+    "platform": "晋江",
+    "source_type": "OFFICIAL_PUBLIC_FREE_CHAPTER_WINDOW",
+    "allowed": ["public chapter list metadata", "chapterContent for chapters explicitly marked isvip=0"],
+    "forbidden": ["VIP chapter download endpoint", "token-authenticated download", "decryption path", "claiming unavailable mid/late-stage evidence"],
+    "raw_text_persistence_policy": "DO_NOT_MERGE_RAW_COPYRIGHTED_CHAPTER_TEXT_INTO_SHARED_KB_OR_MAIN; persist metadata, fingerprints, structured teardown and evidence references only"
+  },
+  "workflow_scope": {
+    "market_surface_scan": "SUPPORTED",
+    "opening_deep_teardown_ch001_ch010": "SUPPORTED_WHEN_AT_LEAST_10_CONTIGUOUS_USABLE_OPENING_CHAPTERS",
+    "early_promise_supplement": "SUPPORTED_FOR_AVAILABLE_CH011_PLUS",
+    "early_arc_teardown_ch001_ch030": "NOT_SUPPORTED_BY_CURRENT_WINDOWS",
+    "lifecycle_adaptive_sampling": "NOT_SUPPORTED_BY_CURRENT_WINDOWS",
+    "sample_status_required": "SAMPLE_PARTIAL",
+    "evidence_role": "CURRENT_JJWXC_2026_07_OPENING_AND_EARLY_PROMISE_SIGNAL"
+  },
+  "temporary_collector_gate_note": {
+    "tested_min_free_chapters": 8,
+    "protocol_required_for_full_opening_deep_teardown": 10,
+    "finding": "The temporary collector threshold of 8 is too low for declaring full OPENING_DEEP_TEARDOWN readiness. This run was unaffected because every selected sample had 14-17 usable free chapters. Future protocol or tooling should require at least 10 contiguous usable opening chapters for full CH001-CH010 opening teardown; 1-9 chapters may only be weaker partial evidence with explicitly reduced confidence."
+  },
+  "selection_status": "READY_FOR_SCOPED_PARTIAL_TEARDOWN",
+  "selected_duty_count": 4,
+  "samples": [
+    {
+      "sample_duty": "CURRENT_JJWXC_ERA_ASSET_LIFE_SIGNAL_A",
+      "title": "千禧年，拆迁分了十栋楼！",
+      "author": "夜晚与星空",
+      "novel_id": 7965143,
+      "free_chapter_count": 15,
+      "usable_free_chapters_fetched": 15,
+      "window_chars": 56691,
+      "window_sha256": "d932236bcfddac9f3bc5db7fd5a9c81e585b78e11131f5463e699eed1adefd35",
+      "scope": "CH001-CH010 opening deep teardown + CH011-CH015 early-promise supplement"
+    },
+    {
+      "sample_duty": "CURRENT_JJWXC_ERA_FAMILY_ROLE_INVERSION_SIGNAL_B",
+      "title": "六零之成了卷王的妹妹",
+      "author": "长欣",
+      "novel_id": 10780873,
+      "free_chapter_count": 17,
+      "usable_free_chapters_fetched": 17,
+      "window_chars": 55872,
+      "window_sha256": "8b843217ae64d1459c07c9e22551bd4e6cf4f8519ac903377248a927c43f848b",
+      "scope": "CH001-CH010 opening deep teardown + CH011-CH017 early-promise supplement"
+    },
+    {
+      "sample_duty": "CURRENT_JJWXC_NONHUMAN_RULE_RELATION_SIGNAL",
+      "title": "纯白乌鸦",
+      "author": "春风榴火",
+      "novel_id": 10757937,
+      "free_chapter_count": 15,
+      "usable_free_chapters_fetched": 15,
+      "window_chars": 71268,
+      "window_sha256": "670fe7fe02bd1d4a1616cfdc0c264cc8d590ee97e23be38671c52704eea29866",
+      "scope": "CH001-CH010 opening deep teardown + CH011-CH015 early-promise supplement"
+    },
+    {
+      "sample_duty": "CURRENT_JJWXC_PUBLIC_PRIVATE_RELATION_SIGNAL",
+      "title": "蓄意上位[先婚后爱]",
+      "author": "金裕",
+      "novel_id": 10311068,
+      "free_chapter_count": 14,
+      "usable_free_chapters_fetched": 14,
+      "window_chars": 57647,
+      "window_sha256": "6d7baefda4c869343377d057d469fe01364d76b0c63c23984e7eb6383f67554d",
+      "scope": "CH001-CH010 opening deep teardown + CH011-CH014 early-promise supplement"
+    }
+  ],
+  "artifact_provenance": {
+    "github_actions_run_id": 29102080942,
+    "artifact_id": 8231250813,
+    "artifact_digest": "sha256:26b362b5aecffd997150117319b464f746b739190c51ae72f6c4d9c940b94351",
+    "artifact_retention": "7 days; do not treat expiring artifact as permanent knowledge authority"
+  }
+}

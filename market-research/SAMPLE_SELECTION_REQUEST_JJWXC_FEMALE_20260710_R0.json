@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.3",
+  "request_id": "sample-20260710-web-isolated-jjwxc-female-r0",
+  "branch": "web-newbook-female-20260710",
+  "status": "TOP3_READY_FOR_USER_SELECTION",
+  "platform": "晋江",
+  "channel": "女频",
+  "selection_window": "2026-07-10 current new-book ranking",
+  "purpose": "Refresh current JJWXC creative-source opening and early-promise signals before generating 12 female-novel concepts for eventual Fanqie publication.",
+  "shared_kb_write_policy": "READ_ONLY_DURING_SERVER_CODEX_LTS_OPTIMIZATION",
+  "main_write_forbidden": true,
+  "need_new_sample_count": 4,
+  "manual_upload_required": false,
+  "manual_download_failure_observed": "User reported that all recommended current-ranking primary and backup titles were unavailable in SoNovel; do not continue blind backup expansion for this acquisition route.",
+  "acquisition_resolution": "OFFICIAL_PUBLIC_FREE_EVIDENCE_WINDOW",
+  "acquisition_resolution_ref": "web_workflow_discovery/JJWXC_CURRENT_NEW_BOOK_SAMPLE_ACQUISITION_LESSONS_20260710.md",
+  "evidence_window_audit_ref": "market-research/JJWXC_PARTIAL_EVIDENCE_WINDOW_AUDIT_20260710.json",
+  "evidence_scope": "CURRENT_JJWXC_2026_07_OPENING_AND_EARLY_PROMISE_SIGNAL",
+  "sample_status_required": "SAMPLE_PARTIAL",
+  "teardown_scope": {
+    "market_surface_scan": true,
+    "opening_deep_teardown_ch001_ch010": true,
+    "early_promise_supplement_available_chapters": true,
+    "early_arc_ch001_ch030": false,
+    "full_lifecycle_model": false,
+    "forbid_inference_of_unavailable_mid_late_stage": true
+  },
+  "source_boundary": {
+    "allowed": ["official public chapter-list metadata", "official chapterContent for isvip=0 chapters"],
+    "forbidden": ["VIP download endpoint", "token-authenticated download", "decryption path"],
+    "raw_text_merge_policy": "Do not merge raw copyrighted chapter windows into main or shared market-kb; preserve metadata, fingerprints, structured teardown and evidence references."
+  },
+  "selected_samples": [
+    {
+      "ranking_position": 1,
+      "title": "千禧年，拆迁分了十栋楼！",
+      "author": "夜晚与星空",
+      "sample_duty": "CURRENT_JJWXC_ERA_ASSET_LIFE_SIGNAL_A",
+      "usable_free_chapters": 15,
+      "scope": "CH001-CH010 opening deep teardown + CH011-CH015 early-promise supplement"
+    },
+    {
+      "ranking_position": 3,
+      "title": "六零之成了卷王的妹妹",
+      "author": "长欣",
+      "sample_duty": "CURRENT_JJWXC_ERA_FAMILY_ROLE_INVERSION_SIGNAL_B",
+      "usable_free_chapters": 17,
+      "scope": "CH001-CH010 opening deep teardown + CH011-CH017 early-promise supplement"
+    },
+    {
+      "ranking_position": 7,
+      "title": "纯白乌鸦",
+      "author": "春风榴火",
+      "sample_duty": "CURRENT_JJWXC_NONHUMAN_RULE_RELATION_SIGNAL",
+      "usable_free_chapters": 15,
+      "scope": "CH001-CH010 opening deep teardown + CH011-CH015 early-promise supplement"
+    },
+    {
+      "ranking_position": 9,
+      "title": "蓄意上位[先婚后爱]",
+      "author": "金裕",
+      "sample_duty": "CURRENT_JJWXC_PUBLIC_PRIVATE_RELATION_SIGNAL",
+      "usable_free_chapters": 14,
+      "scope": "CH001-CH010 opening deep teardown + CH011-CH014 early-promise supplement"
+    }
+  ],
+  "temporary_collector_threshold_finding": {
+    "temporary_min_free": 8,
+    "lts_opening_deep_teardown_required_chapters": 10,
+    "result_impact": "NONE_THIS_RUN_ALL_SELECTED_SAMPLES_HAVE_14_TO_17_USABLE_CHAPTERS",
+    "required_future_fix": "Do not declare full OPENING_DEEP_TEARDOWN readiness below 10 contiguous usable opening chapters."
+  },
+  "completed_actions": [
+    "SOURCE_QUALITY_AUDIT PASS_FOR_SCOPED_PARTIAL_TEARDOWN",
+    "SAMPLE_DEDUP_CHECK 4_NEW_PARTIAL_EVIDENCE_SAMPLES",
+    "MARKET_SURFACE_SCAN x4",
+    "OPENING_DEEP_TEARDOWN CH001-CH010 x4",
+    "EARLY_PROMISE_SUPPLEMENT on available CH011+ x4",
+    "branch-local CROSS_SAMPLE_SYNTHESIS",
+    "generated 12 concepts across three selected opportunity tracks",
+    "internal novelty, commercial, long-run, trend and Fanqie-fit screening",
+    "selected best concept per opportunity track for user choice"
+  ],
+  "staging_refs": [
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/SOURCE_QUALITY_AUDIT.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/SAMPLE_DEDUP_CHECK.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/CROSS_SAMPLE_SYNTHESIS.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/SAMPLE_PARTIAL_7965143.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/SAMPLE_PARTIAL_10780873.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/SAMPLE_PARTIAL_10757937.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/SAMPLE_PARTIAL_10311068.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/CONCEPT_CANDIDATES_12_INTERNAL.json",
+    "market-research/staging/JJWXC-FEMALE-CURRENT-20260710/CONCEPT_SCREENING_TOP3.json"
+  ],
+  "shared_kb_merge_status": "DEFERRED_BRANCH_ISOLATION_SERVER_CODEX_LTS_OPTIMIZATION_ACTIVE",
+  "top3_ids": ["E01", "N01", "H01"],
+  "formal_project_creation_allowed": false,
+  "next_action": "USER_SELECT_ONE_CONCEPT_THEN_CONFIRM_PUBLICATION_ACCOUNT_AUTHOR_NAME"
+}

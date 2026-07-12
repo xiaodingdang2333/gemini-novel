@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "gate_id": "YB-HJ-LENGTH-GATE-CH004-CH010-R1-20260711",
+  "contract_ref": "CHAPTER_LENGTH_CONTRACT.md#YB_HJ_CHAPTER_LENGTH_V1",
+  "count_method": "NON_WHITESPACE_BODY_CHARACTERS",
+  "source_numeric_manifest_ref": "检查点/P0_NUMERIC_MANIFEST_CH004_CH010_R1_20260711.json",
+  "execution_context": "CHATGPT_GITHUB_CONNECTOR_EXACT_CURRENT_FORMAL_BLOBS",
+  "chapters": {
+    "CH004": {"blob_sha":"76dfe4f60b31e0e14e0f17db20114ae89b50b706","chapter_function":"RECOVERY","body_non_whitespace_chars":3215,"target_min":2800,"target_max":3600,"hard_min":2200,"soft_max_review_threshold":4500,"overload_review_required":false,"result":"PASS"},
+    "CH005": {"blob_sha":"d1a96809cee4e7acab0e10d727941bf97005975f","chapter_function":"ADVANCE","body_non_whitespace_chars":3253,"target_min":2800,"target_max":3600,"hard_min":2200,"soft_max_review_threshold":4500,"overload_review_required":false,"result":"PASS"},
+    "CH006": {"blob_sha":"2ff6cc7e0c54939fbd3ce1ac88c6107f7a318c22","chapter_function":"PAYOFF","body_non_whitespace_chars":3280,"target_min":3200,"target_max":4200,"hard_min":2200,"soft_max_review_threshold":4500,"overload_review_required":false,"result":"PASS"},
+    "CH007": {"blob_sha":"1978870a6b80ff1df2f144aa4a3bfc5d4b9b0112","chapter_function":"PIVOT","body_non_whitespace_chars":3241,"target_min":3200,"target_max":4200,"hard_min":2200,"soft_max_review_threshold":4500,"overload_review_required":false,"result":"PASS"},
+    "CH008": {"blob_sha":"46c82aa9379b503a7f0e3db31e21ea01d40da6c4","chapter_function":"RELATION+ADVANCE","body_non_whitespace_chars":2859,"target_min":2800,"target_max":3600,"hard_min":2200,"soft_max_review_threshold":4500,"overload_review_required":false,"result":"PASS"},
+    "CH009": {"blob_sha":"ed462d39517a2e2a036d758207045fe8f69c4ad2","chapter_function":"ADVANCE","body_non_whitespace_chars":3448,"target_min":2800,"target_max":3600,"hard_min":2200,"soft_max_review_threshold":4500,"overload_review_required":false,"result":"PASS"},
+    "CH010": {"blob_sha":"ca7d53aaa124b7b4b03d6460dbfd168aca3578ae","chapter_function":"PAYOFF","body_non_whitespace_chars":4025,"target_min":3200,"target_max":4200,"hard_min":2200,"soft_max_review_threshold":4500,"overload_review_required":false,"result":"PASS"}
+  },
+  "gate_result": "PASS",
+  "notes": [
+    "All counts bind to exact current formal Git Blob SHAs re-read from web-newbook-female-20260710.",
+    "No chapter is below hard_min or above soft_max_review_threshold.",
+    "CH009 is within normal ADVANCE target range at 3448; CH010 is within PAYOFF preferred range at 4025.",
+    "Any formal body blob SHA change invalidates the corresponding result."
+  ]
+}

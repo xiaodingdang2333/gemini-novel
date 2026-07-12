@@ -4,7 +4,9 @@
   "system": {
     "workflow_version": "2.2-LTS",
     "workflow_path": "workflow/v2.2-LTS",
-    "status": "LTS"
+    "status": "LTS",
+    "effective_ruleset_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+    "project_registry": "workflow/PROJECT_REGISTRY.json"
   },
   "market_kb": {
     "version": "1.1",
@@ -42,35 +44,36 @@
       "current_arc_id": "ARC001",
       "latest_commit_id": "COMMIT_CH003_R1",
       "next_action": "CONTINUE_NOVEL_FROM_CH004"
+    },
+    "night-registrar-001": {
+      "title": "夜班户籍员：我给非人办身份证",
+      "project_path": "novels/夜班户籍员：我给非人办身份证",
+      "status": "CH001_CH010_CANONICAL_READY_PUBLICATION_BLOCKED",
+      "fanqie_account": "account-b",
+      "expected_author_name": "桃枝醒醒",
+      "fanqie_book_id": null,
+      "formal_until": 10,
+      "current_volume_id": "VOL01",
+      "current_arc_id": "ARC002",
+      "latest_commit_id": "COMMIT_CH010_R1",
+      "next_action": "CONTINUE_FROM_CH011_RECOVERY_INCITING",
+      "publication_upload_status": "BLOCKED_PENDING_PUBLICATION_SETUP_RECEIPT_REVALIDATION",
+      "prose_production_status": "ALLOWED"
     }
   },
   "current_task": {
-    "status": "COMPLETED",
-    "type": "WEB_SERVER_E2E_MALE_HAREM_NOVEL_PRODUCTION_TEST",
-    "phase": "CH003_UPLOADED_TO_DRAFTS_E2E_COMPLETE",
-    "handoff_path": "novels/她们都以为我只救了她/handoff/SESSION_HANDOFF_CH003_MACHINE_P0_PASSED_20260711.json",
-    "previous_handoff_path": "novels/她们都以为我只救了她/handoff/SESSION_HANDOFF_CH003_MACHINE_P0_REPAIR_20260711.json",
-    "selected_title": "她们都以为我只救了她",
-    "project_path": "novels/她们都以为我只救了她",
-    "fanqie_account": "account-a",
-    "expected_author_name": "西大水怪",
-    "fanqie_book_id": "7660787631877278744",
-    "sample_request_id": "sample-20260710-web-e2e-male-harem-r0",
-    "sample_result_commit": "07e0b83556283b8af95fc8dff8ee234ceaef41ba",
-    "sample_web_analysis_ready": false,
-    "formal_until": 3,
-    "latest_commit_id": "COMMIT_CH003_R1",
-    "transaction_path": "novels/她们都以为我只救了她/提交事务/COMMIT_CH003_R1.json",
-    "ready_evidence_path": "novels/她们都以为我只救了她/audits/READY_PROMOTION_CH003_REVISED_CURRENT_BLOB_20260711.json",
-    "latest_formal_path": "novels/她们都以为我只救了她/formal/CH003_她把稳赢的交易重新算了一遍.md",
-    "latest_formal_utf8_sha256": "b3e4e9453539cb65d435aaaf81358c6c612b697fe65b7acc6e78e7cbb48fdfa6",
-    "latest_formal_git_blob_sha": "e06a95810e34b57d0eff09db8ddc72f96cf78266",
-    "upload_status": "uploaded_to_drafts",
-    "upload_range": {
-      "from_chapter": 3,
-      "to_chapter": 3
-    },
-    "next_action": "CONTINUE_NOVEL_FROM_CH004"
+    "status": "READY_TO_RESUME",
+    "type": "NIGHT_REGISTRAR_CANONICAL_INTEGRATION",
+    "phase": "CH001_CH010_CANONICAL_READY",
+    "selected_title": "夜班户籍员：我给非人办身份证",
+    "project_id": "night-registrar-001",
+    "project_path": "novels/夜班户籍员：我给非人办身份证",
+    "formal_until": 10,
+    "latest_commit_id": "COMMIT_CH010_R1",
+    "handoff_path": "novels/夜班户籍员：我给非人办身份证/handoff/SESSION_HANDOFF_CH004_CH010_20260711.json",
+    "next_action": "CONTINUE_FROM_CH011_RECOVERY_INCITING",
+    "publication_upload_status": "BLOCKED_PENDING_PUBLICATION_SETUP_RECEIPT_REVALIDATION",
+    "prose_production_status": "ALLOWED"
   },
   "short_command_protocol": {
     "command": "启动当前小说生产任务",
@@ -107,7 +110,11 @@
     ],
     "server_codex_for_sample_default": false,
     "current_sample_semantic_claim_policy": "STRUCTURAL_METADATA_ONLY_DO_NOT_CLAIM_FULL_TEXT_OR_SEMANTIC_TEARDOWN",
-    "formal_write_gate": "SATISFIED_REAL_FANQIE_BOOK_ID_7660787631877278744_COMMITTED_BEFORE_WEB_WRITES_CHAPTER_1"
+    "scoped_execution_gates": {
+      "male-harem-e2e-001": {
+        "formal_write_gate": "SATISFIED_REAL_FANQIE_BOOK_ID_7660787631877278744_COMMITTED_BEFORE_WEB_WRITES_CHAPTER_1"
+      }
+    }
   },
-  "updated_at": "2026-07-11T10:30:22+08:00"
+  "updated_at": "2026-07-12T12:00:00+08:00"
 }
