@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "SOURCE-QUALITY-JJWXC-FREE-WINDOWS-20260710",
+  "branch": "web-newbook-female-20260710",
+  "status": "PASS_FOR_SCOPED_PARTIAL_TEARDOWN",
+  "source_boundary": {
+    "source_type": "OFFICIAL_PUBLIC_FREE_CHAPTER_WINDOW",
+    "allowed": [
+      "official public chapter-list metadata",
+      "official chapterContent for chapters explicitly marked isvip=0"
+    ],
+    "forbidden": [
+      "VIP chapter download endpoint",
+      "token-authenticated download",
+      "decryption path"
+    ],
+    "raw_text_persistence": "NOT_WRITTEN_TO_REPOSITORY_OR_SHARED_KB"
+  },
+  "quality_rules": {
+    "minimum_contiguous_opening_chapters_for_full_opening_deep_teardown": 10,
+    "selected_windows_required_status": "SAMPLE_PARTIAL",
+    "unavailable_mid_late_inference": "FORBIDDEN"
+  },
+  "samples": [
+    {
+      "sample_id": "JJWXC-F-20260710-ERA-ASSET-PARTIAL",
+      "title": "千禧年，拆迁分了十栋楼！",
+      "author": "夜晚与星空",
+      "novel_id": 7965143,
+      "ranking_position": 1,
+      "sample_duty": "CURRENT_JJWXC_ERA_ASSET_LIFE_SIGNAL_A",
+      "chapter_count_in_window": 15,
+      "contiguous_opening_range": "CH001-CH015",
+      "narrative_chars": 55903,
+      "author_note_chars": 280,
+      "artifact_raw_byte_sha256": "d932236bcfddac9f3bc5db7fd5a9c81e585b78e11131f5463e699eed1adefd35",
+      "artifact_audit_sha256": "d932236bcfddac9f3bc5db7fd5a9c81e585b78e11131f5463e699eed1adefd35",
+      "artifact_hash_match": true,
+      "canonical_narrative_window_sha256": "3529292a45998cb963dfd92e72106e1943fcbf65fec8b15836310dc6fe50c03f",
+      "catalog_sha256": "264618154527980fc201409756d14db382cb097bc6c3ef57030d4633ae0006b4",
+      "first_3_chapter_sha256": "0aa70f54aa887e4029eb9ff295da8c70c36178b96b4a9092621030abad5e2770",
+      "newline_note": "Raw-byte hash is canonical for artifact provenance. Text-mode hash may differ when universal-newline translation converts CRLF to LF; this occurred in two files and is not a content mutation.",
+      "source_quality_status": "PASS_FOR_SCOPED_PARTIAL_TEARDOWN",
+      "teardown_scope": [
+        "MARKET_SURFACE_SCAN",
+        "OPENING_DEEP_TEARDOWN_CH001_CH010",
+        "EARLY_PROMISE_SUPPLEMENT_CH011_CH015"
+      ],
+      "unsupported_scope": [
+        "EARLY_ARC_TEARDOWN_CH001_CH030",
+        "LIFECYCLE_ADAPTIVE_SAMPLING",
+        "MID_STAGE",
+        "LATE_STAGE"
+      ]
+    },
+    {
+      "sample_id": "JJWXC-F-20260710-ERA-FAMILY-PARTIAL",
+      "title": "六零之成了卷王的妹妹",
+      "author": "长欣",
+      "novel_id": 10780873,
+      "ranking_position": 3,
+      "sample_duty": "CURRENT_JJWXC_ERA_FAMILY_ROLE_INVERSION_SIGNAL_B",
+      "chapter_count_in_window": 17,
+      "contiguous_opening_range": "CH001-CH017",
+      "narrative_chars": 55297,
+      "author_note_chars": 49,
+      "artifact_raw_byte_sha256": "8b843217ae64d1459c07c9e22551bd4e6cf4f8519ac903377248a927c43f848b",
+      "artifact_audit_sha256": "8b843217ae64d1459c07c9e22551bd4e6cf4f8519ac903377248a927c43f848b",
+      "artifact_hash_match": true,
+      "canonical_narrative_window_sha256": "f3e479dbdf83c5e62bc2710b9bcfa78de9b2855e2c456b4a4afb178edc462368",
+      "catalog_sha256": "61bf58a9982d6836f0256f3acd110fcbc762b0e828b6cda9e50ffdbdce9c057d",
+      "first_3_chapter_sha256": "89185fcdc9f0b6a78f9eeb7a456cdd4595ffc0f165ce5419bc6e91cb33238406",
+      "newline_note": "Raw-byte hash is canonical for artifact provenance. Text-mode hash may differ when universal-newline translation converts CRLF to LF; this occurred in two files and is not a content mutation.",
+      "source_quality_status": "PASS_FOR_SCOPED_PARTIAL_TEARDOWN",
+      "teardown_scope": [
+        "MARKET_SURFACE_SCAN",
+        "OPENING_DEEP_TEARDOWN_CH001_CH010",
+        "EARLY_PROMISE_SUPPLEMENT_CH011_CH017"
+      ],
+      "unsupported_scope": [
+        "EARLY_ARC_TEARDOWN_CH001_CH030",
+        "LIFECYCLE_ADAPTIVE_SAMPLING",
+        "MID_STAGE",
+        "LATE_STAGE"
+      ]
+    },
+    {
+      "sample_id": "JJWXC-F-20260710-NONHUMAN-PARTIAL",
+      "title": "纯白乌鸦",
+      "author": "春风榴火",
+      "novel_id": 10757937,
+      "ranking_position": 7,
+      "sample_duty": "CURRENT_JJWXC_NONHUMAN_RULE_RELATION_SIGNAL",
+      "chapter_count_in_window": 15,
+      "contiguous_opening_range": "CH001-CH015",
+      "narrative_chars": 70731,
+      "author_note_chars": 76,
+      "artifact_raw_byte_sha256": "670fe7fe02bd1d4a1616cfdc0c264cc8d590ee97e23be38671c52704eea29866",
+      "artifact_audit_sha256": "670fe7fe02bd1d4a1616cfdc0c264cc8d590ee97e23be38671c52704eea29866",
+      "artifact_hash_match": true,
+      "canonical_narrative_window_sha256": "411eaa99ada9625f8b9d3218c747a65d3a4d0062635b288308826c2a848d9ff5",
+      "catalog_sha256": "3d36c4cfaa8484ff70314162b9ab3151dd120131386fab09738fff20f9893452",
+      "first_3_chapter_sha256": "c0af13dacd43471a951fb747c17c3da9b7801f0bc3cfc5ac7b2f7d8dfa8cb759",
+      "newline_note": "Raw-byte hash is canonical for artifact provenance. Text-mode hash may differ when universal-newline translation converts CRLF to LF; this occurred in two files and is not a content mutation.",
+      "source_quality_status": "PASS_FOR_SCOPED_PARTIAL_TEARDOWN",
+      "teardown_scope": [
+        "MARKET_SURFACE_SCAN",
+        "OPENING_DEEP_TEARDOWN_CH001_CH010",
+        "EARLY_PROMISE_SUPPLEMENT_CH011_CH015"
+      ],
+      "unsupported_scope": [
+        "EARLY_ARC_TEARDOWN_CH001_CH030",
+        "LIFECYCLE_ADAPTIVE_SAMPLING",
+        "MID_STAGE",
+        "LATE_STAGE"
+      ]
+    },
+    {
+      "sample_id": "JJWXC-F-20260710-PUBPRIV-PARTIAL",
+      "title": "蓄意上位[先婚后爱]",
+      "author": "金裕",
+      "novel_id": 10311068,
+      "ranking_position": 9,
+      "sample_duty": "CURRENT_JJWXC_PUBLIC_PRIVATE_RELATION_SIGNAL",
+      "chapter_count_in_window": 14,
+      "contiguous_opening_range": "CH001-CH014",
+      "narrative_chars": 56455,
+      "author_note_chars": 655,
+      "artifact_raw_byte_sha256": "6d7baefda4c869343377d057d469fe01364d76b0c63c23984e7eb6383f67554d",
+      "artifact_audit_sha256": "6d7baefda4c869343377d057d469fe01364d76b0c63c23984e7eb6383f67554d",
+      "artifact_hash_match": true,
+      "canonical_narrative_window_sha256": "66be8d8c6550295222a488b2645e0c7055e3b9364e3359bbca87ebeaf0fc4173",
+      "catalog_sha256": "a30d3e715b9a1a09e5bf423e5bf6a4e9646571937b1e2f6441ef9ea2c2c84541",
+      "first_3_chapter_sha256": "47c0588ebc08fc73e51e36f63d2e8b598aef46e661d0c63c0274d62347453fc6",
+      "newline_note": "Raw-byte hash is canonical for artifact provenance. Text-mode hash may differ when universal-newline translation converts CRLF to LF; this occurred in two files and is not a content mutation.",
+      "source_quality_status": "PASS_FOR_SCOPED_PARTIAL_TEARDOWN",
+      "teardown_scope": [
+        "MARKET_SURFACE_SCAN",
+        "OPENING_DEEP_TEARDOWN_CH001_CH010",
+        "EARLY_PROMISE_SUPPLEMENT_CH011_CH014"
+      ],
+      "unsupported_scope": [
+        "EARLY_ARC_TEARDOWN_CH001_CH030",
+        "LIFECYCLE_ADAPTIVE_SAMPLING",
+        "MID_STAGE",
+        "LATE_STAGE"
+      ]
+    }
+  ]
+}

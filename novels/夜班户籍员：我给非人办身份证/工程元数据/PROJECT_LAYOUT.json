@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.1",
+  "layout_id": "YB-HJ-PROJECT-LAYOUT-20260711-V2",
+  "project_root": "novels/夜班户籍员：我给非人办身份证",
+  "workflow_router_path": "00_作品总控.md",
+  "formal_dir": "正文",
+  "candidate_dir": "草稿",
+  "checkpoint_dir": "检查点",
+  "commit_transaction_dir": "提交事务",
+  "audit_dir": "audits",
+  "quality_gate_registry_path": "工程元数据/QUALITY_GATE_REGISTRY.json",
+  "chapter_filename_patterns": [
+    "^CH(?P<num>\\d{3})_.*\\.md$",
+    "^第(?P<num>\\d{1,4})章_.*\\.md$",
+    "^第(?P<num>\\d{1,4})章.*\\.md$"
+  ],
+  "chapter_title_detection": {
+    "remove_first_nonblank_line_when_matches": [
+      "^#\\s*第?\\s*\\d+\\s*章",
+      "^第\\s*\\d+\\s*章",
+      "^CH\\d{3}\\b"
+    ],
+    "must_record_extracted_title": true,
+    "must_record_title_removed": true
+  },
+  "p0_reference_policy": "ABSOLUTE_ONLY_BOOTSTRAP",
+  "p0_reference_policy_reason": "CH001-CH003 exact current blobs have passed P0 and holistic promotion and were manually approved, but a project reference band has not yet been separately promoted. Keep absolute-only bootstrap until the CH001-CH010 window audit decides whether a stable project reference band is justified.",
+  "server_adapter_status": "NOT_YET_MIGRATED_CORE_SERVER_INTEGRATION",
+  "candidate_runtime_ref": "scripts/candidate_quality_runtime/common.py",
+  "status": "ACTIVE_BRANCH_CONTAINMENT"
+}
