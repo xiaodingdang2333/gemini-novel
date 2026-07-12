@@ -13,10 +13,9 @@
     "chapter_count",
     "quality_profile",
     "allow_server_codex",
-    "user_explicit_server_authorization",
-    "authorization_source",
-    "authorized_scope",
-    "authorization_timestamp",
+    "execution_origin",
+    "session_owner",
+    "ownership_started_at",
     "target_branch",
     "base_commit_sha",
     "workflow_router_blob_sha",
@@ -28,7 +27,7 @@
     "project_layout_blob_sha"
   ],
   "properties": {
-    "schema_version": { "const": "1.2" },
+    "schema_version": { "const": "1.3" },
     "request_id": { "type": "string", "minLength": 1 },
     "status": {
       "type": "string",
@@ -43,10 +42,15 @@
     "chapter_count": { "type": "integer", "minimum": 1, "maximum": 4 },
     "quality_profile": { "const": "v2.2-LTS-strong" },
     "allow_server_codex": { "const": true },
-    "user_explicit_server_authorization": { "const": true },
-    "authorization_source": { "const": "current_conversation" },
+    "execution_origin": { "enum": ["web_chatgpt", "server_codex"] },
+    "session_owner": { "enum": ["web_chatgpt", "server_codex"] },
+    "ownership_started_at": { "type": "string", "minLength": 1 },
+    "user_explicit_server_authorization": { "type": "boolean" },
+    "authorization_source": { "type": "string" },
     "authorized_scope": { "type": "string", "minLength": 1 },
     "authorization_timestamp": { "type": "string", "minLength": 1 },
+    "server_session_user_command_recorded": { "type": "boolean" },
+    "server_session_entry_command": { "type": "string", "minLength": 1 },
     "target_branch": { "const": "main" },
     "base_commit_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
     "workflow_router_blob_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
@@ -59,5 +63,42 @@
     "auto_upload_to_drafts_after_write": { "type": "boolean" },
     "notes": { "type": "string" }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "execution_origin": { "const": "web_chatgpt" } },
+        "required": ["execution_origin"]
+      },
+      "then": {
+        "properties": {
+          "session_owner": { "const": "web_chatgpt" },
+          "user_explicit_server_authorization": { "const": true },
+          "authorization_source": { "const": "current_conversation" }
+        },
+        "required": [
+          "user_explicit_server_authorization",
+          "authorization_source",
+          "authorized_scope",
+          "authorization_timestamp"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": { "execution_origin": { "const": "server_codex" } },
+        "required": ["execution_origin"]
+      },
+      "then": {
+        "properties": {
+          "session_owner": { "const": "server_codex" },
+          "server_session_user_command_recorded": { "const": true }
+        },
+        "required": [
+          "server_session_user_command_recorded",
+          "server_session_entry_command"
+        ]
+      }
+    }
+  ],
   "additionalProperties": true
 }
