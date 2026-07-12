@@ -1,9 +1,18 @@
 {
-  "schema_version": "1.0",
-  "binding_id": "V2_2_LTS_PROTOCOL_GATE_BINDINGS_20260712_V1",
+  "schema_version": "1.1",
+  "binding_id": "V2_2_LTS_PROTOCOL_GATE_BINDINGS_20260713_V2",
   "ruleset_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
   "status": "CANONICAL_ACTIVE",
   "fail_closed": true,
+  "execution_ownership": {
+    "default_executor": "web_chatgpt",
+    "server_default_scope": [
+      "market_sample_book_download",
+      "sample_packet_upload",
+      "fanqie_draft_box_upload"
+    ],
+    "server_non_default_scope_gate": "CURRENT_CONVERSATION_EXPLICIT_USER_AUTHORIZATION"
+  },
   "bindings": {
     "NEW_BOOK_BOOTSTRAP": {
       "required": [
@@ -14,28 +23,33 @@
         "workflow/v2.2-LTS/WORKFLOW_TOMATO_COVER_PROMPT_APPROVAL_GATE_PATCH_20260708.md",
         "workflow/v2.2-LTS/WORKFLOW_TOMATO_TAG_DICTIONARY_VALIDATION_GATE_PATCH_20260708.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CHAPTER_LENGTH_CONTRACT_PATCH.md",
-        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md"
+        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ]
     },
     "SAMPLE_COVERAGE_CHECK": {
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_04.md",
-        "workflow/v2.2-LTS/WORKFLOW_SAMPLE_IDENTITY_AND_FALLBACK_POOL_PATCH_20260708.md"
+        "workflow/v2.2-LTS/WORKFLOW_SAMPLE_IDENTITY_AND_FALLBACK_POOL_PATCH_20260708.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ]
     },
     "SAMPLE_SELECTION_REQUEST": {
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_04.md",
-        "workflow/v2.2-LTS/WORKFLOW_SAMPLE_IDENTITY_AND_FALLBACK_POOL_PATCH_20260708.md"
+        "workflow/v2.2-LTS/WORKFLOW_SAMPLE_IDENTITY_AND_FALLBACK_POOL_PATCH_20260708.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ]
     },
     "MARKET_SAMPLE_TEARDOWN": {
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_04.md",
-        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CHAPTER_LENGTH_CONTRACT_PATCH.md"
+        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CHAPTER_LENGTH_CONTRACT_PATCH.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
       "additional_candidate_controls": [
-        "SAMPLE_EVIDENCE_SCOPE_VALIDATION"
+        "SAMPLE_EVIDENCE_SCOPE_VALIDATION",
+        "SERVER_DEFAULT_SCOPE_LIMITED_TO_ACQUISITION_AND_PACKET_HANDOFF"
       ]
     },
     "TOMATO_PUBLICATION_SETUP": {
@@ -43,7 +57,8 @@
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_02.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md",
         "workflow/v2.2-LTS/WORKFLOW_TOMATO_COVER_PROMPT_APPROVAL_GATE_PATCH_20260708.md",
-        "workflow/v2.2-LTS/WORKFLOW_TOMATO_TAG_DICTIONARY_VALIDATION_GATE_PATCH_20260708.md"
+        "workflow/v2.2-LTS/WORKFLOW_TOMATO_TAG_DICTIONARY_VALIDATION_GATE_PATCH_20260708.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
       "additional_candidate_controls": [
         "PUBLICATION_SETUP_RECEIPT"
@@ -61,7 +76,9 @@
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PROSE_AUTHENTICITY_P0_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md",
-        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md"
+        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ]
     },
     "CHAPTER_FUNCTION_AND_CONTRACT": {
@@ -72,7 +89,8 @@
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PROSE_AUTHENTICITY_P0_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md",
-        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md"
+        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ]
     },
     "CRITIC_ROUTE": {
@@ -81,7 +99,8 @@
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PARAGRAPH_FRAGMENTATION_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_HOOK_TYPE_AND_CAUSAL_SOURCE_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PROSE_AUTHENTICITY_P0_PATCH.md",
-        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md"
+        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ]
     },
     "CHAPTER_STRONG_QA": {
@@ -93,21 +112,26 @@
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PROSE_AUTHENTICITY_P0_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md",
-        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md"
+        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
       "required_machine_artifacts": [
         "CURRENT_BLOB_P0_NUMERIC_MANIFEST",
         "CURRENT_BLOB_P0_SEMANTIC_REVIEW",
         "CURRENT_BLOB_LENGTH_GATE_RESULT",
         "CURRENT_BLOB_SURFACE_CHECK_RESULT"
-      ]
+      ],
+      "default_machine_executor": "web_chatgpt"
     },
     "CHAPTER_COMMIT_TRANSACTION": {
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_01.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md",
-        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md"
+        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
       "required_machine_artifacts": [
         "QUALITY_PROMOTION_PREFLIGHT_PASS_FOR_EXACT_BLOB"
@@ -122,14 +146,16 @@
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_EXPLICIT_SURFACE_CONSISTENCY_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PROSE_AUTHENTICITY_P0_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md",
-        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md"
+        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ]
     },
     "MILLION_WORD_RESUME": {
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_02.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md",
-        "workflow/v2.2-LTS/WORKFLOW_CHAT_SESSION_ROTATION_AND_HANDOFF_PATCH_20260709.md"
+        "workflow/v2.2-LTS/WORKFLOW_CHAT_SESSION_ROTATION_AND_HANDOFF_PATCH_20260709.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
       "required_machine_artifacts": [
         "EFFECTIVE_RULESET_LOAD_RECEIPT_PASS",
@@ -141,7 +167,8 @@
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_02.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md",
-        "workflow/v2.2-LTS/WORKFLOW_CHAT_SESSION_ROTATION_AND_HANDOFF_PATCH_20260709.md"
+        "workflow/v2.2-LTS/WORKFLOW_CHAT_SESSION_ROTATION_AND_HANDOFF_PATCH_20260709.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
       "required_machine_artifacts": [
         "HANDOFF_RULESET_ID_MATCH",
@@ -153,15 +180,25 @@
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md",
-        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md"
+        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
       "required_machine_artifacts": [
         "QUALITY_GATE_REGISTRY_EXACT_BLOB_CLOSURE",
         "HOLISTIC_READY_PROMOTION_RECEIPT"
-      ]
+      ],
+      "default_executor": "web_chatgpt"
     },
     "SERVER_WRITE_REQUEST": {
+      "required": [
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
+        "server-integration/schemas/server-write-request.schema.json"
+      ],
       "additional_candidate_controls": [
+        "CURRENT_CONVERSATION_USER_EXPLICIT_SERVER_AUTHORIZATION",
+        "NARROW_AUTHORIZED_SCOPE",
+        "AUTHORIZATION_TIMESTAMP_NOT_EARLIER_THAN_USER_INSTRUCTION",
         "PIN_BASE_COMMIT_SHA",
         "PIN_ROUTER_SHA",
         "PIN_EXPECTED_FORMAL_UNTIL",
@@ -172,19 +209,25 @@
       ]
     },
     "SERVER_DRAFT_UPLOAD": {
+      "required": [
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
+      ],
       "additional_candidate_controls": [
         "PROJECT_LAYOUT_ADAPTER",
         "HOLISTIC_READY_PROMOTION_RECEIPT",
         "UPLOAD_RANGE_BLOB_SET_ID",
-        "HUMAN_REVIEW_GATE_WHEN_REQUIRED"
-      ]
+        "HUMAN_REVIEW_GATE_WHEN_REQUIRED",
+        "DRAFT_UPLOAD_ONLY_NEVER_AUTO_PUBLISH"
+      ],
+      "default_server_responsibility": true
     },
     "PRODUCTION_GOAL_REACHED": {
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_01.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_04.md",
-        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05.md"
+        "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05.md",
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
       "additional_candidate_controls": [
         "AUDIT_TRAILING_PARTIAL_WINDOW",
@@ -196,5 +239,5 @@
       ]
     }
   },
-  "canonicalized_at": "2026-07-12"
+  "canonicalized_at": "2026-07-13"
 }
