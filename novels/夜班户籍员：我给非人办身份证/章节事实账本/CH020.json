@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "ledger_id": "CHLEDGER-CH020",
+  "chapter": "CH020",
+  "formal_version": "CH020-R2",
+  "formal_path": "formal/CH020_七年前的一条路，被拆给了三趟末班车.md",
+  "source_formal_path": "正文/第020章_七年前的一条路，被拆给了三趟末班车.md",
+  "formal_git_blob_sha": "5cf633436ea429bc2bbd91ba3af6021e0e412fc3",
+  "formal_utf8_sha256": "312da87d43a9d8ba21ba5167867c2e5a3e5b3d76c17e5bac4306b9c0f5167fa9",
+  "checkpoint_id": "CP_CH020_R2_WEB_20260713",
+  "qa_result": "PASS",
+  "title": "第20章 七年前的一条路，被拆给了三趟末班车",
+  "chapter_function": "ADVANCE+SCALE",
+  "commit_id": "COMMIT_CH020_R2",
+  "timeline_delta": {
+    "start": "2026-10-20 23:40",
+    "current_end": "2026-10-21 00:36之后",
+    "history_events": [
+      "2019-09-17旧交通结算兼容层封存任务被历史见证请求临时唤醒"
+    ]
+  },
+  "facts": {
+    "confirmed": [
+      {
+        "fact_id": "FACT-CH020-001",
+        "proposition": "07266、07281、07306在不改变线路、站序、乘客流程和安全责任的条件下完成三组独立现实运行与归并保全。",
+        "evidence": "三趟列车司机位置、轨道电路、运行图和运营责任组分别签名。"
+      },
+      {
+        "fact_id": "FACT-CH020-002",
+        "proposition": "三次历史桥调用共享父令牌L7-RSET/0917-03，子令牌依次为3A、3B、3C。",
+        "evidence": "RW-04外部零写入监听记录。"
+      },
+      {
+        "fact_id": "FACT-CH020-003",
+        "proposition": "3A、3B、3C分别注入进入落点、维护路径、历史目的落点及未闭合状态。",
+        "evidence": "三趟车归并前后附件对照。"
+      },
+      {
+        "fact_id": "FACT-CH020-004",
+        "proposition": "07306晚点七分钟后3C随真实终到归并窗口后移，证明历史任务等待现实结算。",
+        "evidence": "遗落物处置单、终到记录与第三次请求时刻。"
+      },
+      {
+        "fact_id": "FACT-CH020-005",
+        "proposition": "同一历史路线父族可按当前归并顺序向三条路线分配不同历史片段，且不依赖祁妄当前移动。",
+        "evidence": "祁妄无交通权限并保持普通访客状态。"
+      },
+      {
+        "fact_id": "FACT-CH020-006",
+        "proposition": "父任务摘要指向L7-COMPAT-SETTLE/2019-09-17/03，执行域为旧交通结算兼容层，原始状态封存，当前被临时唤醒，本夜槽位为3。",
+        "evidence": "三方责任边界确认后的非人员摘要。"
+      }
+    ],
+    "suspected": [
+      {
+        "actor": "ACTOR001",
+        "proposition": "具体触发源、调用程序、操作者和意图仍未知。",
+        "confidence": "HIGH",
+        "evidence": "摘要不含执行详情。"
+      }
+    ],
+    "disproved": [
+      {
+        "proposition": "历史片段分配依赖祁妄进入地铁或移动。",
+        "evidence": "祁妄无交通权限仍出现三段分配。"
+      },
+      {
+        "proposition": "三段结果是按原计划时刻预写的静态文件。",
+        "evidence": "第三槽位随真实晚点后移。"
+      },
+      {
+        "proposition": "03已证明第三对象、47条记录中的第三条或047组成部分。",
+        "evidence": "现有证据只支持本夜父任务与三个子槽位。"
+      }
+    ]
+  },
+  "state_delta": {
+    "traffic_arc_state": {
+      "THREE_ROUTE_SYNCHRONIZATION": "VALID_COMPLETE",
+      "HISTORICAL_TOKEN_PARENT_FAMILY": "ONE_PARENT_THREE_ORDERED_CHILDREN_IN_ONE_NIGHT",
+      "CURRENT_ROUTE_ATTACHMENTS": "THREE_DISTINCT_TRAINS_RECEIVE_DISTINCT_HISTORICAL_FRAGMENTS",
+      "ENTITY_MOVEMENT_DEPENDENCY": "DISPROVED_FOR_ROUTE_FRAGMENT_DISTRIBUTION",
+      "OLD_ROUTE_INDEX_REPLAY": "HIGH_CONFIDENCE_SCHEDULED_ROUTE_FRAGMENT_INJECTION",
+      "IMPLEMENTATION_CALLER_INTENT": "UNKNOWN",
+      "SETTLEMENT_PARENT_TASK_REF": "L7-COMPAT-SETTLE/2019-09-17/03"
+    },
+    "actors": {
+      "ACTOR001": {
+        "current_goal": "合法审计父任务源端执行记录",
+        "transport_public_service": "REVIEW_LEVEL_UPGRADED"
+      },
+      "ACTOR002": {
+        "traffic_permission": "NONE",
+        "current_role": "ORDINARY_VISITOR_AND_BOUNDED_TECHNICAL_WITNESS"
+      },
+      "ACTOR003": {
+        "evidence_role": "MUNICIPAL_REALITY_BOUNDARY_SUPPORT"
+      },
+      "ACTOR006": {
+        "fatigue_review": "OPEN",
+        "ch020_role": "NOT_ON_07281_DUTY"
+      }
+    },
+    "relationship_state": {
+      "ACTOR001-ACTOR002": {
+        "cooperation": "MUTUAL_FACTUAL_RESPONSIBILITY_STAGE_1",
+        "romance_trust_stage": "0/5"
+      }
+    },
+    "forward_controls": [
+      "NO_TOKEN_EQUALS_CALLER",
+      "NO_03_OBJECT_INDEX_CLAIM",
+      "NO_47_OR_047_OVERCLAIM",
+      "NO_FULL_07_REVEAL",
+      "NO_ROMANCE_SHORTCUT",
+      "SOURCE_AUDIT_MUST_BE_LEGAL_AND_NON_PERSONAL_FIRST"
+    ]
+  },
+  "irreversible_events": [
+    "三路线分片分配证据完成并由独立责任组签名",
+    "旧交通结算兼容层父任务引用进入合法案卷",
+    "OLD_ROUTE_INDEX_REPLAY提升为高置信定时路线片段注入"
+  ],
+  "state_apply_plan": [
+    {
+      "target": "状态快照/STATE_SNAPSHOT_CH020_R2_WEB_20260713.json",
+      "delta_ref": "#/state_delta"
+    },
+    {
+      "target": "00_作品总控.md",
+      "delta_ref": "#/timeline_delta"
+    },
+    {
+      "target": "工程元数据/QUALITY_GATE_REGISTRY.json",
+      "delta_ref": "#/quality_binding"
+    }
+  ],
+  "quality_binding": {
+    "p0_manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH011_CH020_WEB_CI_20260713.json",
+    "ready_manifest_ref": "检查点/HOLISTIC_READY_PROMOTION_CH011_CH020_WEB_CI_20260713.json",
+    "strong_qa_ref": "audits/CHAPTER_STRONG_QA_CH011_CH020_REBIND_20260713.json"
+  },
+  "created_at": "2026-07-13"
+}
