@@ -1,0 +1,241 @@
+{
+  "gate": "CREATIVE_CRAFT_RANGE_VALIDATOR_V1",
+  "project": "夜班户籍员：我给非人办身份证",
+  "input_scope": {
+    "from_chapter": 1,
+    "to_chapter": 5
+  },
+  "profile_ref": "工程元数据/CREATIVE_CRAFT_PROFILE.json",
+  "profile_id": "YB_HJ_CREATIVE_CRAFT_V1_20260713",
+  "profile_blob_sha": "1c498406471195d9abd0829ef54dc0ecc2866698",
+  "profile_checks": [
+    {
+      "code": "SCHEMA_VERSION",
+      "result": "PASS",
+      "evidence": "1.0"
+    },
+    {
+      "code": "PROFILE_ID",
+      "result": "PASS",
+      "evidence": "YB_HJ_CREATIVE_CRAFT_V1_20260713"
+    },
+    {
+      "code": "STATUS",
+      "result": "PASS",
+      "evidence": "ACTIVE"
+    },
+    {
+      "code": "APPLIES_FROM_CHAPTER",
+      "result": "PASS",
+      "evidence": 1
+    },
+    {
+      "code": "MIGRATION",
+      "result": "PASS",
+      "evidence": {
+        "mode": "LEGACY_ON_NEXT_TOUCH",
+        "baseline_policy": "REVIEW_BEFORE_PROMOTION",
+        "baseline_scope": "CH001-CH034",
+        "previous_activation_chapter": 35,
+        "activation_reason": "The user explicitly requested a full Creative Craft re-review of every completed chapter, with prose revision where material findings exist and Web ChatGPT as the complete execution owner.",
+        "task_ref": "工程元数据/FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH034_20260713.json",
+        "working_branch": "chatgpt/full-creative-craft-reaudit-night-registrar-20260713",
+        "reaudited_until": 0,
+        "new_chapter_writing_paused": true
+      }
+    },
+    {
+      "code": "SOURCE_POLICY",
+      "result": "PASS",
+      "evidence": {
+        "method": "INDEPENDENT_FUNCTIONAL_SYNTHESIS",
+        "no_source_text_reuse": true,
+        "notes": "只采用类型承诺、情绪交付、关系节奏和顺序审稿的功能方法；不得复用任何外部小说的正文、专名、标志性事件或表达。"
+      }
+    },
+    {
+      "code": "READER_PROMISE",
+      "result": "PASS",
+      "evidence": {
+        "genre_promise": "都市规则异闻与基层户籍业务结合：每个异常身份都必须经由可追责的程序、现实代价和普通人的选择才能被处理。",
+        "emotional_core": "林照夜不是靠天赋碾压系统，而是在制度缝隙里守住普通人的责任边界；读者应同时感到压迫、被看见和有限但真实的松动。",
+        "reader_delivery": "每个案件至少交付一次可感知的规则反转或责任重新分配，并让代价落在具体的人、时间、物件或生活安排上，而非停留在解释。",
+        "relationship_engine": "林照夜与祁妄以共同承担事实和边界为慢热基础：关系推进必须先增加信任、判断或协作成本，不能把同住、救援或危险场面直接写成恋爱确认。"
+      }
+    },
+    {
+      "code": "GENRE_DELIVERY_CARD",
+      "result": "PASS",
+      "evidence": {
+        "reader_expectations": "读者期待新奇异常、清晰规则、有限信息下的主动判断、程序与人情碰撞，以及每次受理后的真实余波。",
+        "story_specific_expression": "用户籍、交通、物业、社保等日常公共系统承载异闻；规则通过业务页面、签字、窗口、夜班秩序和普通人受影响的生活细节显形。",
+        "prohibited_drift": "不得退化为会议纪要、系统字段罗列、每章同一套受理流程、靠万能权限结案，或用模糊暧昧替代关系与案件的真实推进。"
+      }
+    },
+    {
+      "code": "CHARACTER_VOICE_CARD",
+      "result": "PASS",
+      "evidence": {
+        "narrative_distance": "贴近林照夜的第三人称有限视角，先呈现她看见的程序阻力、身体疲劳和判断迟疑，再给出有限解释。",
+        "protagonist_agency": "林照夜必须在信息不全和责任可追溯的条件下作出选择；选择应改变处理范围、责任归属或关系边界，并保留代价。",
+        "relationship_boundary": "林照夜与祁妄的关系处于共同事实责任阶段，浪漫信任尚未成立；每次关系拍点都要说明边界、误解或新的协作成本。"
+      }
+    },
+    {
+      "code": "REVIEW_POLICY",
+      "result": "PASS",
+      "evidence": {
+        "sequential_lenses": [
+          "architecture",
+          "character_relationship",
+          "prose_emotion",
+          "continuity"
+        ],
+        "hard_failures_block": true,
+        "high_risk_requires_revision": true,
+        "medium_low_record_and_window_audit": true,
+        "max_revision_rounds": 3,
+        "no_forced_rewrite_when_no_material_finding": true
+      }
+    },
+    {
+      "code": "AUDIT_CADENCE",
+      "result": "PASS",
+      "evidence": {
+        "five_chapter_interval": 5,
+        "ten_chapter_interval": 10,
+        "arc_end_review": true,
+        "full_historical_range_review": true
+      }
+    },
+    {
+      "code": "CONTRACT_REQUIREMENTS",
+      "result": "PASS",
+      "evidence": [
+        "reader_promise",
+        "emotional_start",
+        "emotional_turn",
+        "relationship_beat",
+        "genre_delivery",
+        "scene_texture",
+        "anti_repeat_delta"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "chapter": "CH001",
+      "applicable": true,
+      "result": "PASS",
+      "blob_sha": "61619b9e530ecb0fae5f3c8134dfe0accb330e78",
+      "profile_id": "YB_HJ_CREATIVE_CRAFT_V1_20260713",
+      "profile_blob_sha": "1c498406471195d9abd0829ef54dc0ecc2866698",
+      "review_ref": "audits/CREATIVE_CRAFT_CH001_R1_20260713.json",
+      "scan": {
+        "gate": "CREATIVE_CRAFT_DEGRADATION_SCAN_V1",
+        "chapter": "CH001",
+        "formal_path": "novels/夜班户籍员：我给非人办身份证/正文/第001章_凌晨零点，17号窗口来了个死人.md",
+        "formal_blob_sha": "61619b9e530ecb0fae5f3c8134dfe0accb330e78",
+        "hard_failures": [],
+        "high_risks": [],
+        "medium_low_risks": [],
+        "result": "PASS"
+      },
+      "blockers": []
+    },
+    {
+      "chapter": "CH002",
+      "applicable": true,
+      "result": "PASS",
+      "blob_sha": "aec99bce864a9a91eeab691539c9cf938e88420f",
+      "profile_id": "YB_HJ_CREATIVE_CRAFT_V1_20260713",
+      "profile_blob_sha": "1c498406471195d9abd0829ef54dc0ecc2866698",
+      "review_ref": "audits/CREATIVE_CRAFT_CH002_R1_20260713.json",
+      "scan": {
+        "gate": "CREATIVE_CRAFT_DEGRADATION_SCAN_V1",
+        "chapter": "CH002",
+        "formal_path": "novels/夜班户籍员：我给非人办身份证/正文/第002章_这个“同住人”，删不掉.md",
+        "formal_blob_sha": "aec99bce864a9a91eeab691539c9cf938e88420f",
+        "hard_failures": [],
+        "high_risks": [],
+        "medium_low_risks": [],
+        "result": "PASS"
+      },
+      "blockers": []
+    },
+    {
+      "chapter": "CH003",
+      "applicable": true,
+      "result": "PASS",
+      "blob_sha": "dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109",
+      "profile_id": "YB_HJ_CREATIVE_CRAFT_V1_20260713",
+      "profile_blob_sha": "1c498406471195d9abd0829ef54dc0ecc2866698",
+      "review_ref": "audits/CREATIVE_CRAFT_CH003_R1_20260713.json",
+      "scan": {
+        "gate": "CREATIVE_CRAFT_DEGRADATION_SCAN_V1",
+        "chapter": "CH003",
+        "formal_path": "novels/夜班户籍员：我给非人办身份证/正文/第003章_我给他开了交通权限，然后我被禁行了.md",
+        "formal_blob_sha": "dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109",
+        "hard_failures": [],
+        "high_risks": [],
+        "medium_low_risks": [],
+        "result": "PASS"
+      },
+      "blockers": []
+    },
+    {
+      "chapter": "CH004",
+      "applicable": true,
+      "result": "PASS",
+      "blob_sha": "76dfe4f60b31e0e14e0f17db20114ae89b50b706",
+      "profile_id": "YB_HJ_CREATIVE_CRAFT_V1_20260713",
+      "profile_blob_sha": "1c498406471195d9abd0829ef54dc0ecc2866698",
+      "review_ref": "audits/CREATIVE_CRAFT_CH004_R1_20260713.json",
+      "scan": {
+        "gate": "CREATIVE_CRAFT_DEGRADATION_SCAN_V1",
+        "chapter": "CH004",
+        "formal_path": "novels/夜班户籍员：我给非人办身份证/正文/第004章_先走回家，再谈七年前.md",
+        "formal_blob_sha": "76dfe4f60b31e0e14e0f17db20114ae89b50b706",
+        "hard_failures": [],
+        "high_risks": [],
+        "medium_low_risks": [
+          {
+            "code": "SHORT_PARAGRAPH_RHYTHM_REVIEW",
+            "risk": "MEDIUM",
+            "short_paragraph_ratio": 0.8065
+          }
+        ],
+        "result": "PASS"
+      },
+      "blockers": []
+    },
+    {
+      "chapter": "CH005",
+      "applicable": true,
+      "result": "PASS",
+      "blob_sha": "d1a96809cee4e7acab0e10d727941bf97005975f",
+      "profile_id": "YB_HJ_CREATIVE_CRAFT_V1_20260713",
+      "profile_blob_sha": "1c498406471195d9abd0829ef54dc0ecc2866698",
+      "review_ref": "audits/CREATIVE_CRAFT_CH005_R1_20260713.json",
+      "scan": {
+        "gate": "CREATIVE_CRAFT_DEGRADATION_SCAN_V1",
+        "chapter": "CH005",
+        "formal_path": "novels/夜班户籍员：我给非人办身份证/正文/第005章_医院说：三个编号，只有一个孩子.md",
+        "formal_blob_sha": "d1a96809cee4e7acab0e10d727941bf97005975f",
+        "hard_failures": [],
+        "high_risks": [],
+        "medium_low_risks": [
+          {
+            "code": "SHORT_PARAGRAPH_RHYTHM_REVIEW",
+            "risk": "MEDIUM",
+            "short_paragraph_ratio": 0.8496
+          }
+        ],
+        "result": "PASS"
+      },
+      "blockers": []
+    }
+  ],
+  "blocking_reasons": [],
+  "result": "PASS"
+}

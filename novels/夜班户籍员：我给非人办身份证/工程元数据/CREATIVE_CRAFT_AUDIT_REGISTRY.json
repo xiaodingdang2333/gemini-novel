@@ -5,20 +5,57 @@
   "status": "FULL_REAUDIT_IN_PROGRESS",
   "task_ref": "工程元数据/FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH034_20260713.json",
   "working_branch": "chatgpt/full-creative-craft-reaudit-night-registrar-20260713",
-  "audits": [],
+  "audits": [
+    {
+      "type": "FIVE_CHAPTER",
+      "from_chapter": 1,
+      "to_chapter": 5,
+      "review_ref": "audits/CREATIVE_CRAFT_WINDOW_CH001_CH005_20260713.json",
+      "result": "PASS",
+      "chapter_blob_set": [
+        {
+          "chapter": "CH001",
+          "blob_sha": "61619b9e530ecb0fae5f3c8134dfe0accb330e78"
+        },
+        {
+          "chapter": "CH002",
+          "blob_sha": "aec99bce864a9a91eeab691539c9cf938e88420f"
+        },
+        {
+          "chapter": "CH003",
+          "blob_sha": "dc7eb4baf16ba9d18d061ab04a60dfccd2fb1109"
+        },
+        {
+          "chapter": "CH004",
+          "blob_sha": "76dfe4f60b31e0e14e0f17db20114ae89b50b706"
+        },
+        {
+          "chapter": "CH005",
+          "blob_sha": "d1a96809cee4e7acab0e10d727941bf97005975f"
+        }
+      ],
+      "medium_low_risks_reviewed": [
+        "PROCEDURAL_RHYTHM_REPETITION_REVIEW",
+        "RANDOM_CIVILIAN_EMERGENCY_PERMISSION_DEMO_PATTERN",
+        "SHORT_PARAGRAPH_RHYTHM_REVIEW"
+      ]
+    }
+  ],
   "baseline": {
     "scope": "CH001-CH034",
     "previous_policy": "DIAGNOSTIC_ONLY",
     "policy": "FORMAL_REVIEW_AND_REPAIR",
-    "result": "IN_PROGRESS",
+    "result": "IN_PROGRESS_CH001_CH005_PASS",
     "source_ref": "audits/CREATIVE_CRAFT_BASELINE_CH001_CH034_20260713.json",
     "reason": "The user explicitly requested retrospective Creative Craft review and repair for every completed chapter. Historical canonical evidence remains the pre-review baseline, not the final Creative Craft result."
   },
   "progress": {
-    "whole_book_diagnostic": "IN_PROGRESS",
-    "completed_batches": [],
-    "active_batch": "CH001-CH005",
-    "reaudited_until": 0,
-    "next_required_audit": "CREATIVE_CRAFT_WINDOW_CH001_CH005"
+    "whole_book_diagnostic": "MACRO_COMPLETE_BATCH_READING_CONTINUES",
+    "completed_batches": [
+      "CH001-CH005"
+    ],
+    "active_batch": "CH006-CH010",
+    "reaudited_until": 5,
+    "next_required_audit": "CREATIVE_CRAFT_TEN_CHAPTER_CH001_CH010"
   }
 }

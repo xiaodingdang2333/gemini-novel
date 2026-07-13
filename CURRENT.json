@@ -30,7 +30,12 @@
     "status": "KNOWLEDGE_SATURATED_FOR_CURRENT_SCOPE",
     "deep_synthesis_passes": 3,
     "promoted_cross_sample_pattern_count": 16,
-    "marginal_gain_history": [7, 6, 3, 0],
+    "marginal_gain_history": [
+      7,
+      6,
+      3,
+      0
+    ],
     "operating_mode": "ON_DEMAND_INCREMENTAL_KB",
     "latest_transaction": "KB-KNOWLEDGE-SATURATION-FOUNDATION-23-20260708",
     "tracked_open_gaps": [
@@ -55,7 +60,7 @@
     "night-registrar-001": {
       "title": "夜班户籍员：我给非人办身份证",
       "project_path": "novels/夜班户籍员：我给非人办身份证",
-      "status": "FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH034_IN_PROGRESS",
+      "status": "FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH005_PASS_CH006_CH034_PENDING",
       "fanqie_account": "account-b",
       "expected_author_name": "桃枝醒醒",
       "fanqie_book_id": null,
@@ -68,7 +73,7 @@
       "latest_canonical_commit_id": "COMMIT_CH034_R1",
       "latest_historical_commit_id": "COMMIT_CH034_R1",
       "recovery_rebind_ref": "novels/夜班户籍员：我给非人办身份证/handoff/RECOVERY_REBIND_CH011_CH019_20260712.json",
-      "next_action": "COMPLETE_WHOLE_BOOK_DIAGNOSTIC_AND_CH001_CH005_FORMAL_REVIEW",
+      "next_action": "FORMAL_REVIEW_CH006_CH010_AND_COMPLETE_TEN_CHAPTER_AUDIT",
       "execution_origin": "web_chatgpt",
       "execution_owner": "web_chatgpt",
       "ownership_started_at": "2026-07-13",
@@ -85,19 +90,19 @@
       "recovery_rebind_status": "COMPLETED_CH011_CH019",
       "canonical_rebind_ref": "audits/CANONICAL_REBIND_CH011_CH019_20260713.json",
       "arc003_prewrite_receipt_ref": "novels/夜班户籍员：我给非人办身份证/检查点/ARC003_PREWRITE_READY_20260713.json",
-      "latest_handoff_ref": "novels/夜班户籍员：我给非人办身份证/handoff/FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH034_START_20260713.json",
+      "latest_handoff_ref": "novels/夜班户籍员：我给非人办身份证/handoff/FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH005_PASS_20260713.json",
       "creative_craft_profile_ref": "novels/夜班户籍员：我给非人办身份证/工程元数据/CREATIVE_CRAFT_PROFILE.json",
-      "creative_craft_profile_blob_sha": "3265855a66c89adb4ffa3c063886dc7771218c9c",
+      "creative_craft_profile_blob_sha": "1c498406471195d9abd0829ef54dc0ecc2866698",
       "creative_craft_task_ref": "novels/夜班户籍员：我给非人办身份证/工程元数据/FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH034_20260713.json",
       "reaudit_scope": "CH001-CH034",
-      "reaudited_until": 0,
-      "active_reaudit_batch": "CH001-CH005"
+      "reaudited_until": 5,
+      "active_reaudit_batch": "CH006-CH010"
     }
   },
   "current_task": {
     "status": "IN_PROGRESS",
     "type": "NIGHT_REGISTRAR_FULL_CREATIVE_CRAFT_REAUDIT",
-    "phase": "WHOLE_BOOK_DIAGNOSTIC_AND_BATCH_REPAIR_CH001_CH034",
+    "phase": "CH001_CH005_PASS_CH006_CH010_REVIEW_NEXT",
     "selected_title": "夜班户籍员：我给非人办身份证",
     "project_id": "night-registrar-001",
     "project_path": "novels/夜班户籍员：我给非人办身份证",
@@ -118,16 +123,18 @@
     "current_arc_id": "ARC003_CLOSED",
     "latest_canonical_commit_id": "COMMIT_CH034_R1",
     "latest_historical_commit_id": "COMMIT_CH034_R1",
-    "handoff_path": "novels/夜班户籍员：我给非人办身份证/handoff/FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH034_START_20260713.json",
+    "handoff_path": "novels/夜班户籍员：我给非人办身份证/handoff/FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH005_PASS_20260713.json",
     "creative_craft_profile_ref": "novels/夜班户籍员：我给非人办身份证/工程元数据/CREATIVE_CRAFT_PROFILE.json",
-    "creative_craft_profile_blob_sha": "3265855a66c89adb4ffa3c063886dc7771218c9c",
+    "creative_craft_profile_blob_sha": "1c498406471195d9abd0829ef54dc0ecc2866698",
     "creative_craft_task_ref": "novels/夜班户籍员：我给非人办身份证/工程元数据/FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH034_20260713.json",
     "reaudit_scope": "CH001-CH034",
-    "whole_book_diagnostic_status": "IN_PROGRESS",
-    "active_batch": "CH001-CH005",
-    "completed_batches": [],
-    "reaudited_until": 0,
-    "next_action": "COMPLETE_WHOLE_BOOK_DIAGNOSTIC_AND_CH001_CH005_FORMAL_REVIEW",
+    "whole_book_diagnostic_status": "MACRO_COMPLETE_BATCH_READING_CONTINUES",
+    "active_batch": "CH006-CH010",
+    "completed_batches": [
+      "CH001-CH005"
+    ],
+    "reaudited_until": 5,
+    "next_action": "FORMAL_REVIEW_CH006_CH010_AND_COMPLETE_TEN_CHAPTER_AUDIT",
     "publication_upload_status": "BLOCKED_PENDING_PUBLICATION_SETUP_AND_FULL_REAUDIT_PASS",
     "prose_production_status": "REVIEW_AND_REPAIR_ALLOWED_NEW_CHAPTERS_PAUSED",
     "current_volume_id": "VOL02",
@@ -179,7 +186,12 @@
     "continue_novel": "active session owner resolves the project, recovers unfinished state and executes MILLION_WORD_RESUME",
     "knowledge_update": "server listener may acquire samples and upload Packets; teardown and merge belong to the active session owner",
     "same_foundation_deep_teardown": "STOP_BY_DEFAULT_AT_CURRENT_SCOPE_SATURATION",
-    "sample_source_priority_for_current_task": ["起点", "飞卢", "七猫", "番茄"],
+    "sample_source_priority_for_current_task": [
+      "起点",
+      "飞卢",
+      "七猫",
+      "番茄"
+    ],
     "current_sample_semantic_claim_policy": "STRUCTURAL_METADATA_ONLY_DO_NOT_CLAIM_FULL_TEXT_OR_SEMANTIC_TEARDOWN",
     "scoped_execution_gates": {
       "male-harem-e2e-001": {

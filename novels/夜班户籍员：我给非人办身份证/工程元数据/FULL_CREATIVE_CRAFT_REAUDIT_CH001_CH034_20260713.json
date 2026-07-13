@@ -20,9 +20,22 @@
   },
   "execution_strategy": {
     "whole_book_diagnostic_before_rewrite": true,
-    "batch_plan": ["CH001-CH005", "CH006-CH010", "CH011-CH015", "CH016-CH020", "CH021-CH025", "CH026-CH030", "CH031-CH034"],
+    "batch_plan": [
+      "CH001-CH005",
+      "CH006-CH010",
+      "CH011-CH015",
+      "CH016-CH020",
+      "CH021-CH025",
+      "CH026-CH030",
+      "CH031-CH034"
+    ],
     "rewrite_policy": "NO_FORCED_REWRITE; KEEP_CURRENT_PROSE_WHEN_NO_MATERIAL_FINDING",
-    "review_sequence": ["architecture", "character_relationship", "prose_emotion", "continuity"],
+    "review_sequence": [
+      "architecture",
+      "character_relationship",
+      "prose_emotion",
+      "continuity"
+    ],
     "evidence_policy": "EXACT_CURRENT_BLOB_REQUIRED_FOR_EACH_FORMAL_REVIEW",
     "periodic_audits": "FIVE_CHAPTER; TEN_CHAPTER; ARC_END; FINAL_CH001_CH034",
     "new_chapter_policy": "PAUSE_CH035_UNTIL_REAUDIT_TERMINAL_STATE",
@@ -34,10 +47,15 @@
     "resume_entrypoint": "CURRENT.json"
   },
   "progress": {
-    "whole_book_diagnostic": "IN_PROGRESS",
-    "completed_batches": [],
-    "active_batch": "CH001-CH005",
-    "next_action": "COMPLETE_WHOLE_BOOK_DIAGNOSTIC_AND_CH001_CH005_FORMAL_REVIEW"
+    "whole_book_diagnostic": "MACRO_COMPLETE_BATCH_READING_CONTINUES",
+    "completed_batches": [
+      "CH001-CH005"
+    ],
+    "active_batch": "CH006-CH010",
+    "reaudited_until": 5,
+    "latest_window_audit_ref": "audits/CREATIVE_CRAFT_WINDOW_CH001_CH005_20260713.json",
+    "latest_validation_ref": "检查点/CREATIVE_CRAFT_RANGE_VALIDATION_CH001_CH005_20260713.json",
+    "next_action": "FORMAL_REVIEW_CH006_CH010_AND_COMPLETE_TEN_CHAPTER_AUDIT"
   },
   "created_at": "2026-07-13"
 }
