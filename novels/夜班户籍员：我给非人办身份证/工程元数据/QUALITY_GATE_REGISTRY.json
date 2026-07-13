@@ -1,26 +1,26 @@
 {
-  "schema_version": "1.7",
-  "registry_id": "YB-HJ-QUALITY-GATE-REGISTRY-20260713-V8",
+  "schema_version": "1.8",
+  "registry_id": "YB-HJ-QUALITY-GATE-REGISTRY-20260713-V9",
   "project": "夜班户籍员：我给非人办身份证",
   "branch": "main",
   "quality_model_ref": "web_workflow_discovery/candidate-runtime/QUALITY_PROMOTION_MODEL_CANDIDATE_V1.json",
   "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260713_V5",
   "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-  "registry_status": "CANONICAL_CH001_CH021_READY",
+  "registry_status": "CANONICAL_CH001_CH022_READY",
   "production_ready": true,
   "opening_blob_set_id": "2a1747beff1fa20155366f6e9235476545f0d9b502d4f697b4b6a115e681676a",
   "opening_holistic_ready_receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH003_R5_20260711.json",
   "opening_manual_review_receipt_ref": "检查点/MANUAL_REVIEW_APPROVAL_CH001_CH003_20260711.json",
   "opening_manual_review_result": "APPROVED",
-  "current_window_blob_set_id": "dc34d20db2523fd84ee2e83b8d1530b16cce3c699b976412be1e4c3f122299fd",
-  "current_window_holistic_ready_receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH021_R2_WEB_CI_20260713.json",
+  "current_window_blob_set_id": "b881c106fdc78e4410fc540c10fc770845f4e8ebeca4c91448de2bf986a958d1",
+  "current_window_holistic_ready_receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH022_R1_WEB_CI_20260713.json",
   "current_window_holistic_ready_result": "PASS",
   "local_10_chapter_audit_ref": "检查点/LOCAL_10_CHAPTER_AUDIT_CH011_CH020_WEB_20260713.json",
   "local_10_chapter_audit_result": "PASS",
   "p0_mode": "ABSOLUTE_HARD_GATE",
   "project_reference_band": "DEFERRED_HETEROGENEOUS_SCENE_TEXTURE",
   "open_project_blocking_incidents": [],
-  "route_gate": "CH022_PRODUCTION_ALLOWED_AFTER_CH021_COMMIT",
+  "route_gate": "CH023_PRODUCTION_ALLOWED_AFTER_ARC002_CLOSE",
   "branch_contained_or_resolved_incidents": [
     "audits/CHAPTER_LENGTH_GATE_INCIDENT_CH001_CH003_20260711.md -> REMEDIATED_FOR_CURRENT_BLOBS",
     "audits/P0_DIALOGUE_VISUAL_GATE_INCIDENT_CH001_CH003_20260711.md -> REMEDIATED_FOR_CURRENT_BLOBS",
@@ -1061,11 +1061,59 @@
       },
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260713_V5",
       "effective_ruleset_manifest_sha": "ba80c79746a820f314477d9739867cde1dab2bac"
+    },
+    "CH022": {
+      "current_formal_path": "正文/第022章_她只接三趟车，系统却先查了她家.md",
+      "current_blob_sha": "fca428bccc37a8ae7342d4155d53d72339783f32",
+      "current_checkpoint_id": "CP_CH022_R1_WEB_20260713",
+      "current_ledger_ref": "章节事实账本/CH022.json",
+      "current_commit_id": "COMMIT_CH022_R1",
+      "current_transaction_state": "COMMITTED",
+      "state_snapshot_ref": "状态快照/STATE_SNAPSHOT_CH022_R1_WEB_20260713.json",
+      "contract_ref": "章节合同/CONTRACT_CH022.md",
+      "quality_state": "READY",
+      "blocking_codes": [],
+      "length_gate": {
+        "manifest_ref": "audits/CHAPTER_STRONG_QA_CH022_R1_20260713.json",
+        "result": "PASS",
+        "body_non_whitespace_chars": 3222,
+        "blob_sha": "fca428bccc37a8ae7342d4155d53d72339783f32"
+      },
+      "p0_numeric_gate": {
+        "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH022_R1_WEB_CI_20260713.json",
+        "result": "PASS",
+        "absolute_failures": [],
+        "reference_band_review_hits": [],
+        "blob_sha": "fca428bccc37a8ae7342d4155d53d72339783f32"
+      },
+      "p0_semantic_gate": {
+        "review_ref": "audits/CHAPTER_STRONG_QA_CH022_R1_20260713.json",
+        "result": "PASS",
+        "blob_sha": "fca428bccc37a8ae7342d4155d53d72339783f32"
+      },
+      "surface_gate": {
+        "manifest_ref": "audits/CHAPTER_STRONG_QA_CH022_R1_20260713.json",
+        "result": "PASS",
+        "blob_sha": "fca428bccc37a8ae7342d4155d53d72339783f32"
+      },
+      "strong_qa": {
+        "qa_ref": "audits/CHAPTER_STRONG_QA_CH022_R1_20260713.json",
+        "result": "PASS",
+        "evidence_complete": true,
+        "blob_sha": "fca428bccc37a8ae7342d4155d53d72339783f32"
+      },
+      "ready_validator": {
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH022_R1_WEB_CI_20260713.json",
+        "result": "PASS",
+        "blob_sha": "fca428bccc37a8ae7342d4155d53d72339783f32"
+      },
+      "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260713_V5",
+      "effective_ruleset_manifest_sha": "ba80c79746a820f314477d9739867cde1dab2bac"
     }
   },
   "quality_history_policy": "Historical transaction states are preserved. Current exact-blob quality is independently revalidated. Superseded CH003 R3 may not resume or apply state. CH004-CH010 are bound to current formal blob set dc3b866c... and invalidate on body blob drift.",
-  "next_required_action": "BUILD_CH022_CONTRACT_AND_WRITE_CH022",
+  "next_required_action": "BUILD_CH023_CONTRACT_AND_WRITE_CH023",
   "effective_ruleset_manifest_sha": "ba80c79746a820f314477d9739867cde1dab2bac",
   "canonical_runtime": "scripts/novel_quality_runtime",
-  "canonical_formal_until": 21
+  "canonical_formal_until": 22
 }

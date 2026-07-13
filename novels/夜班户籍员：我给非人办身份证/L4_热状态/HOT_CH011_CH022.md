@@ -5,8 +5,8 @@ project：夜班户籍员：我给非人办身份证
 branch：web-newbook-female-20260710
 entry_snapshot_ref：状态快照/STATE_SNAPSHOT_CH010_R1_20260711.json
 current_arc_ref：L3_ARC状态/ARC002.md
-current_contract_ref：PENDING_CONTRACT_CH022
-status：ACTIVE
+current_contract_ref：CONTRACT_CH022
+status：CLOSED_CH022
 
 ## 入口时间与地点
 
@@ -84,3 +84,13 @@ WRITE_CH011_RECOVERY_INCITING_FROM_CONTRACT_CH011
 - 07：旧路线见证来源高关联；不等于本夜唤醒请求或执行账户。
 - 临时异常受理资格：预申请已保存，待责任边界审核。
 - next_action：BUILD_CH022_CONTRACT_AND_WRITE_CH022。
+
+## CH022运行增量
+- formal_until：22。
+- story_time：2026-10-21 10:13之后。
+- ARC002：CLOSED。
+- 身份复制指控：本案已排除，改列旧路线索引远程重放造成的结算污染。
+- TAI-LJ-2026-1021：单案临时异常受理资格已生效；不继承历史行为责任，不自动推送同源对象。
+- 林照夜交通担保镜像限制仍在；祁妄无新交通权限。
+- 同住标签触发利益关联复核，后续涉及祁妄必须增加独立责任签字。
+- next_action：BUILD_CH023_CONTRACT_AND_WRITE_CH023。
