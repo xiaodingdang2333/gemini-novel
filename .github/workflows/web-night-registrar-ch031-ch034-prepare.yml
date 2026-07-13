@@ -1,0 +1,42 @@
+name: Web Night Registrar CH031 CH034 Prepare
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - web-workflow-triggers/night-registrar-ch031-ch034-prepare.json
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare CH031 CH034 quality inputs
+        run: python3 scripts/web_prepare_night_registrar_ch031_ch034.py
+      - name: Commit prepared inputs
+        run: |
+          git config user.name 'web-quality-bot'
+          git config user.email 'web-quality-bot@users.noreply.github.com'
+          git add \
+            'novels/夜班户籍员：我给非人办身份证/草稿/CH031-R1.md' \
+            'novels/夜班户籍员：我给非人办身份证/草稿/CH032-R1.md' \
+            'novels/夜班户籍员：我给非人办身份证/草稿/CH033-R1.md' \
+            'novels/夜班户籍员：我给非人办身份证/草稿/CH034-R1.md' \
+            'novels/夜班户籍员：我给非人办身份证/audits/CHAPTER_STRONG_QA_CH031_PROVISIONAL_20260713.json' \
+            'novels/夜班户籍员：我给非人办身份证/audits/CHAPTER_STRONG_QA_CH032_PROVISIONAL_20260713.json' \
+            'novels/夜班户籍员：我给非人办身份证/audits/CHAPTER_STRONG_QA_CH033_PROVISIONAL_20260713.json' \
+            'novels/夜班户籍员：我给非人办身份证/audits/CHAPTER_STRONG_QA_CH034_PROVISIONAL_20260713.json' \
+            'novels/夜班户籍员：我给非人办身份证/提交事务/COMMIT_CH031_R1.json' \
+            'novels/夜班户籍员：我给非人办身份证/提交事务/COMMIT_CH032_R1.json' \
+            'novels/夜班户籍员：我给非人办身份证/提交事务/COMMIT_CH033_R1.json' \
+            'novels/夜班户籍员：我给非人办身份证/提交事务/COMMIT_CH034_R1.json'
+          git commit -m 'night registrar: prepare CH031-CH034 quality inputs [skip ci]'
+          git push origin HEAD:main
