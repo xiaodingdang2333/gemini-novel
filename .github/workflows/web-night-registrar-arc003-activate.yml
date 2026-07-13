@@ -1,0 +1,34 @@
+name: Web Night Registrar ARC003 Activate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - web-workflow-triggers/night-registrar-arc003-activate.json
+
+permissions:
+  contents: write
+
+jobs:
+  activate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Activate ARC003
+        run: python3 scripts/web_activate_night_registrar_arc003.py
+      - name: Commit ARC003 activation
+        run: |
+          git config user.name 'web-quality-bot'
+          git config user.email 'web-quality-bot@users.noreply.github.com'
+          git add \
+            CURRENT.json \
+            'novels/夜班户籍员：我给非人办身份证/00_作品总控.md' \
+            'novels/夜班户籍员：我给非人办身份证/工程元数据/QUALITY_GATE_REGISTRY.json' \
+            'novels/夜班户籍员：我给非人办身份证/检查点/ARC003_PREWRITE_READY_20260713.json'
+          git commit -m 'night registrar: activate ARC003 [skip ci]'
+          git push origin HEAD:main
