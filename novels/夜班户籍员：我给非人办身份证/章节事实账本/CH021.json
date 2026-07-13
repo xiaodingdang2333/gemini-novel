@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0",
+  "ledger_id": "CHLEDGER-CH021",
+  "chapter": "CH021",
+  "formal_version": "CH021-R1",
+  "formal_path": "formal/CH021_签名是他的，唤醒它的人不是.md",
+  "source_formal_path": "正文/第021章_签名是他的，唤醒它的人不是.md",
+  "formal_git_blob_sha": "817153069fc827c8cdcbeaaea5e33edbf8f2078b",
+  "formal_utf8_sha256": "387c3f7db5347cf6fa8bb41f8e201932c655b86d6900d96d728effca58bd76cd",
+  "checkpoint_id": "CP_CH021_R1_WEB_20260713",
+  "qa_result": "PASS",
+  "title": "第21章 签名是他的，唤醒它的人不是",
+  "chapter_function": "PAYOFF+CLIMAX",
+  "commit_id": "COMMIT_CH021_R1",
+  "timeline_delta": {
+    "start": "2026-10-21 00:48",
+    "current_end": "2026-10-21 01:34之后",
+    "events": [
+      "源端审计将任务来源、唤醒请求和执行账户分开固定",
+      "确认2019旧路线索引由市级交通结算兼容程序远程重放",
+      "保存临时异常受理资格预申请TAI-LJ-2026-1021"
+    ]
+  },
+  "facts": {
+    "confirmed": [
+      {
+        "fact_id": "FACT-CH021-001",
+        "proposition": "父任务来源包为L7-ROUTE-WITNESS/2019-09-17，来源签名AUD-LJ-07，作用域M04—M11未闭合维护路线。",
+        "evidence": "蓝色源端页面与校验值。"
+      },
+      {
+        "fact_id": "FACT-CH021-002",
+        "proposition": "AUD-LJ-07是祁妄的旧来源签名，并随最后有效见证迁入城市结算兼容层。",
+        "evidence": "祁妄限定确认及CH015既有来源签名事实。"
+      },
+      {
+        "fact_id": "FACT-CH021-003",
+        "proposition": "本夜唤醒请求由HIST-WITNESS-RETRY/UNRESOLVED队列生成，当前个人凭据与人工工单均为空。",
+        "evidence": "灰色唤醒请求页面。"
+      },
+      {
+        "fact_id": "FACT-CH021-004",
+        "proposition": "三次请求在到达M04旧桥前已带分配槽位，M04只返回片段，不决定分配。",
+        "evidence": "RW-04零写入监听与请求链。"
+      },
+      {
+        "fact_id": "FACT-CH021-005",
+        "proposition": "2019旧路线索引正在被市级交通结算兼容程序远程重放。",
+        "evidence": "请求生成位置、执行账户和三槽位链闭合。"
+      },
+      {
+        "fact_id": "FACT-CH021-006",
+        "proposition": "执行账户compat-settle/route-witness-readonly是只读服务账户，不能修改闸机、控制列车或代替人员签字。",
+        "evidence": "白色执行账户权限页。"
+      },
+      {
+        "fact_id": "FACT-CH021-007",
+        "proposition": "M04—M11路线退役已确认，但旧来源责任闭合回执缺失，默认动作是保持可重试。",
+        "evidence": "责任闭合回执索引。"
+      },
+      {
+        "fact_id": "FACT-CH021-008",
+        "proposition": "临时异常受理资格预申请TAI-LJ-2026-1021只保存本案最小事实集，状态为待责任边界审核。",
+        "evidence": "预申请页面。"
+      }
+    ],
+    "suspected": [
+      {
+        "actor": "ACTOR001",
+        "proposition": "兼容层错误保留规则可能被自然触发、被其他请求借用或被人利用；当前证据不能区分。",
+        "confidence": "MEDIUM",
+        "evidence": "源端记录不含当前人工操作者或意图。"
+      },
+      {
+        "actor": "ACTOR002",
+        "proposition": "祁妄与旧路线见证来源高度关联，但其完整职级和历史冻结责任仍未知。",
+        "confidence": "HIGH",
+        "evidence": "07签名与作用域成立，超出范围资料未开放。"
+      }
+    ],
+    "disproved": [
+      {
+        "proposition": "07来源签名等同本夜唤醒者。",
+        "evidence": "唤醒由无个人凭据的未闭合重试队列生成。"
+      },
+      {
+        "proposition": "M04本地设备主动选择三趟车和片段。",
+        "evidence": "分配槽位在请求到达旧桥前已经生成。"
+      },
+      {
+        "proposition": "林照夜已取得临时异常受理资格。",
+        "evidence": "当前仅保存预申请，状态待审核。"
+      }
+    ]
+  },
+  "state_delta": {
+    "traffic_arc_state": {
+      "OLD_ROUTE_INDEX_REPLAY": "CONFIRMED_REMOTE_COMPATIBILITY_REPLAY",
+      "ACTOR002_07_LINK": "HIGH_ASSOCIATION_WITH_OLD_ROUTE_WITNESS_SOURCE",
+      "CURRENT_WAKE_REQUEST": "HIST-WITNESS-RETRY/UNRESOLVED",
+      "CURRENT_PERSONAL_CREDENTIAL": "NONE",
+      "CURRENT_EXECUTION_ACCOUNT": "COMPAT_SETTLE_ROUTE_WITNESS_READONLY",
+      "CURRENT_OPERATOR_INTENT": "UNKNOWN",
+      "HISTORICAL_ROUTE_RETIREMENT": "CONFIRMED",
+      "OLD_SOURCE_RESPONSIBILITY_CLOSURE": "MISSING_RETRY_ENABLED"
+    },
+    "actors": {
+      "ACTOR001": {
+        "current_goal": "审核最小事实集临时异常受理边界",
+        "temporary_abnormal_intake": "PREAPPLICATION_SAVED_PENDING_BOUNDARY_REVIEW",
+        "preapplication_id": "TAI-LJ-2026-1021"
+      },
+      "ACTOR002": {
+        "traffic_permission": "NONE",
+        "old_source_link": "AUD-LJ-07_HIGH_ASSOCIATION",
+        "current_wake_operator": "NOT_PROVEN"
+      },
+      "ACTOR003": {
+        "evidence_role": "MUNICIPAL_REALITY_BOUNDARY_SUPPORT"
+      },
+      "ACTOR006": {
+        "fatigue_review": "OPEN"
+      }
+    },
+    "relationship_state": {
+      "ACTOR001-ACTOR002": {
+        "cooperation": "MUTUAL_FACTUAL_RESPONSIBILITY_STAGE_1",
+        "romance_trust_stage": "0/5"
+      }
+    },
+    "forward_controls": [
+      "NO_SOURCE_SIGNATURE_EQUALS_CURRENT_OPERATOR",
+      "NO_MALICIOUS_INTENT_CLAIM",
+      "NO_FULL_07_OR_FREEZE_CLAUSE_REVEAL",
+      "NO_47_OR_047_OVERCLAIM",
+      "NO_AUTO_INTAKE_QUALIFICATION",
+      "MINIMUM_FACT_SET_ONLY",
+      "NO_ROMANCE_SHORTCUT"
+    ]
+  },
+  "irreversible_events": [
+    "旧路线索引远程兼容重放得到正式证据确认",
+    "07与旧路线见证来源形成高关联但与本夜唤醒责任分离",
+    "临时异常受理资格预申请TAI-LJ-2026-1021保存"
+  ],
+  "state_apply_plan": [
+    {
+      "target": "状态快照/STATE_SNAPSHOT_CH021_R1_WEB_20260713.json",
+      "delta_ref": "#/state_delta"
+    },
+    {
+      "target": "L3_ARC状态/ARC002.md",
+      "delta_ref": "#/state_delta/traffic_arc_state"
+    },
+    {
+      "target": "L4_热状态/HOT_CH011_CH022.md",
+      "delta_ref": "#/state_delta"
+    },
+    {
+      "target": "00_作品总控.md",
+      "delta_ref": "#/timeline_delta"
+    },
+    {
+      "target": "工程元数据/QUALITY_GATE_REGISTRY.json",
+      "delta_ref": "#/quality_binding"
+    }
+  ],
+  "quality_binding": {
+    "p0_manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH021_R2_WEB_CI_20260713.json",
+    "ready_manifest_ref": "检查点/HOLISTIC_READY_PROMOTION_CH021_R2_WEB_CI_20260713.json",
+    "strong_qa_ref": "audits/CHAPTER_STRONG_QA_CH021_R1_20260713.json"
+  },
+  "created_at": "2026-07-13"
+}

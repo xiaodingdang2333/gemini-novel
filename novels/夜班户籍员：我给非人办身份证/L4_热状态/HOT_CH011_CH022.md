@@ -5,7 +5,7 @@ project：夜班户籍员：我给非人办身份证
 branch：web-newbook-female-20260710
 entry_snapshot_ref：状态快照/STATE_SNAPSHOT_CH010_R1_20260711.json
 current_arc_ref：L3_ARC状态/ARC002.md
-current_contract_ref：章节合同/CONTRACT_CH011.md
+current_contract_ref：PENDING_CONTRACT_CH022
 status：ACTIVE
 
 ## 入口时间与地点
@@ -75,3 +75,12 @@ status：ACTIVE
 ## 当前下一动作
 
 WRITE_CH011_RECOVERY_INCITING_FROM_CONTRACT_CH011
+
+## CH021运行增量
+
+- formal_until：21。
+- story_time：2026-10-21 01:34之后。
+- OLD_ROUTE_INDEX_REPLAY：CONFIRMED_REMOTE_COMPATIBILITY_REPLAY。
+- 07：旧路线见证来源高关联；不等于本夜唤醒请求或执行账户。
+- 临时异常受理资格：预申请已保存，待责任边界审核。
+- next_action：BUILD_CH022_CONTRACT_AND_WRITE_CH022。
