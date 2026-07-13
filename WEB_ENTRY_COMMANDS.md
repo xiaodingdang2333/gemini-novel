@@ -1,6 +1,9 @@
 # 网页 ChatGPT 小说生产短命令
 
-网页版 ChatGPT 必须先读取最新 `CURRENT.json`，再按以下短命令执行；不得要求用户复述2.2-LTS、Git队列、QA或上传细节。
+网页版 ChatGPT 必须先读取最新 `CURRENT.json`、当前项目/任务 handoff，以及
+`workflow/creative-craft/CREATIVE_CRAFT_EXECUTION_POLICY.md`，再按以下短命令执行；不得要求用户复述2.2-LTS、Git队列、QA或上传细节。
+
+每本新书在写第 1 章前必须建立 `工程元数据/CREATIVE_CRAFT_PROFILE.json` 和审计登记表；续写、修订或上传旧书时，若该档案缺失，先做项目级迁移再继续。正文 READY 与服务器草稿上传都会独立复验该档案及 exact-blob 审稿回执，不能以聊天中的“已审稿”替代。
 
 ## 新开小说
 

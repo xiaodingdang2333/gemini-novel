@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from common import git_blob_sha, load_project_layout, read_json, repo_root_from_script, write_json
+from creative_craft import profile_context
 
 REQUIRED_CONTRACT_FIELDS = {
     "prose_authenticity_priority", "scene_anchor", "environment_or_background_function",
@@ -78,6 +79,22 @@ def main() -> None:
         layout = {}
         add("PROJECT_LAYOUT_MANIFEST_PASS", False, str(exc))
 
+    if layout:
+        creative_profile = profile_context(project, root, layout)
+        add(
+            "CREATIVE_CRAFT_PROFILE_VALID",
+            creative_profile.get("result") == "PASS",
+            {
+                "profile_ref": creative_profile.get("path"),
+                "profile_id": (creative_profile.get("profile") or {}).get("profile_id"),
+                "profile_blob_sha": creative_profile.get("profile_blob_sha"),
+                "blockers": creative_profile.get("blockers", []),
+            },
+        )
+    else:
+        creative_profile = {"result": "FAIL", "blockers": ["PROJECT_LAYOUT_MANIFEST_PASS"]}
+        add("CREATIVE_CRAFT_PROFILE_VALID", False, creative_profile)
+
     slice_path = project / "市场引用" / "PROJECT_MARKET_SLICE.json"
     market_slice = read_json(slice_path) if slice_path.exists() else {}
     add("PROJECT_MARKET_SLICE_EXISTS", bool(market_slice), str(slice_path))
@@ -130,6 +147,11 @@ def main() -> None:
         "project": project.name,
         "project_dir": args.project_dir,
         "input_router_blob_sha": git_blob_sha(router_path, root) if router_path.exists() else None,
+        "creative_craft_profile": {
+            "result": creative_profile.get("result"),
+            "profile_ref": creative_profile.get("path"),
+            "profile_blob_sha": creative_profile.get("profile_blob_sha"),
+        },
         "checks": checks,
         "production_blocking_codes": production_blockers,
         "publication_blocking_codes": publication_blockers,

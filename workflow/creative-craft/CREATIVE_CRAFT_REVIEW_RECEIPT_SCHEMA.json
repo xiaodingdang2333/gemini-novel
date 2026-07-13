@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "creative-craft-review-receipt-v1",
+  "title": "Creative Craft Chapter Review Receipt V1",
+  "type": "object",
+  "required": [
+    "gate",
+    "chapter",
+    "formal_blob_sha",
+    "profile_id",
+    "profile_blob_sha",
+    "contract_ref",
+    "result",
+    "evidence_complete",
+    "review_sequence",
+    "findings",
+    "degradation_report_ref"
+  ],
+  "properties": {
+    "gate": {"const": "CREATIVE_CRAFT_CHAPTER_REVIEW_V1"},
+    "chapter": {"type": "string", "pattern": "^CH[0-9]{3,}$"},
+    "formal_blob_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "profile_id": {"type": "string", "minLength": 8},
+    "profile_blob_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "contract_ref": {"type": "string", "minLength": 1},
+    "result": {"enum": ["PASS", "NEEDS_REVISION", "FAIL"]},
+    "evidence_complete": {"type": "boolean"},
+    "review_sequence": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {"type": "object", "required": ["lens", "result", "evidence"]}
+    },
+    "findings": {"type": "array"},
+    "degradation_report_ref": {"type": "string", "minLength": 1}
+  }
+}

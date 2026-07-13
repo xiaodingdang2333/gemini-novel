@@ -51,6 +51,7 @@ The server continuously listens for upload-ready repository state. It may upload
 - exact approved chapter range;
 - exact current Git blob set;
 - READY evidence for that range;
+- a passing project `CREATIVE_CRAFT_PROFILE` and exact-blob sequential Creative Craft review receipt for every chapter to which that profile applies;
 - correct Fanqie account, author identity and book ID;
 - required upload authorization/approval receipt.
 
@@ -66,7 +67,7 @@ A server-origin session does not require this queue for its normal end-to-end wo
 
 ## Quality evidence
 
-A prose-only or model-written PASS is not machine evidence. The active execution owner—web or server—must actually run the canonical scripts and bind P0/READY evidence to the exact current Git blob. Body edits invalidate prior body-bound evidence.
+A prose-only or model-written PASS is not machine evidence. The active execution owner—web or server—must actually run the canonical scripts and bind P0/READY and Creative Craft evidence to the exact current Git blob. Body edits invalidate prior body-bound evidence.
 
 ## Polling
 

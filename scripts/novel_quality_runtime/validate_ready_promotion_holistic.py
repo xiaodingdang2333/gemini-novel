@@ -7,6 +7,7 @@ import argparse
 from typing import Any
 
 from common import blob_set_id, git_blob_sha, load_project_layout, read_json, repo_root_from_script, resolve_chapter_file, write_json
+from creative_craft import validate_range
 
 BODY_GATES = ["length_gate", "p0_numeric_gate", "p0_semantic_gate", "surface_gate", "strong_qa"]
 
@@ -85,6 +86,10 @@ def main() -> None:
     if open_incidents:
         blockers.append("OPEN_PROJECT_BLOCKING_INCIDENTS")
 
+    creative_craft = validate_range(project, root, args.from_chapter, args.to_chapter)
+    creative_rows = {row["chapter"]: row for row in creative_craft.get("chapters", [])}
+    blockers.extend(creative_craft.get("blocking_reasons", []))
+
     for n in range(args.from_chapter, args.to_chapter + 1):
         chapter = f"CH{n:03d}"
         path = resolve_chapter_file(project, layout, n)
@@ -110,7 +115,13 @@ def main() -> None:
                     row_blockers.append("LOCAL_WINDOW_AUDIT_NOT_PASS")
             if entry.get("blocking_codes"):
                 row_blockers.append("CHAPTER_BLOCKING_CODES_PRESENT")
-        rows.append({"chapter": chapter, "path": str(path.relative_to(root)), "blob_sha": blob_sha, "blocking_reasons": row_blockers})
+        rows.append({
+            "chapter": chapter,
+            "path": str(path.relative_to(root)),
+            "blob_sha": blob_sha,
+            "blocking_reasons": row_blockers,
+            "creative_craft": creative_rows.get(chapter),
+        })
         blockers.extend(f"{chapter}:{reason}" for reason in row_blockers)
 
     result = "PASS" if not blockers else "FAIL"
@@ -125,6 +136,13 @@ def main() -> None:
         "production_preflight_ref": str(preflight_path.relative_to(root)),
         "production_preflight_result_seen": preflight.get("production_preflight_result", preflight.get("preflight_result")),
         "publication_preflight_result_ignored_for_prose_promotion": preflight.get("publication_preflight_result"),
+        "creative_craft": {
+            "result": creative_craft.get("result"),
+            "profile_ref": creative_craft.get("profile_ref"),
+            "profile_id": creative_craft.get("profile_id"),
+            "profile_blob_sha": creative_craft.get("profile_blob_sha"),
+            "blocking_reasons": creative_craft.get("blocking_reasons", []),
+        },
         "current_blob_set_id": blob_set_id(rows),
         "chapters": rows,
         "blocking_reasons": blockers,

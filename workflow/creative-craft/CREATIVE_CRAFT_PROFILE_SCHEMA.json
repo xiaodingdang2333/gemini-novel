@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "creative-craft-profile-v1",
+  "title": "Creative Craft Profile V1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "profile_id",
+    "status",
+    "applies_from_chapter",
+    "migration",
+    "source_policy",
+    "reader_promise",
+    "genre_delivery_card",
+    "character_voice_card",
+    "review_policy",
+    "audit_cadence",
+    "contract_requirements"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "profile_id": {"type": "string", "minLength": 8},
+    "status": {"enum": ["ACTIVE"]},
+    "applies_from_chapter": {"type": "integer", "minimum": 1},
+    "migration": {
+      "type": "object",
+      "required": ["mode", "baseline_policy"],
+      "properties": {
+        "mode": {"enum": ["NEW_BOOK", "CONTINUATION", "LEGACY_ON_NEXT_TOUCH"]},
+        "baseline_policy": {"enum": ["NOT_APPLICABLE", "DIAGNOSTIC_ONLY", "REVIEW_BEFORE_PROMOTION"]}
+      }
+    },
+    "source_policy": {
+      "type": "object",
+      "required": ["method", "no_source_text_reuse"],
+      "properties": {
+        "method": {"const": "INDEPENDENT_FUNCTIONAL_SYNTHESIS"},
+        "no_source_text_reuse": {"const": true}
+      }
+    },
+    "reader_promise": {
+      "type": "object",
+      "required": ["genre_promise", "emotional_core", "reader_delivery", "relationship_engine"]
+    },
+    "genre_delivery_card": {
+      "type": "object",
+      "required": ["reader_expectations", "story_specific_expression", "prohibited_drift"]
+    },
+    "character_voice_card": {
+      "type": "object",
+      "required": ["narrative_distance", "protagonist_agency", "relationship_boundary"]
+    },
+    "review_policy": {
+      "type": "object",
+      "required": [
+        "sequential_lenses",
+        "hard_failures_block",
+        "high_risk_requires_revision",
+        "medium_low_record_and_window_audit",
+        "max_revision_rounds"
+      ]
+    },
+    "audit_cadence": {
+      "type": "object",
+      "required": ["five_chapter_interval", "ten_chapter_interval", "arc_end_review"]
+    },
+    "contract_requirements": {
+      "type": "array",
+      "minItems": 7,
+      "items": {"type": "string", "minLength": 3}
+    }
+  }
+}
