@@ -1,12 +1,24 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "profile_id": "YB_HJ_CREATIVE_CRAFT_V1_20260713",
-  "profile_blob_sha": "f3c56f804d255960417f90c87e360d84cd050b65",
+  "profile_blob_sha": "3265855a66c89adb4ffa3c063886dc7771218c9c",
+  "status": "FULL_REAUDIT_IN_PROGRESS",
+  "task_ref": "工程元数据/FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH034_20260713.json",
+  "working_branch": "chatgpt/full-creative-craft-reaudit-night-registrar-20260713",
   "audits": [],
   "baseline": {
     "scope": "CH001-CH034",
-    "policy": "DIAGNOSTIC_ONLY",
-    "result": "NOT_RATED",
-    "reason": "The profile activates at CH035. Historical chapters retain their existing canonical quality evidence and are not retrospectively claimed as Creative Craft passes."
+    "previous_policy": "DIAGNOSTIC_ONLY",
+    "policy": "FORMAL_REVIEW_AND_REPAIR",
+    "result": "IN_PROGRESS",
+    "source_ref": "audits/CREATIVE_CRAFT_BASELINE_CH001_CH034_20260713.json",
+    "reason": "The user explicitly requested retrospective Creative Craft review and repair for every completed chapter. Historical canonical evidence remains the pre-review baseline, not the final Creative Craft result."
+  },
+  "progress": {
+    "whole_book_diagnostic": "IN_PROGRESS",
+    "completed_batches": [],
+    "active_batch": "CH001-CH005",
+    "reaudited_until": 0,
+    "next_required_audit": "CREATIVE_CRAFT_WINDOW_CH001_CH005"
   }
 }
