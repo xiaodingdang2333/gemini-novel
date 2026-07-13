@@ -96,13 +96,49 @@
         "RANDOM_CIVILIAN_EMERGENCY_PERMISSION_DEMO_PATTERN",
         "SHORT_PARAGRAPH_RHYTHM_REVIEW"
       ]
+    },
+    {
+      "type": "FIVE_CHAPTER",
+      "from_chapter": 11,
+      "to_chapter": 15,
+      "review_ref": "audits/CREATIVE_CRAFT_WINDOW_CH011_CH015_20260713.json",
+      "result": "PASS",
+      "chapter_blob_set": [
+        {
+          "chapter": "CH011",
+          "blob_sha": "807973c338469c5d180ec325a750632ebc15f8f9"
+        },
+        {
+          "chapter": "CH012",
+          "blob_sha": "0267b5f4c75b8be92f0db2e3324719501ccf6fc6"
+        },
+        {
+          "chapter": "CH013",
+          "blob_sha": "9e91c1bfa3a03ce6ac395222536ee59da0b387a5"
+        },
+        {
+          "chapter": "CH014",
+          "blob_sha": "b3b99e6cca0af45c935f9f734b774a74413b0ddb"
+        },
+        {
+          "chapter": "CH015",
+          "blob_sha": "abd8ef364a5cad5a2666c4089323113b436b3fa0"
+        }
+      ],
+      "medium_low_risks_reviewed": [
+        "ALTERNATING_DIALOGUE_RUN_REVIEW",
+        "CASE_WITHIN_CASE_SCOPE_RISK",
+        "NEGATIVE_ASSERTION_REFRAIN_DENSITY",
+        "PROCEDURAL_RHYTHM_REPETITION_REVIEW",
+        "SHORT_PARAGRAPH_RHYTHM_REVIEW"
+      ]
     }
   ],
   "baseline": {
     "scope": "CH001-CH034",
     "previous_policy": "DIAGNOSTIC_ONLY",
     "policy": "FORMAL_REVIEW_AND_REPAIR",
-    "result": "IN_PROGRESS_CH001_CH010_PASS",
+    "result": "IN_PROGRESS_CH001_CH015_PASS",
     "source_ref": "audits/CREATIVE_CRAFT_BASELINE_CH001_CH034_20260713.json",
     "reason": "The user explicitly requested retrospective Creative Craft review and repair for every completed chapter. Historical canonical evidence remains the pre-review baseline, not the final Creative Craft result."
   },
@@ -110,10 +146,11 @@
     "whole_book_diagnostic": "MACRO_COMPLETE_BATCH_READING_CONTINUES",
     "completed_batches": [
       "CH001-CH005",
-      "CH006-CH010"
+      "CH006-CH010",
+      "CH011-CH015"
     ],
-    "active_batch": "CH011-CH015",
-    "reaudited_until": 10,
-    "next_required_audit": "CREATIVE_CRAFT_FIVE_CHAPTER_CH011_CH015"
+    "active_batch": "CH016-CH020",
+    "reaudited_until": 15,
+    "next_required_audit": "CREATIVE_CRAFT_TEN_CHAPTER_CH011_CH020"
   }
 }
