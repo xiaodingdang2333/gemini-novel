@@ -1,0 +1,104 @@
+name: Web Night Registrar CH031 CH034 Direct Repair
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - web-workflow-triggers/night-registrar-ch031-ch034-direct-repair.json
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Repair chapter bodies
+        run: python3 scripts/web_direct_repair_night_registrar_ch031_ch034.py
+      - name: Prepare adapter
+        run: |
+          python3 - <<'PY'
+          import json,re,shutil
+          from pathlib import Path
+          root=Path.cwd(); project=root/'novels/夜班户籍员：我给非人办身份证'
+          layout=json.loads((project/'工程元数据/PROJECT_LAYOUT.json').read_text(encoding='utf-8'))
+          formal=project/layout['formal_dir']; pats=[re.compile(x) for x in layout['chapter_filename_patterns']]
+          out=root/'.tmp/night-registrar-ch031-ch034-direct'; out.mkdir(parents=True,exist_ok=True)
+          mapping={}
+          for n in range(25,35):
+              hits=[]
+              for path in formal.glob('*.md'):
+                  if any((m:=p.match(path.name)) and int(m.group('num'))==n for p in pats): hits.append(path)
+              hits=sorted(set(hits))
+              if len(hits)!=1: raise SystemExit(f'CH{n:03d}: {hits}')
+              src=hits[0]; dst=out/f'CH{n:03d}_{src.name}.md'; shutil.copyfile(src,dst); mapping[f'CH{n:03d}']=str(src.relative_to(root))
+              if n>=31: shutil.copyfile(src, project/'草稿'/f'CH{n:03d}-R1.md')
+          (root/'.tmp/night-registrar-ch031-ch034-direct-map.json').write_text(json.dumps(mapping,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          PY
+      - name: Run exact blob gates
+        id: gates
+        shell: bash
+        run: |
+          set +e
+          PROJECT='novels/夜班户籍员：我给非人办身份证'
+          P0="$PROJECT/audits/P0_NUMERIC_MANIFEST_CH031_CH034_R2_WEB_CI_20260713.json"
+          READY="$PROJECT/检查点/HOLISTIC_READY_PROMOTION_CH031_CH034_R2_WEB_CI_20260713.json"
+          python3 scripts/p0_dialogue_visual_hard_gate_v2.py --formal-dir .tmp/night-registrar-ch031-ch034-direct --reference-from 25 --reference-to 30 --target-from 31 --target-to 34 --output-json "$P0"
+          P0_EXIT=$?
+          python3 scripts/validate_ready_promotion_v22.py --formal-dir .tmp/night-registrar-ch031-ch034-direct --p0-manifest "$P0" --from-chapter 31 --to-chapter 34 --output-json "$READY"
+          READY_EXIT=$?
+          echo "p0_exit=$P0_EXIT" >> "$GITHUB_OUTPUT"
+          echo "ready_exit=$READY_EXIT" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Bind and enforce contracts
+        env:
+          P0_EXIT: ${{ steps.gates.outputs.p0_exit }}
+          READY_EXIT: ${{ steps.gates.outputs.ready_exit }}
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path.cwd(); project=root/'novels/夜班户籍员：我给非人办身份证'
+          mapping=json.loads((root/'.tmp/night-registrar-ch031-ch034-direct-map.json').read_text(encoding='utf-8'))
+          p0p=project/'audits/P0_NUMERIC_MANIFEST_CH031_CH034_R2_WEB_CI_20260713.json'; readyp=project/'检查点/HOLISTIC_READY_PROMOTION_CH031_CH034_R2_WEB_CI_20260713.json'
+          p0=json.loads(p0p.read_text(encoding='utf-8')); ready=json.loads(readyp.read_text(encoding='utf-8'))
+          thresholds={'CH031':2800,'CH032':2800,'CH033':3200,'CH034':3200}; failures=[]
+          for row in p0.get('reference_metrics',[])+p0.get('chapters',[]):
+              ch=row.get('chapter')
+              if ch in mapping: row['adapter_path']=row.get('path'); row['path']=mapping[ch]
+              if ch in thresholds and int(row.get('total_body_chars',0))<thresholds[ch]: failures.append(f"{ch}:{row.get('total_body_chars')}<{thresholds[ch]}")
+          p0.update({'execution_origin':'web_chatgpt','execution_owner':'web_chatgpt','execution_environment':'github_actions_ephemeral_ci','source_commit_sha':os.environ['GITHUB_SHA'],'layout_adapter':'PROJECT_LAYOUT_CHINESE_FILENAME_TO_CHXXX_COPY_CONTENT_IDENTICAL','contract_threshold_failures':failures})
+          p0p.write_text(json.dumps(p0,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          for row in ready.get('current_blobs',[]):
+              ch=row.get('chapter')
+              if ch in mapping: row['adapter_path']=row.get('path'); row['path']=mapping[ch]
+          ready.update({'execution_origin':'web_chatgpt','execution_owner':'web_chatgpt','execution_environment':'github_actions_ephemeral_ci','source_commit_sha':os.environ['GITHUB_SHA'],'layout_adapter':'PROJECT_LAYOUT_CHINESE_FILENAME_TO_CHXXX_COPY_CONTENT_IDENTICAL','contract_threshold_failures':failures})
+          readyp.write_text(json.dumps(ready,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          status={'schema_version':'1.0','run_id':'WEB-NIGHT-REGISTRAR-CH031-CH034-DIRECT-R2-20260713','p0_result':p0.get('p0_manifest_result'),'ready_result':ready.get('promotion_result'),'contract_threshold_failures':failures,'chapters':{r['chapter']:{'blob_sha':r.get('blob_sha'),'total_body_chars':r.get('total_body_chars'),'dialogue_character_ratio':r.get('dialogue_character_ratio'),'absolute_failures':r.get('absolute_failures',[]),'reference_band_review_hits':r.get('reference_band_review_hits',[])} for r in p0.get('chapters',[])}}
+          (project/'audits/WEB_QUALITY_RUN_STATUS_CH031_CH034_R2_20260713.json').write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          if failures or p0.get('p0_manifest_result')!='PASS' or ready.get('promotion_result')!='PASS': raise SystemExit(status)
+          PY
+      - name: Commit repaired bodies and evidence
+        run: |
+          git config user.name 'web-quality-bot'
+          git config user.email 'web-quality-bot@users.noreply.github.com'
+          git add \
+            'novels/夜班户籍员：我给非人办身份证/正文/第031章_限制停下来的时候.md' \
+            'novels/夜班户籍员：我给非人办身份证/正文/第032章_谁都别替整家医院签字.md' \
+            'novels/夜班户籍员：我给非人办身份证/正文/第033章_先把失败写在成功前面.md' \
+            'novels/夜班户籍员：我给非人办身份证/正文/第034章_医院终于记住了三个人.md' \
+            'novels/夜班户籍员：我给非人办身份证/草稿/CH031-R1.md' \
+            'novels/夜班户籍员：我给非人办身份证/草稿/CH032-R1.md' \
+            'novels/夜班户籍员：我给非人办身份证/草稿/CH033-R1.md' \
+            'novels/夜班户籍员：我给非人办身份证/草稿/CH034-R1.md' \
+            'novels/夜班户籍员：我给非人办身份证/audits/P0_NUMERIC_MANIFEST_CH031_CH034_R2_WEB_CI_20260713.json' \
+            'novels/夜班户籍员：我给非人办身份证/检查点/HOLISTIC_READY_PROMOTION_CH031_CH034_R2_WEB_CI_20260713.json' \
+            'novels/夜班户籍员：我给非人办身份证/audits/WEB_QUALITY_RUN_STATUS_CH031_CH034_R2_20260713.json'
+          git commit -m 'quality: direct repair and validate CH031-CH034 [skip ci]'
+          git push origin HEAD:main
