@@ -4,7 +4,7 @@ hot_state_id：HOT_CH025_CH034
 project：夜班户籍员：我给非人办身份证  
 entry_snapshot_ref：状态快照/STATE_SNAPSHOT_CH024_R1_WEB_20260713.json  
 current_arc_ref：L3_ARC状态/ARC003.md  
-current_contract_ref：PENDING_CONTRACT_CH026
+current_contract_ref：PENDING_CONTRACT_CH027
 status：ACTIVE
 
 ## 入口时间与地点
@@ -80,3 +80,9 @@ BUILD_CH025_CONTRACT_AND_WRITE_CH025_INCITING_CASE
 - 三号床治疗事件连续性已闭合，另外两人仍待处理。
 - 七号床五张无名回执进入跨班次原始岗位核验。
 - next_action：BUILD_CH026_CONTRACT_AND_WRITE_CH026。
+
+## CH026运行增量
+- formal_until：26；story_time：2026-10-22 02:00前后。
+- 五次无名事件完成分级归属，不确定材料保持未合并。
+- 邵临隐私权与当前医疗必要信息义务进入正面冲突。
+- next_action：BUILD_CH027_CONTRACT_AND_WRITE_CH027。
