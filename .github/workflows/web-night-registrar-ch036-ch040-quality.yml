@@ -1,0 +1,106 @@
+name: Web Night Registrar CH036 CH040 Quality
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - web-workflow-triggers/night-registrar-ch036-ch040-quality.json
+
+permissions:
+  contents: write
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare current layout adapter
+        run: |
+          python3 - <<'PY'
+          import json,re,shutil
+          from pathlib import Path
+          root=Path.cwd();project=root/'novels/夜班户籍员：我给非人办身份证'
+          layout=json.loads((project/'工程元数据/PROJECT_LAYOUT.json').read_text(encoding='utf-8'))
+          formal=project/layout['formal_dir'];patterns=[re.compile(v) for v in layout['chapter_filename_patterns']]
+          output=root/'.tmp/night-registrar-ch036-ch040-current';output.mkdir(parents=True,exist_ok=True)
+          mapping={}
+          for number in range(31,41):
+              matches=[]
+              for path in formal.glob('*.md'):
+                  for pattern in patterns:
+                      match=pattern.match(path.name)
+                      if match and int(match.group('num'))==number:
+                          matches.append(path);break
+              matches=sorted(set(matches))
+              if len(matches)!=1:raise SystemExit(f'CH{number:03d}: expected one source file, got {[p.name for p in matches]}')
+              source=matches[0];target=output/f'CH{number:03d}_{source.name}.md';shutil.copyfile(source,target)
+              mapping[f'CH{number:03d}']=str(source.relative_to(root))
+          (root/'.tmp/night-registrar-ch036-ch040-path-map.json').write_text(json.dumps(mapping,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          PY
+      - name: Run exact-blob P0 and READY
+        run: |
+          set +e
+          PROJECT='novels/夜班户籍员：我给非人办身份证'
+          P0="$PROJECT/audits/P0_NUMERIC_MANIFEST_CH036_CH040_R1_WEB_CI_20260713.json"
+          READY="$PROJECT/检查点/HOLISTIC_READY_PROMOTION_CH036_CH040_R1_WEB_CI_20260713.json"
+          python3 scripts/p0_dialogue_visual_hard_gate_v2.py \
+            --formal-dir .tmp/night-registrar-ch036-ch040-current \
+            --reference-from 31 --reference-to 35 \
+            --target-from 36 --target-to 40 \
+            --output-json "$P0"
+          python3 scripts/validate_ready_promotion_v22.py \
+            --formal-dir .tmp/night-registrar-ch036-ch040-current \
+            --p0-manifest "$P0" \
+            --from-chapter 36 --to-chapter 40 \
+            --output-json "$READY"
+          exit 0
+      - name: Bind exact paths and record result
+        id: bind
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          root=Path.cwd();project=root/'novels/夜班户籍员：我给非人办身份证'
+          mapping=json.loads((root/'.tmp/night-registrar-ch036-ch040-path-map.json').read_text(encoding='utf-8'))
+          p0_path=project/'audits/P0_NUMERIC_MANIFEST_CH036_CH040_R1_WEB_CI_20260713.json'
+          ready_path=project/'检查点/HOLISTIC_READY_PROMOTION_CH036_CH040_R1_WEB_CI_20260713.json'
+          status_path=project/'audits/WEB_QUALITY_RUN_STATUS_CH036_CH040_R1_20260713.json'
+          p0=json.loads(p0_path.read_text(encoding='utf-8'));ready=json.loads(ready_path.read_text(encoding='utf-8'))
+          for row in p0.get('reference_metrics',[])+p0.get('chapters',[]):
+              chapter=row.get('chapter')
+              if chapter in mapping:row['adapter_path']=row.get('path');row['path']=mapping[chapter]
+          for row in ready.get('current_blobs',[]):
+              chapter=row.get('chapter')
+              if chapter in mapping:row['adapter_path']=row.get('path');row['path']=mapping[chapter]
+          targets={row.get('chapter'):row for row in p0.get('chapters',[])};failures=[]
+          for number in range(36,41):
+              chapter=f'CH{number:03d}';row=targets.get(chapter)
+              if row is None:failures.append(f'{chapter}_TARGET_ROW_MISSING')
+              elif int(row.get('total_body_chars',0))<3200:failures.append(f"{chapter}_LENGTH_{row.get('total_body_chars')}_LT_3200")
+          if p0.get('p0_manifest_result')!='PASS':failures.append('P0_NOT_PASS')
+          if ready.get('promotion_result')!='PASS':failures.append('READY_NOT_PASS')
+          metadata={'execution_origin':'web_chatgpt','execution_owner':'web_chatgpt','execution_environment':'github_actions_ephemeral_ci','source_commit_sha':os.environ['GITHUB_SHA'],'layout_adapter':'PROJECT_LAYOUT_CHINESE_FILENAME_TO_CHXXX_COPY_CONTENT_IDENTICAL','contract_threshold_failures':[x for x in failures if '_LENGTH_' in x]}
+          p0.update(metadata);ready.update(metadata)
+          p0_path.write_text(json.dumps(p0,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');ready_path.write_text(json.dumps(ready,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          status={'schema_version':'1.0','run_id':'WEB-NIGHT-REGISTRAR-CH036-CH040-QUALITY-R1-20260713','scope':{'from':'CH036','to':'CH040'},'source_commit_sha':os.environ['GITHUB_SHA'],'p0_result':p0.get('p0_manifest_result'),'ready_result':ready.get('promotion_result'),'chapters':{chapter:{'formal_blob_sha':row.get('blob_sha'),'total_body_chars':row.get('total_body_chars'),'total_paragraphs':row.get('total_paragraphs'),'dialogue_character_ratio':row.get('dialogue_character_ratio'),'short_paragraph_le40_ratio':row.get('short_paragraph_le40_ratio'),'absolute_failures':row.get('absolute_failures',[]),'reference_band_review_hits':row.get('reference_band_review_hits',[])} for chapter,row in targets.items()},'failure_reasons':failures,'result':'PASS' if not failures else 'FAIL'}
+          status_path.write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as handle:handle.write(f"passed={'true' if not failures else 'false'}\n")
+          PY
+      - name: Commit machine evidence
+        run: |
+          git config user.name 'web-quality-bot'
+          git config user.email 'web-quality-bot@users.noreply.github.com'
+          git add \
+            'novels/夜班户籍员：我给非人办身份证/audits/P0_NUMERIC_MANIFEST_CH036_CH040_R1_WEB_CI_20260713.json' \
+            'novels/夜班户籍员：我给非人办身份证/检查点/HOLISTIC_READY_PROMOTION_CH036_CH040_R1_WEB_CI_20260713.json' \
+            'novels/夜班户籍员：我给非人办身份证/audits/WEB_QUALITY_RUN_STATUS_CH036_CH040_R1_20260713.json'
+          git commit -m 'quality: validate night registrar CH036-CH040 exact blobs [skip ci]'
+          git push origin HEAD:main
+      - name: Enforce quality result
+        if: steps.bind.outputs.passed != 'true'
+        run: exit 1
