@@ -4,7 +4,7 @@ hot_state_id：HOT_CH035_CH046
 project：夜班户籍员：我给非人办身份证  
 entry_snapshot_ref：状态快照/STATE_SNAPSHOT_CH034_R1_WEB_20260713.json  
 current_arc_ref：L3_ARC状态/ARC004.md  
-current_contract_ref：PENDING_CONTRACT_CH035  
+current_contract_ref：PENDING_CONTRACT_CH036
 status：ACTIVE
 
 ## 入口时间与地点
@@ -65,3 +65,10 @@ status：ACTIVE
 ## 当前下一动作
 
 BUILD_CH035_CONTRACT_AND_WRITE_CH035_INCITING_CASE
+
+## CH035运行增量
+- formal_until：35；story_time：2026-10-22 20:57之后。
+- FIRST_BLACKLIST_RECORD：何振东当前劳动成立，死亡注销来源未知。
+- EMPLOYMENT_APPEAL：OPEN_12H；FULL_IDENTITY：NOT_RESTORED。
+- DEVICE_AREA_RESTRICTION：ACTIVE，理由/期限/责任岗位待CH036核验。
+- next_action：BUILD_CH036_CONTRACT_AND_WRITE_CH036。

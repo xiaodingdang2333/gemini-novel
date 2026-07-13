@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "ledger_id": "CHLEDGER-CH035",
+  "chapter": "CH035",
+  "formal_version": "CH035-R1",
+  "source_formal_path": "正文/第035章_他死了七年，今晚还在抢修.md",
+  "formal_git_blob_sha": "4aec6aa5fc948b2559694bfd24761b7a0386c38b",
+  "formal_utf8_sha256": "06a14d4f1f9bd2d751008803b1f8696a3b3280b599526745b043a69ce3bb245a",
+  "checkpoint_id": "CP_CH035_R1_WEB_20260713",
+  "qa_result": "PASS",
+  "title": "第35章 他死了七年，今晚还在抢修",
+  "chapter_function": "INCITING+CASE",
+  "commit_id": "COMMIT_CH035_R1",
+  "timeline_delta": {
+    "start": "2026-10-22 20:23",
+    "current_end": "2026-10-22 20:57之后",
+    "events": [
+      "核实何振东泵站抢修",
+      "建立记录级合同并开放就业申诉十二小时",
+      "挂起23:00例外清理",
+      "发现设备/区域限制"
+    ]
+  },
+  "facts": {
+    "confirmed": [
+      {
+        "fact_id": "FACT-CH035-001",
+        "proposition": "何振东当晚在东河二号泵站抢修，当前劳动高置信成立。",
+        "evidence": "排班、工单、工具、泵组变化、同岗人员和实时无线电。"
+      },
+      {
+        "fact_id": "FACT-CH035-002",
+        "proposition": "居民身份显示2019-09-17死亡注销，公共就业资格整体冻结。",
+        "evidence": "身份与就业权限页。"
+      },
+      {
+        "fact_id": "FACT-CH035-003",
+        "proposition": "工资与原岗位排班依赖遗留在岗例外，不等于正常就业资格。",
+        "evidence": "例外字段与七年原岗位手工确认。"
+      },
+      {
+        "fact_id": "FACT-CH035-004",
+        "proposition": "就业申诉临时开放十二小时，完整身份和其他权限未恢复。",
+        "evidence": "记录级合同与停止条件。"
+      },
+      {
+        "fact_id": "FACT-CH035-005",
+        "proposition": "设备/区域限制仍有效，理由、责任岗位与复核期限缺失。",
+        "evidence": "就业冻结页底部限制字段。"
+      },
+      {
+        "fact_id": "FACT-CH035-006",
+        "proposition": "祁妄只提供有限旧索引，不决定当前适用。",
+        "evidence": "有限索引签字。"
+      }
+    ],
+    "suspected": [
+      {
+        "actor": "HE_ZHENDONG",
+        "proposition": "设备限制可能是过期误伤或真实风险。",
+        "confidence": "UNKNOWN",
+        "evidence": "限制有效但理由、期限和责任人缺失。"
+      }
+    ],
+    "disproved": [
+      {
+        "proposition": "工资持续足以证明完整身份应恢复。",
+        "evidence": "工资依赖旧例外且设备限制待核。"
+      },
+      {
+        "proposition": "47条记录等于47人。",
+        "evidence": "只打开第一记录且禁止从数量推人数。"
+      }
+    ]
+  },
+  "state_delta": {
+    "arc004_state": {
+      "ARC004": "ACTIVE_RUNTIME_FIRST_RECORD",
+      "RECORD_LEVEL_GOVERNANCE_MODEL": "FIRST_SINGLE_RECORD_RUNTIME_PROOF",
+      "FIRST_BLACKLIST_RECORD": "HE_ZHENDONG_CURRENT_LABOR_CONFIRMED",
+      "FIRST_RECORD_EMPLOYMENT_APPEAL": "TEMPORARILY_ACCEPTED_12H_WITH_STOP_CONDITIONS",
+      "FIRST_RECORD_FULL_IDENTITY": "NOT_RESTORED",
+      "LEGACY_ON_DUTY_EXCEPTION": "SCHEDULED_23_00_CLEANUP_SINGLE_RECORD_HOLD_12H",
+      "FIRST_RECORD_DEVICE_AREA_RESTRICTION": "ACTIVE_REASON_REVIEW_RESPONSIBILITY_MISSING"
+    },
+    "actors": {
+      "ACTOR001": {
+        "current_goal": "核何振东就业、住房、居民身份与设备限制",
+        "traffic_mirror": "ACTIVE_CONTINUES",
+        "medical_mirror": "ACTIVE_CONTINUES"
+      },
+      "ACTOR002": {
+        "source_fact_status": "USABLE_LIMITED_INDEX_ONLY",
+        "advisory_weight": "REDUCED_CONTINUES"
+      },
+      "ACTOR005": {
+        "position": "WHOLE_FREEZE_FAST_RISK_CONTROL_WITH_PROVEN_MISINJURY_COST"
+      },
+      "HE_ZHENDONG": {
+        "status": "CURRENT_LABOR_CONFIRMED_IDENTITY_DEATH_CONFLICT",
+        "employment_appeal": "OPEN_12H",
+        "device_area_permission": "RESTRICTED_PENDING_CH036_REVIEW"
+      }
+    }
+  },
+  "quality_binding": {
+    "p0_manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH035_R1_WEB_CI_20260713.json",
+    "ready_manifest_ref": "检查点/HOLISTIC_READY_PROMOTION_CH035_R1_WEB_CI_20260713.json",
+    "strong_qa_ref": "audits/CHAPTER_STRONG_QA_CH035_R1_20260713.json",
+    "creative_craft_review_ref": "audits/CREATIVE_CRAFT_CH035_R1_20260713.json",
+    "five_chapter_audit_ref": "audits/CREATIVE_CRAFT_WINDOW_CH031_CH035_20260713.json",
+    "local_10_chapter_audit_ref": "检查点/LOCAL_10_CHAPTER_AUDIT_CH026_CH035_WEB_20260713.json"
+  },
+  "created_at": "2026-07-13"
+}

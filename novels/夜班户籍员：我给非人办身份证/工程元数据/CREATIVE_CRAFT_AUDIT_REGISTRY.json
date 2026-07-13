@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "profile_id": "YB_HJ_CREATIVE_CRAFT_V1_20260713",
   "profile_blob_sha": "1c498406471195d9abd0829ef54dc0ecc2866698",
-  "status": "FULL_REAUDIT_IN_PROGRESS",
+  "status": "ACTIVE_PRODUCTION_CH035_READY",
   "task_ref": "工程元数据/FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH034_20260713.json",
   "working_branch": "chatgpt/full-creative-craft-reaudit-night-registrar-20260713",
   "audits": [
@@ -192,26 +192,64 @@
         "TRANSPORT_RESCUE_PERMISSION_ECHO",
         "TRIPLE_ROUTE_TABLE_PROSE_RISK"
       ]
+    },
+    {
+      "type": "FIVE_CHAPTER",
+      "from_chapter": 31,
+      "to_chapter": 35,
+      "review_ref": "audits/CREATIVE_CRAFT_WINDOW_CH031_CH035_20260713.json",
+      "result": "PASS",
+      "chapter_blob_set": [
+        {
+          "chapter": "CH031",
+          "blob_sha": "e8f4b21f38aee905897ef73c46a5e09594334bf6"
+        },
+        {
+          "chapter": "CH032",
+          "blob_sha": "2cb66fdfa61876192e670ed208a96d2298560c1b"
+        },
+        {
+          "chapter": "CH033",
+          "blob_sha": "adfee1604315d03d0baea43531698cfd2380014f"
+        },
+        {
+          "chapter": "CH034",
+          "blob_sha": "eb664f64db475e0a717c3afd1a16fa42dd038b90"
+        },
+        {
+          "chapter": "CH035",
+          "blob_sha": "4aec6aa5fc948b2559694bfd24761b7a0386c38b"
+        }
+      ],
+      "medium_low_risks_reviewed": [
+        "SHORT_PARAGRAPH_RHYTHM_REVIEW",
+        "SYSTEM_FIELD_DENSITY_REVIEW",
+        "PROCEDURAL_RHYTHM_REPETITION_REVIEW",
+        "ARC_TRANSITION_MECHANISM_DIFFERENTIATION"
+      ]
     }
   ],
   "baseline": {
     "scope": "CH001-CH034",
-    "previous_policy": "DIAGNOSTIC_ONLY",
     "policy": "FORMAL_REVIEW_AND_REPAIR",
-    "result": "IN_PROGRESS_CH001_CH020_PASS",
-    "source_ref": "audits/CREATIVE_CRAFT_BASELINE_CH001_CH034_20260713.json",
-    "reason": "The user explicitly requested retrospective Creative Craft review and repair for every completed chapter. Historical canonical evidence remains the pre-review baseline, not the final Creative Craft result."
+    "result": "PASS",
+    "source_ref": "audits/FULL_CREATIVE_CRAFT_REAUDIT_CH026_CH034_FINAL_EVIDENCE_PACKET_20260713.json"
   },
   "progress": {
-    "whole_book_diagnostic": "MACRO_COMPLETE_BATCH_READING_CONTINUES",
+    "whole_book_diagnostic": "CH001_CH034_FULL_PASS",
     "completed_batches": [
       "CH001-CH005",
       "CH006-CH010",
       "CH011-CH015",
-      "CH016-CH020"
+      "CH016-CH020",
+      "CH021-CH025",
+      "CH026-CH030",
+      "CH031-CH034",
+      "CH035_NEW_PRODUCTION"
     ],
-    "active_batch": "CH021-CH025",
-    "reaudited_until": 20,
-    "next_required_audit": "CREATIVE_CRAFT_FIVE_CHAPTER_CH021_CH025"
+    "active_batch": null,
+    "reaudited_until": 34,
+    "new_production_ready_until": 35,
+    "next_required_audit": "CH036_CH039_SEQUENTIAL_REVIEWS_THEN_CH036_CH040_FIVE_CHAPTER"
   }
 }
