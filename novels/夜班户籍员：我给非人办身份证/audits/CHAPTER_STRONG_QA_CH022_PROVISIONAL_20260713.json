@@ -3,10 +3,10 @@
   "qa_id": "YB-HJ-CH022-PROVISIONAL-STRONG-QA-20260713",
   "chapter": "CH022",
   "formal_path": "正文/第022章_她只接三趟车，系统却先查了她家.md",
-  "formal_git_blob_sha": "3e4b509f36ed6bf63ac945682e211ed302ab8e77",
+  "formal_git_blob_sha": "fca428bccc37a8ae7342d4155d53d72339783f32",
   "contract_ref": "章节合同/CONTRACT_CH022.md",
   "candidate_ref": "草稿/CH022-R1.md",
-  "qa_result": "PENDING_MACHINE_P0_AND_READY",
+  "qa_result": "PASS_MACHINE_EVIDENCE_BOUND",
   "critic_result": "NO_EFFECTIVE_SEMANTIC_ISSUE",
   "semantic_checks": {
     "continuity_from_ch021": "PASS",
@@ -28,30 +28,25 @@
     "arc002_payoff_close_complete": "PASS"
   },
   "provisional_metrics": {
-    "body_non_whitespace_chars_title_removed": 3203,
-    "total_paragraphs": 92,
-    "single_sentence_paragraph_ratio_estimate": 0.4891,
-    "short_paragraph_le20_ratio_estimate": 0.3696,
-    "short_paragraph_le40_ratio_estimate": 0.6304,
-    "dialogue_character_ratio_estimate": 0.1702,
-    "dialogue_only_paragraph_ratio_estimate": 0.1304,
-    "dialogue_led_paragraph_ratio_estimate": 0.2174,
-    "interface_message_character_ratio_estimate": 0.1402,
-    "max_dialogue_only_run_estimate": 3,
-    "max_short_paragraph_le20_run_estimate": 2,
-    "max_short_paragraph_le40_run_estimate": 6,
-    "max_sawtooth_run_estimate": 6,
-    "absolute_dialogue_visual_failures_observed": [],
-    "final_machine_manifest_required": true
+    "total_body_chars": 3222,
+    "total_paragraphs": 93,
+    "single_sentence_paragraph_ratio": 0.4946,
+    "short_paragraph_le20_ratio": 0.3763,
+    "short_paragraph_le40_ratio": 0.6344,
+    "dialogue_only_paragraph_ratio": 0.2366,
+    "dialogue_led_paragraph_ratio": 0.3226,
+    "dialogue_character_ratio": 0.3073,
+    "non_dialogue_narrative_character_ratio": 0.6927,
+    "max_dialogue_only_run": 3,
+    "max_short_paragraph_le20_run": 2,
+    "max_short_paragraph_le40_run": 6,
+    "max_sawtooth_run": 6,
+    "absolute_failures": [],
+    "reference_band_review_hits": []
   },
-  "blocking_codes": [
-    "CURRENT_BLOB_MACHINE_P0_NOT_YET_COMMITTED",
-    "CURRENT_BLOB_READY_PROMOTION_NOT_YET_COMMITTED"
-  ],
-  "forbidden_claims_until_machine_evidence": [
-    "P0_PASS",
-    "READY",
-    "COMMITTED",
-    "UPLOAD_READY"
-  ]
+  "blocking_codes": [],
+  "p0_manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH022_R1_WEB_CI_20260713.json",
+  "p0_result": "PASS",
+  "ready_manifest_ref": "检查点/HOLISTIC_READY_PROMOTION_CH022_R1_WEB_CI_20260713.json",
+  "ready_result": "PASS"
 }
