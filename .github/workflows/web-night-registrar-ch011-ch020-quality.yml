@@ -1,0 +1,156 @@
+name: Web Night Registrar CH011-CH020 Quality
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - web-workflow-triggers/night-registrar-ch011-ch020-quality.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web-night-registrar-ch011-ch020-quality
+  cancel-in-progress: false
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Prepare layout adapter
+        run: |
+          python3 - <<'PY'
+          import json, re, shutil
+          from pathlib import Path
+
+          root = Path.cwd()
+          project = root / 'novels/夜班户籍员：我给非人办身份证'
+          layout = json.loads((project / '工程元数据/PROJECT_LAYOUT.json').read_text(encoding='utf-8'))
+          formal = project / layout['formal_dir']
+          patterns = [re.compile(x) for x in layout['chapter_filename_patterns']]
+          out = root / '.tmp/night-registrar-formal'
+          out.mkdir(parents=True, exist_ok=True)
+          mapping = {}
+          for n in range(1, 21):
+              matches = []
+              for path in formal.glob('*.md'):
+                  for pattern in patterns:
+                      m = pattern.match(path.name)
+                      if m and int(m.group('num')) == n:
+                          matches.append(path)
+                          break
+              matches = sorted(set(matches))
+              if len(matches) != 1:
+                  raise SystemExit(f'CH{n:03d}: expected one source file, got {[p.name for p in matches]}')
+              src = matches[0]
+              dst = out / f'CH{n:03d}_{src.name}.md'
+              shutil.copyfile(src, dst)
+              mapping[f'CH{n:03d}'] = str(src.relative_to(root))
+          (root / '.tmp/night-registrar-path-map.json').write_text(
+              json.dumps(mapping, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
+          )
+          PY
+
+      - name: Run exact-blob P0 and READY
+        id: gates
+        shell: bash
+        run: |
+          set +e
+          PROJECT='novels/夜班户籍员：我给非人办身份证'
+          P0="$PROJECT/audits/P0_NUMERIC_MANIFEST_CH011_CH020_WEB_CI_20260713.json"
+          READY="$PROJECT/检查点/HOLISTIC_READY_PROMOTION_CH011_CH020_WEB_CI_20260713.json"
+          python3 scripts/p0_dialogue_visual_hard_gate_v2.py \
+            --formal-dir .tmp/night-registrar-formal \
+            --reference-from 1 --reference-to 10 \
+            --target-from 11 --target-to 20 \
+            --output-json "$P0"
+          P0_EXIT=$?
+          python3 scripts/validate_ready_promotion_v22.py \
+            --formal-dir .tmp/night-registrar-formal \
+            --p0-manifest "$P0" \
+            --from-chapter 11 --to-chapter 20 \
+            --output-json "$READY"
+          READY_EXIT=$?
+          echo "p0_exit=$P0_EXIT" >> "$GITHUB_OUTPUT"
+          echo "ready_exit=$READY_EXIT" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Bind manifests to original formal paths
+        env:
+          P0_EXIT: ${{ steps.gates.outputs.p0_exit }}
+          READY_EXIT: ${{ steps.gates.outputs.ready_exit }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          root = Path.cwd()
+          project = root / 'novels/夜班户籍员：我给非人办身份证'
+          mapping = json.loads((root / '.tmp/night-registrar-path-map.json').read_text(encoding='utf-8'))
+          p0_path = project / 'audits/P0_NUMERIC_MANIFEST_CH011_CH020_WEB_CI_20260713.json'
+          ready_path = project / '检查点/HOLISTIC_READY_PROMOTION_CH011_CH020_WEB_CI_20260713.json'
+          p0 = json.loads(p0_path.read_text(encoding='utf-8'))
+          for row in p0.get('reference_metrics', []) + p0.get('chapters', []):
+              ch = row.get('chapter')
+              if ch in mapping:
+                  row['adapter_path'] = row.get('path')
+                  row['path'] = mapping[ch]
+          p0['execution_owner'] = 'web_chatgpt'
+          p0['execution_environment'] = 'github_actions_ephemeral_ci'
+          p0['source_commit_sha'] = os.environ['GITHUB_SHA']
+          p0['layout_adapter'] = 'PROJECT_LAYOUT_CHINESE_FILENAME_TO_CHXXX_COPY_CONTENT_IDENTICAL'
+          p0_path.write_text(json.dumps(p0, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+          ready = json.loads(ready_path.read_text(encoding='utf-8'))
+          for row in ready.get('current_blobs', []):
+              ch = row.get('chapter')
+              if ch in mapping:
+                  row['adapter_path'] = row.get('path')
+                  row['path'] = mapping[ch]
+          ready['execution_owner'] = 'web_chatgpt'
+          ready['execution_environment'] = 'github_actions_ephemeral_ci'
+          ready['source_commit_sha'] = os.environ['GITHUB_SHA']
+          ready['layout_adapter'] = 'PROJECT_LAYOUT_CHINESE_FILENAME_TO_CHXXX_COPY_CONTENT_IDENTICAL'
+          ready_path.write_text(json.dumps(ready, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+          status = {
+              'schema_version': '1.0',
+              'run_id': 'WEB-NIGHT-REGISTRAR-CH011-CH020-QUALITY-20260713',
+              'execution_origin': 'web_chatgpt',
+              'execution_owner': 'web_chatgpt',
+              'environment': 'github_actions_ephemeral_ci',
+              'source_commit_sha': os.environ['GITHUB_SHA'],
+              'effective_ruleset_id': 'V2_2_LTS_EFFECTIVE_RULESET_20260713_V5',
+              'p0_manifest_ref': str(p0_path.relative_to(root)),
+              'p0_exit_code': int(os.environ['P0_EXIT']),
+              'p0_result': p0.get('p0_manifest_result'),
+              'ready_manifest_ref': str(ready_path.relative_to(root)),
+              'ready_exit_code': int(os.environ['READY_EXIT']),
+              'ready_result': ready.get('promotion_result'),
+              'target_chapters': ['CH011', 'CH012', 'CH013', 'CH014', 'CH015', 'CH016', 'CH017', 'CH018', 'CH019', 'CH020']
+          }
+          status_path = project / 'audits/WEB_QUALITY_RUN_STATUS_CH011_CH020_20260713.json'
+          status_path.write_text(json.dumps(status, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          PY
+
+      - name: Commit machine evidence
+        run: |
+          git config user.name 'web-quality-bot'
+          git config user.email 'web-quality-bot@users.noreply.github.com'
+          git add \
+            'novels/夜班户籍员：我给非人办身份证/audits/P0_NUMERIC_MANIFEST_CH011_CH020_WEB_CI_20260713.json' \
+            'novels/夜班户籍员：我给非人办身份证/检查点/HOLISTIC_READY_PROMOTION_CH011_CH020_WEB_CI_20260713.json' \
+            'novels/夜班户籍员：我给非人办身份证/audits/WEB_QUALITY_RUN_STATUS_CH011_CH020_20260713.json'
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m 'quality: run web-owned P0 for night registrar CH011-CH020 [skip ci]'
+          git push origin HEAD:main
