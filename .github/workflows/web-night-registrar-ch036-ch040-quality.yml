@@ -101,6 +101,15 @@ jobs:
             'novels/夜班户籍员：我给非人办身份证/audits/WEB_QUALITY_RUN_STATUS_CH036_CH040_R1_20260713.json'
           git commit -m 'quality: validate night registrar CH036-CH040 exact blobs [skip ci]'
           git push origin HEAD:main
+      - name: Finalize exact-blob chapter transactions
+        if: steps.bind.outputs.passed == 'true'
+        run: python3 scripts/web_finalize_night_registrar_ch036_ch040.py
+      - name: Commit state closure and session handoff
+        if: steps.bind.outputs.passed == 'true'
+        run: |
+          git add CURRENT.json 'novels/夜班户籍员：我给非人办身份证'
+          git commit -m 'night registrar: finalize CH036-CH040 READY transactions [skip ci]'
+          git push origin HEAD:main
       - name: Enforce quality result
         if: steps.bind.outputs.passed != 'true'
         run: exit 1
