@@ -1,26 +1,26 @@
 {
-  "schema_version": "1.9",
-  "registry_id": "YB-HJ-QUALITY-GATE-REGISTRY-20260713-V10",
+  "schema_version": "2.0",
+  "registry_id": "YB-HJ-QUALITY-GATE-REGISTRY-20260713-V11",
   "project": "夜班户籍员：我给非人办身份证",
   "branch": "main",
   "quality_model_ref": "web_workflow_discovery/candidate-runtime/QUALITY_PROMOTION_MODEL_CANDIDATE_V1.json",
   "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260713_V5",
   "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-  "registry_status": "CANONICAL_CH001_CH024_READY_VOL01_CLOSED",
+  "registry_status": "CANONICAL_CH001_CH025_READY_ARC003_ACTIVE",
   "production_ready": true,
   "opening_blob_set_id": "2a1747beff1fa20155366f6e9235476545f0d9b502d4f697b4b6a115e681676a",
   "opening_holistic_ready_receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH003_R5_20260711.json",
   "opening_manual_review_receipt_ref": "检查点/MANUAL_REVIEW_APPROVAL_CH001_CH003_20260711.json",
   "opening_manual_review_result": "APPROVED",
-  "current_window_blob_set_id": "f6b1a9fbaadb5e5dc244d64bff7b9fe0b0b068de46220f17219e0de94ef48b71",
-  "current_window_holistic_ready_receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH023_CH024_R1_WEB_CI_20260713.json",
+  "current_window_blob_set_id": "0a5b8c9b0464023b0fda3bfb3c9821cdf594be7b352a730d75291e97e223a02a",
+  "current_window_holistic_ready_receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH025_R1_WEB_CI_20260713.json",
   "current_window_holistic_ready_result": "PASS",
-  "local_10_chapter_audit_ref": "检查点/LOCAL_10_CHAPTER_AUDIT_CH015_CH024_WEB_20260713.json",
+  "local_10_chapter_audit_ref": "检查点/LOCAL_10_CHAPTER_AUDIT_CH016_CH025_WEB_20260713.json",
   "local_10_chapter_audit_result": "PASS",
   "p0_mode": "ABSOLUTE_HARD_GATE",
   "project_reference_band": "DEFERRED_HETEROGENEOUS_SCENE_TEXTURE",
   "open_project_blocking_incidents": [],
-  "route_gate": "CH025_PRODUCTION_ALLOWED_AFTER_ARC003_PREWRITE_PASS",
+  "route_gate": "CH026_PRODUCTION_ALLOWED_AFTER_CH025_COMMIT",
   "branch_contained_or_resolved_incidents": [
     "audits/CHAPTER_LENGTH_GATE_INCIDENT_CH001_CH003_20260711.md -> REMEDIATED_FOR_CURRENT_BLOBS",
     "audits/P0_DIALOGUE_VISUAL_GATE_INCIDENT_CH001_CH003_20260711.md -> REMEDIATED_FOR_CURRENT_BLOBS",
@@ -1193,12 +1193,53 @@
         "blob_sha": "86de9f8ae6ec8e20a7ed3fff1988522d0f9debf8"
       },
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260713_V5"
+    },
+    "CH025": {
+      "current_formal_path": "正文/第025章_先把这袋血还给床上的人.md",
+      "current_blob_sha": "ec2acd6d0a7cb91d9c759e03aa51809c65b741f9",
+      "current_checkpoint_id": "CP_CH025_R1_WEB_20260713",
+      "current_ledger_ref": "章节事实账本/CH025.json",
+      "current_commit_id": "COMMIT_CH025_R1",
+      "current_transaction_state": "COMMITTED",
+      "state_snapshot_ref": "状态快照/STATE_SNAPSHOT_CH025_R1_WEB_20260713.json",
+      "contract_ref": "章节合同/CONTRACT_CH025.md",
+      "quality_state": "READY",
+      "blocking_codes": [],
+      "length_gate": {
+        "manifest_ref": "audits/CHAPTER_STRONG_QA_CH025_R1_20260713.json",
+        "result": "PASS",
+        "body_non_whitespace_chars": 2816,
+        "blob_sha": "ec2acd6d0a7cb91d9c759e03aa51809c65b741f9"
+      },
+      "p0_numeric_gate": {
+        "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH025_R1_WEB_CI_20260713.json",
+        "result": "PASS",
+        "absolute_failures": [],
+        "reference_band_review_hits": [],
+        "blob_sha": "ec2acd6d0a7cb91d9c759e03aa51809c65b741f9"
+      },
+      "p0_semantic_gate": {
+        "review_ref": "audits/CHAPTER_STRONG_QA_CH025_R1_20260713.json",
+        "result": "PASS",
+        "blob_sha": "ec2acd6d0a7cb91d9c759e03aa51809c65b741f9"
+      },
+      "strong_qa": {
+        "qa_ref": "audits/CHAPTER_STRONG_QA_CH025_R1_20260713.json",
+        "result": "PASS",
+        "evidence_complete": true,
+        "blob_sha": "ec2acd6d0a7cb91d9c759e03aa51809c65b741f9"
+      },
+      "ready_validator": {
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH025_R1_WEB_CI_20260713.json",
+        "result": "PASS",
+        "blob_sha": "ec2acd6d0a7cb91d9c759e03aa51809c65b741f9"
+      }
     }
   },
   "quality_history_policy": "Historical transaction states are preserved. Current exact-blob quality is independently revalidated. Superseded CH003 R3 may not resume or apply state. CH004-CH010 are bound to current formal blob set dc3b866c... and invalidate on body blob drift.",
-  "next_required_action": "BUILD_CH025_CONTRACT_AND_WRITE_CH025",
+  "next_required_action": "BUILD_CH026_CONTRACT_AND_WRITE_CH026",
   "effective_ruleset_manifest_sha": "ba80c79746a820f314477d9739867cde1dab2bac",
   "canonical_runtime": "scripts/novel_quality_runtime",
-  "canonical_formal_until": 24,
+  "canonical_formal_until": 25,
   "arc003_prewrite_receipt_ref": "检查点/ARC003_PREWRITE_READY_20260713.json"
 }
