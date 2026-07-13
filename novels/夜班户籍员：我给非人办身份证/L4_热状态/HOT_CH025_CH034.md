@@ -4,7 +4,7 @@ hot_state_id：HOT_CH025_CH034
 project：夜班户籍员：我给非人办身份证  
 entry_snapshot_ref：状态快照/STATE_SNAPSHOT_CH024_R1_WEB_20260713.json  
 current_arc_ref：L3_ARC状态/ARC003.md  
-current_contract_ref：CONTRACT_CH029
+current_contract_ref：CONTRACT_CH034
 status：ACTIVE
 
 ## 入口时间与地点
@@ -91,3 +91,8 @@ BUILD_CH025_CONTRACT_AND_WRITE_CH025_INCITING_CASE
 - formal_until：28；story_time：2026-10-22 04:00前后。
 - 当前主问题：闻舟特定限制的旧接口来源与07责任。
 - next_action：WRITE_CH029_07_DISCLOSURE。
+
+## CH029_CH030运行增量
+- formal_until：30；CH031—CH034正文已存在，待当前Blob质量闭合。
+- 专业信任：重大裂缝持续；来源事实可用，规则意见权降级。
+- next_action：QUALITY_AND_CLOSE_CH031_CH034。
