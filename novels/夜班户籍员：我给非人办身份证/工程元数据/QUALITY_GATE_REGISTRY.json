@@ -20,7 +20,7 @@
   "p0_mode": "ABSOLUTE_HARD_GATE",
   "project_reference_band": "DEFERRED_HETEROGENEOUS_SCENE_TEXTURE",
   "open_project_blocking_incidents": [],
-  "route_gate": "ARC003_PREWRITE_REQUIRED_BEFORE_CH025",
+  "route_gate": "CH025_PRODUCTION_ALLOWED_AFTER_ARC003_PREWRITE_PASS",
   "branch_contained_or_resolved_incidents": [
     "audits/CHAPTER_LENGTH_GATE_INCIDENT_CH001_CH003_20260711.md -> REMEDIATED_FOR_CURRENT_BLOBS",
     "audits/P0_DIALOGUE_VISUAL_GATE_INCIDENT_CH001_CH003_20260711.md -> REMEDIATED_FOR_CURRENT_BLOBS",
@@ -1196,8 +1196,9 @@
     }
   },
   "quality_history_policy": "Historical transaction states are preserved. Current exact-blob quality is independently revalidated. Superseded CH003 R3 may not resume or apply state. CH004-CH010 are bound to current formal blob set dc3b866c... and invalidate on body blob drift.",
-  "next_required_action": "BUILD_ARC003_PREWRITE_AND_CH025_CONTRACT",
+  "next_required_action": "BUILD_CH025_CONTRACT_AND_WRITE_CH025",
   "effective_ruleset_manifest_sha": "ba80c79746a820f314477d9739867cde1dab2bac",
   "canonical_runtime": "scripts/novel_quality_runtime",
-  "canonical_formal_until": 24
+  "canonical_formal_until": 24,
+  "arc003_prewrite_receipt_ref": "检查点/ARC003_PREWRITE_READY_20260713.json"
 }

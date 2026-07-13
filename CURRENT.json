@@ -52,7 +52,7 @@
     "night-registrar-001": {
       "title": "夜班户籍员：我给非人办身份证",
       "project_path": "novels/夜班户籍员：我给非人办身份证",
-      "status": "CH001_CH024_CANONICAL_READY_VOL01_CLOSED_ARC003_PREWRITE_NEXT",
+      "status": "CH001_CH024_CANONICAL_READY_VOL01_CLOSED_ARC003_ACTIVE_CH025_NEXT",
       "fanqie_account": "account-b",
       "expected_author_name": "桃枝醒醒",
       "fanqie_book_id": null,
@@ -61,11 +61,11 @@
       "historical_transaction_material_until": 24,
       "existing_candidate_chapters": [],
       "current_volume_id": "VOL02",
-      "current_arc_id": "PENDING_ARC003_PREWRITE",
+      "current_arc_id": "ARC003",
       "latest_canonical_commit_id": "COMMIT_CH024_R1",
       "latest_historical_commit_id": "COMMIT_CH024_R1",
       "recovery_rebind_ref": "novels/夜班户籍员：我给非人办身份证/handoff/RECOVERY_REBIND_CH011_CH019_20260712.json",
-      "next_action": "BUILD_ARC003_PREWRITE_AND_CH025_CONTRACT",
+      "next_action": "BUILD_CH025_CONTRACT_AND_WRITE_CH025",
       "execution_origin": "web_chatgpt",
       "execution_owner": "web_chatgpt",
       "ownership_started_at": "2026-07-13",
@@ -79,13 +79,14 @@
       "publication_upload_status": "BLOCKED_PENDING_PUBLICATION_SETUP_RECEIPT_REVALIDATION",
       "prose_production_status": "ALLOWED",
       "recovery_rebind_status": "COMPLETED_CH011_CH019",
-      "canonical_rebind_ref": "audits/CANONICAL_REBIND_CH011_CH019_20260713.json"
+      "canonical_rebind_ref": "audits/CANONICAL_REBIND_CH011_CH019_20260713.json",
+      "arc003_prewrite_receipt_ref": "novels/夜班户籍员：我给非人办身份证/检查点/ARC003_PREWRITE_READY_20260713.json"
     }
   },
   "current_task": {
     "status": "READY_TO_RESUME",
-    "type": "NIGHT_REGISTRAR_VOL02_ARC003_BOOTSTRAP_AND_CONTINUE",
-    "phase": "VOL01_CLOSED_ARC003_PREWRITE_REQUIRED",
+    "type": "NIGHT_REGISTRAR_ARC003_CONTINUE",
+    "phase": "ARC003_PREWRITE_PASS_CH025_CONTRACT_REQUIRED",
     "selected_title": "夜班户籍员：我给非人办身份证",
     "project_id": "night-registrar-001",
     "project_path": "novels/夜班户籍员：我给非人办身份证",
@@ -102,20 +103,21 @@
     "formal_until": 24,
     "historical_transaction_material_until": 24,
     "existing_candidate_chapters": [],
-    "current_arc_id": "PENDING_ARC003_PREWRITE",
+    "current_arc_id": "ARC003",
     "latest_canonical_commit_id": "COMMIT_CH024_R1",
     "latest_historical_commit_id": "COMMIT_CH024_R1",
     "handoff_path": "novels/夜班户籍员：我给非人办身份证/handoff/RECOVERY_REBIND_CH011_CH019_20260712.json",
-    "next_action": "BUILD_ARC003_PREWRITE_AND_CH025_CONTRACT",
+    "next_action": "BUILD_CH025_CONTRACT_AND_WRITE_CH025",
     "publication_upload_status": "BLOCKED_PENDING_PUBLICATION_SETUP_RECEIPT_REVALIDATION",
     "prose_production_status": "ALLOWED",
-    "current_volume_id": "VOL02"
+    "current_volume_id": "VOL02",
+    "arc003_prewrite_receipt_ref": "novels/夜班户籍员：我给非人办身份证/检查点/ARC003_PREWRITE_READY_20260713.json"
   },
   "short_command_protocol": {
     "command": "启动当前小说生产任务",
     "mode": "EXECUTE_CURRENT_NEXT_ACTION_TO_TERMINAL_STATE",
     "status_only_response_forbidden": true,
-    "current_required_terminal_state": "ARC003_PREWRITE_AND_CH025_WRITTEN_AND_CLOSED_OR_EXPLICIT_GATE_FAILURE",
+    "current_required_terminal_state": "CH025_WRITTEN_AND_CLOSED_OR_EXPLICIT_GATE_FAILURE",
     "stop_only_for": [
       "LOGIN_REQUIRED",
       "USER_EXCLUSIVE_AUTHORIZATION_REQUIRED",
@@ -171,10 +173,10 @@
       "night-registrar-001": {
         "recovery_gate": "SATISFIED_CH011_CH019_CANONICAL_REBOUND",
         "publication_gate": "BLOCKED_PENDING_PUBLICATION_SETUP_RECEIPT_REVALIDATION",
-        "prose_gate": "BLOCKED_CH025_UNTIL_ARC003_PREWRITE_PASS",
+        "prose_gate": "ALLOWED_FROM_CH025_AFTER_ARC003_PREWRITE_PASS",
         "machine_gate_executor": "web_chatgpt",
         "server_listener_only": true,
-        "arc_gate": "ARC003_PREWRITE_REQUIRED_BEFORE_CH025"
+        "arc_gate": "ARC003_ACTIVE_CH025_ALLOWED"
       }
     }
   },
