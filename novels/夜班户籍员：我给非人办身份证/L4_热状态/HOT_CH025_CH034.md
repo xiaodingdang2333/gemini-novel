@@ -4,7 +4,7 @@ hot_state_id：HOT_CH025_CH034
 project：夜班户籍员：我给非人办身份证  
 entry_snapshot_ref：状态快照/STATE_SNAPSHOT_CH024_R1_WEB_20260713.json  
 current_arc_ref：L3_ARC状态/ARC003.md  
-current_contract_ref：PENDING_CONTRACT_CH027
+current_contract_ref：CONTRACT_CH029
 status：ACTIVE
 
 ## 入口时间与地点
@@ -86,3 +86,8 @@ BUILD_CH025_CONTRACT_AND_WRITE_CH025_INCITING_CASE
 - 五次无名事件完成分级归属，不确定材料保持未合并。
 - 邵临隐私权与当前医疗必要信息义务进入正面冲突。
 - next_action：BUILD_CH027_CONTRACT_AND_WRITE_CH027。
+
+## CH027_CH028运行增量
+- formal_until：28；story_time：2026-10-22 04:00前后。
+- 当前主问题：闻舟特定限制的旧接口来源与07责任。
+- next_action：WRITE_CH029_07_DISCLOSURE。
