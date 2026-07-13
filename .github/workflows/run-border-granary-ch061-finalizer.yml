@@ -1,0 +1,48 @@
+name: Run border granary CH061 finalizer on working branch
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/run-border-granary-ch061-finalizer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: chatgpt/full-creative-craft-reaudit-border-granary-20260713
+          fetch-depth: 0
+
+      - name: Execute embedded idempotent finalizer
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import textwrap
+
+          p = Path('.github/workflows/finalize-border-granary-ch061.yml')
+          text = p.read_text(encoding='utf-8')
+          marker = "          python3 - <<'PY'\n"
+          start = text.index(marker) + len(marker)
+          end = text.index("\n          PY", start)
+          code = textwrap.dedent(text[start:end])
+          exec(compile(code, str(p), 'exec'), {})
+          PY
+
+      - name: Commit finalized CH061 state to working branch
+        run: |
+          git config user.name 'novel-workflow-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add CURRENT.json workflow/PROJECT_REGISTRY.json 'novels/六零边疆：我把荒漠修成粮仓'
+          if git diff --cached --quiet; then
+            echo 'CH061 already finalized'
+          else
+            git commit -m 'border granary: commit CH061 after canonical P0'
+            git pull --rebase origin chatgpt/full-creative-craft-reaudit-border-granary-20260713
+            git push origin HEAD:chatgpt/full-creative-craft-reaudit-border-granary-20260713
+          fi
