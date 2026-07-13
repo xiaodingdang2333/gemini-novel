@@ -4,13 +4,16 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+    types: [closed]
 
 permissions:
   contents: write
 
 jobs:
   finalize:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'trigger: run night registrar CH021-CH025 machine finalizer')
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, 'trigger: run night registrar CH021-CH025 machine finalizer')) || (github.event_name == 'pull_request' && github.event.pull_request.merged == true && github.event.pull_request.head.ref == 'automation/night-registrar-ch021-ch025-finalize')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
