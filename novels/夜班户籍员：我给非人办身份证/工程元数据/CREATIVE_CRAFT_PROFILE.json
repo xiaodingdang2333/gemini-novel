@@ -1,13 +1,18 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "profile_id": "YB_HJ_CREATIVE_CRAFT_V1_20260713",
-  "status": "ACTIVE",
-  "applies_from_chapter": 35,
+  "status": "FULL_REAUDIT_IN_PROGRESS",
+  "applies_from_chapter": 1,
   "migration": {
-    "mode": "CONTINUATION",
-    "baseline_policy": "DIAGNOSTIC_ONLY",
+    "mode": "FULL_HISTORICAL_REAUDIT",
+    "baseline_policy": "FORMAL_REVIEW_AND_REPAIR",
     "baseline_scope": "CH001-CH034",
-    "activation_reason": "CH035 is the first chapter not already closed on the latest remote main when this profile was adopted."
+    "previous_activation_chapter": 35,
+    "activation_reason": "The user explicitly requested a full Creative Craft re-review of every completed chapter, with prose revision where material findings exist and Web ChatGPT as the complete execution owner.",
+    "task_ref": "工程元数据/FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH034_20260713.json",
+    "working_branch": "chatgpt/full-creative-craft-reaudit-night-registrar-20260713",
+    "reaudited_until": 0,
+    "new_chapter_writing_paused": true
   },
   "source_policy": {
     "method": "INDEPENDENT_FUNCTIONAL_SYNTHESIS",
@@ -40,12 +45,14 @@
     "hard_failures_block": true,
     "high_risk_requires_revision": true,
     "medium_low_record_and_window_audit": true,
-    "max_revision_rounds": 3
+    "max_revision_rounds": 3,
+    "no_forced_rewrite_when_no_material_finding": true
   },
   "audit_cadence": {
     "five_chapter_interval": 5,
     "ten_chapter_interval": 10,
-    "arc_end_review": true
+    "arc_end_review": true,
+    "full_historical_range_review": true
   },
   "contract_requirements": [
     "reader_promise",
