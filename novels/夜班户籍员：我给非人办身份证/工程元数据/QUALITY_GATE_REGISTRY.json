@@ -6,8 +6,8 @@
   "quality_model_ref": "web_workflow_discovery/candidate-runtime/QUALITY_PROMOTION_MODEL_CANDIDATE_V1.json",
   "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260713_V5",
   "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-  "registry_status": "CREATIVE_CRAFT_REAUDIT_CH001_CH020_PASS_CH021_CH034_PENDING",
-  "production_ready": false,
+  "registry_status": "FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH034_PASS_ARC004_ACTIVE",
+  "production_ready": true,
   "opening_blob_set_id": "2a1747beff1fa20155366f6e9235476545f0d9b502d4f697b4b6a115e681676a",
   "opening_holistic_ready_receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH003_R5_20260711.json",
   "opening_manual_review_receipt_ref": "检查点/MANUAL_REVIEW_APPROVAL_CH001_CH003_20260711.json",
@@ -20,7 +20,7 @@
   "p0_mode": "ABSOLUTE_HARD_GATE",
   "project_reference_band": "DEFERRED_HETEROGENEOUS_SCENE_TEXTURE",
   "open_project_blocking_incidents": [],
-  "route_gate": "ARC004_PREWRITE_REQUIRED_BEFORE_CH035",
+  "route_gate": "CH035_PRODUCTION_ALLOWED_AFTER_ARC004_PREWRITE_PASS",
   "branch_contained_or_resolved_incidents": [
     "audits/CHAPTER_LENGTH_GATE_INCIDENT_CH001_CH003_20260711.md -> REMEDIATED_FOR_CURRENT_BLOBS",
     "audits/P0_DIALOGUE_VISUAL_GATE_INCIDENT_CH001_CH003_20260711.md -> REMEDIATED_FOR_CURRENT_BLOBS",
@@ -1860,7 +1860,7 @@
     }
   },
   "quality_history_policy": "Historical transaction states are preserved. Current exact-blob quality is independently revalidated. Superseded CH003 R3 may not resume or apply state. CH004-CH010 are bound to current formal blob set dc3b866c... and invalidate on body blob drift.",
-  "next_required_action": "BUILD_ARC004_PREWRITE_NOVELTY_AND_CH035_CONTRACT",
+  "next_required_action": "BUILD_CH035_CONTRACT_AND_WRITE_CH035",
   "effective_ruleset_manifest_sha": "ba80c79746a820f314477d9739867cde1dab2bac",
   "canonical_runtime": "scripts/novel_quality_runtime",
   "canonical_formal_until": 34,
@@ -1873,5 +1873,8 @@
     "active_batch": "CH021-CH025",
     "ten_chapter_audit_ref": "audits/CREATIVE_CRAFT_TEN_CHAPTER_CH011_CH020_20260713.json",
     "status": "IN_PROGRESS"
-  }
+  },
+  "arc004_prewrite_receipt_ref": "检查点/ARC004_PREWRITE_READY_20260713.json",
+  "full_creative_craft_reaudit_handoff_ref": "handoff/FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH034_PASS_20260713.json",
+  "full_creative_craft_reaudit_result": "PASS"
 }
