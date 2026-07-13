@@ -477,15 +477,16 @@ def main() -> None:
         "active_reaudit_batch": "CH021-CH025",
     })
     current_task = current["current_task"]
-    current_task.update({
-        "phase": "CH001_CH020_PASS_CH021_CH025_REVIEW_NEXT",
-        "handoff_path": str((PROJECT / handoff_ref).relative_to(ROOT)),
-        "creative_craft_profile_blob_sha": profile_sha,
-        "active_batch": "CH021-CH025",
-        "completed_batches": ["CH001-CH005", "CH006-CH010", "CH011-CH015", "CH016-CH020"],
-        "reaudited_until": 20,
-        "next_action": "FORMAL_REVIEW_CH021_CH025",
-    })
+    if current_task.get("project_id") == "night-registrar-001":
+        current_task.update({
+            "phase": "CH001_CH020_PASS_CH021_CH025_REVIEW_NEXT",
+            "handoff_path": str((PROJECT / handoff_ref).relative_to(ROOT)),
+            "creative_craft_profile_blob_sha": profile_sha,
+            "active_batch": "CH021-CH025",
+            "completed_batches": ["CH001-CH005", "CH006-CH010", "CH011-CH015", "CH016-CH020"],
+            "reaudited_until": 20,
+            "next_action": "FORMAL_REVIEW_CH021_CH025",
+        })
     current["updated_at"] = "2026-07-13"
     write_json(CURRENT_PATH, current)
     print("Creative Craft CH001-CH020 re-audit: PASS")
