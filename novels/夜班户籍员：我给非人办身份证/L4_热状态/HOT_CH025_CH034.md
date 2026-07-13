@@ -5,7 +5,7 @@ project：夜班户籍员：我给非人办身份证
 entry_snapshot_ref：状态快照/STATE_SNAPSHOT_CH024_R1_WEB_20260713.json  
 current_arc_ref：L3_ARC状态/ARC003.md  
 current_contract_ref：CONTRACT_CH034
-status：ACTIVE
+status：CLOSED_CH034
 
 ## 入口时间与地点
 

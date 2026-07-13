@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "ledger_id": "CHLEDGER-CH032",
+  "chapter": "CH032",
+  "formal_version": "CH032-R1",
+  "source_formal_path": "正文/第032章_谁都别替整家医院签字.md",
+  "formal_git_blob_sha": "2cb66fdfa61876192e670ed208a96d2298560c1b",
+  "formal_utf8_sha256": "29944008945e8858661ee81d29c42007d5e686a19d152d6dd3336faef92361b6",
+  "checkpoint_id": "CP_CH032_R1_WEB_20260713",
+  "qa_result": "PASS",
+  "title": "第32章 谁都别替整家医院签字",
+  "chapter_function": "ADVANCE",
+  "commit_id": "COMMIT_CH032_R1",
+  "timeline_delta": {
+    "start": "2026-10-22 15:00",
+    "current_end": "2026-10-22 16:46之后",
+    "events": [
+      "以岗位拒签为起点拆出床旁、临床、样本设备、必要信息、限制申诉和事件范围责任",
+      "患者自报、拒绝、声明、异议和撤回获得固定位置",
+      "换班只继承有责任签字的事实，不继承综合结论",
+      "四类失败条件锁定"
+    ]
+  },
+  "facts": {
+    "confirmed": [
+      {
+        "fact_id": "FACT-CH032-001",
+        "proposition": "院内治疗事件见证链将床旁连续、临床必要、样本设备归属、必要信息限制、独立复核和事件范围分别交给不同岗位。",
+        "evidence": "原型草案。"
+      },
+      {
+        "fact_id": "FACT-CH032-002",
+        "proposition": "林照夜只签当前医疗事件范围和期限，不承接临床结论、样本真实性或完整身份。",
+        "evidence": "分项担保字段。"
+      },
+      {
+        "fact_id": "FACT-CH032-003",
+        "proposition": "患者自报、资料拒绝、必要信息声明、异议和撤回拥有独立位置。",
+        "evidence": "患者权利页。"
+      },
+      {
+        "fact_id": "FACT-CH032-004",
+        "proposition": "换班只继承签字事实；岗位撤签不删除过去，也不得把未来责任转给受理人。",
+        "evidence": "交接与撤签规则。"
+      },
+      {
+        "fact_id": "FACT-CH032-005",
+        "proposition": "原型限定第三医院当前事件，不生成完整身份或跨院权限。",
+        "evidence": "版本范围。"
+      }
+    ],
+    "suspected": [],
+    "disproved": []
+  },
+  "state_delta": {
+    "medical_arc_state": {
+      "HOSPITAL_WITNESS_CHAIN_PROTOTYPE": "DRAFT_ACTIVE",
+      "BEDSIDE_CONTINUITY_WITNESS": "NURSE_ROLE_FIELD",
+      "CLINICAL_NECESSITY_WITNESS": "TREATING_CLINICIAN_ROLE_FIELD",
+      "SAMPLE_DEVICE_ATTRIBUTION_WITNESS": "LAB_OR_DEVICE_ROLE_FIELD",
+      "NECESSARY_INFORMATION_AND_RESTRICTION": "CONDITIONAL_SPECIALIST_AND_INDEPENDENT_REVIEW_FIELDS",
+      "ACTOR001_MEDICAL_GUARANTEE": "SEGMENTED_MEDICAL_EVENT_SCOPE_WITH_EXPIRY",
+      "PATIENT_RIGHTS_FIELDS": "FIXED_SLOTS",
+      "CH033_FAILURE_TESTS": "FOUR_FAILURE_MODES_LOCKED"
+    }
+  },
+  "quality_binding": {
+    "p0_manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH031_CH034_R2_WEB_CI_20260713.json",
+    "ready_manifest_ref": "检查点/HOLISTIC_READY_PROMOTION_CH031_CH034_R2_WEB_CI_20260713.json",
+    "strong_qa_ref": "audits/CHAPTER_STRONG_QA_CH032_R1_20260713.json",
+    "local_10_chapter_audit_ref": "检查点/LOCAL_10_CHAPTER_AUDIT_CH025_CH034_WEB_20260713.json"
+  },
+  "created_at": "2026-07-13"
+}

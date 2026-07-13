@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "ledger_id": "CHLEDGER-CH033",
+  "chapter": "CH033",
+  "formal_version": "CH033-R1",
+  "source_formal_path": "正文/第033章_先把失败写在成功前面.md",
+  "formal_git_blob_sha": "adfee1604315d03d0baea43531698cfd2380014f",
+  "formal_utf8_sha256": "8772823af483d14441bebac0bba5987602d24a0e3962f20f1e07150879d8eaa4",
+  "checkpoint_id": "CP_CH033_R1_WEB_20260713",
+  "qa_result": "PASS",
+  "title": "第33章 先把失败写在成功前面",
+  "chapter_function": "CLIMAX_PREP",
+  "commit_id": "COMMIT_CH033_R1",
+  "timeline_delta": {
+    "start": "2026-10-22 17:12",
+    "current_end": "2026-10-22 19:05之后",
+    "events": [
+      "隔离副本验证床旁锚点漂移、样本归属冲突、必要信息撤回和岗位撤签",
+      "系统不得把岗位缺口静默转给林照夜",
+      "组合失败只停止受影响组件，基本急救和已成立事实保留",
+      "三案进入真实换班窗口，原班语音关闭"
+    ]
+  },
+  "facts": {
+    "confirmed": [
+      {
+        "fact_id": "FACT-CH033-001",
+        "proposition": "床旁锚点漂移会停止新增处置归属，已成立事实继续保留。",
+        "evidence": "隔离副本测试。"
+      },
+      {
+        "fact_id": "FACT-CH033-002",
+        "proposition": "样本与设备会话冲突时结果进入待归属区，不得按姓名相似度强行挂载。",
+        "evidence": "样本冲突测试。"
+      },
+      {
+        "fact_id": "FACT-CH033-003",
+        "proposition": "患者撤回必要信息只停止依赖该信息的未来判断，不中止基本医疗或删除已观察事实。",
+        "evidence": "邵临信息撤回测试。"
+      },
+      {
+        "fact_id": "FACT-CH033-004",
+        "proposition": "岗位撤签只停止该岗位未来责任，系统不得把缺口转给林照夜。",
+        "evidence": "护理撤签测试。"
+      },
+      {
+        "fact_id": "FACT-CH033-005",
+        "proposition": "四类失败及组合失败均能限定停止范围，三案进入真实换班窗口。",
+        "evidence": "失败验证封存与换班入口。"
+      }
+    ],
+    "suspected": [],
+    "disproved": []
+  },
+  "state_delta": {
+    "medical_arc_state": {
+      "PROTOTYPE_FAILURE_TESTS": "EXECUTED",
+      "BEDSIDE_ANCHOR_DRIFT": "TESTED_STOP_APPEND_PASS",
+      "SAMPLE_ATTRIBUTION_CONFLICT": "TESTED_QUARANTINE_RESULT_PASS",
+      "NECESSARY_INFORMATION_REFUSAL": "TESTED_DOMAIN_LIMITED_BLOCK_PASS",
+      "WITNESS_WITHDRAWAL": "TESTED_NO_SILENT_TRANSFER_PASS",
+      "PROTOTYPE_STATUS": "LIVE_HANDOFF_WINDOW_READY",
+      "LIVE_VALIDATION_SCOPE": "ZHANG_HE_SHAO_LIN_WEN_ZHOU_CURRENT_EVENT_HANDOFF"
+    }
+  },
+  "quality_binding": {
+    "p0_manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH031_CH034_R2_WEB_CI_20260713.json",
+    "ready_manifest_ref": "检查点/HOLISTIC_READY_PROMOTION_CH031_CH034_R2_WEB_CI_20260713.json",
+    "strong_qa_ref": "audits/CHAPTER_STRONG_QA_CH033_R1_20260713.json",
+    "local_10_chapter_audit_ref": "检查点/LOCAL_10_CHAPTER_AUDIT_CH025_CH034_WEB_20260713.json"
+  },
+  "created_at": "2026-07-13"
+}
