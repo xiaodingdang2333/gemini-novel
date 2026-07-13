@@ -94,3 +94,8 @@ WRITE_CH011_RECOVERY_INCITING_FROM_CONTRACT_CH011
 - 林照夜交通担保镜像限制仍在；祁妄无新交通权限。
 - 同住标签触发利益关联复核，后续涉及祁妄必须增加独立责任签字。
 - next_action：BUILD_CH023_CONTRACT_AND_WRITE_CH023。
+
+## CH023—CH024转卷增量
+- HOT_CH011_CH022已完成使命并关闭。
+- formal_until：24；VOL01：CLOSED。
+- next_action：BUILD_ARC003_PREWRITE_AND_CH025_CONTRACT。
