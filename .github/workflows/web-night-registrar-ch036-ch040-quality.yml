@@ -101,23 +101,14 @@ jobs:
             'novels/夜班户籍员：我给非人办身份证/audits/WEB_QUALITY_RUN_STATUS_CH036_CH040_R1_20260713.json'
           git commit -m 'quality: validate night registrar CH036-CH040 exact blobs [skip ci]'
           git push origin HEAD:main
-      - name: Diagnose finalizer in isolated copy
+      - name: Finalize exact-blob chapter transactions
+        if: steps.bind.outputs.passed == 'true'
+        run: python3 scripts/web_finalize_night_registrar_ch036_ch040.py
+      - name: Commit state closure and session handoff
         if: steps.bind.outputs.passed == 'true'
         run: |
-          rm -rf /tmp/night-registrar-finalizer-diagnostic
-          mkdir -p /tmp/night-registrar-finalizer-diagnostic
-          cp -a . /tmp/night-registrar-finalizer-diagnostic/repo
-          set +e
-          cd /tmp/night-registrar-finalizer-diagnostic/repo
-          python3 scripts/web_finalize_night_registrar_ch036_ch040.py > "$GITHUB_WORKSPACE/novels/夜班户籍员：我给非人办身份证/audits/FINALIZER_DIAGNOSTIC_CH036_CH040_20260713.log" 2>&1
-          code=$?
-          echo "EXIT_CODE=$code" >> "$GITHUB_WORKSPACE/novels/夜班户籍员：我给非人办身份证/audits/FINALIZER_DIAGNOSTIC_CH036_CH040_20260713.log"
-          exit 0
-      - name: Commit finalizer diagnostic
-        if: steps.bind.outputs.passed == 'true'
-        run: |
-          git add 'novels/夜班户籍员：我给非人办身份证/audits/FINALIZER_DIAGNOSTIC_CH036_CH040_20260713.log'
-          git commit -m 'diagnostic: capture CH036-CH040 finalizer failure [skip ci]'
+          git add CURRENT.json 'novels/夜班户籍员：我给非人办身份证'
+          git commit -m 'night registrar: finalize CH036-CH040 READY transactions [skip ci]'
           git push origin HEAD:main
       - name: Enforce quality result
         if: steps.bind.outputs.passed != 'true'
