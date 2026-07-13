@@ -1,0 +1,33 @@
+name: Repair Cross Project CURRENT Pointer Night Registrar CH020
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - web-workflow-triggers/repair-cross-project-current-pointer-night-registrar-ch020.json
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Repair cross-project CURRENT pointer
+        run: python3 scripts/repair_cross_project_current_pointer_after_night_registrar_ch020.py
+      - name: Commit pointer repair
+        run: |
+          git config user.name 'web-quality-bot'
+          git config user.email 'web-quality-bot@users.noreply.github.com'
+          git add \
+            CURRENT.json \
+            scripts/web_finalize_night_registrar_creative_craft_reaudit_ch016_ch020.py \
+            'novels/夜班户籍员：我给非人办身份证/audits/CROSS_PROJECT_CURRENT_POINTER_REPAIR_CH020_20260713.json'
+          git commit -m 'fix: preserve cross-project CURRENT ownership after Night Registrar CH020 [skip ci]'
+          git push origin HEAD:main
