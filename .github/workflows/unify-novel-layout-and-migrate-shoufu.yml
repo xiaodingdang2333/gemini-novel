@@ -51,7 +51,11 @@ jobs:
       - name: Migrate project and normalize all novel directories
         env:
           AI_SOURCE_ROOT: /tmp/ai-source
-        run: python scripts/migrate_and_normalize_novel_layout.py
+        run: |
+          python scripts/migrate_and_normalize_novel_layout.py
+          # The migration script removes its one-time workflow from the working tree.
+          # Restore it here so GITHUB_TOKEN never needs workflow-file write permission.
+          git checkout HEAD -- .github/workflows/unify-novel-layout-and-migrate-shoufu.yml
 
       - name: Validate canonical layout
         run: |
@@ -78,4 +82,5 @@ jobs:
             exit 0
           fi
           git commit -m 'migration: unify all novel layouts and import shoufu CH001-CH068 [layout-unify]'
+          git pull --rebase origin chatgpt/unify-novel-layout-and-migrate-shoufu-20260714
           git push origin HEAD:chatgpt/unify-novel-layout-and-migrate-shoufu-20260714
