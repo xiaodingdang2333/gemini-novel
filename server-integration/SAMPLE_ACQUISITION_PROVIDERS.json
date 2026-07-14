@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "default_material_scope": "key_chapter_packet",
+  "default_candidate_multiplier": 5,
+  "providers": [
+    {
+      "id": "sonovel_key_chapter_packet",
+      "status": "active",
+      "material_scope": "key_chapter_packet",
+      "book_concurrency": 2,
+      "chapter_concurrency_default": 6,
+      "chapter_concurrency_max": 12,
+      "selection_default": {
+        "front": 5,
+        "middle": 2,
+        "tail": 2
+      },
+      "access_requirements": [
+        "public_domain",
+        "open_license",
+        "official_download",
+        "user_authorized_material"
+      ],
+      "full_text_git_storage": "forbidden_without_explicit_legal_storage_basis"
+    },
+    {
+      "id": "novel_downloader_benchmark",
+      "status": "benchmark_only",
+      "runtime": "/home/admin/ai/tools/novel-downloader-venv/bin/novel-cli",
+      "source_repository": "https://github.com/saudadez21/novel-downloader",
+      "promotion_rule": "Only promote a source-specific adapter after an authorized-material benchmark proves valid identity, packet quality, bounded retry behavior and faster p50/p95 completion than the active provider.",
+      "full_text_git_storage": "forbidden_without_explicit_legal_storage_basis"
+    }
+  ]
+}
