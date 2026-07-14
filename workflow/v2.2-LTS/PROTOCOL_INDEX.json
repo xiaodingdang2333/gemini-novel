@@ -11,8 +11,12 @@
   "active_supplemental_patches": [
     "WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md",
     "WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
-    "WORKFLOW_SOURCE_CONTAMINATION_FIREWALL_PATCH_20260714.md"
+    "WORKFLOW_SOURCE_CONTAMINATION_FIREWALL_PATCH_20260714.md",
+    "WORKFLOW_MARKET_SAMPLE_HUMAN_NAVIGATION_PATCH_20260714.md"
   ],
+  "protocol_overlays": {
+    "MARKET_SAMPLE_HUMAN_NAVIGATION": "WORKFLOW_MARKET_SAMPLE_HUMAN_NAVIGATION_PATCH_20260714.md"
+  },
   "executor_routing": {
     "selection_rule": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
     "web_chatgpt_origin": {
@@ -28,5 +32,5 @@
   "machine_config": "workflow.json",
   "effective_ruleset_manifest": "EFFECTIVE_RULESET.json",
   "protocol_gate_bindings": "PROTOCOL_GATE_BINDINGS.json",
-  "entry_rule": "Read CURRENT.json, workflow.json, EFFECTIVE_RULESET.json, PROTOCOL_GATE_BINDINGS.json, the source-contamination policy and the 20260714 source-contamination overlay before any protocol bundle. Determine execution_origin from where the user issued the new-book or continuation command. Missing or stale effective-ruleset entries fail closed. Apply the 20260714 source-contamination overlay after the 20260713 ownership patch and the 20260711 machine-gate patch when rules interact."
+  "entry_rule": "Read CURRENT.json, workflow.json, EFFECTIVE_RULESET.json, PROTOCOL_GATE_BINDINGS.json, the source-contamination policy, the 20260714 source-contamination overlay and the 20260714 market-sample human-navigation overlay before any protocol bundle. Determine execution_origin from where the user issued the new-book or continuation command. Missing or stale effective-ruleset entries fail closed. Apply market-sample human navigation to SAMPLE_DEDUP_CHECK, MARKET_SAMPLE_TEARDOWN and KB_BATCH_MERGE; a sample cannot become COMPLETE or MERGED without a unique Chinese book directory, Chinese index entry and human-readable report."
 }
