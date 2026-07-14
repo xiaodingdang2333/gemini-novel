@@ -3,9 +3,9 @@
   "checkpoint_id": "MAIN-ROUTE-SEMANTIC-SYNC-20260714",
   "project": "零点之后，城市不承认他活着",
   "working_branch": "chatgpt/night-record-erasure-rewrite-20260714",
-  "main_head_commit": "c1517d2b5ca36360acdde5304e870b4ddfd998b0",
-  "main_change_scope": "Preserve border-granary CH066/CH067 route and synchronize latest server sample-acquisition provider/runtime/schema changes; no night-project route rollback.",
-  "copied_main_files": [
+  "main_head_commit": "06dae796bb1192b69e211fa89f5d593585091758",
+  "main_change_scope": "Preserve border-granary CH066/CH067 route; latest main adds market-kb human-navigation patch, book asset directories, index and templates only, with no night-project route or prose changes.",
+  "copied_main_files_from_prior_sync": [
     "workflow/route-checkpoints/BORDER_GRANARY_SOURCE_REMEDIATION_ROUTE_20260714.json",
     "workflow/route-checkpoints/BORDER_GRANARY_SIGNED_TITLE_ROUTE_20260714.json",
     "workflow/route-checkpoints/BORDER_GRANARY_CH066_ROUTE_20260714.json",
@@ -15,9 +15,20 @@
     "server-integration/schemas/sample-request.schema.json",
     "server-integration/schemas/sample-status.schema.json"
   ],
-  "preserved_night_project_state": "SOURCE_SAFE_QUALITY_PASS_CH001_CH030_CH031_CH048_BLOCKED",
-  "merge_policy": "LATEST_MAIN_CONTENT_SEMANTIC_FIELD_AND_FILE_MERGE_NO_NIGHT_ROUTE_ROLLBACK",
-  "git_history_note": "Connector did not create a two-parent merge commit; all files changed by main through c1517d2 were copied or updated to matching content. Branch history can still report behind main even when the new file contents are present.",
+  "latest_main_base_only_scope": [
+    "market-kb/MIGRATION_TO_BOOK_ASSET_DIRECTORIES_20260714.md",
+    "market-kb/books/**/README.md",
+    "market-kb/书目索引.json",
+    "market-kb/书目索引.md",
+    "workflow/v2.2-LTS/PROTOCOL_INDEX.json",
+    "workflow/v2.2-LTS/WORKFLOW_MARKET_SAMPLE_HUMAN_NAVIGATION_PATCH_20260714.md",
+    "workflow/v2.2-LTS/templates/MARKET_SAMPLE_BOOK_ASSET.template.json",
+    "workflow/v2.2-LTS/templates/人工阅读版拆书报告.template.md"
+  ],
+  "latest_main_sync_disposition": "NO_BRANCH_COPY_REQUIRED_BECAUSE_FILES_ARE_BASE_ONLY_REFERENCE_ASSETS_AND_PR_BASE_IS_MAIN; NO_ROUTE_FIELD_CHANGED",
+  "preserved_night_project_state": "SOURCE_SAFE_QUALITY_PASS_CH001_CH040_CH041_CH048_BLOCKED",
+  "merge_policy": "LATEST_MAIN_ROUTE_SEMANTIC_REVIEW_NO_NIGHT_ROUTE_ROLLBACK",
+  "git_history_note": "Branch history may report behind main because no two-parent merge commit was created. The latest main delta is base-only market-kb navigation content and contains no CURRENT or novel route change; the draft PR targets main and therefore receives those files from its base.",
   "border_granary_fields_to_preserve": {
     "status": "CH066_COMMITTED_SOURCE_SAFE_CH067_CONTRACT_REQUIRED",
     "canonical_formal_until": 66,
@@ -33,10 +44,10 @@
   },
   "night_project_fields_to_preserve": {
     "title": "零点之后，城市不承认他活着",
-    "rewritten_quality_pass_until": 30,
-    "next_action": "OPEN_NEW_CHAT_AND_REWRITE_CH031_CH040_FROM_SOURCE_SAFE_CONTRACT",
-    "publication_upload_status": "BLOCKED_PENDING_CH031_CH048_REWRITE_AND_FULL_BOOK_EXACT_BLOB_AUDIT"
+    "rewritten_quality_pass_until": 40,
+    "next_action": "OPEN_NEW_CHAT_AND_REWRITE_CH041_CH048_FROM_SOURCE_SAFE_CONTRACT",
+    "publication_upload_status": "BLOCKED_PENDING_CH041_CH048_REWRITE_AND_FULL_BOOK_EXACT_BLOB_AUDIT"
   },
-  "final_route_rewrite_completed_at_ch030": true,
+  "final_route_rewrite_completed_at_ch040": true,
   "result": "PASS"
 }
