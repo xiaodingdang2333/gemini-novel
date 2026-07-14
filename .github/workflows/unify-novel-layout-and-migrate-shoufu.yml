@@ -88,27 +88,58 @@ jobs:
         if: steps.commit.outputs.created == 'true'
         shell: bash
         run: |
-          git rev-parse HEAD > normalized-commit-sha.txt
-          git diff-tree --no-commit-id --name-status -r HEAD > normalized-changed-files.txt
-          git format-patch -1 --stdout HEAD > normalized-migration.patch
-          tar \
-            --exclude=.git \
-            --exclude=normalized-commit-sha.txt \
-            --exclude=normalized-changed-files.txt \
-            --exclude=normalized-migration.patch \
-            --exclude=normalized-repository.tar.gz \
-            -czf normalized-repository.tar.gz .
+          python - <<'PY'
+          import json
+          import subprocess
+          import zipfile
+          from pathlib import Path
+
+          out = Path('/tmp/normalized-migration-artifact')
+          out.mkdir(parents=True, exist_ok=True)
+          commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          parent = subprocess.check_output(['git', 'rev-parse', 'HEAD^'], text=True).strip()
+          raw = subprocess.check_output(
+              ['git', 'diff-tree', '-r', '-M', '--no-commit-id', '--name-status', '-z', parent, commit]
+          )
+          parts = raw.split(b'\0')
+          entries = []
+          i = 0
+          while i < len(parts) and parts[i]:
+              status = parts[i].decode('utf-8', 'surrogateescape')
+              i += 1
+              if status.startswith(('R', 'C')):
+                  old = parts[i].decode('utf-8', 'surrogateescape')
+                  new = parts[i + 1].decode('utf-8', 'surrogateescape')
+                  i += 2
+                  entries.append({'status': status, 'old_path': old, 'path': new})
+              else:
+                  path = parts[i].decode('utf-8', 'surrogateescape')
+                  i += 1
+                  entries.append({'status': status, 'path': path})
+
+          (out / 'normalized-commit-sha.txt').write_text(commit + '\n', encoding='utf-8')
+          (out / 'normalized-change-manifest.json').write_text(
+              json.dumps({'commit': commit, 'parent': parent, 'entries': entries}, ensure_ascii=False, indent=2) + '\n',
+              encoding='utf-8',
+          )
+          with (out / 'normalized-migration.patch').open('wb') as handle:
+              subprocess.run(['git', 'format-patch', '-1', '--stdout', commit], stdout=handle, check=True)
+
+          with zipfile.ZipFile(out / 'normalized-changed-files.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
+              for entry in entries:
+                  if entry['status'].startswith('D'):
+                      continue
+                  path = Path(entry['path'])
+                  if path.is_file():
+                      archive.write(path, path.as_posix())
+          PY
 
       - name: Upload normalized migration artifact
         if: steps.commit.outputs.created == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: normalized-novel-layout-and-shoufu-migration
-          path: |
-            normalized-commit-sha.txt
-            normalized-changed-files.txt
-            normalized-migration.patch
-            normalized-repository.tar.gz
+          path: /tmp/normalized-migration-artifact/
           if-no-files-found: error
           retention-days: 7
 
