@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "gate": "SOURCE_CONTAMINATION_RANGE_REVIEW_V1",
+  "project": "零点之后，城市不承认他活着",
+  "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+  "baseline_blob_sha": "622ce391435244bbb82424915cac3d5399125a4f",
+  "from_chapter": 31,
+  "to_chapter": 40,
+  "chapter_blob_set": [
+    {"chapter":"CH031","blob_sha":"1151781684a3e6242454271d24923ac4343b7a89"},
+    {"chapter":"CH032","blob_sha":"b13a745b44aa17ca3704e1657425b70d08569b91"},
+    {"chapter":"CH033","blob_sha":"6e87bee72b357b3a1432f4feabee9c4ee3db3b5f"},
+    {"chapter":"CH034","blob_sha":"83003098f9797a8fee4214a057ee79e3e052477e"},
+    {"chapter":"CH035","blob_sha":"8f309aa2ec8f35bca19629875ef58de51b96e8bc"},
+    {"chapter":"CH036","blob_sha":"47e2001512d3669dbc2ef7e41e11532b6f311845"},
+    {"chapter":"CH037","blob_sha":"9a3cfad016ec6f30c4e1c271f8e73203113e0e54"},
+    {"chapter":"CH038","blob_sha":"25b105084bd3a794508fc46f83b25045d1893a7e"},
+    {"chapter":"CH039","blob_sha":"8c584e731c93311554cee7ab9dc8261d974b0654"},
+    {"chapter":"CH040","blob_sha":"ffd614210e1ce71ef277d3eaca5ecee0cda664fa"}
+  ],
+  "source_reviews": [
+    {
+      "source_id": "EXT_COLLISION_NONHUMAN_HOUSEHOLD_REGISTRATION",
+      "acknowledged_proper_name_overlap": [],
+      "acknowledged_relationship_anchor_ids": [],
+      "acknowledged_opening_event_anchor_ids": [],
+      "acknowledged_mechanism_tags": [],
+      "comparison_evidence": {
+        "names": "CH031—CH040未复用观察源专名、机构名或特殊对象称谓。",
+        "relationship": "林照夜与祁妄围绕医疗隔离、普通人记录和责任边界协作并发生方法分歧，不存在公共机构为非人对象持续办理身份事务的服务关系。",
+        "opening_chain": "本窗口直接承接M01—M12医疗引用、047对象去重、马劲松工资住房设施记录及2019白页事故修复链。",
+        "mechanism": "核心机制为当前临床事实、物品设备操作分容器、跨域最小回答、现住持续事实、能力权限分离和事故后版本责任，不是户籍或身份证行政管理。",
+        "independent_difference": "人物均为普通患者、医院职员和市政维修工；冲突来自同源记录复制、字段迁移和跨域推导。"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "source_id": "EXT_COLLISION_NONHUMAN_SUBDISTRICT_OFFICE",
+      "acknowledged_proper_name_overlap": [],
+      "acknowledged_relationship_anchor_ids": [],
+      "acknowledged_opening_event_anchor_ids": [],
+      "acknowledged_mechanism_tags": [],
+      "comparison_evidence": {
+        "names": "无专名或固定办事单元复用。",
+        "relationship": "医院、工会、住房、用工、设施和监察分别只签本领域事实与责任，不形成基层窗口轮流服务特殊群体的结构。",
+        "opening_chain": "章节连续追查同一白页事故医疗与设施扩散，不以不同对象逐章来办城市事务。",
+        "mechanism": "患者、物品、设备、操作四容器与工资住房设施差异页均限制自动推导，不授予身份或公共权限。",
+        "independent_difference": "CH035—CH040的主要人物是普通维修工马劲松，其工资、居住、维修能力和隧道权限保持领域分离。"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "surface_scan": {
+    "forbidden_exact_terms": ["非人","户籍管理","给非人办","非人办证","异常居民","同住人"],
+    "hits": []
+  },
+  "continuity_checks": {
+    "M01_M02_are_one_transfer_two_segments": "PASS",
+    "M07_is_object_event_not_patient_history": "PASS",
+    "M08_M10_are_one_device_recovery_sequence": "PASS",
+    "yuan_ke_association_not_guilt": "PASS",
+    "clinical_current_fact_not_replaced_by_old_case": "PASS",
+    "four_fact_containers_do_not_auto_merge": "PASS",
+    "payroll_housing_facility_records_do_not_auto_restore_identity": "PASS",
+    "current_residence_does_not_restore_full_history": "PASS",
+    "047_remains_reference_count_not_person_count": "PASS",
+    "lin_qinghe_signature_has_limited_document_meaning": "PASS",
+    "maintenance_ability_does_not_grant_tunnel_access": "PASS",
+    "07_C_FAC_does_not_identify_specific_actor": "PASS",
+    "all_events_trace_to_2019_white_page_incident_or_current_spread": "PASS"
+  },
+  "result": "PASS",
+  "evidence_complete": true
+}

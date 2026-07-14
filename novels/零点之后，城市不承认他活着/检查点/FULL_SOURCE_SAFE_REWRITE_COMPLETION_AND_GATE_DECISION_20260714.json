@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "checkpoint_id": "FULL-SOURCE-SAFE-REWRITE-COMPLETION-AND-GATE-DECISION-20260714",
+  "project": "零点之后，城市不承认他活着",
+  "completed_scope": "CH001-CH048",
+  "source_rewrite_status": "COMPLETE",
+  "candidate_rewrite_until": 48,
+  "rewritten_quality_pass_until": 48,
+  "canonical_formal_until": 0,
+  "range_gate_results": {
+    "CH001_CH010": "SOURCE_SAFE_QUALITY_PASS",
+    "CH011_CH020": "SOURCE_SAFE_QUALITY_PASS",
+    "CH021_CH030": "SOURCE_SAFE_QUALITY_PASS",
+    "CH031_CH040": "SOURCE_SAFE_QUALITY_PASS",
+    "CH041_CH048": "SOURCE_SAFE_QUALITY_PASS"
+  },
+  "full_book_exact_blob_source_audit_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json",
+  "full_book_exact_blob_source_audit_result": "PASS",
+  "ch049_gate": {
+    "decision": "UNBLOCKED_FOR_CONTRACT_AND_ARC_PREWRITE",
+    "reason": "CH001-CH048 source-safe rewrite is complete; all range P0, Creative Craft, Strong QA and local-window audits pass; full-book exact-blob source review has no stale or unreviewed chapters.",
+    "not_authorized_yet": ["DIRECT_CH049_PROSE_WITHOUT_CONTRACT","BYPASS_ARC_PREWRITE_REVIEW","UPLOAD_AS_FORMAL_CHAPTERS"]
+  },
+  "publication_gate": {
+    "decision": "REMAIN_BLOCKED",
+    "reasons": [
+      "fanqie_book_id is null for the renamed project",
+      "canonical_formal_until remains 0 and rewritten chapters are quality-passed candidates rather than publication-bound formal blobs",
+      "new-title publication profile and account-author-book binding are absent",
+      "synopsis, cover and platform creation metadata have not been rebound and audited for the renamed book",
+      "holistic publication READY and server upload revalidation have not run"
+    ],
+    "required_before_unblock": [
+      "CREATE_OR_CONFIRM_FANQIE_BOOK_FOR_NEW_TITLE",
+      "BIND_ACCOUNT_B_AUTHOR_TAOZHIXINGXING_AND_BOOK_ID",
+      "CREATE_PUBLICATION_PROFILE_FOR_RENAMED_PROJECT",
+      "REBIND_AND_AUDIT_SYNOPSIS_COVER_TAGS_AND_PLATFORM_METADATA",
+      "PROMOTE_VALIDATED_CANDIDATE_BLOBS_TO_CANONICAL_FORMAL_RANGE",
+      "RUN_FULL_BOOK_HOLISTIC_READY",
+      "RUN_SERVER_UPLOAD_EXACT_BLOB_REVALIDATION"
+    ]
+  },
+  "prose_production_status": "READY_FOR_CH049_CONTRACT_AND_ARC_PREWRITE",
+  "publication_upload_status": "BLOCKED_PENDING_NEW_TITLE_FANQIE_BOOK_BINDING_PUBLICATION_PROFILE_FORMAL_PROMOTION_HOLISTIC_READY_AND_SERVER_REVALIDATION",
+  "next_action": "GENERATE_CH049_CONTRACT_AND_RUN_RECORD_LOSS_ARC_PREWRITE_REVIEW",
+  "result": "PASS_WITH_CH049_UNBLOCKED_AND_UPLOAD_BLOCKED"
+}

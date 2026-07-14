@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.3",
+  "layout_id": "male-harem-e2e-001-LAYOUT-20260714-V1",
+  "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1",
+  "project_root": "novels/她们都以为我只救了她",
+  "workflow_router_path": "00_作品总控.md",
+  "formal_dir": "正文",
+  "candidate_dir": "草稿",
+  "checkpoint_dir": "检查点",
+  "commit_transaction_dir": "提交事务",
+  "audit_dir": "audits",
+  "chapter_ledger_dir": "章节事实账本",
+  "state_snapshot_dir": "状态快照",
+  "chapter_contract_dir": "章节合同",
+  "publication_dir": "发布资料",
+  "archive_dir": "归档",
+  "quality_gate_registry_path": "工程元数据/QUALITY_GATE_REGISTRY.json",
+  "creative_craft_profile_path": "工程元数据/CREATIVE_CRAFT_PROFILE.json",
+  "creative_craft_audit_registry_path": "工程元数据/CREATIVE_CRAFT_AUDIT_REGISTRY.json",
+  "source_contamination_baseline_path": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+  "source_contamination_audit_registry_path": "工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json",
+  "publication_profile_path": "工程元数据/PUBLICATION_PROFILE.json",
+  "chapter_filename_patterns": [
+    "^CH(?P<num>\\d{3})_.*\\.md$",
+    "^第(?P<num>\\d{1,4})章_.*\\.md$",
+    "^第(?P<num>\\d{1,4})章.*\\.md$"
+  ],
+  "chapter_title_detection": {
+    "remove_first_nonblank_line_when_matches": [
+      "^#\\s*第?\\s*\\d+\\s*章",
+      "^第\\s*\\d+\\s*章",
+      "^CH\\d{3}\\b"
+    ],
+    "must_record_extracted_title": true,
+    "must_record_title_removed": true
+  },
+  "status": "CANONICAL_LAYOUT_STANDARD_ACTIVE"
+}

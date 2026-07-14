@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "gate": "SOURCE_CONTAMINATION_RANGE_REVIEW_V1",
+  "project": "零点之后，城市不承认他活着",
+  "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+  "baseline_blob_sha": "622ce391435244bbb82424915cac3d5399125a4f",
+  "from_chapter": 21,
+  "to_chapter": 30,
+  "chapter_blob_set": [
+    {"chapter":"CH021","blob_sha":"377f5d01ccfdcfb55119022ae7e6602189b82c86"},
+    {"chapter":"CH022","blob_sha":"e61f0cde839149c5061e421a438acb89f7cb474d"},
+    {"chapter":"CH023","blob_sha":"b7719a5018a5ea1ad8943113707eae8191d574ff"},
+    {"chapter":"CH024","blob_sha":"eccfbb9803dfddc305c42156f4a4a0e1dbcfee19"},
+    {"chapter":"CH025","blob_sha":"fe3badcd39d9ac6c811864b90aab1241786268bd"},
+    {"chapter":"CH026","blob_sha":"84cff964228d9d7fbcdb8853f824d8e21cd7c263"},
+    {"chapter":"CH027","blob_sha":"4d504edc0ec46e2bb21350634f3508fb6d54e201"},
+    {"chapter":"CH028","blob_sha":"6577d6feb7093bfa0e534cccb644f08b9b2dd402"},
+    {"chapter":"CH029","blob_sha":"0cd05b69ccae58fbc64dc75a567b74e76c64fc3a"},
+    {"chapter":"CH030","blob_sha":"72deca759efc54c222f7e711b1d7d19deb36892f"}
+  ],
+  "source_reviews": [
+    {
+      "source_id": "EXT_COLLISION_NONHUMAN_HOUSEHOLD_REGISTRATION",
+      "acknowledged_proper_name_overlap": [],
+      "acknowledged_relationship_anchor_ids": [],
+      "acknowledged_opening_event_anchor_ids": [],
+      "acknowledged_mechanism_tags": [],
+      "comparison_evidence": {
+        "names": "CH021—CH030未复用观察源专名、机构名或角色称谓。",
+        "relationship": "梁振以限定证人为入口，后因当前胸痛成为患者；祁妄是事故证人与设计参与者。不存在公共机构持续为非人对象处理身份或生活事务的服务关系。",
+        "opening_chain": "本窗口承接2019白页事故的证言、三点预演、医疗照片挪用和07权限继承，未设置新对象到窗口办理身份事务。",
+        "mechanism": "核心机制为证言范围保护、医疗当前事实、来源分层恢复、精确限制、期限申诉及分项责任声明，不是户籍或身份证行政管理。",
+        "independent_difference": "所有医疗事件和限制措施均回指同一白页事故责任链，患者不是特殊行政类别，医院只保存当前临床事实。"
+      },
+      "current_range_evidence": {
+        "observed_current_range": "CH021—CH024完成证人边界、TRIAD-CHECK技术路径与封存医疗间；CH025—CH030完成当前抢救、事件容器、病历来源分层、限定限制、申诉和祁妄分项责任。",
+        "event_chain": "限定证言→技术路线闭合→拒绝唯一责任人→M12医疗间→先救治后核历史→医疗引用分类→同源副本去重→具体触发限制→期限与申诉→分项责任声明。",
+        "relationship": "林照夜既拒绝让祁妄承担全部罪责，也在出现可核触发时支持有限限制；协作依赖证据和可申诉边界，不依赖系统关系标签。",
+        "mechanism": "医疗只建立本次就诊事件，不恢复完整身份；限制只针对07字段进入旧继承链，不针对人物类别。",
+        "independent_difference": "冲突对象是记录来源、临床可信度和权限责任，不是隐藏群体的城市公共服务。"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "source_id": "EXT_COLLISION_NONHUMAN_SUBDISTRICT_OFFICE",
+      "acknowledged_proper_name_overlap": [],
+      "acknowledged_relationship_anchor_ids": [],
+      "acknowledged_opening_event_anchor_ids": [],
+      "acknowledged_mechanism_tags": [],
+      "comparison_evidence": {
+        "names": "无专名复用。",
+        "relationship": "工会、医院、数据中心、监察和联合办公室分别只为自身证言、临床、技术或限制决定签字，不形成基层窗口持续服务特殊群体的管线。",
+        "opening_chain": "入口为既有证人限定陈述与事故音频，不是公共行政岗位接待非人事务。",
+        "mechanism": "每章推进同一事故的来源和责任证据；不存在可替换的特殊对象办事单元。",
+        "independent_difference": "医疗节点用于证明冻结如何跨域扩散，限制制度用于防止永久风险标签，核心为智慧城市记录治理。"
+      },
+      "current_range_evidence": {
+        "observed_current_range": "场景轮换为工会法律援助室、隔离复核室、联合复核会、封存医疗间、急诊、监护病房、病历恢复席、医院会谈区、申诉复核和离线责任签署。",
+        "event_chain": "每一新事实均回到TRIAD-CHECK、M12照片和07继承，未脱离长线主案。",
+        "relationship": "证人、患者、限制对象和责任参与者四种角色保持分层，不由同一系统标签合并。",
+        "mechanism": "赢法是保留来源、限定用途、按期失效和独立申诉，不是恢复或授予公共身份。",
+        "independent_difference": "普通人的医疗和申诉权利成为叙事核心，不建立任何非人群体管理框架。"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "surface_scan": {
+    "forbidden_exact_terms": ["非人","户籍管理","给非人办","非人办证","异常居民","同住人"],
+    "hits": []
+  },
+  "continuity_checks": {
+    "047_reference_set_not_person_count": "PASS",
+    "M01_M12_are_medical_reference_ids_not_person_count": "PASS",
+    "07_permission_family_not_person_identifier": "PASS",
+    "witness_patient_and_responsibility_roles_not_auto_merged": "PASS",
+    "no_identity_restoration_or_certificate_issue": "PASS",
+    "current_clinical_fact_does_not_import_untrusted_history": "PASS",
+    "restriction_has_specific_trigger_scope_expiry_review_and_appeal": "PASS",
+    "emergency_medical_care_remains_available": "PASS",
+    "qi_wang_accepts_only_evidence_bound_responsibility": "PASS",
+    "all_events_trace_to_2019_white_page_incident": "PASS"
+  },
+  "result": "PASS",
+  "evidence_complete": true
+}

@@ -23,7 +23,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
 
-          root = Path('novels/离婚当天我接手了他的烂尾楼/formal')
+          root = Path('novels/离婚当天我接手了他的烂尾楼/正文')
           fixes = {
               'CH030_十章以后.md': {
                   '许知遥看他。\n\n“怎么？”': '许知遥看他：“怎么？”',
@@ -70,7 +70,7 @@ jobs:
         run: |
           git config user.name 'novel-workflow-bot'
           git config user.email 'actions@users.noreply.github.com'
-          git add 'novels/离婚当天我接手了他的烂尾楼/formal/CH030_十章以后.md' 'novels/离婚当天我接手了他的烂尾楼/formal/CH038_先把活干完.md'
+          git add 'novels/离婚当天我接手了他的烂尾楼/正文/CH030_十章以后.md' 'novels/离婚当天我接手了他的烂尾楼/正文/CH038_先把活干完.md'
           if git diff --cached --quiet; then
             echo 'No changes'
           else

@@ -30,18 +30,16 @@
     "status": "KNOWLEDGE_SATURATED_FOR_CURRENT_SCOPE",
     "deep_synthesis_passes": 3,
     "promoted_cross_sample_pattern_count": 16,
-    "marginal_gain_history": [
-      7,
-      6,
-      3,
-      0
-    ],
+    "marginal_gain_history": [7, 6, 3, 0],
     "operating_mode": "ON_DEMAND_INCREMENTAL_KB",
     "latest_transaction": "KB-KNOWLEDGE-SATURATION-FOUNDATION-23-20260708",
     "tracked_open_gaps": [
       "OPEN_KNOWLEDGE_GAP_FAST_TRANSMIGRATION_RECENT_NEW_BOOK_SIGNAL",
       "OPEN_KNOWLEDGE_GAP_MALE_HAREM_DISTINCT_HEROINES_READER_PROMISE_AND_RELATIONSHIP_ENGINE"
-    ]
+    ],
+    "human_navigation_patch": "workflow/v2.2-LTS/WORKFLOW_MARKET_SAMPLE_HUMAN_NAVIGATION_PATCH_20260714.md",
+    "book_asset_index_json": "market-kb/书目索引.json",
+    "book_asset_index_markdown": "market-kb/书目索引.md"
   },
   "novels": {
     "male-harem-e2e-001": {
@@ -55,59 +53,56 @@
       "current_volume_id": "VOL01",
       "current_arc_id": "ARC001",
       "latest_commit_id": "COMMIT_CH003_R1",
-      "next_action": "CONTINUE_NOVEL_FROM_CH004"
+      "next_action": "CONTINUE_NOVEL_FROM_CH004",
+      "project_layout_ref": "novels/她们都以为我只救了她/工程元数据/PROJECT_LAYOUT.json",
+      "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1"
     },
     "night-registrar-001": {
-      "title": "夜班户籍员：我给非人办身份证",
-      "project_path": "novels/夜班户籍员：我给非人办身份证",
-      "status": "BLOCKED_PENDING_HIGH_RISK_SOURCE_REWRITE_AND_LEGACY_AUDIT",
+      "title": "零点之后，城市不承认他活着",
+      "legacy_title": "夜班户籍员：我给非人办身份证",
+      "project_path": "novels/零点之后，城市不承认他活着",
+      "legacy_project_path": "novels/夜班户籍员：我给非人办身份证",
+      "status": "SOURCE_SAFE_REWRITE_COMPLETE_CH001_CH048_CH049_CONTRACT_READY_UPLOAD_BLOCKED",
       "fanqie_account": "account-b",
       "expected_author_name": "桃枝醒醒",
       "fanqie_book_id": null,
-      "canonical_formal_until": 44,
-      "formal_until": 44,
-      "historical_transaction_material_until": 44,
-      "existing_candidate_chapters": [],
-      "current_volume_id": "VOL02",
-      "current_arc_id": "ARC004",
-      "latest_canonical_commit_id": "COMMIT_CH044_R1",
-      "latest_historical_commit_id": "COMMIT_CH044_R1",
-      "recovery_rebind_ref": "novels/夜班户籍员：我给非人办身份证/handoff/RECOVERY_REBIND_CH011_CH019_20260712.json",
-      "next_action": "REWRITE_TITLE_AND_CORE_SOURCE_SURFACE_THEN_BUILD_LEGACY_SOURCE_BASELINE_AND_REAUDIT",
+      "canonical_formal_until": 0,
+      "formal_until": 0,
+      "legacy_formal_until": 48,
+      "candidate_rewrite_until": 48,
+      "rewritten_quality_pass_until": 48,
+      "source_safe_contract_until": 48,
+      "current_volume_id": "VOL01",
+      "current_arc_id": "ARC001",
+      "next_action": "OPEN_NEW_CHAT_AND_GENERATE_CH049_CONTRACT_AND_RUN_RECORD_LOSS_ARC_PREWRITE_REVIEW",
       "execution_origin": "web_chatgpt",
       "execution_owner": "web_chatgpt",
-      "ownership_started_at": "2026-07-13",
-      "ownership_entry_event": "USER_RESUMED_NIGHT_REGISTRAR_ARC004_IN_WEB_CHATGPT",
+      "ownership_started_at": "2026-07-14",
+      "ownership_entry_event": "USER_RESUMED_SOURCE_SAFE_REWRITE_CH041_CH048_IN_NEW_CHAT",
       "working_branch": "main",
-      "server_listener_scope": [
-        "market_sample_book_download",
-        "sample_packet_upload",
-        "fanqie_draft_box_upload"
-      ],
-      "cancelled_server_request_ref": "server-write-requests/cancelled/write-20260712-night-registrar-ch020-machine-r1.json",
-      "publication_upload_status": "BLOCKED_PENDING_PUBLICATION_SETUP",
-      "prose_production_status": "BLOCKED_PENDING_HIGH_RISK_SOURCE_REWRITE_AND_LEGACY_AUDIT",
-      "recovery_rebind_status": "COMPLETED_CH011_CH019",
-      "canonical_rebind_ref": "audits/CANONICAL_REBIND_CH011_CH019_20260713.json",
-      "arc003_prewrite_receipt_ref": "novels/夜班户籍员：我给非人办身份证/检查点/ARC003_PREWRITE_READY_20260713.json",
-      "latest_handoff_ref": "novels/夜班户籍员：我给非人办身份证/handoff/SESSION_HANDOFF_ARC004_CH035_CH040_PASS_20260713.json",
-      "creative_craft_profile_ref": "novels/夜班户籍员：我给非人办身份证/工程元数据/CREATIVE_CRAFT_PROFILE.json",
-      "creative_craft_profile_blob_sha": "1c498406471195d9abd0829ef54dc0ecc2866698",
-      "creative_craft_task_ref": "novels/夜班户籍员：我给非人办身份证/工程元数据/FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH034_20260713.json",
-      "creative_craft_audit_registry_ref": "novels/夜班户籍员：我给非人办身份证/audits/FULL_CREATIVE_CRAFT_REAUDIT_CH026_CH034_FINAL_EVIDENCE_PACKET_20260713.json#audits",
-      "creative_craft_gate_overlay_ref": "novels/夜班户籍员：我给非人办身份证/audits/FULL_CREATIVE_CRAFT_REAUDIT_CH026_CH034_FINAL_EVIDENCE_PACKET_20260713.json#gate_overlay",
-      "creative_craft_validation_ref": "novels/夜班户籍员：我给非人办身份证/audits/FULL_CREATIVE_CRAFT_REAUDIT_CH026_CH034_FINAL_EVIDENCE_PACKET_20260713.json#audits.full_historical_range_ch001_ch034",
-      "platform_incident_resolution_ref": "novels/夜班户籍员：我给非人办身份证/audits/FULL_CREATIVE_CRAFT_REAUDIT_CH021_CH025_EVIDENCE_PACKET_20260713.json#platform_incident_resolution",
-      "reaudit_scope": "CH001-CH034",
-      "reaudited_until": 34,
-      "active_reaudit_batch": null,
-      "finalization_mode": "DIRECT_EXACT_BLOB_OVERLAY_AFTER_ACTIONS_TRIGGER_SUPPRESSION",
-      "latest_evidence_packet_ref": "novels/夜班户籍员：我给非人办身份证/检查点/HOLISTIC_READY_PROMOTION_CH044_R1_WEB_MACHINE_20260713.json",
-      "session_rotation_required": false,
-      "session_rotation_checkpoint": "novels/夜班户籍员：我给非人办身份证/状态快照/STATE_SNAPSHOT_CH044_R1_WEB_20260713.json",
-      "arc004_prewrite_receipt_ref": "novels/夜班户籍员：我给非人办身份证/检查点/ARC004_PREWRITE_READY_20260713.json",
-      "source_contamination_status": "HIGH_PLATFORM_SIMILARITY_RISK_REWRITE_REQUIRED",
-      "source_contamination_audit_ref": "novels/夜班户籍员：我给非人办身份证/audits/SOURCE_CONTAMINATION_LEGACY_AUDIT_20260714.md"
+      "server_listener_scope": ["market_sample_book_download", "sample_packet_upload"],
+      "publication_upload_status": "BLOCKED_PENDING_NEW_TITLE_FANQIE_BOOK_BINDING_PUBLICATION_PROFILE_FORMAL_PROMOTION_HOLISTIC_READY_AND_SERVER_REVALIDATION",
+      "prose_production_status": "READY_FOR_CH049_CONTRACT_AND_ARC_PREWRITE",
+      "legacy_ready_receipts_status": "INVALIDATED_BY_TITLE_CORE_AND_FORMAL_BLOB_CHANGE",
+      "latest_checkpoint_ref": "novels/零点之后，城市不承认他活着/检查点/FULL_SOURCE_SAFE_REWRITE_COMPLETION_AND_GATE_DECISION_20260714.json",
+      "latest_handoff_ref": "novels/零点之后，城市不承认他活着/handoff/SESSION_HANDOFF_CH041_CH048_FULL_SOURCE_SAFE_REWRITE_COMPLETE_20260714.md",
+      "session_rotation_required": true,
+      "session_rotation_checkpoint": "novels/零点之后，城市不承认他活着/检查点/FULL_SOURCE_SAFE_REWRITE_COMPLETION_AND_GATE_DECISION_20260714.json",
+      "main_route_sync_ref": "workflow/route-checkpoints/MAIN_SEMANTIC_INTEGRATION_20260715.json",
+      "source_contamination_status": "SOURCE_SAFE_REWRITE_COMPLETE_CH001_CH048_FULL_BOOK_EXACT_BLOB_PASS",
+      "source_contamination_baseline_ref": "novels/零点之后，城市不承认他活着/工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+      "source_contamination_registry_ref": "novels/零点之后，城市不承认他活着/工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json",
+      "latest_source_contamination_range_review_ref": "novels/零点之后，城市不承认他活着/audits/SOURCE_CONTAMINATION_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+      "full_book_source_contamination_audit_ref": "novels/零点之后，城市不承认他活着/audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json",
+      "latest_p0_ref": "novels/零点之后，城市不承认他活着/audits/P0_NUMERIC_MANIFEST_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+      "latest_creative_craft_ref": "novels/零点之后，城市不承认他活着/audits/CREATIVE_CRAFT_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+      "latest_strong_qa_ref": "novels/零点之后，城市不承认他活着/audits/CHAPTER_STRONG_QA_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+      "latest_local_window_ref": "novels/零点之后，城市不承认他活着/检查点/LOCAL_8_CHAPTER_AUDIT_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+      "source_rewrite_map_ref": "novels/零点之后，城市不承认他活着/归档/rewrite/CH001_CH048_REWRITE_MAP_20260714.md",
+      "source_rewrite_task_ref": "novels/零点之后，城市不承认他活着/工程元数据/FULL_SOURCE_SAFE_REWRITE_CH001_CH048_20260714.json",
+      "completion_gate_ref": "novels/零点之后，城市不承认他活着/检查点/FULL_SOURCE_SAFE_REWRITE_COMPLETION_AND_GATE_DECISION_20260714.json",
+      "project_layout_ref": "novels/零点之后，城市不承认他活着/工程元数据/PROJECT_LAYOUT.json",
+      "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1"
     },
     "border-granary-001": {
       "title": "六零边疆：我把荒漠修成粮仓",
@@ -125,11 +120,7 @@
       "ownership_started_at": "2026-07-13",
       "ownership_entry_event": "USER_AUTHORIZED_FULL_CREATIVE_CRAFT_REAUDIT_IN_WEB_CHATGPT",
       "working_branch": "chatgpt/full-creative-craft-reaudit-border-granary-20260713",
-      "server_listener_scope": [
-        "market_sample_book_download",
-        "sample_packet_upload",
-        "fanqie_draft_box_upload"
-      ],
+      "server_listener_scope": ["market_sample_book_download", "sample_packet_upload", "fanqie_draft_box_upload"],
       "publication_upload_status": "BLOCKED_PENDING_SYNOPSIS_REBIND_HOLISTIC_READY_AND_SERVER_REVALIDATION",
       "prose_production_status": "READY_FOR_CH067_CONTRACT_AND_ARC_PREWRITE",
       "creative_craft_profile_ref": "novels/六零边疆：我把荒漠修成粮仓/工程元数据/CREATIVE_CRAFT_PROFILE.json",
@@ -153,9 +144,7 @@
       "source_correction_merged_commit": "7ec024ccbf92df0a58b4b5ef724e6ad1abfdbfbc",
       "signed_title_locked": true,
       "signed_cover_locked": true,
-      "allowed_publication_change_scope": [
-        "INTRODUCTION_ONLY"
-      ],
+      "allowed_publication_change_scope": ["INTRODUCTION_ONLY"],
       "publication_profile_ref": "novels/六零边疆：我把荒漠修成粮仓/工程元数据/PUBLICATION_PROFILE.json",
       "latest_production_merged_commit": "c4d2adf24d1e88403182cfb1b5bc1d8c3904e8a1",
       "current_contract_id": "CONTRACT_CH067_PENDING",
@@ -165,49 +154,67 @@
       "latest_commit_id": "COMMIT_CH066_R1",
       "latest_commit_status": "COMMITTED",
       "latest_machine_p0_ref": "novels/六零边疆：我把荒漠修成粮仓/audits/P0_DIALOGUE_VISUAL_CH066_CANONICAL_CURRENT_BLOB_20260714.json",
-      "canonical_machine_p0_ref": "novels/六零边疆：我把荒漠修成粮仓/audits/P0_DIALOGUE_VISUAL_CH066_CANONICAL_CURRENT_BLOB_20260714.json"
+      "canonical_machine_p0_ref": "novels/六零边疆：我把荒漠修成粮仓/audits/P0_DIALOGUE_VISUAL_CH066_CANONICAL_CURRENT_BLOB_20260714.json",
+      "project_layout_ref": "novels/六零边疆：我把荒漠修成粮仓/工程元数据/PROJECT_LAYOUT.json",
+      "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1"
+    },
+    "shoufu-triplets-001": {
+      "title": "首辅绝嗣？我一胎三宝堵他满门",
+      "project_path": "novels/首辅绝嗣？我一胎三宝堵他满门",
+      "status": "MIGRATED_LEGACY_CH001_CH088_REVALIDATION_REQUIRED",
+      "fanqie_account": "account-a",
+      "expected_author_name": "西大水怪",
+      "fanqie_book_id": "7652965171274468376",
+      "canonical_formal_until": 0,
+      "formal_until": 0,
+      "legacy_imported_until": 88,
+      "working_branch": "main",
+      "project_layout_ref": "novels/首辅绝嗣？我一胎三宝堵他满门/工程元数据/PROJECT_LAYOUT.json",
+      "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1",
+      "publication_upload_status": "BLOCKED_PENDING_MIGRATED_EXACT_BLOB_REVALIDATION",
+      "prose_production_status": "BLOCKED_PENDING_LEGACY_FULL_REVALIDATION",
+      "next_action": "RUN_LEGACY_CH001_CH088_SOURCE_CONTAMINATION_CREATIVE_CRAFT_P0_STRONG_QA_AND_HOLISTIC_REVALIDATION",
+      "source_repository": "xiaodingdang2333/ai",
+      "source_commit": "e7c65a5c05817490c4f08b421d9d50ce8af9019f"
     }
   },
   "current_task": {
-    "status": "BLOCKED_PENDING_HIGH_RISK_SOURCE_REWRITE_AND_LEGACY_AUDIT",
-    "type": "NIGHT_REGISTRAR_ARC004_CONTINUE",
-    "phase": "HIGH_RISK_SOURCE_REWRITE_AND_LEGACY_AUDIT_REQUIRED_BEFORE_NEXT_CHAPTER",
-    "selected_title": "夜班户籍员：我给非人办身份证",
+    "status": "SESSION_ROTATION_REQUIRED_AFTER_FULL_SOURCE_SAFE_REWRITE_COMPLETE",
+    "type": "NIGHT_REGISTRAR_RECORD_LOSS_ARC_BOOTSTRAP",
+    "phase": "CH001_CH048_SOURCE_SAFE_COMPLETE_CH049_CONTRACT_READY_UPLOAD_BLOCKED",
+    "selected_title": "零点之后，城市不承认他活着",
+    "legacy_title": "夜班户籍员：我给非人办身份证",
     "project_id": "night-registrar-001",
-    "project_path": "novels/夜班户籍员：我给非人办身份证",
+    "project_path": "novels/零点之后，城市不承认他活着",
+    "legacy_project_path": "novels/夜班户籍员：我给非人办身份证",
     "execution_origin": "web_chatgpt",
     "execution_owner": "web_chatgpt",
     "working_branch": "main",
     "active_branch_or_ref": "main",
-    "canonical_formal_until": 44,
-    "formal_until": 44,
-    "historical_ready_until": 44,
-    "latest_canonical_commit_id": "COMMIT_CH044_R1",
-    "current_volume_id": "VOL02",
-    "current_arc_id": "ARC004",
-    "handoff_path": "novels/夜班户籍员：我给非人办身份证/handoff/SESSION_HANDOFF_ARC004_CH035_CH040_PASS_20260713.json",
-    "creative_craft_profile_ref": "novels/夜班户籍员：我给非人办身份证/工程元数据/CREATIVE_CRAFT_PROFILE.json",
-    "creative_craft_profile_blob_sha": "1c498406471195d9abd0829ef54dc0ecc2866698",
-    "next_action": "REWRITE_TITLE_AND_CORE_SOURCE_SURFACE_THEN_BUILD_LEGACY_SOURCE_BASELINE_AND_REAUDIT",
-    "publication_upload_status": "BLOCKED_PENDING_PUBLICATION_SETUP",
-    "prose_production_status": "BLOCKED_PENDING_HIGH_RISK_SOURCE_REWRITE_AND_LEGACY_AUDIT",
-    "session_rotation_required": false,
-    "safe_checkpoint": "novels/夜班户籍员：我给非人办身份证/状态快照/STATE_SNAPSHOT_CH044_R1_WEB_20260713.json",
-    "next_chapter": "CH045",
-    "source_contamination_audit_ref": "novels/夜班户籍员：我给非人办身份证/audits/SOURCE_CONTAMINATION_LEGACY_AUDIT_20260714.md"
+    "canonical_formal_until": 0,
+    "candidate_rewrite_until": 48,
+    "rewritten_quality_pass_until": 48,
+    "legacy_formal_until": 48,
+    "current_volume_id": "VOL01",
+    "current_arc_id": "ARC002_RECORD_LOSS_PENDING_PREWRITE",
+    "handoff_path": "novels/零点之后，城市不承认他活着/handoff/SESSION_HANDOFF_CH041_CH048_FULL_SOURCE_SAFE_REWRITE_COMPLETE_20260714.md",
+    "safe_checkpoint": "novels/零点之后，城市不承认他活着/检查点/FULL_SOURCE_SAFE_REWRITE_COMPLETION_AND_GATE_DECISION_20260714.json",
+    "next_action": "OPEN_NEW_CHAT_AND_GENERATE_CH049_CONTRACT_AND_RUN_RECORD_LOSS_ARC_PREWRITE_REVIEW",
+    "publication_upload_status": "BLOCKED_PENDING_NEW_TITLE_FANQIE_BOOK_BINDING_PUBLICATION_PROFILE_FORMAL_PROMOTION_HOLISTIC_READY_AND_SERVER_REVALIDATION",
+    "prose_production_status": "READY_FOR_CH049_CONTRACT_AND_ARC_PREWRITE",
+    "session_rotation_required": true,
+    "main_route_sync_ref": "workflow/route-checkpoints/MAIN_SEMANTIC_INTEGRATION_20260715.json",
+    "source_contamination_baseline_ref": "novels/零点之后，城市不承认他活着/工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "source_contamination_range_review_ref": "novels/零点之后，城市不承认他活着/audits/SOURCE_CONTAMINATION_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+    "full_book_source_contamination_audit_ref": "novels/零点之后，城市不承认他活着/audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json",
+    "quality_checkpoint_ref": "novels/零点之后，城市不承认他活着/检查点/FULL_SOURCE_SAFE_REWRITE_COMPLETION_AND_GATE_DECISION_20260714.json"
   },
   "short_command_protocol": {
     "command": "启动当前小说生产任务",
     "mode": "EXECUTE_CURRENT_NEXT_ACTION_TO_TERMINAL_STATE",
     "status_only_response_forbidden": true,
-    "current_required_terminal_state": "CH045_WRITTEN_AND_CLOSED_OR_EXPLICIT_GATE_FAILURE",
-    "stop_only_for": [
-      "LOGIN_REQUIRED",
-      "USER_EXCLUSIVE_AUTHORIZATION_REQUIRED",
-      "PLATFORM_HARD_ERROR",
-      "GIT_CONFLICT_REQUIRING_USER_DECISION",
-      "SESSION_ROTATION_REQUIRED"
-    ]
+    "current_required_terminal_state": "CH049_CONTRACT_AND_RECORD_LOSS_ARC_PREWRITE_PASS_OR_EXPLICIT_GATE_FAILURE",
+    "stop_only_for": ["LOGIN_REQUIRED", "USER_EXCLUSIVE_AUTHORIZATION_REQUIRED", "PLATFORM_HARD_ERROR", "GIT_CONFLICT_REQUIRING_USER_DECISION", "SESSION_ROTATION_REQUIRED"]
   },
   "entry_commands": {
     "web_new_book": "在Web ChatGPT发出新开小说命令 => execution_origin=web_chatgpt, execution_owner=web_chatgpt",
@@ -222,11 +229,7 @@
     "web_origin": {
       "execution_owner": "web_chatgpt",
       "owner_scope": "COMPLETE_NOVEL_PRODUCTION_WORKFLOW",
-      "server_listener_scope": [
-        "market_sample_book_download",
-        "sample_packet_upload",
-        "fanqie_draft_box_upload"
-      ]
+      "server_listener_scope": ["market_sample_book_download", "sample_packet_upload", "fanqie_draft_box_upload"]
     },
     "server_origin": {
       "execution_owner": "server_codex",
@@ -243,40 +246,40 @@
     "continue_novel": "active session owner resolves the project, recovers unfinished state and executes MILLION_WORD_RESUME",
     "knowledge_update": "server listener may acquire samples and upload Packets; teardown and merge belong to the active session owner",
     "same_foundation_deep_teardown": "STOP_BY_DEFAULT_AT_CURRENT_SCOPE_SATURATION",
-    "sample_source_priority_for_current_task": [
-      "起点",
-      "飞卢",
-      "七猫",
-      "番茄"
-    ],
+    "sample_source_priority_for_current_task": ["起点", "飞卢", "七猫", "番茄"],
     "current_sample_semantic_claim_policy": "STRUCTURAL_METADATA_ONLY_DO_NOT_CLAIM_FULL_TEXT_OR_SEMANTIC_TEARDOWN",
     "scoped_execution_gates": {
       "male-harem-e2e-001": {
         "formal_write_gate": "SATISFIED_REAL_FANQIE_BOOK_ID_7660787631877278744_COMMITTED_BEFORE_WEB_WRITES_CHAPTER_1"
       },
       "night-registrar-001": {
-        "recovery_gate": "SATISFIED_CH011_CH019_CANONICAL_REBOUND",
-        "publication_gate": "BLOCKED_PENDING_PUBLICATION_SETUP",
-        "prose_gate": "BLOCKED_PENDING_HIGH_RISK_SOURCE_REWRITE_AND_LEGACY_AUDIT",
+        "publication_gate": "BLOCKED_PENDING_NEW_TITLE_FANQIE_BOOK_BINDING_PUBLICATION_PROFILE_FORMAL_PROMOTION_HOLISTIC_READY_AND_SERVER_REVALIDATION",
+        "prose_gate": "SESSION_ROTATION_REQUIRED; CH049_CONTRACT_AND_ARC_PREWRITE_ALLOWED; DIRECT_CH049_PROSE_BLOCKED_UNTIL_CONTRACT_AND_PREWRITE_PASS",
+        "legacy_gate": "ALL_OLD_READY_AND_QA_RECEIPTS_INVALIDATED",
         "machine_gate_executor": "web_chatgpt",
         "server_listener_only": true,
-        "historical_reaudit_gate": "SATISFIED_CH001_CH034_FULL_PASS",
-        "arc_gate": "ARC004_BLOCKED_PENDING_SOURCE_REWRITE_AND_LEGACY_AUDIT",
-        "session_rotation_gate": "SATISFIED_BY_NEW_CHAT_AND_CH041_COMMIT"
+        "source_gate": "SATISFIED_CH001_CH048_FULL_BOOK_EXACT_BLOB_PASS",
+        "session_rotation_gate": "NEW_CHAT_REQUIRED_BEFORE_CH049_CONTRACT_AND_RECORD_LOSS_ARC_PREWRITE"
       },
       "border-granary-001": {
         "publication_gate": "BLOCKED_PENDING_SYNOPSIS_REBIND_HOLISTIC_READY_AND_SERVER_REVALIDATION",
-        "prose_gate": "READY_FOR_CH067_CONTRACT_AND_ARC_PREWRITE",
+        "prose_gate": "CH067_CONTRACT_AND_ARC_PREWRITE_REQUIRED",
         "machine_gate_executor": "web_chatgpt",
         "server_listener_only": true,
         "historical_reaudit_gate": "CH001_CH060_FORMAL_CREATIVE_CRAFT_REVIEW_REQUIRED",
         "session_rotation_gate": "CH001_CH010_CHECKPOINT_REQUIRES_NEW_CHAT_BEFORE_CH011",
         "source_contamination_gate": "SATISFIED_CH001_CH066_WITH_SIGNED_TITLE_RESIDUAL_WATCH",
         "signed_title_gate": "LOCKED_NO_TITLE_OR_COVER_CHANGE_INTRODUCTION_ONLY"
+      },
+      "shoufu-triplets-001": {
+        "publication_gate": "BLOCKED_PENDING_MIGRATED_EXACT_BLOB_REVALIDATION",
+        "prose_gate": "BLOCKED_PENDING_LEGACY_CH001_CH088_FULL_REVALIDATION",
+        "source_gate": "REVALIDATION_REQUIRED",
+        "canonical_formal_gate": "ZERO_UNTIL_EXACT_BLOB_PROMOTION"
       }
     }
   },
-  "updated_at": "2026-07-14",
+  "updated_at": "2026-07-15",
   "source_contamination": {
     "protocol": "SOURCE_CONTAMINATION_FIREWALL",
     "policy_ref": "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md",
@@ -288,5 +291,19 @@
     "regression_test": "scripts/novel_quality_runtime/selftest_source_contamination.py",
     "external_collision_discovery_required_before_chapter_1": true,
     "external_collision_record_role": "EXTERNAL_COLLISION_WATCHLIST"
+  },
+  "novel_layout_standard": {
+    "id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1",
+    "ref": "workflow/v2.2-LTS/NOVEL_PROJECT_LAYOUT_STANDARD.json",
+    "status": "ACTIVE",
+    "all_discovered_projects_normalized": true
+  },
+  "main_semantic_integration": {
+    "status": "PASS",
+    "integration_date": "2026-07-15",
+    "main_parent": "00c84dd1286ee9025acd41194a120d373cec7403",
+    "active_parent": "674615e238d16c5545f99e7de5b866748649a5c3",
+    "merge_commit": "15d77e7bdcd9a058aeacd3fec28cbfc8b35d9e50",
+    "receipt_ref": "workflow/route-checkpoints/MAIN_SEMANTIC_INTEGRATION_20260715.json"
   }
 }

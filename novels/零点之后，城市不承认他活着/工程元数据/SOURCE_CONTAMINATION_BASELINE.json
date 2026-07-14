@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "gate": "SOURCE_CONTAMINATION_BASELINE_V1",
+  "status": "ACTIVE_REWRITE",
+  "project_id": "night-registrar-001",
+  "project_title": "零点之后，城市不承认他活着",
+  "legacy_title": "夜班户籍员：我给非人办身份证",
+  "source_scope": {
+    "market_kb_snapshot_id": "KB-FOUNDATION-023-SATURATED",
+    "market_sample_set_id": "JJWXC_PUBLIC_WINDOW_4_USED_AT_LEGACY_BOOTSTRAP",
+    "writer_context_policy": "FUNCTIONAL_SYNTHESIS_ONLY_PROTECTED_SURFACE_EXCLUDED",
+    "collision_discovery": {
+      "status": "PASS_WITH_WATCHLIST",
+      "search_terms": [
+        "\"零点之后，城市不承认他活着\"",
+        "\"城市不承认他活着\" 小说",
+        "\"活人被系统判定死亡\" 小说",
+        "\"被城市系统抹去\" 小说 47人"
+      ],
+      "metadata_source_refs": [
+        "https://www.jjwxc.net/onebook.php?novelid=8557813",
+        "https://www.jjwxc.net/onebook.php?novelid=3889822"
+      ],
+      "watchlist_status": "TWO_HIGH_RISK_LEGACY_COLLISIONS_REGISTERED_NEW_TITLE_NO_EXACT_MATCH_FOUND_20260714"
+    }
+  },
+  "source_records": [
+    {
+      "source_id": "EXT_COLLISION_NONHUMAN_HOUSEHOLD_REGISTRATION",
+      "record_role": "EXTERNAL_COLLISION_WATCHLIST",
+      "title": "非人类户籍管理处",
+      "author": "一碗好粥",
+      "source_public_ref": "https://www.jjwxc.net/onebook.php?novelid=8557813",
+      "protected_proper_names": [],
+      "protected_relationship_anchors": [
+        {
+          "id": "REL_EXT_01",
+          "summary": "现代编制或公共机构人员面向非人对象持续处理身份与公共生活事务",
+          "semantic_tags": ["PUBLIC_INSTITUTION_SERVICE_PROVIDER", "NONHUMAN_CLIENT_CLASS", "RECURRING_CASE_ADMINISTRATION"],
+          "distinctiveness": "HIGH"
+        }
+      ],
+      "protected_opening_event_anchors": [
+        {
+          "id": "OPEN_EXT_01",
+          "summary": "普通公共机构工作人员进入非正常部门并开始受理非人身份事务",
+          "semantic_tags": ["CIVIL_SERVANT_ENTERS_HIDDEN_DEPARTMENT", "NONHUMAN_IDENTITY_CASE_OPENING"],
+          "distinctiveness": "HIGH"
+        }
+      ],
+      "protected_mechanism_tags": ["NONHUMAN_HOUSEHOLD_OR_IDENTITY_ADMINISTRATION"],
+      "allowed_functional_takeaways": ["开篇迅速呈现可见冲突", "制度规则必须产生现实后果"],
+      "excluded_surface": ["非人+户籍/身份管理机构+个案办理的组合", "专名、关系网、开篇事件链和原始表达"],
+      "source_content_ref": null,
+      "source_content_access_basis": "PUBLIC_METADATA_ONLY"
+    },
+    {
+      "source_id": "EXT_COLLISION_NONHUMAN_SUBDISTRICT_OFFICE",
+      "record_role": "EXTERNAL_COLLISION_WATCHLIST",
+      "title": "非人类街道办",
+      "author": "醉饮长歌",
+      "source_public_ref": "https://www.jjwxc.net/onebook.php?novelid=3889822",
+      "protected_proper_names": [],
+      "protected_relationship_anchors": [
+        {
+          "id": "REL_EXT_02",
+          "summary": "基层公共机构常规处理在人类城市生活的非人事务",
+          "semantic_tags": ["GRASSROOTS_PUBLIC_OFFICE", "NONHUMAN_URBAN_PUBLIC_AFFAIRS", "SERIAL_CASE_SERVICE"],
+          "distinctiveness": "HIGH"
+        }
+      ],
+      "protected_opening_event_anchors": [
+        {
+          "id": "OPEN_EXT_02",
+          "summary": "以公共行政岗位为入口接触非人群体并持续解决城市事务",
+          "semantic_tags": ["PUBLIC_ADMIN_JOB_OPENING", "NONHUMAN_CASE_PIPELINE"],
+          "distinctiveness": "HIGH"
+        }
+      ],
+      "protected_mechanism_tags": ["NONHUMAN_PUBLIC_AFFAIRS_CASEWORK"],
+      "allowed_functional_takeaways": ["单元事件服务长线主线", "规则冲突必须有社会后果"],
+      "excluded_surface": ["街道/窗口常规服务非人的承重组合", "专名、关系网、开篇事件链和原始表达"],
+      "source_content_ref": null,
+      "source_content_access_basis": "PUBLIC_METADATA_ONLY"
+    }
+  ],
+  "project_surface": {
+    "proper_names": ["林照夜", "祁妄", "林清和", "顾见微", "徐景山", "白页节点", "城域一致性网"],
+    "relationship_anchors": [
+      {
+        "id": "PROJECT_REL_01",
+        "summary": "内部数据核验员与被系统判死的关键证人建立可终止、需提前披露的事故调查协作",
+        "semantic_tags": ["AUDITOR_WITNESS_COOPERATION", "DISCLOSURE_DUTY", "TERMINABLE_INVESTIGATION_ALLIANCE"],
+        "distinctiveness": "HIGH"
+      }
+    ],
+    "opening_event_anchors": [
+      {
+        "id": "PROJECT_OPEN_01",
+        "summary": "零点维护时内部数据中心发现现场活人与死亡主记录冲突",
+        "semantic_tags": ["INTERNAL_DATA_MAINTENANCE", "LIVING_PERSON_DEAD_RECORD_CONFLICT"],
+        "distinctiveness": "HIGH"
+      },
+      {
+        "id": "PROJECT_OPEN_02",
+        "summary": "女主只建立当前事实保全，不恢复身份或发放证件",
+        "semantic_tags": ["CURRENT_FACT_PRESERVATION", "NO_IDENTITY_RESTORATION"],
+        "distinctiveness": "HIGH"
+      },
+      {
+        "id": "PROJECT_OPEN_03",
+        "summary": "多设备生成互斥位置，指向2019白页事故引用集合",
+        "semantic_tags": ["CONFLICTING_DEVICE_RECORDS", "2019_INCIDENT_EVIDENCE"],
+        "distinctiveness": "HIGH"
+      }
+    ],
+    "mechanism_tags": ["CURRENT_FACT_EVIDENCE_PACKAGE", "RECORD_REALITY_FEEDBACK", "DISTRIBUTED_RESPONSIBILITY_SIGNATURE", "047_REFERENCE_SET_NOT_PERSON_COUNT"]
+  },
+  "source_reviews": [
+    {
+      "source_id": "EXT_COLLISION_NONHUMAN_HOUSEHOLD_REGISTRATION",
+      "acknowledged_proper_name_overlap": [],
+      "acknowledged_relationship_anchor_ids": [],
+      "acknowledged_opening_event_anchor_ids": [],
+      "acknowledged_mechanism_tags": [],
+      "comparison_evidence": {
+        "names": "新项目专名与公开元数据未发现复用。",
+        "relationship": "女主是内部数据核验员，男主是事故关键证人；不存在公共机构持续服务非人客户的关系。",
+        "opening_chain": "开篇处理活人与死亡记录冲突，只保存当前事实，不办理户籍或身份证。",
+        "mechanism": "核心机制是记录来源隔离和多方事实签名，不是非人身份行政管理。",
+        "independent_difference": "全书围绕2019数据事故责任链和记录如何反向影响智慧城市系统展开。"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "source_id": "EXT_COLLISION_NONHUMAN_SUBDISTRICT_OFFICE",
+      "acknowledged_proper_name_overlap": [],
+      "acknowledged_relationship_anchor_ids": [],
+      "acknowledged_opening_event_anchor_ids": [],
+      "acknowledged_mechanism_tags": [],
+      "comparison_evidence": {
+        "names": "无专名复用。",
+        "relationship": "没有街道或基层窗口面向非人群体的常规服务管线。",
+        "opening_chain": "入口为内部维护事故，不是上岗处理非人公共事务。",
+        "mechanism": "每个案例均是同一白页事故的证据节点，禁止独立的特殊对象办事单元。",
+        "independent_difference": "故事核心是错误记录、模型责任与可审计纠错，而非隐藏族群的城市管理。"
+      },
+      "verdict": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+name: Novel Project Layout Validation
+
+on:
+  pull_request:
+    paths:
+      - 'novels/**'
+      - 'workflow/v2.2-LTS/NOVEL_PROJECT_LAYOUT_STANDARD.*'
+      - 'scripts/validate_novel_project_layout.py'
+  push:
+    branches:
+      - main
+    paths:
+      - 'novels/**'
+      - 'workflow/v2.2-LTS/NOVEL_PROJECT_LAYOUT_STANDARD.*'
+      - 'scripts/validate_novel_project_layout.py'
+
+permissions:
+  contents: read
+
+jobs:
+  validate-layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate every novel project
+        run: |
+          python scripts/validate_novel_project_layout.py \
+            --json-output workflow/NOVEL_LAYOUT_VALIDATION_LATEST.json
