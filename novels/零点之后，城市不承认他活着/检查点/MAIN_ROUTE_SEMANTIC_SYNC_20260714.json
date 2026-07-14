@@ -3,17 +3,21 @@
   "checkpoint_id": "MAIN-ROUTE-SEMANTIC-SYNC-20260714",
   "project": "零点之后，城市不承认他活着",
   "working_branch": "chatgpt/night-record-erasure-rewrite-20260714",
-  "main_head_commit": "342530dd27d4bc753e9d2b6e6fdc2476551b5007",
-  "main_change_scope": "border-granary-001 signed title lock preserved; CH066 committed and source-safe; CH067 contract required; three route/trigger files copied",
+  "main_head_commit": "c1517d2b5ca36360acdde5304e870b4ddfd998b0",
+  "main_change_scope": "Preserve border-granary CH066/CH067 route and synchronize latest server sample-acquisition provider/runtime/schema changes; no night-project route rollback.",
   "copied_main_files": [
     "workflow/route-checkpoints/BORDER_GRANARY_SOURCE_REMEDIATION_ROUTE_20260714.json",
     "workflow/route-checkpoints/BORDER_GRANARY_SIGNED_TITLE_ROUTE_20260714.json",
     "workflow/route-checkpoints/BORDER_GRANARY_CH066_ROUTE_20260714.json",
-    "web-workflow-triggers/route-border-granary-ch066.json"
+    "web-workflow-triggers/route-border-granary-ch066.json",
+    "server-integration/SAMPLE_ACQUISITION_PROVIDERS.json",
+    "server-integration/SAMPLE_ACQUISITION_RUNTIME.md",
+    "server-integration/schemas/sample-request.schema.json",
+    "server-integration/schemas/sample-status.schema.json"
   ],
-  "preserved_night_project_state": "SOURCE_SAFE_QUALITY_PASS_CH001_CH020_CH021_CH048_BLOCKED",
-  "merge_policy": "LATEST_MAIN_CONTENT_SEMANTIC_FIELD_MERGE_NO_NIGHT_ROUTE_ROLLBACK",
-  "git_history_note": "Connector could not create a content-preserving two-parent merge commit; all changed main files and route fields were copied or semantically merged, while branch history may still report behind main.",
+  "preserved_night_project_state": "SOURCE_SAFE_QUALITY_PASS_CH001_CH030_CH031_CH048_BLOCKED",
+  "merge_policy": "LATEST_MAIN_CONTENT_SEMANTIC_FIELD_AND_FILE_MERGE_NO_NIGHT_ROUTE_ROLLBACK",
+  "git_history_note": "Connector did not create a two-parent merge commit; all files changed by main through c1517d2 were copied or updated to matching content. Branch history can still report behind main even when the new file contents are present.",
   "border_granary_fields_to_preserve": {
     "status": "CH066_COMMITTED_SOURCE_SAFE_CH067_CONTRACT_REQUIRED",
     "canonical_formal_until": 66,
@@ -29,10 +33,10 @@
   },
   "night_project_fields_to_preserve": {
     "title": "零点之后，城市不承认他活着",
-    "rewritten_quality_pass_until": 20,
-    "next_action": "OPEN_NEW_CHAT_AND_REWRITE_CH021_CH030_FROM_SOURCE_SAFE_CONTRACT",
-    "publication_upload_status": "BLOCKED_PENDING_CH021_CH048_REWRITE_AND_FULL_BOOK_EXACT_BLOB_AUDIT"
+    "rewritten_quality_pass_until": 30,
+    "next_action": "OPEN_NEW_CHAT_AND_REWRITE_CH031_CH040_FROM_SOURCE_SAFE_CONTRACT",
+    "publication_upload_status": "BLOCKED_PENDING_CH031_CH048_REWRITE_AND_FULL_BOOK_EXACT_BLOB_AUDIT"
   },
-  "final_route_rewrite_completed_at_ch020": true,
+  "final_route_rewrite_completed_at_ch030": true,
   "result": "PASS"
 }
