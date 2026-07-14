@@ -9,27 +9,28 @@
       "to_chapter": 10,
       "review_ref": "audits/SOURCE_CONTAMINATION_CH001_CH010_CANDIDATE_20260714.json",
       "chapter_blob_set": [
-        {"chapter": "CH001", "blob_sha": "8114b6c7c575a5bf07b5297940ad12a124e9198e"},
-        {"chapter": "CH002", "blob_sha": "ad5f3b8fe0f969e16d04249515e64881668e4ca3"},
-        {"chapter": "CH003", "blob_sha": "22c75e379120edba55bcb1d61140fdb57d9df7e2"},
-        {"chapter": "CH004", "blob_sha": "12f629768ccac41dcb40f34a087002c48a82d9bd"},
-        {"chapter": "CH005", "blob_sha": "904ee08150cb0e08e7795eb26c2115f5d1d8370a"},
-        {"chapter": "CH006", "blob_sha": "77f38f072afe5b7c82b3a3423bc93a4c80e098c7"},
-        {"chapter": "CH007", "blob_sha": "ab2c4871c387433c2b8fa5dfd1c9c7ad2ebf36f7"},
-        {"chapter": "CH008", "blob_sha": "bd51bd58ee956eab142184f02966f53f5f15a7d7"},
-        {"chapter": "CH009", "blob_sha": "d81ff580a45d5abda5505926539215d6f4a809e8"},
-        {"chapter": "CH010", "blob_sha": "a29e80d8044c2a2f565ffcf644a02911d467a1bb"}
+        {"chapter":"CH001","blob_sha":"801d38f9a79f373dd89831e01b170a8a7f131073"},
+        {"chapter":"CH002","blob_sha":"069ca76822fe039aeaf231e5cf1f2ef3cbe4f0e4"},
+        {"chapter":"CH003","blob_sha":"f7cbfce617ee42b69d0660bbcf8ef0429348d5eb"},
+        {"chapter":"CH004","blob_sha":"eedf9ab7bb4ea126428b94e76701853ca18f9da9"},
+        {"chapter":"CH005","blob_sha":"f5696d17c0eddfe0410dc33d8e8cc0957d1073de"},
+        {"chapter":"CH006","blob_sha":"8d7b94985979baae8cfbb49fe5eaa403fa593f43"},
+        {"chapter":"CH007","blob_sha":"82e382dc37956f23a998bd2ca4aa8d95c4e7664b"},
+        {"chapter":"CH008","blob_sha":"05226b4134a6089fabc3ef8bb172834f4056c599"},
+        {"chapter":"CH009","blob_sha":"eb070f350f5701c5da130e9417a735bf27636fef"},
+        {"chapter":"CH010","blob_sha":"a25f8ed290c5a9331921fece6803068de8a94cf2"}
       ],
       "result": "PASS",
-      "promotion_status": "BLOCKED_BY_NON_SOURCE_QUALITY_GATES"
+      "quality_status": "SOURCE_SAFE_QUALITY_PASS",
+      "p0_ref": "audits/P0_NUMERIC_MANIFEST_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
+      "creative_craft_ref": "audits/CREATIVE_CRAFT_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
+      "strong_qa_ref": "audits/CHAPTER_STRONG_QA_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
+      "local_10_ref": "检查点/LOCAL_10_CHAPTER_AUDIT_CH001_CH010_SOURCE_SAFE_R1_20260714.json"
     }
   ],
   "unreviewed_ranges": [
-    {
-      "from_chapter": 11,
-      "to_chapter": 48,
-      "status": "LEGACY_QUARANTINED_REWRITE_REQUIRED"
-    }
+    {"from_chapter":11,"to_chapter":48,"status":"LEGACY_QUARANTINED_REWRITE_REQUIRED"}
   ],
-  "registry_status": "SOURCE_PASS_CH001_CH010_ONLY_FULL_BOOK_BLOCKED"
+  "registry_status": "SOURCE_SAFE_QUALITY_PASS_CH001_CH010_FULL_BOOK_BLOCKED",
+  "publication_status": "BLOCKED_PENDING_CH011_CH048_REWRITE_AND_FULL_BOOK_EXACT_BLOB_AUDIT"
 }
