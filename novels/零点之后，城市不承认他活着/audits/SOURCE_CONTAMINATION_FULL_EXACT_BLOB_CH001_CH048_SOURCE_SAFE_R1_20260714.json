@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "SOURCE-CONTAMINATION-FULL-EXACT-BLOB-CH001-CH048-SOURCE-SAFE-R1-20260714",
+  "project": "零点之后，城市不承认他活着",
+  "legacy_title": "夜班户籍员：我给非人办身份证",
+  "scope": {"from":"CH001","to":"CH048"},
+  "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+  "baseline_blob_sha": "622ce391435244bbb82424915cac3d5399125a4f",
+  "review_method": "aggregate five exact-blob range reviews, verify all 48 current chapter blobs, perform cross-range load-bearing relationship/opening/mechanism/terminology and causal-chain review, and reject any unreviewed or stale chapter",
+  "range_evidence": [
+    {"from":1,"to":10,"ref":"audits/SOURCE_CONTAMINATION_CH001_CH010_CANDIDATE_20260714.json","result":"PASS"},
+    {"from":11,"to":20,"ref":"audits/SOURCE_CONTAMINATION_CH011_CH020_SOURCE_SAFE_R1_20260714.json","result":"PASS"},
+    {"from":21,"to":30,"ref":"audits/SOURCE_CONTAMINATION_CH021_CH030_SOURCE_SAFE_R1_20260714.json","result":"PASS"},
+    {"from":31,"to":40,"ref":"audits/SOURCE_CONTAMINATION_CH031_CH040_SOURCE_SAFE_R1_20260714.json","result":"PASS"},
+    {"from":41,"to":48,"ref":"audits/SOURCE_CONTAMINATION_CH041_CH048_SOURCE_SAFE_R1_20260714.json","result":"PASS"}
+  ],
+  "chapter_blob_set": {
+    "CH001":"801d38f9a79f373dd89831e01b170a8a7f131073","CH002":"069ca76822fe039aeaf231e5cf1f2ef3cbe4f0e4","CH003":"f7cbfce617ee42b69d0660bbcf8ef0429348d5eb","CH004":"eedf9ab7bb4ea126428b94e76701853ca18f9da9","CH005":"f5696d17c0eddfe0410dc33d8e8cc0957d1073de","CH006":"8d7b94985979baae8cfbb49fe5eaa403fa593f43","CH007":"82e382dc37956f23a998bd2ca4aa8d95c4e7664b","CH008":"05226b4134a6089fabc3ef8bb172834f4056c599","CH009":"eb070f350f5701c5da130e9417a735bf27636fef","CH010":"a25f8ed290c5a9331921fece6803068de8a94cf2",
+    "CH011":"0b5b77620d99ce14214cc1584c4fc1cbf50630bd","CH012":"af6d5bc9530a9cc82f7952668532c33d761984ab","CH013":"ab4a8117158427e0f577b749b8bde936dc2c0549","CH014":"6410085dd68172083e81141f965f082c38d53242","CH015":"7e5c44996bb6dfb2d1f53a17040aae85ab48d50c","CH016":"35b8865f7ae95793e3acb620cf7732f5818c58f5","CH017":"4fd2fec3c7f84dc4a90efc9bc45a71763a32f98b","CH018":"cf51e485a713036649276b161b6dc5917930aa6e","CH019":"8e6fae7f54c13b5ba9663dd5ee6da28a6d423f34","CH020":"fefb7f5df3049b318f24da06a973266679a09a93",
+    "CH021":"377f5d01ccfdcfb55119022ae7e6602189b82c86","CH022":"e61f0cde839149c5061e421a438acb89f7cb474d","CH023":"b7719a5018a5ea1ad8943113707eae8191d574ff","CH024":"eccfbb9803dfddc305c42156f4a4a0e1dbcfee19","CH025":"fe3badcd39d9ac6c811864b90aab1241786268bd","CH026":"84cff964228d9d7fbcdb8853f824d8e21cd7c263","CH027":"4d504edc0ec46e2bb21350634f3508fb6d54e201","CH028":"6577d6feb7093bfa0e534cccb644f08b9b2dd402","CH029":"0cd05b69ccae58fbc64dc75a567b74e76c64fc3a","CH030":"72deca759efc54c222f7e711b1d7d19deb36892f",
+    "CH031":"1151781684a3e6242454271d24923ac4343b7a89","CH032":"b13a745b44aa17ca3704e1657425b70d08569b91","CH033":"6e87bee72b357b3a1432f4feabee9c4ee3db3b5f","CH034":"83003098f9797a8fee4214a057ee79e3e052477e","CH035":"8f309aa2ec8f35bca19629875ef58de51b96e8bc","CH036":"47e2001512d3669dbc2ef7e41e11532b6f311845","CH037":"9a3cfad016ec6f30c4e1c271f8e73203113e0e54","CH038":"25b105084bd3a794508fc46f83b25045d1893a7e","CH039":"8c584e731c93311554cee7ab9dc8261d974b0654","CH040":"ffd614210e1ce71ef277d3eaca5ecee0cda664fa",
+    "CH041":"bfa7f5dd2f55eeb2791d647042ee4a3496af4aa3","CH042":"77f3351eba2c250ef8863d893491460c25de045b","CH043":"18eea5674407aa80ad634b57b9f7d511ac698fb2","CH044":"e8e49f923d832bc2fbbad260dc93471b72749958","CH045":"449e911db6ff33b059c5983e882bce0bce7227e4","CH046":"dea856e4c949db86ff9993c6db4d3427d929f0fc","CH047":"ef658d26d2feac91705eb743433d6057f8dcc775","CH048":"a80cbe11ea7cca41a5f327f8d2167a407e277a0c"
+  },
+  "completeness": {
+    "expected_chapter_count": 48,
+    "bound_chapter_count": 48,
+    "missing_chapters": [],
+    "duplicate_chapters": [],
+    "stale_blob_chapters": [],
+    "unreviewed_ranges": [],
+    "result": "PASS"
+  },
+  "external_collision_reviews": [
+    {
+      "source_id":"EXT_COLLISION_NONHUMAN_HOUSEHOLD_REGISTRATION",
+      "proper_name_overlap":[],
+      "protected_relationship_overlap":[],
+      "protected_opening_chain_overlap":[],
+      "protected_mechanism_overlap":[],
+      "cross_book_finding":"Across CH001-CH048, the active relationship is auditor and living key witness investigating one 2019 data incident; cases concern ordinary records and current fact preservation. No nonhuman household-registration institution, identity issuance, or recurring nonhuman client administration remains.",
+      "verdict":"PASS"
+    },
+    {
+      "source_id":"EXT_COLLISION_NONHUMAN_SUBDISTRICT_OFFICE",
+      "proper_name_overlap":[],
+      "protected_relationship_overlap":[],
+      "protected_opening_chain_overlap":[],
+      "protected_mechanism_overlap":[],
+      "cross_book_finding":"Across CH001-CH048, every apparent case is evidence or present replication of the same white-page accident. The story does not use a grassroots public office serving hidden nonhuman residents through serial urban-affairs cases.",
+      "verdict":"PASS"
+    }
+  ],
+  "cross_range_review": {
+    "title_and_core_promise":"PASS_new_title_and_living_person_dead_record_conflict_remain_load_bearing",
+    "opening_chain":"PASS_internal_midnight_data_conflict_current_fact_preservation_and_2019_evidence_not_public_service_onboarding",
+    "relationship_engine":"PASS_auditor_witness_terminable_cooperation_disclosure_and_independent_review_no_forced_cohabitation_or_system_label",
+    "case_structure":"PASS_single_accident_evidence_chain_and_current_replication_no_recurring_special_client_service_units",
+    "mechanism_stack":"PASS_source_isolation_current_fact_packages_distributed_responsibility_limited_use_credentials_and_local_domain_facts",
+    "ordinary_person_scope":"PASS_children_drivers_patients_workers_heirs_residents_students_and_staff_are_not_classified_as_special_species_or_clients",
+    "047_semantics":"PASS_reference_count_never_person_registry",
+    "07_semantics":"PASS_historical_execution_and_compatibility_permissions_not_person_or_species_identifier",
+    "current_fact_boundary":"PASS_no_chapter_uses_current_fact_to_restore_full_identity_cross_domain_rights_or_total_history",
+    "distributed_witness_boundary":"PASS_not_new_identity_office_not_total_guarantee_correctable_and_terminable",
+    "final_handoff":"PASS_CH049_city_record_loss_is_causal_expansion_not_return_to_legacy_casework"
+  },
+  "surface_scan": {
+    "forbidden_load_bearing_surfaces": [
+      "非人作为公共服务对象",
+      "户籍或身份证办理作为核心承诺",
+      "不同特殊对象轮流来窗口办理城市事务",
+      "系统同住或关系标签推动亲密",
+      "单人无限担保或一键恢复完整身份"
+    ],
+    "load_bearing_hits": [],
+    "legacy_title_use": "INTERNAL_MIGRATION_ALIAS_ONLY",
+    "result": "PASS"
+  },
+  "causal_spine": [
+    "CH001-CH010 living person versus death record and 047/07 distinction",
+    "CH011-CH020 route evidence and historical lock boundary",
+    "CH021-CH030 witness scope clinical current facts restriction and divided responsibility",
+    "CH031-CH040 old medical references ordinary payroll housing facility conflicts and limited Lin Qinghe exceptions",
+    "CH041-CH048 post-repair mapping waiting harm failed remediation sealed seat distributed evidence and citywide record loss"
+  ],
+  "unresolved_mysteries_preserved": [
+    "RC-3 actual operator",
+    "07-C specific approver and post-repair certificate callers",
+    "batch deletion approval and execution chain",
+    "remaining explanation pages and missing total table",
+    "Lin Qinghe disappearance and later whereabouts",
+    "full responsibility of post-repair and cleanup groups",
+    "new white-page replication paths after CH048"
+  ],
+  "source_safe_rewrite_status": "COMPLETE_CH001_CH048",
+  "full_book_exact_blob_source_audit_result": "PASS",
+  "ch049_source_gate_decision": "ELIGIBLE_TO_UNBLOCK_FOR_CONTRACT_AND_PREWRITE",
+  "publication_gate_decision": "NOT_DECIDED_BY_SOURCE_AUDIT_AND_REQUIRES_SEPARATE_PUBLICATION_READINESS",
+  "result": "PASS"
+}
