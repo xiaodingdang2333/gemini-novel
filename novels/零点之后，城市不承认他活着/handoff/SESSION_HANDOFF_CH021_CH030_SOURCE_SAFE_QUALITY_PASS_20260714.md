@@ -9,7 +9,9 @@
 
 ## 恢复与路由
 
-本会话从远端分支最新 `CURRENT.json` 和 `SESSION_HANDOFF_CH011_CH020_SOURCE_SAFE_QUALITY_PASS_20260714.md` 恢复。执行开始和收口时，main 仍为 `342530dd27d4bc753e9d2b6e6fdc2476551b5007`，没有出现新的主线路由变更；上一窗口同步的《六零边疆》CH066/CH067 路由继续保留。
+本会话从远端分支最新 `CURRENT.json` 和 `SESSION_HANDOFF_CH011_CH020_SOURCE_SAFE_QUALITY_PASS_20260714.md` 恢复。收口期间 main 从 `342530dd27d4bc753e9d2b6e6fdc2476551b5007` 前进到 `c1517d2b5ca36360acdde5304e870b4ddfd998b0`；新增提交只涉及服务器样本获取 provider、运行约定和两个 schema，未修改小说路由。4个文件均已同步到本分支，上一窗口的《六零边疆》CH066已提交、CH067合同待生成状态继续保留。同步收据：`检查点/MAIN_ROUTE_SEMANTIC_SYNC_20260714.json`。
+
+连接器未生成双父合并提交，因此 Git 历史比较仍可能显示分支落后 main；应以同步收据和实际文件内容为准，不得据此回退本项目路由。
 
 ## 本窗口剧情与机制结果
 
