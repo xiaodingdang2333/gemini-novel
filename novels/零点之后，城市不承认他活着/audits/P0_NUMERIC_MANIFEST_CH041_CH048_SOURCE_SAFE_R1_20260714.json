@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "manifest_id": "P0-CH041-CH048-SOURCE-SAFE-R1-20260714",
+  "project": "零点之后，城市不承认他活着",
+  "scope": {"from":"CH041","to":"CH048"},
+  "gate_model": "P0_DIALOGUE_VISUAL_HARD_GATE_V2",
+  "patch_ref": "V2_2_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE_REAL_FAILURE_007",
+  "measurement_basis": "current GitHub blobs; scripts/p0_dialogue_visual_hard_gate_v2.py semantics; blank-line paragraphs; quote/message dialogue chars; dialogue-only/dialogue-led; short20/short40; one-sentence and sawtooth runs",
+  "reference_window": "CH031-CH040",
+  "reference_band": {
+    "dialogue_character_ratio_max": 0.2519,
+    "dialogue_only_paragraph_ratio_max": 0.3019,
+    "short20_ratio_max": 0.5,
+    "max_sawtooth_run_max": 17
+  },
+  "chapter_blob_set": [
+    {"chapter":"CH041","blob_sha":"bfa7f5dd2f55eeb2791d647042ee4a3496af4aa3"},
+    {"chapter":"CH042","blob_sha":"77f3351eba2c250ef8863d893491460c25de045b"},
+    {"chapter":"CH043","blob_sha":"18eea5674407aa80ad634b57b9f7d511ac698fb2"},
+    {"chapter":"CH044","blob_sha":"e8e49f923d832bc2fbbad260dc93471b72749958"},
+    {"chapter":"CH045","blob_sha":"449e911db6ff33b059c5983e882bce0bce7227e4"},
+    {"chapter":"CH046","blob_sha":"dea856e4c949db86ff9993c6db4d3427d929f0fc"},
+    {"chapter":"CH047","blob_sha":"ef658d26d2feac91705eb743433d6057f8dcc775"},
+    {"chapter":"CH048","blob_sha":"a80cbe11ea7cca41a5f327f8d2167a407e277a0c"}
+  ],
+  "chapters": [
+    {"chapter":"CH041","blob_sha":"bfa7f5dd2f55eeb2791d647042ee4a3496af4aa3","total_body_chars":3422,"total_paragraphs":97,"single_sentence_paragraph_count":55,"single_sentence_paragraph_ratio":0.567,"short_paragraph_le20_count":45,"short_paragraph_le20_ratio":0.4639,"short_paragraph_le40_count":67,"short_paragraph_le40_ratio":0.6907,"dialogue_only_paragraph_count":14,"dialogue_only_paragraph_ratio":0.1443,"dialogue_led_paragraph_count":21,"dialogue_led_paragraph_ratio":0.2165,"dialogue_character_ratio":0.1964,"non_dialogue_narrative_character_ratio":0.8036,"max_dialogue_only_run":2,"max_short_paragraph_le20_run":3,"max_short_paragraph_le40_run":15,"max_sawtooth_run":8,"absolute_failures":[],"reference_band_review_hits":[],"result":"PASS"},
+    {"chapter":"CH042","blob_sha":"77f3351eba2c250ef8863d893491460c25de045b","total_body_chars":3563,"total_paragraphs":110,"single_sentence_paragraph_count":72,"single_sentence_paragraph_ratio":0.6545,"short_paragraph_le20_count":51,"short_paragraph_le20_ratio":0.4636,"short_paragraph_le40_count":84,"short_paragraph_le40_ratio":0.7636,"dialogue_only_paragraph_count":13,"dialogue_only_paragraph_ratio":0.1182,"dialogue_led_paragraph_count":19,"dialogue_led_paragraph_ratio":0.1727,"dialogue_character_ratio":0.1372,"non_dialogue_narrative_character_ratio":0.8628,"max_dialogue_only_run":3,"max_short_paragraph_le20_run":6,"max_short_paragraph_le40_run":12,"max_sawtooth_run":11,"absolute_failures":[],"reference_band_review_hits":[],"result":"PASS"},
+    {"chapter":"CH043","blob_sha":"18eea5674407aa80ad634b57b9f7d511ac698fb2","total_body_chars":3257,"total_paragraphs":92,"single_sentence_paragraph_count":61,"single_sentence_paragraph_ratio":0.663,"short_paragraph_le20_count":40,"short_paragraph_le20_ratio":0.4348,"short_paragraph_le40_count":64,"short_paragraph_le40_ratio":0.6957,"dialogue_only_paragraph_count":4,"dialogue_only_paragraph_ratio":0.0435,"dialogue_led_paragraph_count":7,"dialogue_led_paragraph_ratio":0.0761,"dialogue_character_ratio":0.0872,"non_dialogue_narrative_character_ratio":0.9128,"max_dialogue_only_run":1,"max_short_paragraph_le20_run":5,"max_short_paragraph_le40_run":10,"max_sawtooth_run":10,"absolute_failures":[],"reference_band_review_hits":[],"result":"PASS"},
+    {"chapter":"CH044","blob_sha":"e8e49f923d832bc2fbbad260dc93471b72749958","total_body_chars":3295,"total_paragraphs":115,"single_sentence_paragraph_count":84,"single_sentence_paragraph_ratio":0.7304,"short_paragraph_le20_count":63,"short_paragraph_le20_ratio":0.5478,"short_paragraph_le40_count":90,"short_paragraph_le40_ratio":0.7826,"dialogue_only_paragraph_count":7,"dialogue_only_paragraph_ratio":0.0609,"dialogue_led_paragraph_count":12,"dialogue_led_paragraph_ratio":0.1043,"dialogue_character_ratio":0.1159,"non_dialogue_narrative_character_ratio":0.8841,"max_dialogue_only_run":1,"max_short_paragraph_le20_run":7,"max_short_paragraph_le40_run":10,"max_sawtooth_run":10,"absolute_failures":[],"reference_band_review_hits":[],"result":"PASS"},
+    {"chapter":"CH045","blob_sha":"449e911db6ff33b059c5983e882bce0bce7227e4","total_body_chars":3525,"total_paragraphs":118,"single_sentence_paragraph_count":83,"single_sentence_paragraph_ratio":0.7034,"short_paragraph_le20_count":59,"short_paragraph_le20_ratio":0.5,"short_paragraph_le40_count":92,"short_paragraph_le40_ratio":0.7797,"dialogue_only_paragraph_count":11,"dialogue_only_paragraph_ratio":0.0932,"dialogue_led_paragraph_count":16,"dialogue_led_paragraph_ratio":0.1356,"dialogue_character_ratio":0.122,"non_dialogue_narrative_character_ratio":0.878,"max_dialogue_only_run":3,"max_short_paragraph_le20_run":5,"max_short_paragraph_le40_run":14,"max_sawtooth_run":14,"absolute_failures":[],"reference_band_review_hits":[],"post_fix_recalculation":"PASS_AFTER_BODY_LEVEL_SAWTOOTH_REPAIR","result":"PASS"},
+    {"chapter":"CH046","blob_sha":"dea856e4c949db86ff9993c6db4d3427d929f0fc","total_body_chars":3245,"total_paragraphs":114,"single_sentence_paragraph_count":93,"single_sentence_paragraph_ratio":0.8158,"short_paragraph_le20_count":70,"short_paragraph_le20_ratio":0.614,"short_paragraph_le40_count":94,"short_paragraph_le40_ratio":0.8246,"dialogue_only_paragraph_count":5,"dialogue_only_paragraph_ratio":0.0439,"dialogue_led_paragraph_count":5,"dialogue_led_paragraph_ratio":0.0439,"dialogue_character_ratio":0.0789,"non_dialogue_narrative_character_ratio":0.9211,"max_dialogue_only_run":1,"max_short_paragraph_le20_run":14,"max_short_paragraph_le40_run":18,"max_sawtooth_run":16,"absolute_failures":[],"reference_band_review_hits":[],"post_fix_recalculation":"PASS_AFTER_SHORT20_REFERENCE_BAND_REPAIR","result":"PASS"},
+    {"chapter":"CH047","blob_sha":"ef658d26d2feac91705eb743433d6057f8dcc775","total_body_chars":3246,"total_paragraphs":112,"single_sentence_paragraph_count":84,"single_sentence_paragraph_ratio":0.75,"short_paragraph_le20_count":68,"short_paragraph_le20_ratio":0.6071,"short_paragraph_le40_count":88,"short_paragraph_le40_ratio":0.7857,"dialogue_only_paragraph_count":4,"dialogue_only_paragraph_ratio":0.0357,"dialogue_led_paragraph_count":6,"dialogue_led_paragraph_ratio":0.0536,"dialogue_character_ratio":0.065,"non_dialogue_narrative_character_ratio":0.935,"max_dialogue_only_run":1,"max_short_paragraph_le20_run":7,"max_short_paragraph_le40_run":14,"max_sawtooth_run":14,"absolute_failures":[],"reference_band_review_hits":[],"result":"PASS"},
+    {"chapter":"CH048","blob_sha":"a80cbe11ea7cca41a5f327f8d2167a407e277a0c","total_body_chars":3391,"total_paragraphs":119,"single_sentence_paragraph_count":84,"single_sentence_paragraph_ratio":0.7059,"short_paragraph_le20_count":63,"short_paragraph_le20_ratio":0.5294,"short_paragraph_le40_count":96,"short_paragraph_le40_ratio":0.8067,"dialogue_only_paragraph_count":6,"dialogue_only_paragraph_ratio":0.0504,"dialogue_led_paragraph_count":10,"dialogue_led_paragraph_ratio":0.084,"dialogue_character_ratio":0.074,"non_dialogue_narrative_character_ratio":0.926,"max_dialogue_only_run":2,"max_short_paragraph_le20_run":6,"max_short_paragraph_le40_run":18,"max_sawtooth_run":15,"absolute_failures":[],"reference_band_review_hits":[],"result":"PASS"}
+  ],
+  "absolute_failure_chapters": [],
+  "mandatory_body_review_chapters": [],
+  "below_hard_min_chapters": [],
+  "serial_dialogue_fail_chapters": [],
+  "stale_blob_chapters": [],
+  "missing_metric_chapters": [],
+  "body_char_range": {"min":3245,"max":3563,"mean":3368.0,"median":3343.0},
+  "p0_manifest_result": "PASS",
+  "numeric_continuity": {
+    "result": "PASS",
+    "checks": {
+      "queue_113_equals_42_closed_plus_31_merged_plus_17_waiting_plus_23_no_status": "PASS",
+      "project_payment_1840_and_ma_cash_statement_800_are_not_same_fact": "PASS",
+      "three_scheme_codes_A_LOST_B_SPREAD_C_ORPHAN": "PASS",
+      "failed_restore_expands_in_minutes_5_to_8_then_rolls_back": "PASS",
+      "temporary_isolation_72_hours": "PASS",
+      "distributed_index_first_batch_26_materials": "PASS",
+      "first_record_loss_27_not_person_count": "PASS",
+      "second_batch_domain_counts_sum_to_120": "PASS",
+      "first_27_plus_second_120_equals_peak_147": "PASS",
+      "second_batch_109_recovered_plus_11_manual_equals_120": "PASS",
+      "technical_isolation_6_hours_then_24_hours": "PASS"
+    }
+  }
+}
