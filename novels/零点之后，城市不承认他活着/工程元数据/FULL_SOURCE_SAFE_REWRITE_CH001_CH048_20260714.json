@@ -5,36 +5,40 @@
   "legacy_project": "夜班户籍员：我给非人办身份证",
   "rewritten_project": "零点之后，城市不承认他活着",
   "scope": "CH001-CH048",
-  "status": "IN_PROGRESS_SESSION_ROTATION_REQUIRED",
+  "status": "COMPLETE_FULL_BOOK_EXACT_BLOB_PASS",
   "completed": {
     "title_core_rewrite": true,
     "public_collision_search": true,
     "baseline_created": true,
-    "full_range_reaudit": true,
+    "legacy_full_range_reaudit": true,
     "rewrite_map_created": true,
-    "chapter_rewrite_until": 40,
-    "source_safe_quality_pass_until": 40,
+    "chapter_rewrite_until": 48,
+    "source_safe_quality_pass_until": 48,
+    "full_book_exact_blob_source_audit": true,
     "main_route_semantic_sync": true
   },
   "completed_windows": [
     {"from":1,"to":10,"status":"SOURCE_SAFE_QUALITY_PASS","checkpoint_ref":"检查点/SOURCE_SAFE_10_CHAPTER_CHECKPOINT_CH001_CH010_20260714.json"},
     {"from":11,"to":20,"status":"SOURCE_SAFE_QUALITY_PASS","checkpoint_ref":"检查点/SOURCE_SAFE_10_CHAPTER_CHECKPOINT_CH011_CH020_20260714.json"},
     {"from":21,"to":30,"status":"SOURCE_SAFE_QUALITY_PASS","checkpoint_ref":"检查点/SOURCE_SAFE_10_CHAPTER_CHECKPOINT_CH021_CH030_20260714.json"},
-    {"from":31,"to":40,"status":"SOURCE_SAFE_QUALITY_PASS","checkpoint_ref":"检查点/SOURCE_SAFE_10_CHAPTER_CHECKPOINT_CH031_CH040_20260714.json"}
+    {"from":31,"to":40,"status":"SOURCE_SAFE_QUALITY_PASS","checkpoint_ref":"检查点/SOURCE_SAFE_10_CHAPTER_CHECKPOINT_CH031_CH040_20260714.json"},
+    {"from":41,"to":48,"status":"SOURCE_SAFE_QUALITY_PASS","checkpoint_ref":"检查点/SOURCE_SAFE_8_CHAPTER_CHECKPOINT_CH041_CH048_20260714.json"}
   ],
-  "blocked_ranges": [
-    {"from":41,"to":48,"reason":"SOURCE_SAFE_PROSE_REWRITE_EXACT_BLOB_RANGE_AUDIT_AND_FULL_BOOK_REAUDIT_REQUIRED"},
-    {"from":49,"to":null,"reason":"NEW_PROSE_BLOCKED_UNTIL_FULL_LEGACY_RANGE_REWRITE_AND_FULL_BOOK_GATE_PASS"}
-  ],
+  "full_book_audit_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json",
+  "full_book_audit_result": "PASS",
+  "blocked_ranges": [],
   "quality_status": {
     "CH001_CH010": "SOURCE_SAFE_QUALITY_PASS",
     "CH011_CH020": "SOURCE_SAFE_QUALITY_PASS",
     "CH021_CH030": "SOURCE_SAFE_QUALITY_PASS",
     "CH031_CH040": "SOURCE_SAFE_QUALITY_PASS",
-    "CH041_CH048": "LEGACY_QUARANTINED"
+    "CH041_CH048": "SOURCE_SAFE_QUALITY_PASS"
   },
+  "ch049_gate": "UNBLOCKED_FOR_CONTRACT_AND_ARC_PREWRITE",
+  "publication_gate": "BLOCKED_PENDING_NEW_TITLE_FANQIE_BOOK_BINDING_PUBLICATION_PROFILE_FORMAL_PROMOTION_HOLISTIC_READY_AND_SERVER_REVALIDATION",
   "session_rotation_required": true,
-  "next_action": "OPEN_NEW_CHAT_AND_REWRITE_CH041_CH048_FROM_SOURCE_SAFE_CONTRACT",
+  "next_action": "OPEN_NEW_CHAT_AND_GENERATE_CH049_CONTRACT_AND_RUN_RECORD_LOSS_ARC_PREWRITE_REVIEW",
+  "completion_checkpoint_ref": "检查点/FULL_SOURCE_SAFE_REWRITE_COMPLETION_AND_GATE_DECISION_20260714.json",
   "created_at": "2026-07-14",
   "updated_at": "2026-07-14"
 }
