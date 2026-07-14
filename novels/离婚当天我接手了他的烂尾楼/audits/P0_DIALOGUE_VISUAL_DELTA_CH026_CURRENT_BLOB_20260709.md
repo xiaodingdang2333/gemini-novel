@@ -2,7 +2,7 @@
 
 result: PASS_NUMERIC
 chapter: CH026
-path: novels/离婚当天我接手了他的烂尾楼/formal/CH026_她带着孩子闯进来.md
+path: novels/离婚当天我接手了他的烂尾楼/正文/CH026_她带着孩子闯进来.md
 blob_sha: 022a618fe20bb55dbeee35dea9eaee33e1f68fca
 gate: P0_DIALOGUE_VISUAL_HARD_GATE_V2
 script: scripts/p0_dialogue_visual_hard_gate_v2.py
