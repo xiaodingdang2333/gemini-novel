@@ -12,27 +12,29 @@
     "baseline_created": true,
     "full_range_reaudit": true,
     "rewrite_map_created": true,
-    "chapter_rewrite_until": 30,
-    "source_safe_quality_pass_until": 30,
+    "chapter_rewrite_until": 40,
+    "source_safe_quality_pass_until": 40,
     "main_route_semantic_sync": true
   },
   "completed_windows": [
     {"from":1,"to":10,"status":"SOURCE_SAFE_QUALITY_PASS","checkpoint_ref":"检查点/SOURCE_SAFE_10_CHAPTER_CHECKPOINT_CH001_CH010_20260714.json"},
     {"from":11,"to":20,"status":"SOURCE_SAFE_QUALITY_PASS","checkpoint_ref":"检查点/SOURCE_SAFE_10_CHAPTER_CHECKPOINT_CH011_CH020_20260714.json"},
-    {"from":21,"to":30,"status":"SOURCE_SAFE_QUALITY_PASS","checkpoint_ref":"检查点/SOURCE_SAFE_10_CHAPTER_CHECKPOINT_CH021_CH030_20260714.json"}
+    {"from":21,"to":30,"status":"SOURCE_SAFE_QUALITY_PASS","checkpoint_ref":"检查点/SOURCE_SAFE_10_CHAPTER_CHECKPOINT_CH021_CH030_20260714.json"},
+    {"from":31,"to":40,"status":"SOURCE_SAFE_QUALITY_PASS","checkpoint_ref":"检查点/SOURCE_SAFE_10_CHAPTER_CHECKPOINT_CH031_CH040_20260714.json"}
   ],
   "blocked_ranges": [
-    {"from":31,"to":48,"reason":"SOURCE_SAFE_PROSE_REWRITE_AND_EXACT_BLOB_QUALITY_AUDIT_REQUIRED"},
-    {"from":49,"to":null,"reason":"NEW_PROSE_BLOCKED_UNTIL_FULL_LEGACY_RANGE_REWRITE_PASS"}
+    {"from":41,"to":48,"reason":"SOURCE_SAFE_PROSE_REWRITE_EXACT_BLOB_RANGE_AUDIT_AND_FULL_BOOK_REAUDIT_REQUIRED"},
+    {"from":49,"to":null,"reason":"NEW_PROSE_BLOCKED_UNTIL_FULL_LEGACY_RANGE_REWRITE_AND_FULL_BOOK_GATE_PASS"}
   ],
   "quality_status": {
     "CH001_CH010": "SOURCE_SAFE_QUALITY_PASS",
     "CH011_CH020": "SOURCE_SAFE_QUALITY_PASS",
     "CH021_CH030": "SOURCE_SAFE_QUALITY_PASS",
-    "CH031_CH048": "LEGACY_QUARANTINED"
+    "CH031_CH040": "SOURCE_SAFE_QUALITY_PASS",
+    "CH041_CH048": "LEGACY_QUARANTINED"
   },
   "session_rotation_required": true,
-  "next_action": "OPEN_NEW_CHAT_AND_REWRITE_CH031_CH040_FROM_SOURCE_SAFE_CONTRACT",
+  "next_action": "OPEN_NEW_CHAT_AND_REWRITE_CH041_CH048_FROM_SOURCE_SAFE_CONTRACT",
   "created_at": "2026-07-14",
   "updated_at": "2026-07-14"
 }
