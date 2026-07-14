@@ -5,26 +5,50 @@
   "legacy_project": "夜班户籍员：我给非人办身份证",
   "rewritten_project": "零点之后，城市不承认他活着",
   "scope": "CH001-CH048",
-  "status": "IN_PROGRESS",
+  "status": "IN_PROGRESS_SESSION_ROTATION_REQUIRED",
   "completed": {
     "title_core_rewrite": true,
     "public_collision_search": true,
     "baseline_created": true,
     "full_range_reaudit": true,
     "rewrite_map_created": true,
-    "chapter_rewrite_until": 10
+    "chapter_rewrite_until": 20,
+    "source_safe_quality_pass_until": 20,
+    "main_route_semantic_sync": true
   },
-  "blocked_ranges": [
+  "completed_windows": [
+    {
+      "from": 1,
+      "to": 10,
+      "status": "SOURCE_SAFE_QUALITY_PASS",
+      "checkpoint_ref": "检查点/SOURCE_SAFE_10_CHAPTER_CHECKPOINT_CH001_CH010_20260714.json"
+    },
     {
       "from": 11,
+      "to": 20,
+      "status": "SOURCE_SAFE_QUALITY_PASS",
+      "checkpoint_ref": "检查点/SOURCE_SAFE_10_CHAPTER_CHECKPOINT_CH011_CH020_20260714.json"
+    }
+  ],
+  "blocked_ranges": [
+    {
+      "from": 21,
       "to": 48,
-      "reason": "SOURCE_SAFE_PROSE_REWRITE_REQUIRED"
+      "reason": "SOURCE_SAFE_PROSE_REWRITE_AND_EXACT_BLOB_QUALITY_AUDIT_REQUIRED"
+    },
+    {
+      "from": 49,
+      "to": null,
+      "reason": "NEW_PROSE_BLOCKED_UNTIL_FULL_LEGACY_RANGE_REWRITE_PASS"
     }
   ],
   "quality_status": {
-    "CH001_CH010": "SOURCE_SAFE_CANDIDATE_NOT_CREATIVE_QA_READY",
-    "CH011_CH048": "LEGACY_QUARANTINED"
+    "CH001_CH010": "SOURCE_SAFE_QUALITY_PASS",
+    "CH011_CH020": "SOURCE_SAFE_QUALITY_PASS",
+    "CH021_CH048": "LEGACY_QUARANTINED"
   },
-  "next_action": "REWRITE_CH011_CH015_FROM_SOURCE_SAFE_CONTRACT",
-  "created_at": "2026-07-14"
+  "session_rotation_required": true,
+  "next_action": "OPEN_NEW_CHAT_AND_REWRITE_CH021_CH030_FROM_SOURCE_SAFE_CONTRACT",
+  "created_at": "2026-07-14",
+  "updated_at": "2026-07-14"
 }
