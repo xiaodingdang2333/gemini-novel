@@ -18,7 +18,7 @@
     "books"
   ],
   "properties": {
-    "schema_version": { "const": "1.1" },
+    "schema_version": { "enum": ["1.1", "1.2"] },
     "request_id": { "type": "string", "minLength": 8 },
     "status": { "enum": ["pending", "claimed", "running", "completed", "failed", "manual_material_required"] },
     "created_at": { "type": "string", "minLength": 10 },
@@ -35,6 +35,12 @@
     "analysis_engine": { "enum": ["web_chatgpt", "server_scripts", "server_codex"] },
     "allow_codex": { "type": "boolean" },
     "codex_scope": { "enum": ["none", "packet_deep_teardown"] },
+    "material_scope": { "enum": ["key_chapter_packet", "full_authorized_text"] },
+    "acquisition_provider": { "enum": ["auto", "sonovel_key_chapter_packet", "novel_downloader_benchmark"] },
+    "packet_front_chapters": { "type": "integer", "minimum": 1, "maximum": 8 },
+    "packet_middle_chapters": { "type": "integer", "minimum": 0, "maximum": 4 },
+    "packet_tail_chapters": { "type": "integer", "minimum": 0, "maximum": 4 },
+    "packet_chapter_concurrency": { "type": "integer", "minimum": 1, "maximum": 12 },
     "legal_access_basis": {
       "enum": [
         "public_domain",
@@ -70,6 +76,7 @@
           },
           "automation_allowed": { "type": "boolean" },
           "source_hint": { "type": "string" },
+          "source_url": { "type": "string", "format": "uri" },
           "notes": { "type": "string" }
         }
       }
