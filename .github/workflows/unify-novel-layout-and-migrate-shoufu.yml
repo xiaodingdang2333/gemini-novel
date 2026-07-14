@@ -83,10 +83,21 @@ jobs:
           fi
           git commit --quiet -m 'migration: unify all novel layouts and import shoufu CH001-CH068 [layout-unify]'
           echo 'created=true' >> "$GITHUB_OUTPUT"
+
+      - name: Package normalized migration result
+        if: steps.commit.outputs.created == 'true'
+        shell: bash
+        run: |
           git rev-parse HEAD > normalized-commit-sha.txt
           git diff-tree --no-commit-id --name-status -r HEAD > normalized-changed-files.txt
           git format-patch -1 --stdout HEAD > normalized-migration.patch
-          tar --exclude=.git -czf normalized-repository.tar.gz .
+          tar \
+            --exclude=.git \
+            --exclude=normalized-commit-sha.txt \
+            --exclude=normalized-changed-files.txt \
+            --exclude=normalized-migration.patch \
+            --exclude=normalized-repository.tar.gz \
+            -czf normalized-repository.tar.gz .
 
       - name: Upload normalized migration artifact
         if: steps.commit.outputs.created == 'true'
