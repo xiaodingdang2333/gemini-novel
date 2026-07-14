@@ -41,7 +41,7 @@ chapter: CH001
 title: 七天以后，她会死在一场稳赢的签约里
 formal_version: CH001-R3
 chapter_function: ADVANCE
-formal_path: novels/她们都以为我只救了她/formal/CH001_七天以后，她会死在一场稳赢的签约里.md
+formal_path: novels/她们都以为我只救了她/正文/CH001_七天以后，她会死在一场稳赢的签约里.md
 chinese_hanzi_count: 4338
 natural_paragraph_count_excluding_title: 97
 formal_utf8_sha256: fc725398e02acbce882bad8e562fbe030f4c11ffaaab4d66c5305eba032e2fa4
@@ -56,10 +56,10 @@ formal_until: 1
 ### 真实证据
 
 - QA / Critic: `novels/她们都以为我只救了她/09_QA问题与修复记录.md#CH001-R3`
-- content gate script result: `novels/她们都以为我只救了她/证据/CH001_CONTENT_GATE_R3.json`
+- content gate script result: `novels/她们都以为我只救了她/audits/legacy-evidence/CH001_CONTENT_GATE_R3.json`
 - chapter ledger: `novels/她们都以为我只救了她/08_章节事实账本.md#CHLEDGER-CH001`
 - commit transaction: `novels/她们都以为我只救了她/提交事务/COMMIT_CH001_R3.json`
-- P0 / READY: `novels/她们都以为我只救了她/证据/CH001_P0_READY_EVIDENCE.json`
+- P0 / READY: `novels/她们都以为我只救了她/audits/legacy-evidence/CH001_P0_READY_EVIDENCE.json`
 
 ## Upload readiness
 

@@ -3,8 +3,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'novels/六零边疆：我把荒漠修成粮仓/drafts/CH05*.md'
-      - 'novels/六零边疆：我把荒漠修成粮仓/drafts/CH060_*.md'
+      - 'novels/六零边疆：我把荒漠修成粮仓/草稿/CH05*.md'
+      - 'novels/六零边疆：我把荒漠修成粮仓/草稿/CH060_*.md'
       - 'scripts/p0_dialogue_visual_hard_gate_v2.py'
       - '.github/workflows/audit-border-water-drafts-ch051-ch060.yml'
   workflow_dispatch:
@@ -22,9 +22,9 @@ jobs:
         run: |
           rm -rf .tmp_border_water_p0
           mkdir -p .tmp_border_water_p0
-          cp novels/六零边疆：我把荒漠修成粮仓/formal/CH0*.md .tmp_border_water_p0/
-          cp novels/六零边疆：我把荒漠修成粮仓/drafts/CH05*.md .tmp_border_water_p0/
-          cp novels/六零边疆：我把荒漠修成粮仓/drafts/CH060_*.md .tmp_border_water_p0/
+          cp novels/六零边疆：我把荒漠修成粮仓/正文/CH0*.md .tmp_border_water_p0/
+          cp novels/六零边疆：我把荒漠修成粮仓/草稿/CH05*.md .tmp_border_water_p0/
+          cp novels/六零边疆：我把荒漠修成粮仓/草稿/CH060_*.md .tmp_border_water_p0/
       - name: Run exact v2.2 P0 gate on draft window
         id: p0
         continue-on-error: true
