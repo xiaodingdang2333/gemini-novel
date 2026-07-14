@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Validate every direct novel project under novels/ against the canonical layout."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_STANDARD = ROOT / "workflow/v2.2-LTS/NOVEL_PROJECT_LAYOUT_STANDARD.json"
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def validate_project(project: Path, standard: dict[str, Any]) -> dict[str, Any]:
+    required_files = set(standard["required_root_files"])
+    required_dirs = set(standard["required_root_directories"])
+    required_engineering = set(standard["required_engineering_files"])
+    optional_patterns = [re.compile(p) for p in standard.get("allowed_optional_root_file_patterns", [])]
+    deprecated_dirs = set(standard.get("deprecated_root_directories", {}))
+    deprecated_files = set(standard.get("deprecated_root_files", {}))
+
+    missing_files = sorted(name for name in required_files if not (project / name).is_file())
+    missing_dirs = sorted(name for name in required_dirs if not (project / name).is_dir())
+    missing_engineering = sorted(rel for rel in required_engineering if not (project / rel).is_file())
+
+    unexpected: list[str] = []
+    deprecated: list[str] = []
+    for entry in sorted(project.iterdir(), key=lambda p: p.name):
+        name = entry.name
+        if entry.is_dir():
+            if name in deprecated_dirs:
+                deprecated.append(name)
+            elif name not in required_dirs:
+                unexpected.append(name + "/")
+            continue
+
+        if name in deprecated_files:
+            deprecated.append(name)
+            continue
+        if name in required_files:
+            continue
+        if any(pattern.match(name) for pattern in optional_patterns):
+            continue
+        unexpected.append(name)
+
+    layout_issues: list[str] = []
+    layout_path = project / "工程元数据/PROJECT_LAYOUT.json"
+    if layout_path.is_file():
+        try:
+            layout = load_json(layout_path)
+            expected_root = f"novels/{project.name}"
+            checks = {
+                "project_root": expected_root,
+                "workflow_router_path": "00_作品总控.md",
+                "formal_dir": "正文",
+                "candidate_dir": "草稿",
+                "checkpoint_dir": "检查点",
+                "commit_transaction_dir": "提交事务",
+                "audit_dir": "audits",
+            }
+            for field, expected in checks.items():
+                if layout.get(field) != expected:
+                    layout_issues.append(f"{field}: expected {expected!r}, got {layout.get(field)!r}")
+        except Exception as exc:  # noqa: BLE001
+            layout_issues.append(f"invalid PROJECT_LAYOUT.json: {exc}")
+
+    project_json_issues: list[str] = []
+    project_json_path = project / "00_PROJECT.json"
+    if project_json_path.is_file():
+        try:
+            data = load_json(project_json_path)
+            if data.get("workflow_router_ref") != "00_作品总控.md":
+                project_json_issues.append("workflow_router_ref must be 00_作品总控.md")
+            if data.get("project_layout_ref") != "工程元数据/PROJECT_LAYOUT.json":
+                project_json_issues.append("project_layout_ref must be 工程元数据/PROJECT_LAYOUT.json")
+            if "story_state" in data or "chapter_contract" in data:
+                project_json_issues.append("00_PROJECT.json must not own story_state/chapter_contract")
+        except Exception as exc:  # noqa: BLE001
+            project_json_issues.append(f"invalid 00_PROJECT.json: {exc}")
+
+    passed = not (
+        missing_files
+        or missing_dirs
+        or missing_engineering
+        or unexpected
+        or deprecated
+        or layout_issues
+        or project_json_issues
+    )
+    return {
+        "project": project.name,
+        "result": "PASS" if passed else "FAIL",
+        "missing_root_files": missing_files,
+        "missing_root_directories": missing_dirs,
+        "missing_engineering_files": missing_engineering,
+        "deprecated_entries": deprecated,
+        "unexpected_root_entries": unexpected,
+        "project_layout_issues": layout_issues,
+        "project_json_issues": project_json_issues,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--standard", type=Path, default=DEFAULT_STANDARD)
+    parser.add_argument("--novels-root", type=Path, default=ROOT / "novels")
+    parser.add_argument("--json-output", type=Path)
+    args = parser.parse_args()
+
+    standard = load_json(args.standard)
+    projects = sorted((p for p in args.novels_root.iterdir() if p.is_dir()), key=lambda p: p.name)
+    results = [validate_project(project, standard) for project in projects]
+    passed = all(item["result"] == "PASS" for item in results)
+    report = {
+        "schema_version": "1.0",
+        "standard_id": standard["standard_id"],
+        "project_count": len(results),
+        "result": "PASS" if passed else "FAIL",
+        "projects": results,
+    }
+
+    rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+    if args.json_output:
+        args.json_output.parent.mkdir(parents=True, exist_ok=True)
+        args.json_output.write_text(rendered, encoding="utf-8")
+    print(rendered)
+    return 0 if passed else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

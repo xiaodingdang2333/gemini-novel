@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.1",
+  "standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1",
+  "scope": "ALL_DIRECTORIES_UNDER_NOVELS",
+  "authority": "workflow/v2.2-LTS",
+  "required_root_files": [
+    "00_作品总控.md",
+    "00_PROJECT.json",
+    "01_世界观索引.md",
+    "02_人物状态库.md",
+    "03_时间线.md",
+    "04_伏笔与谜题库.md",
+    "05_物品流转表.md",
+    "06_人物认知权限.md",
+    "07_章节功能与合同协议.md",
+    "全书总纲.md",
+    "CHAPTER_LENGTH_CONTRACT.md"
+  ],
+  "required_root_directories": [
+    "L0_永久圣经",
+    "L1_卷层",
+    "L2_线路层",
+    "L3_章层",
+    "L4_热状态",
+    "设定",
+    "大纲",
+    "章节合同",
+    "正文",
+    "草稿",
+    "章节事实账本",
+    "状态快照",
+    "工程元数据",
+    "audits",
+    "检查点",
+    "提交事务",
+    "handoff",
+    "发布资料",
+    "归档"
+  ],
+  "required_engineering_files": [
+    "工程元数据/PROJECT_LAYOUT.json",
+    "工程元数据/QUALITY_GATE_REGISTRY.json",
+    "工程元数据/CREATIVE_CRAFT_PROFILE.json",
+    "工程元数据/CREATIVE_CRAFT_AUDIT_REGISTRY.json",
+    "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json",
+    "工程元数据/PUBLICATION_PROFILE.json",
+    "工程元数据/PRODUCTION_PREFLIGHT.json",
+    "工程元数据/LAYOUT_NORMALIZATION_RECEIPT.json"
+  ],
+  "allowed_optional_root_file_patterns": [
+    "^README\\.md$",
+    "^\\d{2}_.+\\.(md|json)$",
+    "^SOURCE_QUARANTINE_REDIRECT_.+\\.md$"
+  ],
+  "deprecated_root_directories": {
+    "formal": "正文",
+    "drafts": "草稿",
+    "candidate": "草稿",
+    "candidates": "草稿",
+    "checkpoints": "检查点",
+    "章节账本": "章节事实账本",
+    "L2_分卷状态": "L1_卷层",
+    "L3_ARC状态": "L2_线路层",
+    "ARC审计": "audits/arc",
+    "QA": "audits/legacy-qa",
+    "市场引用": "工程元数据/市场引用",
+    "发布信息": "发布资料",
+    "证据": "audits/legacy-evidence",
+    "追踪": "状态快照/legacy-tracking",
+    "封面": "发布资料/封面",
+    "备份": "归档/备份",
+    "rewrite": "归档/rewrite"
+  },
+  "deprecated_root_files": {
+    "L1_全书主状态.md": "状态快照/L1_全书主状态.md"
+  },
+  "unknown_root_entry_policy": "MOVE_TO_PROJECT_ARCHIVE_AND_UPDATE_FULL_PROJECT_PATH_REFERENCES_ONLY",
+  "empty_directory_policy": "KEEP_README_PLACEHOLDER",
+  "truthfulness_policy": {
+    "missing_quality_evidence": "CREATE_REVALIDATION_REQUIRED_PLACEHOLDER_NEVER_PASS",
+    "legacy_imported_chapters": "IMPORT_AS_UNVALIDATED_LEGACY_CONTENT_NOT_CANONICAL_FORMAL",
+    "upload": "BLOCK_UNTIL_PUBLICATION_BINDING_HOLISTIC_READY_AND_SERVER_EXACT_BLOB_REVALIDATION"
+  },
+  "control_plane": {
+    "00_作品总控.md": "STORY_AND_WORKFLOW_ROUTER",
+    "00_PROJECT.json": "SERVER_TRANSPORT_AND_PUBLICATION_BINDING_ONLY",
+    "工程元数据/PROJECT_LAYOUT.json": "PHYSICAL_LAYOUT_AUTHORITY"
+  }
+}
