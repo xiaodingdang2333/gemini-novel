@@ -52,8 +52,11 @@ jobs:
         env:
           AI_SOURCE_ROOT: /tmp/ai-source
         run: |
+          python scripts/prepare_layout_migration_runtime.py
           python scripts/migrate_and_normalize_novel_layout.py
-          git checkout HEAD -- .github/workflows/unify-novel-layout-and-migrate-shoufu.yml
+          git checkout HEAD -- \
+            scripts/migrate_and_normalize_novel_layout.py \
+            .github/workflows/unify-novel-layout-and-migrate-shoufu.yml
 
       - name: Validate canonical layout
         run: |
@@ -81,7 +84,7 @@ jobs:
             echo 'No migration changes detected.'
             exit 0
           fi
-          git commit --quiet -m 'migration: unify all novel layouts and import shoufu CH001-CH068 [layout-unify]'
+          git commit --quiet -m 'migration: unify all novel layouts and import complete shoufu legacy project [layout-unify]'
           echo 'created=true' >> "$GITHUB_OUTPUT"
 
       - name: Package normalized migration result
