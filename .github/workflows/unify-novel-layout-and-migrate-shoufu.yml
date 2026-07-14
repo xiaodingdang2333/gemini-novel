@@ -6,9 +6,16 @@ on:
       - chatgpt/unify-novel-layout-and-migrate-shoufu-20260714
     paths:
       - '.github/workflows/unify-novel-layout-and-migrate-shoufu.yml'
+  pull_request:
+    branches:
+      - chatgpt/night-record-erasure-rewrite-20260714
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/unify-novel-layout-and-migrate-shoufu.yml'
 
 permissions:
   contents: write
+  pull-requests: read
 
 concurrency:
   group: unify-novel-layout-and-migrate-shoufu-20260714
@@ -16,6 +23,7 @@ concurrency:
 
 jobs:
   migrate-and-normalize:
+    if: github.event_name == 'push' || github.head_ref == 'chatgpt/unify-novel-layout-and-migrate-shoufu-20260714'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
