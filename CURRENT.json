@@ -110,16 +110,16 @@
       "source_contamination_audit_ref": "novels/夜班户籍员：我给非人办身份证/audits/SOURCE_CONTAMINATION_LEGACY_AUDIT_20260714.md"
     },
     "border-granary-001": {
-      "title": "六六年盐碱滩：她从一张分水簿开始",
+      "title": "六零边疆：我把荒漠修成粮仓",
       "project_path": "novels/六零边疆：我把荒漠修成粮仓",
-      "status": "SOURCE_CONTAMINATION_CH001_CH065_PASS_CH066_CONTRACT_REWRITE_REQUIRED",
+      "status": "SOURCE_CONTAMINATION_CH001_CH065_PASS_SIGNED_TITLE_RESIDUAL_WATCH_CH066_CONTRACT_REWRITE_REQUIRED",
       "expected_author_name": "西大水怪",
       "canonical_formal_until": 65,
       "formal_until": 65,
       "historical_ready_until": 65,
       "active_branch_or_ref": "chatgpt/full-creative-craft-reaudit-border-granary-20260713",
       "latest_historical_handoff_ref": "novels/六零边疆：我把荒漠修成粮仓/handoff/SESSION_HANDOFF_CH001_CH060_READY_20260709.json",
-      "next_action": "REBUILD_CH066_CONTRACT_UNDER_NEW_READER_PROMISE_THEN_RUN_ARC_PREWRITE",
+      "next_action": "APPLY_NEW_SIGNED_BOOK_SYNOPSIS_THEN_REBUILD_CH066_CONTRACT_AND_RUN_ARC_PREWRITE",
       "execution_origin": "web_chatgpt",
       "execution_owner": "web_chatgpt",
       "ownership_started_at": "2026-07-13",
@@ -130,7 +130,7 @@
         "sample_packet_upload",
         "fanqie_draft_box_upload"
       ],
-      "publication_upload_status": "BLOCKED_PENDING_PUBLICATION_REBIND_HOLISTIC_READY_AND_SERVER_REVALIDATION",
+      "publication_upload_status": "BLOCKED_PENDING_SYNOPSIS_REBIND_HOLISTIC_READY_AND_SERVER_REVALIDATION",
       "prose_production_status": "BLOCKED_ONLY_UNTIL_CH066_CONTRACT_REWRITE_AND_ARC_PREWRITE",
       "creative_craft_profile_ref": "novels/六零边疆：我把荒漠修成粮仓/工程元数据/CREATIVE_CRAFT_PROFILE.json",
       "creative_craft_profile_blob_sha": "53df5630d770c59a1091c06ccec643b43ec19af0",
@@ -142,15 +142,21 @@
       "active_reaudit_batch": "CH011-CH015",
       "session_rotation_required": true,
       "session_rotation_checkpoint": "novels/六零边疆：我把荒漠修成粮仓/检查点/CREATIVE_CRAFT_RANGE_VALIDATION_CH001_CH010_20260713.json",
-      "source_contamination_status": "PASS_CH001_CH065_PUBLIC_SURFACE_REWRITTEN",
+      "source_contamination_status": "PASS_CH001_CH065_WITH_SIGNED_TITLE_RESIDUAL_COLLISION_WATCH",
       "source_contamination_audit_ref": "novels/六零边疆：我把荒漠修成粮仓/audits/SOURCE_CONTAMINATION_LEGACY_AUDIT_20260714.md",
-      "legacy_title": "六零边疆：我把荒漠修成粮仓",
       "source_remediation_merged_commit": "2923f107f5b50d4e15f9817294aa9abb8cee0e04",
       "source_contamination_baseline_ref": "novels/六零边疆：我把荒漠修成粮仓/工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
       "source_contamination_registry_ref": "novels/六零边疆：我把荒漠修成粮仓/工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json",
       "source_contamination_range_review_ref": "novels/六零边疆：我把荒漠修成粮仓/audits/SOURCE_CONTAMINATION_CH001_CH065.json",
       "source_contamination_checkpoint_ref": "novels/六零边疆：我把荒漠修成粮仓/检查点/SOURCE_CONTAMINATION_CH001_CH065_PASS_20260714.json",
-      "source_reaudited_until": 65
+      "source_reaudited_until": 65,
+      "source_correction_merged_commit": "7ec024ccbf92df0a58b4b5ef724e6ad1abfdbfbc",
+      "signed_title_locked": true,
+      "signed_cover_locked": true,
+      "allowed_publication_change_scope": [
+        "INTRODUCTION_ONLY"
+      ],
+      "publication_profile_ref": "novels/六零边疆：我把荒漠修成粮仓/工程元数据/PUBLICATION_PROFILE.json"
     }
   },
   "current_task": {
@@ -250,13 +256,14 @@
         "session_rotation_gate": "SATISFIED_BY_NEW_CHAT_AND_CH041_COMMIT"
       },
       "border-granary-001": {
-        "publication_gate": "BLOCKED_PENDING_PUBLICATION_REBIND_HOLISTIC_READY_AND_SERVER_REVALIDATION",
+        "publication_gate": "BLOCKED_PENDING_SYNOPSIS_REBIND_HOLISTIC_READY_AND_SERVER_REVALIDATION",
         "prose_gate": "CH066_BLOCKED_ONLY_UNTIL_CONTRACT_REWRITE_AND_ARC_PREWRITE",
         "machine_gate_executor": "web_chatgpt",
         "server_listener_only": true,
         "historical_reaudit_gate": "CH001_CH060_FORMAL_CREATIVE_CRAFT_REVIEW_REQUIRED",
         "session_rotation_gate": "CH001_CH010_CHECKPOINT_REQUIRES_NEW_CHAT_BEFORE_CH011",
-        "source_contamination_gate": "SATISFIED_CH001_CH065_EXACT_BLOB_PASS"
+        "source_contamination_gate": "SATISFIED_CH001_CH065_WITH_SIGNED_TITLE_RESIDUAL_WATCH",
+        "signed_title_gate": "LOCKED_NO_TITLE_OR_COVER_CHANGE_INTRODUCTION_ONLY"
       }
     }
   },
