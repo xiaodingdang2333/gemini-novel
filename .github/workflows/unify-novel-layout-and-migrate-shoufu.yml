@@ -76,18 +76,34 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git status --short
           if git diff --cached --quiet; then
             echo 'created=false' >> "$GITHUB_OUTPUT"
             echo 'No migration changes detected.'
             exit 0
           fi
-          git commit -m 'migration: unify all novel layouts and import shoufu CH001-CH068 [layout-unify]'
+          git commit --quiet -m 'migration: unify all novel layouts and import shoufu CH001-CH068 [layout-unify]'
           echo 'created=true' >> "$GITHUB_OUTPUT"
-          git rev-parse HEAD
+          git rev-parse HEAD > normalized-commit-sha.txt
+          git diff-tree --no-commit-id --name-status -r HEAD > normalized-changed-files.txt
+          git format-patch -1 --stdout HEAD > normalized-migration.patch
+          tar --exclude=.git -czf normalized-repository.tar.gz .
+
+      - name: Upload normalized migration artifact
+        if: steps.commit.outputs.created == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: normalized-novel-layout-and-shoufu-migration
+          path: |
+            normalized-commit-sha.txt
+            normalized-changed-files.txt
+            normalized-migration.patch
+            normalized-repository.tar.gz
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Push normalized repository state
         if: steps.commit.outputs.created == 'true'
+        continue-on-error: true
         shell: bash
         run: |
           git fetch origin chatgpt/unify-novel-layout-and-migrate-shoufu-20260714 --depth=1
