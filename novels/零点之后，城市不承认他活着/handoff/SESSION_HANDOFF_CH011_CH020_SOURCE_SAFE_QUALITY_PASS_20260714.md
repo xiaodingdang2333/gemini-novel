@@ -9,7 +9,9 @@
 
 ## main 路由同步
 
-已读取 main 最新 `CURRENT.json` 与 `PROJECT_REGISTRY.json`，吸收《六零边疆》CH001—CH065 来源审计通过、签约书名/封面锁定及 CH066 合同重建路由；本项目 CH001—CH020 状态未被 main 的旧夜班路由覆盖。同步收据：`检查点/MAIN_ROUTE_SEMANTIC_SYNC_20260714.json`。
+已读取 main 最新 `CURRENT.json` 与 `PROJECT_REGISTRY.json`，吸收《六零边疆》签约书名/封面锁定、CH066 已提交且来源/P0 通过、下一步生成 CH067 合同的最新路由；同时复制 main 新增的 CH066 触发文件和路由检查点。本项目 CH001—CH020 状态未被 main 的旧夜班路由覆盖。同步收据：`检查点/MAIN_ROUTE_SEMANTIC_SYNC_20260714.json`。
+
+连接器未提供保留当前分支树的双父合并提交能力，因此本次完成的是最新 main 文件内容与路由字段的完整语义同步；Git 历史比较仍可能显示分支落后 main，但 main 新增的路由文件和有效字段已全部进入本分支。
 
 ## 本窗口剧情与机制结果
 
