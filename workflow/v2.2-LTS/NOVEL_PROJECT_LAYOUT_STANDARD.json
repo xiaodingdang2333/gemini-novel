@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1",
   "scope": "ALL_DIRECTORIES_UNDER_NOVELS",
   "authority": "workflow/v2.2-LTS",
@@ -54,6 +54,17 @@
     "^SOURCE_QUARANTINE_REDIRECT_.+\\.md$"
   ],
   "deprecated_root_directories": {
+    "formal": "正文",
+    "drafts": "草稿",
+    "candidate": "草稿",
+    "candidates": "草稿",
+    "checkpoints": "检查点",
+    "章节账本": "章节事实账本",
+    "L2_分卷状态": "L1_卷层",
+    "L3_ARC状态": "L2_线路层",
+    "ARC审计": "audits/arc",
+    "QA": "audits/legacy-qa",
+    "市场引用": "工程元数据/市场引用",
     "发布信息": "发布资料",
     "证据": "audits/legacy-evidence",
     "追踪": "状态快照/legacy-tracking",
@@ -64,7 +75,7 @@
   "deprecated_root_files": {
     "L1_全书主状态.md": "状态快照/L1_全书主状态.md"
   },
-  "unknown_root_entry_policy": "MOVE_TO_PROJECT_ARCHIVE_AND_UPDATE_TEXT_REFERENCES",
+  "unknown_root_entry_policy": "MOVE_TO_PROJECT_ARCHIVE_AND_UPDATE_FULL_PROJECT_PATH_REFERENCES_ONLY",
   "empty_directory_policy": "KEEP_README_PLACEHOLDER",
   "truthfulness_policy": {
     "missing_quality_evidence": "CREATE_REVALIDATION_REQUIRED_PLACEHOLDER_NEVER_PASS",
