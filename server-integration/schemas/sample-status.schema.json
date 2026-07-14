@@ -13,7 +13,7 @@
     "books"
   ],
   "properties": {
-    "schema_version": { "const": "1.0" },
+    "schema_version": { "enum": ["1.0", "1.1"] },
     "request_id": { "type": "string", "minLength": 8 },
     "status": { "enum": ["running", "completed", "failed", "manual_material_required", "partially_completed"] },
     "updated_at": { "type": "string", "minLength": 10 },
@@ -41,7 +41,7 @@
           "title": { "type": "string", "minLength": 1 },
           "author": { "type": "string", "minLength": 1 },
           "acquisition_status": {
-            "enum": ["pending", "downloaded", "packet_ready", "teardown_ready", "skipped", "failed", "manual_required"]
+            "enum": ["pending", "running", "downloaded", "packet_ready", "teardown_ready", "skipped", "not_attempted", "failed", "manual_required"]
           },
           "legal_access_status": {
             "enum": [
@@ -55,9 +55,20 @@
             ]
           },
           "quality_status": {
-            "enum": ["unchecked", "effective", "low_quality", "wrong_book", "duplicate", "too_short", "failed"]
+            "enum": ["unchecked", "checking", "effective", "low_quality", "quality_rejected", "wrong_book", "duplicate", "too_short", "not_attempted", "failed"]
           },
           "identity_confidence": { "enum": ["exact", "high", "medium", "low", "unknown"] },
+          "provider": { "type": "string" },
+          "material_scope": { "enum": ["key_chapter_packet", "full_authorized_text"] },
+          "performance": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "elapsed_seconds": { "type": "number", "minimum": 0 },
+              "selected_chapter_count": { "type": ["integer", "null"], "minimum": 0 },
+              "chapter_concurrency": { "type": ["integer", "null"], "minimum": 1 }
+            }
+          },
           "failure_reason": { "type": "string" },
           "packet_path": { "type": "string" },
           "packet_generated_at": { "type": "string", "minLength": 10 },
