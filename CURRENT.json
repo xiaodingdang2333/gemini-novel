@@ -112,14 +112,14 @@
     "border-granary-001": {
       "title": "六零边疆：我把荒漠修成粮仓",
       "project_path": "novels/六零边疆：我把荒漠修成粮仓",
-      "status": "SOURCE_CONTAMINATION_CH001_CH065_PASS_SIGNED_TITLE_RESIDUAL_WATCH_CH066_CONTRACT_REWRITE_REQUIRED",
+      "status": "CH066_COMMITTED_SOURCE_SAFE_CH067_CONTRACT_REQUIRED",
       "expected_author_name": "西大水怪",
-      "canonical_formal_until": 65,
-      "formal_until": 65,
-      "historical_ready_until": 65,
+      "canonical_formal_until": 66,
+      "formal_until": 66,
+      "historical_ready_until": 66,
       "active_branch_or_ref": "chatgpt/full-creative-craft-reaudit-border-granary-20260713",
       "latest_historical_handoff_ref": "novels/六零边疆：我把荒漠修成粮仓/handoff/SESSION_HANDOFF_CH001_CH060_READY_20260709.json",
-      "next_action": "APPLY_NEW_SIGNED_BOOK_SYNOPSIS_THEN_REBUILD_CH066_CONTRACT_AND_RUN_ARC_PREWRITE",
+      "next_action": "GENERATE_CH067_CONTRACT_FROM_COMMITTED_CH066",
       "execution_origin": "web_chatgpt",
       "execution_owner": "web_chatgpt",
       "ownership_started_at": "2026-07-13",
@@ -131,7 +131,7 @@
         "fanqie_draft_box_upload"
       ],
       "publication_upload_status": "BLOCKED_PENDING_SYNOPSIS_REBIND_HOLISTIC_READY_AND_SERVER_REVALIDATION",
-      "prose_production_status": "BLOCKED_ONLY_UNTIL_CH066_CONTRACT_REWRITE_AND_ARC_PREWRITE",
+      "prose_production_status": "READY_FOR_CH067_CONTRACT_AND_ARC_PREWRITE",
       "creative_craft_profile_ref": "novels/六零边疆：我把荒漠修成粮仓/工程元数据/CREATIVE_CRAFT_PROFILE.json",
       "creative_craft_profile_blob_sha": "53df5630d770c59a1091c06ccec643b43ec19af0",
       "creative_craft_task_ref": "novels/六零边疆：我把荒漠修成粮仓/工程元数据/FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH060_20260713.json",
@@ -142,21 +142,30 @@
       "active_reaudit_batch": "CH011-CH015",
       "session_rotation_required": true,
       "session_rotation_checkpoint": "novels/六零边疆：我把荒漠修成粮仓/检查点/CREATIVE_CRAFT_RANGE_VALIDATION_CH001_CH010_20260713.json",
-      "source_contamination_status": "PASS_CH001_CH065_WITH_SIGNED_TITLE_RESIDUAL_COLLISION_WATCH",
+      "source_contamination_status": "PASS_CH001_CH066_WITH_SIGNED_TITLE_RESIDUAL_COLLISION_WATCH",
       "source_contamination_audit_ref": "novels/六零边疆：我把荒漠修成粮仓/audits/SOURCE_CONTAMINATION_LEGACY_AUDIT_20260714.md",
       "source_remediation_merged_commit": "2923f107f5b50d4e15f9817294aa9abb8cee0e04",
       "source_contamination_baseline_ref": "novels/六零边疆：我把荒漠修成粮仓/工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
       "source_contamination_registry_ref": "novels/六零边疆：我把荒漠修成粮仓/工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json",
-      "source_contamination_range_review_ref": "novels/六零边疆：我把荒漠修成粮仓/audits/SOURCE_CONTAMINATION_CH001_CH065.json",
+      "source_contamination_range_review_ref": "novels/六零边疆：我把荒漠修成粮仓/audits/SOURCE_CONTAMINATION_CH066.json",
       "source_contamination_checkpoint_ref": "novels/六零边疆：我把荒漠修成粮仓/检查点/SOURCE_CONTAMINATION_CH001_CH065_PASS_20260714.json",
-      "source_reaudited_until": 65,
+      "source_reaudited_until": 66,
       "source_correction_merged_commit": "7ec024ccbf92df0a58b4b5ef724e6ad1abfdbfbc",
       "signed_title_locked": true,
       "signed_cover_locked": true,
       "allowed_publication_change_scope": [
         "INTRODUCTION_ONLY"
       ],
-      "publication_profile_ref": "novels/六零边疆：我把荒漠修成粮仓/工程元数据/PUBLICATION_PROFILE.json"
+      "publication_profile_ref": "novels/六零边疆：我把荒漠修成粮仓/工程元数据/PUBLICATION_PROFILE.json",
+      "latest_production_merged_commit": "c4d2adf24d1e88403182cfb1b5bc1d8c3904e8a1",
+      "current_contract_id": "CONTRACT_CH067_PENDING",
+      "next_chapter": "CH067",
+      "safe_checkpoint": "novels/六零边疆：我把荒漠修成粮仓/检查点/CHECKPOINT_CH066_R1_20260714.json",
+      "latest_chapter_ledger_ref": "novels/六零边疆：我把荒漠修成粮仓/章节事实账本/CH066.json",
+      "latest_commit_id": "COMMIT_CH066_R1",
+      "latest_commit_status": "COMMITTED",
+      "latest_machine_p0_ref": "novels/六零边疆：我把荒漠修成粮仓/audits/P0_DIALOGUE_VISUAL_CH066_CANONICAL_CURRENT_BLOB_20260714.json",
+      "canonical_machine_p0_ref": "novels/六零边疆：我把荒漠修成粮仓/audits/P0_DIALOGUE_VISUAL_CH066_CANONICAL_CURRENT_BLOB_20260714.json"
     }
   },
   "current_task": {
@@ -257,12 +266,12 @@
       },
       "border-granary-001": {
         "publication_gate": "BLOCKED_PENDING_SYNOPSIS_REBIND_HOLISTIC_READY_AND_SERVER_REVALIDATION",
-        "prose_gate": "CH066_BLOCKED_ONLY_UNTIL_CONTRACT_REWRITE_AND_ARC_PREWRITE",
+        "prose_gate": "READY_FOR_CH067_CONTRACT_AND_ARC_PREWRITE",
         "machine_gate_executor": "web_chatgpt",
         "server_listener_only": true,
         "historical_reaudit_gate": "CH001_CH060_FORMAL_CREATIVE_CRAFT_REVIEW_REQUIRED",
         "session_rotation_gate": "CH001_CH010_CHECKPOINT_REQUIRES_NEW_CHAT_BEFORE_CH011",
-        "source_contamination_gate": "SATISFIED_CH001_CH065_WITH_SIGNED_TITLE_RESIDUAL_WATCH",
+        "source_contamination_gate": "SATISFIED_CH001_CH066_WITH_SIGNED_TITLE_RESIDUAL_WATCH",
         "signed_title_gate": "LOCKED_NO_TITLE_OR_COVER_CHANGE_INTRODUCTION_ONLY"
       }
     }
