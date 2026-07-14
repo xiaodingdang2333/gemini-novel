@@ -146,11 +146,106 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Push normalized repository state
+      - name: Publish normalized commit through Git Data API
         if: steps.commit.outputs.created == 'true'
-        continue-on-error: true
-        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          TARGET_BRANCH: chatgpt/unify-novel-layout-and-migrate-shoufu-20260714
         run: |
-          git fetch origin chatgpt/unify-novel-layout-and-migrate-shoufu-20260714 --depth=1
-          git rebase FETCH_HEAD
-          git push origin HEAD:chatgpt/unify-novel-layout-and-migrate-shoufu-20260714
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          from pathlib import Path
+
+          token = os.environ['GH_TOKEN']
+          repo = os.environ['GH_REPOSITORY']
+          branch = os.environ['TARGET_BRANCH']
+          api = f'https://api.github.com/repos/{repo}'
+
+          def request(method, path, payload=None):
+              data = None if payload is None else json.dumps(payload, ensure_ascii=False).encode('utf-8')
+              req = urllib.request.Request(
+                  api + path,
+                  data=data,
+                  method=method,
+                  headers={
+                      'Accept': 'application/vnd.github+json',
+                      'Authorization': f'Bearer {token}',
+                      'X-GitHub-Api-Version': '2022-11-28',
+                      'Content-Type': 'application/json',
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(req) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as exc:
+                  body = exc.read().decode('utf-8', 'replace')
+                  raise SystemExit(f'GitHub API {method} {path} failed: {exc.code} {body}')
+
+          commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          parent = subprocess.check_output(['git', 'rev-parse', 'HEAD^'], text=True).strip()
+          remote_ref = request('GET', f'/git/ref/heads/{urllib.parse.quote(branch, safe="/")}')
+          remote_parent = remote_ref['object']['sha']
+          if remote_parent != parent:
+              raise SystemExit(f'stale branch: local parent={parent}, remote={remote_parent}')
+          parent_commit = request('GET', f'/git/commits/{parent}')
+          base_tree = parent_commit['tree']['sha']
+
+          raw = subprocess.check_output(
+              ['git', 'diff-tree', '-r', '-M', '--no-commit-id', '--name-status', '-z', parent, commit]
+          )
+          parts = raw.split(b'\0')
+          changes = []
+          i = 0
+          while i < len(parts) and parts[i]:
+              status = parts[i].decode('utf-8', 'surrogateescape')
+              i += 1
+              if status.startswith(('R', 'C')):
+                  old = parts[i].decode('utf-8', 'surrogateescape')
+                  new = parts[i + 1].decode('utf-8', 'surrogateescape')
+                  i += 2
+                  if status.startswith('R'):
+                      changes.append({'path': old, 'mode': '100644', 'type': 'blob', 'sha': None})
+                  path = new
+              else:
+                  path = parts[i].decode('utf-8', 'surrogateescape')
+                  i += 1
+                  if status.startswith('D'):
+                      changes.append({'path': path, 'mode': '100644', 'type': 'blob', 'sha': None})
+                      continue
+
+              file_path = Path(path)
+              content = file_path.read_bytes().decode('utf-8')
+              mode_line = subprocess.check_output(['git', 'ls-files', '-s', '--', path], text=True).strip()
+              mode = mode_line.split()[0] if mode_line else '100644'
+              changes.append({'path': path, 'mode': mode, 'type': 'blob', 'content': content})
+
+          tree_sha = base_tree
+          for start in range(0, len(changes), 100):
+              chunk = changes[start:start + 100]
+              created = request('POST', '/git/trees', {'base_tree': tree_sha, 'tree': chunk})
+              tree_sha = created['sha']
+              print(f'tree batch {start // 100 + 1}: {len(chunk)} entries -> {tree_sha}')
+
+          new_commit = request(
+              'POST',
+              '/git/commits',
+              {
+                  'message': 'migration: unify all novel layouts and import complete shoufu legacy project',
+                  'tree': tree_sha,
+                  'parents': [parent],
+              },
+          )
+          new_sha = new_commit['sha']
+          request(
+              'PATCH',
+              f'/git/refs/heads/{urllib.parse.quote(branch, safe="/")}',
+              {'sha': new_sha, 'force': False},
+          )
+          print(f'published commit {new_sha} to {branch}')
+          PY
