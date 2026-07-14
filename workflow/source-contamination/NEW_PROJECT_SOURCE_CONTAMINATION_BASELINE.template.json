@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "gate": "SOURCE_CONTAMINATION_BASELINE_V1",
+  "status": "ACTIVE",
+  "project_id": "REPLACE_WITH_PROJECT_ID",
+  "project_title": "REPLACE_WITH_PROJECT_TITLE",
+  "source_scope": {
+    "market_kb_snapshot_id": "REPLACE_WITH_MARKET_KB_SNAPSHOT",
+    "market_sample_set_id": "REPLACE_WITH_SAMPLE_SET",
+    "writer_context_policy": "FUNCTIONAL_SYNTHESIS_ONLY_PROTECTED_SURFACE_EXCLUDED",
+    "collision_discovery": {
+      "status": "PASS",
+      "search_terms": ["REPLACE_WITH_TITLE_CORE_PROMISE", "REPLACE_WITH_GENRE_PLUS_MECHANISM_QUERY"],
+      "metadata_source_refs": ["REPLACE_WITH_OFFICIAL_OR_PUBLIC_METADATA_URL_OR_REF"],
+      "watchlist_status": "NO_HIGH_RISK_SOURCE_FOUND"
+    }
+  },
+  "source_records": [
+    {
+      "source_id": "REPLACE_WITH_SAMPLE_ID",
+      "record_role": "USED_CREATIVE_SOURCE",
+      "title": "REPLACE_WITH_SOURCE_TITLE",
+      "author": "REPLACE_WITH_SOURCE_AUTHOR",
+      "source_public_ref": "REPLACE_WITH_OFFICIAL_OR_PUBLIC_METADATA_URL_OR_REF",
+      "protected_proper_names": [
+        {"value": "REPLACE_WITH_DISTINCTIVE_NAME", "role": "REPLACE_WITH_ROLE", "distinctiveness": "HIGH"}
+      ],
+      "protected_relationship_anchors": [
+        {"id": "REL_01", "summary": "REPLACE_WITH_RELATIONSHIP_FUNCTION", "semantic_tags": ["REPLACE_WITH_ACTIONABLE_TAG_A", "REPLACE_WITH_ACTIONABLE_TAG_B"], "distinctiveness": "HIGH"}
+      ],
+      "protected_opening_event_anchors": [
+        {"id": "OPEN_01", "summary": "REPLACE_WITH_OPENING_EVENT_FUNCTION", "semantic_tags": ["REPLACE_WITH_ACTIONABLE_TAG_A", "REPLACE_WITH_ACTIONABLE_TAG_B"], "distinctiveness": "HIGH"}
+      ],
+      "protected_mechanism_tags": ["REPLACE_WITH_SOURCE_SPECIFIC_MECHANISM_TAG"],
+      "allowed_functional_takeaways": ["REPLACE_WITH_ABSTRACT_FUNCTION_ONLY"],
+      "excluded_surface": ["专名、标志性关系、连续事件链和原始表达"],
+      "source_content_ref": null,
+      "source_content_access_basis": null
+    }
+  ],
+  "project_surface": {
+    "proper_names": ["REPLACE_WITH_PROJECT_CHARACTER_OR_ORGANIZATION_NAME"],
+    "relationship_anchors": [
+      {"id": "PROJECT_REL_01", "summary": "REPLACE_WITH_PROJECT_RELATIONSHIP_FUNCTION", "semantic_tags": ["REPLACE_WITH_ACTIONABLE_TAG_A", "REPLACE_WITH_ACTIONABLE_TAG_B"], "distinctiveness": "HIGH"}
+    ],
+    "opening_event_anchors": [
+      {"id": "PROJECT_OPEN_01", "summary": "REPLACE_WITH_PROJECT_OPENING_EVENT_FUNCTION", "semantic_tags": ["REPLACE_WITH_ACTIONABLE_TAG_A", "REPLACE_WITH_ACTIONABLE_TAG_B"], "distinctiveness": "HIGH"}
+    ],
+    "mechanism_tags": ["REPLACE_WITH_PROJECT_SPECIFIC_MECHANISM_TAG"]
+  },
+  "source_reviews": [
+    {
+      "source_id": "REPLACE_WITH_SAMPLE_ID",
+      "acknowledged_proper_name_overlap": [],
+      "acknowledged_relationship_anchor_ids": [],
+      "acknowledged_opening_event_anchor_ids": [],
+      "acknowledged_mechanism_tags": [],
+      "comparison_evidence": {
+        "names": "REPLACE_WITH_CONCRETE_DIFFERENCE",
+        "relationship": "REPLACE_WITH_CONCRETE_DIFFERENCE",
+        "opening_chain": "REPLACE_WITH_CONCRETE_DIFFERENCE",
+        "mechanism": "REPLACE_WITH_CONCRETE_DIFFERENCE",
+        "independent_difference": "REPLACE_WITH_BEARING_STRUCTURE_DIFFERENCE"
+      },
+      "verdict": "PASS"
+    }
+  ]
+}

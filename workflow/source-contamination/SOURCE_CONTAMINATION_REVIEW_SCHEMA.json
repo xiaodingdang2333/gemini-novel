@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source contamination range review",
+  "type": "object",
+  "required": ["schema_version", "gate", "project", "baseline_ref", "baseline_blob_sha", "from_chapter", "to_chapter", "chapter_blob_set", "source_reviews", "result", "evidence_complete"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "gate": {"const": "SOURCE_CONTAMINATION_RANGE_REVIEW_V1"},
+    "project": {"type": "string", "minLength": 1},
+    "baseline_ref": {"type": "string", "minLength": 1},
+    "baseline_blob_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "from_chapter": {"type": "integer", "minimum": 1},
+    "to_chapter": {"type": "integer", "minimum": 1},
+    "chapter_blob_set": {"type": "array", "minItems": 1},
+    "source_reviews": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "acknowledged_proper_name_overlap", "acknowledged_relationship_anchor_ids", "acknowledged_opening_event_anchor_ids", "acknowledged_mechanism_tags", "comparison_evidence", "current_range_evidence", "verdict"],
+        "properties": {
+          "source_id": {"type": "string", "minLength": 1},
+          "acknowledged_proper_name_overlap": {"type": "array"},
+          "acknowledged_relationship_anchor_ids": {"type": "array"},
+          "acknowledged_opening_event_anchor_ids": {"type": "array"},
+          "acknowledged_mechanism_tags": {"type": "array"},
+          "comparison_evidence": {"type": "object"},
+          "current_range_evidence": {
+            "type": "object",
+            "required": ["observed_current_range", "event_chain", "relationship", "mechanism", "independent_difference"],
+            "properties": {
+              "observed_current_range": {"type": "string", "minLength": 1},
+              "event_chain": {"type": "string", "minLength": 1},
+              "relationship": {"type": "string", "minLength": 1},
+              "mechanism": {"type": "string", "minLength": 1},
+              "independent_difference": {"type": "string", "minLength": 1}
+            }
+          },
+          "verdict": {"const": "PASS"}
+        }
+      }
+    },
+    "result": {"const": "PASS"},
+    "evidence_complete": {"const": true}
+  },
+  "additionalProperties": true
+}

@@ -356,6 +356,15 @@ normalized_content_sha256一致，或章节hash序列完整一致 → 直接复�
 
 提取：首章钩子、即时危机、主角优势/限制、金手指出现、第一次主动选择、第一次兑现、前10章承诺、章尾链。
 
+同时建立 `protected_surface`，仅供来源隔离审计器读取：
+
+- 高辨识度专名、组织/机制名；
+- 高辨识度关系锚点；
+- CH001—CH010 的承重事件锚点与行动因果标签；
+- 可吸收的抽象功能结论与禁止带入的表层组合。
+
+不得把 `protected_surface` 原样放进新书正文生成提示词；它用于阻断复刻，而不是供模型换名改写。
+
 ## 第三层 EARLY_ARC_TEARDOWN
 
 读取CH001—CH030正文，按章生成轻量结构账本，再识别前期ARC。
@@ -421,6 +430,17 @@ source_ref：
 observed_at：
 publication_status：
 chapter_hashes_ref：
+
+## protected_surface（来源隔离必填）
+
+protected_proper_names：[{value, role, distinctiveness}]  # 只保存高辨识度项
+protected_relationship_anchors：[{id, summary, semantic_tags, distinctiveness}]
+protected_opening_event_anchors：[{id, summary, semantic_tags, distinctiveness}]
+protected_mechanism_tags：[]
+allowed_functional_takeaways：[]
+excluded_surface：[]
+
+`semantic_tags` 必须描述行动、关系和因果，不能只写“年代”“系统”“女主”等泛类型词。
 
 ## opening_teardown
 

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "binding_id": "V2_2_LTS_PROTOCOL_GATE_BINDINGS_20260713_V3",
+  "binding_id": "V2_2_LTS_PROTOCOL_GATE_BINDINGS_20260714_V4",
   "ruleset_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
   "status": "CANONICAL_ACTIVE",
   "fail_closed": true,
@@ -28,6 +28,8 @@
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_02.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_04.md",
+        "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md",
+        "workflow/source-contamination/NEW_PROJECT_SOURCE_CONTAMINATION_BASELINE.template.json",
         "workflow/v2.2-LTS/WORKFLOW_SAMPLE_IDENTITY_AND_FALLBACK_POOL_PATCH_20260708.md",
         "workflow/v2.2-LTS/WORKFLOW_TOMATO_COVER_PROMPT_APPROVAL_GATE_PATCH_20260708.md",
         "workflow/v2.2-LTS/WORKFLOW_TOMATO_TAG_DICTIONARY_VALIDATION_GATE_PATCH_20260708.md",
@@ -69,10 +71,26 @@
       "executor": "ACTIVE_SESSION_OWNER",
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_04.md",
+        "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CHAPTER_LENGTH_CONTRACT_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
       "additional_candidate_controls": ["SAMPLE_EVIDENCE_SCOPE_VALIDATION"]
+    },
+    "SOURCE_CONTAMINATION_FIREWALL": {
+      "executor": "ACTIVE_SESSION_OWNER",
+      "required": [
+        "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md",
+        "workflow/source-contamination/NEW_PROJECT_SOURCE_CONTAMINATION_BASELINE.template.json",
+        "workflow/source-contamination/SOURCE_CONTAMINATION_AUDIT_REGISTRY.template.json",
+        "workflow/source-contamination/SOURCE_CONTAMINATION_REVIEW_SCHEMA.json"
+      ],
+      "additional_candidate_controls": [
+        "FUNCTIONAL_SYNTHESIS_ONLY_PROTECTED_SURFACE_EXCLUDED",
+        "EXTERNAL_COLLISION_DISCOVERY_PASS",
+        "SOURCE_CONTAMINATION_BASELINE_PASS_BEFORE_CH001",
+        "EXACT_CURRENT_BLOB_RANGE_REVIEW_PASS_BEFORE_READY"
+      ]
     },
     "TOMATO_PUBLICATION_SETUP": {
       "executor": "ACTIVE_SESSION_OWNER",
@@ -94,6 +112,7 @@
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_02.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_04.md",
+        "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CHAPTER_LENGTH_CONTRACT_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PROSE_AUTHENTICITY_P0_PATCH.md",
@@ -101,7 +120,8 @@
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md",
         "workflow/v2.2-LTS/WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md",
         "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
-      ]
+      ],
+      "additional_candidate_controls": ["SOURCE_CONTAMINATION_BASELINE_PASS"]
     },
     "CHAPTER_FUNCTION_AND_CONTRACT": {
       "executor": "ACTIVE_SESSION_OWNER",
@@ -111,6 +131,7 @@
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_HOOK_TYPE_AND_CAUSAL_SOURCE_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_PROSE_AUTHENTICITY_P0_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md",
+        "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md",
         "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
@@ -179,6 +200,7 @@
       "required": [
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_02.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md",
+        "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md",
         "workflow/v2.2-LTS/WORKFLOW_CHAT_SESSION_ROTATION_AND_HANDOFF_PATCH_20260709.md",
         "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
@@ -186,6 +208,7 @@
         "EFFECTIVE_RULESET_LOAD_RECEIPT_PASS",
         "PROJECT_LAYOUT_MANIFEST_PASS",
         "QUALITY_GATE_REGISTRY_READABLE",
+        "SOURCE_CONTAMINATION_BASELINE_PASS",
         "EXECUTION_ORIGIN_AND_OWNER_RECORDED"
       ]
     },
@@ -211,10 +234,12 @@
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md",
         "workflow/v2.2-LTS/WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md",
+        "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md",
         "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
       "required_machine_artifacts": [
         "QUALITY_GATE_REGISTRY_EXACT_BLOB_CLOSURE",
+        "SOURCE_CONTAMINATION_RANGE_REVIEW_EXACT_BLOB_SET_PASS",
         "HOLISTIC_READY_PROMOTION_RECEIPT"
       ]
     },
@@ -241,12 +266,14 @@
     "SERVER_DRAFT_UPLOAD": {
       "executor": "SERVER_LISTENER",
       "required": [
-        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
+        "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md"
       ],
       "additional_candidate_controls": [
         "PROJECT_LAYOUT_ADAPTER",
         "HOLISTIC_READY_PROMOTION_RECEIPT",
         "UPLOAD_RANGE_BLOB_SET_ID",
+        "SOURCE_CONTAMINATION_RANGE_REVIEW_EXACT_BLOB_SET_PASS",
         "CORRECT_ACCOUNT_AUTHOR_AND_BOOK_ID",
         "HUMAN_REVIEW_GATE_WHEN_REQUIRED",
         "DRAFT_UPLOAD_ONLY_NEVER_AUTO_PUBLISH"
@@ -271,5 +298,5 @@
       ]
     }
   },
-  "canonicalized_at": "2026-07-13"
+  "canonicalized_at": "2026-07-14"
 }

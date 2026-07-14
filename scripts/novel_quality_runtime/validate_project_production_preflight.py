@@ -15,6 +15,7 @@ from typing import Any
 
 from common import git_blob_sha, load_project_layout, read_json, repo_root_from_script, write_json
 from creative_craft import profile_context
+from source_contamination import baseline_context
 
 REQUIRED_CONTRACT_FIELDS = {
     "prose_authenticity_priority", "scene_anchor", "environment_or_background_function",
@@ -95,6 +96,22 @@ def main() -> None:
         creative_profile = {"result": "FAIL", "blockers": ["PROJECT_LAYOUT_MANIFEST_PASS"]}
         add("CREATIVE_CRAFT_PROFILE_VALID", False, creative_profile)
 
+    if layout:
+        source_baseline = baseline_context(project, root, layout)
+        add(
+            "SOURCE_CONTAMINATION_BASELINE_PASS",
+            source_baseline.get("result") == "PASS",
+            {
+                "baseline_ref": source_baseline.get("path"),
+                "baseline_blob_sha": source_baseline.get("baseline_blob_sha"),
+                "source_scope_fingerprint": source_baseline.get("source_scope_fingerprint"),
+                "blockers": source_baseline.get("blockers", []),
+            },
+        )
+    else:
+        source_baseline = {"result": "FAIL", "blockers": ["PROJECT_LAYOUT_MANIFEST_PASS"]}
+        add("SOURCE_CONTAMINATION_BASELINE_PASS", False, source_baseline)
+
     slice_path = project / "市场引用" / "PROJECT_MARKET_SLICE.json"
     market_slice = read_json(slice_path) if slice_path.exists() else {}
     add("PROJECT_MARKET_SLICE_EXISTS", bool(market_slice), str(slice_path))
@@ -151,6 +168,12 @@ def main() -> None:
             "result": creative_profile.get("result"),
             "profile_ref": creative_profile.get("path"),
             "profile_blob_sha": creative_profile.get("profile_blob_sha"),
+        },
+        "source_contamination_baseline": {
+            "result": source_baseline.get("result"),
+            "baseline_ref": source_baseline.get("path"),
+            "baseline_blob_sha": source_baseline.get("baseline_blob_sha"),
+            "source_scope_fingerprint": source_baseline.get("source_scope_fingerprint"),
         },
         "checks": checks,
         "production_blocking_codes": production_blockers,

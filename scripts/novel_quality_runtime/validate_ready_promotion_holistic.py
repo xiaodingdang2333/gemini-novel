@@ -8,6 +8,7 @@ from typing import Any
 
 from common import blob_set_id, git_blob_sha, load_project_layout, read_json, repo_root_from_script, resolve_chapter_file, write_json
 from creative_craft import validate_range
+from source_contamination import validate_range as validate_source_contamination_range
 
 BODY_GATES = ["length_gate", "p0_numeric_gate", "p0_semantic_gate", "surface_gate", "strong_qa"]
 
@@ -90,6 +91,9 @@ def main() -> None:
     creative_rows = {row["chapter"]: row for row in creative_craft.get("chapters", [])}
     blockers.extend(creative_craft.get("blocking_reasons", []))
 
+    source_contamination = validate_source_contamination_range(project, root, args.from_chapter, args.to_chapter)
+    blockers.extend(source_contamination.get("blocking_reasons", []))
+
     for n in range(args.from_chapter, args.to_chapter + 1):
         chapter = f"CH{n:03d}"
         path = resolve_chapter_file(project, layout, n)
@@ -142,6 +146,13 @@ def main() -> None:
             "profile_id": creative_craft.get("profile_id"),
             "profile_blob_sha": creative_craft.get("profile_blob_sha"),
             "blocking_reasons": creative_craft.get("blocking_reasons", []),
+        },
+        "source_contamination": {
+            "result": source_contamination.get("result"),
+            "baseline_ref": source_contamination.get("baseline_ref"),
+            "baseline_blob_sha": source_contamination.get("baseline_blob_sha"),
+            "range_review_ref": source_contamination.get("range_review_ref"),
+            "blocking_reasons": source_contamination.get("blocking_reasons", []),
         },
         "current_blob_set_id": blob_set_id(rows),
         "chapters": rows,

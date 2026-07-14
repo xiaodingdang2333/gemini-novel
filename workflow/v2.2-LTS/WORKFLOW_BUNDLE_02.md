@@ -225,7 +225,17 @@ NO_MATERIAL_OPTIMIZATION_FOUND
 5. 检查文字和缩略图可读性。
 6. 进入 `PUBLICATION_SETUP_READY`。
 
-## PHASE 2：建立唯一权威源
+## PHASE 2：来源隔离与唯一权威源
+
+在建立会进入正文生成上下文的世界观、总纲或章节合同前，先执行
+`SOURCE_CONTAMINATION_FIREWALL`：
+
+1. 从本项目实际复用的样本集提取 `protected_surface`，但不把原文、专名表和事件链直接注入写作提示词；
+2. 以书名核心承诺、题材 + 职业/机构、题材 + 对象/机制完成公开元数据撞题搜索；发现同核作品即登记为 `EXTERNAL_COLLISION_WATCHLIST`；
+3. 建立 `工程元数据/SOURCE_CONTAMINATION_BASELINE.json` 与 `工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json`；
+4. 写出本书自己的专名、关系锚点、前十章承重事件和机制锚点；
+5. 逐来源给出实质差异，并通过 `SOURCE_CONTAMINATION_BASELINE` 机器预检；
+6. 未通过不得写第1章、不得用改名或同义替换绕过。
 
 建立：
 - 01世界观索引；
@@ -265,6 +275,7 @@ NOVELTY_PASS → 进入章节功能规划。
 → 有问题才 revision/verify
 → `checkpoint_commit`
 → `CHAPTER_STRONG_QA`
+→ `SOURCE_CONTAMINATION_RANGE_REVIEW`（exact current blob）
 → `CHAPTER_LEDGER`
 → `CHAPTER_COMMIT_TRANSACTION`
 → `TRIGGER_DISPATCH`

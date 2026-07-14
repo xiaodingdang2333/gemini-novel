@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "model_id": "QUALITY_PROMOTION_MODEL_20260712_V1",
+  "model_id": "QUALITY_PROMOTION_MODEL_20260714_V2",
   "status": "CANONICAL_ACTIVE",
   "quality_authority_file": "工程元数据/QUALITY_GATE_REGISTRY.json",
   "principles": [
@@ -10,6 +10,7 @@
     "BOOLEAN_READY_FLAGS_ARE_DERIVED_NOT_PRIMARY_EVIDENCE",
     "EVERY_BODY_DEPENDENT_GATE_BINDS_TO_EXACT_CURRENT_BLOB_SHA",
     "BODY_SHA_CHANGE_INVALIDATES_ALL_BODY_DEPENDENT_GATE_RESULTS",
+    "SOURCE_CONTAMINATION_BASELINE_AND_RANGE_REVIEW_ARE_REQUIRED_FOR_READY",
     "READY_REQUIRES_HOLISTIC_GATE_CLOSURE_NOT_ONLY_P0_NUMERIC_PASS"
   ],
   "chapter_quality_states": [
@@ -102,6 +103,7 @@
     "P0_SEMANTIC_GATE_PASS_FOR_CURRENT_BLOB",
     "SURFACE_GATE_PASS_FOR_CURRENT_BLOB",
     "STRONG_QA_PASS_WITH_COMPLETE_EVIDENCE_FOR_CURRENT_BLOB",
+    "SOURCE_CONTAMINATION_RANGE_REVIEW_PASS_FOR_CURRENT_BLOB_SET",
     "LOCAL_WINDOW_GATE_PASS_WHEN_APPLICABLE",
     "NO_OPEN_BLOCKING_INCIDENT_FOR_CHAPTER",
     "HOLISTIC_READY_PROMOTION_RECEIPT_PASS"
@@ -115,6 +117,7 @@
         "p0_semantic_gate",
         "surface_gate",
         "strong_qa",
+        "source_contamination_range_review",
         "local_window_audit",
         "ready_receipt"
       ],
@@ -125,6 +128,7 @@
       "invalidate": [
         "contract_schema_validation",
         "all_gate_applicability",
+        "source_contamination_range_review",
         "ready_receipt"
       ],
       "new_quality_state": "REVALIDATION_REQUIRED"
@@ -150,5 +154,5 @@
     "current_blob_validated": "DERIVE_FROM_HOLISTIC_READY_PROMOTION_RECEIPT",
     "ready_for_draft_upload": "DERIVE_FROM_READY_RECEIPT_PLUS_HUMAN_REVIEW_PLUS_PLATFORM_IDENTITY"
   },
-  "canonicalized_at": "2026-07-12"
+  "canonicalized_at": "2026-07-14"
 }

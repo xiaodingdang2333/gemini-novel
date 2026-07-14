@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "gate": "SOURCE_CONTAMINATION_AUDIT_REGISTRY_V1",
+  "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+  "baseline_blob_sha": "REPLACE_WITH_BASELINE_BLOB_SHA",
+  "range_reviews": [
+    {
+      "from_chapter": 1,
+      "to_chapter": 3,
+      "review_ref": "audits/SOURCE_CONTAMINATION_CH001_CH003.json",
+      "chapter_blob_set": [
+        {"chapter": "CH001", "blob_sha": "REPLACE_WITH_EXACT_BLOB_SHA"}
+      ],
+      "result": "PASS"
+    }
+  ]
+}
