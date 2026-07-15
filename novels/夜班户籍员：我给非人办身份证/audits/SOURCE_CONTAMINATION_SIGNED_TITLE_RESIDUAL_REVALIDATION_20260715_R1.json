@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "SOURCE_CONTAMINATION_SIGNED_TITLE_RESIDUAL_REVALIDATION_20260715_R1",
+  "project_id": "night-registrar-001",
+  "active_title": "夜班户籍员：我给非人办身份证",
+  "author": "桃枝醒醒",
+  "platform": "番茄小说",
+  "review_date": "2026-07-15",
+  "trigger": "USER_REPORTED_FANQIE_CONTRACT_SIGNING_PREVENTS_TITLE_CHANGE",
+  "platform_title_lock_status": "FANQIE_CONTRACT_SIGNING_TITLE_IMMUTABLE_USER_CONFIRMED",
+  "scope": {
+    "title": true,
+    "synopsis": true,
+    "body_range": "CH001-CH048",
+    "cover_semantics": true,
+    "future_production_constraints": true
+  },
+  "public_collision_search": {
+    "queries": [
+      "\"夜班户籍员：我给非人办身份证\" 小说",
+      "\"夜班户籍员\" \"非人\" 身份证 小说",
+      "非人类户籍管理处 一碗好粥 晋江",
+      "非人类街道办 醉饮长歌 晋江"
+    ],
+    "exact_title_result": "NO_VERIFIABLE_EXACT_MATCH_FOUND_IN_CURRENT_SEARCH",
+    "coverage_warning": "SEARCH_INDEX_COVERAGE_INSUFFICIENT_NOT_USED_AS_CLEARANCE",
+    "official_metadata_fetch_status": "JJWXC_PAGE_WEB_FETCH_FAILED_UNICODE_DECODING_NO_ADDITIONAL_PROSE_RELIED_ON",
+    "pinned_comparator_refs": [
+      "https://www.jjwxc.net/onebook.php?novelid=8557813",
+      "https://www.jjwxc.net/onebook.php?novelid=3889822"
+    ]
+  },
+  "high_risk_comparators": [
+    {
+      "source_id": "EXT_COLLISION_NONHUMAN_HOUSEHOLD_REGISTRATION",
+      "title": "非人类户籍管理处",
+      "author": "一碗好粥",
+      "title_semantic_overlap": "HIGH",
+      "overlap_components": [
+        "非人/非人类对象",
+        "户籍/身份行政语义",
+        "机构人员持续办理身份事务的读者承诺"
+      ],
+      "body_overlap_after_rewrite": "PASS_NO_PROTECTED_ANCHOR_MATCH"
+    },
+    {
+      "source_id": "EXT_COLLISION_NONHUMAN_SUBDISTRICT_OFFICE",
+      "title": "非人类街道办",
+      "author": "醉饮长歌",
+      "title_semantic_overlap": "MEDIUM_HIGH",
+      "overlap_components": [
+        "非人对象",
+        "基层公共服务岗位",
+        "城市事务办理的类型承诺"
+      ],
+      "body_overlap_after_rewrite": "PASS_NO_PROTECTED_ANCHOR_MATCH"
+    }
+  ],
+  "body_source_safety": {
+    "result": "PASS_RETAINED",
+    "verified_range": "CH001-CH048",
+    "exact_blob_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json",
+    "opening_difference": "内部数据核验员处理活人与死亡主记录冲突，只保全当前事实，不办理户籍或身份证",
+    "relationship_difference": "核验员与事故关键证人的可终止调查协作，不是公共机构持续服务非人客户",
+    "mechanism_difference": "来源隔离、多方事实签名、记录现实反馈与2019白页事故责任链",
+    "protected_anchor_hits": []
+  },
+  "title_body_alignment": {
+    "result": "FAIL_HIGH",
+    "title_literal_promise": "夜班户籍岗位持续给非人对象办理身份证",
+    "current_body_promise": "活人被系统判死后的事实保全、数据责任追查与可审计纠错",
+    "conflict": "正文硬约束明确禁止物种/非人分类和身份证发放，无法完整兑现书名的字面类型承诺",
+    "risk_types": [
+      "PLATFORM_SEMANTIC_SIMILARITY_RISK",
+      "READER_EXPECTATION_MISMATCH",
+      "COVER_AND_SYNOPSIS_DRIFT_RISK"
+    ]
+  },
+  "risk_matrix": {
+    "exact_title_collision": "UNKNOWN_LOW_EVIDENCE",
+    "semantic_title_collision": "HIGH",
+    "proper_name_reuse": "PASS_NONE",
+    "relationship_anchor_reuse": "PASS_NONE",
+    "opening_event_chain_reuse": "PASS_NONE",
+    "mechanism_combination_reuse": "PASS_NONE",
+    "title_body_alignment": "FAIL_HIGH",
+    "overall_residual_risk": "HIGH"
+  },
+  "decision": {
+    "overall": "CONDITIONAL_PASS_FOR_PROSE_ONLY",
+    "chapter_contract_and_writing": "ALLOW_WITH_SIGNED_TITLE_WATCHLIST",
+    "ready_promotion": "BLOCK",
+    "draft_upload": "BLOCK",
+    "auto_publish": "BLOCK",
+    "reason": "正文来源安全已通过，但签约书名的高语义撞题和书名正文承诺偏差无法在不改名的情况下消除"
+  },
+  "mandatory_mitigations": [
+    "简介首段必须明确是活人被城市系统判定死亡，不得包装为妖怪或非人族群办证",
+    "封面不得使用妖怪、异族排队办证、户籍窗口受理非人客户等视觉承重元素",
+    "CH049及后续不得出现常规非人分类、连续办证单元、身份证发放或公共机构服务非人客户管线",
+    "所有新章节继续绑定当前来源基线和逐章exact-blob审计",
+    "READY与草稿上传前必须取得用户对签约书名残余风险的明确人工接受，并重新执行Holistic READY与服务器复验",
+    "若番茄后续开放改名，应优先重新评估并替换签约书名"
+  ],
+  "human_decision_required": {
+    "required": true,
+    "decision_id": "HUMAN_ACCEPT_SIGNED_TITLE_HIGH_RESIDUAL_RISK",
+    "accepted": false,
+    "effect_if_accepted": "仅解除书名残余风险人工阻断，不自动解除正式正文晋级、Holistic READY或服务器复验阻断"
+  },
+  "next_action": "GENERATE_CH049_CONTRACT_WITH_SIGNED_TITLE_WATCHLIST",
+  "result": "PASS_AUDIT_COMPLETED_WITH_PUBLICATION_BLOCK"
+}
