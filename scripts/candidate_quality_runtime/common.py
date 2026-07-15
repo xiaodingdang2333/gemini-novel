@@ -22,9 +22,7 @@ INTERFACE_MESSAGE = re.compile(r"【([^】]*)】", re.S)
 PUNCT_ONLY = re.compile(r"^[\s，。！？；：、,.!?;:\-—…（）()\[\]【】]*$")
 
 DEFAULT_CHAPTER_PATTERNS = [
-    r"^CH(?P<num>\d{3})_.*\.md$",
-    r"^第(?P<num>\d{1,4})章_.*\.md$",
-    r"^第(?P<num>\d{1,4})章.*\.md$",
+    r"^CH(?P<num>\d{3})_(?P<title>.+)\.md$",
 ]
 DEFAULT_TITLE_PATTERNS = [
     r"^#\s*第?\s*\d+\s*章",

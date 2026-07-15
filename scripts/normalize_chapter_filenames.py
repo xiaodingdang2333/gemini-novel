@@ -34,7 +34,7 @@ STANDARD_ID = "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2"
 
 # Historical evidence may retain descriptions of the old repository state, but all
 # current machine-readable and operational references must follow renamed paths.
-REFERENCE_SKIP_PARTS = {"正文", ".git"}
+REFERENCE_SKIP_PARTS = {"正文", ".github", ".git"}
 TEXT_SUFFIXES = {".md", ".json", ".jsonl", ".py", ".yml", ".yaml", ".toml", ".txt"}
 
 
