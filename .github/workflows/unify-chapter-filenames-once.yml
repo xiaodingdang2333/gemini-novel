@@ -100,8 +100,41 @@ jobs:
           migration.write_text(text, encoding='utf-8')
           PY
 
-      - name: Rename formal chapter files without changing content
-        run: python scripts/normalize_chapter_filenames.py --apply
+      - name: Normalize only when legacy filenames still exist
+        shell: bash
+        run: |
+          set -euo pipefail
+          if python scripts/normalize_chapter_filenames.py --check >/tmp/chapter-name-check.json 2>/dev/null; then
+            echo 'All formal chapter filenames are already canonical.'
+          else
+            python scripts/normalize_chapter_filenames.py --apply
+          fi
+
+      - name: Restore first migration evidence if an idempotent run replaced it
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          path = Path('workflow/CHAPTER_FILENAME_NORMALIZATION_REPORT_20260715.json')
+          if path.exists():
+              data = json.loads(path.read_text(encoding='utf-8-sig'))
+              if int(data.get('renamed_count', 0)) > 0:
+                  raise SystemExit(0)
+
+          source_commit = '5b7ac40978b5832496ef0fc48eedda9f1ce0e2ae'
+          content = subprocess.check_output(
+              ['git', 'show', f'{source_commit}:workflow/CHAPTER_FILENAME_NORMALIZATION_REPORT_20260715.json'],
+              text=True,
+          )
+          restored = json.loads(content)
+          if restored.get('renamed_count') != 184 or restored.get('result') != 'PASS':
+              raise SystemExit('Refusing to restore unexpected migration report')
+          path.write_text(content, encoding='utf-8')
+          PY
 
       - name: Regenerate layout validation report
         run: |
@@ -131,5 +164,5 @@ jobs:
             echo 'Migration branch is already normalized.'
             exit 0
           fi
-          git commit -m 'standard: unify all formal chapter filenames as CHNNN titles'
+          git commit -m 'standard: preserve canonical chapter filename migration evidence'
           git push origin HEAD:maintenance/unify-chapter-filenames-20260715
