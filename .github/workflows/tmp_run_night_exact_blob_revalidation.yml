@@ -1,0 +1,23 @@
+name: Run Night Exact Blob Revalidation
+
+on:
+  push:
+    paths:
+      - 'web-workflow-triggers/night-exact-blob-revalidation.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  exact-blob-revalidation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run independent exact-blob revalidation
+        run: python scripts/tmp_run_night_exact_blob_revalidation.py
