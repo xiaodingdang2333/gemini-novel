@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: one-time-remote-branch-cleanup-20260715
@@ -49,7 +48,6 @@ jobs:
               Path('workflow/PROJECT_REGISTRY.json'),
               Path('workflow/route-checkpoints/BORDER_GRANARY_CH066_ROUTE_20260714.json'),
               Path('scripts/repair_cross_project_current_pointer_after_night_registrar_ch020.py'),
-              Path('.github/workflows/run-border-granary-ch061-finalizer.yml'),
           ]
           changed = []
           for path in paths:
@@ -65,8 +63,7 @@ jobs:
 
           git add CURRENT.json workflow/PROJECT_REGISTRY.json \
             workflow/route-checkpoints/BORDER_GRANARY_CH066_ROUTE_20260714.json \
-            scripts/repair_cross_project_current_pointer_after_night_registrar_ch020.py \
-            .github/workflows/run-border-granary-ch061-finalizer.yml || true
+            scripts/repair_cross_project_current_pointer_after_night_registrar_ch020.py || true
 
           if ! git diff --cached --quiet; then
             git commit -m 'routing: rename 六零边疆 active branch clearly'
@@ -101,7 +98,7 @@ jobs:
             | awk '{sub("refs/heads/", "", $2); print $2}' \
             | sort > /tmp/branches_after.txt
 
-      - name: Record cleanup receipt and remove one-time files
+      - name: Record cleanup receipt
         shell: bash
         run: |
           python - <<'PY'
@@ -139,8 +136,6 @@ jobs:
           target.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
           PY
 
-          git rm -f .github/REMOTE_BRANCH_CLEANUP_TRIGGER.txt \
-            .github/workflows/cleanup-remote-branches-once.yml
           git add workflow/route-checkpoints/REMOTE_BRANCH_CLEANUP_20260715.json
           git commit -m 'maintenance: record remote branch cleanup'
           git push origin HEAD:main
