@@ -19,5 +19,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Finalize platform synopsis verification
-        run: python scripts/tmp_finalize_night_platform_synopsis.py
+      - name: Fix exact punctuation and finalize
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('scripts/tmp_finalize_night_platform_synopsis.py')
+          text = p.read_text(encoding='utf-8')
+          text = text.replace('留下‘此刻确有此人’的证据', '留下“此刻确有此人”的证据')
+          text = text.replace('七年前的‘白页事故’', '七年前的“白页事故”')
+          p.write_text(text, encoding='utf-8')
+          PY
+          python scripts/tmp_finalize_night_platform_synopsis.py
