@@ -11,17 +11,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Restore title and verify chapter blobs
-        run: python scripts/tmp_restore_signed_night_title.py
-      - name: Commit canonical restore
+      - name: Restore title and capture diagnostics
+        shell: bash
         run: |
+          set +e
+          python scripts/tmp_restore_signed_night_title.py > workflow/SIGNED_NIGHT_TITLE_RESTORE_DIAGNOSTIC.log 2>&1
+          code=$?
+          if [ "$code" -ne 0 ]; then
+            echo "EXIT_CODE=$code" >> workflow/SIGNED_NIGHT_TITLE_RESTORE_DIAGNOSTIC.log
+          fi
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add -A
-          git diff --cached --quiet && exit 0
-          git commit -m "maintenance: restore platform-locked night registrar title"
+          git diff --cached --quiet && exit "$code"
+          if [ "$code" -eq 0 ]; then
+            git commit -m "maintenance: restore platform-locked night registrar title"
+          else
+            git commit -m "diagnostic: capture signed title restore failure"
+          fi
           git push origin HEAD:main
+          exit "$code"
