@@ -12,9 +12,7 @@
   "creative_craft_profile_path": "工程元数据/CREATIVE_CRAFT_PROFILE.json",
   "creative_craft_audit_registry_path": "工程元数据/CREATIVE_CRAFT_AUDIT_REGISTRY.json",
   "chapter_filename_patterns": [
-    "^CH(?P<num>\\d{3})_.*\\.md$",
-    "^第(?P<num>\\d{1,4})章_.*\\.md$",
-    "^第(?P<num>\\d{1,4})章.*\\.md$"
+    "^CH(?P<num>\\d{3})_(?P<title>.+)\\.md$"
   ],
   "chapter_title_detection": {
     "remove_first_nonblank_line_when_matches": [
@@ -30,7 +28,7 @@
   "server_adapter_status": "CANONICAL_ADAPTER_REQUIRED_FOR_EXECUTION",
   "canonical_runtime_ref": "scripts/novel_quality_runtime/common.py",
   "status": "CANONICAL_LAYOUT_STANDARD_ACTIVE",
-  "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1",
+  "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
   "chapter_ledger_dir": "章节事实账本",
   "state_snapshot_dir": "状态快照",
   "chapter_contract_dir": "章节合同",
@@ -38,5 +36,7 @@
   "archive_dir": "归档",
   "source_contamination_baseline_path": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
   "source_contamination_audit_registry_path": "工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json",
-  "publication_profile_path": "工程元数据/PUBLICATION_PROFILE.json"
+  "publication_profile_path": "工程元数据/PUBLICATION_PROFILE.json",
+  "chapter_filename_format": "CH{num:03d}_{title}.md",
+  "chapter_filename_example": "CH001_章节标题.md"
 }

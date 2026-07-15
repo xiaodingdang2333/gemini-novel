@@ -3,7 +3,7 @@
 
 The script copies the complete legacy project
 `ai/txt/首辅绝嗣？我一胎三宝堵他满门` into this repository, then normalizes
-all direct children of `novels/` to NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1.
+all direct children of `novels/` to NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2.
 
 It never fabricates PASS/READY evidence. Missing quality/publication evidence is
 represented as REVALIDATION_REQUIRED and upload remains blocked.
@@ -191,7 +191,7 @@ def generic_router(project: Path, info: dict[str, Any]) -> str:
 平台：{platform}
 频道：{channel}
 workflow_version：2.2-LTS
-layout_standard_id：NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1
+layout_standard_id：NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2
 
 ## 工程路由
 
@@ -249,7 +249,7 @@ def generic_project_json(project: Path, info: dict[str, Any]) -> dict[str, Any]:
         "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260714_V8",
         "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
         "project_layout_ref": "工程元数据/PROJECT_LAYOUT.json",
-        "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1",
+        "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
     }
 
 
@@ -264,7 +264,7 @@ def migrated_router(chapter_count: int, source_sha: str | None) -> str:
 频道：女频
 workflow_version：2.2-LTS
 project_id：shoufu-triplets-001
-layout_standard_id：NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1
+layout_standard_id：NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2
 
 ## 迁移状态
 
@@ -329,7 +329,7 @@ def migrated_project_json(chapter_count: int, source_sha: str | None) -> dict[st
         "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260714_V8",
         "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
         "project_layout_ref": "工程元数据/PROJECT_LAYOUT.json",
-        "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1",
+        "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
         "canonical_formal_until": 0,
         "legacy_imported_until": chapter_count,
         "source_repository": "xiaodingdang2333/ai",
@@ -384,10 +384,10 @@ def placeholder_engineering(project: Path, info: dict[str, Any], standard: dict[
             "source_contamination_audit_registry_path": "工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json",
             "publication_profile_path": "工程元数据/PUBLICATION_PROFILE.json",
             "chapter_filename_patterns": [
-                "^CH(?P<num>\\d{3})_.*\\.md$",
-                "^第(?P<num>\\d{1,4})章_.*\\.md$",
-                "^第(?P<num>\\d{1,4})章.*\\.md$",
+                "^CH(?P<num>\\d{3})_(?P<title>.+)\\.md$",
             ],
+            "chapter_filename_format": "CH{num:03d}_{title}.md",
+            "chapter_filename_example": "CH001_章节标题.md",
             "chapter_title_detection": {
                 "remove_first_nonblank_line_when_matches": ["^#\\s*第?\\s*\\d+\\s*章", "^第\\s*\\d+\\s*章", "^CH\\d{3}\\b"],
                 "must_record_extracted_title": True,
@@ -483,7 +483,7 @@ def sanitize_project_json(project: Path, info: dict[str, Any], migrated_count: i
         data["workflow_router_ref"] = "00_作品总控.md"
         data["quality_gate_registry_ref"] = "工程元数据/QUALITY_GATE_REGISTRY.json"
         data["project_layout_ref"] = "工程元数据/PROJECT_LAYOUT.json"
-        data["layout_standard_id"] = "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1"
+        data["layout_standard_id"] = "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2"
         data.setdefault("schema_version", "1.3")
         data.setdefault("book_id", slug_id(project.name))
         data.setdefault("book_title", project.name)
@@ -683,7 +683,7 @@ def update_registries(projects: list[Path], migrated_count: int, source_sha: str
             }
             entries.append(entry)
             by_path[rel] = entry
-        entry["layout_standard_id"] = "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1"
+        entry["layout_standard_id"] = "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2"
         entry["project_layout_ref"] = f"{rel}/工程元数据/PROJECT_LAYOUT.json"
         entry["layout_status"] = "NORMALIZED"
 
@@ -706,7 +706,7 @@ def update_registries(projects: list[Path], migrated_count: int, source_sha: str
             "fanqie_book_id": "7652965171274468376",
             "source_repository": "xiaodingdang2333/ai",
             "source_commit": source_sha,
-            "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1",
+            "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
             "project_layout_ref": f"{migrated_rel}/工程元数据/PROJECT_LAYOUT.json",
             "layout_status": "NORMALIZED",
             "publication_upload_status": "BLOCKED_PENDING_MIGRATED_EXACT_BLOB_REVALIDATION",
@@ -720,7 +720,7 @@ def update_registries(projects: list[Path], migrated_count: int, source_sha: str
     current_path = ROOT / "CURRENT.json"
     current = read_json(current_path, {})
     current["novel_layout_standard"] = {
-        "id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1",
+        "id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
         "ref": "workflow/v2.2-LTS/NOVEL_PROJECT_LAYOUT_STANDARD.json",
         "status": "ACTIVE",
         "all_discovered_projects_normalized": True,
@@ -738,7 +738,7 @@ def update_registries(projects: list[Path], migrated_count: int, source_sha: str
         "legacy_imported_until": migrated_count,
         "working_branch": MIGRATION_BRANCH,
         "project_layout_ref": f"{migrated_rel}/工程元数据/PROJECT_LAYOUT.json",
-        "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1",
+        "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
         "publication_upload_status": "BLOCKED_PENDING_MIGRATED_EXACT_BLOB_REVALIDATION",
         "prose_production_status": "BLOCKED_PENDING_LEGACY_FULL_REVALIDATION",
         "next_action": f"RUN_LEGACY_CH001_CH{migrated_count:03d}_SOURCE_CONTAMINATION_CREATIVE_CRAFT_P0_STRONG_QA_AND_HOLISTIC_REVALIDATION",
@@ -750,7 +750,7 @@ def update_registries(projects: list[Path], migrated_count: int, source_sha: str
         for item in novels.values():
             if isinstance(item, dict) and item.get("project_path") == rel:
                 item["project_layout_ref"] = f"{rel}/工程元数据/PROJECT_LAYOUT.json"
-                item["layout_standard_id"] = "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1"
+                item["layout_standard_id"] = "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2"
     current["updated_at"] = DATE
     write_json(current_path, current)
 

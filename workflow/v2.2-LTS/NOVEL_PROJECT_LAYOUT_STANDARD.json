@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.1",
-  "standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1",
+  "schema_version": "1.2",
+  "standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
   "scope": "ALL_DIRECTORIES_UNDER_NOVELS",
   "authority": "workflow/v2.2-LTS",
   "required_root_files": [
@@ -48,6 +48,24 @@
     "工程元数据/PRODUCTION_PREFLIGHT.json",
     "工程元数据/LAYOUT_NORMALIZATION_RECEIPT.json"
   ],
+  "chapter_filename_standard": {
+    "directory": "正文",
+    "format": "CH{num:03d}_{title}.md",
+    "regex": "^CH(?P<num>\\d{3})_(?P<title>.+)\\.md$",
+    "example": "CH001_章节标题.md",
+    "number_range": [1, 999],
+    "allowed_non_chapter_files": [
+      "README.md",
+      ".gitkeep"
+    ],
+    "legacy_patterns_for_migration_only": [
+      "^第\\s*(?P<num>\\d{1,4})\\s*章[_\\s-]*(?P<title>.*?)\\.md$",
+      "^CH\\s*(?P<num>\\d{1,4})[_\\s-]*(?P<title>.*?)\\.md$",
+      "^(?P<num>\\d{1,4})[_\\s-]+(?P<title>.*?)\\.md$"
+    ],
+    "content_mutation_during_rename": "FORBIDDEN_GIT_BLOB_MUST_REMAIN_IDENTICAL",
+    "duplicate_chapter_number_policy": "FAIL"
+  },
   "allowed_optional_root_file_patterns": [
     "^README\\.md$",
     "^\\d{2}_.+\\.(md|json)$",
@@ -85,6 +103,6 @@
   "control_plane": {
     "00_作品总控.md": "STORY_AND_WORKFLOW_ROUTER",
     "00_PROJECT.json": "SERVER_TRANSPORT_AND_PUBLICATION_BINDING_ONLY",
-    "工程元数据/PROJECT_LAYOUT.json": "PHYSICAL_LAYOUT_AUTHORITY"
+    "工程元数据/PROJECT_LAYOUT.json": "PHYSICAL_LAYOUT_AND_CHAPTER_FILENAME_AUTHORITY"
   }
 }

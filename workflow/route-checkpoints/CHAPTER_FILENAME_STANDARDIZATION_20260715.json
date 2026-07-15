@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "checkpoint_id": "CHAPTER_FILENAME_STANDARDIZATION_20260715",
+  "repository": "xiaodingdang2333/chatgpt-novel-production-system",
+  "canonical_format": "CH{num:03d}_{title}.md",
+  "canonical_regex": "^CH(?P<num>\\d{3})_(?P<title>.+)\\.md$",
+  "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
+  "scope": "ALL_FORMAL_CHAPTER_FILES_UNDER_NOVELS_ON_MAIN",
+  "project_count": 6,
+  "chapter_count": 297,
+  "renamed_count": 184,
+  "already_canonical_count": 113,
+  "chapter_count_by_project": {
+    "六零边疆：我把荒漠修成粮仓": 60,
+    "夜班户籍员：我给非人办身份证": 48,
+    "她们都以为我只救了她": 3,
+    "离婚当天我接手了他的烂尾楼": 50,
+    "零点之后，城市不承认他活着": 48,
+    "首辅绝嗣？我一胎三宝堵他满门": 88
+  },
+  "renamed_count_by_project": {
+    "六零边疆：我把荒漠修成粮仓": 0,
+    "夜班户籍员：我给非人办身份证": 48,
+    "她们都以为我只救了她": 0,
+    "离婚当天我接手了他的烂尾楼": 0,
+    "零点之后，城市不承认他活着": 48,
+    "首辅绝嗣？我一胎三宝堵他满门": 88
+  },
+  "content_bytes_changed": 0,
+  "git_blob_mismatches": 0,
+  "sha256_mismatches": 0,
+  "invalid_filenames_after": [],
+  "duplicate_chapter_numbers_after": {},
+  "normalization_report_ref": "workflow/CHAPTER_FILENAME_NORMALIZATION_REPORT_20260715.json",
+  "first_full_mapping_commit": "5b7ac40978b5832496ef0fc48eedda9f1ce0e2ae",
+  "full_mapping_preservation_policy": "IDEMPOTENT_RERUN_MUST_NOT_OVERWRITE_FIRST_RENAME_EVIDENCE",
+  "layout_validation_ref": "workflow/NOVEL_LAYOUT_VALIDATION_LATEST.json",
+  "active_non_main_branch_followup": {
+    "branch": "novel/六零边疆-CH067及后续生产",
+    "required": true,
+    "reason": "KEEP_ACTIVE_PRODUCTION_BRANCH_LAYOUT_RULES_IN_SYNC_AFTER_MAIN_MERGE"
+  },
+  "result": "PASS_READY_FOR_MAIN_MERGE"
+}
