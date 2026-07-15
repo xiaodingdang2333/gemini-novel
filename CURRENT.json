@@ -6,11 +6,13 @@
     "workflow_path": "workflow/v2.2-LTS",
     "status": "LTS",
     "effective_ruleset_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-    "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260714_V8",
-    "effective_ruleset_manifest_blob_sha": "a0f5fe9d7b91876ef68d0c7c34259bf9d0f594d6",
+    "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
+    "effective_ruleset_manifest_blob_sha": "70bf6601f6860996b62c7db112c1635f02917327",
     "project_registry": "workflow/PROJECT_REGISTRY.json",
     "execution_ownership_patch": "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
-    "execution_ownership_mode": "ENTRY_SURFACE_SELECTS_SESSION_OWNER"
+    "execution_ownership_mode": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
+    "synopsis_gate_policy": "workflow/v2.2-LTS/TOMATO_SYNOPSIS_GATE.json",
+    "synopsis_gate_runtime": "scripts/novel_quality_runtime/check_synopsis_gate.py"
   },
   "creative_craft": {
     "profile_version": "1.0",
@@ -60,7 +62,10 @@
       "latest_commit_id": "COMMIT_CH003_R1",
       "next_action": "CONTINUE_NOVEL_FROM_CH004",
       "project_layout_ref": "novels/她们都以为我只救了她/工程元数据/PROJECT_LAYOUT.json",
-      "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2"
+      "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
+      "synopsis_gate_status": "PASS",
+      "synopsis_character_count": 218,
+      "synopsis_gate_profile": "MALE_FAST_PLOT"
     },
     "night-registrar-001": {
       "title": "零点之后，城市不承认他活着",
@@ -110,7 +115,10 @@
       "source_rewrite_task_ref": "novels/零点之后，城市不承认他活着/工程元数据/FULL_SOURCE_SAFE_REWRITE_CH001_CH048_20260714.json",
       "completion_gate_ref": "novels/零点之后，城市不承认他活着/检查点/FULL_SOURCE_SAFE_REWRITE_COMPLETION_AND_GATE_DECISION_20260714.json",
       "project_layout_ref": "novels/零点之后，城市不承认他活着/工程元数据/PROJECT_LAYOUT.json",
-      "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2"
+      "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
+      "synopsis_gate_status": "PASS",
+      "synopsis_character_count": 264,
+      "synopsis_gate_profile": "SUSPENSE_HYBRID"
     },
     "border-granary-001": {
       "title": "六零边疆：我把荒漠修成粮仓",
@@ -133,7 +141,7 @@
         "sample_packet_upload",
         "fanqie_draft_box_upload"
       ],
-      "publication_upload_status": "BLOCKED_PENDING_SYNOPSIS_REBIND_HOLISTIC_READY_AND_SERVER_REVALIDATION",
+      "publication_upload_status": "BLOCKED_PENDING_HOLISTIC_READY_AND_SERVER_REVALIDATION",
       "prose_production_status": "READY_FOR_CH067_CONTRACT_AND_ARC_PREWRITE",
       "creative_craft_profile_ref": "novels/六零边疆：我把荒漠修成粮仓/工程元数据/CREATIVE_CRAFT_PROFILE.json",
       "creative_craft_profile_blob_sha": "53df5630d770c59a1091c06ccec643b43ec19af0",
@@ -171,7 +179,10 @@
       "canonical_machine_p0_ref": "novels/六零边疆：我把荒漠修成粮仓/audits/P0_DIALOGUE_VISUAL_CH066_CANONICAL_CURRENT_BLOB_20260714.json",
       "project_layout_ref": "novels/六零边疆：我把荒漠修成粮仓/工程元数据/PROJECT_LAYOUT.json",
       "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
-      "main_route_sync_ref": "workflow/route-checkpoints/BORDER_GRANARY_CH061_CH066_MAIN_INTEGRATION_20260715.json"
+      "main_route_sync_ref": "workflow/route-checkpoints/BORDER_GRANARY_CH061_CH066_MAIN_INTEGRATION_20260715.json",
+      "synopsis_gate_status": "PASS",
+      "synopsis_character_count": 295,
+      "synopsis_gate_profile": "FEMALE_EMOTION_STORY"
     },
     "shoufu-triplets-001": {
       "title": "首辅绝嗣？我一胎三宝堵他满门",
@@ -190,7 +201,10 @@
       "prose_production_status": "BLOCKED_PENDING_LEGACY_FULL_REVALIDATION",
       "next_action": "RUN_LEGACY_CH001_CH088_SOURCE_CONTAMINATION_CREATIVE_CRAFT_P0_STRONG_QA_AND_HOLISTIC_REVALIDATION",
       "source_repository": "xiaodingdang2333/ai",
-      "source_commit": "e7c65a5c05817490c4f08b421d9d50ce8af9019f"
+      "source_commit": "e7c65a5c05817490c4f08b421d9d50ce8af9019f",
+      "synopsis_gate_status": "PASS",
+      "synopsis_character_count": 298,
+      "synopsis_gate_profile": "FEMALE_EMOTION_STORY"
     }
   },
   "current_task": {
@@ -335,5 +349,20 @@
     "active_parent": "674615e238d16c5545f99e7de5b866748649a5c3",
     "merge_commit": "15d77e7bdcd9a058aeacd3fec28cbfc8b35d9e50",
     "receipt_ref": "workflow/route-checkpoints/MAIN_SEMANTIC_INTEGRATION_20260715.json"
+  },
+  "synopsis_gate": {
+    "gate_id": "TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_20260715_V1",
+    "status": "CANONICAL_ACTIVE",
+    "policy_ref": "workflow/v2.2-LTS/TOMATO_SYNOPSIS_GATE.json",
+    "overlay_ref": "workflow/v2.2-LTS/WORKFLOW_TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_PATCH_20260715.md",
+    "binding_overlay_ref": "workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS_SYNOPSIS_PATCH_20260715.json",
+    "runtime_ref": "scripts/novel_quality_runtime/check_synopsis_gate.py",
+    "research_ref": "market-research/SYNOPSIS_LENGTH_BENCHMARK_20260715.md",
+    "universal_character_range": [
+      80,
+      480
+    ],
+    "project_profiles_updated": 5,
+    "activation": "NEW_BOOK_SETUP; EXISTING_PROJECT_NEXT_REVISE_READY_OR_UPLOAD"
   }
 }

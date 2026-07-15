@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "patch_id": "V2_2_LTS_PROTOCOL_GATE_BINDINGS_SYNOPSIS_20260715_V1",
+  "status": "CANONICAL_ACTIVE",
+  "base_binding_ref": "workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS.json",
+  "merge_semantics": "APPEND_REQUIRED_FILES_AND_MACHINE_ARTIFACTS_FAIL_CLOSED",
+  "gate_ref": "workflow/v2.2-LTS/TOMATO_SYNOPSIS_GATE.json",
+  "overlay_ref": "workflow/v2.2-LTS/WORKFLOW_TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_PATCH_20260715.md",
+  "bindings": {
+    "NEW_BOOK_BOOTSTRAP": {
+      "required": [
+        "workflow/v2.2-LTS/WORKFLOW_TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_PATCH_20260715.md",
+        "workflow/v2.2-LTS/TOMATO_SYNOPSIS_GATE.json"
+      ],
+      "required_machine_artifacts": [
+        "SYNOPSIS_GATE_RECEIPT_PASS_OR_REVIEW_RESOLVED"
+      ]
+    },
+    "TOMATO_PUBLICATION_SETUP": {
+      "required": [
+        "workflow/v2.2-LTS/WORKFLOW_TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_PATCH_20260715.md",
+        "workflow/v2.2-LTS/TOMATO_SYNOPSIS_GATE.json"
+      ],
+      "required_machine_artifacts": [
+        "SYNOPSIS_GATE_RECEIPT_EXACT_TEXT_SHA256_PASS"
+      ]
+    },
+    "PROJECT_PRODUCTION_PREFLIGHT": {
+      "activation": "WHEN_PUBLICATION_PROFILE_OR_SYNOPSIS_EXISTS",
+      "required": [
+        "workflow/v2.2-LTS/WORKFLOW_TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_PATCH_20260715.md",
+        "workflow/v2.2-LTS/TOMATO_SYNOPSIS_GATE.json"
+      ],
+      "required_machine_artifacts": [
+        "CURRENT_SYNOPSIS_GATE_RECEIPT_READABLE_AND_CURRENT"
+      ]
+    },
+    "READY_PROMOTION": {
+      "required": [
+        "workflow/v2.2-LTS/WORKFLOW_TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_PATCH_20260715.md",
+        "workflow/v2.2-LTS/TOMATO_SYNOPSIS_GATE.json"
+      ],
+      "required_machine_artifacts": [
+        "SYNOPSIS_GATE_RECEIPT_EXACT_TEXT_SHA256_PASS"
+      ]
+    },
+    "SERVER_DRAFT_UPLOAD": {
+      "required": [
+        "workflow/v2.2-LTS/WORKFLOW_TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_PATCH_20260715.md",
+        "workflow/v2.2-LTS/TOMATO_SYNOPSIS_GATE.json"
+      ],
+      "required_machine_artifacts": [
+        "SYNOPSIS_GATE_RECEIPT_EXACT_TEXT_SHA256_PASS"
+      ]
+    }
+  },
+  "canonicalized_at": "2026-07-15"
+}

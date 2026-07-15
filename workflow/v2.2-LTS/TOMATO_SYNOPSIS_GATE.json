@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "gate_id": "TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_20260715_V1",
+  "status": "CANONICAL_ACTIVE",
+  "target_platform": "番茄小说",
+  "platform_hard_limit_characters": 500,
+  "counting_method": {
+    "normalization": "Unicode NFC；CRLF/CR 统一为 LF；去除首尾空白",
+    "primary_count": "统计全部 Unicode 字符，包含标点、空格和内部换行",
+    "secondary_count": "另记非空白 Unicode 字符数",
+    "reason": "采用保守计数，并在平台 500 字上限下预留 20 字安全缓冲"
+  },
+  "universal_gate": {
+    "hard_min_characters": 80,
+    "hard_max_characters": 480,
+    "safety_buffer_below_platform_limit": 20,
+    "outside_range_result": "BLOCK"
+  },
+  "profiles": {
+    "MALE_FAST_PLOT": {
+      "recommended_min": 160,
+      "recommended_max": 260,
+      "allowed_min": 100,
+      "allowed_max": 360
+    },
+    "FEMALE_EMOTION_STORY": {
+      "recommended_min": 260,
+      "recommended_max": 420,
+      "allowed_min": 180,
+      "allowed_max": 460
+    },
+    "SUSPENSE_HYBRID": {
+      "recommended_min": 220,
+      "recommended_max": 360,
+      "allowed_min": 160,
+      "allowed_max": 440
+    },
+    "GENERAL_FALLBACK": {
+      "recommended_min": 180,
+      "recommended_max": 360,
+      "allowed_min": 120,
+      "allowed_max": 440
+    }
+  },
+  "result_semantics": {
+    "PASS": "落在所选类型推荐区间，且全部内容检查通过",
+    "REVIEW": "落在类型允许区间但不在推荐区间，或语义项需要人工确认",
+    "BLOCK": "超出统一/类型允许区间、简介或类型缺失、文本哈希过期，或任一必备内容检查失败"
+  },
+  "required_content_checks": [
+    "PROTAGONIST_OR_CORE_SUBJECT_PRESENT",
+    "CORE_CONFLICT_PRESENT",
+    "DIFFERENTIATED_MECHANISM_OR_STORY_ENGINE_PRESENT",
+    "READER_PROMISE_PRESENT",
+    "ENDING_HOOK_OR_UNRESOLVED_PRESSURE_PRESENT",
+    "NO_FALSE_PROMISE_OR_UNSUPPORTED_SPOILER",
+    "SOURCE_SAFE_ORIGINAL_WORDING_PASS"
+  ],
+  "binding": {
+    "required_at": [
+      "TOMATO_PUBLICATION_SETUP",
+      "PROJECT_PRODUCTION_PREFLIGHT_WHEN_PUBLICATION_FIELDS_EXIST",
+      "READY_PROMOTION",
+      "SERVER_DRAFT_UPLOAD"
+    ],
+    "canonical_source": "工程元数据/PUBLICATION_PROFILE.json",
+    "required_fields": [
+      "synopsis",
+      "synopsis_gate_profile",
+      "synopsis_text_sha256",
+      "synopsis_gate_receipt"
+    ],
+    "text_hash_policy": "synopsis_gate_receipt.synopsis_text_sha256 必须等于当前规范化简介的 SHA-256"
+  },
+  "evidence_basis": {
+    "research_date": "2026-07-15",
+    "sample_scope": "番茄小说、七猫小说、QQ阅读当前公开热门/精选样本；17K 榜单作定性复核",
+    "finding": "热门简介长度主要随频道和题材变化，不宜使用单一统一目标区间",
+    "research_ref": "market-research/SYNOPSIS_LENGTH_BENCHMARK_20260715.md"
+  }
+}

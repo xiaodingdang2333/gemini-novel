@@ -1,20 +1,20 @@
 {
-  "schema_version": "1.5",
-  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260714_V8",
+  "schema_version": "1.6",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
   "status": "CANONICAL_ACTIVE",
   "base_version": "2.2-LTS",
   "source_active_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-  "required_rule_file_count": 34,
+  "required_rule_file_count": 38,
   "required_rule_files": [
     {
       "path": "workflow/v2.2-LTS/workflow.json",
       "role": "machine_config",
-      "git_blob_sha": "ca484a853d86ee8ccefcf8a0478d27ddbbc62e3e"
+      "git_blob_sha": "af1b6afd30f7fe140a0d4a47fff8eda7f887e826"
     },
     {
       "path": "workflow/v2.2-LTS/PROTOCOL_INDEX.json",
       "role": "protocol_index",
-      "git_blob_sha": "b171cbe6499942f039aca8e19e440e87d861ebe0"
+      "git_blob_sha": "95b0d4dea29b314fa1047c4946f9c60d2ab536bc"
     },
     {
       "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_01.md",
@@ -134,7 +134,7 @@
     {
       "path": "server-integration/schemas/sample-request.schema.json",
       "role": "sample_request_schema",
-      "git_blob_sha": "a2d855e2a1ef5b5933de343bbe09b2ed595c3224"
+      "git_blob_sha": "9ca049cee0e0f6f9bff8720fd3684019f91cdb40"
     },
     {
       "path": "server-integration/schemas/project-upload-fields.schema.json",
@@ -175,6 +175,26 @@
       "path": "workflow/v2.2-LTS/WORKFLOW_SOURCE_CONTAMINATION_FIREWALL_PATCH_20260714.md",
       "role": "mandatory_overlay",
       "git_blob_sha": "e8d4131285b3bd6d2c185d7b712b9b111febfc5c"
+    },
+    {
+      "path": "workflow/v2.2-LTS/TOMATO_SYNOPSIS_GATE.json",
+      "role": "synopsis_gate_machine_config",
+      "git_blob_sha": "327b8e394672af44b4f20efedb1d84b41b6c6430"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_PATCH_20260715.md",
+      "role": "mandatory_overlay",
+      "git_blob_sha": "bbe476096fceed084e46fdec19f483570eee3f11"
+    },
+    {
+      "path": "workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS_SYNOPSIS_PATCH_20260715.json",
+      "role": "protocol_gate_binding_overlay",
+      "git_blob_sha": "6859ce86452b9f5c81cdcc3b385e38d6b0a80808"
+    },
+    {
+      "path": "scripts/novel_quality_runtime/check_synopsis_gate.py",
+      "role": "synopsis_gate_machine_runtime",
+      "git_blob_sha": "02c2037f8ad818e43fd548b1b7f309786d4af61c"
     }
   ],
   "required_invariants": [
@@ -194,7 +214,10 @@
     "LEGACY_PROJECTS_REQUIRE_REAL_SOURCE_AUDIT_ON_NEXT_TOUCH",
     "EXTERNAL_COLLISION_DISCOVERY_REQUIRED_BEFORE_CH001",
     "EXTERNAL_COLLISION_WATCHLIST_RECEIVES_SAME_EXACT_BLOB_REVIEW_AS_USED_SOURCES",
-    "LEGACY_SOURCE_AUDIT_READ_ONLY_ADAPTER_NEVER_BYPASSES_READY"
+    "LEGACY_SOURCE_AUDIT_READ_ONLY_ADAPTER_NEVER_BYPASSES_READY",
+    "SYNOPSIS_NORMALIZED_CHARACTER_COUNT_MUST_BE_80_TO_480",
+    "SYNOPSIS_PROFILE_ALLOWED_RANGE_AND_CONTENT_CHECKS_REQUIRED",
+    "SYNOPSIS_RECEIPT_TEXT_SHA_REQUIRED_AT_SETUP_READY_AND_DRAFT_UPLOAD"
   ],
   "candidate_manifest_policy": {
     "on_blob_sha_change": "FAIL_PRECHECK_UNTIL_MANIFEST_REVIEWED_OR_REGENERATED",
@@ -203,5 +226,5 @@
     "new_overlay_requires_base_schema_and_error_registry_sync_review": true
   },
   "canonical_runtime": "scripts/novel_quality_runtime",
-  "canonicalized_at": "2026-07-14"
+  "canonicalized_at": "2026-07-15"
 }

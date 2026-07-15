@@ -10,7 +10,10 @@
   "canonical_quality_runtime": "scripts/novel_quality_runtime",
   "execution_ownership_patch": "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
   "execution_ownership_mode": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
-  "execution_origins": ["web_chatgpt", "server_codex"],
+  "execution_origins": [
+    "web_chatgpt",
+    "server_codex"
+  ],
   "web_origin_policy": {
     "execution_owner": "web_chatgpt",
     "owner_scope": "COMPLETE_NOVEL_PRODUCTION_WORKFLOW",
@@ -32,11 +35,21 @@
   "draft_upload_trigger": "NEW_READY_RANGE_WITH_VALID_ACCOUNT_AUTHOR_BOOK_BINDING",
   "draft_upload_requires_per_batch_user_command": false,
   "draft_upload_idempotency_required": true,
-  "supported_length_words": {"recommended_min": 200000, "designed_max": 2000000},
+  "supported_length_words": {
+    "recommended_min": 200000,
+    "designed_max": 2000000
+  },
   "million_word_architecture": true,
   "new_book_pre_worldbuilding_gate": "TOMATO_PUBLICATION_SETUP",
   "publication_account_confirmation_required": true,
-  "publication_setup_required_fields": ["book_title", "tags", "protagonist_1", "protagonist_2", "synopsis", "cover"],
+  "publication_setup_required_fields": [
+    "book_title",
+    "tags",
+    "protagonist_1",
+    "protagonist_2",
+    "synopsis",
+    "cover"
+  ],
   "tomato_tag_source": "23_番茄标签词典.md",
   "cover_generation_required": true,
   "publication_setup_ready_state": "PUBLICATION_SETUP_READY",
@@ -74,25 +87,75 @@
   "legacy_migration_protocol": "V2_TO_V2_2_MIGRATION",
   "legacy_audit_protocol": "LEGACY_TEXT_V2_2_AUDIT",
   "lts_change_gate": "MATERIAL_GAP_CHECK",
-  "state_layers": {"L0": "locked_canon", "L1": "global_state", "L2": "volume_state", "L3": "arc_state", "L4": "hot_runtime_state"},
-  "states": ["resume", "chapter_function_and_contract", "draft_candidate", "critic_route", "conditional_revision", "checkpoint_commit", "chapter_strong_qa", "chapter_ledger", "chapter_commit_transaction", "trigger_dispatch"],
-  "chapter_functions": ["PIVOT", "ADVANCE", "PAYOFF", "RELATION", "RECOVERY", "BRIDGE"],
-  "critic_modes": ["LITE", "DEEP"],
+  "state_layers": {
+    "L0": "locked_canon",
+    "L1": "global_state",
+    "L2": "volume_state",
+    "L3": "arc_state",
+    "L4": "hot_runtime_state"
+  },
+  "states": [
+    "resume",
+    "chapter_function_and_contract",
+    "draft_candidate",
+    "critic_route",
+    "conditional_revision",
+    "checkpoint_commit",
+    "chapter_strong_qa",
+    "chapter_ledger",
+    "chapter_commit_transaction",
+    "trigger_dispatch"
+  ],
+  "chapter_functions": [
+    "PIVOT",
+    "ADVANCE",
+    "PAYOFF",
+    "RELATION",
+    "RECOVERY",
+    "BRIDGE"
+  ],
+  "critic_modes": [
+    "LITE",
+    "DEEP"
+  ],
   "critic_min_effective_issues": 0,
   "revision_only_when_effective_issue": true,
   "candidate_verify_only_after_revision": true,
-  "arc_default_chapter_range": [8, 15],
-  "arc_allowed_chapter_range": [5, 20],
+  "arc_default_chapter_range": [
+    8,
+    15
+  ],
+  "arc_allowed_chapter_range": [
+    5,
+    20
+  ],
   "novelty_review_before_core_arc": true,
   "cross_chapter_audit_every": 10,
   "global_audit_every_chapters": 100,
   "checkpoint_policy": {
     "every_5_formal": "LIGHT_CHECKPOINT",
     "every_10_formal": "STATE_SNAPSHOT",
-    "full_recovery_triggers": ["cross_session", "explicit_export", "volume_end", "every_100_chapters", "major_retcon_close"]
+    "full_recovery_triggers": [
+      "cross_session",
+      "explicit_export",
+      "volume_end",
+      "every_100_chapters",
+      "major_retcon_close"
+    ]
   },
-  "snapshot_priority": ["FULL_RECOVERY_PACKAGE", "STATE_SNAPSHOT", "LIGHT_CHECKPOINT"],
-  "authority_order": ["formal_text_explicit_fact", "committed_chapter_ledger", "domain_unique_authority_source", "chapter_contract_and_planning", "candidate", "chat_context"],
+  "snapshot_priority": [
+    "FULL_RECOVERY_PACKAGE",
+    "STATE_SNAPSHOT",
+    "LIGHT_CHECKPOINT"
+  ],
+  "authority_order": [
+    "formal_text_explicit_fact",
+    "committed_chapter_ledger",
+    "domain_unique_authority_source",
+    "chapter_contract_and_planning",
+    "candidate",
+    "chat_context"
+  ],
   "authority_map": {
     "workflow_route": "00_作品总控.md",
     "world_index": "01_世界观索引.md",
@@ -115,7 +178,11 @@
     "commit_state": "提交事务/",
     "market_knowledge": "EXTERNAL:番茄小说市场拆书知识库"
   },
-  "derived_fields_not_persisted": ["foreshadow_distance_from_last_progress", "foreshadow_risk_level", "market_novelty_numeric_score"],
+  "derived_fields_not_persisted": [
+    "foreshadow_distance_from_last_progress",
+    "foreshadow_risk_level",
+    "market_novelty_numeric_score"
+  ],
   "full_text_market_sample_strategy": "local_evidence_source_indexed_not_full_context_loaded",
   "sample_default_max_new_per_book": 6,
   "version_upgrade_requires_evidence": true,
@@ -125,5 +192,24 @@
   "project_market_slice_path": "市场引用/PROJECT_MARKET_SLICE.json",
   "market_kb_batch_merge_protocol": "KB_BATCH_MERGE",
   "market_kb_update_transaction": true,
-  "sample_fingerprint_fields": ["normalized_content_sha256", "first_3_chapter_sha256", "catalog_sha256", "chapter_hashes"]
+  "sample_fingerprint_fields": [
+    "normalized_content_sha256",
+    "first_3_chapter_sha256",
+    "catalog_sha256",
+    "chapter_hashes"
+  ],
+  "synopsis_gate_protocol": "TOMATO_SYNOPSIS_GATE",
+  "synopsis_gate_policy": "workflow/v2.2-LTS/TOMATO_SYNOPSIS_GATE.json",
+  "synopsis_gate_runtime": "scripts/novel_quality_runtime/check_synopsis_gate.py",
+  "synopsis_gate_required_at": [
+    "TOMATO_PUBLICATION_SETUP",
+    "PROJECT_PRODUCTION_PREFLIGHT_WHEN_PUBLICATION_FIELDS_EXIST",
+    "READY_PROMOTION",
+    "SERVER_DRAFT_UPLOAD"
+  ],
+  "latest_evidence_based_change": {
+    "date": "2026-07-15",
+    "change": "TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE",
+    "evidence_ref": "market-research/SYNOPSIS_LENGTH_BENCHMARK_20260715.md"
+  }
 }
