@@ -1,0 +1,28 @@
+{
+  "gate": "CRITIC_LITE",
+  "chapter": "CH066",
+  "formal_ref": "formal/CH066_借来的半天，要从两张账上扣.md",
+  "formal_blob_sha": "91faba2b26d833730ec58ba886d47c11df0b7e57",
+  "contract_ref": "章节合同/CONTRACT_CH066.md",
+  "issues_found": [
+    {
+      "severity": "HIGH",
+      "type": "THREE_PICK_SOURCE_CAUSAL_GAP",
+      "original": "卷刃镐修好后直接写成东侧可能同时摆下三把尖镐",
+      "resolution": "明确只有红柳滩再次按双边账短借时，东侧才可能同时摆下三把尖镐。"
+    }
+  ],
+  "post_revision_checks": {
+    "contract_core": "PASS",
+    "timeline": "PASS",
+    "task_ledger_boundary": "PASS",
+    "dual_ledger_cost_visibility": "PASS",
+    "tool_source_and_return": "PASS",
+    "character_agency": "PASS",
+    "hook_causality": "PASS",
+    "source_contamination_boundary": "PASS",
+    "prose_continuity": "PASS"
+  },
+  "result": "PASS_AFTER_TARGETED_REVISION",
+  "reviewed_at": "2026-07-14"
+}

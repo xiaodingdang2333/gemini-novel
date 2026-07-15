@@ -1,0 +1,192 @@
+{
+  "ledger_id": "CHLEDGER-CH065-R1",
+  "chapter": "CH065",
+  "formal_version": "CH065-R1",
+  "title": "多一个人也顶不了第三把镐",
+  "chapter_function": "ADVANCE",
+  "formal_path": "formal/CH065_多一个人也顶不了第三把镐.md",
+  "formal_blob_sha": "20ac829278cc059172f115a65f60dea7e6a1290c",
+  "checkpoint_id": "LL_BJ_CH065_R1_CHECKPOINT_20260713",
+  "qa_result": "PASS",
+  "commit_id": "COMMIT_CH065_R1",
+  "timeline_delta": {
+    "start": "CH064初表提交后的次日清晨",
+    "current_end": "同日傍晚，卷刃尖镐已送修，第三把可用尖镐来源仍待决",
+    "history_events": [
+      {
+        "event_id": "TIME-E065",
+        "summary": "第一阶段实际耗工校核发现东侧瓶颈来自尖镐可用性；一把卷刃松柄尖镐停用送修，红柳滩可借工具会造成对方停破与转场成本。"
+      }
+    ]
+  },
+  "facts": {
+    "confirmed": [
+      {
+        "fact_id": "CH065-F001",
+        "proposition": "东侧硬壳前脸已变宽，但两把尖镐中一把卷刃且木柄松动，必须停用送修。",
+        "evidence": "秦师傅现场验镐与修理棚登记。"
+      },
+      {
+        "fact_id": "CH065-F002",
+        "proposition": "一把镐可用时，东侧五人仍能搬块、修底和装筐，但会等待新的破土裂口。",
+        "evidence": "许平生分段记录工具可用时段与人员动作。"
+      },
+      {
+        "fact_id": "CH065-F003",
+        "proposition": "当前不能通过从西侧调一人来解决东侧破土瓶颈；西侧少接运人员会重新增加积土风险。",
+        "evidence": "刘贵生对两工作面卡点的对照。"
+      },
+      {
+        "fact_id": "CH065-F004",
+        "proposition": "实际耗工表新增工具可用与等待原因栏，工具停用不再全部归入人员挖渠工。",
+        "evidence": "刘贵生与许平生新增工纸栏。"
+      },
+      {
+        "fact_id": "CH065-F005",
+        "proposition": "连部没有第三把可直接使用的尖镐；旧镐头有裂柄，卷刃镐最快明日下午修好。",
+        "evidence": "工具房借用簿与修理棚排队。"
+      },
+      {
+        "fact_id": "CH065-F006",
+        "proposition": "红柳滩外堆土边有一把正在使用的尖镐，借走会使其低坎破土停下并产生转场与归还成本。",
+        "evidence": "周野川现场核查与红柳滩独立工账。"
+      },
+      {
+        "fact_id": "CH065-F007",
+        "proposition": "当前未借走红柳滩尖镐；卷刃镐已登记送修，第三把可用尖镐来源待决。",
+        "evidence": "傍晚工账和工具登记。"
+      }
+    ],
+    "suspected": [],
+    "disproved": [
+      {
+        "proposition": "东侧进尺下降可通过机械增加一名工人解决。",
+        "evidence": "只有一把可用尖镐时，新增人手不能增加破土裂口。"
+      }
+    ]
+  },
+  "state_delta": {
+    "runtime": [
+      {
+        "actor": "ACTOR001",
+        "fields_changed": {
+          "short_term_goal": "继续校核实际耗工，并在不隐瞒跨任务代价的前提下处理尖镐来源",
+          "active_action": "确认工具变化对配置的技术边界，不替连队决定借修取舍"
+        }
+      },
+      {
+        "actor": "刘贵生",
+        "fields_changed": {
+          "active_action": "在实际耗工中分列工具可用、等待、修理和跨任务借用成本"
+        }
+      },
+      {
+        "actor": "许平生",
+        "fields_changed": {
+          "active_action": "分开记录车路等待与工具等待，继续量成形渠底"
+        }
+      },
+      {
+        "actor": "周野川",
+        "fields_changed": {
+          "active_action": "核查卷刃镐修理、旧镐配柄和红柳滩借用的真实代价"
+        }
+      }
+    ],
+    "relationships_runtime": [
+      {
+        "pair": "ACTOR001-TEAM",
+        "change": "团队能把实际偏差拆成工具、车路和人员动作，不再只向女主索要单一答案",
+        "trigger": "许平生记录、刘贵生对账、周野川核借修路径"
+      }
+    ],
+    "props": [
+      {
+        "prop": "PROP007_CH065_PICK_TOOLS",
+        "holder": "十三连工具房/修理棚/红柳滩班组",
+        "location": "卷刃镐在修理棚；一把可用镐在东侧；红柳滩尖镐仍在原任务",
+        "status": "第三把可用尖镐来源待决，借修均有成本"
+      }
+    ],
+    "knowledge": [
+      {
+        "secret_or_knowledge": "KNOWLEDGE007_TOOL_AVAILABILITY_COST",
+        "actor": "沈砚秋、赵长海、刘贵生、许平生、秦师傅、周野川",
+        "change": "FULL",
+        "detail": "实际耗工必须区分人员在场、工具可用、车路等待与跨任务借用；加人不能替代缺失工具。"
+      }
+    ],
+    "foreshadowing": [
+      {
+        "id": "F004",
+        "change": "PROGRESS",
+        "detail": "第一阶段实际耗工校核开始，工具可用性成为新变量；下一债务为第三把尖镐来源和跨任务资源取舍。"
+      }
+    ],
+    "growth": [
+      {
+        "actor": "ACTOR001",
+        "stage_change": "STAGE-2保持并扩大团队诊断能力",
+        "evidence": "允许团队分别识别工具、工账和跨任务代价，自己只锁定技术边界。"
+      }
+    ],
+    "scale": [
+      {
+        "scale_id": "SCALE_WATERWORKS_001",
+        "delta": "第一阶段从人员/交通配置进一步进入工具可用性校核",
+        "cost": "一把尖镐停修；等待修理或借红柳滩工具都会造成可见进度代价"
+      }
+    ],
+    "global_or_volume_or_arc": [
+      {
+        "domain": "L3",
+        "ref": "ARC061",
+        "delta": "实际耗工校核暴露工具瓶颈，ARC进入跨任务工具资源取舍。"
+      }
+    ]
+  },
+  "irreversible_events": [
+    "一把卷刃松柄尖镐正式停用并登记送修。",
+    "实际耗工表新增工具可用与等待原因栏。"
+  ],
+  "state_apply_plan": [
+    {
+      "target": "L4",
+      "delta_ref": "state_delta.runtime+relationships_runtime"
+    },
+    {
+      "target": "03",
+      "delta_ref": "timeline_delta.history_events"
+    },
+    {
+      "target": "04",
+      "delta_ref": "state_delta.foreshadowing"
+    },
+    {
+      "target": "05",
+      "delta_ref": "state_delta.props"
+    },
+    {
+      "target": "06",
+      "delta_ref": "state_delta.knowledge"
+    },
+    {
+      "target": "成长锁",
+      "delta_ref": "state_delta.growth"
+    },
+    {
+      "target": "尺度账本",
+      "delta_ref": "state_delta.scale"
+    },
+    {
+      "target": "L3",
+      "delta_ref": "state_delta.global_or_volume_or_arc"
+    }
+  ],
+  "state_applied": true,
+  "route_updated": true,
+  "status": "COMMITTED",
+  "created_at": "2026-07-13",
+  "machine_p0_ref": "audits/P0_DIALOGUE_VISUAL_CH065_CANONICAL_CURRENT_BLOB_20260713.json",
+  "committed_at": "2026-07-13"
+}

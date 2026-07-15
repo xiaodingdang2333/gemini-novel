@@ -1,0 +1,23 @@
+{
+  "chapter_length_contract_id": "LL_BJ_CHAPTER_LENGTH_V1_20260713",
+  "count_method": "NON_WHITESPACE_BODY_CHARACTERS",
+  "normal_target_min": 2300,
+  "normal_target_max": 2900,
+  "hard_min": 2100,
+  "short_exception_min": 1900,
+  "short_exception_allowed_functions": ["RECOVERY", "BRIDGE"],
+  "pivot_payoff_preferred_min": 2500,
+  "pivot_payoff_preferred_max": 3200,
+  "soft_max_review_threshold": 3400,
+  "exception_rule": "SHORT_CHAPTER_EXCEPTION必须在正文生成前写入章节合同；正文不足hard_min直接FAIL。",
+  "source_evidence": {
+    "status": "EVIDENCE_PARTIAL_CURRENT_BOOK_METRICS",
+    "formal_range": "CH001-CH060",
+    "metrics_ref": "audits/P0_DIALOGUE_VISUAL_HARD_GATE_CURRENT_BLOBS.json",
+    "observed_pattern": "本书已验证章节主要分布约2200—3000正文非空白字符；保持现有年代工程叙事呼吸，不机械抬到统一3000字。",
+    "market_kb_snapshot_id": "KB-FOUNDATION-023-SATURATED"
+  },
+  "status": "LOCKED",
+  "applies_from_chapter": "CH061",
+  "created_at": "2026-07-13"
+}

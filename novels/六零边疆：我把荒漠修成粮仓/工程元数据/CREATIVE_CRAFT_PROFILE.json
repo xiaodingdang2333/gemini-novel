@@ -1,11 +1,79 @@
 {
-  "schema_version": "1.0",
-  "profile_id": "border-granary-001-CREATIVE-CRAFT-PROFILE",
-  "project": "六零边疆：我把荒漠修成粮仓",
-  "status": "REVALIDATION_REQUIRED",
-  "reader_promise": null,
-  "architecture": null,
-  "character_relationship": null,
-  "prose_emotion": null,
-  "continuity": null
+  "schema_version": "1.1",
+  "profile_id": "LL_BJ_CREATIVE_CRAFT_V2_SIGNED_TITLE_SYNOPSIS_REMEDIATION_20260714",
+  "status": "SIGNED_TITLE_LOCKED_SYNOPSIS_REMEDIATION_ACTIVE_NEW_WRITING_AND_UPLOAD_BLOCKED",
+  "applies_from_chapter": 1,
+  "migration": {
+    "mode": "SIGNED_TITLE_IMMUTABLE_SYNOPSIS_ONLY_SOURCE_REMEDIATION_AND_FULL_RANGE_REAUDIT",
+    "baseline_policy": "FORMAL_REVIEW_AND_REPAIR_WITH_SOURCE_CONTAMINATION_FIREWALL",
+    "baseline_scope": "CH001-CH065",
+    "activation_reason": "本书存在平台相似风险，但已签约，书名和封面不可修改；只允许重写简介并约束后续承重结构。",
+    "task_ref": "工程元数据/FULL_CREATIVE_CRAFT_REAUDIT_CH001_CH060_20260713.json",
+    "working_branch": "chatgpt/fix-signed-title-intro-only-20260714",
+    "reaudited_until": 60,
+    "new_chapter_writing_paused": true,
+    "draft_upload_paused": true,
+    "completion_checkpoint": null,
+    "completion_audit": null,
+    "prose_changed_chapters": ["CH029"],
+    "source_baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "source_remediation_ref": "audits/SOURCE_CONTAMINATION_REMEDIATION_PLAN_20260714.md",
+    "publication_profile_ref": "工程元数据/PUBLICATION_PROFILE.json"
+  },
+  "publication_constraints": {
+    "contract_status": "SIGNED",
+    "title": "六零边疆：我把荒漠修成粮仓",
+    "title_mutable": false,
+    "cover_mutable": false,
+    "allowed_change_scope": ["INTRODUCTION_ONLY"]
+  },
+  "source_policy": {
+    "method": "INDEPENDENT_FUNCTIONAL_SYNTHESIS_WITH_PROTECTED_SURFACE_EXCLUSION",
+    "no_source_text_reuse": true,
+    "no_source_proper_name_reuse": true,
+    "no_source_relationship_chain_reuse": true,
+    "no_source_opening_event_chain_reuse": true,
+    "notes": "只吸收抽象功能性创作方法；不得复制外部作品正文、专名、承重关系、标志事件、连续推进顺序或机制组合。"
+  },
+  "reader_promise": {
+    "public_title": "六零边疆：我把荒漠修成粮仓",
+    "genre_promise": "一九六六年的西北基层生产队里，沈砚秋用复测、小片对照、公开分水簿、轮水规则和失败复盘，把说不清的水路、工分和盐碱地办法变成普通人能够检查、争论并共同执行的规矩。",
+    "emotional_core": "在匮乏、偏见和集体生产压力中，坚持让每一次判断留下证据，让弱势者不再只能靠人情等水，让专业能力最终变成可以被所有人监督的公平办法。",
+    "reader_delivery": "每个阶段交付一个可见的小范围生产改善和一项可复核的共同规则；成功必须制造新的责任、资源分配、关系或治理难题，禁止以大型工程奇迹或英雄化冒险替代人物与制度成长。",
+    "relationship_engine": "沈砚秋与周野川从监督与怀疑起步，通过共同承担记录公开、劳力排序、水权冲突和能力秘密逐步建立信任；感情慢热，不以突兀亲密替代关系推进。"
+  },
+  "genre_delivery_card": {
+    "reader_expectations": "年代生存质感、专业女强爽点、基层分水博弈、盐碱地小片治理、集体规则成长和克制关系线。",
+    "story_specific_expression": "专业判断必须经过测量、复核、试验、公开记录、资源交换和后果追踪；每个技术结论都受当时设备、资料、人力和跨连利益边界约束，并最终落到谁记录、谁执行、谁承担失败。",
+    "prohibited_drift": "禁止大型水利工程英雄叙事成为主承诺；禁止连续野外冒险和追凶链；禁止万能技术、现代设备凭空出现、系统或空间外挂、数据无证据跃迁、配角集体降智、工程科普流水账长期取代人物情绪与关系变化。"
+  },
+  "character_voice_card": {
+    "narrative_distance": "近距离第三人称，语言克制、清晰、带现场触感；技术信息依附于动作、判断、争议、记录与代价。",
+    "protagonist_agency": "沈砚秋必须在证据不足时拒绝过度承诺，在人力、水权、工期、公平与安全之间做有成本的主动选择，并承担结果。",
+    "relationship_boundary": "周野川是风险、组织与信任支点，不是无条件兜底者；关系只随共同经历、公开责任和边界确认逐步推进。"
+  },
+  "review_policy": {
+    "sequential_lenses": ["architecture", "character_relationship", "prose_emotion", "continuity", "source_contamination"],
+    "hard_failures_block": true,
+    "high_risk_requires_revision": true,
+    "medium_low_record_and_window_audit": true,
+    "max_revision_rounds": 3,
+    "no_forced_rewrite_when_no_material_finding": true,
+    "ready_requires_exact_blob_source_receipt": true
+  },
+  "audit_cadence": {
+    "five_chapter_interval": 5,
+    "ten_chapter_interval": 10,
+    "arc_end_review": true,
+    "full_historical_range_review": true,
+    "source_contamination_range_review": true
+  },
+  "session_rotation_policy": {
+    "preferred_strong_qa_window": "8-10 chapters",
+    "evaluate_after_each_batch": true,
+    "user_reminder_required_when_new_chat_needed": true,
+    "reminder_must_include": ["completed_range", "safe_checkpoint", "next_batch_start"],
+    "silent_rotation_forbidden": true
+  },
+  "contract_requirements": ["reader_promise", "emotional_start", "emotional_turn", "relationship_beat", "genre_delivery", "scene_texture", "anti_repeat_delta", "source_contamination_delta"]
 }

@@ -1,0 +1,186 @@
+{
+  "ledger_id": "CHLEDGER-CH064-R1",
+  "chapter": "CH064",
+  "formal_version": "CH064-R1",
+  "title": "初表不能替五点九里算完",
+  "chapter_function": "ADVANCE",
+  "formal_path": "formal/CH064_初表不能替五点九里算完.md",
+  "formal_blob_sha": "13bb191a0fa40cb52a97652254e9c3e6f603f83a",
+  "checkpoint_id": "LL_BJ_CH064_R1_CHECKPOINT_20260713",
+  "qa_result": "PASS",
+  "commit_id": "COMMIT_CH064_R1",
+  "timeline_delta": {
+    "start": "三天初表期限第三日清晨",
+    "current_end": "第三日下午，第一阶段初表按期被生产科接收并继续开挖",
+    "history_events": [
+      {
+        "event_id": "TIME-E064",
+        "summary": "十三连按期提交新支渠第一阶段用工初表；生产科接受第一阶段执行、后段随查随补的计划，并要求实际耗工复核与下一段加开前补表。"
+      }
+    ]
+  },
+  "facts": {
+    "confirmed": [
+      {
+        "fact_id": "CH064-F001",
+        "proposition": "第一阶段初表已按三天期限提交并被生产科接收。",
+        "evidence": "孙志明收表并在表头写入第一阶段执行、后段随查随补。"
+      },
+      {
+        "fact_id": "CH064-F002",
+        "proposition": "初表只对约600米第一阶段填写已知工项与当前配置，不提供5.9里全线确定总工数。",
+        "evidence": "工纸已知执行栏与后段责任栏分开。"
+      },
+      {
+        "fact_id": "CH064-F003",
+        "proposition": "5.9里剩余部分以查段顺序、责任人、补表条件和停止加开边界进入计划。",
+        "evidence": "许平生、刘贵生、周野川与沈砚秋分别承担记录、工数、运输与技术复核。"
+      },
+      {
+        "fact_id": "CH064-F004",
+        "proposition": "技术、工数、运输三栏分别签字，任一必要栏未签不得以进度为由加开下一段。",
+        "evidence": "孙志明收表要求与三栏签字。"
+      },
+      {
+        "fact_id": "CH064-F005",
+        "proposition": "四名封挡和既有巡查人员的工作分别回入对应账目，不被藏入或抹去为新支渠省工。",
+        "evidence": "刘贵生拆分新渠表与原任务工账。"
+      },
+      {
+        "fact_id": "CH064-F006",
+        "proposition": "东侧硬壳前脸开始变宽但尖镐仍只有两把，当前五人配置尚未因此自动改变。",
+        "evidence": "许平生短桩记录与秦师傅现场处理。"
+      },
+      {
+        "fact_id": "CH064-F007",
+        "proposition": "生产科要求月底前核对实际耗工与初表差异，下一段加开前必须提交补表。",
+        "evidence": "孙志明收表时写下后续要求。"
+      }
+    ],
+    "suspected": [],
+    "disproved": [
+      {
+        "proposition": "全线计划只有填写5.9里确定总工数才算覆盖全线。",
+        "evidence": "生产科接受以查段责任、补报与停工条件覆盖未验证后段。"
+      }
+    ]
+  },
+  "state_delta": {
+    "runtime": [
+      {
+        "actor": "ACTOR001",
+        "fields_changed": {
+          "short_term_goal": "继续第一阶段开挖并复核实际耗工与表内安排，下一段加开前完成补表",
+          "active_action": "只签技术边界，保持工数和运输责任分离"
+        }
+      },
+      {
+        "actor": "刘贵生",
+        "fields_changed": {
+          "active_action": "记录第一阶段实际耗工与初表差异，按会改变工项的边界补表"
+        }
+      },
+      {
+        "actor": "许平生",
+        "fields_changed": {
+          "active_action": "施工前方持续记录地表、土情、现路和查段进度"
+        }
+      }
+    ],
+    "relationships_runtime": [
+      {
+        "pair": "ACTOR001-ACTOR002",
+        "change": "工作边界由口头信任进入纸面可追责分工",
+        "trigger": "沈砚秋与周野川分别签技术栏和运输栏，互不代签"
+      }
+    ],
+    "props": [
+      {
+        "prop": "PROP006_CH061_SEGMENT_SHEET",
+        "holder": "刘贵生/十三连/生产科收表",
+        "location": "生产科与十三连工账留存",
+        "status": "第一阶段执行、后段随查随补；三栏责任已签，待实际耗工复核"
+      }
+    ],
+    "knowledge": [
+      {
+        "secret_or_knowledge": "KNOWLEDGE006_FULL_LINE_PLAN_COVERAGE",
+        "actor": "沈砚秋、赵长海、刘贵生、许平生、周野川、孙志明",
+        "change": "FULL",
+        "detail": "计划覆盖全线可以通过查段顺序、责任、补表和停工条件实现，不等于伪造全线总工数。"
+      }
+    ],
+    "foreshadowing": [
+      {
+        "id": "F004",
+        "change": "PROGRESS",
+        "detail": "第一阶段初表获接收；下一债务为实际耗工复核、继续开挖和下一段加开前补表。"
+      }
+    ],
+    "growth": [
+      {
+        "actor": "ACTOR001",
+        "stage_change": "STAGE-2保持并把边界制度化",
+        "evidence": "将技术、工数和运输责任拆分签字，使未知部分也有可执行责任链。"
+      }
+    ],
+    "scale": [
+      {
+        "scale_id": "SCALE_WATERWORKS_001",
+        "delta": "约600米第一阶段成为正式执行范围，5.9里后段进入随查随补计划但无确定总工数",
+        "cost": "月底前核对实际耗工，下一段加开前必须补表"
+      }
+    ],
+    "global_or_volume_or_arc": [
+      {
+        "domain": "L3",
+        "ref": "ARC061",
+        "delta": "三天初表时钟完成；ARC转入实际耗工校核与第一阶段持续施工。"
+      }
+    ]
+  },
+  "irreversible_events": [
+    "生产科正式接收第一阶段执行、后段随查随补的用工初表。",
+    "技术、工数、运输三栏责任成为下一段加开的必要条件。"
+  ],
+  "state_apply_plan": [
+    {
+      "target": "L4",
+      "delta_ref": "state_delta.runtime+relationships_runtime"
+    },
+    {
+      "target": "03",
+      "delta_ref": "timeline_delta.history_events"
+    },
+    {
+      "target": "04",
+      "delta_ref": "state_delta.foreshadowing"
+    },
+    {
+      "target": "05",
+      "delta_ref": "state_delta.props"
+    },
+    {
+      "target": "06",
+      "delta_ref": "state_delta.knowledge"
+    },
+    {
+      "target": "成长锁",
+      "delta_ref": "state_delta.growth"
+    },
+    {
+      "target": "尺度账本",
+      "delta_ref": "state_delta.scale"
+    },
+    {
+      "target": "L3",
+      "delta_ref": "state_delta.global_or_volume_or_arc"
+    }
+  ],
+  "state_applied": true,
+  "route_updated": true,
+  "status": "COMMITTED",
+  "created_at": "2026-07-13",
+  "machine_p0_ref": "audits/P0_DIALOGUE_VISUAL_CH064_CANONICAL_CURRENT_BLOB_20260713.json",
+  "committed_at": "2026-07-13"
+}

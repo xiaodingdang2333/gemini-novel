@@ -1,0 +1,182 @@
+{
+  "ledger_id": "CHLEDGER-CH063-R1",
+  "chapter": "CH063",
+  "formal_version": "CH063-R1",
+  "title": "十二把锹不能一边六把",
+  "chapter_function": "PAYOFF",
+  "formal_path": "formal/CH063_十二把锹不能一边六把.md",
+  "formal_blob_sha": "716bc370496ef571b1876eb5c3e4769a346a8ab5",
+  "checkpoint_id": "LL_BJ_CH063_R1_CHECKPOINT_20260713",
+  "qa_result": "PASS",
+  "commit_id": "COMMIT_CH063_R1",
+  "timeline_delta": {
+    "start": "三天初表期限第二日清晨",
+    "current_end": "第二日傍晚，第一阶段两个工作面均已实际开挖，期限剩最后一日",
+    "history_events": [
+      {
+        "event_id": "TIME-E063",
+        "summary": "十三连以十二名下渠人员在土便桥两侧启动第一阶段实际开挖；短时六对六试作后，依据硬壳前脸与松沙收坡运土卡点调整为当前五对七配置。"
+      }
+    ]
+  },
+  "facts": {
+    "confirmed": [
+      {
+        "fact_id": "CH063-F001",
+        "proposition": "16名原施工人员中4名继续承担低口封挡和既有巡查，当前用于两个工作面的为12名。",
+        "evidence": "清晨人员分列与维护任务。"
+      },
+      {
+        "fact_id": "CH063-F002",
+        "proposition": "当前硬壳前脸只能并排使用两把尖镐，六人配置出现一人长期换位置；一个时辰后成形渠底前进三丈多。",
+        "evidence": "东侧同一时段实挖记录。"
+      },
+      {
+        "fact_id": "CH063-F003",
+        "proposition": "当前松沙面曾挖到近七丈，收坡与清回落后保持五丈出头，渠边积压六筐沙土。",
+        "evidence": "西侧同一时段实挖与清界记录。"
+      },
+      {
+        "fact_id": "CH063-F004",
+        "proposition": "当前轮次调整为东侧5人、西侧7人；东侧两人破土、两人起块、一人装筐，西侧三人挖、两人收坡、两人接运。",
+        "evidence": "许平生记录、刘贵生提案、秦师傅前脸验证与午后试行。"
+      },
+      {
+        "fact_id": "CH063-F005",
+        "proposition": "五对七只适用于当前前脸、两把镐、当前土情和车路，土情或前脸变化后需重新按记录调整。",
+        "evidence": "刘贵生写入当前土情，人物明确答复。"
+      },
+      {
+        "fact_id": "CH063-F006",
+        "proposition": "第一阶段便道两侧均形成可继续的实际渠槽，三天初表期限剩最后一日。",
+        "evidence": "傍晚复核与第一阶段开工栏签字。"
+      }
+    ],
+    "suspected": [],
+    "disproved": [
+      {
+        "proposition": "十二名下渠人员在两个工作面机械六对六即可形成合理配置。",
+        "evidence": "同一时段实挖暴露硬壳前脸与松沙收坡运土的不同卡点。"
+      }
+    ]
+  },
+  "state_delta": {
+    "runtime": [
+      {
+        "actor": "ACTOR001",
+        "fields_changed": {
+          "short_term_goal": "在最后一日整理当前实挖依据并完成第一阶段用工初表",
+          "active_action": "复核底高与坡脚边界，不接管人员配置"
+        }
+      },
+      {
+        "actor": "许平生",
+        "fields_changed": {
+          "active_action": "按成形渠底、回落清量和土筐积压记录两工作面",
+          "capability": "能够先区分表面进尺与可保持进尺并提出卡点判断"
+        }
+      },
+      {
+        "actor": "刘贵生",
+        "fields_changed": {
+          "active_action": "将当前五/七配置与适用条件写入初表"
+        }
+      }
+    ],
+    "relationships_runtime": [
+      {
+        "pair": "ACTOR001-TEAM",
+        "change": "团队从执行沈砚秋安排推进到能先识别卡点并提出受边界约束的方案",
+        "trigger": "许平生、刘贵生和秦师傅共同形成当前配置"
+      }
+    ],
+    "props": [
+      {
+        "prop": "PROP006_CH061_SEGMENT_SHEET",
+        "holder": "刘贵生/十三连",
+        "location": "连部工账板",
+        "status": "新增当前土情下东5西7配置与首轮实挖记录，期限剩最后一日"
+      }
+    ],
+    "knowledge": [
+      {
+        "secret_or_knowledge": "KNOWLEDGE005_CURRENT_WORKFACE_ALLOCATION",
+        "actor": "沈砚秋、赵长海、刘贵生、许平生、秦师傅、周野川",
+        "change": "FULL",
+        "detail": "六对六被当前现场证据否定；五对七仅为当前前脸、工具、土情和车路配置。"
+      }
+    ],
+    "foreshadowing": [
+      {
+        "id": "F004",
+        "change": "PROGRESS",
+        "detail": "第一阶段正式开挖，下一债务为最后一日整理并提交带条件的完整用工初表。"
+      }
+    ],
+    "growth": [
+      {
+        "actor": "ACTOR001",
+        "stage_change": "STAGE-2保持并扩大团队自主判断",
+        "evidence": "接受配角先形成调整方案，自己只复核技术边界。"
+      }
+    ],
+    "scale": [
+      {
+        "scale_id": "SCALE_WATERWORKS_001",
+        "delta": "第一阶段从准备进入实际开挖；当前形成硬壳5人与松沙7人的条件性配置",
+        "cost": "期限剩最后一日，配置不可外推全线"
+      }
+    ],
+    "global_or_volume_or_arc": [
+      {
+        "domain": "L3",
+        "ref": "ARC061",
+        "delta": "两个工作面实际开挖，平均分人被现场证据修正。"
+      }
+    ]
+  },
+  "irreversible_events": [
+    "第一阶段便道两侧正式动锹并形成实际渠槽。",
+    "三天初表期限第二日结束，只剩最后一日。"
+  ],
+  "state_apply_plan": [
+    {
+      "target": "L4",
+      "delta_ref": "state_delta.runtime+relationships_runtime"
+    },
+    {
+      "target": "03",
+      "delta_ref": "timeline_delta.history_events"
+    },
+    {
+      "target": "04",
+      "delta_ref": "state_delta.foreshadowing"
+    },
+    {
+      "target": "05",
+      "delta_ref": "state_delta.props"
+    },
+    {
+      "target": "06",
+      "delta_ref": "state_delta.knowledge"
+    },
+    {
+      "target": "成长锁",
+      "delta_ref": "state_delta.growth"
+    },
+    {
+      "target": "尺度账本",
+      "delta_ref": "state_delta.scale"
+    },
+    {
+      "target": "L3",
+      "delta_ref": "state_delta.global_or_volume_or_arc"
+    }
+  ],
+  "state_applied": true,
+  "route_updated": true,
+  "status": "COMMITTED",
+  "created_at": "2026-07-13",
+  "machine_p0_ref": "audits/P0_DIALOGUE_VISUAL_CH063_CANONICAL_CURRENT_BLOB_20260713.json",
+  "committed_at": "2026-07-13"
+}

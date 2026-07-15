@@ -1,0 +1,193 @@
+{
+  "ledger_id": "CHLEDGER-CH066-R1",
+  "chapter": "CH066",
+  "formal_version": "CH066-R1",
+  "title": "借来的半天，要从两张账上扣",
+  "chapter_function": "ADVANCE",
+  "formal_path": "formal/CH066_借来的半天，要从两张账上扣.md",
+  "formal_blob_sha": "91faba2b26d833730ec58ba886d47c11df0b7e57",
+  "checkpoint_id": "LL_BJ_CH066_R1_CHECKPOINT_20260714",
+  "qa_result": "PASS",
+  "commit_id": "COMMIT_CH066_R1",
+  "timeline_delta": {
+    "start": "CH065卷刃尖镐送修后的次日清晨",
+    "current_end": "同日傍晚，红柳滩尖镐已按约归还，卷刃镐仍待修理棚兑现",
+    "history_events": [
+      {
+        "event_id": "TIME-E066",
+        "summary": "红柳滩尖镐在限定时段短借新支渠，送达、有效落口、归还与双方损失同步记账；低坎晚开并发生少量回沙清理。"
+      }
+    ]
+  },
+  "facts": {
+    "confirmed": [
+      {
+        "fact_id": "CH066-F001",
+        "proposition": "红柳滩先清已有七筐松土，允许尖镐借至第二趟送水车过土便桥前。",
+        "evidence": "双边借镐条与红柳滩工账。"
+      },
+      {
+        "fact_id": "CH066-F002",
+        "proposition": "借出、送达、归还和停破原因同时写入两张工账，周野川承担送还责任。",
+        "evidence": "刘贵生新增栏与双方签记。"
+      },
+      {
+        "fact_id": "CH066-F003",
+        "proposition": "借来的窄刃尖镐到东侧后，两把镐只形成一深一浅两处有效裂口，没有使进尺翻倍。",
+        "evidence": "秦师傅验用与许平生有效落口记录。"
+      },
+      {
+        "fact_id": "CH066-F004",
+        "proposition": "东侧五人无法同时跟满两处裂口，未从西侧抽人，以免重新造成桥口积土。",
+        "evidence": "现场人员动作与西侧接运记录。"
+      },
+      {
+        "fact_id": "CH066-F005",
+        "proposition": "尖镐在约定时点按原状态归还红柳滩。",
+        "evidence": "双方归还回记与秦师傅验看。"
+      },
+      {
+        "fact_id": "CH066-F006",
+        "proposition": "红柳滩低坎承担晚开和少量回沙清理代价，新支渠账同步扣记。",
+        "evidence": "红柳滩停破线和新支渠借用成本栏。"
+      },
+      {
+        "fact_id": "CH066-F007",
+        "proposition": "三把镐同时验证仍须卷刃镐修好并再次按双边账短借红柳滩工具。",
+        "evidence": "章尾有效落口空栏。"
+      }
+    ],
+    "suspected": [],
+    "disproved": [
+      {
+        "proposition": "第二把尖镐到场即可使东侧进尺按工具数量翻倍。",
+        "evidence": "有效裂口、起块、修底和装筐动作不能同步跟满。"
+      }
+    ]
+  },
+  "state_delta": {
+    "runtime": [
+      {
+        "actor": "ACTOR001",
+        "fields_changed": {
+          "short_term_goal": "等待卷刃镐修理兑现，并复核再次短借条件下三把镐是否形成三处有效裂口",
+          "active_action": "继续锁定有效作业与双边成本边界，不替班组决定资源排序"
+        }
+      },
+      {
+        "actor": "刘贵生",
+        "fields_changed": {
+          "active_action": "维护新支渠与红柳滩双边借用记录，分列工具在场和有效落口"
+        }
+      },
+      {
+        "actor": "许平生",
+        "fields_changed": {
+          "active_action": "记录有效裂口、后续起块与装筐是否跟满，不以工具数量代替工效"
+        }
+      },
+      {
+        "actor": "周野川",
+        "fields_changed": {
+          "active_action": "完成红柳滩尖镐送达、按时归还和双方回记核对"
+        }
+      }
+    ],
+    "relationships_runtime": [
+      {
+        "pair": "ACTOR001-TEAM",
+        "change": "资源获得方开始主动记录借出方损失，公开规则从单线工账扩展到跨任务双边责任",
+        "trigger": "红柳滩尖镐短借并按约归还"
+      }
+    ],
+    "props": [
+      {
+        "prop": "PROP007_CH066_BORROWED_PICK",
+        "holder": "红柳滩班组",
+        "location": "已归还红柳滩外堆土低坎",
+        "status": "短借完成，木柄与窄刃验看无新增损坏；再次借用须重新签双边时点"
+      }
+    ],
+    "knowledge": [
+      {
+        "secret_or_knowledge": "KNOWLEDGE008_TOOL_PRESENCE_VS_EFFECTIVE_OPENING",
+        "actor": "沈砚秋、赵长海、刘贵生、许平生、秦师傅、周野川、红柳滩老班长",
+        "change": "FULL",
+        "detail": "工具在场不等于有效裂口，跨任务借用必须同时记录借出方停破、回沙和送还成本。"
+      }
+    ],
+    "foreshadowing": [
+      {
+        "id": "F004",
+        "change": "PROGRESS",
+        "detail": "第三把尖镐来源以短借方式兑现一次；下一债务为卷刃镐修回后是否值得再次短借并做三镐前脸验证。"
+      }
+    ],
+    "growth": [
+      {
+        "actor": "ACTOR001",
+        "stage_change": "STAGE-2保持并扩大跨任务公平边界",
+        "evidence": "不只记录主线所得，要求把红柳滩晚开与回沙同步写进新支渠账。"
+      }
+    ],
+    "scale": [
+      {
+        "scale_id": "SCALE_WATERWORKS_001",
+        "delta": "第一阶段实际耗工从工具可用扩展到跨任务借用与有效裂口校核",
+        "cost": "红柳滩低坎晚开、少量回沙清理、两次过桥和送还时段"
+      }
+    ],
+    "global_or_volume_or_arc": [
+      {
+        "domain": "L3",
+        "ref": "ARC061",
+        "delta": "完成第一次有双边成本的工具短借；ARC进入修理兑现与三镐有效前脸验证。"
+      }
+    ]
+  },
+  "irreversible_events": [
+    "形成第一份新支渠—红柳滩双边工具借用记录。",
+    "工表新增有效落口观察，工具在场不再直接等同有效作业。"
+  ],
+  "state_apply_plan": [
+    {
+      "target": "L4",
+      "delta_ref": "state_delta.runtime+relationships_runtime"
+    },
+    {
+      "target": "03",
+      "delta_ref": "timeline_delta.history_events"
+    },
+    {
+      "target": "04",
+      "delta_ref": "state_delta.foreshadowing"
+    },
+    {
+      "target": "05",
+      "delta_ref": "state_delta.props"
+    },
+    {
+      "target": "06",
+      "delta_ref": "state_delta.knowledge"
+    },
+    {
+      "target": "成长锁",
+      "delta_ref": "state_delta.growth"
+    },
+    {
+      "target": "尺度账本",
+      "delta_ref": "state_delta.scale"
+    },
+    {
+      "target": "L3",
+      "delta_ref": "state_delta.global_or_volume_or_arc"
+    }
+  ],
+  "state_applied": true,
+  "route_updated": true,
+  "status": "COMMITTED",
+  "created_at": "2026-07-14",
+  "machine_p0_ref": "audits/P0_DIALOGUE_VISUAL_CH066_CANONICAL_CURRENT_BLOB_20260714.json",
+  "source_contamination_ref": "audits/SOURCE_CONTAMINATION_CH066.json",
+  "committed_at": "2026-07-14"
+}

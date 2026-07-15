@@ -1,0 +1,176 @@
+{
+  "ledger_id": "CHLEDGER-CH062-R1",
+  "chapter": "CH062",
+  "formal_version": "CH062-R1",
+  "title": "这段渠得给车让路",
+  "chapter_function": "ADVANCE",
+  "formal_path": "formal/CH062_这段渠得给车让路.md",
+  "formal_blob_sha": "df834c9c8041cd1a5e2221194273fbdaebb289fa",
+  "formal_sha256": "d1b0be484d4da7dcd43ae15ebb3c55f6a776c191ac9c389a2b55dae233d4d37e",
+  "checkpoint_id": "LL_BJ_CH062_R1_CHECKPOINT_20260713",
+  "qa_result": "PASS",
+  "commit_id": "COMMIT_CH062_R1",
+  "timeline_delta": {
+    "start": "CH061同日夜间之后，三天初表期限第一日清晨",
+    "current_end": "第一日傍晚，路线验证完成，期限剩两天",
+    "history_events": [
+      {
+        "event_id": "TIME-E062",
+        "summary": "十三连以空车、当前正常运土分量和减载架子车验证北侧绕行，并观察南侧现有车流；决定保留横穿渠线的土便桥，将第一阶段分成便道两侧两个工作面。"
+      }
+    ]
+  },
+  "facts": {
+    "confirmed": [
+      {
+        "fact_id": "CH062-F001",
+        "proposition": "北侧拟绕行线在当前地表条件下空车可过，但当前正常运土分量会在坡折灰沙处陷车；减半后轮子仍沉，只能勉强通过。",
+        "evidence": "两辆架子车现场试走及减载复试。"
+      },
+      {
+        "fact_id": "CH062-F002",
+        "proposition": "南侧拟绕行线当前与红柳滩外堆土边车流冲突，最窄处不能稳定会车。",
+        "evidence": "一小时观察、三次粗记等候和空车最窄处转向。"
+      },
+      {
+        "fact_id": "CH062-F003",
+        "proposition": "三次等候最短约六分钟、最长接近一刻钟，仅用于证明当前车流冲突，不作为固定运输耗时。",
+        "evidence": "刘贵生现场粗记，沈砚秋明确不取平均外推。"
+      },
+      {
+        "fact_id": "CH062-F004",
+        "proposition": "横穿第一阶段的现用便道暂时保留为土桥，渠线两侧分别形成工作面；替代路线未经载重通过前不得断桥。",
+        "evidence": "便道两侧短桩、技术栏与运输栏签注。"
+      },
+      {
+        "fact_id": "CH062-F005",
+        "proposition": "第一阶段初表新增两个工作面的转场、工具分放、运土接力、后期断桥与清土工项。",
+        "evidence": "刘贵生傍晚补齐工纸。"
+      },
+      {
+        "fact_id": "CH062-F006",
+        "proposition": "三天初表期限第一天用于路线验证，当前只剩两天。",
+        "evidence": "章末日历划记与人物确认。"
+      }
+    ],
+    "suspected": [],
+    "disproved": [
+      {
+        "proposition": "纸面多半里的北侧或南侧绕行可直接承担第一阶段当前正常运土车流。",
+        "evidence": "北侧载重陷车，南侧与现有车流冲突。"
+      }
+    ]
+  },
+  "state_delta": {
+    "runtime": [
+      {
+        "actor": "ACTOR001",
+        "fields_changed": {
+          "short_term_goal": "在剩余两天内完成两个工作面的人员与工具分配，并形成可提交初表",
+          "active_action": "只签土桥与渠底技术边界，施工运输结论由周野川负责"
+        }
+      },
+      {
+        "actor": "ACTOR002",
+        "fields_changed": {
+          "short_term_goal": "组织便道两侧进场与运输，替代路线未经载重通过前保持土桥"
+        }
+      }
+    ],
+    "relationships_runtime": [
+      {
+        "pair": "ACTOR001-ACTOR002",
+        "change": "工作分工从口头边界落实为分别签技术栏和运输栏，信任轻微加深",
+        "trigger": "沈砚秋接受周野川的路线试验结论，未重复接管运输判断"
+      }
+    ],
+    "props": [
+      {
+        "prop": "PROP006_CH061_SEGMENT_SHEET",
+        "holder": "刘贵生/十三连",
+        "location": "连部工账板",
+        "status": "约600米第一阶段初表已补齐便道土桥、两个工作面及新增工项，期限剩两天"
+      }
+    ],
+    "knowledge": [
+      {
+        "secret_or_knowledge": "KNOWLEDGE004_CURRENT_DETOUR_LIMIT",
+        "actor": "沈砚秋、周野川、赵长海、刘贵生、许平生",
+        "change": "FULL",
+        "detail": "只知道当前地表与当前载重条件下北侧正常运土不可用、南侧有当前车流冲突；不外推冻后或其他载重。"
+      }
+    ],
+    "foreshadowing": [
+      {
+        "id": "F004",
+        "change": "PROGRESS",
+        "detail": "第一阶段由一条约600米准备线转为便道两侧两个工作面，下一债务是剩余两天内完成人员与工具分配。"
+      }
+    ],
+    "growth": [
+      {
+        "actor": "ACTOR001",
+        "stage_change": "STAGE-2保持并兑现领域分工",
+        "evidence": "让周野川先组织运输验证并给出条件性结论，自己只复核渠线和底高。"
+      }
+    ],
+    "scale": [
+      {
+        "scale_id": "SCALE_WATERWORKS_001",
+        "delta": "约600米第一阶段被便道土桥分成两个工作面，新增转场、接力和后期断桥工项",
+        "cost": "三天期限第一天被路线验证消耗，剩两天"
+      }
+    ],
+    "global_or_volume_or_arc": [
+      {
+        "domain": "L3",
+        "ref": "ARC061",
+        "delta": "第一阶段运输约束落地，施工顺序由单线推进改为土桥两侧工作面。"
+      }
+    ]
+  },
+  "irreversible_events": [
+    "三天用工初表期限第一天已经用于路线验证，剩余时间不可追回。",
+    "当前正式初表采用保留土桥、便道两侧分工作面的施工顺序。"
+  ],
+  "state_apply_plan": [
+    {
+      "target": "L4",
+      "delta_ref": "state_delta.runtime+relationships_runtime"
+    },
+    {
+      "target": "03",
+      "delta_ref": "timeline_delta.history_events"
+    },
+    {
+      "target": "04",
+      "delta_ref": "state_delta.foreshadowing"
+    },
+    {
+      "target": "05",
+      "delta_ref": "state_delta.props"
+    },
+    {
+      "target": "06",
+      "delta_ref": "state_delta.knowledge"
+    },
+    {
+      "target": "成长锁",
+      "delta_ref": "state_delta.growth"
+    },
+    {
+      "target": "尺度账本",
+      "delta_ref": "state_delta.scale"
+    },
+    {
+      "target": "L3",
+      "delta_ref": "state_delta.global_or_volume_or_arc"
+    }
+  ],
+  "state_applied": true,
+  "route_updated": true,
+  "status": "COMMITTED",
+  "created_at": "2026-07-13",
+  "machine_p0_ref": "audits/P0_DIALOGUE_VISUAL_CH062_CANONICAL_CURRENT_BLOB_20260713.json",
+  "committed_at": "2026-07-13"
+}
