@@ -30,8 +30,10 @@ jobs:
       - name: Replace stale self references
         shell: bash
         run: |
+          set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
           python - <<'PY'
           from pathlib import Path
 
@@ -43,25 +45,52 @@ jobs:
               Path('workflow/route-checkpoints/BORDER_GRANARY_CH066_ROUTE_20260714.json'),
               Path('scripts/repair_cross_project_current_pointer_after_night_registrar_ch020.py'),
           ]
+
+          found = []
           changed = []
           for path in paths:
               if not path.exists():
                   continue
               text = path.read_text(encoding='utf-8')
-              updated = text.replace(old, new)
-              if updated != text:
+              if old in text:
+                  found.append(str(path))
+                  updated = text.replace(old, new)
                   path.write_text(updated, encoding='utf-8')
                   changed.append(str(path))
+
+          if not found:
+              raise SystemExit('Old branch reference was not detected in operational files; refusing silent success')
+
+          remaining = []
+          for path in paths:
+              if path.exists() and old in path.read_text(encoding='utf-8'):
+                  remaining.append(str(path))
+          if remaining:
+              raise SystemExit(f'Old branch reference remains in: {remaining}')
+
+          print('Detected old reference in:', found)
           print('Updated:', changed)
           PY
 
           git add CURRENT.json workflow/PROJECT_REGISTRY.json \
             workflow/route-checkpoints/BORDER_GRANARY_CH066_ROUTE_20260714.json \
             scripts/repair_cross_project_current_pointer_after_night_registrar_ch020.py || true
-          if ! git diff --cached --quiet; then
-            git commit -m 'routing: make kept 六零边疆 branch self-consistent'
-            git push origin HEAD:"$NEW_BRANCH"
+
+          if git diff --cached --quiet; then
+            echo 'Expected staged changes but found none' >&2
+            exit 1
           fi
+
+          git commit -m 'routing: make kept 六零边疆 branch self-consistent'
+          git push origin HEAD:"$NEW_BRANCH"
+
+      - name: Verify remote branch tip advanced
+        shell: bash
+        run: |
+          set -euo pipefail
+          local_sha=$(git rev-parse HEAD)
+          remote_sha=$(git ls-remote --heads origin "$NEW_BRANCH" | awk '{print $1}')
+          test "$local_sha" = "$remote_sha"
 
       - name: Delete temporary trigger branch
         run: git push origin --delete "$TRIGGER_BRANCH"
