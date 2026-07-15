@@ -1,0 +1,23 @@
+name: Run Night Holistic READY
+
+on:
+  push:
+    paths:
+      - 'web-workflow-triggers/night-holistic-ready.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  holistic-ready:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run canonical Holistic READY transaction
+        run: python scripts/tmp_run_night_holistic_ready.py
