@@ -37,10 +37,9 @@ jobs:
           python - <<'PY'
           from pathlib import Path
 
-          root = Path('.')
           old_id = 'NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1'
           new_id = 'NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2'
-          skip_parts = {'正文', 'audits', '检查点', '提交事务', '归档', 'handoff', '.git'}
+          skip_parts = {'正文', 'audits', '检查点', '提交事务', '归档', 'handoff', '.github', '.git'}
           suffixes = {'.md', '.json', '.jsonl', '.py', '.yml', '.yaml', '.toml', '.txt'}
 
           for rel in Path('.').glob('**/*'):
@@ -56,6 +55,14 @@ jobs:
               if updated != text:
                   rel.write_text(updated, encoding='utf-8')
 
+          normalizer = Path('scripts/normalize_chapter_filenames.py')
+          text = normalizer.read_text(encoding='utf-8')
+          old_skip = 'REFERENCE_SKIP_PARTS = {"正文", ".git"}'
+          new_skip = 'REFERENCE_SKIP_PARTS = {"正文", ".github", ".git"}'
+          if old_skip not in text and new_skip not in text:
+              raise SystemExit('Expected normalizer skip set not found')
+          normalizer.write_text(text.replace(old_skip, new_skip), encoding='utf-8')
+
           old_block = '''DEFAULT_CHAPTER_PATTERNS = [
               r"^CH(?P<num>\\d{3})_.*\\.md$",
               r"^第(?P<num>\\d{1,4})章_.*\\.md$",
@@ -69,9 +76,10 @@ jobs:
               Path('scripts/candidate_quality_runtime/common.py'),
           ]:
               text = path.read_text(encoding='utf-8')
-              if old_block not in text:
-                  raise SystemExit(f'Expected legacy DEFAULT_CHAPTER_PATTERNS block not found in {path}')
-              path.write_text(text.replace(old_block, new_block), encoding='utf-8')
+              if old_block in text:
+                  path.write_text(text.replace(old_block, new_block), encoding='utf-8')
+              elif new_block not in text:
+                  raise SystemExit(f'Expected chapter pattern block not found in {path}')
 
           migration = Path('scripts/migrate_and_normalize_novel_layout.py')
           text = migration.read_text(encoding='utf-8')
@@ -85,9 +93,11 @@ jobs:
                       ],
                       "chapter_filename_format": "CH{num:03d}_{title}.md",
                       "chapter_filename_example": "CH001_章节标题.md",'''
-          if old_patterns not in text:
-              raise SystemExit('Expected legacy chapter filename pattern block not found in migration script')
-          migration.write_text(text.replace(old_patterns, new_patterns), encoding='utf-8')
+          if old_patterns in text:
+              text = text.replace(old_patterns, new_patterns)
+          elif new_patterns not in text:
+              raise SystemExit('Expected chapter filename pattern block not found in migration script')
+          migration.write_text(text, encoding='utf-8')
           PY
 
       - name: Rename formal chapter files without changing content
