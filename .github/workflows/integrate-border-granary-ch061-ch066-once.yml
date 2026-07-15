@@ -1,0 +1,81 @@
+name: Integrate 六零边疆 CH061-CH066 once
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'workflow/BORDER_GRANARY_CH061_CH066_INTEGRATION_TRIGGER.txt'
+      - 'scripts/_temp_integrate_border_granary_ch061_ch066.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: border-granary-ch061-ch066-main-integration-20260715
+  cancel-in-progress: false
+
+jobs:
+  integrate:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'integration/六零边疆-CH061-CH066并入main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SOURCE_BRANCH: novel/六零边疆-CH067及后续生产
+      TARGET_BRANCH: integration/六零边疆-CH061-CH066并入main
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: integration/六零边疆-CH061-CH066并入main
+          fetch-depth: 0
+
+      - name: Prepare source worktree
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin "$SOURCE_BRANCH" main
+          rm -rf /tmp/border-source
+          git worktree add --detach /tmp/border-source "origin/$SOURCE_BRANCH" >/dev/null
+
+      - name: Extract exact chapters and evidence
+        run: python scripts/_temp_integrate_border_granary_ch061_ch066.py
+
+      - name: Validate canonical chapter names
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/normalize_chapter_filenames.py --check >/tmp/chapter-name-check.json
+
+      - name: Validate all novel layouts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/validate_novel_project_layout.py \
+            --json-output /tmp/layout.json >/dev/null
+
+      - name: Finalize integration receipt and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp /tmp/layout.json workflow/NOVEL_LAYOUT_VALIDATION_LATEST.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path('workflow/route-checkpoints/BORDER_GRANARY_CH061_CH066_MAIN_INTEGRATION_20260715.json')
+          data = json.loads(path.read_text(encoding='utf-8'))
+          data.update({
+              'layout_validation_result': 'PASS',
+              'chapter_filename_validation_result': 'PASS',
+              'result': 'PASS_READY_FOR_MAIN_MERGE',
+          })
+          path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          PY
+          rm -f \
+            workflow/BORDER_GRANARY_CH061_CH066_INTEGRATION_TRIGGER.txt \
+            scripts/_temp_integrate_border_granary_ch061_ch066.py
+          git add -A
+          git commit -m 'integration: promote 六零边疆 CH061-CH066 cleanly to main'
+          git push origin HEAD:"$TARGET_BRANCH"
