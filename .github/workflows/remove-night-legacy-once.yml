@@ -1,0 +1,30 @@
+name: Remove retired night project once
+on:
+  push:
+    branches: [main]
+    paths: ['workflow/NIGHT_LEGACY_REMOVE_TRIGGER.txt']
+permissions:
+  contents: write
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0}
+      - name: Remove legacy project
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/remove_retired_night_legacy_once.py
+          git rm -r 'novels/夜班户籍员：我给非人办身份证'
+          git rm -r --ignore-unmatch 'publication-setup/夜班户籍员：我给非人办身份证'
+          test ! -e 'novels/夜班户籍员：我给非人办身份证'
+          test -d 'novels/零点之后，城市不承认他活着/正文'
+          git diff --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -f '.github/workflows/remove-night-legacy-once.yml' 'scripts/remove_retired_night_legacy_once.py' 'workflow/NIGHT_LEGACY_REMOVE_TRIGGER.txt' 'workflow/LEGACY_NIGHT_REMOVAL_PREP_20260715.json'
+          git add CURRENT.json workflow/PROJECT_REGISTRY.json workflow/route-checkpoints
+          git commit -m 'maintenance: remove retired night registrar legacy project'
+          git push origin HEAD:main
