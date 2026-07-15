@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "gate": "SOURCE_CONTAMINATION_BASELINE_V1",
-  "status": "ACTIVE_SIGNED_TITLE_HIGH_RESIDUAL_RISK_WATCHLIST",
+  "status": "ACTIVE",
   "project_id": "night-registrar-001",
   "project_title": "夜班户籍员：我给非人办身份证",
   "source_scope": {
@@ -9,7 +9,7 @@
     "market_sample_set_id": "JJWXC_PUBLIC_WINDOW_4_USED_AT_LEGACY_BOOTSTRAP",
     "writer_context_policy": "FUNCTIONAL_SYNTHESIS_ONLY_PROTECTED_SURFACE_EXCLUDED",
     "collision_discovery": {
-      "status": "BODY_PASS_TITLE_HIGH_RESIDUAL_RISK",
+      "status": "PASS",
       "search_terms": [
         "\"夜班户籍员：我给非人办身份证\" 小说",
         "\"夜班户籍员\" \"非人\" 身份证 小说",
@@ -20,11 +20,38 @@
         "https://www.jjwxc.net/onebook.php?novelid=8557813",
         "https://www.jjwxc.net/onebook.php?novelid=3889822"
       ],
-      "watchlist_status": "SIGNED_TITLE_HIGH_SEMANTIC_COLLISION_BODY_DIFFERENTIATED_20260715",
-      "latest_title_review_ref": "novels/夜班户籍员：我给非人办身份证/audits/SOURCE_CONTAMINATION_SIGNED_TITLE_RESIDUAL_REVALIDATION_20260715_R1.json"
+      "watchlist_status": "WATCHLIST_ADDED",
+      "latest_title_review_ref": "novels/夜班户籍员：我给非人办身份证/audits/SOURCE_CONTAMINATION_SIGNED_TITLE_RESIDUAL_REVALIDATION_20260715_R1.json",
+      "signed_title_residual_risk": "HIGH_HUMAN_ACCEPTED",
+      "prior_status": "BODY_PASS_TITLE_HIGH_RESIDUAL_RISK",
+      "prior_watchlist_status": "SIGNED_TITLE_HIGH_SEMANTIC_COLLISION_BODY_DIFFERENTIATED_20260715",
+      "title_risk_audit_ref": "audits/SOURCE_CONTAMINATION_SIGNED_TITLE_RESIDUAL_REVALIDATION_20260715_R1.json"
     }
   },
   "source_records": [
+    {
+      "source_id": "MARKET_KB_FUNCTIONAL_SYNTHESIS_FOUNDATION_023",
+      "record_role": "USED_CREATIVE_SOURCE",
+      "title": "市场知识库基础样本集（功能模式聚合）",
+      "author": "多作者（详见market-kb书目索引）",
+      "source_public_ref": "market-kb/书目索引.json",
+      "protected_proper_names": [],
+      "protected_relationship_anchors": [],
+      "protected_opening_event_anchors": [],
+      "protected_mechanism_tags": [
+        "GENERIC_VISIBLE_CONFLICT_WITH_REAL_WORLD_CONSEQUENCE"
+      ],
+      "allowed_functional_takeaways": [
+        "开篇快速呈现可见冲突",
+        "制度规则产生现实后果",
+        "单元事件服务长线因果"
+      ],
+      "excluded_surface": [
+        "任何单本样本的专名、承重关系、开篇事件链、机制组合和原始表达"
+      ],
+      "source_content_ref": null,
+      "source_content_access_basis": null
+    },
     {
       "source_id": "EXT_COLLISION_NONHUMAN_HOUSEHOLD_REGISTRATION",
       "record_role": "EXTERNAL_COLLISION_WATCHLIST",
@@ -174,6 +201,21 @@
   },
   "source_reviews": [
     {
+      "source_id": "MARKET_KB_FUNCTIONAL_SYNTHESIS_FOUNDATION_023",
+      "acknowledged_proper_name_overlap": [],
+      "acknowledged_relationship_anchor_ids": [],
+      "acknowledged_opening_event_anchor_ids": [],
+      "acknowledged_mechanism_tags": [],
+      "comparison_evidence": {
+        "names": "仅使用跨样本功能模式，不复用任何单本专名。",
+        "relationship": "当前承重关系为核验员与事故关键证人的可终止协作，由本书独立设计。",
+        "opening_chain": "开篇活人与死亡主记录冲突及当前事实保全链为独立事件链。",
+        "mechanism": "记录来源隔离、分域事实包和责任签名不来自任何单本样本的机制组合。",
+        "independent_difference": "聚合样本仅提供可见冲突和现实后果等抽象功能，正文、设定与因果链独立完成。"
+      },
+      "verdict": "PASS"
+    },
+    {
       "source_id": "EXT_COLLISION_NONHUMAN_HOUSEHOLD_REGISTRATION",
       "acknowledged_proper_name_overlap": [],
       "acknowledged_relationship_anchor_ids": [],
@@ -204,5 +246,10 @@
       "verdict": "PASS"
     }
   ],
-  "abandoned_candidate_title": "零点之后，城市不承认他活着"
+  "abandoned_candidate_title": "零点之后，城市不承认他活着",
+  "canonical_validator_normalization": {
+    "reason": "MIGRATE_EXISTING_EXACT_BLOB_SOURCE_SAFE_EVIDENCE_TO_CANONICAL_VALIDATOR_SCHEMA",
+    "does_not_lower_signed_title_risk": true,
+    "updated_at": "2026-07-15"
+  }
 }

@@ -2,14 +2,14 @@
   "schema_version": "2.0",
   "registry_id": "night-registrar-001-QUALITY-GATE-REGISTRY",
   "project": "夜班户籍员：我给非人办身份证",
-  "status": "CANONICAL_FORMAL_CH001_CH048_PASS_NOT_READY_HOLISTIC_PENDING",
+  "status": "CANONICAL_FORMAL_CH001_CH048_HOLISTIC_READY_SERVER_REVALIDATION_PENDING",
   "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
   "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
   "canonical_formal_until": 48,
   "formal_blob_set_id": "f85b4e28bfb22d38f7a7d9a57a02ccd8d060de42a55746a7510efd3bf751542c",
   "formal_promotion_ref": "novels/夜班户籍员：我给非人办身份证/检查点/FORMAL_PROMOTION_CH001_CH048_20260715.json",
   "formal_promotion_result": "PASS",
-  "production_ready": false,
+  "production_ready": true,
   "ready_for_draft_upload": false,
   "chapters": {
     "CH001": {
@@ -18,13 +18,11 @@
       "current_blob_sha": "801d38f9a79f373dd89831e01b170a8a7f131073",
       "contract_ref": "章节合同/CONTRACT_CH001_CH010_SOURCE_SAFE_RETROACTIVE_FORMALIZATION_20260715.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "d006abb8fc495762286cdad230fedadb6de236b8",
+      "contract_blob_sha": "d295ad512ab6c0feffca4a663365293dc50ba74d",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -62,12 +60,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH001_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "801d38f9a79f373dd89831e01b170a8a7f131073"
+        "blob_sha": "801d38f9a79f373dd89831e01b170a8a7f131073",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH001_CH010_CANDIDATE_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "801d38f9a79f373dd89831e01b170a8a7f131073",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -79,9 +80,12 @@
         "window": "CH001-CH010"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "801d38f9a79f373dd89831e01b170a8a7f131073"
+      },
+      "local_window_required": true
     },
     "CH002": {
       "chapter": "CH002",
@@ -89,13 +93,11 @@
       "current_blob_sha": "069ca76822fe039aeaf231e5cf1f2ef3cbe4f0e4",
       "contract_ref": "章节合同/CONTRACT_CH001_CH010_SOURCE_SAFE_RETROACTIVE_FORMALIZATION_20260715.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "d006abb8fc495762286cdad230fedadb6de236b8",
+      "contract_blob_sha": "d295ad512ab6c0feffca4a663365293dc50ba74d",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -133,12 +135,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH002_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "069ca76822fe039aeaf231e5cf1f2ef3cbe4f0e4"
+        "blob_sha": "069ca76822fe039aeaf231e5cf1f2ef3cbe4f0e4",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH001_CH010_CANDIDATE_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "069ca76822fe039aeaf231e5cf1f2ef3cbe4f0e4",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -150,9 +155,12 @@
         "window": "CH001-CH010"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "069ca76822fe039aeaf231e5cf1f2ef3cbe4f0e4"
+      },
+      "local_window_required": true
     },
     "CH003": {
       "chapter": "CH003",
@@ -160,13 +168,11 @@
       "current_blob_sha": "f7cbfce617ee42b69d0660bbcf8ef0429348d5eb",
       "contract_ref": "章节合同/CONTRACT_CH001_CH010_SOURCE_SAFE_RETROACTIVE_FORMALIZATION_20260715.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "d006abb8fc495762286cdad230fedadb6de236b8",
+      "contract_blob_sha": "d295ad512ab6c0feffca4a663365293dc50ba74d",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -204,12 +210,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH003_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "f7cbfce617ee42b69d0660bbcf8ef0429348d5eb"
+        "blob_sha": "f7cbfce617ee42b69d0660bbcf8ef0429348d5eb",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH001_CH010_CANDIDATE_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "f7cbfce617ee42b69d0660bbcf8ef0429348d5eb",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -221,9 +230,12 @@
         "window": "CH001-CH010"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "f7cbfce617ee42b69d0660bbcf8ef0429348d5eb"
+      },
+      "local_window_required": true
     },
     "CH004": {
       "chapter": "CH004",
@@ -231,13 +243,11 @@
       "current_blob_sha": "eedf9ab7bb4ea126428b94e76701853ca18f9da9",
       "contract_ref": "章节合同/CONTRACT_CH001_CH010_SOURCE_SAFE_RETROACTIVE_FORMALIZATION_20260715.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "d006abb8fc495762286cdad230fedadb6de236b8",
+      "contract_blob_sha": "d295ad512ab6c0feffca4a663365293dc50ba74d",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -275,12 +285,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH004_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "eedf9ab7bb4ea126428b94e76701853ca18f9da9"
+        "blob_sha": "eedf9ab7bb4ea126428b94e76701853ca18f9da9",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH001_CH010_CANDIDATE_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "eedf9ab7bb4ea126428b94e76701853ca18f9da9",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -292,9 +305,12 @@
         "window": "CH001-CH010"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "eedf9ab7bb4ea126428b94e76701853ca18f9da9"
+      },
+      "local_window_required": true
     },
     "CH005": {
       "chapter": "CH005",
@@ -302,13 +318,11 @@
       "current_blob_sha": "f5696d17c0eddfe0410dc33d8e8cc0957d1073de",
       "contract_ref": "章节合同/CONTRACT_CH001_CH010_SOURCE_SAFE_RETROACTIVE_FORMALIZATION_20260715.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "d006abb8fc495762286cdad230fedadb6de236b8",
+      "contract_blob_sha": "d295ad512ab6c0feffca4a663365293dc50ba74d",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -346,12 +360,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH005_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "f5696d17c0eddfe0410dc33d8e8cc0957d1073de"
+        "blob_sha": "f5696d17c0eddfe0410dc33d8e8cc0957d1073de",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH001_CH010_CANDIDATE_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "f5696d17c0eddfe0410dc33d8e8cc0957d1073de",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -363,9 +380,12 @@
         "window": "CH001-CH010"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "f5696d17c0eddfe0410dc33d8e8cc0957d1073de"
+      },
+      "local_window_required": true
     },
     "CH006": {
       "chapter": "CH006",
@@ -373,13 +393,11 @@
       "current_blob_sha": "8d7b94985979baae8cfbb49fe5eaa403fa593f43",
       "contract_ref": "章节合同/CONTRACT_CH001_CH010_SOURCE_SAFE_RETROACTIVE_FORMALIZATION_20260715.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "d006abb8fc495762286cdad230fedadb6de236b8",
+      "contract_blob_sha": "d295ad512ab6c0feffca4a663365293dc50ba74d",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -417,12 +435,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH006_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "8d7b94985979baae8cfbb49fe5eaa403fa593f43"
+        "blob_sha": "8d7b94985979baae8cfbb49fe5eaa403fa593f43",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH001_CH010_CANDIDATE_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "8d7b94985979baae8cfbb49fe5eaa403fa593f43",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -434,9 +455,12 @@
         "window": "CH001-CH010"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "8d7b94985979baae8cfbb49fe5eaa403fa593f43"
+      },
+      "local_window_required": true
     },
     "CH007": {
       "chapter": "CH007",
@@ -444,13 +468,11 @@
       "current_blob_sha": "82e382dc37956f23a998bd2ca4aa8d95c4e7664b",
       "contract_ref": "章节合同/CONTRACT_CH001_CH010_SOURCE_SAFE_RETROACTIVE_FORMALIZATION_20260715.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "d006abb8fc495762286cdad230fedadb6de236b8",
+      "contract_blob_sha": "d295ad512ab6c0feffca4a663365293dc50ba74d",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -488,12 +510,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH007_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "82e382dc37956f23a998bd2ca4aa8d95c4e7664b"
+        "blob_sha": "82e382dc37956f23a998bd2ca4aa8d95c4e7664b",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH001_CH010_CANDIDATE_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "82e382dc37956f23a998bd2ca4aa8d95c4e7664b",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -505,9 +530,12 @@
         "window": "CH001-CH010"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "82e382dc37956f23a998bd2ca4aa8d95c4e7664b"
+      },
+      "local_window_required": true
     },
     "CH008": {
       "chapter": "CH008",
@@ -515,13 +543,11 @@
       "current_blob_sha": "05226b4134a6089fabc3ef8bb172834f4056c599",
       "contract_ref": "章节合同/CONTRACT_CH001_CH010_SOURCE_SAFE_RETROACTIVE_FORMALIZATION_20260715.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "d006abb8fc495762286cdad230fedadb6de236b8",
+      "contract_blob_sha": "d295ad512ab6c0feffca4a663365293dc50ba74d",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -559,12 +585,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH008_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "05226b4134a6089fabc3ef8bb172834f4056c599"
+        "blob_sha": "05226b4134a6089fabc3ef8bb172834f4056c599",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH001_CH010_CANDIDATE_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "05226b4134a6089fabc3ef8bb172834f4056c599",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -576,9 +605,12 @@
         "window": "CH001-CH010"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "05226b4134a6089fabc3ef8bb172834f4056c599"
+      },
+      "local_window_required": true
     },
     "CH009": {
       "chapter": "CH009",
@@ -586,13 +618,11 @@
       "current_blob_sha": "eb070f350f5701c5da130e9417a735bf27636fef",
       "contract_ref": "章节合同/CONTRACT_CH001_CH010_SOURCE_SAFE_RETROACTIVE_FORMALIZATION_20260715.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "d006abb8fc495762286cdad230fedadb6de236b8",
+      "contract_blob_sha": "d295ad512ab6c0feffca4a663365293dc50ba74d",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -630,12 +660,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH009_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "eb070f350f5701c5da130e9417a735bf27636fef"
+        "blob_sha": "eb070f350f5701c5da130e9417a735bf27636fef",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH001_CH010_CANDIDATE_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "eb070f350f5701c5da130e9417a735bf27636fef",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -647,9 +680,12 @@
         "window": "CH001-CH010"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "eb070f350f5701c5da130e9417a735bf27636fef"
+      },
+      "local_window_required": true
     },
     "CH010": {
       "chapter": "CH010",
@@ -657,13 +693,11 @@
       "current_blob_sha": "a25f8ed290c5a9331921fece6803068de8a94cf2",
       "contract_ref": "章节合同/CONTRACT_CH001_CH010_SOURCE_SAFE_RETROACTIVE_FORMALIZATION_20260715.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "d006abb8fc495762286cdad230fedadb6de236b8",
+      "contract_blob_sha": "d295ad512ab6c0feffca4a663365293dc50ba74d",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -701,12 +735,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH001_CH010_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH010_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "a25f8ed290c5a9331921fece6803068de8a94cf2"
+        "blob_sha": "a25f8ed290c5a9331921fece6803068de8a94cf2",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH001_CH010_CANDIDATE_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "a25f8ed290c5a9331921fece6803068de8a94cf2",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -718,9 +755,12 @@
         "window": "CH001-CH010"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "a25f8ed290c5a9331921fece6803068de8a94cf2"
+      },
+      "local_window_required": true
     },
     "CH011": {
       "chapter": "CH011",
@@ -728,13 +768,11 @@
       "current_blob_sha": "0b5b77620d99ce14214cc1584c4fc1cbf50630bd",
       "contract_ref": "章节合同/CONTRACT_CH011_CH020_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "c546811bb2b2b27134f4970c96183bc502b6c334",
+      "contract_blob_sha": "01bdae8b0a44921ae726dbe8d40ba55b3b9ac906",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -772,12 +810,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH011_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "0b5b77620d99ce14214cc1584c4fc1cbf50630bd"
+        "blob_sha": "0b5b77620d99ce14214cc1584c4fc1cbf50630bd",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "0b5b77620d99ce14214cc1584c4fc1cbf50630bd",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -789,9 +830,12 @@
         "window": "CH011-CH020"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "0b5b77620d99ce14214cc1584c4fc1cbf50630bd"
+      },
+      "local_window_required": true
     },
     "CH012": {
       "chapter": "CH012",
@@ -799,13 +843,11 @@
       "current_blob_sha": "af6d5bc9530a9cc82f7952668532c33d761984ab",
       "contract_ref": "章节合同/CONTRACT_CH011_CH020_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "c546811bb2b2b27134f4970c96183bc502b6c334",
+      "contract_blob_sha": "01bdae8b0a44921ae726dbe8d40ba55b3b9ac906",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -843,12 +885,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH012_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "af6d5bc9530a9cc82f7952668532c33d761984ab"
+        "blob_sha": "af6d5bc9530a9cc82f7952668532c33d761984ab",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "af6d5bc9530a9cc82f7952668532c33d761984ab",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -860,9 +905,12 @@
         "window": "CH011-CH020"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "af6d5bc9530a9cc82f7952668532c33d761984ab"
+      },
+      "local_window_required": true
     },
     "CH013": {
       "chapter": "CH013",
@@ -870,13 +918,11 @@
       "current_blob_sha": "ab4a8117158427e0f577b749b8bde936dc2c0549",
       "contract_ref": "章节合同/CONTRACT_CH011_CH020_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "c546811bb2b2b27134f4970c96183bc502b6c334",
+      "contract_blob_sha": "01bdae8b0a44921ae726dbe8d40ba55b3b9ac906",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -914,12 +960,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH013_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "ab4a8117158427e0f577b749b8bde936dc2c0549"
+        "blob_sha": "ab4a8117158427e0f577b749b8bde936dc2c0549",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "ab4a8117158427e0f577b749b8bde936dc2c0549",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -931,9 +980,12 @@
         "window": "CH011-CH020"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "ab4a8117158427e0f577b749b8bde936dc2c0549"
+      },
+      "local_window_required": true
     },
     "CH014": {
       "chapter": "CH014",
@@ -941,13 +993,11 @@
       "current_blob_sha": "6410085dd68172083e81141f965f082c38d53242",
       "contract_ref": "章节合同/CONTRACT_CH011_CH020_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "c546811bb2b2b27134f4970c96183bc502b6c334",
+      "contract_blob_sha": "01bdae8b0a44921ae726dbe8d40ba55b3b9ac906",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -985,12 +1035,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH014_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "6410085dd68172083e81141f965f082c38d53242"
+        "blob_sha": "6410085dd68172083e81141f965f082c38d53242",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "6410085dd68172083e81141f965f082c38d53242",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -1002,9 +1055,12 @@
         "window": "CH011-CH020"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "6410085dd68172083e81141f965f082c38d53242"
+      },
+      "local_window_required": true
     },
     "CH015": {
       "chapter": "CH015",
@@ -1012,13 +1068,11 @@
       "current_blob_sha": "7e5c44996bb6dfb2d1f53a17040aae85ab48d50c",
       "contract_ref": "章节合同/CONTRACT_CH011_CH020_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "c546811bb2b2b27134f4970c96183bc502b6c334",
+      "contract_blob_sha": "01bdae8b0a44921ae726dbe8d40ba55b3b9ac906",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -1056,12 +1110,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH015_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "7e5c44996bb6dfb2d1f53a17040aae85ab48d50c"
+        "blob_sha": "7e5c44996bb6dfb2d1f53a17040aae85ab48d50c",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "7e5c44996bb6dfb2d1f53a17040aae85ab48d50c",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -1073,9 +1130,12 @@
         "window": "CH011-CH020"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "7e5c44996bb6dfb2d1f53a17040aae85ab48d50c"
+      },
+      "local_window_required": true
     },
     "CH016": {
       "chapter": "CH016",
@@ -1083,13 +1143,11 @@
       "current_blob_sha": "35b8865f7ae95793e3acb620cf7732f5818c58f5",
       "contract_ref": "章节合同/CONTRACT_CH011_CH020_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "c546811bb2b2b27134f4970c96183bc502b6c334",
+      "contract_blob_sha": "01bdae8b0a44921ae726dbe8d40ba55b3b9ac906",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -1127,12 +1185,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH016_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "35b8865f7ae95793e3acb620cf7732f5818c58f5"
+        "blob_sha": "35b8865f7ae95793e3acb620cf7732f5818c58f5",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "35b8865f7ae95793e3acb620cf7732f5818c58f5",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -1144,9 +1205,12 @@
         "window": "CH011-CH020"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "35b8865f7ae95793e3acb620cf7732f5818c58f5"
+      },
+      "local_window_required": true
     },
     "CH017": {
       "chapter": "CH017",
@@ -1154,13 +1218,11 @@
       "current_blob_sha": "4fd2fec3c7f84dc4a90efc9bc45a71763a32f98b",
       "contract_ref": "章节合同/CONTRACT_CH011_CH020_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "c546811bb2b2b27134f4970c96183bc502b6c334",
+      "contract_blob_sha": "01bdae8b0a44921ae726dbe8d40ba55b3b9ac906",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -1198,12 +1260,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH017_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "4fd2fec3c7f84dc4a90efc9bc45a71763a32f98b"
+        "blob_sha": "4fd2fec3c7f84dc4a90efc9bc45a71763a32f98b",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "4fd2fec3c7f84dc4a90efc9bc45a71763a32f98b",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -1215,9 +1280,12 @@
         "window": "CH011-CH020"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "4fd2fec3c7f84dc4a90efc9bc45a71763a32f98b"
+      },
+      "local_window_required": true
     },
     "CH018": {
       "chapter": "CH018",
@@ -1225,13 +1293,11 @@
       "current_blob_sha": "cf51e485a713036649276b161b6dc5917930aa6e",
       "contract_ref": "章节合同/CONTRACT_CH011_CH020_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "c546811bb2b2b27134f4970c96183bc502b6c334",
+      "contract_blob_sha": "01bdae8b0a44921ae726dbe8d40ba55b3b9ac906",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -1269,12 +1335,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH018_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "cf51e485a713036649276b161b6dc5917930aa6e"
+        "blob_sha": "cf51e485a713036649276b161b6dc5917930aa6e",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "cf51e485a713036649276b161b6dc5917930aa6e",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -1286,9 +1355,12 @@
         "window": "CH011-CH020"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "cf51e485a713036649276b161b6dc5917930aa6e"
+      },
+      "local_window_required": true
     },
     "CH019": {
       "chapter": "CH019",
@@ -1296,13 +1368,11 @@
       "current_blob_sha": "8e6fae7f54c13b5ba9663dd5ee6da28a6d423f34",
       "contract_ref": "章节合同/CONTRACT_CH011_CH020_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "c546811bb2b2b27134f4970c96183bc502b6c334",
+      "contract_blob_sha": "01bdae8b0a44921ae726dbe8d40ba55b3b9ac906",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -1340,12 +1410,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH019_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "8e6fae7f54c13b5ba9663dd5ee6da28a6d423f34"
+        "blob_sha": "8e6fae7f54c13b5ba9663dd5ee6da28a6d423f34",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "8e6fae7f54c13b5ba9663dd5ee6da28a6d423f34",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -1357,9 +1430,12 @@
         "window": "CH011-CH020"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "8e6fae7f54c13b5ba9663dd5ee6da28a6d423f34"
+      },
+      "local_window_required": true
     },
     "CH020": {
       "chapter": "CH020",
@@ -1367,13 +1443,11 @@
       "current_blob_sha": "fefb7f5df3049b318f24da06a973266679a09a93",
       "contract_ref": "章节合同/CONTRACT_CH011_CH020_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "c546811bb2b2b27134f4970c96183bc502b6c334",
+      "contract_blob_sha": "01bdae8b0a44921ae726dbe8d40ba55b3b9ac906",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -1411,12 +1485,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH020_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "fefb7f5df3049b318f24da06a973266679a09a93"
+        "blob_sha": "fefb7f5df3049b318f24da06a973266679a09a93",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH011_CH020_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "fefb7f5df3049b318f24da06a973266679a09a93",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -1428,9 +1505,12 @@
         "window": "CH011-CH020"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "fefb7f5df3049b318f24da06a973266679a09a93"
+      },
+      "local_window_required": true
     },
     "CH021": {
       "chapter": "CH021",
@@ -1438,13 +1518,11 @@
       "current_blob_sha": "377f5d01ccfdcfb55119022ae7e6602189b82c86",
       "contract_ref": "章节合同/CONTRACT_CH021_CH030_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "68cbdaa110bc9d2fc99a78a00e0521539ab27fd1",
+      "contract_blob_sha": "b20c6f39239c86cae46d83793e3aec1ec7bb0852",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -1482,12 +1560,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH021_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "377f5d01ccfdcfb55119022ae7e6602189b82c86"
+        "blob_sha": "377f5d01ccfdcfb55119022ae7e6602189b82c86",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "377f5d01ccfdcfb55119022ae7e6602189b82c86",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -1499,9 +1580,12 @@
         "window": "CH021-CH030"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "377f5d01ccfdcfb55119022ae7e6602189b82c86"
+      },
+      "local_window_required": true
     },
     "CH022": {
       "chapter": "CH022",
@@ -1509,13 +1593,11 @@
       "current_blob_sha": "e61f0cde839149c5061e421a438acb89f7cb474d",
       "contract_ref": "章节合同/CONTRACT_CH021_CH030_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "68cbdaa110bc9d2fc99a78a00e0521539ab27fd1",
+      "contract_blob_sha": "b20c6f39239c86cae46d83793e3aec1ec7bb0852",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -1553,12 +1635,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH022_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "e61f0cde839149c5061e421a438acb89f7cb474d"
+        "blob_sha": "e61f0cde839149c5061e421a438acb89f7cb474d",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "e61f0cde839149c5061e421a438acb89f7cb474d",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -1570,9 +1655,12 @@
         "window": "CH021-CH030"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "e61f0cde839149c5061e421a438acb89f7cb474d"
+      },
+      "local_window_required": true
     },
     "CH023": {
       "chapter": "CH023",
@@ -1580,13 +1668,11 @@
       "current_blob_sha": "b7719a5018a5ea1ad8943113707eae8191d574ff",
       "contract_ref": "章节合同/CONTRACT_CH021_CH030_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "68cbdaa110bc9d2fc99a78a00e0521539ab27fd1",
+      "contract_blob_sha": "b20c6f39239c86cae46d83793e3aec1ec7bb0852",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -1624,12 +1710,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH023_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "b7719a5018a5ea1ad8943113707eae8191d574ff"
+        "blob_sha": "b7719a5018a5ea1ad8943113707eae8191d574ff",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "b7719a5018a5ea1ad8943113707eae8191d574ff",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -1641,9 +1730,12 @@
         "window": "CH021-CH030"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "b7719a5018a5ea1ad8943113707eae8191d574ff"
+      },
+      "local_window_required": true
     },
     "CH024": {
       "chapter": "CH024",
@@ -1651,13 +1743,11 @@
       "current_blob_sha": "eccfbb9803dfddc305c42156f4a4a0e1dbcfee19",
       "contract_ref": "章节合同/CONTRACT_CH021_CH030_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "68cbdaa110bc9d2fc99a78a00e0521539ab27fd1",
+      "contract_blob_sha": "b20c6f39239c86cae46d83793e3aec1ec7bb0852",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -1695,12 +1785,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH024_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "eccfbb9803dfddc305c42156f4a4a0e1dbcfee19"
+        "blob_sha": "eccfbb9803dfddc305c42156f4a4a0e1dbcfee19",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "eccfbb9803dfddc305c42156f4a4a0e1dbcfee19",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -1712,9 +1805,12 @@
         "window": "CH021-CH030"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "eccfbb9803dfddc305c42156f4a4a0e1dbcfee19"
+      },
+      "local_window_required": true
     },
     "CH025": {
       "chapter": "CH025",
@@ -1722,13 +1818,11 @@
       "current_blob_sha": "fe3badcd39d9ac6c811864b90aab1241786268bd",
       "contract_ref": "章节合同/CONTRACT_CH021_CH030_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "68cbdaa110bc9d2fc99a78a00e0521539ab27fd1",
+      "contract_blob_sha": "b20c6f39239c86cae46d83793e3aec1ec7bb0852",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -1766,12 +1860,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH025_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "fe3badcd39d9ac6c811864b90aab1241786268bd"
+        "blob_sha": "fe3badcd39d9ac6c811864b90aab1241786268bd",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "fe3badcd39d9ac6c811864b90aab1241786268bd",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -1783,9 +1880,12 @@
         "window": "CH021-CH030"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "fe3badcd39d9ac6c811864b90aab1241786268bd"
+      },
+      "local_window_required": true
     },
     "CH026": {
       "chapter": "CH026",
@@ -1793,13 +1893,11 @@
       "current_blob_sha": "84cff964228d9d7fbcdb8853f824d8e21cd7c263",
       "contract_ref": "章节合同/CONTRACT_CH021_CH030_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "68cbdaa110bc9d2fc99a78a00e0521539ab27fd1",
+      "contract_blob_sha": "b20c6f39239c86cae46d83793e3aec1ec7bb0852",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -1837,12 +1935,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH026_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "84cff964228d9d7fbcdb8853f824d8e21cd7c263"
+        "blob_sha": "84cff964228d9d7fbcdb8853f824d8e21cd7c263",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "84cff964228d9d7fbcdb8853f824d8e21cd7c263",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -1854,9 +1955,12 @@
         "window": "CH021-CH030"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "84cff964228d9d7fbcdb8853f824d8e21cd7c263"
+      },
+      "local_window_required": true
     },
     "CH027": {
       "chapter": "CH027",
@@ -1864,13 +1968,11 @@
       "current_blob_sha": "4d504edc0ec46e2bb21350634f3508fb6d54e201",
       "contract_ref": "章节合同/CONTRACT_CH021_CH030_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "68cbdaa110bc9d2fc99a78a00e0521539ab27fd1",
+      "contract_blob_sha": "b20c6f39239c86cae46d83793e3aec1ec7bb0852",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -1908,12 +2010,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH027_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "4d504edc0ec46e2bb21350634f3508fb6d54e201"
+        "blob_sha": "4d504edc0ec46e2bb21350634f3508fb6d54e201",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "4d504edc0ec46e2bb21350634f3508fb6d54e201",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -1925,9 +2030,12 @@
         "window": "CH021-CH030"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "4d504edc0ec46e2bb21350634f3508fb6d54e201"
+      },
+      "local_window_required": true
     },
     "CH028": {
       "chapter": "CH028",
@@ -1935,13 +2043,11 @@
       "current_blob_sha": "6577d6feb7093bfa0e534cccb644f08b9b2dd402",
       "contract_ref": "章节合同/CONTRACT_CH021_CH030_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "68cbdaa110bc9d2fc99a78a00e0521539ab27fd1",
+      "contract_blob_sha": "b20c6f39239c86cae46d83793e3aec1ec7bb0852",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -1979,12 +2085,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH028_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "6577d6feb7093bfa0e534cccb644f08b9b2dd402"
+        "blob_sha": "6577d6feb7093bfa0e534cccb644f08b9b2dd402",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "6577d6feb7093bfa0e534cccb644f08b9b2dd402",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -1996,9 +2105,12 @@
         "window": "CH021-CH030"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "6577d6feb7093bfa0e534cccb644f08b9b2dd402"
+      },
+      "local_window_required": true
     },
     "CH029": {
       "chapter": "CH029",
@@ -2006,13 +2118,11 @@
       "current_blob_sha": "0cd05b69ccae58fbc64dc75a567b74e76c64fc3a",
       "contract_ref": "章节合同/CONTRACT_CH021_CH030_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "68cbdaa110bc9d2fc99a78a00e0521539ab27fd1",
+      "contract_blob_sha": "b20c6f39239c86cae46d83793e3aec1ec7bb0852",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -2050,12 +2160,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH029_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "0cd05b69ccae58fbc64dc75a567b74e76c64fc3a"
+        "blob_sha": "0cd05b69ccae58fbc64dc75a567b74e76c64fc3a",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "0cd05b69ccae58fbc64dc75a567b74e76c64fc3a",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -2067,9 +2180,12 @@
         "window": "CH021-CH030"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "0cd05b69ccae58fbc64dc75a567b74e76c64fc3a"
+      },
+      "local_window_required": true
     },
     "CH030": {
       "chapter": "CH030",
@@ -2077,13 +2193,11 @@
       "current_blob_sha": "72deca759efc54c222f7e711b1d7d19deb36892f",
       "contract_ref": "章节合同/CONTRACT_CH021_CH030_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "68cbdaa110bc9d2fc99a78a00e0521539ab27fd1",
+      "contract_blob_sha": "b20c6f39239c86cae46d83793e3aec1ec7bb0852",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -2121,12 +2235,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH030_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "72deca759efc54c222f7e711b1d7d19deb36892f"
+        "blob_sha": "72deca759efc54c222f7e711b1d7d19deb36892f",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH021_CH030_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "72deca759efc54c222f7e711b1d7d19deb36892f",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -2138,9 +2255,12 @@
         "window": "CH021-CH030"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "72deca759efc54c222f7e711b1d7d19deb36892f"
+      },
+      "local_window_required": true
     },
     "CH031": {
       "chapter": "CH031",
@@ -2148,13 +2268,11 @@
       "current_blob_sha": "1151781684a3e6242454271d24923ac4343b7a89",
       "contract_ref": "章节合同/CONTRACT_CH031_CH040_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "dd8d00af22347bf5f03b755b8ab977f7325e2570",
+      "contract_blob_sha": "69f2cb2dc172e3a3ae681699e2be010774a9f4f3",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -2192,12 +2310,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH031_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "1151781684a3e6242454271d24923ac4343b7a89"
+        "blob_sha": "1151781684a3e6242454271d24923ac4343b7a89",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "1151781684a3e6242454271d24923ac4343b7a89",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -2209,9 +2330,12 @@
         "window": "CH031-CH040"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "1151781684a3e6242454271d24923ac4343b7a89"
+      },
+      "local_window_required": true
     },
     "CH032": {
       "chapter": "CH032",
@@ -2219,13 +2343,11 @@
       "current_blob_sha": "b13a745b44aa17ca3704e1657425b70d08569b91",
       "contract_ref": "章节合同/CONTRACT_CH031_CH040_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "dd8d00af22347bf5f03b755b8ab977f7325e2570",
+      "contract_blob_sha": "69f2cb2dc172e3a3ae681699e2be010774a9f4f3",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -2263,12 +2385,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH032_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "b13a745b44aa17ca3704e1657425b70d08569b91"
+        "blob_sha": "b13a745b44aa17ca3704e1657425b70d08569b91",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "b13a745b44aa17ca3704e1657425b70d08569b91",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -2280,9 +2405,12 @@
         "window": "CH031-CH040"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "b13a745b44aa17ca3704e1657425b70d08569b91"
+      },
+      "local_window_required": true
     },
     "CH033": {
       "chapter": "CH033",
@@ -2290,13 +2418,11 @@
       "current_blob_sha": "6e87bee72b357b3a1432f4feabee9c4ee3db3b5f",
       "contract_ref": "章节合同/CONTRACT_CH031_CH040_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "dd8d00af22347bf5f03b755b8ab977f7325e2570",
+      "contract_blob_sha": "69f2cb2dc172e3a3ae681699e2be010774a9f4f3",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -2334,12 +2460,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH033_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "6e87bee72b357b3a1432f4feabee9c4ee3db3b5f"
+        "blob_sha": "6e87bee72b357b3a1432f4feabee9c4ee3db3b5f",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "6e87bee72b357b3a1432f4feabee9c4ee3db3b5f",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -2351,9 +2480,12 @@
         "window": "CH031-CH040"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "6e87bee72b357b3a1432f4feabee9c4ee3db3b5f"
+      },
+      "local_window_required": true
     },
     "CH034": {
       "chapter": "CH034",
@@ -2361,13 +2493,11 @@
       "current_blob_sha": "83003098f9797a8fee4214a057ee79e3e052477e",
       "contract_ref": "章节合同/CONTRACT_CH031_CH040_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "dd8d00af22347bf5f03b755b8ab977f7325e2570",
+      "contract_blob_sha": "69f2cb2dc172e3a3ae681699e2be010774a9f4f3",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -2405,12 +2535,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH034_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "83003098f9797a8fee4214a057ee79e3e052477e"
+        "blob_sha": "83003098f9797a8fee4214a057ee79e3e052477e",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "83003098f9797a8fee4214a057ee79e3e052477e",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -2422,9 +2555,12 @@
         "window": "CH031-CH040"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "83003098f9797a8fee4214a057ee79e3e052477e"
+      },
+      "local_window_required": true
     },
     "CH035": {
       "chapter": "CH035",
@@ -2432,13 +2568,11 @@
       "current_blob_sha": "8f309aa2ec8f35bca19629875ef58de51b96e8bc",
       "contract_ref": "章节合同/CONTRACT_CH031_CH040_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "dd8d00af22347bf5f03b755b8ab977f7325e2570",
+      "contract_blob_sha": "69f2cb2dc172e3a3ae681699e2be010774a9f4f3",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -2476,12 +2610,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH035_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "8f309aa2ec8f35bca19629875ef58de51b96e8bc"
+        "blob_sha": "8f309aa2ec8f35bca19629875ef58de51b96e8bc",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "8f309aa2ec8f35bca19629875ef58de51b96e8bc",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -2493,9 +2630,12 @@
         "window": "CH031-CH040"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "8f309aa2ec8f35bca19629875ef58de51b96e8bc"
+      },
+      "local_window_required": true
     },
     "CH036": {
       "chapter": "CH036",
@@ -2503,13 +2643,11 @@
       "current_blob_sha": "47e2001512d3669dbc2ef7e41e11532b6f311845",
       "contract_ref": "章节合同/CONTRACT_CH031_CH040_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "dd8d00af22347bf5f03b755b8ab977f7325e2570",
+      "contract_blob_sha": "69f2cb2dc172e3a3ae681699e2be010774a9f4f3",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -2547,12 +2685,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH036_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "47e2001512d3669dbc2ef7e41e11532b6f311845"
+        "blob_sha": "47e2001512d3669dbc2ef7e41e11532b6f311845",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "47e2001512d3669dbc2ef7e41e11532b6f311845",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -2564,9 +2705,12 @@
         "window": "CH031-CH040"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "47e2001512d3669dbc2ef7e41e11532b6f311845"
+      },
+      "local_window_required": true
     },
     "CH037": {
       "chapter": "CH037",
@@ -2574,13 +2718,11 @@
       "current_blob_sha": "9a3cfad016ec6f30c4e1c271f8e73203113e0e54",
       "contract_ref": "章节合同/CONTRACT_CH031_CH040_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "dd8d00af22347bf5f03b755b8ab977f7325e2570",
+      "contract_blob_sha": "69f2cb2dc172e3a3ae681699e2be010774a9f4f3",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -2618,12 +2760,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH037_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "9a3cfad016ec6f30c4e1c271f8e73203113e0e54"
+        "blob_sha": "9a3cfad016ec6f30c4e1c271f8e73203113e0e54",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "9a3cfad016ec6f30c4e1c271f8e73203113e0e54",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -2635,9 +2780,12 @@
         "window": "CH031-CH040"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "9a3cfad016ec6f30c4e1c271f8e73203113e0e54"
+      },
+      "local_window_required": true
     },
     "CH038": {
       "chapter": "CH038",
@@ -2645,13 +2793,11 @@
       "current_blob_sha": "25b105084bd3a794508fc46f83b25045d1893a7e",
       "contract_ref": "章节合同/CONTRACT_CH031_CH040_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "dd8d00af22347bf5f03b755b8ab977f7325e2570",
+      "contract_blob_sha": "69f2cb2dc172e3a3ae681699e2be010774a9f4f3",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -2689,12 +2835,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH038_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "25b105084bd3a794508fc46f83b25045d1893a7e"
+        "blob_sha": "25b105084bd3a794508fc46f83b25045d1893a7e",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "25b105084bd3a794508fc46f83b25045d1893a7e",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -2706,9 +2855,12 @@
         "window": "CH031-CH040"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "25b105084bd3a794508fc46f83b25045d1893a7e"
+      },
+      "local_window_required": true
     },
     "CH039": {
       "chapter": "CH039",
@@ -2716,13 +2868,11 @@
       "current_blob_sha": "8c584e731c93311554cee7ab9dc8261d974b0654",
       "contract_ref": "章节合同/CONTRACT_CH031_CH040_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "dd8d00af22347bf5f03b755b8ab977f7325e2570",
+      "contract_blob_sha": "69f2cb2dc172e3a3ae681699e2be010774a9f4f3",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -2760,12 +2910,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH039_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "8c584e731c93311554cee7ab9dc8261d974b0654"
+        "blob_sha": "8c584e731c93311554cee7ab9dc8261d974b0654",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "8c584e731c93311554cee7ab9dc8261d974b0654",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -2777,9 +2930,12 @@
         "window": "CH031-CH040"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "8c584e731c93311554cee7ab9dc8261d974b0654"
+      },
+      "local_window_required": true
     },
     "CH040": {
       "chapter": "CH040",
@@ -2787,13 +2943,11 @@
       "current_blob_sha": "ffd614210e1ce71ef277d3eaca5ecee0cda664fa",
       "contract_ref": "章节合同/CONTRACT_CH031_CH040_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "dd8d00af22347bf5f03b755b8ab977f7325e2570",
+      "contract_blob_sha": "69f2cb2dc172e3a3ae681699e2be010774a9f4f3",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -2831,12 +2985,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH040_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "ffd614210e1ce71ef277d3eaca5ecee0cda664fa"
+        "blob_sha": "ffd614210e1ce71ef277d3eaca5ecee0cda664fa",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH031_CH040_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "ffd614210e1ce71ef277d3eaca5ecee0cda664fa",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -2848,9 +3005,12 @@
         "window": "CH031-CH040"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "ffd614210e1ce71ef277d3eaca5ecee0cda664fa"
+      },
+      "local_window_required": true
     },
     "CH041": {
       "chapter": "CH041",
@@ -2858,13 +3018,11 @@
       "current_blob_sha": "bfa7f5dd2f55eeb2791d647042ee4a3496af4aa3",
       "contract_ref": "章节合同/CONTRACT_CH041_CH048_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "ff535d27faedd0f096e6c9b350f38fe28f7e6e57",
+      "contract_blob_sha": "8362336e47e71e1a36841034114ddda0f3aa90e4",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -2902,12 +3060,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH041_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "bfa7f5dd2f55eeb2791d647042ee4a3496af4aa3"
+        "blob_sha": "bfa7f5dd2f55eeb2791d647042ee4a3496af4aa3",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "bfa7f5dd2f55eeb2791d647042ee4a3496af4aa3",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -2919,9 +3080,12 @@
         "window": "CH041-CH048"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "bfa7f5dd2f55eeb2791d647042ee4a3496af4aa3"
+      },
+      "local_window_required": true
     },
     "CH042": {
       "chapter": "CH042",
@@ -2929,13 +3093,11 @@
       "current_blob_sha": "77f3351eba2c250ef8863d893491460c25de045b",
       "contract_ref": "章节合同/CONTRACT_CH041_CH048_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "ff535d27faedd0f096e6c9b350f38fe28f7e6e57",
+      "contract_blob_sha": "8362336e47e71e1a36841034114ddda0f3aa90e4",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -2973,12 +3135,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH042_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "77f3351eba2c250ef8863d893491460c25de045b"
+        "blob_sha": "77f3351eba2c250ef8863d893491460c25de045b",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "77f3351eba2c250ef8863d893491460c25de045b",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -2990,9 +3155,12 @@
         "window": "CH041-CH048"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "77f3351eba2c250ef8863d893491460c25de045b"
+      },
+      "local_window_required": true
     },
     "CH043": {
       "chapter": "CH043",
@@ -3000,13 +3168,11 @@
       "current_blob_sha": "18eea5674407aa80ad634b57b9f7d511ac698fb2",
       "contract_ref": "章节合同/CONTRACT_CH041_CH048_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "ff535d27faedd0f096e6c9b350f38fe28f7e6e57",
+      "contract_blob_sha": "8362336e47e71e1a36841034114ddda0f3aa90e4",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -3044,12 +3210,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH043_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "18eea5674407aa80ad634b57b9f7d511ac698fb2"
+        "blob_sha": "18eea5674407aa80ad634b57b9f7d511ac698fb2",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "18eea5674407aa80ad634b57b9f7d511ac698fb2",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -3061,9 +3230,12 @@
         "window": "CH041-CH048"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "18eea5674407aa80ad634b57b9f7d511ac698fb2"
+      },
+      "local_window_required": true
     },
     "CH044": {
       "chapter": "CH044",
@@ -3071,13 +3243,11 @@
       "current_blob_sha": "e8e49f923d832bc2fbbad260dc93471b72749958",
       "contract_ref": "章节合同/CONTRACT_CH041_CH048_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "ff535d27faedd0f096e6c9b350f38fe28f7e6e57",
+      "contract_blob_sha": "8362336e47e71e1a36841034114ddda0f3aa90e4",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -3115,12 +3285,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH044_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "e8e49f923d832bc2fbbad260dc93471b72749958"
+        "blob_sha": "e8e49f923d832bc2fbbad260dc93471b72749958",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "e8e49f923d832bc2fbbad260dc93471b72749958",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -3132,9 +3305,12 @@
         "window": "CH041-CH048"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "e8e49f923d832bc2fbbad260dc93471b72749958"
+      },
+      "local_window_required": true
     },
     "CH045": {
       "chapter": "CH045",
@@ -3142,13 +3318,11 @@
       "current_blob_sha": "449e911db6ff33b059c5983e882bce0bce7227e4",
       "contract_ref": "章节合同/CONTRACT_CH041_CH048_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "ff535d27faedd0f096e6c9b350f38fe28f7e6e57",
+      "contract_blob_sha": "8362336e47e71e1a36841034114ddda0f3aa90e4",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -3186,12 +3360,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH045_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "449e911db6ff33b059c5983e882bce0bce7227e4"
+        "blob_sha": "449e911db6ff33b059c5983e882bce0bce7227e4",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "449e911db6ff33b059c5983e882bce0bce7227e4",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -3203,9 +3380,12 @@
         "window": "CH041-CH048"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "449e911db6ff33b059c5983e882bce0bce7227e4"
+      },
+      "local_window_required": true
     },
     "CH046": {
       "chapter": "CH046",
@@ -3213,13 +3393,11 @@
       "current_blob_sha": "dea856e4c949db86ff9993c6db4d3427d929f0fc",
       "contract_ref": "章节合同/CONTRACT_CH041_CH048_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "ff535d27faedd0f096e6c9b350f38fe28f7e6e57",
+      "contract_blob_sha": "8362336e47e71e1a36841034114ddda0f3aa90e4",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -3257,12 +3435,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH046_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "dea856e4c949db86ff9993c6db4d3427d929f0fc"
+        "blob_sha": "dea856e4c949db86ff9993c6db4d3427d929f0fc",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "dea856e4c949db86ff9993c6db4d3427d929f0fc",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -3274,9 +3455,12 @@
         "window": "CH041-CH048"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "dea856e4c949db86ff9993c6db4d3427d929f0fc"
+      },
+      "local_window_required": true
     },
     "CH047": {
       "chapter": "CH047",
@@ -3284,13 +3468,11 @@
       "current_blob_sha": "ef658d26d2feac91705eb743433d6057f8dcc775",
       "contract_ref": "章节合同/CONTRACT_CH041_CH048_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "ff535d27faedd0f096e6c9b350f38fe28f7e6e57",
+      "contract_blob_sha": "8362336e47e71e1a36841034114ddda0f3aa90e4",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -3328,12 +3510,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH047_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "ef658d26d2feac91705eb743433d6057f8dcc775"
+        "blob_sha": "ef658d26d2feac91705eb743433d6057f8dcc775",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "ef658d26d2feac91705eb743433d6057f8dcc775",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -3345,9 +3530,12 @@
         "window": "CH041-CH048"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "ef658d26d2feac91705eb743433d6057f8dcc775"
+      },
+      "local_window_required": true
     },
     "CH048": {
       "chapter": "CH048",
@@ -3355,13 +3543,11 @@
       "current_blob_sha": "a80cbe11ea7cca41a5f327f8d2167a407e277a0c",
       "contract_ref": "章节合同/CONTRACT_CH041_CH048_SOURCE_SAFE.md",
       "contract_schema_version": "SOURCE_SAFE_RANGE_CONTRACT_MARKDOWN_V1",
-      "contract_blob_sha": "ff535d27faedd0f096e6c9b350f38fe28f7e6e57",
+      "contract_blob_sha": "8362336e47e71e1a36841034114ddda0f3aa90e4",
       "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
       "effective_ruleset_manifest_sha": "70bf6601f6860996b62c7db112c1635f02917327",
-      "quality_state": "PASS_NOT_READY",
-      "blocking_codes": [
-        "HOLISTIC_READY_PENDING"
-      ],
+      "quality_state": "READY",
+      "blocking_codes": [],
       "length_gate": {
         "manifest_ref": "audits/P0_NUMERIC_MANIFEST_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
         "result": "PASS",
@@ -3399,12 +3585,15 @@
         "evidence_complete": true
       },
       "creative_craft_gate": {
-        "review_ref": "audits/CREATIVE_CRAFT_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/CREATIVE_CRAFT_CHAPTER_REVIEW_CH048_HOLISTIC_20260715.json",
         "result": "PASS",
-        "blob_sha": "a80cbe11ea7cca41a5f327f8d2167a407e277a0c"
+        "blob_sha": "a80cbe11ea7cca41a5f327f8d2167a407e277a0c",
+        "profile_id": "night-registrar-001-CREATIVE-CRAFT-PROFILE-V2",
+        "profile_blob_sha": "9e9fb74be571d7f1aa9f0e7d56042d99a9b4e385",
+        "evidence_complete": true
       },
       "source_contamination_range_review": {
-        "review_ref": "audits/SOURCE_CONTAMINATION_CH041_CH048_SOURCE_SAFE_R1_20260714.json",
+        "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH048_CANONICAL_20260715.json",
         "result": "PASS",
         "blob_sha": "a80cbe11ea7cca41a5f327f8d2167a407e277a0c",
         "full_book_review_ref": "audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH048_SOURCE_SAFE_R1_20260714.json"
@@ -3416,9 +3605,12 @@
         "window": "CH041-CH048"
       },
       "holistic_ready": {
-        "result": "PENDING",
-        "receipt_ref": null
-      }
+        "result": "PASS",
+        "receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+        "receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+        "blob_sha": "a80cbe11ea7cca41a5f327f8d2167a407e277a0c"
+      },
+      "local_window_required": true
     }
   },
   "exact_blob_entries": [
@@ -3713,9 +3905,13 @@
   ],
   "chapter_count": 48,
   "blocking_codes": [
-    "HOLISTIC_READY_PENDING",
     "SERVER_EXACT_BLOB_REVALIDATION_PENDING"
   ],
-  "truthfulness_note": "CH001-CH048 are canonical formal blobs with exact-blob range evidence. PASS_NOT_READY is intentional; no Holistic READY or upload permission is granted by formal promotion.",
-  "updated_at": "2026-07-15"
+  "truthfulness_note": "Holistic READY passed for the exact CH001-CH048 formal blob set. Draft upload remains disabled until independent server-side exact-blob revalidation and explicit upload authorization.",
+  "updated_at": "2026-07-15",
+  "open_project_blocking_incidents": [],
+  "holistic_ready_receipt_ref": "检查点/HOLISTIC_READY_PROMOTION_CH001_CH048_20260715.json",
+  "holistic_ready_receipt_blob_sha": "36dedbd2be37b1711769e55387d3d8556e961e4d",
+  "holistic_ready_result": "PASS",
+  "server_revalidation_status": "PENDING"
 }
