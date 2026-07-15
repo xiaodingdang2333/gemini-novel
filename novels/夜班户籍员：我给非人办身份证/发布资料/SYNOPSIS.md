@@ -1,4 +1,4 @@
-# 《零点之后，城市不承认他活着》番茄简介
+# 《夜班户籍员：我给非人办身份证》番茄简介
 
 - gate_id: `TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_20260715_V1`
 - profile: `SUSPENSE_HYBRID`
