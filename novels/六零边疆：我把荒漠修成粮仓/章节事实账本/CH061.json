@@ -1,0 +1,170 @@
+{
+  "ledger_id": "CHLEDGER-CH061-R1",
+  "chapter": "CH061",
+  "formal_version": "CH061-R1",
+  "title": "五点九里不能照着二百米挖",
+  "chapter_function": "ADVANCE",
+  "formal_path": "formal/CH061_五点九里不能照着二百米挖.md",
+  "formal_blob_sha": "702eade05f16bd1f1e4ce51dbb850efdcee14c02",
+  "formal_sha256": "6a780a1c735bedc9d56dd95259e38266f80ce6afb738abb17dbb6c5d030574b9",
+  "checkpoint_id": "LL_BJ_CH061_R1_CHECKPOINT_20260713",
+  "qa_result": "PASS",
+  "commit_id": "COMMIT_CH061_R1",
+  "timeline_delta": {
+    "start": "1966年秋末，CH060结束后的下一生产日清晨",
+    "current_end": "同日夜间，三天用工初表期限落定",
+    "history_events": [
+      {
+        "event_id": "TIME-E061",
+        "summary": "十三连取消五点九里全线机械倍乘开工，确定约六百米第一阶段并承担全面开挖推迟一天的成本。"
+      }
+    ]
+  },
+  "facts": {
+    "confirmed": [
+      {
+        "fact_id": "CH061-F001",
+        "proposition": "200米试挖工数不能直接倍乘到5.9里全线。",
+        "evidence": "连部工纸被划掉全线乘法；现场出现硬壳、松沙和横穿便道等样段未覆盖条件。"
+      },
+      {
+        "fact_id": "CH061-F002",
+        "proposition": "试挖段外相邻约400米完成第一轮浅查，并与原200米合为约600米第一阶段准备范围。",
+        "evidence": "短桩、分段纸和章末工单。"
+      },
+      {
+        "fact_id": "CH061-F003",
+        "proposition": "第一阶段包含可沿用样段动作、硬壳破土、松沙收坡和便道留桥/绕行四类工项。",
+        "evidence": "傍晚重排后的工纸。"
+      },
+      {
+        "fact_id": "CH061-F004",
+        "proposition": "全面开挖推迟一天；原定16名下渠人员中4人留整封挡，12人临时调去红柳滩外堆土边。",
+        "evidence": "章内改工记录。"
+      },
+      {
+        "fact_id": "CH061-F005",
+        "proposition": "生产科要求三天内提交第一阶段完整用工初表。",
+        "evidence": "孙志明在工纸右上角写下期限。"
+      },
+      {
+        "fact_id": "CH061-F006",
+        "proposition": "许平生承担基础布点，刘贵生负责工数，周野川负责运输与绕路边界，沈砚秋复核改变渠线/底高的关键点。",
+        "evidence": "现场分工与图纸交接。"
+      }
+    ],
+    "suspected": [],
+    "disproved": [
+      {
+        "proposition": "二百米样段可视为五点九里全线同条件代表并直接计算总工数。",
+        "evidence": "相邻线路已出现样段未包含的硬壳、松沙和现用便道。"
+      }
+    ]
+  },
+  "state_delta": {
+    "runtime": [
+      {
+        "actor": "ACTOR001",
+        "fields_changed": {
+          "short_term_goal": "三天内完成第一阶段用工初表并准备约600米分段开工",
+          "active_action": "只复核改变开工顺序的关键点，基础记录下放"
+        }
+      }
+    ],
+    "relationships_runtime": [
+      {
+        "pair": "ACTOR001-ACTOR002",
+        "change": "通过明确运输/安全与技术复核分工，工作信任轻微加深",
+        "trigger": "沈砚秋把现路用途栏交给周野川，周野川不越过技术边界"
+      }
+    ],
+    "props": [
+      {
+        "prop": "PROP006_CH061_SEGMENT_SHEET",
+        "holder": "刘贵生/十三连",
+        "location": "连部工账板",
+        "status": "第一阶段约600米分段纸，三天内待补完整工数"
+      }
+    ],
+    "knowledge": [
+      {
+        "secret_or_knowledge": "KNOWLEDGE003",
+        "actor": "ACTOR003",
+        "change": "PARTIAL",
+        "detail": "赵长海接受全线条件未核，不按二百米倍乘，并亲自写入改工原因。"
+      }
+    ],
+    "foreshadowing": [
+      {
+        "id": "F004",
+        "change": "PROGRESS",
+        "detail": "新支渠从样段进入约600米第一阶段准备，下一债务为三天工表和运输责任。"
+      }
+    ],
+    "growth": [
+      {
+        "actor": "ACTOR001",
+        "stage_change": "STAGE-2保持并强化分工",
+        "evidence": "基础记录、工数和运输边界分给对应角色，自己只保留关键高程复核。"
+      }
+    ],
+    "scale": [
+      {
+        "scale_id": "SCALE_WATERWORKS_001",
+        "delta": "从200米局部试挖进入约600米第一阶段分段准备，5.9里全线仍未验证",
+        "cost": "全面开挖推迟一天，原定劳力重新分配"
+      }
+    ],
+    "global_or_volume_or_arc": [
+      {
+        "domain": "L3",
+        "ref": "ARC061",
+        "delta": "ARC起势完成：第一阶段范围形成，三天工表时钟启动。"
+      }
+    ]
+  },
+  "irreversible_events": [
+    "连部正式删除‘全线开挖’机械倍乘工数，改为约600米第一阶段。",
+    "全面开挖实际推迟一个生产日。"
+  ],
+  "state_apply_plan": [
+    {
+      "target": "L4",
+      "delta_ref": "state_delta.runtime+relationships_runtime"
+    },
+    {
+      "target": "03",
+      "delta_ref": "timeline_delta.history_events"
+    },
+    {
+      "target": "04",
+      "delta_ref": "state_delta.foreshadowing"
+    },
+    {
+      "target": "05",
+      "delta_ref": "state_delta.props"
+    },
+    {
+      "target": "06",
+      "delta_ref": "state_delta.knowledge"
+    },
+    {
+      "target": "成长锁",
+      "delta_ref": "state_delta.growth"
+    },
+    {
+      "target": "尺度账本",
+      "delta_ref": "state_delta.scale"
+    },
+    {
+      "target": "L3",
+      "delta_ref": "state_delta.global_or_volume_or_arc"
+    }
+  ],
+  "state_applied": true,
+  "route_updated": true,
+  "status": "COMMITTED",
+  "created_at": "2026-07-13",
+  "machine_p0_ref": "audits/P0_DIALOGUE_VISUAL_CH061_CANONICAL_CURRENT_BLOB_20260713.json",
+  "committed_at": "2026-07-13"
+}

@@ -1,0 +1,36 @@
+{
+  "gate": "CRITIC_ROUTE",
+  "chapter": "CH062",
+  "candidate_path": "drafts/CH062_这段渠得给车让路.md",
+  "candidate_blob_sha": "df834c9c8041cd1a5e2221194273fbdaebb289fa",
+  "contract_ref": "章节合同/CONTRACT_CH062.md",
+  "critic_mode": "LITE",
+  "initial_result": "ISSUE_FOUND",
+  "effective_issue_count": 1,
+  "issues": [
+    {
+      "issue_id": "CH062-CRITIC-001",
+      "dimension": "NUMBER_CONFLICT_AND_CAUSAL_CLARITY",
+      "location": "北侧绕行线第二次减载试走后的结论",
+      "problem": "正文先将半车硬壳土定义为接近正常运土分量，卸下一半后又称半载勉强，载重层级不一致。",
+      "impact": "会使读者误判第二次试走的载重条件，并削弱当前条件边界。",
+      "repair": "改为减半以后仍沉、只能勉强通过；正常运土仍不可采用该绕行线。"
+    }
+  ],
+  "revision": {
+    "version": "CH062-R1",
+    "actual_change": "将半载勉强改为减半以后也只够勉强过去。",
+    "prose_scope": "ONE_SENTENCE_ONLY"
+  },
+  "candidate_verify": {
+    "CH062-CRITIC-001": "PASS",
+    "contract_core": "PASS",
+    "hook_causality": "PASS",
+    "character_and_delegation": "PASS",
+    "era_and_field_actions": "PASS",
+    "north_investigation_low_frequency": "PASS",
+    "final_result": "PASS"
+  },
+  "final_result": "PASS_AFTER_TARGETED_REVISION",
+  "reviewed_at": "2026-07-13"
+}

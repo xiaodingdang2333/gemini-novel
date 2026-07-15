@@ -1,0 +1,31 @@
+{
+  "gate": "CRITIC_LITE",
+  "chapter": "CH064",
+  "candidate_ref": "candidates/CH064_R1.md",
+  "contract_ref": "章节合同/CONTRACT_CH064.md",
+  "issues_found": [
+    {
+      "severity": "HIGH",
+      "type": "NUMBER_CONTINUITY_CONFLICT",
+      "original": "昨天十二个人里，四个没下渠。下渠的十二个……",
+      "resolution": "修正为十六人中四人未下渠、十二人进入两个工作面，与CH063账本一致。"
+    },
+    {
+      "severity": "LOW",
+      "type": "PROSE_ACTION_NATURALNESS",
+      "original": "章不算盖完",
+      "resolution": "改为收表章尚未盖下，消除公文动作歧义。"
+    }
+  ],
+  "post_revision_checks": {
+    "contract_core": "PASS",
+    "timeline": "PASS",
+    "personnel_numbers": "PASS",
+    "knowledge_boundary": "PASS",
+    "arc_novelty": "PASS",
+    "hook_causality": "PASS",
+    "prose_continuity": "PASS"
+  },
+  "result": "PASS_AFTER_TARGETED_REVISION",
+  "reviewed_at": "2026-07-13"
+}
