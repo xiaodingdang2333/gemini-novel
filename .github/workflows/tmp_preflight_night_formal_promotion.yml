@@ -1,0 +1,23 @@
+name: Preflight Night Formal Promotion
+
+on:
+  push:
+    paths:
+      - 'web-workflow-triggers/night-formal-promotion-preflight.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run formal promotion preflight
+        run: python scripts/tmp_preflight_night_formal_promotion.py
