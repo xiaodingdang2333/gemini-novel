@@ -1,0 +1,55 @@
+name: Market KB Clickable Navigation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'market-kb/01_SAMPLE_REGISTRY.json'
+      - 'market-kb/books/**/README.md'
+      - 'scripts/market_kb_book_navigation.py'
+      - '.github/workflows/market-kb-clickable-navigation.yml'
+      - 'workflow/v2.2-LTS/WORKFLOW_MARKET_SAMPLE_HUMAN_NAVIGATION_PATCH_20260714.md'
+  pull_request:
+    paths:
+      - 'market-kb/01_SAMPLE_REGISTRY.json'
+      - 'market-kb/books/**/README.md'
+      - 'scripts/market_kb_book_navigation.py'
+      - '.github/workflows/market-kb-clickable-navigation.yml'
+      - 'workflow/v2.2-LTS/WORKFLOW_MARKET_SAMPLE_HUMAN_NAVIGATION_PATCH_20260714.md'
+
+permissions:
+  contents: write
+
+jobs:
+  navigation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Refresh clickable book navigation
+        if: github.event_name == 'push'
+        run: python scripts/market_kb_book_navigation.py --write
+
+      - name: Validate clickable book navigation
+        run: python scripts/market_kb_book_navigation.py --check
+
+      - name: Commit refreshed README files
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          if git diff --quiet -- market-kb/books; then
+            echo "No navigation changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market-kb/books
+          git commit -m "docs: refresh clickable market-kb book navigation"
+          git push
