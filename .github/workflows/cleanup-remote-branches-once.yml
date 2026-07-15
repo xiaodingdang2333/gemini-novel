@@ -1,0 +1,143 @@
+name: One-time remote branch cleanup
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/REMOTE_BRANCH_CLEANUP_TRIGGER.txt'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: one-time-remote-branch-cleanup-20260715
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OLD_ACTIVE_BRANCH: chatgpt/full-creative-craft-reaudit-border-granary-20260713
+      KEEP_ACTIVE_BRANCH: novel/六零边疆-CH067及后续生产
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+      - name: Repoint active production references
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          old = 'chatgpt/full-creative-craft-reaudit-border-granary-20260713'
+          new = 'novel/六零边疆-CH067及后续生产'
+          paths = [
+              Path('CURRENT.json'),
+              Path('workflow/PROJECT_REGISTRY.json'),
+              Path('workflow/route-checkpoints/BORDER_GRANARY_CH066_ROUTE_20260714.json'),
+              Path('scripts/repair_cross_project_current_pointer_after_night_registrar_ch020.py'),
+              Path('.github/workflows/run-border-granary-ch061-finalizer.yml'),
+          ]
+          changed = []
+          for path in paths:
+              if not path.exists():
+                  continue
+              text = path.read_text(encoding='utf-8')
+              updated = text.replace(old, new)
+              if updated != text:
+                  path.write_text(updated, encoding='utf-8')
+                  changed.append(str(path))
+          print('Updated references:', changed)
+          PY
+
+          git add CURRENT.json workflow/PROJECT_REGISTRY.json \
+            workflow/route-checkpoints/BORDER_GRANARY_CH066_ROUTE_20260714.json \
+            scripts/repair_cross_project_current_pointer_after_night_registrar_ch020.py \
+            .github/workflows/run-border-granary-ch061-finalizer.yml || true
+
+          if ! git diff --cached --quiet; then
+            git commit -m 'routing: rename 六零边疆 active branch clearly'
+            git push origin HEAD:main
+          fi
+
+      - name: Delete all obsolete remote branches
+        shell: bash
+        run: |
+          set -u
+          git fetch --prune origin
+          git ls-remote --heads origin \
+            | awk '{sub("refs/heads/", "", $2); print $2}' \
+            | sort > /tmp/branches_before.txt
+
+          : > /tmp/deleted_branches.txt
+          : > /tmp/failed_branches.txt
+
+          while IFS= read -r branch; do
+            [ -z "$branch" ] && continue
+            if [ "$branch" = "main" ] || [ "$branch" = "$KEEP_ACTIVE_BRANCH" ]; then
+              continue
+            fi
+            if git push origin --delete "$branch"; then
+              printf '%s\n' "$branch" >> /tmp/deleted_branches.txt
+            else
+              printf '%s\n' "$branch" >> /tmp/failed_branches.txt
+            fi
+          done < /tmp/branches_before.txt
+
+          git ls-remote --heads origin \
+            | awk '{sub("refs/heads/", "", $2); print $2}' \
+            | sort > /tmp/branches_after.txt
+
+      - name: Record cleanup receipt and remove one-time trigger
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          def lines(path: str) -> list[str]:
+              p = Path(path)
+              if not p.exists():
+                  return []
+              return [line.strip() for line in p.read_text(encoding='utf-8').splitlines() if line.strip()]
+
+          before = lines('/tmp/branches_before.txt')
+          deleted = lines('/tmp/deleted_branches.txt')
+          failed = lines('/tmp/failed_branches.txt')
+          after = lines('/tmp/branches_after.txt')
+
+          receipt = {
+              'schema_version': '1.0',
+              'cleanup_id': 'REMOTE_BRANCH_CLEANUP_20260715',
+              'repository': 'xiaodingdang2333/chatgpt-novel-production-system',
+              'policy': 'KEEP_ONLY_MAIN_AND_ONE_ACTIVE_NOVEL_PRODUCTION_BRANCH',
+              'kept_branches': ['main', 'novel/六零边疆-CH067及后续生产'],
+              'renamed_from': 'chatgpt/full-creative-craft-reaudit-border-granary-20260713',
+              'renamed_to': 'novel/六零边疆-CH067及后续生产',
+              'branches_before': before,
+              'deleted_branches': deleted,
+              'failed_deletions': failed,
+              'branches_after': after,
+              'result': 'PASS' if not failed and after == ['main', 'novel/六零边疆-CH067及后续生产'] else 'PARTIAL',
+          }
+
+          target = Path('workflow/route-checkpoints/REMOTE_BRANCH_CLEANUP_20260715.json')
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          PY
+
+          git rm -f .github/REMOTE_BRANCH_CLEANUP_TRIGGER.txt \
+            .github/workflows/cleanup-remote-branches-once.yml
+          git add workflow/route-checkpoints/REMOTE_BRANCH_CLEANUP_20260715.json
+          git commit -m 'maintenance: record remote branch cleanup'
+          git push origin HEAD:main
