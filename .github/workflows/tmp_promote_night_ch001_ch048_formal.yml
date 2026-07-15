@@ -1,0 +1,37 @@
+name: Promote Night CH001-CH048 Canonical Formal
+
+on:
+  push:
+    paths:
+      - 'web-workflow-triggers/night-formal-promotion-ch001-ch048.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Promote exact blobs to canonical formal
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/tmp_promote_night_ch001_ch048_formal.py 2>&1 | tee /tmp/night-formal-promotion.log
+      - name: Capture failure diagnostic
+        if: failure()
+        shell: bash
+        run: |
+          mkdir -p workflow/diagnostics
+          cp /tmp/night-formal-promotion.log workflow/diagnostics/NIGHT_REGISTRAR_FORMAL_PROMOTION_FAILURE_20260715.txt || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add workflow/diagnostics/NIGHT_REGISTRAR_FORMAL_PROMOTION_FAILURE_20260715.txt
+          git commit -m 'diagnostic: capture night formal promotion failure' || true
+          git push origin HEAD:main || true
