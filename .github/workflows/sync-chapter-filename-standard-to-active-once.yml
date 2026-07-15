@@ -1,0 +1,265 @@
+name: Sync chapter filename standard to active branch once
+
+on:
+  pull_request:
+    branches:
+      - main
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/ACTIVE_CHAPTER_STANDARD_SYNC_TRIGGER.txt'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-chapter-filename-standard-active-20260715
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'maintenance/sync-chapter-standard-to-active-20260715'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_BRANCH: main
+      TARGET_BRANCH: novel/六零边疆-CH067及后续生产
+      MIGRATION_BRANCH: maintenance/unify-chapter-filenames-20260715
+      TRIGGER_BRANCH: maintenance/sync-chapter-standard-to-active-20260715
+    steps:
+      - name: Copy V2 standard and update active branch control files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64
+          import json
+          import os
+          import re
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          token = os.environ['GH_TOKEN']
+          source_branch = os.environ['SOURCE_BRANCH']
+          target_branch = os.environ['TARGET_BRANCH']
+          old_id = 'NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1'
+          new_id = 'NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2'
+          canonical_regex = r'^CH(?P<num>\d{3})_(?P<title>.+)\.md$'
+          project_prefix = 'novels/六零边疆：我把荒漠修成粮仓'
+
+          def api(method, path, payload=None, allow_404=False):
+              url = 'https://api.github.com' + path
+              data = None if payload is None else json.dumps(payload, ensure_ascii=False).encode('utf-8')
+              req = urllib.request.Request(
+                  url,
+                  data=data,
+                  method=method,
+                  headers={
+                      'Authorization': f'Bearer {token}',
+                      'Accept': 'application/vnd.github+json',
+                      'X-GitHub-Api-Version': '2022-11-28',
+                      'Content-Type': 'application/json',
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(req) as response:
+                      body = response.read()
+                      return json.loads(body) if body else None
+              except urllib.error.HTTPError as exc:
+                  if allow_404 and exc.code == 404:
+                      return None
+                  detail = exc.read().decode('utf-8', errors='replace')
+                  raise RuntimeError(f'{method} {path} failed: {exc.code} {detail}') from exc
+
+          def content_path(path, ref):
+              return (
+                  f'/repos/{repo}/contents/{urllib.parse.quote(path, safe="/")}'
+                  f'?ref={urllib.parse.quote(ref, safe="")}'
+              )
+
+          def get_text(path, ref, allow_404=False):
+              item = api('GET', content_path(path, ref), allow_404=allow_404)
+              if item is None:
+                  return None, None
+              return base64.b64decode(item['content']).decode('utf-8-sig'), item['sha']
+
+          def put_text(path, branch, text, message):
+              _, sha = get_text(path, branch, allow_404=True)
+              payload = {
+                  'message': message,
+                  'content': base64.b64encode(text.encode('utf-8')).decode('ascii'),
+                  'branch': branch,
+              }
+              if sha:
+                  payload['sha'] = sha
+              return api('PUT', f'/repos/{repo}/contents/{urllib.parse.quote(path, safe="/")}', payload)
+
+          copied = []
+          unchanged = []
+          common_files = [
+              'workflow/v2.2-LTS/NOVEL_PROJECT_LAYOUT_STANDARD.json',
+              'workflow/v2.2-LTS/NOVEL_PROJECT_LAYOUT_STANDARD.md',
+              'scripts/normalize_chapter_filenames.py',
+              'scripts/validate_novel_project_layout.py',
+              'scripts/novel_quality_runtime/common.py',
+              'scripts/candidate_quality_runtime/common.py',
+              'scripts/migrate_and_normalize_novel_layout.py',
+          ]
+          for path in common_files:
+              source_text, _ = get_text(path, source_branch)
+              target_text, _ = get_text(path, target_branch, allow_404=True)
+              if source_text == target_text:
+                  unchanged.append(path)
+                  continue
+              put_text(path, target_branch, source_text, f'standard: sync {path} to chapter filename V2')
+              copied.append(path)
+
+          updated_controls = []
+          control_paths = [
+              'CURRENT.json',
+              'workflow/PROJECT_REGISTRY.json',
+              f'{project_prefix}/00_PROJECT.json',
+              f'{project_prefix}/00_作品总控.md',
+              f'{project_prefix}/工程元数据/LAYOUT_NORMALIZATION_RECEIPT.json',
+              f'{project_prefix}/工程元数据/PRODUCTION_PREFLIGHT.json',
+          ]
+          for path in control_paths:
+              text, _ = get_text(path, target_branch, allow_404=True)
+              if text is None:
+                  continue
+              updated = text.replace(old_id, new_id)
+              if updated == text:
+                  continue
+              put_text(path, target_branch, updated, f'standard: update {path} to layout V2')
+              updated_controls.append(path)
+
+          layout_path = f'{project_prefix}/工程元数据/PROJECT_LAYOUT.json'
+          layout_text, _ = get_text(layout_path, target_branch)
+          layout = json.loads(layout_text)
+          layout['layout_standard_id'] = new_id
+          layout['chapter_filename_patterns'] = [canonical_regex]
+          layout['chapter_filename_format'] = 'CH{num:03d}_{title}.md'
+          layout['chapter_filename_example'] = 'CH001_章节标题.md'
+          rendered_layout = json.dumps(layout, ensure_ascii=False, indent=2) + '\n'
+          if rendered_layout != layout_text:
+              put_text(layout_path, target_branch, rendered_layout, 'standard: enforce CHNNN filenames in active 六零边疆 layout')
+              updated_controls.append(layout_path)
+
+          encoded_target = urllib.parse.quote(target_branch, safe='')
+          ref = api('GET', f'/repos/{repo}/git/ref/heads/{encoded_target}')
+          commit_sha = ref['object']['sha']
+          commit = api('GET', f'/repos/{repo}/git/commits/{commit_sha}')
+          tree_sha = commit['tree']['sha']
+          tree = api('GET', f'/repos/{repo}/git/trees/{tree_sha}?recursive=1')
+
+          formal_prefix = f'{project_prefix}/正文/'
+          chapter_pattern = re.compile(canonical_regex)
+          chapter_files = []
+          invalid = []
+          by_number = {}
+          allowed = {'README.md', '.gitkeep'}
+          for item in tree.get('tree', []):
+              path = item.get('path', '')
+              if item.get('type') != 'blob' or not path.startswith(formal_prefix):
+                  continue
+              name = path[len(formal_prefix):]
+              if '/' in name or not name.endswith('.md') or name in allowed:
+                  continue
+              match = chapter_pattern.fullmatch(name)
+              if not match:
+                  invalid.append(name)
+                  continue
+              number = int(match.group('num'))
+              chapter_files.append(name)
+              by_number.setdefault(number, []).append(name)
+
+          duplicates = {
+              f'CH{number:03d}': names
+              for number, names in sorted(by_number.items())
+              if len(names) > 1
+          }
+          expected_numbers = set(range(1, 67))
+          actual_numbers = set(by_number)
+          missing = sorted(expected_numbers - actual_numbers)
+          unexpected_numbers = sorted(actual_numbers - expected_numbers)
+          if invalid or duplicates or missing or unexpected_numbers or len(chapter_files) != 66:
+              raise SystemExit(json.dumps({
+                  'invalid': invalid,
+                  'duplicates': duplicates,
+                  'missing': missing,
+                  'unexpected_numbers': unexpected_numbers,
+                  'chapter_count': len(chapter_files),
+              }, ensure_ascii=False, indent=2))
+
+          current_text, _ = get_text('CURRENT.json', target_branch)
+          registry_text, _ = get_text('workflow/PROJECT_REGISTRY.json', target_branch)
+          if target_branch not in current_text or target_branch not in registry_text:
+              raise SystemExit('Active branch pointer is missing from CURRENT.json or PROJECT_REGISTRY.json')
+          if new_id not in current_text or new_id not in registry_text:
+              raise SystemExit('V2 layout standard is missing from CURRENT.json or PROJECT_REGISTRY.json')
+
+          receipt = {
+              'schema_version': '1.0',
+              'checkpoint_id': 'ACTIVE_BORDER_GRANARY_CHAPTER_FILENAME_STANDARD_SYNC_20260715',
+              'branch': target_branch,
+              'project': '六零边疆：我把荒漠修成粮仓',
+              'layout_standard_id': new_id,
+              'canonical_format': 'CH{num:03d}_{title}.md',
+              'canonical_regex': canonical_regex,
+              'formal_chapter_count': len(chapter_files),
+              'chapter_range': 'CH001-CH066',
+              'invalid_filenames': invalid,
+              'duplicate_chapter_numbers': duplicates,
+              'missing_chapter_numbers': missing,
+              'unexpected_chapter_numbers': unexpected_numbers,
+              'chapter_content_changed': False,
+              'common_files_copied_from_main': copied,
+              'common_files_already_current': unchanged,
+              'control_files_updated': updated_controls,
+              'next_action': 'GENERATE_CH067_CONTRACT_FROM_COMMITTED_CH066',
+              'result': 'PASS',
+          }
+          receipt_path = 'workflow/route-checkpoints/ACTIVE_BORDER_GRANARY_CHAPTER_FILENAME_STANDARD_SYNC_20260715.json'
+          put_text(
+              receipt_path,
+              target_branch,
+              json.dumps(receipt, ensure_ascii=False, indent=2) + '\n',
+              'checkpoint: record active 六零边疆 chapter filename V2 sync',
+          )
+          print(json.dumps(receipt, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Delete completed maintenance branches
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          token = os.environ['GH_TOKEN']
+          for branch in [os.environ['MIGRATION_BRANCH'], os.environ['TRIGGER_BRANCH']]:
+              encoded = urllib.parse.quote(f'heads/{branch}', safe='/')
+              request = urllib.request.Request(
+                  f'https://api.github.com/repos/{repo}/git/refs/{encoded}',
+                  method='DELETE',
+                  headers={
+                      'Authorization': f'Bearer {token}',
+                      'Accept': 'application/vnd.github+json',
+                      'X-GitHub-Api-Version': '2022-11-28',
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(request) as response:
+                      if response.status != 204:
+                          raise SystemExit(f'Unexpected delete status for {branch}: {response.status}')
+              except urllib.error.HTTPError as exc:
+                  if exc.code != 422 and exc.code != 404:
+                      raise
+              print(f'Deleted or already absent: {branch}')
+          PY
