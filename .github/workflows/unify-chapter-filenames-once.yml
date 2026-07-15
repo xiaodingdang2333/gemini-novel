@@ -1,0 +1,124 @@
+name: Unify formal chapter filenames once
+
+on:
+  pull_request:
+    branches:
+      - main
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unify-formal-chapter-filenames-20260715
+  cancel-in-progress: false
+
+jobs:
+  normalize:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'maintenance/unify-chapter-filenames-20260715'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout migration branch
+        uses: actions/checkout@v4
+        with:
+          ref: maintenance/unify-chapter-filenames-20260715
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+      - name: Update operational standard references and runtime fallbacks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+
+          root = Path('.')
+          old_id = 'NOVEL_PROJECT_LAYOUT_STANDARD_20260714_V1'
+          new_id = 'NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2'
+          skip_parts = {'正文', 'audits', '检查点', '提交事务', '归档', 'handoff', '.git'}
+          suffixes = {'.md', '.json', '.jsonl', '.py', '.yml', '.yaml', '.toml', '.txt'}
+
+          for rel in Path('.').glob('**/*'):
+              if not rel.is_file() or rel.suffix.lower() not in suffixes:
+                  continue
+              if any(part in skip_parts for part in rel.parts):
+                  continue
+              try:
+                  text = rel.read_text(encoding='utf-8-sig')
+              except UnicodeDecodeError:
+                  continue
+              updated = text.replace(old_id, new_id)
+              if updated != text:
+                  rel.write_text(updated, encoding='utf-8')
+
+          old_block = '''DEFAULT_CHAPTER_PATTERNS = [
+              r"^CH(?P<num>\\d{3})_.*\\.md$",
+              r"^第(?P<num>\\d{1,4})章_.*\\.md$",
+              r"^第(?P<num>\\d{1,4})章.*\\.md$",
+          ]'''
+          new_block = '''DEFAULT_CHAPTER_PATTERNS = [
+              r"^CH(?P<num>\\d{3})_(?P<title>.+)\\.md$",
+          ]'''
+          for path in [
+              Path('scripts/novel_quality_runtime/common.py'),
+              Path('scripts/candidate_quality_runtime/common.py'),
+          ]:
+              text = path.read_text(encoding='utf-8')
+              if old_block not in text:
+                  raise SystemExit(f'Expected legacy DEFAULT_CHAPTER_PATTERNS block not found in {path}')
+              path.write_text(text.replace(old_block, new_block), encoding='utf-8')
+
+          migration = Path('scripts/migrate_and_normalize_novel_layout.py')
+          text = migration.read_text(encoding='utf-8')
+          old_patterns = '''            "chapter_filename_patterns": [
+                          "^CH(?P<num>\\\\d{3})_.*\\\\.md$",
+                          "^第(?P<num>\\\\d{1,4})章_.*\\\\.md$",
+                          "^第(?P<num>\\\\d{1,4})章.*\\\\.md$",
+                      ],'''
+          new_patterns = '''            "chapter_filename_patterns": [
+                          "^CH(?P<num>\\\\d{3})_(?P<title>.+)\\\\.md$",
+                      ],
+                      "chapter_filename_format": "CH{num:03d}_{title}.md",
+                      "chapter_filename_example": "CH001_章节标题.md",'''
+          if old_patterns not in text:
+              raise SystemExit('Expected legacy chapter filename pattern block not found in migration script')
+          migration.write_text(text.replace(old_patterns, new_patterns), encoding='utf-8')
+          PY
+
+      - name: Rename formal chapter files without changing content
+        run: python scripts/normalize_chapter_filenames.py --apply
+
+      - name: Regenerate layout validation report
+        run: |
+          python scripts/validate_novel_project_layout.py \
+            --json-output workflow/NOVEL_LAYOUT_VALIDATION_LATEST.json
+
+      - name: Verify canonical names and script syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/normalize_chapter_filenames.py --check
+          python -m py_compile \
+            scripts/normalize_chapter_filenames.py \
+            scripts/validate_novel_project_layout.py \
+            scripts/novel_quality_runtime/common.py \
+            scripts/candidate_quality_runtime/common.py \
+            scripts/migrate_and_normalize_novel_layout.py
+          git diff --check
+
+      - name: Commit migration result
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No migration changes were produced' >&2
+            exit 1
+          fi
+          git commit -m 'standard: unify all formal chapter filenames as CHNNN titles'
+          git push origin HEAD:maintenance/unify-chapter-filenames-20260715
