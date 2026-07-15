@@ -1,0 +1,67 @@
+name: Fix kept branch self reference once
+
+on:
+  pull_request:
+    branches:
+      - main
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/KEPT_BRANCH_SELF_FIX_TRIGGER.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'maintenance/fix-kept-branch-self-reference-20260715'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OLD_BRANCH: chatgpt/full-creative-craft-reaudit-border-granary-20260713
+      NEW_BRANCH: novel/六零边疆-CH067及后续生产
+      TRIGGER_BRANCH: maintenance/fix-kept-branch-self-reference-20260715
+    steps:
+      - name: Checkout kept production branch
+        uses: actions/checkout@v4
+        with:
+          ref: novel/六零边疆-CH067及后续生产
+          fetch-depth: 0
+
+      - name: Replace stale self references
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python - <<'PY'
+          from pathlib import Path
+
+          old = 'chatgpt/full-creative-craft-reaudit-border-granary-20260713'
+          new = 'novel/六零边疆-CH067及后续生产'
+          paths = [
+              Path('CURRENT.json'),
+              Path('workflow/PROJECT_REGISTRY.json'),
+              Path('workflow/route-checkpoints/BORDER_GRANARY_CH066_ROUTE_20260714.json'),
+              Path('scripts/repair_cross_project_current_pointer_after_night_registrar_ch020.py'),
+          ]
+          changed = []
+          for path in paths:
+              if not path.exists():
+                  continue
+              text = path.read_text(encoding='utf-8')
+              updated = text.replace(old, new)
+              if updated != text:
+                  path.write_text(updated, encoding='utf-8')
+                  changed.append(str(path))
+          print('Updated:', changed)
+          PY
+
+          git add CURRENT.json workflow/PROJECT_REGISTRY.json \
+            workflow/route-checkpoints/BORDER_GRANARY_CH066_ROUTE_20260714.json \
+            scripts/repair_cross_project_current_pointer_after_night_registrar_ch020.py || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'routing: make kept 六零边疆 branch self-consistent'
+            git push origin HEAD:"$NEW_BRANCH"
+          fi
+
+      - name: Delete temporary trigger branch
+        run: git push origin --delete "$TRIGGER_BRANCH"
