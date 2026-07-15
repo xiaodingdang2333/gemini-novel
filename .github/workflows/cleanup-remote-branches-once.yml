@@ -1,14 +1,16 @@
 name: One-time remote branch cleanup
 
 on:
-  push:
+  pull_request:
     branches:
       - main
+    types: [opened, synchronize, reopened]
     paths:
       - '.github/REMOTE_BRANCH_CLEANUP_TRIGGER.txt'
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: one-time-remote-branch-cleanup-20260715
@@ -16,6 +18,7 @@ concurrency:
 
 jobs:
   cleanup:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'maintenance/remote-branch-cleanup-trigger-20260715'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -98,7 +101,7 @@ jobs:
             | awk '{sub("refs/heads/", "", $2); print $2}' \
             | sort > /tmp/branches_after.txt
 
-      - name: Record cleanup receipt and remove one-time trigger
+      - name: Record cleanup receipt and remove one-time files
         shell: bash
         run: |
           python - <<'PY'
