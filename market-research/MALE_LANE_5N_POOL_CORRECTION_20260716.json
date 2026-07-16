@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "record_id": "MALE_LANE_5N_POOL_CORRECTION_20260716",
+  "created_at": "2026-07-16T21:48:23+08:00",
+  "authorization_source": "current_conversation",
+  "user_rule": "When N effective Packets are required, submit at least 5N distinct candidate books in one server task because acquisition failures are common.",
+  "target_effective_packets": 6,
+  "required_distinct_candidates": 30,
+  "previous_distinct_candidate_count": 12,
+  "previous_execution_result": "NONCOMPLIANT_FRAGMENTED_SMALL_POOLS",
+  "correction": {
+    "request_ref": "sample-requests/pending/MALE-LANE-SCAN-20260716-5N-R1.json",
+    "request_commit": "63d3bf085972aa202f3dae11ed0486aacfc7d412",
+    "distinct_candidate_count": 30,
+    "min_effective_samples": 6,
+    "max_attempts": 30,
+    "single_task": true,
+    "stop_condition": "stop after six quality-cleared effective Packets",
+    "packet_plan_per_book": {
+      "front_chapters": 6,
+      "middle_chapters": 2,
+      "tail_chapters": 2,
+      "total_selected_chapters": 10
+    }
+  },
+  "counting_rules": [
+    "Repeated retries of the same title do not increase the distinct candidate count.",
+    "Deep-teardown requests for an already acquired title do not increase the distinct candidate count.",
+    "Only distinct title-author pairs in the same acquisition task count toward 5N.",
+    "The server should continue down the same 30-book pool after failures until six effective Packets are produced or all 30 candidates are exhausted."
+  ],
+  "supersession": {
+    "historical_requests": [
+      "MALE-LANE-SCAN-20260716-R1",
+      "MALE-LANE-SCAN-20260716-R1V1",
+      "MALE-LANE-SCAN-20260716-R2",
+      "MALE-LANE-SCAN-20260716-DEEP-R1",
+      "MALE-LANE-SCAN-20260716-R3"
+    ],
+    "note": "Historical results may still be reused, but they do not constitute compliance with the one-task 5N rule."
+  }
+}
