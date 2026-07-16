@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "task_id": "MALE-LANE-6D5-20260716",
   "status": "running",
-  "updated_at": "2026-07-17T00:22:31+08:00",
-  "current_direction_index": 3,
+  "updated_at": "2026-07-17T00:24:44+08:00",
+  "current_direction_index": 2,
   "required_direction_count": 6,
   "completed_direction_count": 2,
   "directions": [
@@ -39,15 +39,14 @@
       "direction_id": "D3",
       "name": "非人或异类身份的持续可读性",
       "required_material_scope": "full_authorized_text",
-      "status": "manual_material_required",
+      "status": "running",
       "child_request_id": "MALE-LANE-6D5-20260716-D3",
       "queued_at": "2026-07-16T23:04:22+08:00",
       "retry_reason": "Retry after Chinese chapter-heading parser correction",
       "child_status": "running",
-      "failed_at": "2026-07-17T00:16:43+08:00",
-      "failure_reason": "All five candidates failed, or no result matched required scope full_authorized_text.",
       "manual_material_required_at": "2026-07-17T00:22:31+08:00",
-      "manual_material_reason": "All five candidates failed, or no result matched required scope full_authorized_text."
+      "manual_material_reason": "All five candidates failed, or no result matched required scope full_authorized_text.",
+      "manual_resume_requested": true
     },
     {
       "direction_id": "D4",
@@ -73,6 +72,5 @@
     }
   ],
   "success_rule": "Only completed when D1-D6 each have one uploaded effective result at the exact required material scope.",
-  "failure_rule": "If any direction exhausts all five candidates without a valid result, mark the parent task failed and do not skip to claim overall success.",
-  "failed_direction_id": "D3"
+  "failure_rule": "If any direction exhausts all five candidates without a valid result, mark the parent task failed and do not skip to claim overall success."
 }
