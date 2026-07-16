@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "server-integration/schemas/directional-sample-task.schema.json",
+  "title": "Directional Novel Sample Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "status",
+    "created_at",
+    "requested_by",
+    "target_platform",
+    "execution_policy",
+    "success_policy",
+    "directions"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "task_id": { "type": "string", "minLength": 8 },
+    "status": { "enum": ["pending", "running", "completed", "failed"] },
+    "created_at": { "type": "string", "minLength": 10 },
+    "requested_by": { "enum": ["web_chatgpt", "server_codex", "user"] },
+    "target_platform": { "type": "string", "minLength": 1 },
+    "research_purpose": { "type": "string" },
+    "execution_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["direction_order", "candidate_policy", "direction_concurrency"],
+      "properties": {
+        "direction_order": { "const": "sequential" },
+        "candidate_policy": { "const": "try_in_order_until_first_effective_or_exhausted" },
+        "direction_concurrency": { "const": 1 }
+      }
+    },
+    "success_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "required_direction_count", "effective_results_per_direction", "packet_upload_required"],
+      "properties": {
+        "mode": { "const": "all_directions_must_pass" },
+        "required_direction_count": { "const": 6 },
+        "effective_results_per_direction": { "const": 1 },
+        "packet_upload_required": { "const": true }
+      }
+    },
+    "directions": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "direction_id",
+          "name",
+          "functional_duty",
+          "material_scope",
+          "full_text_required",
+          "material_scope_reason",
+          "candidates"
+        ],
+        "properties": {
+          "direction_id": { "type": "string", "pattern": "^D[1-6]$" },
+          "name": { "type": "string", "minLength": 1 },
+          "functional_duty": { "type": "string", "minLength": 1 },
+          "material_scope": { "enum": ["key_chapter_packet", "full_authorized_text"] },
+          "full_text_required": { "type": "boolean" },
+          "material_scope_reason": { "type": "string", "minLength": 1 },
+          "candidates": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["title", "author", "channel", "identity_confidence"],
+              "properties": {
+                "title": { "type": "string", "minLength": 1 },
+                "author": { "type": "string", "minLength": 1 },
+                "channel": { "type": "string", "minLength": 1 },
+                "identity_confidence": { "enum": ["exact", "high", "medium"] },
+                "notes": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
