@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "request_id": "MALE-LANE-6D5-20260716-D3",
   "status": "running",
-  "updated_at": "2026-07-16T23:07:08+08:00",
+  "updated_at": "2026-07-16T23:07:55+08:00",
   "effective_sample_count": 0,
   "packet_dir": "sample-results/MALE-LANE-6D5-20260716-D3/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 1 candidate(s) in required order; target is 1 effective result(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 5/5.",
     "current_index": 5,
     "total_candidates": 5,
     "effective_sample_count": 0,
@@ -129,10 +129,38 @@
       "author": "轻泉流响",
       "legal_access_status": "user_authorized_material",
       "identity_confidence": "exact",
-      "provider": "sonovel_key_chapter_packet",
+      "provider": "sonovel_full_authorized_text",
       "material_scope": "full_authorized_text",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "failed",
+      "quality_status": "quality_rejected",
+      "failure_reason": "FULL_TEXT_QUALITY_AUDIT: excessive duplicate/disordered chapter headings: 112/657",
+      "source_quality_audit": {
+        "schema_version": "1.0",
+        "audit_kind": "full_authorized_text_quality",
+        "title": "不科学御兽",
+        "author": "轻泉流响",
+        "material_scope": "full_authorized_text",
+        "storage": "server_local_only",
+        "source_ref": {
+          "url": "https://www.biquge365.net/book/68059/",
+          "source_id": 10
+        },
+        "content_sha256": "ab963f984dd3b5c1b425c8ebf1c4a9bad551c5a8cb8c015b0e3fdf285567cb37",
+        "total_characters": 4005207,
+        "indexed_chapter_count": 657,
+        "duplicate_chapter_number_count": 56,
+        "chapter_order_disorder_count": 56,
+        "chapter_noise_ratio": 0.170472,
+        "passed": false,
+        "reasons": [
+          "excessive duplicate/disordered chapter headings: 112/657"
+        ]
+      },
+      "performance": {
+        "elapsed_seconds": 43.62,
+        "selected_chapter_count": 657,
+        "chapter_concurrency": 1
+      }
     }
   ],
   "dry_run": false
