@@ -2,15 +2,15 @@
   "schema_version": "1.0",
   "request_id": "MALE-LANE-6D5-20260716-D3",
   "status": "running",
-  "updated_at": "2026-07-17T00:25:08+08:00",
-  "effective_sample_count": 0,
+  "updated_at": "2026-07-17T00:25:38+08:00",
+  "effective_sample_count": 1,
   "packet_dir": "sample-results/MALE-LANE-6D5-20260716-D3/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 1 candidate(s) in required order; target is 1 effective result(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 2/5.",
     "current_index": 2,
     "total_candidates": 5,
-    "effective_sample_count": 0,
+    "effective_sample_count": 1,
     "target_effective_sample_count": 1,
     "max_attempts": 5,
     "current_book": {
@@ -39,10 +39,37 @@
       "author": "深海下潜",
       "legal_access_status": "user_authorized_material",
       "identity_confidence": "exact",
-      "provider": "sonovel_key_chapter_packet",
+      "provider": "sonovel_full_authorized_text",
       "material_scope": "full_authorized_text",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "teardown_ready",
+      "quality_status": "effective",
+      "teardown_path": "sample-results/MALE-LANE-6D5-20260716-D3/teardowns/FULL_AUTHORIZED_TEXT_TEARDOWN.md",
+      "packet_git_push_status": "pending",
+      "source_quality_audit": {
+        "schema_version": "1.0",
+        "audit_kind": "full_authorized_text_quality",
+        "title": "人在洪荒，祖国向我求援",
+        "author": "深海下潜",
+        "material_scope": "full_authorized_text",
+        "storage": "server_local_only",
+        "source_ref": {
+          "url": "manual_upload",
+          "source_id": "manual_upload"
+        },
+        "content_sha256": "1bc1f0dadf0443eb5fb11825db7ee08e0b5a25a5a34be4fea194b6ddf8f0fcd9",
+        "total_characters": 134465,
+        "indexed_chapter_count": 64,
+        "duplicate_chapter_number_count": 0,
+        "chapter_order_disorder_count": 0,
+        "chapter_noise_ratio": 0.0,
+        "passed": true,
+        "reasons": []
+      },
+      "performance": {
+        "elapsed_seconds": 0.0,
+        "selected_chapter_count": 64,
+        "chapter_concurrency": 1
+      }
     }
   ],
   "dry_run": false
