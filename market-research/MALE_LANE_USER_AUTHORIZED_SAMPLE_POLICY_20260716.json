@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "MALE_LANE_USER_AUTHORIZED_SAMPLE_POLICY_20260716",
+  "created_at": "2026-07-16T21:40:00+08:00",
+  "authorization_source": "current_conversation",
+  "authorized_by": "user",
+  "scope": "male_new_book_market_sample_acquisition_and_teardown",
+  "user_instruction": "允许使用公开可访问的第三方来源做拆书，只要下载内容没有大面积错误即可。",
+  "allowed_source_types": [
+    "official_public_free_content",
+    "publicly_accessible_third_party_mirror",
+    "user_supplied_text"
+  ],
+  "required_identity_checks": [
+    "title_matches_requested_title",
+    "author_matches_requested_author",
+    "opening_chapters_match_the_official_synopsis_or_public_metadata",
+    "no_evidence_of_same_title_different_book"
+  ],
+  "required_quality_checks": [
+    "no_large_scale_garbled_text",
+    "no_large_scale_missing_or_disordered_chapters",
+    "no_cross_book_splicing",
+    "no_large_scale_non_story_notices_or_ads",
+    "no excessive_duplicate_chapter_numbers",
+    "sampled_chapters_are_coherent_and_readable"
+  ],
+  "minor_defects_allowed": [
+    "isolated_typographical_errors",
+    "small_number_of_ads_or_site_notices",
+    "minor_pagination_noise",
+    "occasional_missing_punctuation"
+  ],
+  "hard_reject_conditions": [
+    "wrong_book_or_wrong_author",
+    "large_scale_garbled_text",
+    "large_scale_chapter_loss_or_disorder",
+    "multiple_books_spliced_together",
+    "story_content_unreliable_at_scale"
+  ],
+  "storage_and_use_limits": [
+    "do_not_commit_full_raw_copyrighted_text_to_market_kb",
+    "commit_only_hashes_chapter_indexes_quality_audits_structured_teardown_and_aggregate_knowledge",
+    "do_not_copy_sample_prose_proper_names_or_event_chains_into_new_book_design",
+    "retain_source_path_and_content_hash_for_audit"
+  ],
+  "effective_immediately": true
+}
