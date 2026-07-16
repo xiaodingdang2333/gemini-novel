@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "request_id": "MALE-LANE-6D5-20260716-D2",
   "status": "running",
-  "updated_at": "2026-07-16T22:58:23+08:00",
+  "updated_at": "2026-07-16T22:59:50+08:00",
   "effective_sample_count": 0,
   "packet_dir": "sample-results/MALE-LANE-6D5-20260716-D2/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 1 candidate(s) in required order; target is 1 effective result(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 1/5.",
     "current_index": 1,
     "total_candidates": 5,
     "effective_sample_count": 0,
@@ -25,10 +25,38 @@
       "author": "青衫取醉",
       "legal_access_status": "user_authorized_material",
       "identity_confidence": "exact",
-      "provider": "sonovel_key_chapter_packet",
+      "provider": "sonovel_full_authorized_text",
       "material_scope": "full_authorized_text",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "failed",
+      "quality_status": "quality_rejected",
+      "failure_reason": "FULL_TEXT_QUALITY_AUDIT: duplicate chapter numbers: 12; chapter order disorder: 10",
+      "source_quality_audit": {
+        "schema_version": "1.0",
+        "audit_kind": "full_authorized_text_quality",
+        "title": "亏成首富从游戏开始",
+        "author": "青衫取醉",
+        "material_scope": "full_authorized_text",
+        "storage": "server_local_only",
+        "source_ref": {
+          "url": "https://www.biquge365.net/book/33464/",
+          "source_id": 10
+        },
+        "content_sha256": "f707ad2f652ebf4058de7f04506f68739066188df29dda77be4da023481bd73b",
+        "total_characters": 5438537,
+        "indexed_chapter_count": 1676,
+        "duplicate_chapter_number_count": 12,
+        "chapter_order_disorder_count": 10,
+        "passed": false,
+        "reasons": [
+          "duplicate chapter numbers: 12",
+          "chapter order disorder: 10"
+        ]
+      },
+      "performance": {
+        "elapsed_seconds": 84.44,
+        "selected_chapter_count": 1676,
+        "chapter_concurrency": 1
+      }
     }
   ],
   "dry_run": false
