@@ -1,4 +1,4 @@
-name: trigger-qiling-migration
+name: trigger-qiling-quality-pipeline
 
 on:
   push:
@@ -14,7 +14,7 @@ jobs:
   dispatch:
     runs-on: ubuntu-latest
     steps:
-      - name: Dispatch migration workflow
+      - name: Dispatch full quality audit
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run migrate-qiling-audio-appraisal.yml --repo "${{ github.repository }}" --ref main
+        run: gh workflow run qiling-full-quality-audit.yml --repo "${{ github.repository }}" --ref main
