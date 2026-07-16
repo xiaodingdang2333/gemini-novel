@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "request_id": "MALE-LANE-6D5-20260716-D3",
   "status": "running",
-  "updated_at": "2026-07-16T23:10:57+08:00",
+  "updated_at": "2026-07-16T23:11:50+08:00",
   "effective_sample_count": 0,
   "packet_dir": "sample-results/MALE-LANE-6D5-20260716-D3/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 1 candidate(s) in required order; target is 1 effective result(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 4/5.",
     "current_index": 4,
     "total_candidates": 5,
     "effective_sample_count": 0,
@@ -91,10 +91,38 @@
       "author": "活儿该",
       "legal_access_status": "user_authorized_material",
       "identity_confidence": "exact",
-      "provider": "sonovel_key_chapter_packet",
+      "provider": "sonovel_full_authorized_text",
       "material_scope": "full_authorized_text",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "failed",
+      "quality_status": "quality_rejected",
+      "failure_reason": "FULL_TEXT_QUALITY_AUDIT: excessive duplicate/disordered chapter headings: 798/884",
+      "source_quality_audit": {
+        "schema_version": "1.0",
+        "audit_kind": "full_authorized_text_quality",
+        "title": "从姑获鸟开始",
+        "author": "活儿该",
+        "material_scope": "full_authorized_text",
+        "storage": "server_local_only",
+        "source_ref": {
+          "url": "https://www.biquge365.net/book/61012/",
+          "source_id": 10
+        },
+        "content_sha256": "8564d6a76ba93983879b1f8f235daa3803b73befb695b1250964fab4c8813de3",
+        "total_characters": 2261578,
+        "indexed_chapter_count": 884,
+        "duplicate_chapter_number_count": 761,
+        "chapter_order_disorder_count": 37,
+        "chapter_noise_ratio": 0.902715,
+        "passed": false,
+        "reasons": [
+          "excessive duplicate/disordered chapter headings: 798/884"
+        ]
+      },
+      "performance": {
+        "elapsed_seconds": 50.41,
+        "selected_chapter_count": 884,
+        "chapter_concurrency": 1
+      }
     }
   ],
   "dry_run": false
