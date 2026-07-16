@@ -2,26 +2,26 @@
   "schema_version": "1.0",
   "audit_id": "CHAPTER_STRONG_QA_CH001_CH042_FINAL_20260716",
   "project_id": "qiling-audio-appraisal-001",
-  "formal_blob_set_id": "84fe35b1b83c1dce404a8b346fd189eebe0c154d2158f62c4b8d8bc8aab5c9bd",
+  "formal_blob_set_id": "8bb57e14e39be324f0b1134f1b5b3d86d8638a87c103042c30cece93d0b1e4d8",
   "chapter_reviews": [
     {
       "chapter": 1,
-      "blob_sha": "518bab3473874ef407a6f338b8bc653651f86d35",
+      "blob_sha": "3d0bc3c3457adc56f6e23a799ce3947b0a347f4c",
       "metrics": {
         "dialogue_count": 51,
-        "consequence_terms": 7,
-        "evidence_terms": 10,
+        "consequence_terms": 10,
+        "evidence_terms": 26,
         "ability_terms": 12
       },
       "checks": {
         "visible_goal_obstacle_consequence": true,
         "evidence_chain_present": true,
-        "ability_not_solo_conclusion": false,
+        "ability_not_solo_conclusion": true,
         "dialogue_or_interpersonal_pressure": true,
         "chapter_contract_marker": true,
         "length": true
       },
-      "result": "FAIL"
+      "result": "PASS"
     },
     {
       "chapter": 2,
@@ -803,13 +803,6 @@
       "result": "PASS"
     }
   ],
-  "failures": [
-    {
-      "chapter": 1,
-      "failed": [
-        "ability_not_solo_conclusion"
-      ]
-    }
-  ],
-  "result": "FAIL"
+  "failures": [],
+  "result": "PASS"
 }
