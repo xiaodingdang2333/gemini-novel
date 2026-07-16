@@ -1,24 +1,14 @@
 {
   "schema_version": "1.0",
   "request_id": "MALE-LANE-6D5-20260716-D2",
-  "status": "running",
-  "updated_at": "2026-07-16T23:04:16+08:00",
+  "status": "completed",
+  "updated_at": "2026-07-16T23:04:19+08:00",
   "effective_sample_count": 1,
+  "target_effective_sample_count": 1,
+  "attempted_count": 1,
+  "total_candidate_count": 5,
+  "max_attempts": 5,
   "packet_dir": "sample-results/MALE-LANE-6D5-20260716-D2/packets",
-  "progress": {
-    "stage": "packet_git_status",
-    "message": "Packet Git status: pushed.",
-    "current_index": 1,
-    "total_candidates": 5,
-    "effective_sample_count": 1,
-    "target_effective_sample_count": 1,
-    "max_attempts": 5,
-    "current_book": {
-      "title": "亏成首富从游戏开始",
-      "author": "青衫取醉",
-      "channel": "起点男频都市经营"
-    }
-  },
   "books": [
     {
       "title": "亏成首富从游戏开始",
@@ -57,7 +47,49 @@
         "chapter_concurrency": 1
       },
       "packet_uploaded_at": "2026-07-16T23:04:16+08:00"
+    },
+    {
+      "title": "学霸的黑科技系统",
+      "author": "晨星LL",
+      "channel": "起点男频都市科技",
+      "acquisition_status": "not_attempted",
+      "quality_status": "not_attempted",
+      "skip_reason": "target_effective_sample_count reached"
+    },
+    {
+      "title": "大医凌然",
+      "author": "志鸟村",
+      "channel": "起点男频都市职业",
+      "acquisition_status": "not_attempted",
+      "quality_status": "not_attempted",
+      "skip_reason": "target_effective_sample_count reached"
+    },
+    {
+      "title": "手术直播间",
+      "author": "真熊初墨",
+      "channel": "起点男频都市医疗",
+      "acquisition_status": "not_attempted",
+      "quality_status": "not_attempted",
+      "skip_reason": "target_effective_sample_count reached"
+    },
+    {
+      "title": "重生之我要冲浪",
+      "author": "睡觉会变白",
+      "channel": "起点男频都市创业",
+      "acquisition_status": "not_attempted",
+      "quality_status": "not_attempted",
+      "skip_reason": "target_effective_sample_count reached"
     }
   ],
-  "dry_run": false
+  "dry_run": false,
+  "teardown_dir": "sample-results/MALE-LANE-6D5-20260716-D2/teardowns",
+  "full_text_audit_dir": "sample-results/MALE-LANE-6D5-20260716-D2/full-text-audits",
+  "server_codex_deep_teardown": {
+    "requested": true,
+    "status": "completed",
+    "scope": "full_authorized_text",
+    "teardown_paths": [
+      "sample-results/MALE-LANE-6D5-20260716-D2/teardowns/FULL_AUTHORIZED_TEXT_TEARDOWN.md"
+    ]
+  }
 }
