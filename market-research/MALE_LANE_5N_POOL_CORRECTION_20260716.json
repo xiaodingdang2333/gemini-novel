@@ -1,42 +1,58 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "record_id": "MALE_LANE_5N_POOL_CORRECTION_20260716",
   "created_at": "2026-07-16T21:48:23+08:00",
+  "updated_at": "2026-07-16T21:57:00+08:00",
   "authorization_source": "current_conversation",
-  "user_rule": "When N effective Packets are required, submit at least 5N distinct candidate books in one server task because acquisition failures are common.",
-  "target_effective_packets": 6,
+  "user_rule": "需要6个方向的有效结果时，必须建立6个方向，每个方向一次性配置5本候选。服务器按方向顺序执行；方向内按候选顺序逐本尝试，成功1本后才进入下一方向。六个方向各成功并上传1个符合指定材料深度的结果后，父任务才算成功。",
+  "target_direction_count": 6,
+  "candidates_per_direction": 5,
   "required_distinct_candidates": 30,
+  "effective_results_per_direction": 1,
   "previous_distinct_candidate_count": 12,
-  "previous_execution_result": "NONCOMPLIANT_FRAGMENTED_SMALL_POOLS",
-  "correction": {
+  "previous_execution_result": "NONCOMPLIANT_FRAGMENTED_AND_UNGROUPED_POOLS",
+  "invalidated_request": {
     "request_ref": "sample-requests/pending/MALE-LANE-SCAN-20260716-5N-R1.json",
     "request_commit": "63d3bf085972aa202f3dae11ed0486aacfc7d412",
-    "distinct_candidate_count": 30,
-    "min_effective_samples": 6,
-    "max_attempts": 30,
-    "single_task": true,
-    "stop_condition": "stop after six quality-cleared effective Packets",
-    "packet_plan_per_book": {
-      "front_chapters": 6,
-      "middle_chapters": 2,
-      "tail_chapters": 2,
-      "total_selected_chapters": 10
-    }
+    "deletion_commit": "93fa82a91861f35fb61146199a48a50a9a2cb093",
+    "reason": "The request was a flat 30-book pool and could complete with multiple successes from the same direction."
+  },
+  "final_correction": {
+    "parent_task_ref": "sample-orchestrations/pending/MALE-LANE-6D5-20260716.json",
+    "parent_task_commit": "c3a40f63d4499feeb6e98646046607309899120b",
+    "parent_status_ref": "sample-orchestrations/results/MALE-LANE-6D5-20260716/status.json",
+    "orchestrator_ref": "scripts/novel_git_directional_sample_orchestrator.py",
+    "orchestrator_commit": "c43b9f02c205a2cc4e1c1a3efe83c6dd2e535487",
+    "schema_ref": "server-integration/schemas/directional-sample-task.schema.json",
+    "runbook_ref": "server-integration/DIRECTIONAL_SAMPLE_ORCHESTRATOR_RUNBOOK.md",
+    "direction_count": 6,
+    "candidates_per_direction": 5,
+    "direction_concurrency": 1,
+    "candidate_policy": "try_in_order_until_first_effective_or_exhausted",
+    "success_condition": "all six directions each upload one effective result at the exact required material scope"
+  },
+  "material_scope_rules": {
+    "D1": "key_chapter_packet",
+    "D2": "full_authorized_text",
+    "D3": "full_authorized_text",
+    "D4": "full_authorized_text",
+    "D5": "key_chapter_packet",
+    "D6": "full_authorized_text",
+    "full_text_downgrade_forbidden": true,
+    "full_text_direction_requires_teardown_path": true
   },
   "counting_rules": [
     "Repeated retries of the same title do not increase the distinct candidate count.",
     "Deep-teardown requests for an already acquired title do not increase the distinct candidate count.",
-    "Only distinct title-author pairs in the same acquisition task count toward 5N.",
-    "The server should continue down the same 30-book pool after failures until six effective Packets are produced or all 30 candidates are exhausted."
+    "Each direction owns exactly five ordered title-author pairs.",
+    "Successes from one direction cannot compensate for failure in another direction.",
+    "A key-chapter Packet cannot satisfy a direction marked full_authorized_text.",
+    "The parent task cannot be completed until D1 through D6 are all completed."
   ],
-  "supersession": {
-    "historical_requests": [
-      "MALE-LANE-SCAN-20260716-R1",
-      "MALE-LANE-SCAN-20260716-R1V1",
-      "MALE-LANE-SCAN-20260716-R2",
-      "MALE-LANE-SCAN-20260716-DEEP-R1",
-      "MALE-LANE-SCAN-20260716-R3"
-    ],
-    "note": "Historical results may still be reused, but they do not constitute compliance with the one-task 5N rule."
+  "current_execution": {
+    "active_direction": "D1",
+    "active_child_request_ref": "sample-requests/pending/MALE-LANE-6D5-20260716-D1.json",
+    "active_child_request_commit": "0392b8b5ab6bc3f7137eaf8bcdeea4fc4215b120",
+    "future_directions": "waiting inside parent task and not yet placed in ordinary pending queue"
   }
 }
