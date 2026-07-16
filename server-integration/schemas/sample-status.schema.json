@@ -20,6 +20,7 @@
     "effective_sample_count": { "type": "integer", "minimum": 0 },
     "packet_dir": { "type": "string" },
     "teardown_dir": { "type": "string" },
+    "full_text_audit_dir": { "type": "string" },
     "commit_hash": { "type": "string" },
     "dry_run": { "type": "boolean" },
     "server_codex_deep_teardown": {
@@ -74,7 +75,10 @@
           "packet_generated_at": { "type": "string", "minLength": 10 },
           "packet_uploaded_at": { "type": "string", "minLength": 10 },
           "packet_git_push_status": { "type": "string" },
-          "teardown_path": { "type": "string" }
+          "teardown_path": { "type": "string" },
+          "source_quality_audit": { "type": "object" },
+          "packet_kind": { "type": "string" },
+          "web_analysis_ready": { "type": "boolean" }
         }
       }
     }

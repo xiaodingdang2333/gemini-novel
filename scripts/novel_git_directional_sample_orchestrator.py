@@ -228,35 +228,40 @@ def run(args: argparse.Namespace) -> int:
                 parent_status["status"] = "failed"
                 parent_status["failed_direction_id"] = direction["direction_id"]
                 parent_status["updated_at"] = now_iso()
-                write_json(result_path, parent_status)
-                changed.append(result_path)
+                if args.execute:
+                    write_json(result_path, parent_status)
+                    changed.append(result_path)
                 break
 
             direction_state["status"] = "running"
             direction_state["child_status"] = child_status.get("status", "unknown")
             parent_status["updated_at"] = now_iso()
-            write_json(result_path, parent_status)
-            changed.append(result_path)
+            if args.execute:
+                write_json(result_path, parent_status)
+                changed.append(result_path)
             break
 
         if not child_request_path.exists():
             direction_state["status"] = "queued"
             direction_state["queued_at"] = now_iso()
-            write_json(child_request_path, build_child_request(task, direction))
-            changed.append(child_request_path)
+            if args.execute:
+                write_json(child_request_path, build_child_request(task, direction))
+                changed.append(child_request_path)
 
         parent_status["status"] = "running"
         parent_status["updated_at"] = now_iso()
-        write_json(result_path, parent_status)
-        changed.append(result_path)
+        if args.execute:
+            write_json(result_path, parent_status)
+            changed.append(result_path)
         break
     else:
         parent_status["status"] = "completed"
         parent_status["completed_at"] = now_iso()
         parent_status["updated_at"] = now_iso()
         parent_status["completed_direction_count"] = len(directions)
-        write_json(result_path, parent_status)
-        changed.append(result_path)
+        if args.execute:
+            write_json(result_path, parent_status)
+            changed.append(result_path)
 
     if args.execute and args.git_commit and changed:
         git_commit(

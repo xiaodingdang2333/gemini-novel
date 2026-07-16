@@ -22,7 +22,7 @@ ACCOUNT_AUTHORS = {
 }
 
 AI_USE = {"yes", "no"}
-SAMPLE_STATUS = {"pending", "claimed", "running", "completed", "failed", "manual_material_required"}
+SAMPLE_STATUS = {"pending", "claimed", "running", "completed", "failed", "manual_material_required", "partially_completed"}
 PRIORITIES = {"low", "normal", "high", "urgent"}
 IDENTITY = {"exact", "high", "medium", "low", "unknown"}
 LEGAL_ACCESS = {
@@ -85,8 +85,8 @@ def validate_sample_request(path: Path, errors: list[str]) -> None:
     ]:
         require(data, field, path, errors)
 
-    if data.get("schema_version") != "1.0":
-        errors.append(f"{path}: schema_version must be 1.0")
+    if data.get("schema_version") not in {"1.0", "1.1", "1.2"}:
+        errors.append(f"{path}: schema_version must be 1.0, 1.1, or 1.2")
     if data.get("status") not in SAMPLE_STATUS:
         errors.append(f"{path}: invalid status {data.get('status')!r}")
     if data.get("priority") not in PRIORITIES:
