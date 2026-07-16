@@ -1,0 +1,111 @@
+name: normalize-qiling-filenames-to-v2
+
+on:
+  push:
+    paths:
+      - '.github/workflows/normalize-qiling-filenames-to-v2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Normalize chapter filenames and repair gate runner
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json, re, subprocess, hashlib
+
+          title = '七零听声鉴宝：她靠收破烂掀翻全厂'
+          root = Path('.')
+          body = root / 'novels' / title / '正文'
+          script = root / 'scripts' / 'finalize_qiling_gates.py'
+
+          def safe_name(s: str) -> str:
+              s = re.sub(r'[\\/:*?"<>|]', '', s).strip().replace(' ', '')
+              return s[:48] or '未命名'
+
+          files = sorted(body.glob('*.md'))
+          found = {}
+          before = {}
+          renames = []
+          for p in files:
+              m = re.match(r'(?:第(\d{3})章|CH(\d{3})_)', p.name)
+              if not m:
+                  continue
+              n = int(m.group(1) or m.group(2))
+              if n in found:
+                  raise SystemExit(f'duplicate chapter {n}: {found[n]} / {p}')
+              found[n] = p
+              before[n] = subprocess.check_output(['git','hash-object',str(p)], text=True).strip()
+
+          expected = set(range(1,43))
+          if set(found) != expected:
+              raise SystemExit(f'chapter set mismatch missing={sorted(expected-set(found))} extra={sorted(set(found)-expected)}')
+
+          for n in range(1,43):
+              p = found[n]
+              text = p.read_text(encoding='utf-8')
+              first = text.splitlines()[0].strip() if text.splitlines() else ''
+              m = re.match(r'#\s*第\s*0*%d\s*章\s*(.*)$' % n, first)
+              chapter_title = (m.group(1).strip() if m else '').strip(' _-—') or f'第{n:03d}章'
+              target = body / f'CH{n:03d}_{safe_name(chapter_title)}.md'
+              if target != p:
+                  if target.exists():
+                      raise SystemExit(f'collision: {target}')
+                  subprocess.run(['git','mv',str(p),str(target)], check=True)
+                  renames.append({'chapter':n,'from':p.name,'to':target.name})
+                  found[n] = target
+
+          after = {n: subprocess.check_output(['git','hash-object',str(found[n])], text=True).strip() for n in range(1,43)}
+          changed_blobs = [n for n in range(1,43) if before[n] != after[n]]
+          if changed_blobs:
+              raise SystemExit(f'blob changed during rename: {changed_blobs}')
+
+          s = script.read_text(encoding='utf-8')
+          old1 = 'm = re.search(r"第(\\d{3})章", p.name)'
+          new1 = 'm = re.match(r"(?:第(\\d{3})章|CH(\\d{3})_)", p.name)'
+          old2 = 'n = int(m.group(1))'
+          new2 = 'n = int(m.group(1) or m.group(2))'
+          old3 = 'target = BODY / f"第{n:03d}章_{safe_name(h1_title)}.md"'
+          new3 = 'target = BODY / f"CH{n:03d}_{safe_name(h1_title)}.md"'
+          for old, new in [(old1,new1),(old2,new2),(old3,new3)]:
+              if old not in s:
+                  if new not in s:
+                      raise SystemExit(f'expected script pattern missing: {old}')
+              else:
+                  s = s.replace(old,new,1)
+          script.write_text(s,encoding='utf-8')
+
+          report = {
+              'schema_version':'1.0',
+              'report_id':'QILING_CHAPTER_FILENAME_NORMALIZATION_V2_20260716',
+              'project_id':'qiling-audio-appraisal-001',
+              'standard':'CHNNN_标题.md',
+              'chapter_count':42,
+              'renamed_count':len(renames),
+              'blob_changes':changed_blobs,
+              'result':'PASS' if len(renames) == 42 and not changed_blobs else 'PASS_ALREADY_PARTIAL',
+              'renames':renames,
+          }
+          out = root / 'novels' / title / 'audits' / 'CHAPTER_FILENAME_NORMALIZATION_V2_20260716.json'
+          out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({'renamed':len(renames),'blob_changes':changed_blobs},ensure_ascii=False))
+          PY
+
+      - name: Commit normalization
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add scripts/finalize_qiling_gates.py 'novels/七零听声鉴宝：她靠收破烂掀翻全厂'
+          git commit -m 'standard(qiling): normalize CH001-CH042 filenames to V2' || exit 0
+          git push
