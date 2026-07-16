@@ -222,21 +222,18 @@ def run(args: argparse.Namespace) -> int:
             if child_status.get("status") in TERMINAL_CHILD_STATUSES:
                 direction_state.update(
                     {
-                        "status": "failed",
-                        "failed_at": now_iso(),
-                        "failure_reason": (
+                        "status": "manual_material_required",
+                        "manual_material_required_at": now_iso(),
+                        "manual_material_reason": (
                             "All five candidates failed, or no result matched required scope "
                             f"{direction['material_scope']}."
                         ),
                     }
                 )
-                parent_status["status"] = "failed"
-                parent_status["failed_direction_id"] = direction["direction_id"]
-                parent_status["updated_at"] = now_iso()
-                if args.execute:
-                    write_json(result_path, parent_status)
-                    changed.append(result_path)
-                break
+                # A failed direction is never allowed to satisfy another one,
+                # but it also must not idle later independent directions while
+                # waiting for a human-supplied complete text.
+                continue
 
             direction_state["status"] = "running"
             direction_state["child_status"] = child_status.get("status", "unknown")
@@ -260,10 +257,18 @@ def run(args: argparse.Namespace) -> int:
             changed.append(result_path)
         break
     else:
-        parent_status["status"] = "completed"
-        parent_status["completed_at"] = now_iso()
+        completed_count = sum(1 for item in parent_status["directions"] if item["status"] == "completed")
+        parent_status["completed_direction_count"] = completed_count
         parent_status["updated_at"] = now_iso()
-        parent_status["completed_direction_count"] = len(directions)
+        if completed_count == len(directions):
+            parent_status["status"] = "completed"
+            parent_status["completed_at"] = now_iso()
+        else:
+            parent_status["status"] = "manual_material_required"
+            parent_status["manual_direction_ids"] = [
+                item["direction_id"] for item in parent_status["directions"]
+                if item.get("status") == "manual_material_required"
+            ]
         if args.execute:
             write_json(result_path, parent_status)
             changed.append(result_path)
