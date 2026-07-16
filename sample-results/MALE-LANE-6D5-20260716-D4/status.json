@@ -1,24 +1,14 @@
 {
   "schema_version": "1.0",
   "request_id": "MALE-LANE-6D5-20260716-D4",
-  "status": "running",
-  "updated_at": "2026-07-17T00:24:39+08:00",
+  "status": "completed",
+  "updated_at": "2026-07-17T00:24:41+08:00",
   "effective_sample_count": 1,
+  "target_effective_sample_count": 1,
+  "attempted_count": 1,
+  "total_candidate_count": 5,
+  "max_attempts": 5,
   "packet_dir": "sample-results/MALE-LANE-6D5-20260716-D4/packets",
-  "progress": {
-    "stage": "packet_git_status",
-    "message": "Packet Git status: pushed.",
-    "current_index": 1,
-    "total_candidates": 5,
-    "effective_sample_count": 1,
-    "target_effective_sample_count": 1,
-    "max_attempts": 5,
-    "current_book": {
-      "title": "黎明之剑",
-      "author": "远瞳",
-      "channel": "起点男频奇幻文明建设"
-    }
-  },
   "books": [
     {
       "title": "黎明之剑",
@@ -57,7 +47,49 @@
         "chapter_concurrency": 1
       },
       "packet_uploaded_at": "2026-07-17T00:24:39+08:00"
+    },
+    {
+      "title": "第一序列",
+      "author": "会说话的肘子",
+      "channel": "起点男频末世进化",
+      "acquisition_status": "not_attempted",
+      "quality_status": "not_attempted",
+      "skip_reason": "target_effective_sample_count reached"
+    },
+    {
+      "title": "夜的命名术",
+      "author": "会说话的肘子",
+      "channel": "起点男频都市异能",
+      "acquisition_status": "not_attempted",
+      "quality_status": "not_attempted",
+      "skip_reason": "target_effective_sample_count reached"
+    },
+    {
+      "title": "术师手册",
+      "author": "听日",
+      "channel": "起点男频轻小说异世界",
+      "acquisition_status": "not_attempted",
+      "quality_status": "not_attempted",
+      "skip_reason": "target_effective_sample_count reached"
+    },
+    {
+      "title": "全民神祇时代：我的词条每日刷新",
+      "author": "些许风霜过去",
+      "channel": "番茄男频都市高武新书",
+      "acquisition_status": "not_attempted",
+      "quality_status": "not_attempted",
+      "skip_reason": "target_effective_sample_count reached"
     }
   ],
-  "dry_run": false
+  "dry_run": false,
+  "teardown_dir": "sample-results/MALE-LANE-6D5-20260716-D4/teardowns",
+  "full_text_audit_dir": "sample-results/MALE-LANE-6D5-20260716-D4/full-text-audits",
+  "server_codex_deep_teardown": {
+    "requested": true,
+    "status": "completed",
+    "scope": "full_authorized_text",
+    "teardown_paths": [
+      "sample-results/MALE-LANE-6D5-20260716-D4/teardowns/FULL_AUTHORIZED_TEXT_TEARDOWN.md"
+    ]
+  }
 }
