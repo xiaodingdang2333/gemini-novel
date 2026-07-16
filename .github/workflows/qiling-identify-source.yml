@@ -22,7 +22,7 @@ jobs:
           ref: main
           path: source-ai
           fetch-depth: 0
-      - name: Rank source candidates
+      - name: Inspect provenance and rank source candidates
         shell: bash
         run: |
           python - <<'PY'
@@ -30,17 +30,16 @@ jobs:
           from collections import Counter, defaultdict
           import re, json, math, subprocess, datetime
 
+          creation='06b56950d045731e2de3d7cf3f81e966fa89968e'
           target_root=Path('novels/七零听声鉴宝：她靠收破烂掀翻全厂/正文')
           source_root=Path('source-ai/txt/排行榜')
           target='\n'.join(p.read_text(encoding='utf-8',errors='ignore') for p in sorted(target_root.glob('第0??章_*.md'))[:10])
           target=re.sub(r'\s+','',target)
-          def grams(s,n=5):
-              return Counter(s[i:i+n] for i in range(max(0,len(s)-n+1)))
+          def grams(s,n=5): return Counter(s[i:i+n] for i in range(max(0,len(s)-n+1)))
           tg=grams(target); tnorm=math.sqrt(sum(v*v for v in tg.values())) or 1
           keywords=['重生','继母','老鳏夫','废品站','旧物','声音','怀表','父亲','黑账','工位','机械厂','查账','贪污','顶岗','证据','会计','厂区','卖给','抢回','死亡']
           tkw={k:target.count(k) for k in keywords}
-          grouped=defaultdict(list)
-          inventory=[]
+          grouped=defaultdict(list); inventory=[]
           if source_root.exists():
               for p in source_root.rglob('*'):
                   if not p.is_file() or p.suffix.lower() not in {'.txt','.md','.json'}: continue
@@ -51,30 +50,45 @@ jobs:
                   if len(txt)<100: continue
                   book=rel[1] if len(rel)>1 else 'UNKNOWN'
                   if book.startswith('action_'): book=book[len('action_'):]
-                  grouped[book].append((p,txt))
-                  inventory.append(str(p.relative_to(Path('source-ai'))))
+                  grouped[book].append((p,txt)); inventory.append(str(p.relative_to(Path('source-ai'))))
           rows=[]
           for book,items in grouped.items():
-              sample='\n'.join(t for _,t in items[:200])
-              compact=re.sub(r'\s+','',sample)[:1200000]
+              compact=re.sub(r'\s+','','\n'.join(t for _,t in items[:200]))[:1200000]
               cg=grams(compact); cnorm=math.sqrt(sum(v*v for v in cg.values())) or 1
-              cosine=sum(v*cg.get(k,0) for k,v in tg.items())/(tnorm*cnorm)
-              kw_hits={k:compact.count(k) for k in keywords}
-              overlap=sum(min(tkw[k],kw_hits[k]) for k in keywords)
               exact=[]
               for n in (16,20,24,30):
                   seen=set(target[i:i+n] for i in range(max(0,len(target)-n+1)))
                   hits=[g for g in seen if g in compact]
                   if hits: exact.append({'n':n,'count':len(hits),'samples':hits[:8]})
-              rows.append({'book':book,'file_count':len(items),'cosine_5gram':round(cosine,6),'keyword_overlap':overlap,'keyword_hits':kw_hits,'exact_long_matches':exact,'sample_paths':[str(p.relative_to(Path('source-ai'))) for p,_ in items[:8]]})
+              rows.append({'book':book,'file_count':len(items),'cosine_5gram':round(sum(v*cg.get(k,0) for k,v in tg.items())/(tnorm*cnorm),6),'keyword_overlap':sum(min(tkw[k],compact.count(k)) for k in keywords),'keyword_hits':{k:compact.count(k) for k in keywords},'exact_long_matches':exact,'sample_paths':[str(p.relative_to(Path('source-ai'))) for p,_ in items[:8]]})
           rows.sort(key=lambda x:(sum(y['count'] for y in x['exact_long_matches']),x['cosine_5gram'],x['keyword_overlap']),reverse=True)
-          creation='06b56950d045731e2de3d7cf3f81e966fa89968e'
+
           changed=subprocess.check_output(['git','-C','source-ai','show','--name-status','--format=',creation],text=True,errors='ignore').splitlines()
-          relevant=[x for x in changed if '排行榜' in x or '七零听声鉴宝' in x]
-          result={'schema_version':'1.1','audit_id':'QILING_SOURCE_IDENTIFICATION_20260716_R2','generated_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'creation_commit':creation,'creation_commit_relevant_paths':relevant,'ranking_asset_file_count':len(inventory),'candidate_count':len(rows),'top_candidates':rows[:50],'decision':'REVIEW_TOP_CANDIDATES_AND_CREATION_HISTORY'}
+          changed_novel_roots=[]
+          for line in changed:
+              parts=line.split('\t')
+              if len(parts)>=2 and parts[-1].startswith('txt/'):
+                  seg=parts[-1].split('/')
+                  if len(seg)>=2 and seg[1] not in {'排行榜'}:
+                      changed_novel_roots.append(seg[1])
+          changed_novel_roots=sorted(set(changed_novel_roots))
+
+          provenance_hits=[]
+          book_path='txt/七零听声鉴宝：她靠收破烂掀翻全厂'
+          try:
+              names=subprocess.check_output(['git','-C','source-ai','ls-tree','-r','--name-only',creation,book_path],text=True,errors='ignore').splitlines()
+          except Exception: names=[]
+          patterns=re.compile(r'来源|参考|仿写|母本|拆书|排行榜|七猫|source|selected|样本',re.I)
+          for name in names:
+              try: text=subprocess.check_output(['git','-C','source-ai','show',f'{creation}:{name}'],text=True,errors='ignore')
+              except Exception: continue
+              for i,line in enumerate(text.splitlines(),1):
+                  if patterns.search(line): provenance_hits.append({'path':name,'line':i,'text':line[:500]})
+
+          result={'schema_version':'1.2','audit_id':'QILING_SOURCE_IDENTIFICATION_20260716_R3','generated_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'creation_commit':creation,'creation_commit_changed_file_count':len(changed),'creation_commit_changed_paths':changed,'creation_commit_novel_roots':changed_novel_roots,'book_files_at_creation':names,'provenance_keyword_hits':provenance_hits,'ranking_asset_file_count':len(inventory),'candidate_count':len(rows),'top_candidates':rows[:50],'decision':'NO_CONFIDENT_TEXTUAL_SOURCE_IF_ALL_EXACT_MATCHES_EMPTY;USE_PROVENANCE_AND_STRUCTURAL_REWRITE'}
           out=Path('novels/七零听声鉴宝：她靠收破烂掀翻全厂/audits/SOURCE_IDENTIFICATION_CANDIDATES_20260716.json')
           out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-          print(json.dumps({'assets':len(inventory),'candidates':len(rows),'top':rows[:10]},ensure_ascii=False))
+          print(json.dumps({'changed_novel_roots':changed_novel_roots,'provenance_hits':provenance_hits[:20],'top':rows[:5]},ensure_ascii=False))
           PY
       - name: Commit report
         run: |
@@ -82,5 +96,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add 'novels/七零听声鉴宝：她靠收破烂掀翻全厂/audits/SOURCE_IDENTIFICATION_CANDIDATES_20260716.json'
-          git commit -m 'audit: expand 七零听声鉴宝 source candidate scan' || exit 0
+          git commit -m 'audit: inspect 七零听声鉴宝 creation provenance' || exit 0
           git push
