@@ -2,109 +2,69 @@
   "schema_version": "1.0",
   "request_id": "MALE-LANE-6D5-20260716-D2",
   "status": "running",
-  "updated_at": "2026-07-16T23:01:24+08:00",
+  "updated_at": "2026-07-16T23:02:02+08:00",
   "effective_sample_count": 0,
   "packet_dir": "sample-results/MALE-LANE-6D5-20260716-D2/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 1 candidate(s) in required order; target is 1 effective result(s).",
-    "current_index": 3,
+    "stage": "server_sample_worker_started",
+    "message": "Server worker has claimed this request and is attempting legal full_authorized_text acquisition.",
+    "current_index": null,
     "total_candidates": 5,
     "effective_sample_count": 0,
     "target_effective_sample_count": 1,
     "max_attempts": 5,
-    "current_book": {
-      "title": "大医凌然",
-      "author": "志鸟村",
-      "channel": "起点男频都市职业"
-    }
+    "current_book": null
   },
   "books": [
     {
       "title": "亏成首富从游戏开始",
       "author": "青衫取醉",
       "legal_access_status": "user_authorized_material",
+      "automation_allowed": true,
       "identity_confidence": "exact",
-      "provider": "sonovel_full_authorized_text",
       "material_scope": "full_authorized_text",
-      "acquisition_status": "failed",
-      "quality_status": "quality_rejected",
-      "failure_reason": "FULL_TEXT_QUALITY_AUDIT: duplicate chapter numbers: 12; chapter order disorder: 10",
-      "source_quality_audit": {
-        "schema_version": "1.0",
-        "audit_kind": "full_authorized_text_quality",
-        "title": "亏成首富从游戏开始",
-        "author": "青衫取醉",
-        "material_scope": "full_authorized_text",
-        "storage": "server_local_only",
-        "source_ref": {
-          "url": "https://www.biquge365.net/book/33464/",
-          "source_id": 10
-        },
-        "content_sha256": "f707ad2f652ebf4058de7f04506f68739066188df29dda77be4da023481bd73b",
-        "total_characters": 5438537,
-        "indexed_chapter_count": 1676,
-        "duplicate_chapter_number_count": 12,
-        "chapter_order_disorder_count": 10,
-        "passed": false,
-        "reasons": [
-          "duplicate chapter numbers: 12",
-          "chapter order disorder: 10"
-        ]
-      },
-      "performance": {
-        "elapsed_seconds": 84.44,
-        "selected_chapter_count": 1676,
-        "chapter_concurrency": 1
-      }
+      "acquisition_status": "pending",
+      "quality_status": "unchecked"
     },
     {
       "title": "学霸的黑科技系统",
       "author": "晨星LL",
       "legal_access_status": "user_authorized_material",
+      "automation_allowed": true,
       "identity_confidence": "exact",
-      "provider": "sonovel_full_authorized_text",
       "material_scope": "full_authorized_text",
-      "acquisition_status": "failed",
-      "quality_status": "quality_rejected",
-      "failure_reason": "FULL_TEXT_QUALITY_AUDIT: duplicate chapter numbers: 4; chapter order disorder: 2",
-      "source_quality_audit": {
-        "schema_version": "1.0",
-        "audit_kind": "full_authorized_text_quality",
-        "title": "学霸的黑科技系统",
-        "author": "晨星LL",
-        "material_scope": "full_authorized_text",
-        "storage": "server_local_only",
-        "source_ref": {
-          "url": "https://www.biquge365.net/book/41011/",
-          "source_id": 10
-        },
-        "content_sha256": "4a7e7ad6963c9d792065fe44410aedfb1ed432a8630a188d511ae1c33efac551",
-        "total_characters": 4540092,
-        "indexed_chapter_count": 1551,
-        "duplicate_chapter_number_count": 4,
-        "chapter_order_disorder_count": 2,
-        "passed": false,
-        "reasons": [
-          "duplicate chapter numbers: 4",
-          "chapter order disorder: 2"
-        ]
-      },
-      "performance": {
-        "elapsed_seconds": 84.85,
-        "selected_chapter_count": 1551,
-        "chapter_concurrency": 1
-      }
+      "acquisition_status": "pending",
+      "quality_status": "unchecked"
     },
     {
       "title": "大医凌然",
       "author": "志鸟村",
       "legal_access_status": "user_authorized_material",
+      "automation_allowed": true,
       "identity_confidence": "exact",
-      "provider": "sonovel_key_chapter_packet",
       "material_scope": "full_authorized_text",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "pending",
+      "quality_status": "unchecked"
+    },
+    {
+      "title": "手术直播间",
+      "author": "真熊初墨",
+      "legal_access_status": "user_authorized_material",
+      "automation_allowed": true,
+      "identity_confidence": "exact",
+      "material_scope": "full_authorized_text",
+      "acquisition_status": "pending",
+      "quality_status": "unchecked"
+    },
+    {
+      "title": "重生之我要冲浪",
+      "author": "睡觉会变白",
+      "legal_access_status": "user_authorized_material",
+      "automation_allowed": true,
+      "identity_confidence": "exact",
+      "material_scope": "full_authorized_text",
+      "acquisition_status": "pending",
+      "quality_status": "unchecked"
     }
   ],
   "dry_run": false
