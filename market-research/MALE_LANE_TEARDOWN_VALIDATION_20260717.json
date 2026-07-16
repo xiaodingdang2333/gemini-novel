@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "record_id": "MALE_LANE_TEARDOWN_VALIDATION_20260717",
+  "created_at": "2026-07-17T10:00:00+08:00",
+  "parent_task": "MALE-LANE-6D5-20260716",
+  "reported_parent_status": "completed",
+  "validation_result": "FAIL_TEARDOWN_ARTIFACTS_CONTAIN_ACCESS_FAILURE_MESSAGES",
+  "download_results": {
+    "D1": {"title":"实习教出金牌班，家长要换班主任","author":"碧水红潮","material_scope":"key_chapter_packet","download_status":"effective"},
+    "D2": {"title":"亏成首富从游戏开始","author":"青衫取醉","material_scope":"full_authorized_text","download_status":"effective","indexed_chapter_count":1676},
+    "D3": {"title":"人在洪荒，祖国向我求援","author":"深海下潜","material_scope":"full_authorized_text","download_status":"effective","indexed_chapter_count":64},
+    "D4": {"title":"黎明之剑","author":"远瞳","material_scope":"full_authorized_text","download_status":"effective","indexed_chapter_count":1594},
+    "D5": {"title":"第一次破译免费？反手破译系统！","author":"我不吃牛肉c","material_scope":"key_chapter_packet","download_status":"effective"},
+    "D6": {"title":"我在精神病院学斩神","author":"三九音域","material_scope":"full_authorized_text","download_status":"effective","indexed_chapter_count":2034}
+  },
+  "teardown_validation": {
+    "D1": "FAIL: teardown file says the packet could not be read because /home/admin was inaccessible.",
+    "D2": "FAIL: teardown file says full text, quality audit and chapter index could not be read because of Permission denied.",
+    "D3": "FAIL: teardown file says full text, quality audit and chapter index could not be read because of Permission denied.",
+    "D4": "FAIL: teardown file says /home/admin was inaccessible and no analysis was produced.",
+    "D5": "FAIL: teardown file says the packet did not exist in the Codex workspace.",
+    "D6": "FAIL: teardown file says full text and audit/index files were inaccessible because of Permission denied."
+  },
+  "effective_teardown_count": 0,
+  "required_teardown_count": 6,
+  "kb_merge_eligible_count": 0,
+  "root_cause": "The server worker treated existence of a teardown output file and Codex process completion as success without validating that the file contained substantive analysis. Codex ran in an isolated workspace that could not access server-local /home/admin materials.",
+  "required_fix": [
+    "Make source material readable inside the Codex execution workspace, for example by copying the selected packet/full text/audit/index into the Codex working directory before invocation.",
+    "For key_chapter_packet directions, provide actual selected chapter text to Codex; the Git packet currently contains structural metadata only.",
+    "Validate teardown content before marking completed: reject permission-denied, cannot-read, missing-file, request-to-paste, or very-short placeholder outputs.",
+    "Require minimum structured sections and non-placeholder content before setting server_codex_deep_teardown.status=completed.",
+    "After rerun, only advance to KB merge when all six valid teardown artifacts pass content validation."
+  ],
+  "correct_workflow_state": "DOWNLOAD_COMPLETE_TEARDOWN_BLOCKED",
+  "hard_lock": "NO_PROJECT_MARKET_SLICE_OR_IDEATION_UNTIL_SIX_TEARDOWNS_PASS"
+}
