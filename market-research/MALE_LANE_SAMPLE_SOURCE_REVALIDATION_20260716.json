@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "MALE_LANE_SAMPLE_SOURCE_REVALIDATION_20260716",
+  "created_at": "2026-07-16T21:14:24+08:00",
+  "execution_origin": "web_chatgpt",
+  "execution_owner": "web_chatgpt",
+  "parent_request_id": "MALE-LANE-SCAN-20260716-R1",
+  "result": "BLOCK_SEMANTIC_TEARDOWN_PENDING_SOURCE_REVALIDATION",
+  "reason": "R1 status labels two packets as official_download, but packet source metadata identifies third-party mirror URLs and identity_verification_required=true. Technical source-quality checks passed, but legal/source-identity provenance is not sufficient for semantic teardown or KB merge.",
+  "affected_packets": [
+    {
+      "book": "《实习教出金牌班，家长要换班主任》—作者：碧水红潮",
+      "packet_ref": "sample-results/MALE-LANE-SCAN-20260716-R1/packets/001_实习教出金牌班_家长要换班主任.json",
+      "allowed_current_use": "STRUCTURAL_METADATA_ONLY",
+      "blocked_use": [
+        "SEMANTIC_MARKET_SAMPLE_TEARDOWN",
+        "KB_BATCH_MERGE",
+        "WRITING_CONTEXT"
+      ]
+    },
+    {
+      "book": "《高考出分前一晚，兑换北大录取书》—作者：西瓜要涨价",
+      "packet_ref": "sample-results/MALE-LANE-SCAN-20260716-R1/packets/002_高考出分前一晚_兑换北大录取书.json",
+      "allowed_current_use": "STRUCTURAL_METADATA_ONLY",
+      "blocked_use": [
+        "SEMANTIC_MARKET_SAMPLE_TEARDOWN",
+        "KB_BATCH_MERGE",
+        "WRITING_CONTEXT"
+      ]
+    }
+  ],
+  "required_remediation": [
+    "Reacquire only from verified official public/free pages or user-authorized material",
+    "Verify exact title-author-platform identity",
+    "Record legal/access basis consistent with actual source",
+    "Run SAMPLE_DEDUP_CHECK and SOURCE_QUALITY_AUDIT again",
+    "Only then allow packet_deep_teardown"
+  ],
+  "hard_rule": "If official public acquisition is unavailable, mark manual_material_required; do not fall back to an unverified third-party mirror."
+}
