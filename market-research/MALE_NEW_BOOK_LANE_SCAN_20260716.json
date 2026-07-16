@@ -1,16 +1,25 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "1.3",
   "record_id": "MALE_NEW_BOOK_LANE_SCAN_20260716",
   "created_at": "2026-07-16",
-  "updated_at": "2026-07-16T21:32:00+08:00",
+  "updated_at": "2026-07-16T21:44:00+08:00",
   "execution_origin": "web_chatgpt",
   "execution_owner": "web_chatgpt",
   "workflow_version": "2.2-LTS",
   "stage": "NEW_BOOK_BOOTSTRAP_PHASE_1_SAMPLE_COVERAGE",
-  "status": "BLOCKED_SOURCE_PROVENANCE_AND_SAMPLE_COVERAGE",
+  "status": "USER_AUTHORIZED_PUBLIC_MIRROR_DEEP_TEARDOWN_QUEUED",
   "target_platform": "番茄小说",
   "channel": "男频",
-  "user_intent": "质量优先；先充分拆书再设计方案；用户不人工阅读拆书样本，只在正文生成后阅读本书正文并反馈",
+  "user_intent": "质量优先；先充分拆书再设计方案；用户不人工阅读拆书样本，只在正文生成后阅读本书正文并反馈；允许使用公开可访问的第三方来源，只要下载内容没有大面积错误。",
+  "sample_access_policy": {
+    "policy_ref": "market-research/MALE_LANE_USER_AUTHORIZED_SAMPLE_POLICY_20260716.json",
+    "policy_commit": "d87d5a686b7728f1579a6911e7c7029b207e0ecd",
+    "public_third_party_source_allowed": true,
+    "identity_match_required": true,
+    "large_scale_error_rejected": true,
+    "minor_noise_allowed": true,
+    "full_raw_text_not_merged_into_market_kb": true
+  },
   "candidate_lanes": [
     {
       "rank": 1,
@@ -63,41 +72,47 @@
       "result_status": "partially_completed",
       "attempted_count": 3,
       "technical_quality_effective_count": 2,
-      "semantic_kb_eligible_count": 0,
       "failed_count": 1,
-      "not_attempted_count": 9,
-      "source_issue": "Two Packet-ready results use third-party mirror sources and require identity verification."
+      "not_attempted_count": 9
     },
     {
       "request_ref": "sample-requests/pending/MALE-LANE-SCAN-20260716-R1V1.json",
       "result_ref": "sample-results/MALE-LANE-SCAN-20260716-R1V1/status.json",
       "result_status": "completed",
-      "reported_effective_count": 2,
-      "semantic_kb_eligible_count": 0,
-      "source_revalidation_result": "FAIL_SAME_MIRROR_PACKET_REUSED",
-      "detail": "The generated Packet blob and mirror provenance remain unchanged; official-only validation was not achieved."
+      "technical_quality_effective_count": 2,
+      "note": "Same mirror-backed packets were regenerated. They are now allowed for research only because the user explicitly authorized public third-party sources, subject to identity and large-error checks."
     },
     {
       "request_ref": "sample-requests/pending/MALE-LANE-SCAN-20260716-R2.json",
       "result_ref": "sample-results/MALE-LANE-SCAN-20260716-R2/status.json",
       "result_status": "partially_completed",
       "attempted_count": 8,
-      "reported_effective_count": 1,
-      "semantic_kb_eligible_count": 0,
+      "technical_quality_effective_count": 1,
       "failed_count": 7,
-      "not_attempted_count": 1,
-      "source_issue": "The only Packet-ready result is also mirror-backed and requires identity verification."
+      "not_attempted_count": 1
+    },
+    {
+      "request_ref": "sample-requests/pending/MALE-LANE-SCAN-20260716-DEEP-R1.json",
+      "request_commit": "51f3ff6fd053be5e021ff3177e38129b01869be5",
+      "purpose": "Deep teardown of three existing user-authorized packets after identity and large-error recheck",
+      "target_effective_samples": 3,
+      "status": "QUEUED"
+    },
+    {
+      "request_ref": "sample-requests/pending/MALE-LANE-SCAN-20260716-R3.json",
+      "request_commit": "e42b51d17182637950a76d310c73299835706bd0",
+      "purpose": "Acquire and deep-teardown additional quality-cleared samples using official or public third-party sources",
+      "target_effective_samples": 3,
+      "maximum_attempts": 9,
+      "status": "QUEUED"
     }
   ],
-  "source_revalidation_audit_ref": "market-research/MALE_LANE_SAMPLE_SOURCE_REVALIDATION_20260716.json",
-  "result_recheck_ref": "market-research/MALE_LANE_SAMPLE_RESULT_RECHECK_20260716.json",
-  "result_recheck_commit": "1a4fa077ac5b44d2c013df1535c67195f9ec85b0",
   "structural_metadata_pass_ref": "market-research/MALE_LANE_STRUCTURAL_METADATA_PASS_R1_20260716.json",
   "requested_candidate_count": 12,
   "minimum_effective_samples": 6,
   "current_technical_packet_count": 3,
+  "current_user_authorized_pending_deep_teardown_count": 3,
   "current_semantic_kb_eligible_new_sample_count": 0,
-  "current_official_source_pass_count": 0,
   "sample_gate_reason": "FUNCTIONAL_COVERAGE_NOT_FIXED_QUOTA",
   "human_review_policy": {
     "sample_reading_required": false,
@@ -110,9 +125,9 @@
     "NO_SAMPLE_WITHOUT_VERIFIED_TITLE_AND_AUTHOR",
     "NO_ACCESS_CONTROL_BYPASS",
     "NO_RAW_SAMPLE_TEXT_IN_WRITING_CONTEXT",
-    "NO_SEMANTIC_TEARDOWN_FROM_UNVERIFIED_MIRROR_SOURCE",
-    "NO_KB_MERGE_FROM_MIRROR_PACKET",
+    "PUBLIC_MIRROR_SAMPLE_REQUIRES_NO_LARGE_SCALE_ERRORS",
+    "NO_KB_MERGE_BEFORE_DEDUP_QUALITY_AND_DEEP_TEARDOWN_PASS",
     "NO_CH001_BEFORE_SOURCE_CONTAMINATION_BASELINE_AND_PLOT_NOVELTY_REVIEW"
   ],
-  "next_action": "CORRECT_SAMPLE_WORKER_PROVENANCE_CLASSIFICATION_OR_OBTAIN_OFFICIAL_OR_USER_AUTHORIZED_MATERIAL; THEN RUN_DEDUP_QUALITY_DEEP_TEARDOWN_STAGING_KB_MERGE_AND_COVERAGE_RECHECK. DO_NOT_REPEAT_THE_SAME_MIRROR_PATH_AS_OFFICIAL_REVALIDATION."
+  "next_action": "READ_DEEP_R1_AND_R3_RESULTS; ACCEPT_PUBLIC_THIRD_PARTY_PACKETS_WHEN_TITLE_AUTHOR_AND_LARGE_ERROR_CHECKS_PASS; RUN_DEDUP_QUALITY_DEEP_TEARDOWN_STAGING_KB_MERGE_AND_FUNCTIONAL_COVERAGE_RECHECK."
 }
