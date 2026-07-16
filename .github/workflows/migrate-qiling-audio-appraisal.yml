@@ -1,0 +1,207 @@
+name: migrate-qiling-audio-appraisal
+
+on:
+  push:
+    paths:
+      - '.github/workflows/migrate-qiling-audio-appraisal.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout target repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout fixed source commit
+        uses: actions/checkout@v4
+        with:
+          repository: xiaodingdang2333/ai
+          ref: 4afb14b62b553b39cdf457c021cfbe11c27dffd9
+          path: source-ai
+
+      - name: Import project and build v2.2-LTS migration gates
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil, hashlib, json, re, datetime
+
+          title = '七零听声鉴宝：她靠收破烂掀翻全厂'
+          project_id = 'qiling-audio-appraisal-001'
+          source_commit = '4afb14b62b553b39cdf457c021cfbe11c27dffd9'
+          src = Path('source-ai') / 'txt' / title
+          dst = Path('novels') / title
+          if not src.is_dir():
+              raise SystemExit(f'source project missing: {src}')
+
+          if dst.exists():
+              shutil.rmtree(dst)
+          shutil.copytree(src, dst)
+
+          for d in ['工程元数据','audits','检查点','handoff','提交事务','归档','发布资料','章节合同','章节事实账本']:
+              (dst / d).mkdir(parents=True, exist_ok=True)
+
+          files = []
+          chapter_numbers = []
+          for p in sorted(dst.rglob('*')):
+              if not p.is_file():
+                  continue
+              rel = p.relative_to(dst).as_posix()
+              data = p.read_bytes()
+              files.append({'path': rel, 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
+              m = re.search(r'第(\d{3})章', p.name)
+              if m and '/正文/' in ('/' + rel):
+                  chapter_numbers.append(int(m.group(1)))
+
+          max_ch = max(chapter_numbers) if chapter_numbers else 0
+          missing = [n for n in range(1, max_ch + 1) if n not in set(chapter_numbers)]
+          now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+          manifest = {
+              'schema_version':'1.0',
+              'manifest_id':'QILING_AUDIO_APPRAISAL_LEGACY_IMPORT_20260716',
+              'title':title,
+              'source_repository':'xiaodingdang2333/ai',
+              'source_commit':source_commit,
+              'source_path':f'txt/{title}',
+              'target_path':f'novels/{title}',
+              'imported_at':now,
+              'imported_file_count':len(files),
+              'detected_chapter_count':len(set(chapter_numbers)),
+              'detected_max_chapter':max_ch,
+              'missing_chapter_numbers':missing,
+              'files':files,
+          }
+          (dst/'工程元数据'/'LEGACY_IMPORT_MANIFEST.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+          project = {
+              'schema_version':'1.0','project_id':project_id,'title':title,
+              'project_path':f'novels/{title}',
+              'status':f'MIGRATED_LEGACY_CH001_CH{max_ch:03d}_REVALIDATION_REQUIRED',
+              'workflow_version':'2.2-LTS','effective_ruleset_id':'V2_2_LTS_EFFECTIVE_RULESET_20260715_V9',
+              'expected_author_name':'西大水怪','fanqie_account':'account-a','fanqie_book_id':'7652576394576137278',
+              'legacy_source_repository':'xiaodingdang2333/ai','legacy_source_commit':source_commit,
+              'legacy_detected_until':max_ch,'canonical_formal_until':0,'formal_until':0,
+              'publication_upload_status':'BLOCKED_PENDING_SOURCE_CONTAMINATION_CREATIVE_CRAFT_STRONG_QA_HOLISTIC_READY_AND_SERVER_REVALIDATION',
+              'next_action':f'REAUDIT_AND_REMEDIATE_CH001_CH{max_ch:03d}_BEFORE_FORMAL_PROMOTION',
+              'project_layout_ref':f'novels/{title}/工程元数据/PROJECT_LAYOUT.json',
+              'source_contamination_baseline_ref':f'novels/{title}/工程元数据/SOURCE_CONTAMINATION_BASELINE.json',
+              'source_contamination_registry_ref':f'novels/{title}/工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json',
+              'quality_gate_registry_ref':f'novels/{title}/工程元数据/QUALITY_GATE_REGISTRY.json',
+              'migration_manifest_ref':f'novels/{title}/工程元数据/LEGACY_IMPORT_MANIFEST.json'
+          }
+          (dst/'00_PROJECT.json').write_text(json.dumps(project,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+          layout = {
+              'schema_version':'1.0','layout_standard_id':'NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2',
+              'project_id':project_id,'title':title,'layout_status':'NORMALIZED_WITH_LEGACY_CONTENT_PRESERVED',
+              'required_directories':['正文','大纲','设定','追踪','工程元数据','audits','检查点','handoff','提交事务','归档','发布资料','章节合同','章节事实账本'],
+              'legacy_preservation_policy':'PRESERVE_SOURCE_FILES_BYTE_FOR_BYTE;NEW_GATE_FILES_ADDITIVE_ONLY',
+              'canonical_promotion_policy':'NO_IMPORTED_CHAPTER_IS_FORMAL_UNTIL EXACT_BLOB SOURCE_AUDIT + CREATIVE_CRAFT + STRONG_QA + HOLISTIC_READY + SERVER_REVALIDATION PASS'
+          }
+          (dst/'工程元数据'/'PROJECT_LAYOUT.json').write_text(json.dumps(layout,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+          baseline = {
+              'schema_version':'1.0','baseline_id':'QILING_AUDIO_APPRAISAL_SOURCE_BASELINE_20260716',
+              'project_id':project_id,'title':title,'status':'BLOCKED_PENDING_PUBLIC_COLLISION_SEARCH_AND_SOURCE_COMPARISON',
+              'activation_scope':f'EXISTING_PROJECT_CH001_CH{max_ch:03d}_REVISE_OR_UPLOAD',
+              'required_checks':['PUBLIC_TITLE_AND_CORE_PREMISE_COLLISION_SEARCH','ACTUAL_BREAKDOWN_SOURCE_COMPARISON','HIGH_RISK_COLLISION_BOOK_COMPARISON','PROPER_NOUN_REUSE_CHECK','LOAD_BEARING_RELATIONSHIP_REUSE_CHECK','OPENING_EVENT_CHAIN_REUSE_CHECK','SPECIFIC_MECHANISM_COMBINATION_REUSE_CHECK','EXACT_CURRENT_BLOB_BINDING'],
+              'hard_block_rules':['NO_REUSE_OF_DISTINCTIVE_PROPER_NOUNS','NO_REUSE_OF_LOAD_BEARING_RELATIONSHIPS','NO_REUSE_OF_OPENING_EVENT_CHAIN','NO_REUSE_OF_SPECIFIC_MECHANISM_COMBINATION'],
+              'known_core_elements':['1970s factory setting','object-sound appraisal ability','scrap collection and factory-account investigation','marriage/family pressure opening'],
+              'audit_result':'NOT_YET_PASS','publication_allowed':False
+          }
+          (dst/'工程元数据'/'SOURCE_CONTAMINATION_BASELINE.json').write_text(json.dumps(baseline,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+          source_registry = {
+              'schema_version':'1.0','registry_id':'QILING_AUDIO_APPRAISAL_SOURCE_AUDIT_REGISTRY_20260716',
+              'project_id':project_id,'canonical_formal_until':0,'latest_audited_until':0,
+              'status':'BLOCKED_NO_VALID_EXACT_BLOB_AUDIT','audits':[],
+              'required_next_audit':f'FULL_EXACT_BLOB_SOURCE_CONTAMINATION_CH001_CH{max_ch:03d}'
+          }
+          (dst/'工程元数据'/'SOURCE_CONTAMINATION_AUDIT_REGISTRY.json').write_text(json.dumps(source_registry,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+          quality = {
+              'schema_version':'1.0','registry_id':'QILING_AUDIO_APPRAISAL_QUALITY_GATE_REGISTRY_20260716',
+              'project_id':project_id,'formal_until':0,'status':'BLOCKED_LEGACY_REVALIDATION_REQUIRED',
+              'gates':{'source_contamination':'BLOCKED','creative_craft':'PENDING','chapter_strong_qa':'PENDING','p0_numeric_manifest':'PENDING','local_window_audit':'PENDING','holistic_ready':'PENDING','server_revalidation':'PENDING','draft_upload_authorization':'DENIED'},
+              'binding_rule':'ALL_RECEIPTS_MUST_BIND_TO_CURRENT_EXACT正文_BLOB_SHA_SET'
+          }
+          (dst/'工程元数据'/'QUALITY_GATE_REGISTRY.json').write_text(json.dumps(quality,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+          audit = {
+              'schema_version':'1.0','audit_id':'LEGACY_MIGRATION_PREFLIGHT_QILING_AUDIO_APPRAISAL_20260716',
+              'project_id':project_id,'range':{'from':1,'to':max_ch},'result':'BLOCKED_REMEDIATION_REQUIRED',
+              'findings':[
+                  {'severity':'HARD_BLOCK','code':'MISSING_CURRENT_SOURCE_CONTAMINATION_AUDIT','action':'complete public collision search and exact-blob source comparison'},
+                  {'severity':'HARD_BLOCK','code':'MISSING_CREATIVE_CRAFT_REAUDIT','action':'sequentially review architecture, character, relationship, prose, emotion and continuity'},
+                  {'severity':'HARD_BLOCK','code':'MISSING_STRONG_QA_AND_P0','action':'run chapter-level strong QA and numeric manifests against current blobs'},
+                  {'severity':'HARD_BLOCK','code':'MISSING_HOLISTIC_READY_AND_SERVER_REVALIDATION','action':'do not promote or upload imported chapters'},
+                  {'severity':'HIGH','code':'TITLE_AND_CORE_MECHANISM_COLLISION_NOT_PUBLICLY_VERIFIED','action':'verify title, 听声鉴宝, 收破烂, 七零工厂 combination before publication'}
+              ],
+              'automatic_text_changes_applied':False,
+              'reason_no_blind_rewrite':'Migration must preserve evidence; prose changes require source-by-source findings and new exact-blob receipts.',
+              'publication_allowed':False
+          }
+          (dst/'audits'/f'LEGACY_MIGRATION_PREFLIGHT_CH001_CH{max_ch:03d}_20260716.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+          router = f'''# 《{title}》作品总控\n\n- 项目 ID：`{project_id}`\n- 当前状态：`MIGRATED_LEGACY_CH001_CH{max_ch:03d}_REVALIDATION_REQUIRED`\n- 旧正文仅作为迁移候选稿保存，正式章数为 0。\n- 上传状态：阻断。\n- 下一步：对 CH001—CH{max_ch:03d} 依次完成来源污染审计、创作工艺复核、Strong QA、P0、局部窗口审计、整体 READY 和服务器 exact-blob 复核；不合格章节必须改写并重新绑定 SHA。\n- 权威流程：`workflow/v2.2-LTS`。\n'''
+          (dst/'00_作品总控.md').write_text(router,encoding='utf-8')
+
+          checkpoint = {
+              'schema_version':'1.0','checkpoint_id':'QILING_AUDIO_APPRAISAL_MIGRATION_COMPLETE_20260716',
+              'project_id':project_id,'status':project['status'],'source_commit':source_commit,
+              'imported_file_count':len(files),'legacy_detected_until':max_ch,'canonical_formal_until':0,
+              'next_action':project['next_action'],'upload_blocked':True
+          }
+          (dst/'检查点'/'MIGRATION_COMPLETE_REVALIDATION_REQUIRED_20260716.json').write_text(json.dumps(checkpoint,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+          current_path = Path('CURRENT.json')
+          current = json.loads(current_path.read_text(encoding='utf-8'))
+          current.setdefault('novels', {})[project_id] = {
+              'title':title,'project_path':f'novels/{title}','status':project['status'],
+              'expected_author_name':'西大水怪','fanqie_account':'account-a','fanqie_book_id':'7652576394576137278',
+              'legacy_detected_until':max_ch,'canonical_formal_until':0,'formal_until':0,
+              'next_action':project['next_action'],'publication_upload_status':project['publication_upload_status'],
+              'source_contamination_status':'BLOCKED_PENDING_PUBLIC_COLLISION_SEARCH_AND_EXACT_BLOB_AUDIT',
+              'project_layout_ref':project['project_layout_ref'],'layout_standard_id':'NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2',
+              'quality_gate_registry_ref':project['quality_gate_registry_ref'],'migration_manifest_ref':project['migration_manifest_ref']
+          }
+          current_path.write_text(json.dumps(current,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+          registry_path = Path('workflow/PROJECT_REGISTRY.json')
+          registry = json.loads(registry_path.read_text(encoding='utf-8'))
+          projects = registry.setdefault('projects', [])
+          projects = [p for p in projects if p.get('project_id') != project_id]
+          projects.append({
+              'project_id':project_id,'title':title,'project_path':f'novels/{title}',
+              'workflow_router_ref':f'novels/{title}/00_作品总控.md','status':project['status'],
+              'active_branch_or_ref':'main','canonical_formal_until':0,'formal_until':0,
+              'layout_standard_id':'NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2','project_layout_ref':project['project_layout_ref'],
+              'layout_status':'NORMALIZED_WITH_LEGACY_CONTENT_PRESERVED','expected_author_name':'西大水怪',
+              'fanqie_account':'account-a','fanqie_book_id':'7652576394576137278',
+              'publication_upload_status':project['publication_upload_status'],'next_action':project['next_action']
+          })
+          registry['projects'] = projects
+          registry_path.write_text(json.dumps(registry,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+          print(json.dumps({'imported_files':len(files),'max_chapter':max_ch,'missing':missing},ensure_ascii=False))
+          PY
+
+      - name: Commit migration result
+        shell: bash
+        run: |
+          rm -rf source-ai
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add CURRENT.json workflow/PROJECT_REGISTRY.json 'novels/七零听声鉴宝：她靠收破烂掀翻全厂'
+          if git diff --cached --quiet; then
+            echo 'No migration changes to commit.'
+            exit 0
+          fi
+          git commit -m 'migrate 七零听声鉴宝 and add v2.2-LTS revalidation gates'
+          git push
