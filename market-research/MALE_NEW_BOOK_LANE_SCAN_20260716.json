@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "record_id": "MALE_NEW_BOOK_LANE_SCAN_20260716",
+  "created_at": "2026-07-16",
+  "execution_origin": "web_chatgpt",
+  "execution_owner": "web_chatgpt",
+  "workflow_version": "2.2-LTS",
+  "stage": "NEW_BOOK_BOOTSTRAP_PHASE_1_SAMPLE_COVERAGE",
+  "status": "SAMPLE_REQUEST_QUEUED",
+  "target_platform": "番茄小说",
+  "channel": "男频",
+  "user_intent": "质量优先；先充分拆书再设计方案；用户不人工阅读拆书样本，只在正文生成后阅读本书正文并反馈",
+  "candidate_lanes": [
+    {
+      "rank": 1,
+      "lane": "都市职业与产业成长脑洞",
+      "role": "PRIMARY_COMMERCIAL_LANE",
+      "coverage_before_request": "MEDIUM_HIGH",
+      "gaps": [
+        "2026番茄新书首屏与前三章启动",
+        "职业群像与团队共同成长",
+        "专业成果公开展示与长期事业线"
+      ]
+    },
+    {
+      "rank": 2,
+      "lane": "非人主角与文明演化",
+      "role": "PRIMARY_NOVELTY_CHALLENGE_LANE",
+      "coverage_before_request": "LOW",
+      "gaps": [
+        "非人视角持续可读性",
+        "形态成长与传说积累",
+        "族群文明或双世界目标扩展"
+      ]
+    },
+    {
+      "rank": 3,
+      "lane": "都市高武与异常组织",
+      "role": "UPPER_BOUND_REFERENCE_LANE",
+      "coverage_before_request": "MEDIUM_HIGH",
+      "gaps": [
+        "2026番茄新书快速包装",
+        "异常身份与家庭关系",
+        "组织群像与成员职责区分"
+      ]
+    }
+  ],
+  "existing_reuse_set": [
+    "《归国留洋水货？叫我芯片之父！》—作者：这肉有毒",
+    "《每天六千万，只能在县城花？》—作者：凤失凰",
+    "《什么叫高考满分，但人失踪了？》—作者：核动力打窝仙人",
+    "《吞噬星空》—作者：我吃西红柿",
+    "《从红月开始》—作者：黑山老鬼",
+    "《天人图谱》—作者：误道者",
+    "《诡秘之主》—作者：爱潜水的乌贼"
+  ],
+  "existing_reuse_gate": "REQUIRE_SOURCE_CONTAMINATION_REAUDIT_BEFORE_PROJECT_USE",
+  "sample_request_ref": "sample-requests/pending/MALE-LANE-SCAN-20260716-R1.json",
+  "sample_request_commit": "e8f133b0e58ff04c435a56a0fa45a9ea7a2aadb8",
+  "requested_candidate_count": 12,
+  "minimum_effective_samples": 6,
+  "sample_gate_reason": "FUNCTIONAL_COVERAGE_NOT_FIXED_QUOTA",
+  "human_review_policy": {
+    "sample_reading_required": false,
+    "candidate_concept_review_required": true,
+    "own_prose_trial_review_required": true,
+    "first_prose_review_point": "CH001_CH003_AFTER_QA_AND_SOURCE_REVIEW"
+  },
+  "hard_locks": [
+    "NO_TITLE_OR_WORLDBUILDING_BEFORE_SAMPLE_GATE_AND_PROJECT_MARKET_SLICE",
+    "NO_SAMPLE_WITHOUT_VERIFIED_TITLE_AND_AUTHOR",
+    "NO_ACCESS_CONTROL_BYPASS",
+    "NO_RAW_SAMPLE_TEXT_IN_WRITING_CONTEXT",
+    "NO_CH001_BEFORE_SOURCE_CONTAMINATION_BASELINE_AND_PLOT_NOVELTY_REVIEW"
+  ],
+  "next_action": "WAIT_FOR_SAMPLE_RESULT_THEN_RUN_SAMPLE_DEDUP_CHECK_SOURCE_QUALITY_AUDIT_MARKET_SAMPLE_TEARDOWN_STAGING_KB_BATCH_MERGE_AND_SAMPLE_COVERAGE_RECHECK"
+}
