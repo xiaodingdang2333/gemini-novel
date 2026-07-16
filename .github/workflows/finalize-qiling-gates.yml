@@ -15,6 +15,9 @@ concurrency:
   group: finalize-qiling-gates
   cancel-in-progress: false
 
+env:
+  FINAL_GATE_REVISION: '3'
+
 jobs:
   final-gates:
     runs-on: ubuntu-latest
