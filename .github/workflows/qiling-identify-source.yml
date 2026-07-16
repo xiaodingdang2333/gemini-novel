@@ -1,0 +1,86 @@
+name: qiling-identify-source
+
+on:
+  push:
+    paths:
+      - '.github/workflows/qiling-identify-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  identify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: xiaodingdang2333/ai
+          ref: 06b56950d045731e2de3d7cf3f81e966fa89968e
+          path: source-ai
+          fetch-depth: 0
+      - name: Rank source candidates
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from collections import Counter, defaultdict
+          import re, json, math, subprocess, datetime
+
+          target_root=Path('novels/七零听声鉴宝：她靠收破烂掀翻全厂/正文')
+          source_root=Path('source-ai/txt/排行榜')
+          target='\n'.join(p.read_text(encoding='utf-8',errors='ignore') for p in sorted(target_root.glob('第0??章_*.md'))[:10])
+          target=re.sub(r'\s+','',target)
+          stop=set('的一是在不了有和人这中大为上个国我以要他时来用们生到作地于出就分对成会可主发年动同工也能下过子说产种面而方后多定行学法所民得经十三之进着等部度家电力里如水化高自二理起小物现实加量都两体制机当使点从业本去把性好应开它合还因由其些然前外天政四日那社义事平形相全表间样与关各重新线内数正心反你明看原又么利比或但质气第向道命此变条只没结解问意建月公无系军很情者最立代想已通并提直题党程展五果料象员革位入常文总次品式活设及管特件长求老头基资边流路级少图山统接知较将组见计别她手角期根论运农指几九区强放决西被干做必战先回则任取据处理世车厂口听旧声账'.replace(' ',''))
+          def grams(s,n=5):
+              return Counter(s[i:i+n] for i in range(max(0,len(s)-n+1)) if not any(ch in stop for ch in s[i:i+n]))
+          tg=grams(target)
+          tnorm=math.sqrt(sum(v*v for v in tg.values())) or 1
+          keywords=['重生','继母','老鳏夫','废品站','旧物','声音','怀表','父亲','黑账','工位','机械厂','查账','贪污','顶岗','证据','会计','厂区']
+          tkw={k:target.count(k) for k in keywords}
+          grouped=defaultdict(list)
+          for p in source_root.rglob('*'):
+              if p.is_file() and p.suffix.lower() in {'.txt','.md','.json'}:
+                  rel=p.relative_to(source_root).parts
+                  if '拆书分析' not in rel: continue
+                  try: txt=p.read_text(encoding='utf-8',errors='ignore')
+                  except: continue
+                  if len(txt)<200: continue
+                  idx=rel.index('拆书分析')
+                  book=rel[idx+1] if len(rel)>idx+1 else 'UNKNOWN'
+                  grouped[book].append((p,txt))
+          rows=[]
+          for book,items in grouped.items():
+              sample='\n'.join(t for _,t in items[:80])
+              compact=re.sub(r'\s+','',sample)[:500000]
+              cg=grams(compact)
+              cnorm=math.sqrt(sum(v*v for v in cg.values())) or 1
+              dot=sum(v*cg.get(k,0) for k,v in tg.items())
+              cosine=dot/(tnorm*cnorm)
+              kw_hits={k:compact.count(k) for k in keywords}
+              overlap=sum(min(tkw[k],kw_hits[k]) for k in keywords)
+              exact_long=[]
+              for n in (18,24,30):
+                  seen=set(target[i:i+n] for i in range(max(0,len(target)-n+1)))
+                  hits=[g for g in seen if g and g in compact]
+                  if hits: exact_long.append({'n':n,'count':len(hits),'samples':hits[:5]})
+              rows.append({'book':book,'file_count':len(items),'cosine_5gram':round(cosine,6),'keyword_overlap':overlap,'keyword_hits':kw_hits,'exact_long_matches':exact_long,'sample_paths':[str(p.relative_to(Path('source-ai'))) for p,_ in items[:5]]})
+          rows.sort(key=lambda x:(bool(x['exact_long_matches']),x['cosine_5gram'],x['keyword_overlap']),reverse=True)
+          changed=subprocess.check_output(['git','-C','source-ai','show','--name-status','--format=','06b56950d045731e2de3d7cf3f81e966fa89968e'],text=True,errors='ignore').splitlines()
+          relevant=[x for x in changed if '排行榜' in x or '七零听声鉴宝' in x]
+          result={'schema_version':'1.0','audit_id':'QILING_SOURCE_IDENTIFICATION_20260716','generated_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'creation_commit':'06b56950d045731e2de3d7cf3f81e966fa89968e','creation_commit_relevant_paths':relevant,'candidate_count':len(rows),'top_candidates':rows[:30],'decision':'MANUAL_REVIEW_TOP_CANDIDATES_REQUIRED'}
+          out=Path('novels/七零听声鉴宝：她靠收破烂掀翻全厂/audits/SOURCE_IDENTIFICATION_CANDIDATES_20260716.json')
+          out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps(rows[:10],ensure_ascii=False))
+          PY
+      - name: Commit report
+        run: |
+          rm -rf source-ai
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 'novels/七零听声鉴宝：她靠收破烂掀翻全厂/audits/SOURCE_IDENTIFICATION_CANDIDATES_20260716.json'
+          git commit -m 'audit: rank suspected 七猫 source candidates for 七零听声鉴宝'
+          git push
