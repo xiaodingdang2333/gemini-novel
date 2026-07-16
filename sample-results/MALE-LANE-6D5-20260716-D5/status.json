@@ -2,15 +2,15 @@
   "schema_version": "1.0",
   "request_id": "MALE-LANE-6D5-20260716-D5",
   "status": "running",
-  "updated_at": "2026-07-17T00:27:04+08:00",
-  "effective_sample_count": 0,
+  "updated_at": "2026-07-17T00:27:35+08:00",
+  "effective_sample_count": 1,
   "packet_dir": "sample-results/MALE-LANE-6D5-20260716-D5/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 1 candidate(s) in required order; target is 1 effective result(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 4/5.",
     "current_index": 4,
     "total_candidates": 5,
-    "effective_sample_count": 0,
+    "effective_sample_count": 1,
     "target_effective_sample_count": 1,
     "max_attempts": 5,
     "current_book": {
@@ -69,8 +69,28 @@
       "identity_confidence": "exact",
       "provider": "sonovel_key_chapter_packet",
       "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "packet_ready",
+      "quality_status": "effective",
+      "packet_path": "sample-results/MALE-LANE-6D5-20260716-D5/packets/004_第一次破译免费_反手破译系统.json",
+      "packet_kind": "web_readable_structural_metadata",
+      "packet_generated_at": "2026-07-17T00:27:35+08:00",
+      "packet_git_push_status": "pending",
+      "web_analysis_ready": false,
+      "source_quality_audit": {
+        "passed": true,
+        "kind": "local_study_packet",
+        "selected_chapter_count": 10,
+        "selected_characters": 11835,
+        "non_story_notice_count": 0,
+        "tiny_fragment_count": 0,
+        "duplicate_chapter_number_count": 0,
+        "reasons": []
+      },
+      "performance": {
+        "elapsed_seconds": 28.2,
+        "selected_chapter_count": 10,
+        "chapter_concurrency": 4
+      }
     }
   ],
   "dry_run": false
