@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "request_id": "MALE-LANE-SCAN-20260716-R2",
   "status": "running",
-  "updated_at": "2026-07-16T21:22:49+08:00",
+  "updated_at": "2026-07-16T21:23:12+08:00",
   "effective_sample_count": 1,
   "packet_dir": "sample-results/MALE-LANE-SCAN-20260716-R2/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 2 candidate(s) concurrently; target is 4 effective packet(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 5/8.",
     "current_index": 5,
     "total_candidates": 8,
     "effective_sample_count": 1,
@@ -100,18 +100,12 @@
       "identity_confidence": "exact",
       "provider": "sonovel_key_chapter_packet",
       "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
-    },
-    {
-      "title": "一日破五境，人间太岁神！",
-      "author": "院有枇杷树",
-      "legal_access_status": "official_download",
-      "identity_confidence": "exact",
-      "provider": "sonovel_key_chapter_packet",
-      "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "failed",
+      "quality_status": "failed",
+      "failure_reason": "sonovel-client: No exact source result for: 我一写网文的，你让我混娱乐圈？",
+      "performance": {
+        "elapsed_seconds": 20.12
+      }
     }
   ],
   "dry_run": false
