@@ -2,17 +2,53 @@
   "schema_version": "1.0",
   "task_id": "MALE-LANE-6D5-20260716",
   "status": "running",
-  "updated_at": "2026-07-16T21:57:00+08:00",
+  "updated_at": "2026-07-16T22:11:57+08:00",
   "current_direction_index": 0,
   "required_direction_count": 6,
   "completed_direction_count": 0,
   "directions": [
-    {"direction_id":"D1","name":"番茄新书首屏与前三章启动","required_material_scope":"key_chapter_packet","status":"queued","child_request_id":"MALE-LANE-6D5-20260716-D1"},
-    {"direction_id":"D2","name":"职业群像与产业长期成长","required_material_scope":"full_authorized_text","status":"waiting","child_request_id":"MALE-LANE-6D5-20260716-D2"},
-    {"direction_id":"D3","name":"非人或异类身份的持续可读性","required_material_scope":"full_authorized_text","status":"waiting","child_request_id":"MALE-LANE-6D5-20260716-D3"},
-    {"direction_id":"D4","name":"族群文明与双世界长期演化","required_material_scope":"full_authorized_text","status":"waiting","child_request_id":"MALE-LANE-6D5-20260716-D4"},
-    {"direction_id":"D5","name":"都市高武与异常身份的开篇包装","required_material_scope":"key_chapter_packet","status":"waiting","child_request_id":"MALE-LANE-6D5-20260716-D5"},
-    {"direction_id":"D6","name":"异常组织群像与成员职责演化","required_material_scope":"full_authorized_text","status":"waiting","child_request_id":"MALE-LANE-6D5-20260716-D6"}
+    {
+      "direction_id": "D1",
+      "name": "番茄新书首屏与前三章启动",
+      "required_material_scope": "key_chapter_packet",
+      "status": "queued",
+      "child_request_id": "MALE-LANE-6D5-20260716-D1"
+    },
+    {
+      "direction_id": "D2",
+      "name": "职业群像与产业长期成长",
+      "required_material_scope": "full_authorized_text",
+      "status": "waiting",
+      "child_request_id": "MALE-LANE-6D5-20260716-D2"
+    },
+    {
+      "direction_id": "D3",
+      "name": "非人或异类身份的持续可读性",
+      "required_material_scope": "full_authorized_text",
+      "status": "waiting",
+      "child_request_id": "MALE-LANE-6D5-20260716-D3"
+    },
+    {
+      "direction_id": "D4",
+      "name": "族群文明与双世界长期演化",
+      "required_material_scope": "full_authorized_text",
+      "status": "waiting",
+      "child_request_id": "MALE-LANE-6D5-20260716-D4"
+    },
+    {
+      "direction_id": "D5",
+      "name": "都市高武与异常身份的开篇包装",
+      "required_material_scope": "key_chapter_packet",
+      "status": "waiting",
+      "child_request_id": "MALE-LANE-6D5-20260716-D5"
+    },
+    {
+      "direction_id": "D6",
+      "name": "异常组织群像与成员职责演化",
+      "required_material_scope": "full_authorized_text",
+      "status": "waiting",
+      "child_request_id": "MALE-LANE-6D5-20260716-D6"
+    }
   ],
   "success_rule": "Only completed when D1-D6 each have one uploaded effective result at the exact required material scope.",
   "failure_rule": "If any direction exhausts all five candidates without a valid result, mark the parent task failed and do not skip to claim overall success."
