@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.2",
+  "request_id": "MALE-LANE-SCAN-20260716-R1V1",
+  "status": "pending",
+  "created_at": "2026-07-16T21:14:24+08:00",
+  "requested_by": "web_chatgpt",
+  "requesting_book_branch": "main",
+  "target_platform": "番茄小说",
+  "genre": "男频都市职业与产业成长脑洞",
+  "research_purpose": "对R1中来源记录不一致的两本样本执行官方来源重新获取与身份复核。只允许番茄官方公开免费页面或用户明确授权材料；不得使用第三方镜像作为official_download。通过来源一致性、SAMPLE_DEDUP_CHECK和SOURCE_QUALITY_AUDIT后，才可进入后续语义拆解。",
+  "priority": "urgent",
+  "min_effective_samples": 2,
+  "max_attempts": 2,
+  "fallback_round": 1,
+  "parent_request_id": "MALE-LANE-SCAN-20260716-R1",
+  "analysis_engine": "web_chatgpt",
+  "allow_codex": false,
+  "codex_scope": "none",
+  "material_scope": "key_chapter_packet",
+  "acquisition_provider": "auto",
+  "packet_front_chapters": 6,
+  "packet_middle_chapters": 2,
+  "packet_tail_chapters": 2,
+  "packet_chapter_concurrency": 4,
+  "legal_access_basis": "official_download",
+  "automation_allowed": true,
+  "books": [
+    {
+      "title": "实习教出金牌班，家长要换班主任",
+      "author": "碧水红潮",
+      "channel": "番茄男频都市脑洞新书",
+      "identity_confidence": "exact",
+      "legal_access_basis": "official_download",
+      "automation_allowed": true,
+      "source_url": "https://fanqienovel.com/page/7649016386907278361",
+      "source_hint": "番茄官方公开作品页；仅获取官方公开免费内容",
+      "notes": "R1 Packet来源为第三方镜像，禁止复用其正文语义。若官方页面无法合法自动获取，标记manual_material_required，不得降级到镜像。"
+    },
+    {
+      "title": "高考出分前一晚，兑换北大录取书",
+      "author": "西瓜要涨价",
+      "channel": "番茄男频都市脑洞新书",
+      "identity_confidence": "exact",
+      "legal_access_basis": "official_download",
+      "automation_allowed": true,
+      "source_url": "https://fanqienovel.com/page/7650159645603941438",
+      "source_hint": "番茄官方公开作品页；仅获取官方公开免费内容",
+      "notes": "R1 Packet来源为第三方镜像，禁止复用其正文语义。若官方页面无法合法自动获取，标记manual_material_required，不得降级到镜像。"
+    }
+  ]
+}
