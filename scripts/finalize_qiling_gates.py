@@ -59,10 +59,10 @@ def safe_name(s: str) -> str:
 # 1) Resolve exactly one current chapter per number, then normalize filename to current H1.
 chapter_map: dict[int, Path] = {}
 for p in sorted(BODY.glob("*.md")):
-    m = re.search(r"第(\d{3})章", p.name)
+    m = re.match(r"(?:第(\d{3})章|CH(\d{3})_)", p.name)
     if not m:
         continue
-    n = int(m.group(1))
+    n = int(m.group(1) or m.group(2))
     if n in chapter_map:
         raise SystemExit(f"duplicate chapter number {n}: {chapter_map[n]} / {p}")
     chapter_map[n] = p
@@ -76,7 +76,7 @@ for n in range(1, 43):
     p = chapter_map[n]
     text = p.read_text(encoding="utf-8")
     h1_title = title_from_h1(text, n)
-    target = BODY / f"第{n:03d}章_{safe_name(h1_title)}.md"
+    target = BODY / f"CH{n:03d}_{safe_name(h1_title)}.md"
     if target != p:
         if target.exists():
             raise SystemExit(f"normalization collision: {target}")
