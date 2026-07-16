@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "request_id": "MALE-LANE-6D5-20260716-D3",
   "status": "running",
-  "updated_at": "2026-07-16T23:04:28+08:00",
+  "updated_at": "2026-07-16T23:04:43+08:00",
   "effective_sample_count": 0,
   "packet_dir": "sample-results/MALE-LANE-6D5-20260716-D3/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 1 candidate(s) in required order; target is 1 effective result(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 1/5.",
     "current_index": 1,
     "total_candidates": 5,
     "effective_sample_count": 0,
@@ -25,10 +25,14 @@
       "author": "早醒的天蝎",
       "legal_access_status": "user_authorized_material",
       "identity_confidence": "exact",
-      "provider": "sonovel_key_chapter_packet",
+      "provider": "sonovel_full_authorized_text",
       "material_scope": "full_authorized_text",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "failed",
+      "quality_status": "failed",
+      "failure_reason": "sonovel-client: No downloadable result for: 从成为一只白鹿开始的传说 / 早醒的天蝎",
+      "performance": {
+        "elapsed_seconds": 11.81
+      }
     }
   ],
   "dry_run": false
