@@ -2,15 +2,15 @@
   "schema_version": "1.0",
   "request_id": "MALE-LANE-SCAN-20260716-R1V1",
   "status": "running",
-  "updated_at": "2026-07-16T21:21:16+08:00",
-  "effective_sample_count": 0,
+  "updated_at": "2026-07-16T21:21:42+08:00",
+  "effective_sample_count": 1,
   "packet_dir": "sample-results/MALE-LANE-SCAN-20260716-R1V1/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 2 candidate(s) concurrently; target is 2 effective packet(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 1/2.",
     "current_index": 1,
     "total_candidates": 2,
-    "effective_sample_count": 0,
+    "effective_sample_count": 1,
     "target_effective_sample_count": 2,
     "max_attempts": 2,
     "current_book": {
@@ -27,18 +27,28 @@
       "identity_confidence": "exact",
       "provider": "sonovel_key_chapter_packet",
       "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
-    },
-    {
-      "title": "高考出分前一晚，兑换北大录取书",
-      "author": "西瓜要涨价",
-      "legal_access_status": "official_download",
-      "identity_confidence": "exact",
-      "provider": "sonovel_key_chapter_packet",
-      "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "packet_ready",
+      "quality_status": "effective",
+      "packet_path": "sample-results/MALE-LANE-SCAN-20260716-R1V1/packets/001_实习教出金牌班_家长要换班主任.json",
+      "packet_kind": "web_readable_structural_metadata",
+      "packet_generated_at": "2026-07-16T21:21:37+08:00",
+      "packet_git_push_status": "pending",
+      "web_analysis_ready": false,
+      "source_quality_audit": {
+        "passed": true,
+        "kind": "local_study_packet",
+        "selected_chapter_count": 10,
+        "selected_characters": 12123,
+        "non_story_notice_count": 0,
+        "tiny_fragment_count": 0,
+        "duplicate_chapter_number_count": 0,
+        "reasons": []
+      },
+      "performance": {
+        "elapsed_seconds": 19.06,
+        "selected_chapter_count": 10,
+        "chapter_concurrency": 4
+      }
     }
   ],
   "dry_run": false
