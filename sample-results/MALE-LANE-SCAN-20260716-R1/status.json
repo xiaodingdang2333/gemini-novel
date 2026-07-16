@@ -2,46 +2,43 @@
   "schema_version": "1.0",
   "request_id": "MALE-LANE-SCAN-20260716-R1",
   "status": "running",
-  "updated_at": "2026-07-16T20:59:19+08:00",
+  "updated_at": "2026-07-16T20:59:22+08:00",
   "effective_sample_count": 0,
   "packet_dir": "sample-results/MALE-LANE-SCAN-20260716-R1/packets",
   "progress": {
-    "stage": "server_sample_worker_started",
-    "message": "Server worker has claimed this request and is attempting legal packet acquisition.",
-    "current_index": null,
+    "stage": "acquiring_sample_batch",
+    "message": "Attempting 2 candidate(s) concurrently; target is 6 effective packet(s).",
+    "current_index": 1,
     "total_candidates": 3,
     "effective_sample_count": 0,
     "target_effective_sample_count": 6,
     "max_attempts": 3,
-    "current_book": null
+    "current_book": {
+      "title": "实习教出金牌班，家长要换班主任",
+      "author": "碧水红潮",
+      "channel": "番茄男频都市脑洞新书"
+    }
   },
   "books": [
     {
       "title": "实习教出金牌班，家长要换班主任",
       "author": "碧水红潮",
       "legal_access_status": "official_download",
-      "automation_allowed": true,
       "identity_confidence": "exact",
-      "acquisition_status": "queued_for_packet",
-      "quality_status": "unchecked"
+      "provider": "sonovel_key_chapter_packet",
+      "material_scope": "key_chapter_packet",
+      "acquisition_status": "running",
+      "quality_status": "checking"
     },
     {
       "title": "高考出分前一晚，兑换北大录取书",
       "author": "西瓜要涨价",
       "legal_access_status": "official_download",
-      "automation_allowed": true,
       "identity_confidence": "exact",
-      "acquisition_status": "queued_for_packet",
-      "quality_status": "unchecked"
-    },
-    {
-      "title": "从成为一只白鹿开始的传说",
-      "author": "早醒的天蝎",
-      "legal_access_status": "official_download",
-      "automation_allowed": true,
-      "identity_confidence": "exact",
-      "acquisition_status": "queued_for_packet",
-      "quality_status": "unchecked"
+      "provider": "sonovel_key_chapter_packet",
+      "material_scope": "key_chapter_packet",
+      "acquisition_status": "running",
+      "quality_status": "checking"
     }
   ],
   "dry_run": false
