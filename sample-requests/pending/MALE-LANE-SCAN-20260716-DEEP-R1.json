@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.2",
+  "request_id": "MALE-LANE-SCAN-20260716-DEEP-R1",
+  "status": "pending",
+  "created_at": "2026-07-16T21:41:00+08:00",
+  "requested_by": "web_chatgpt",
+  "requesting_book_branch": "main",
+  "target_platform": "番茄小说",
+  "genre": "男频候选赛道深度拆书：都市职业产业成长、非人主角文明演化",
+  "research_purpose": "依据用户在当前会话中的明确授权，对已取得且通过基础技术质量检查的公开第三方来源关键章节 Packet 执行 packet_deep_teardown。先复核书名作者、章节连续性、正文一致性、缺章乱序、拼书、乱码与广告污染；没有大面积错误则允许形成结构化拆书结论。不得把样本原文、专名或具体事件链注入新书写作上下文。",
+  "priority": "high",
+  "min_effective_samples": 3,
+  "max_attempts": 3,
+  "fallback_round": 0,
+  "parent_request_id": "MALE-LANE-SCAN-20260716-R1",
+  "analysis_engine": "server_codex",
+  "allow_codex": true,
+  "codex_scope": "packet_deep_teardown",
+  "material_scope": "key_chapter_packet",
+  "acquisition_provider": "sonovel_key_chapter_packet",
+  "packet_front_chapters": 6,
+  "packet_middle_chapters": 2,
+  "packet_tail_chapters": 2,
+  "packet_chapter_concurrency": 4,
+  "legal_access_basis": "user_authorized_material",
+  "automation_allowed": true,
+  "books": [
+    {
+      "title": "实习教出金牌班，家长要换班主任",
+      "author": "碧水红潮",
+      "channel": "番茄男频都市脑洞新书",
+      "identity_confidence": "exact",
+      "legal_access_basis": "user_authorized_material",
+      "automation_allowed": true,
+      "source_hint": "Reuse sample-results/MALE-LANE-SCAN-20260716-R1/packets/001_实习教出金牌班_家长要换班主任.json after identity and large-error recheck.",
+      "notes": "Primary duty: opening promise, teacher/team growth, result display, misunderstanding and reversal cycle. Reject only for wrong identity or large-scale text defects."
+    },
+    {
+      "title": "高考出分前一晚，兑换北大录取书",
+      "author": "西瓜要涨价",
+      "channel": "番茄男频都市脑洞新书",
+      "identity_confidence": "exact",
+      "legal_access_basis": "user_authorized_material",
+      "automation_allowed": true,
+      "source_hint": "Reuse sample-results/MALE-LANE-SCAN-20260716-R1/packets/002_高考出分前一晚_兑换北大录取书.json after identity and large-error recheck.",
+      "notes": "Primary duty: one-sentence mechanism, short-cycle choice, escalation and long-run sustainability. Reject only for wrong identity or large-scale text defects."
+    },
+    {
+      "title": "人在洪荒，祖国向我求援",
+      "author": "深海下潜",
+      "channel": "番茄男频玄幻脑洞新书",
+      "identity_confidence": "exact",
+      "legal_access_basis": "user_authorized_material",
+      "automation_allowed": true,
+      "source_hint": "Reuse sample-results/MALE-LANE-SCAN-20260716-R2/packets/001_人在洪荒_祖国向我求援.json after identity and large-error recheck.",
+      "notes": "Primary duty: nonhuman identity, two-world aid, personal growth and civilization-goal coupling. Reject only for wrong identity or large-scale text defects."
+    }
+  ]
+}
