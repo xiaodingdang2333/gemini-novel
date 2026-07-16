@@ -2,15 +2,15 @@
   "schema_version": "1.0",
   "request_id": "MALE-LANE-6D5-20260716-D4",
   "status": "running",
-  "updated_at": "2026-07-17T00:22:36+08:00",
-  "effective_sample_count": 0,
+  "updated_at": "2026-07-17T00:24:36+08:00",
+  "effective_sample_count": 1,
   "packet_dir": "sample-results/MALE-LANE-6D5-20260716-D4/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 1 candidate(s) in required order; target is 1 effective result(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 1/5.",
     "current_index": 1,
     "total_candidates": 5,
-    "effective_sample_count": 0,
+    "effective_sample_count": 1,
     "target_effective_sample_count": 1,
     "max_attempts": 5,
     "current_book": {
@@ -25,10 +25,37 @@
       "author": "远瞳",
       "legal_access_status": "user_authorized_material",
       "identity_confidence": "exact",
-      "provider": "sonovel_key_chapter_packet",
+      "provider": "sonovel_full_authorized_text",
       "material_scope": "full_authorized_text",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "teardown_ready",
+      "quality_status": "effective",
+      "teardown_path": "sample-results/MALE-LANE-6D5-20260716-D4/teardowns/FULL_AUTHORIZED_TEXT_TEARDOWN.md",
+      "packet_git_push_status": "pending",
+      "source_quality_audit": {
+        "schema_version": "1.0",
+        "audit_kind": "full_authorized_text_quality",
+        "title": "黎明之剑",
+        "author": "远瞳",
+        "material_scope": "full_authorized_text",
+        "storage": "server_local_only",
+        "source_ref": {
+          "url": "https://www.biquge365.net/book/06901/",
+          "source_id": 10
+        },
+        "content_sha256": "5375add818177b6fa5c63669e45aa13603a5dedacfa58679a7b1e532d1513cd7",
+        "total_characters": 6377313,
+        "indexed_chapter_count": 1594,
+        "duplicate_chapter_number_count": 0,
+        "chapter_order_disorder_count": 1,
+        "chapter_noise_ratio": 0.000627,
+        "passed": true,
+        "reasons": []
+      },
+      "performance": {
+        "elapsed_seconds": 83.33,
+        "selected_chapter_count": 1594,
+        "chapter_concurrency": 1
+      }
     }
   ],
   "dry_run": false
