@@ -1,18 +1,28 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "registry_id": "QILING_AUDIO_APPRAISAL_QUALITY_GATE_REGISTRY_20260716",
   "project_id": "qiling-audio-appraisal-001",
   "formal_until": 0,
-  "status": "BLOCKED_LEGACY_REVALIDATION_REQUIRED",
+  "status": "BLOCKED_GATE_FAILURE",
+  "formal_blob_set_id": "03be9aede95ffc2e7f4051f7cdff837b224e6d9855a85f8f2b3258e7ffe6e742",
   "gates": {
-    "source_contamination": "BLOCKED",
-    "creative_craft": "PENDING",
-    "chapter_strong_qa": "PENDING",
-    "p0_numeric_manifest": "PENDING",
-    "local_window_audit": "PENDING",
-    "holistic_ready": "PENDING",
-    "server_revalidation": "PENDING",
+    "source_contamination": "FAIL",
+    "creative_craft": "FAIL",
+    "chapter_strong_qa": "FAIL",
+    "p0_numeric_manifest": "FAIL",
+    "local_window_audit": "FAIL",
+    "holistic_ready": "FAIL",
+    "server_revalidation": "FAIL",
     "draft_upload_authorization": "DENIED"
   },
-  "binding_rule": "ALL_RECEIPTS_MUST_BIND_TO_CURRENT_EXACT正文_BLOB_SHA_SET"
+  "binding_rule": "ALL_RECEIPTS_BIND_TO_CURRENT_EXACT正文_BLOB_SHA_SET",
+  "refs": {
+    "p0": "novels/七零听声鉴宝：她靠收破烂掀翻全厂/audits/P0_NUMERIC_MANIFEST_CH001_CH042_FINAL_20260716.json",
+    "source": "novels/七零听声鉴宝：她靠收破烂掀翻全厂/audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH042_FINAL_20260716.json",
+    "creative": "novels/七零听声鉴宝：她靠收破烂掀翻全厂/audits/CREATIVE_CRAFT_CH001_CH042_FINAL_20260716.json",
+    "strong": "novels/七零听声鉴宝：她靠收破烂掀翻全厂/audits/CHAPTER_STRONG_QA_CH001_CH042_FINAL_20260716.json",
+    "local": "novels/七零听声鉴宝：她靠收破烂掀翻全厂/检查点/LOCAL_WINDOW_AUDIT_CH001_CH042_FINAL_20260716.json",
+    "holistic": "novels/七零听声鉴宝：她靠收破烂掀翻全厂/检查点/HOLISTIC_READY_PROMOTION_CH001_CH042_20260716.json",
+    "server": "server-integration/revalidation-results/QILING_AUDIO_APPRAISAL_CH001_CH042_EXACT_BLOB_REVALIDATION_20260716.json"
+  }
 }
