@@ -1,24 +1,14 @@
 {
   "schema_version": "1.0",
   "request_id": "MALE-LANE-6D5-20260716-D3",
-  "status": "running",
-  "updated_at": "2026-07-17T00:25:41+08:00",
+  "status": "completed",
+  "updated_at": "2026-07-17T00:25:44+08:00",
   "effective_sample_count": 1,
+  "target_effective_sample_count": 1,
+  "attempted_count": 2,
+  "total_candidate_count": 5,
+  "max_attempts": 5,
   "packet_dir": "sample-results/MALE-LANE-6D5-20260716-D3/packets",
-  "progress": {
-    "stage": "packet_git_status",
-    "message": "Packet Git status: pushed.",
-    "current_index": 2,
-    "total_candidates": 5,
-    "effective_sample_count": 1,
-    "target_effective_sample_count": 1,
-    "max_attempts": 5,
-    "current_book": {
-      "title": "人在洪荒，祖国向我求援",
-      "author": "深海下潜",
-      "channel": "番茄男频玄幻脑洞新书"
-    }
-  },
   "books": [
     {
       "title": "从成为一只白鹿开始的传说",
@@ -71,7 +61,41 @@
         "chapter_concurrency": 1
       },
       "packet_uploaded_at": "2026-07-17T00:25:41+08:00"
+    },
+    {
+      "title": "深海余烬",
+      "author": "远瞳",
+      "channel": "起点男频奇幻",
+      "acquisition_status": "not_attempted",
+      "quality_status": "not_attempted",
+      "skip_reason": "target_effective_sample_count reached"
+    },
+    {
+      "title": "从姑获鸟开始",
+      "author": "活儿该",
+      "channel": "起点男频诸天异常",
+      "acquisition_status": "not_attempted",
+      "quality_status": "not_attempted",
+      "skip_reason": "target_effective_sample_count reached"
+    },
+    {
+      "title": "不科学御兽",
+      "author": "轻泉流响",
+      "channel": "起点男频御兽",
+      "acquisition_status": "not_attempted",
+      "quality_status": "not_attempted",
+      "skip_reason": "target_effective_sample_count reached"
     }
   ],
-  "dry_run": false
+  "dry_run": false,
+  "teardown_dir": "sample-results/MALE-LANE-6D5-20260716-D3/teardowns",
+  "full_text_audit_dir": "sample-results/MALE-LANE-6D5-20260716-D3/full-text-audits",
+  "server_codex_deep_teardown": {
+    "requested": true,
+    "status": "completed",
+    "scope": "full_authorized_text",
+    "teardown_paths": [
+      "sample-results/MALE-LANE-6D5-20260716-D3/teardowns/FULL_AUTHORIZED_TEXT_TEARDOWN.md"
+    ]
+  }
 }
