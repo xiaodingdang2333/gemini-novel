@@ -1,12 +1,13 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "record_id": "MALE_NEW_BOOK_LANE_SCAN_20260716",
   "created_at": "2026-07-16",
+  "updated_at": "2026-07-16T21:14:24+08:00",
   "execution_origin": "web_chatgpt",
   "execution_owner": "web_chatgpt",
   "workflow_version": "2.2-LTS",
   "stage": "NEW_BOOK_BOOTSTRAP_PHASE_1_SAMPLE_COVERAGE",
-  "status": "SAMPLE_REQUEST_QUEUED",
+  "status": "SOURCE_REVALIDATION_AND_ROUND2_QUEUED",
   "target_platform": "番茄小说",
   "channel": "男频",
   "user_intent": "质量优先；先充分拆书再设计方案；用户不人工阅读拆书样本，只在正文生成后阅读本书正文并反馈",
@@ -55,10 +56,42 @@
     "《诡秘之主》—作者：爱潜水的乌贼"
   ],
   "existing_reuse_gate": "REQUIRE_SOURCE_CONTAMINATION_REAUDIT_BEFORE_PROJECT_USE",
-  "sample_request_ref": "sample-requests/pending/MALE-LANE-SCAN-20260716-R1.json",
-  "sample_request_commit": "e8f133b0e58ff04c435a56a0fa45a9ea7a2aadb8",
+  "sample_rounds": [
+    {
+      "request_ref": "sample-requests/pending/MALE-LANE-SCAN-20260716-R1.json",
+      "request_commit": "e8f133b0e58ff04c435a56a0fa45a9ea7a2aadb8",
+      "result_ref": "sample-results/MALE-LANE-SCAN-20260716-R1/status.json",
+      "result_status": "partially_completed",
+      "attempted_count": 3,
+      "technical_quality_effective_count": 2,
+      "semantic_kb_eligible_count": 0,
+      "failed_count": 1,
+      "not_attempted_count": 9,
+      "source_issue": "Two technically valid packets identify third-party mirror sources and identity_verification_required=true despite official_download status; semantic use blocked."
+    },
+    {
+      "request_ref": "sample-requests/pending/MALE-LANE-SCAN-20260716-R1V1.json",
+      "request_commit": "67742c0edb45c2d4ea101665660c7b5002d97128",
+      "purpose": "official-source and identity revalidation for the two R1 packets",
+      "status": "QUEUED"
+    },
+    {
+      "request_ref": "sample-requests/pending/MALE-LANE-SCAN-20260716-R2.json",
+      "request_commit": "a294ebe7b62b30db5a7d71e91c312ad6f87bdc6f",
+      "purpose": "second-round official-only acquisition for remaining functional gaps",
+      "minimum_effective_samples": 4,
+      "maximum_attempts": 8,
+      "status": "QUEUED"
+    }
+  ],
+  "source_revalidation_audit_ref": "market-research/MALE_LANE_SAMPLE_SOURCE_REVALIDATION_20260716.json",
+  "source_revalidation_audit_commit": "da11c87c3ddfcb690f8c1636cd71e6e2f4d3c328",
+  "structural_metadata_pass_ref": "market-research/MALE_LANE_STRUCTURAL_METADATA_PASS_R1_20260716.json",
+  "structural_metadata_pass_commit": "716cf6e05066f09b8dbffb0c0d0f0694666c710b",
   "requested_candidate_count": 12,
   "minimum_effective_samples": 6,
+  "current_technical_packet_count": 2,
+  "current_semantic_kb_eligible_new_sample_count": 0,
   "sample_gate_reason": "FUNCTIONAL_COVERAGE_NOT_FIXED_QUOTA",
   "human_review_policy": {
     "sample_reading_required": false,
@@ -71,7 +104,8 @@
     "NO_SAMPLE_WITHOUT_VERIFIED_TITLE_AND_AUTHOR",
     "NO_ACCESS_CONTROL_BYPASS",
     "NO_RAW_SAMPLE_TEXT_IN_WRITING_CONTEXT",
+    "NO_SEMANTIC_TEARDOWN_FROM_UNVERIFIED_MIRROR_SOURCE",
     "NO_CH001_BEFORE_SOURCE_CONTAMINATION_BASELINE_AND_PLOT_NOVELTY_REVIEW"
   ],
-  "next_action": "WAIT_FOR_SAMPLE_RESULT_THEN_RUN_SAMPLE_DEDUP_CHECK_SOURCE_QUALITY_AUDIT_MARKET_SAMPLE_TEARDOWN_STAGING_KB_BATCH_MERGE_AND_SAMPLE_COVERAGE_RECHECK"
+  "next_action": "READ_R1V1_AND_R2_RESULTS; FOR EACH OFFICIAL_OR_USER_AUTHORIZED_EFFECTIVE_PACKET RUN_SAMPLE_DEDUP_CHECK_SOURCE_QUALITY_AUDIT_PACKET_DEEP_TEARDOWN_STAGING_KB_BATCH_MERGE; THEN RECHECK_FUNCTIONAL_COVERAGE"
 }
