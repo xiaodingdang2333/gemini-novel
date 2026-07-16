@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "request_id": "MALE-LANE-SCAN-20260716-R2",
   "status": "running",
-  "updated_at": "2026-07-16T21:23:18+08:00",
+  "updated_at": "2026-07-16T21:23:35+08:00",
   "effective_sample_count": 1,
   "packet_dir": "sample-results/MALE-LANE-SCAN-20260716-R2/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 2 candidate(s) concurrently; target is 4 effective packet(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 7/8.",
     "current_index": 7,
     "total_candidates": 8,
     "effective_sample_count": 1,
@@ -128,18 +128,12 @@
       "identity_confidence": "exact",
       "provider": "sonovel_key_chapter_packet",
       "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
-    },
-    {
-      "title": "我都宇宙之主了，你们还在地球？",
-      "author": "吒牛",
-      "legal_access_status": "official_download",
-      "identity_confidence": "exact",
-      "provider": "sonovel_key_chapter_packet",
-      "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "failed",
+      "quality_status": "failed",
+      "failure_reason": "sonovel-client: No exact source result for: 绣球你都接了，还说不是我相公？",
+      "performance": {
+        "elapsed_seconds": 13.53
+      }
     }
   ],
   "dry_run": false
