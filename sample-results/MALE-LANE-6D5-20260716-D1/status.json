@@ -2,15 +2,15 @@
   "schema_version": "1.0",
   "request_id": "MALE-LANE-6D5-20260716-D1",
   "status": "running",
-  "updated_at": "2026-07-16T22:12:02+08:00",
-  "effective_sample_count": 0,
+  "updated_at": "2026-07-16T22:12:25+08:00",
+  "effective_sample_count": 1,
   "packet_dir": "sample-results/MALE-LANE-6D5-20260716-D1/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 1 candidate(s) in required order; target is 1 effective result(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 1/5.",
     "current_index": 1,
     "total_candidates": 5,
-    "effective_sample_count": 0,
+    "effective_sample_count": 1,
     "target_effective_sample_count": 1,
     "max_attempts": 5,
     "current_book": {
@@ -27,8 +27,28 @@
       "identity_confidence": "exact",
       "provider": "sonovel_key_chapter_packet",
       "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "packet_ready",
+      "quality_status": "effective",
+      "packet_path": "sample-results/MALE-LANE-6D5-20260716-D1/packets/001_实习教出金牌班_家长要换班主任.json",
+      "packet_kind": "web_readable_structural_metadata",
+      "packet_generated_at": "2026-07-16T22:12:25+08:00",
+      "packet_git_push_status": "pending",
+      "web_analysis_ready": false,
+      "source_quality_audit": {
+        "passed": true,
+        "kind": "local_study_packet",
+        "selected_chapter_count": 10,
+        "selected_characters": 12123,
+        "non_story_notice_count": 0,
+        "tiny_fragment_count": 0,
+        "duplicate_chapter_number_count": 0,
+        "reasons": []
+      },
+      "performance": {
+        "elapsed_seconds": 19.97,
+        "selected_chapter_count": 10,
+        "chapter_concurrency": 4
+      }
     }
   ],
   "dry_run": false
