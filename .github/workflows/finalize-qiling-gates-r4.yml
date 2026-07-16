@@ -1,0 +1,56 @@
+name: finalize-qiling-gates-r4
+
+on:
+  push:
+    paths:
+      - '.github/workflows/finalize-qiling-gates-r4.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  final-gates-r4:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout production repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout immutable legacy source
+        uses: actions/checkout@v4
+        with:
+          repository: xiaodingdang2333/ai
+          ref: 4afb14b62b553b39cdf457c021cfbe11c27dffd9
+          path: source-ai
+
+      - name: Run exact-blob finalizer
+        id: gates
+        shell: bash
+        run: |
+          set +e
+          python scripts/finalize_qiling_gates.py | tee /tmp/qiling-gates-r4.json
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Commit authoritative receipts
+        shell: bash
+        run: |
+          rm -rf source-ai
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add CURRENT.json \
+            'novels/七零听声鉴宝：她靠收破烂掀翻全厂' \
+            server-integration/revalidation-results
+          if git diff --cached --quiet; then
+            echo 'No generated changes.'
+          else
+            git commit -m 'gate(qiling): authoritative final revalidation r4'
+            git push
+          fi
+
+      - name: Enforce final result
+        if: steps.gates.outputs.exit_code != '0'
+        run: exit 1
