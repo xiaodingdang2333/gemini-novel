@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "record_id": "MALE_LANE_SAMPLE_RESULT_RECHECK_20260716",
+  "checked_at": "2026-07-16T21:30:00+08:00",
+  "execution_origin": "web_chatgpt",
+  "execution_owner": "web_chatgpt",
+  "requests_checked": [
+    {
+      "request_id": "MALE-LANE-SCAN-20260716-R1V1",
+      "status": "completed",
+      "reported_effective_sample_count": 2,
+      "actual_semantic_kb_eligible_count": 0,
+      "finding": "The revalidation output reused the same mirror-backed Packet blobs as R1. Packet source still declares mirror_book_url and identity_verification_required=true, so official-source revalidation did not occur.",
+      "blocked_books": [
+        "《实习教出金牌班，家长要换班主任》—作者：碧水红潮",
+        "《高考出分前一晚，兑换北大录取书》—作者：西瓜要涨价"
+      ]
+    },
+    {
+      "request_id": "MALE-LANE-SCAN-20260716-R2",
+      "status": "partially_completed",
+      "reported_effective_sample_count": 1,
+      "actual_semantic_kb_eligible_count": 0,
+      "attempted_count": 8,
+      "failed_count": 7,
+      "not_attempted_count": 1,
+      "finding": "The only Packet-ready book also declares a third-party mirror source and identity_verification_required=true. Seven candidates had no exact source result; one candidate was not attempted because max_attempts was reached.",
+      "blocked_books": [
+        "《人在洪荒，祖国向我求援》—作者：深海下潜"
+      ]
+    }
+  ],
+  "aggregate": {
+    "technical_packet_count": 3,
+    "semantic_kb_eligible_new_sample_count": 0,
+    "official_source_revalidation_pass_count": 0,
+    "deep_teardown_allowed_count": 0,
+    "kb_merge_allowed_count": 0
+  },
+  "worker_contract_mismatch": {
+    "detected": true,
+    "description": "Request and status label acquisition as official_download, while generated Packet metadata identifies third-party mirror URLs. Status classification cannot override Packet source provenance.",
+    "required_behavior": "When official-only access is requested, a mirror-backed result must be marked manual_material_required or failed, never effective for semantic teardown."
+  },
+  "allowed_current_use": [
+    "chapter title metadata",
+    "chapter length statistics",
+    "sampling position metadata"
+  ],
+  "forbidden_current_use": [
+    "semantic market teardown",
+    "plot or character inference from sample text",
+    "KB_BATCH_MERGE",
+    "PROJECT_MARKET_SLICE claims attributed to these samples",
+    "writing-context injection"
+  ],
+  "gate_result": "FAIL_SOURCE_PROVENANCE",
+  "next_action": "Do not retry the same sonovel path as official validation. Either obtain official or user-authorized material, correct the sample worker provenance classification/acquisition path, or close the new-sample semantic gate using other legitimately eligible sources plus existing KB coverage."
+}
