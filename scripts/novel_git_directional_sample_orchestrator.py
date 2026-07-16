@@ -197,6 +197,11 @@ def run(args: argparse.Namespace) -> int:
             child_status = read_json(child_result_path)
             effective = effective_book_for_direction(child_status, direction["material_scope"])
             if effective is not None:
+                teardown_path = effective.get("teardown_path")
+                if not teardown_path:
+                    codex = child_status.get("server_codex_deep_teardown")
+                    if isinstance(codex, dict) and codex.get("status") == "completed":
+                        teardown_path = codex.get("teardown_path")
                 direction_state.update(
                     {
                         "status": "completed",
@@ -205,7 +210,7 @@ def run(args: argparse.Namespace) -> int:
                         "effective_author": effective["author"],
                         "material_scope": effective["material_scope"],
                         "packet_path": effective.get("packet_path"),
-                        "teardown_path": effective.get("teardown_path"),
+                        "teardown_path": teardown_path,
                     }
                 )
                 parent_status["completed_direction_count"] = sum(
