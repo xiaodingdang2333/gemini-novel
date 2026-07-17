@@ -170,6 +170,48 @@ def validate_prewrite(
     chapter_no = int(match.group(1)) if match else 0
     add("NEXT_CHAPTER_ID", chapter_no == formal_until + 1, {"chapter": chapter_no, "formal_until": formal_until})
 
+    expected_next_action = f"RUN_{chapter_id}_PREWRITE_GATE_THEN_DRAFT_IF_AUTHORIZED" if chapter_id else ""
+    add(
+        "STABLE_PREWRITE_ROUTE_MATCH",
+        bool(expected_next_action)
+        and task.get("next_action") == expected_next_action
+        and project_json.get("next_action") == expected_next_action,
+        {
+            "expected": expected_next_action,
+            "task": task.get("next_action"),
+            "project": project_json.get("next_action"),
+        },
+    )
+
+    ruleset_id = system.get("effective_ruleset_id")
+    manifest_sha = system.get("effective_ruleset_manifest_blob_sha")
+    add(
+        "RULESET_ID_CONSISTENT",
+        bool(ruleset_id)
+        and task.get("effective_ruleset_id") == ruleset_id
+        and project_json.get("effective_ruleset_id") == ruleset_id
+        and contract.get("effective_ruleset_id") == ruleset_id,
+        {
+            "system": ruleset_id,
+            "task": task.get("effective_ruleset_id"),
+            "project": project_json.get("effective_ruleset_id"),
+            "contract": contract.get("effective_ruleset_id"),
+        },
+    )
+    add(
+        "RULESET_MANIFEST_SHA_CONSISTENT",
+        bool(manifest_sha)
+        and task.get("effective_ruleset_manifest_sha") == manifest_sha
+        and project_json.get("effective_ruleset_manifest_blob_sha") == manifest_sha
+        and contract.get("effective_ruleset_manifest_sha") == manifest_sha,
+        {
+            "system": manifest_sha,
+            "task": task.get("effective_ruleset_manifest_sha"),
+            "project": project_json.get("effective_ruleset_manifest_blob_sha"),
+            "contract": contract.get("effective_ruleset_manifest_sha"),
+        },
+    )
+
     lock_ref = str(project_json.get("master_plan_lock_ref") or "工程元数据/MASTER_PLAN_LOCK.json")
     lock_path = project / lock_ref
     lock = read_json(lock_path) if lock_path.is_file() else {}
@@ -358,9 +400,11 @@ def validate_prewrite(
         receipt_ref = str(contract.get("validation_receipt_ref") or "")
         receipt_path = root / receipt_ref
         receipt = read_json(receipt_path) if receipt_path.is_file() else {}
+        source = receipt.get("source") if isinstance(receipt.get("source"), dict) else {}
         add("VALIDATION_RECEIPT_EXISTS", bool(receipt), receipt_ref)
         add("VALIDATION_RECEIPT_GATE", receipt.get("gate") == config.get("gate_id"), receipt.get("gate"))
         add("VALIDATION_RECEIPT_PASS", receipt.get("result") == "PASS", receipt.get("result"))
+        add("VALIDATION_RECEIPT_CANDIDATE_ONLY", receipt.get("write_authorized") is False, receipt.get("write_authorized"))
         add(
             "VALIDATED_CANDIDATE_BLOB_MATCH",
             contract.get("validated_candidate_contract_blob_sha") == receipt.get("contract_blob_sha"),
@@ -378,11 +422,34 @@ def validate_prewrite(
                 "current": fingerprint,
             },
         )
+        add("RECEIPT_SOURCE_GITHUB_ACTIONS", source.get("provider") == "GitHub Actions", source.get("provider"))
+        add(
+            "RECEIPT_WORKFLOW_RUN_MATCH",
+            isinstance(source.get("workflow_run_id"), int)
+            and source.get("workflow_run_id") > 0
+            and contract.get("validation_workflow_run_id") == source.get("workflow_run_id"),
+            {
+                "contract": contract.get("validation_workflow_run_id"),
+                "receipt": source.get("workflow_run_id"),
+            },
+        )
+        add(
+            "RECEIPT_HEAD_SHA_MATCH",
+            bool(source.get("head_sha")) and contract.get("validation_head_sha") == source.get("head_sha"),
+            {"contract": contract.get("validation_head_sha"), "receipt": source.get("head_sha")},
+        )
+        add(
+            "RECEIPT_ARTIFACT_PROVENANCE",
+            isinstance(source.get("artifact_id"), int)
+            and source.get("artifact_id") > 0
+            and str(source.get("artifact_digest") or "").startswith("sha256:"),
+            {"artifact_id": source.get("artifact_id"), "artifact_digest": source.get("artifact_digest")},
+        )
         write_authorized = not blockers
 
     result = "PASS" if not blockers else "BLOCKED"
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "gate": config.get("gate_id", "PREWRITE_CONTRACT_AND_LONG_RUN_CONTINUITY_V1"),
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "project_id": project_id,
@@ -399,7 +466,7 @@ def validate_prewrite(
         "blocking_codes": blockers,
         "promotion_requirements": {
             "candidate_pass_allows": "COMMIT_MACHINE_RECEIPT_AND_PROMOTE_CONTRACT_ONLY",
-            "prose_requires": "READY_AUTHORIZATION_WITH_EXACT_RECEIPT_AND_UNCHANGED_CONTENT_FINGERPRINT",
+            "prose_requires": "READY_AUTHORIZATION_WITH_EXACT_RECEIPT_PROVENANCE_AND_UNCHANGED_CONTENT_FINGERPRINT",
         },
     }
 
