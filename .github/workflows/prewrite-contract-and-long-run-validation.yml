@@ -1,0 +1,79 @@
+name: Prewrite Contract and Long-Run Validation
+
+on:
+  pull_request:
+    paths:
+      - 'CURRENT.json'
+      - 'workflow/v2.2-LTS/PREWRITE_CONTRACT_AND_LONG_RUN_GATE.json'
+      - 'scripts/novel_quality_runtime/validate_prewrite_contract_gate.py'
+      - 'scripts/novel_quality_runtime/test_prewrite_contract_gate_long_run.py'
+      - 'novels/全县等死，我把死县救活了/00_PROJECT.json'
+      - 'novels/全县等死，我把死县救活了/00_作品总控.md'
+      - 'novels/全县等死，我把死县救活了/04_伏笔与谜题库.md'
+      - 'novels/全县等死，我把死县救活了/06_人物认知权限.md'
+      - 'novels/全县等死，我把死县救活了/07_章节功能与合同协议.md'
+      - 'novels/全县等死，我把死县救活了/L1_卷层/**'
+      - 'novels/全县等死，我把死县救活了/L4_热状态/**'
+      - 'novels/全县等死，我把死县救活了/章节合同/**'
+      - 'novels/全县等死，我把死县救活了/章节事实账本/**'
+      - 'novels/全县等死，我把死县救活了/状态快照/**'
+      - 'novels/全县等死，我把死县救活了/提交事务/**'
+      - 'novels/全县等死，我把死县救活了/工程元数据/LONG_RUN_CHECKPOINT_REGISTRY.json'
+      - '.github/workflows/prewrite-contract-and-long-run-validation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'CURRENT.json'
+      - 'workflow/v2.2-LTS/PREWRITE_CONTRACT_AND_LONG_RUN_GATE.json'
+      - 'scripts/novel_quality_runtime/validate_prewrite_contract_gate.py'
+      - 'scripts/novel_quality_runtime/test_prewrite_contract_gate_long_run.py'
+      - 'novels/全县等死，我把死县救活了/**'
+      - '.github/workflows/prewrite-contract-and-long-run-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run long-run regression scenarios
+        run: python scripts/novel_quality_runtime/test_prewrite_contract_gate_long_run.py
+      - name: Validate current CH005 candidate contract
+        run: |
+          python scripts/novel_quality_runtime/validate_prewrite_contract_gate.py \
+            --project-dir 'novels/全县等死，我把死县救活了' \
+            --chapter-contract '章节合同/CH005_CONTRACT.json' \
+            --output-json /tmp/CH005_PREWRITE_CONTRACT_GATE.json
+      - name: Verify candidate is validated but not yet prose-authorized
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          payload = json.loads(Path('/tmp/CH005_PREWRITE_CONTRACT_GATE.json').read_text(encoding='utf-8'))
+          assert payload['result'] == 'PASS', payload
+          if payload['mode'] == 'CANDIDATE_VALIDATION':
+              assert payload['write_authorized'] is False, payload
+          elif payload['mode'] == 'READY_AUTHORIZATION':
+              assert payload['write_authorized'] is True, payload
+          else:
+              raise AssertionError(payload)
+          print(json.dumps({
+              'result': payload['result'],
+              'mode': payload['mode'],
+              'write_authorized': payload['write_authorized'],
+              'contract_blob_sha': payload['contract_blob_sha'],
+              'content_fingerprint': payload['content_fingerprint'],
+          }, ensure_ascii=False, indent=2))
+          PY
+      - name: Upload machine validation receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: CH005-prewrite-contract-gate
+          path: /tmp/CH005_PREWRITE_CONTRACT_GATE.json
+          if-no-files-found: error
+          retention-days: 30

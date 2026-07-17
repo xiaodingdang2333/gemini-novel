@@ -1,9 +1,9 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.3",
   "project_id": "dead-county-revival-001",
   "chapter_id": "CH005",
   "title": "坟里的人不会迁籍",
-  "status": "CANDIDATE_PENDING_MACHINE_VALIDATION",
+  "status": "READY_TO_WRITE",
   "pov": "第三人称限知，陆沉视角",
   "chapter_jobs": [
     "承接三日文书对验倒计时，把首批一百零七户的归属风险落到可核验的生活证据链",
@@ -23,6 +23,9 @@
     "陈九章只掌握旧程序与碎片信息，不得因发抖被直接定罪",
     "县库、人手与粮食仍极度不足",
     "沈知微尚未正式登场"
+  ],
+  "inherited_open_debts": [
+    "石万山提供黑石沟旧水契副本，契尾有残缺郡府旧印，完整正契原存县衙但已失踪。"
   ],
   "irreversible_change": "陆沉将首批一百零七户的坟籍、水权和实居证据逐户编成可公开对验的临时证链，并在县衙契柜、旧档目录和交接簿中确认完整正契不在册，正式启动正契失踪追查。",
   "end_hook": "旧契柜最底层留下一个与正契卷轴尺寸吻合的空槽，交接簿对应页却被整齐割去；陈九章认出割页所用的旧式户房界刀，陆沉命他列出十年前所有能接触契柜的人。",
@@ -57,7 +60,15 @@
     "max": 3800,
     "measurement": "body_non_whitespace_chinese_chars"
   },
-  "plan_alignment_status": "PASS_CANDIDATE_REQUIRES_RUNTIME",
+  "plan_alignment_status": "PASS",
+  "validation_receipt_ref": "novels/全县等死，我把死县救活了/audits/CONTRACT_PREWRITE_VALIDATION_CH005_V14_FINAL_20260718.json",
+  "validated_candidate_contract_blob_sha": "dec6fd86981f7faada3ccdfd0bdcd88c02611fe3",
+  "validated_content_fingerprint": "773e8d90fb597bad1a9053bf051a87e7210c0ce325f38a86003018b53da74d81",
+  "validation_workflow_run_id": 29602409375,
+  "validation_head_sha": "976cfdb1cbba77bfde5e35aeb7a194da4c45d315",
+  "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V14",
+  "effective_ruleset_manifest_sha": "7271c19d5af4a7dc770227f9556e51d79432d08f",
+  "prewrite_gate_ref": "workflow/v2.2-LTS/PREWRITE_CONTRACT_AND_LONG_RUN_GATE.json",
   "prose_authenticity_priority": "让证据从坟地、水渠、炭窑、旧册和人物行动中长出来，避免制度说明腔",
   "scene_anchor": "黑石沟祖坟地、旧水渠与青石县衙契柜",
   "environment_or_background_function": "坟地、水渠和炭窑承担实居证明功能；昏暗契房和残缺柜槽承担文书失踪压力",
@@ -96,8 +107,18 @@
   "scene_texture": "湿土坟茔、石砌旧渠、炭窑烟痕、磨损坟籍、残印副契、空契槽与被割交接页",
   "anti_repeat_delta": "不同于CH004的渡口正面对峙，本章以山地现场核验和县衙内部文书追查推进",
   "mystery_mode": "FAIR_PLAY_ACTIVE",
-  "mystery_refs": ["M001", "M002", "F010", "F011", "F012", "F013"],
-  "mystery_action": ["PLANT", "REINFORCE"],
+  "mystery_refs": [
+    "M001",
+    "M002",
+    "F010",
+    "F011",
+    "F012",
+    "F013"
+  ],
+  "mystery_action": [
+    "PLANT",
+    "REINFORCE"
+  ],
   "reader_belief_before": "临水县与县衙旧书吏可能合谋偷走人口和正契，陈九章的异常反应使县衙内鬼嫌疑上升。",
   "reader_belief_after": "首批居民的真实归属得到多类生活证据支持；正契确已从县衙失踪，县内经手人嫌疑加深，但跨县船只、郡府残印和权限范围仍说明单一内鬼不足以解释全部事实。",
   "visible_clue": [
@@ -109,8 +130,66 @@
     "陈九章能辨认旧式户房界刀但不能说明完整去向"
   ],
   "hidden_clue_function": "F010建立生活共同体证据模型；F011至F012证明文书效力被人为破坏且操作跨越县界；F013维持陈九章可疑但非定罪的合理误导；M002进入正式追查阶段。",
-  "fairness_support_refs": ["F006", "F008", "F009", "F010", "F011", "F012", "F013"],
+  "fairness_support_refs": [
+    "F006",
+    "F008",
+    "F009",
+    "F010",
+    "F011",
+    "F012",
+    "F013"
+  ],
   "payoff_target_chapter": "CH006",
   "mystery_boundary": "只确认正契离开县衙或被人为隐匿，不确认其进入何处、为何被拆分、是否用于粮契担保，也不确认任何最终主谋。",
-  "no_new_unregistered_truth": true
+  "no_new_unregistered_truth": true,
+  "continuity_bindings": {
+    "current": {
+      "ref": "CURRENT.json",
+      "git_blob_sha": "c0c11622dba4de1b65135317e664366b5d49cf42"
+    },
+    "project": {
+      "ref": "novels/全县等死，我把死县救活了/00_PROJECT.json",
+      "git_blob_sha": "19a51e315537522717dbe12cc4a1e65948bbd3cc"
+    },
+    "router": {
+      "ref": "novels/全县等死，我把死县救活了/00_作品总控.md",
+      "git_blob_sha": "9d0361b152627f7b62c90ce99ab4ea2ec130ab00"
+    },
+    "master_plan_lock": {
+      "ref": "novels/全县等死，我把死县救活了/工程元数据/MASTER_PLAN_LOCK.json",
+      "git_blob_sha": "be3e773e3245ba475cb78d019a997124a56455f6"
+    },
+    "volume_plan": {
+      "ref": "novels/全县等死，我把死县救活了/L1_卷层/VOL01_死县九十日.md",
+      "git_blob_sha": "5ec811462825ec33b5b90ea860da367c566272e0"
+    },
+    "latest_commit": {
+      "ref": "novels/全县等死，我把死县救活了/提交事务/COMMIT_CH004_R2.json",
+      "git_blob_sha": "a1cbb4d6322a811e388a59edcaac75b866518a7f"
+    },
+    "latest_ledger": {
+      "ref": "novels/全县等死，我把死县救活了/章节事实账本/CH004.json",
+      "git_blob_sha": "168e7e4c93328955a302236b3eb669ee3784d428"
+    },
+    "latest_state_snapshot": {
+      "ref": "novels/全县等死，我把死县救活了/状态快照/CH004_POST_STATE_20260717.md",
+      "git_blob_sha": "632e9d13666cdfc5bf4bb8b14d33c6fec7fff849"
+    },
+    "hot_state": {
+      "ref": "novels/全县等死，我把死县救活了/L4_热状态/HOT_CH001_CH010.md",
+      "git_blob_sha": "14e09842cd8a04eda72316227162b150e68b7702"
+    },
+    "foreshadow_registry": {
+      "ref": "novels/全县等死，我把死县救活了/04_伏笔与谜题库.md",
+      "git_blob_sha": "926acbe1839aaeb0df31e5283ac7eda92231c2a9"
+    },
+    "knowledge_authority": {
+      "ref": "novels/全县等死，我把死县救活了/06_人物认知权限.md",
+      "git_blob_sha": "6872bc25828935eea503540e3be976cd9461da52"
+    },
+    "long_run_checkpoint_registry": {
+      "ref": "novels/全县等死，我把死县救活了/工程元数据/LONG_RUN_CHECKPOINT_REGISTRY.json",
+      "git_blob_sha": "8b1cac1392263a04d52fc01d03014cf9fc5552b6"
+    }
+  }
 }
