@@ -26,21 +26,25 @@ def cjk_count(text: str) -> int:
 def blob_sha(data: bytes) -> str:
     return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
 
+
+# Avoid passing the Chinese directory as a git pathspec: some runners return no matches.
+all_paths = subprocess.check_output(
+    ["git", "ls-tree", "-r", "--name-only", BASE], text=True
+).splitlines()
+body_prefix = f"novels/{TITLE}/正文/"
+source_tree_paths = [p for p in all_paths if p.startswith(body_prefix) and p.endswith(".md")]
+
 # Restore the coherent source-isolated rewrite before template padding was applied.
 restored = []
 for n in range(1, 43):
-    matches = subprocess.check_output(
-        ["git", "ls-tree", "-r", "--name-only", BASE, f"novels/{TITLE}/正文"], text=True
-    ).splitlines()
-    prefix = f"novels/{TITLE}/正文/第{n:03d}章_"
-    source_paths = [p for p in matches if p.startswith(prefix) and p.endswith(".md")]
+    prefix = f"{body_prefix}第{n:03d}章_"
+    source_paths = [p for p in source_tree_paths if p.startswith(prefix)]
     if len(source_paths) != 1:
         raise SystemExit(f"chapter {n}: expected one source path, got {source_paths}")
     source_path = source_paths[0]
     text = git_show(source_path).replace("苏怀章", "苏敬川")
     title = re.sub(r"^#\s*第\s*0*\d+\s*章\s*", "", text.splitlines()[0]).strip()
     target = BODY / f"CH{n:03d}_{title}.md"
-    # remove any stale file for this chapter, preserving only the canonical path
     for stale in BODY.glob(f"CH{n:03d}_*.md"):
         if stale != target:
             stale.unlink()
