@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "task_id": "MALE-LANE-6D5-20260716",
+  "status": "PASS",
+  "effective_teardown_count": 6,
+  "required_teardown_count": 6,
+  "checks": [
+    "non_placeholder",
+    "title_author_present",
+    "direction_present",
+    "material_scope_supported",
+    "functional_sections_present",
+    "forbidden_reuse_present",
+    "source_sha_present",
+    "raw_text_excluded_from_git"
+  ],
+  "results": [
+    {"direction_id":"D1","title":"高考出分前一晚，兑换北大录取书","status":"PASS"},
+    {"direction_id":"D2","title":"亏成首富从游戏开始","status":"PASS"},
+    {"direction_id":"D3","title":"人在洪荒，祖国向我求援","status":"PASS"},
+    {"direction_id":"D4","title":"黎明之剑","status":"PASS"},
+    {"direction_id":"D5","title":"第一次破译免费？反手破译系统！","status":"PASS"},
+    {"direction_id":"D6","title":"我在精神病院学斩神","status":"PASS"}
+  ],
+  "kb_merge_eligible": true,
+  "limitations": [
+    "D1, D3 and D5 uploaded headers identify the author as anonymous; task-bound author identities are retained and must remain traceable to the web-submitted candidate list.",
+    "D4 contains 35 replacement characters, below the large-scale corruption threshold.",
+    "The full raw texts remain outside Git and are represented by SHA-256, chapter counts, audits and structured conclusions."
+  ]
+}
