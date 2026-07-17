@@ -1,10 +1,16 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "record_id": "MALE_NEW_BOOK_CREATIVE_READINESS_20260717",
   "created_at": "2026-07-17T12:05:00+08:00",
+  "updated_at": "2026-07-17T12:40:00+08:00",
   "workflow_version": "2.2-LTS",
   "target_platform": "番茄小说",
   "channel": "男频",
+  "publication_binding": {
+    "author_name": "西大水怪",
+    "status": "CONFIRMED_BY_USER",
+    "confirmed_at": "2026-07-17"
+  },
   "sample_task": "MALE-LANE-6D5-20260716",
   "sample_gate": {
     "required_directions": 6,
@@ -42,15 +48,14 @@
     ],
     "pattern_ref": "market-kb/incremental/MALE_LANE_6D5_PATTERNS_20260717.json"
   },
-  "creative_status": "READY_FOR_USER_ACCOUNT_CONFIRMATION_AND_CONCEPT_CANDIDATES",
-  "prose_status": "BLOCKED_BEFORE_PROJECT_CREATION_AND_PREWRITE_GATES",
+  "creative_status": "READY_FOR_ORIGINAL_CONCEPT_CANDIDATES_AND_PUBLIC_COLLISION_BASELINE",
+  "prose_status": "BLOCKED_BEFORE_CONCEPT_SELECTION_PROJECT_CREATION_AND_PREWRITE_GATES",
   "remaining_human_inputs": [
-    "Confirm the Fanqie account or author name for this new book.",
     "Select or approve one original concept candidate after public collision search."
   ],
-  "next_action": "CONFIRM_ACCOUNT_THEN_GENERATE_ORIGINAL_CONCEPT_CANDIDATES_AND_RUN_PUBLIC_COLLISION_BASELINE",
+  "next_action": "GENERATE_ORIGINAL_CONCEPT_CANDIDATES_RUN_PUBLIC_COLLISION_BASELINE_AND_REQUEST_USER_SELECTION",
   "hard_locks": [
-    "NO_CH001_BEFORE_ACCOUNT_BINDING",
+    "NO_CH001_BEFORE_CONCEPT_SELECTION",
     "NO_CH001_BEFORE_PUBLIC_COLLISION_SEARCH_AND_SOURCE_BASELINE",
     "NO_SOURCE_SPECIFIC_NAMES_RELATIONSHIPS_EVENT_CHAINS_OR_MECHANISM_COMBINATIONS",
     "NO_RAW_SAMPLE_TEXT_IN_WRITING_CONTEXT"
