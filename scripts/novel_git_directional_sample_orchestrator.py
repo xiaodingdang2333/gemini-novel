@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Sequentially orchestrate directional novel sample acquisition tasks.
+"""Sequentially orchestrate web-defined directional novel sample tasks.
 
-The coordinator does not download content. It emits one standard sample request
-at a time for the existing sample worker, and advances only after the current
-direction has one effective result at the exact required material scope.
+The coordinator does not download content. It reads the directions submitted in
+one parent task, emits one ordinary sample request at a time, and advances only
+after the current direction has one effective result at the exact required
+material scope. Direction count is never hard-coded: it is derived from the
+parent task's ``directions`` array.
 """
 
 from __future__ import annotations
@@ -42,12 +44,51 @@ def write_json(path: Path, data: dict[str, Any]) -> None:
     temporary.replace(path)
 
 
+def validate_task(task: dict[str, Any]) -> None:
+    directions = task.get("directions")
+    if not isinstance(directions, list) or not directions:
+        raise ValueError("Parent task must contain at least one direction")
+
+    required_count = task.get("success_policy", {}).get("required_direction_count")
+    if required_count != len(directions):
+        raise ValueError(
+            "success_policy.required_direction_count must equal the number of "
+            f"web-submitted directions: expected {len(directions)}, got {required_count}"
+        )
+
+    direction_ids: list[str] = []
+    for index, direction in enumerate(directions, start=1):
+        direction_id = direction.get("direction_id")
+        if not isinstance(direction_id, str) or not direction_id:
+            raise ValueError(f"Direction {index} has no direction_id")
+        direction_ids.append(direction_id)
+
+        candidates = direction.get("candidates")
+        if not isinstance(candidates, list) or not candidates:
+            raise ValueError(f"Direction {direction_id} has no candidates")
+
+        scope = direction.get("material_scope")
+        if scope not in {"key_chapter_packet", "full_authorized_text"}:
+            raise ValueError(f"Direction {direction_id} has invalid material_scope: {scope}")
+
+        full_text_required = direction.get("full_text_required")
+        if full_text_required != (scope == "full_authorized_text"):
+            raise ValueError(
+                f"Direction {direction_id} full_text_required conflicts with material_scope"
+            )
+
+    if len(direction_ids) != len(set(direction_ids)):
+        raise ValueError("Direction IDs must be unique within one parent task")
+
+
 def child_id(task_id: str, direction_id: str) -> str:
     return f"{task_id}-{direction_id}"
 
 
 def build_child_request(task: dict[str, Any], direction: dict[str, Any]) -> dict[str, Any]:
     scope = direction["material_scope"]
+    candidates = direction["candidates"]
+    candidate_count = len(candidates)
     request: dict[str, Any] = {
         "schema_version": "1.2",
         "request_id": child_id(task["task_id"], direction["direction_id"]),
@@ -60,15 +101,16 @@ def build_child_request(task: dict[str, Any], direction: dict[str, Any]) -> dict
         "research_purpose": (
             f"Parent directional task {task['task_id']}. "
             f"Functional duty: {direction['functional_duty']} "
-            "Try the five candidates strictly in listed order and stop after the first "
-            "identity-verified, quality-cleared result at the required material scope. "
-            "If a candidate fails, continue to the next candidate in this same direction. "
-            "Do not treat another direction as satisfying this request. "
+            f"Try the {candidate_count} web-submitted candidates strictly in listed "
+            "order and stop after the first identity-verified, quality-cleared result "
+            "at the required material scope. If a candidate fails, continue to the "
+            "next candidate in this same direction. Do not treat another direction "
+            "as satisfying this request. "
             f"Required material scope: {scope}. Reason: {direction['material_scope_reason']}"
         ),
         "priority": "urgent",
         "min_effective_samples": 1,
-        "max_attempts": 5,
+        "max_attempts": candidate_count,
         "fallback_round": 0,
         "parent_request_id": task["task_id"],
         "analysis_engine": "server_codex",
@@ -81,16 +123,17 @@ def build_child_request(task: dict[str, Any], direction: dict[str, Any]) -> dict
         "books": [],
     }
     if scope == "key_chapter_packet":
+        packet_plan = direction.get("packet_plan", {})
         request.update(
             {
-                "packet_front_chapters": 6,
-                "packet_middle_chapters": 2,
-                "packet_tail_chapters": 2,
-                "packet_chapter_concurrency": 4,
+                "packet_front_chapters": packet_plan.get("front_chapters", 6),
+                "packet_middle_chapters": packet_plan.get("middle_chapters", 2),
+                "packet_tail_chapters": packet_plan.get("tail_chapters", 2),
+                "packet_chapter_concurrency": packet_plan.get("chapter_concurrency", 4),
             }
         )
 
-    for candidate in direction["candidates"]:
+    for candidate in candidates:
         request["books"].append(
             {
                 "title": candidate["title"],
@@ -120,7 +163,6 @@ def effective_book_for_direction(
         if required_scope == "full_authorized_text":
             if book.get("acquisition_status") not in {"downloaded", "teardown_ready"}:
                 continue
-            # A key-chapter Packet never satisfies a full-book direction.
             if not book.get("teardown_path"):
                 continue
         else:
@@ -135,25 +177,44 @@ def effective_book_for_direction(
 
 
 def default_parent_status(task: dict[str, Any]) -> dict[str, Any]:
+    directions = task["directions"]
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "task_id": task["task_id"],
         "status": "running",
         "updated_at": now_iso(),
         "current_direction_index": 0,
-        "required_direction_count": len(task["directions"]),
+        "required_direction_count": len(directions),
         "completed_direction_count": 0,
         "directions": [
             {
                 "direction_id": direction["direction_id"],
                 "name": direction["name"],
                 "required_material_scope": direction["material_scope"],
+                "candidate_count": len(direction["candidates"]),
                 "status": "waiting",
                 "child_request_id": child_id(task["task_id"], direction["direction_id"]),
             }
-            for direction in task["directions"]
+            for direction in directions
         ],
     }
+
+
+def validate_existing_parent_status(
+    task: dict[str, Any], parent_status: dict[str, Any]
+) -> None:
+    directions = task["directions"]
+    states = parent_status.get("directions")
+    if not isinstance(states, list) or len(states) != len(directions):
+        raise ValueError(
+            "Existing parent status direction count does not match the current web task"
+        )
+    for direction, state in zip(directions, states):
+        if direction["direction_id"] != state.get("direction_id"):
+            raise ValueError(
+                "Existing parent status direction order/IDs do not match the current web task"
+            )
+    parent_status["required_direction_count"] = len(directions)
 
 
 def git_commit(repo: Path, paths: list[Path], message: str, push: bool) -> None:
@@ -176,10 +237,12 @@ def run(args: argparse.Namespace) -> int:
         raise FileNotFoundError(f"Directional task not found: {task_path}")
 
     task = read_json(task_path)
+    validate_task(task)
     result_path = (
         repo / "sample-orchestrations" / "results" / args.task_id / "status.json"
     )
     parent_status = read_json(result_path) if result_path.exists() else default_parent_status(task)
+    validate_existing_parent_status(task, parent_status)
     changed: list[Path] = []
     directions = task["directions"]
 
@@ -214,25 +277,24 @@ def run(args: argparse.Namespace) -> int:
                     }
                 )
                 parent_status["completed_direction_count"] = sum(
-                    1 for item in parent_status["directions"]
+                    1
+                    for item in parent_status["directions"]
                     if item["status"] == "completed"
                 )
                 continue
 
             if child_status.get("status") in TERMINAL_CHILD_STATUSES:
+                candidate_count = len(direction["candidates"])
                 direction_state.update(
                     {
                         "status": "manual_material_required",
                         "manual_material_required_at": now_iso(),
                         "manual_material_reason": (
-                            "All five candidates failed, or no result matched required scope "
-                            f"{direction['material_scope']}."
+                            f"All {candidate_count} candidates failed, or no result matched "
+                            f"required scope {direction['material_scope']}."
                         ),
                     }
                 )
-                # A failed direction is never allowed to satisfy another one,
-                # but it also must not idle later independent directions while
-                # waiting for a human-supplied complete text.
                 continue
 
             direction_state["status"] = "running"
@@ -257,7 +319,9 @@ def run(args: argparse.Namespace) -> int:
             changed.append(result_path)
         break
     else:
-        completed_count = sum(1 for item in parent_status["directions"] if item["status"] == "completed")
+        completed_count = sum(
+            1 for item in parent_status["directions"] if item["status"] == "completed"
+        )
         parent_status["completed_direction_count"] = completed_count
         parent_status["updated_at"] = now_iso()
         if completed_count == len(directions):
@@ -266,7 +330,8 @@ def run(args: argparse.Namespace) -> int:
         else:
             parent_status["status"] = "manual_material_required"
             parent_status["manual_direction_ids"] = [
-                item["direction_id"] for item in parent_status["directions"]
+                item["direction_id"]
+                for item in parent_status["directions"]
                 if item.get("status") == "manual_material_required"
             ]
         if args.execute:
