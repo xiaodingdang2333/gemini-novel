@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.3",
+  "schema_version": "1.4",
   "standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
-  "scope": "ALL_DIRECTORIES_UNDER_NOVELS",
+  "scope": "ALL_NEW_TOUCHED_OR_ACTIVE_PROJECTS_UNDER_NOVELS",
   "authority": "workflow/v2.2-LTS",
   "required_root_files": [
     "00_作品总控.md",
@@ -38,15 +38,17 @@
     "归档"
   ],
   "required_engineering_files": [
-    "工程元数据/PROJECT_LAYOUT.json",
-    "工程元数据/QUALITY_GATE_REGISTRY.json",
-    "工程元数据/CREATIVE_CRAFT_PROFILE.json",
     "工程元数据/CREATIVE_CRAFT_AUDIT_REGISTRY.json",
-    "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
-    "工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json",
-    "工程元数据/PUBLICATION_PROFILE.json",
+    "工程元数据/CREATIVE_CRAFT_PROFILE.json",
+    "工程元数据/EFFECTIVE_RULESET_LOAD_RECEIPT.json",
+    "工程元数据/LAYOUT_NORMALIZATION_RECEIPT.json",
     "工程元数据/PRODUCTION_PREFLIGHT.json",
-    "工程元数据/LAYOUT_NORMALIZATION_RECEIPT.json"
+    "工程元数据/PROJECT_LAYOUT.json",
+    "工程元数据/PUBLICATION_PROFILE.json",
+    "工程元数据/QUALITY_GATE_REGISTRY.json",
+    "工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json",
+    "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "工程元数据/市场引用/PROJECT_MARKET_SLICE.json"
   ],
   "chapter_filename_standard": {
     "directory": "正文",
@@ -123,5 +125,11 @@
     "L2": "L2_线路层",
     "L3": "L3_章层",
     "L4": "L4_热状态"
+  },
+  "validation_scope_policy": {
+    "default": "ACTIVE_PROJECT_ONLY",
+    "on_change": "NEW_OR_TOUCHED_PROJECTS_PLUS_ACTIVE_PROJECT",
+    "all_projects": "EXPLICIT_OPT_IN_ONLY",
+    "legacy_untouched_projects": "DO_NOT_BLOCK_CURRENT_PRODUCTION"
   }
 }

@@ -80,7 +80,7 @@
   "chapter_ledger_storage": {
     "canonical_new_chapter_path": "章节事实账本/CHxxx.json",
     "schema": "server-integration/schemas/chapter-ledger-shard.schema.json",
-    "legacy_aggregate": "08_章节事实账本.md"
+    "legacy_read_adapter": "MIGRATION_ONLY_NOT_CANONICAL"
   },
   "trigger_dispatch_protocol": "TRIGGER_DISPATCH",
   "recovery_protocol": "LOCAL_PROJECT_RECOVERY",
@@ -166,14 +166,12 @@
     "knowledge": "06_人物认知权限.md",
     "chapter_contract": "07_章节功能与合同协议.md",
     "chapter_delta": "章节事实账本/CHxxx.json",
-    "chapter_delta_legacy_aggregate": "08_章节事实账本.md",
-    "review_log": "09_QA问题与修复记录.md",
     "locked_canon": "L0_永久圣经/",
     "volume_state": "L1_卷层/current",
     "arc_state": "L2_线路层/current",
     "runtime_state": "L4_热状态/current",
-    "growth": "成长锁/",
-    "scale": "尺度账本/",
+    "growth": "L0_永久圣经/成长锁/",
+    "scale": "L0_永久圣经/尺度账本/",
     "commit_state": "提交事务/",
     "market_knowledge": "EXTERNAL:番茄小说市场拆书知识库",
     "master_plan_lock": "工程元数据/MASTER_PLAN_LOCK.json",
@@ -192,7 +190,7 @@
   "no_theoretical_process_additions": true,
   "directionless_market_scan_protocol": "MARKET_OPPORTUNITY_SCAN",
   "project_market_slice_required": true,
-  "project_market_slice_path": "市场引用/PROJECT_MARKET_SLICE.json",
+  "project_market_slice_path": "工程元数据/市场引用/PROJECT_MARKET_SLICE.json",
   "market_kb_batch_merge_protocol": "KB_BATCH_MERGE",
   "market_kb_update_transaction": true,
   "sample_fingerprint_fields": [
@@ -212,8 +210,8 @@
   ],
   "latest_evidence_based_change": {
     "date": "2026-07-17",
-    "change": "HUMAN_CONFIRMED_MASTER_PLAN_AND_ATOMIC_PROMOTION_GATE",
-    "evidence_ref": "workflow/route-checkpoints/GLOBAL_WORKFLOW_AND_REDUNDANCY_AUDIT_20260717.md"
+    "change": "CURRENT_ROUTE_CANONICAL_PATH_SCOPED_LAYOUT_VALIDATION_AND_EXACT_BLOB_EVIDENCE_CLOSURE",
+    "evidence_ref": "workflow/route-checkpoints/CURRENT_WORKFLOW_DEEP_AUDIT_20260717.json"
   },
   "master_plan_gate_protocol": "NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE",
   "master_plan_gate_policy": "workflow/v2.2-LTS/WORKFLOW_NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717.md",
@@ -221,5 +219,12 @@
   "master_plan_gate_required_before_chapter_1": true,
   "master_plan_change_actor": "human_user_only",
   "atomic_chapter_promotion_protocol": "ATOMIC_CHAPTER_PROMOTION_TRANSACTION",
-  "atomic_chapter_state_runtime": "scripts/novel_quality_runtime/validate_atomic_chapter_state.py"
+  "atomic_chapter_state_runtime": "scripts/novel_quality_runtime/validate_atomic_chapter_state.py",
+  "layout_validation_scope": "NEW_TOUCHED_OR_ACTIVE_PROJECT_ONLY",
+  "current_project_resolution": "CURRENT.system.active_project_id_AND_active_project_path_THEN_CURRENT.current_task_THEN_EXPLICIT_USER_SELECTION",
+  "legacy_compatibility": {
+    "chapter_aggregate": "08_章节事实账本.md",
+    "qa_log": "09_QA问题与修复记录.md",
+    "read_policy": "MIGRATION_ONLY_NOT_CANONICAL_AUTHORITY"
+  }
 }

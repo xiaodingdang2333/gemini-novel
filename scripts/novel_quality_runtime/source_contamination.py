@@ -378,32 +378,31 @@ def _review_source(
 
 
 def _project_surface_paths(project: Path, layout: dict[str, Any], include_formal: bool) -> list[Path]:
+    """Return canonical generation surfaces only; archives and legacy paths are excluded."""
     paths: set[Path] = set()
     for name in (
-        "00_PROJECT.json",
-        "00_作品总控.md",
-        "01_世界观索引.md",
-        "L1_全书主状态.md",
-        "大纲.md",
-        "设定.md",
-        "世界观.md",
-        "人物.md",
-        "章节合同.md",
+        "00_PROJECT.json", "00_作品总控.md", "01_世界观索引.md", "02_人物状态库.md",
+        "03_时间线.md", "04_伏笔与谜题库.md", "05_物品流转表.md", "06_人物认知权限.md",
+        "07_章节功能与合同协议.md", "全书总纲.md", "CHAPTER_LENGTH_CONTRACT.md",
     ):
-        path = project / name
-        if path.is_file():
-            paths.add(path)
-    for name in ("L0_永久圣经", "L2_分卷状态", "L3_ARC状态", "L4_热状态", "大纲", "设定", "世界观", "人物", "章节合同"):
+        candidate = project / name
+        if candidate.is_file():
+            paths.add(candidate)
+    for name in (
+        "L0_永久圣经", "L1_卷层", "L2_线路层", "L3_章层", "L4_热状态",
+        "大纲", "设定", "章节合同",
+    ):
         directory = project / name
         if directory.is_dir():
-            paths.update(path for path in directory.rglob("*") if path.is_file() and path.suffix.lower() in {".md", ".json", ".txt"})
+            paths.update(
+                candidate for candidate in directory.rglob("*")
+                if candidate.is_file() and candidate.suffix.lower() in {".md", ".json", ".txt"}
+            )
     if include_formal:
         formal = project / str(layout.get("formal_dir", "正文"))
         if formal.is_dir():
-            paths.update(path for path in formal.glob("*.md") if path.is_file())
+            paths.update(candidate for candidate in formal.glob("*.md") if candidate.is_file())
     return sorted(paths)
-
-
 def _name_hits(paths: list[Path], project: Path, protected_names: dict[str, str]) -> list[dict[str, str]]:
     hits: list[dict[str, str]] = []
     for path in paths:

@@ -1,0 +1,38 @@
+name: Current Workflow Integrity
+
+on:
+  pull_request:
+    paths:
+      - 'CURRENT.json'
+      - 'workflow/v2.2-LTS/**'
+      - 'scripts/novel_quality_runtime/**'
+      - 'scripts/validate_novel_project_layout.py'
+      - 'novels/全县等死，我把死县救活了/**'
+      - '.github/workflows/current-workflow-integrity.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'CURRENT.json'
+      - 'workflow/v2.2-LTS/**'
+      - 'scripts/novel_quality_runtime/**'
+      - 'scripts/validate_novel_project_layout.py'
+      - 'novels/全县等死，我把死县救活了/**'
+      - '.github/workflows/current-workflow-integrity.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate current workflow and active project
+        run: |
+          python scripts/novel_quality_runtime/validate_current_workflow_integrity.py \
+            --project-dir 'novels/全县等死，我把死县救活了' \
+            --formal-until 4 \
+            --output-json /tmp/current-workflow-integrity.json

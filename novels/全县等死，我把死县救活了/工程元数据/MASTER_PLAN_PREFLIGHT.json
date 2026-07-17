@@ -1,13 +1,26 @@
 {
-  "gate": "MASTER_PLAN_LOCK_GATE_V1",
+  "gate": "MASTER_PLAN_LOCK_GATE_V2",
   "project": "全县等死，我把死县救活了",
-  "checked_at": "2026-07-17T12:52:04.162132+00:00",
+  "checked_at": "2026-07-17T14:08:12.490977+00:00",
   "result": "PASS",
   "checks": [
     {
       "code": "MASTER_PLAN_LOCK_EXISTS",
       "result": "PASS",
-      "evidence": "/home/runner/work/chatgpt-novel-production-system/chatgpt-novel-production-system/novels/全县等死，我把死县救活了/工程元数据/MASTER_PLAN_LOCK.json"
+      "evidence": "novels/全县等死，我把死县救活了/工程元数据/MASTER_PLAN_LOCK.json"
+    },
+    {
+      "code": "MASTER_PLAN_LOCK_SCHEMA",
+      "result": "PASS",
+      "evidence": "1.0"
+    },
+    {
+      "code": "MASTER_PLAN_PROJECT_MATCH",
+      "result": "PASS",
+      "evidence": {
+        "lock": "dead-county-revival-001",
+        "project": "dead-county-revival-001"
+      }
     },
     {
       "code": "HUMAN_CONFIRMED_LOCKED",
@@ -18,6 +31,29 @@
       "code": "HUMAN_DECISION_RECEIPT_EXISTS",
       "result": "PASS",
       "evidence": "/home/runner/work/chatgpt-novel-production-system/chatgpt-novel-production-system/novels/全县等死，我把死县救活了/audits/HUMAN_MASTER_PLAN_DECISION_20260717.json"
+    },
+    {
+      "code": "HUMAN_DECISION_PROJECT_MATCH",
+      "result": "PASS",
+      "evidence": "dead-county-revival-001"
+    },
+    {
+      "code": "HUMAN_DECISION_PLAN_MATCH",
+      "result": "PASS",
+      "evidence": {
+        "decision": null,
+        "lock": "PLAN_02_FROM_ONE_COUNTY_TO_THE_REALM"
+      }
+    },
+    {
+      "code": "LATEST_HUMAN_CHANGE_EXISTS",
+      "result": "PASS",
+      "evidence": "/home/runner/work/chatgpt-novel-production-system/chatgpt-novel-production-system/novels/全县等死，我把死县救活了/audits/HUMAN_MASTER_PLAN_CHANGE_20260717_01.json"
+    },
+    {
+      "code": "LATEST_HUMAN_CHANGE_PROJECT_MATCH",
+      "result": "PASS",
+      "evidence": "dead-county-revival-001"
     },
     {
       "code": "MASTER_OUTLINE_EXISTS",
@@ -163,6 +199,34 @@
       "evidence": {
         "expected": "0123f53c51cdefbd06021cc3b7a3f3e3bf06c14679ebb5beadbdfd349916808c",
         "actual": "0123f53c51cdefbd06021cc3b7a3f3e3bf06c14679ebb5beadbdfd349916808c"
+      }
+    },
+    {
+      "code": "LOCKED_SHA_SET_EXACT",
+      "result": "PASS",
+      "evidence": {
+        "expected": [
+          "L1_卷层/VOL01_死县九十日.md",
+          "L1_卷层/VOL02_活人比数字重要.md",
+          "L1_卷层/VOL03_一条商路养活一座城.md",
+          "L1_卷层/VOL04_谁有资格决定一县生死.md",
+          "L1_卷层/VOL05_强县吞弱县.md",
+          "L1_卷层/VOL06_一郡十二县.md",
+          "L1_卷层/VOL07_天下撤县令.md",
+          "L1_卷层/VOL08_山河新册.md",
+          "全书总纲.md"
+        ],
+        "actual": [
+          "L1_卷层/VOL01_死县九十日.md",
+          "L1_卷层/VOL02_活人比数字重要.md",
+          "L1_卷层/VOL03_一条商路养活一座城.md",
+          "L1_卷层/VOL04_谁有资格决定一县生死.md",
+          "L1_卷层/VOL05_强县吞弱县.md",
+          "L1_卷层/VOL06_一郡十二县.md",
+          "L1_卷层/VOL07_天下撤县令.md",
+          "L1_卷层/VOL08_山河新册.md",
+          "全书总纲.md"
+        ]
       }
     }
   ],
