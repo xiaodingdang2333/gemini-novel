@@ -2,7 +2,7 @@ name: Workflow system repair 20260717
 
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
     paths:
       - '.repair-trigger-20260717'
 
@@ -26,19 +26,34 @@ jobs:
           python-version: '3.11'
 
       - name: Assemble and syntax-check repair script
+        id: compile
+        continue-on-error: true
         run: |
           cat .repair_source_20260717/part*.pyfrag > scripts/repair_workflow_system_20260717.py
-          python -m py_compile scripts/repair_workflow_system_20260717.py
+          set -o pipefail
+          python -m py_compile scripts/repair_workflow_system_20260717.py 2>&1 | tee .repair-compile.log
+
+      - name: Commit compile diagnostic
+        if: steps.compile.outcome == 'failure'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .repair-compile.log
+          git commit -m "chore: record repair compile diagnostic"
+          git push origin HEAD:${{ github.head_ref }}
 
       - name: Run repair and closure audit
+        if: steps.compile.outcome == 'success'
         run: python scripts/repair_workflow_system_20260717.py
 
       - name: Remove bootstrap payloads
+        if: steps.compile.outcome == 'success'
         run: |
           rm -rf .repair_source_20260717 .repair_payload_20260717
-          rm -f scripts/repair_workflow_system_20260717.py
+          rm -f scripts/repair_workflow_system_20260717.py .repair-compile.log
 
       - name: Commit repaired workflow system to PR branch
+        if: steps.compile.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
