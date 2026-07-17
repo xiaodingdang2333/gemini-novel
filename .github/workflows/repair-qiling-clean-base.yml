@@ -2,9 +2,6 @@ name: Repair Qiling clean base
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/repair-qiling-clean-base.yml'
 
 permissions:
   contents: write
@@ -19,14 +16,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Apply chapter-specific original expansion CH002-CH006
-        run: python scripts/repair_qiling_original_expansion_batch_002_006.py
+      - name: Apply chapter-specific original expansion CH007-CH012
+        run: python scripts/repair_qiling_original_expansion_batch_007_012.py
       - name: Commit repaired chapters and audit
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add "novels/七零听声鉴宝：她靠收破烂掀翻全厂"
-          git diff --cached --quiet || git commit -m "repair(qiling): original expansion CH002-CH006"
+          git diff --cached --quiet || git commit -m "repair(qiling): original expansion CH007-CH012"
           git push
-
-# trigger: 2026-07-17-original-expansion-002-006-r2
