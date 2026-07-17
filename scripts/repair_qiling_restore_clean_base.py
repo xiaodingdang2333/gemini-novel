@@ -27,9 +27,10 @@ def blob_sha(data: bytes) -> str:
     return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
 
 
-# Avoid passing the Chinese directory as a git pathspec: some runners return no matches.
+# List the whole tree with quotePath disabled so Chinese paths stay literal.
 all_paths = subprocess.check_output(
-    ["git", "ls-tree", "-r", "--name-only", BASE], text=True
+    ["git", "-c", "core.quotepath=false", "ls-tree", "-r", "--name-only", BASE],
+    text=True,
 ).splitlines()
 body_prefix = f"novels/{TITLE}/正文/"
 source_tree_paths = [p for p in all_paths if p.startswith(body_prefix) and p.endswith(".md")]
