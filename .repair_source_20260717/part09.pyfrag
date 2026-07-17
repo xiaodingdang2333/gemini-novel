@@ -1,0 +1,71 @@
+
+
+def closure_checks() -> dict[str, Any]:
+    checks=[]; failures=[]
+    def add(code,ok,e=None): checks.append({"code":code,"result":"PASS" if ok else "FAIL","evidence":e}); failures.extend([] if ok else [code])
+    # Ruleset closure
+    eff=read_json(WF/"EFFECTIVE_RULESET.json")
+    mism=[]
+    for row in eff["required_rule_files"]:
+        p=ROOT/row["path"]
+        if not p.exists() or git_blob_sha(p)!=row["git_blob_sha"]: mism.append({"path":row["path"],"exists":p.exists(),"expected":row["git_blob_sha"],"actual":git_blob_sha(p) if p.exists() else None})
+    add("EFFECTIVE_RULESET_CLOSURE",not mism,mism)
+    cur=read_json(ROOT/"CURRENT.json"); add("CURRENT_RULESET_POINTER",cur["system"]["effective_ruleset_id"]==eff["ruleset_id"] and cur["system"]["effective_ruleset_manifest_blob_sha"]==git_blob_sha(WF/"EFFECTIVE_RULESET.json"),cur["system"])
+    add("PROJECT_IN_CURRENT","dead-county-revival-001" in cur.get("novels",{}),None)
+    reg=read_json(ROOT/"workflow/PROJECT_REGISTRY.json"); add("PROJECT_IN_REGISTRY",any(x.get("project_id")=="dead-county-revival-001" for x in reg.get("projects",[])),None)
+    # Layout validator current project plus all projects (report but only active current must pass; global may reveal legacy projects).
+    lv=run([sys.executable,str(ROOT/"scripts/validate_novel_project_layout.py")],check=False)
+    try: lvj=json.loads(lv.stdout)
+    except Exception: lvj={}
+    current_row=next((x for x in lvj.get("projects",[]) if x.get("project")==PROJECT.name),{})
+    add("CURRENT_PROJECT_LAYOUT_PASS",current_row.get("result")=="PASS",current_row)
+    # Master plan and preflight
+    mp=run([sys.executable,str(RUNTIME/"validate_master_plan_lock.py"),"--project-dir",PROJECT_REL.as_posix()],check=False); add("MASTER_PLAN_VALIDATOR_PASS",mp.returncode==0,mp.stdout[-2000:])
+    pf=read_json(PROJECT/"工程元数据/PRODUCTION_PREFLIGHT.json"); add("PRODUCTION_PREFLIGHT_PASS",pf.get("production_preflight_result")=="PASS",pf.get("production_blocking_codes"))
+    at=read_json(PROJECT/"检查点/ATOMIC_STATE_CH004_20260717.json"); add("ATOMIC_STATE_PASS",at.get("result")=="PASS",at.get("blocking_codes"))
+    # Active redundancy/conflict scan.
+    active_conflicts=[PROJECT/"工程元数据/PROJECT_MANIFEST.json",PROJECT/"大纲/CH001_CH030_商业主线规划.md",WF/"EFFECTIVE_RULESET_ADDENDUM_20260717_MASTER_PLAN_GATE.json",ROOT/"scripts/candidate_quality_runtime",PROJECT/"章节事实账本/CH001_CH003_FACT_LEDGER.md",PROJECT/"章节事实账本/CH004_FACT_LEDGER.md"]
+    add("NO_ACTIVE_REDUNDANT_CONFLICT_PATHS",not any(p.exists() for p in active_conflicts),[rel(p) for p in active_conflicts if p.exists()])
+    add("NO_MANUAL_QA_IN_CHECKPOINT",not list((PROJECT/"检查点").glob("CH*_STRONG_QA_*.json")),[p.name for p in (PROJECT/"检查点").glob("CH*_STRONG_QA_*.json")])
+    # Status sync.
+    pj=read_json(PROJECT/"00_PROJECT.json"); q=read_json(PROJECT/"工程元数据/QUALITY_GATE_REGISTRY.json"); s=read_json(PROJECT/"工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json"); c=read_json(PROJECT/"工程元数据/CREATIVE_CRAFT_AUDIT_REGISTRY.json")
+    add("STATUS_CH004_SYNC",pj.get("formal_until")==4 and q.get("formal_until")==4 and s.get("audited_chapters",{}).get("CH004")=="PASS" and c.get("audited_chapters",{}).get("CH004")=="PASS",{"project":pj.get("formal_until"),"quality":q.get("formal_until"),"source":s.get("audited_chapters",{}).get("CH004"),"craft":c.get("audited_chapters",{}).get("CH004")})
+    # Required sharded ledgers and transactions.
+    add("LEDGERS_CH001_CH004",all((PROJECT/f"章节事实账本/CH{i:03d}.json").is_file() for i in range(1,5)),None)
+    add("TRANSACTIONS_CH001_CH004",all((PROJECT/f"提交事务/COMMIT_CH{i:03d}_R1.json").is_file() for i in range(1,5)),None)
+    return {"schema_version":"1.0","audit_id":"GLOBAL_WORKFLOW_CLOSURE_AUDIT_20260717","checked_at":ISO,"scope":"effective ruleset, canonical runtime, directory standard, project registries, current project exact-blob promotion, active redundancy","result":"PASS" if not failures else "FAIL","checks":checks,"blocking_codes":failures,"note":"Global legacy projects are reported by the layout validator but are not silently rewritten by this repair; the current active project and the canonical workflow control plane must pass."}
+
+
+def update_ruleset_hashes_after_outputs() -> None:
+    # Outputs and registries changed after the first ruleset build only if they are listed (they are not),
+    # but workflow/project registry is referenced by CURRENT, not ruleset. Refresh changed listed files once.
+    p=WF/"EFFECTIVE_RULESET.json"; d=read_json(p)
+    for row in d["required_rule_files"]:
+        fp=ROOT/row["path"]
+        if fp.exists(): row["git_blob_sha"]=git_blob_sha(fp)
+    write_json(p,d)
+    manifest_sha=git_blob_sha(p)
+    cur=read_json(ROOT/"CURRENT.json"); cur["system"]["effective_ruleset_manifest_blob_sha"]=manifest_sha; write_json(ROOT/"CURRENT.json",cur)
+    rec=read_json(PROJECT/"工程元数据/EFFECTIVE_RULESET_LOAD_RECEIPT.json"); rec["manifest_blob_sha"]=manifest_sha; write_json(PROJECT/"工程元数据/EFFECTIVE_RULESET_LOAD_RECEIPT.json",rec)
+    pj=read_json(PROJECT/"00_PROJECT.json"); pj["effective_ruleset_manifest_blob_sha"]=manifest_sha; write_json(PROJECT/"00_PROJECT.json",pj)
+
+
+def main() -> int:
+    if not PROJECT.exists(): raise SystemExit(f"project missing: {PROJECT}")
+    build_master_plan_validator(); build_atomic_validator(); build_preflight(); write_policies()
+    patch_layout_standard(); patch_layout_validator(); patch_workflow_json(); patch_protocol_bindings(); patch_protocol_index()
+    archive_global_redundancy(); patch_project_layout_and_metadata(); repair_source_baseline(); ensure_master_lock_hashes(); plans=repair_contracts(); patch_active_project_state(); build_ledgers_and_audits(plans); patch_registries(); patch_ruleset(); update_ruleset_hashes_after_outputs()
+    # Preflight receipt depends on final ruleset hash. Run then update state outputs.
+    run_preflight_and_atomic()
+    report=closure_checks(); write_json(ROOT/"workflow/route-checkpoints/GLOBAL_WORKFLOW_CLOSURE_AUDIT_20260717.json",report)
+    if report["result"]!="PASS":
+        print(json.dumps(report,ensure_ascii=False,indent=2)); return 1
+    # Replace the previous finding report's status with resolved pointer without erasing history.
+    old=ROOT/"workflow/route-checkpoints/GLOBAL_WORKFLOW_AND_REDUNDANCY_AUDIT_20260717.md"
+    if old.exists():
+        t=read_text(old)
+        if "## 修复状态" not in t: t += "\n## 修复状态\n\n上述问题已由`GLOBAL_WORKFLOW_CLOSURE_AUDIT_20260717.json`逐项复验关闭。后续以闭环审计JSON为当前状态权威，本文件保留为问题发现历史。\n"
+        write_text(old,t)
+    print(json.dumps(report,ensure_ascii=False,indent=2)); return 0
+
+if __name__=="__main__": raise SystemExit(main())
