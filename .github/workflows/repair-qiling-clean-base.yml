@@ -21,8 +21,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Apply chapter-specific original expansion CH013-CH018
-        run: python scripts/repair_qiling_original_expansion_batch_013_018.py
+      - name: Apply chapter-specific original expansion CH019-CH024
+        run: python scripts/repair_qiling_original_expansion_batch_019_024.py
       - name: Commit repaired chapters and audit
         run: |
           git config user.name github-actions[bot]
@@ -32,6 +32,6 @@ jobs:
             echo "No repair changes to commit."
             exit 0
           fi
-          git commit -m "repair(qiling): original expansion CH013-CH018"
+          git commit -m "repair(qiling): original expansion CH019-CH024"
           git pull --rebase origin main
           git push origin HEAD:main
