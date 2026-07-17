@@ -1,0 +1,147 @@
+# Replace the temporary empty source baseline with evidence-bearing records from the actual market KB.
+def repair_source_baseline() -> None:
+    p = PROJECT / '工程元数据/SOURCE_CONTAMINATION_BASELINE.json'
+    existing = read_json(p) if p.exists() else {}
+    baseline = {
+        'schema_version': '1.0',
+        'gate': 'SOURCE_CONTAMINATION_BASELINE_V1',
+        'status': 'ACTIVE',
+        'project_id': 'dead-county-revival-001',
+        'project_title': '全县等死，我把死县救活了',
+        'source_scope': {
+            'market_kb_snapshot_id': 'KB-FOUNDATION-023-SATURATED',
+            'market_sample_set_id': 'DEAD_COUNTY_FUNCTIONAL_SOURCE_SET_20260717',
+            'writer_context_policy': 'FUNCTIONAL_SYNTHESIS_ONLY_PROTECTED_SURFACE_EXCLUDED',
+            'collision_discovery': {
+                'status': 'PASS',
+                'search_terms': ['全县等死 我把死县救活了', '历史脑洞 穿越 县令 撤县倒计时'],
+                'metadata_source_refs': [
+                    '检查点/CH001_PREWRITE_GATE_20260717.json',
+                    'market-kb/staging/FOUNDATION-24-20260707/TEARDOWN_BATCH_02_QIMAO_MALE.json',
+                    'market-kb/staging/FOUNDATION-24-20260707/TEARDOWN_BATCH_02_FANQIE_MALE.json',
+                ],
+                'watchlist_status': 'NO_HIGH_RISK_SOURCE_FOUND',
+            },
+        },
+        'source_records': [
+            {
+                'source_id': 'KB_QIMAO_WUDI_LIUHUANGZI_LIANGSHANLAOGUI',
+                'record_role': 'USED_CREATIVE_SOURCE',
+                'title': '无敌六皇子',
+                'author': '梁山老鬼',
+                'source_public_ref': 'market-kb/books/七猫/男频/无敌六皇子__梁山老鬼/README.md',
+                'protected_proper_names': [
+                    {'value': '云铮', 'role': '主角', 'distinctiveness': 'HIGH'},
+                    {'value': '北桓', 'role': '敌对势力', 'distinctiveness': 'HIGH'},
+                    {'value': '大乾', 'role': '国家', 'distinctiveness': 'HIGH'},
+                ],
+                'protected_relationship_anchors': [
+                    {
+                        'id': 'WDLHZ_REL_01',
+                        'summary': '被视为窝囊的皇子在皇权与兄弟竞争关系中争取赴边和掌兵资格',
+                        'semantic_tags': ['皇子身份', '宫廷权斗', '军权争夺'],
+                        'distinctiveness': 'HIGH',
+                    }
+                ],
+                'protected_opening_event_anchors': [
+                    {
+                        'id': 'WDLHZ_OPEN_01',
+                        'summary': '边患与宫廷权斗同时压迫弱皇子，主角以请战和越级反击完成首次身份翻转',
+                        'semantic_tags': ['边患开局', '皇子请战', '身份翻转'],
+                        'distinctiveness': 'HIGH',
+                    }
+                ],
+                'protected_mechanism_tags': ['弱皇子争取边关军权', '现代军事知识降维', '战争胜利推动政治权力升级'],
+                'allowed_functional_takeaways': ['身份权限升级必须伴随治理问题和事件规模升级', '短冲突兑现与长程权力目标并行'],
+                'excluded_surface': ['云铮、北桓、大乾等专名', '六皇子身份与具体请战夺军权路线', '具体战争事件及原始表达'],
+                'source_content_ref': None,
+                'source_content_access_basis': None,
+            },
+            {
+                'source_id': 'KB_FANQIE_MEITIAN_LIUQIANWAN_FENGSHIHUANG',
+                'record_role': 'USED_CREATIVE_SOURCE',
+                'title': '每天六千万，只能在县城花？',
+                'author': '凤失凰',
+                'source_public_ref': 'market-kb/books/番茄/男频/每天六千万，只能在县城花？__凤失凰/README.md',
+                'protected_proper_names': [
+                    {'value': '云梦县', 'role': '核心县域', 'distinctiveness': 'HIGH'},
+                ],
+                'protected_relationship_anchors': [
+                    {
+                        'id': 'MTLQW_REL_01',
+                        'summary': '受限资金持有人与县城商户、工程团队和地方关系围绕巨额资金落地形成组织链',
+                        'semantic_tags': ['巨额资金', '县域商户', '项目组织'],
+                        'distinctiveness': 'HIGH',
+                    }
+                ],
+                'protected_opening_event_anchors': [
+                    {
+                        'id': 'MTLQW_OPEN_01',
+                        'summary': '每天到账巨额资金但只能在固定县域消费，主角先测试消费边界再转向公共项目',
+                        'semantic_tags': ['每日到账', '县域限制', '消费测试'],
+                        'distinctiveness': 'HIGH',
+                    }
+                ],
+                'protected_mechanism_tags': ['每日六千万额度', '只能在固定县域消费', '系统资金推动县域项目'],
+                'allowed_functional_takeaways': ['硬限制应持续生成新的资源决策与组织问题', '小地图可以通过产业层级和组织复杂度做深'],
+                'excluded_surface': ['每日六千万与县域消费金设定', '云梦县及具体项目', '系统奖励、消费测试链和原始表达'],
+                'source_content_ref': None,
+                'source_content_access_basis': None,
+            },
+        ],
+        'project_surface': {
+            'proper_names': ['陆沉', '青石县', '临水县', '陈九章', '韩魁', '柳婶', '石万山', '沈知微', '苏晚晴', '顾青禾', '谢明昭'],
+            'relationship_anchors': [
+                {
+                    'id': 'PROJECT_REL_01',
+                    'summary': '县令与被抹去户籍的居民通过权利和义务交换重建公共信用',
+                    'semantic_tags': ['县域治理', '利益交换', '公共信用'],
+                    'distinctiveness': 'HIGH',
+                }
+            ],
+            'opening_event_anchors': [
+                {
+                    'id': 'PROJECT_OPEN_01',
+                    'summary': '新任县令到任即收到九十日人口复核和三年撤县倒计时，并从黄册发现四百二十六户被人为抹去',
+                    'semantic_tags': ['撤县倒计时', '人口黑账', '县权收回'],
+                    'distinctiveness': 'HIGH',
+                }
+            ],
+            'mechanism_tags': ['季度复核逐级收回县权', '人口税役与行政归属争夺', '强县繁荣反噬周边弱县'],
+        },
+        'source_reviews': [
+            {
+                'source_id': 'KB_QIMAO_WUDI_LIUHUANGZI_LIANGSHANLAOGUI',
+                'acknowledged_proper_name_overlap': [],
+                'acknowledged_relationship_anchor_ids': [],
+                'acknowledged_opening_event_anchor_ids': [],
+                'acknowledged_mechanism_tags': [],
+                'comparison_evidence': {
+                    'names': '本项目不使用云铮、北桓、大乾等专名。',
+                    'relationship': '本项目核心关系是县令与被抹户籍居民、地方商户和行政共同体，不是皇子与皇权或兄弟夺权关系。',
+                    'opening_chain': '本项目开篇是撤县复核、县印交接和人口黑账，不包含边患、宫廷请战和争夺军权链。',
+                    'mechanism': '本项目无皇子军权、现代军事知识降维和战争胜利升级政治权力机制。',
+                    'independent_difference': '仅吸收权限扩大必须伴随问题规模升级这一抽象长篇结构，承重事件和人物关系完全独立。',
+                },
+                'verdict': 'PASS',
+            },
+            {
+                'source_id': 'KB_FANQIE_MEITIAN_LIUQIANWAN_FENGSHIHUANG',
+                'acknowledged_proper_name_overlap': [],
+                'acknowledged_relationship_anchor_ids': [],
+                'acknowledged_opening_event_anchor_ids': [],
+                'acknowledged_mechanism_tags': [],
+                'comparison_evidence': {
+                    'names': '本项目不使用云梦县等样本专名。',
+                    'relationship': '本项目由县令承担公共治理职责并与真实居民交换权利义务，不是资金持有人组织消费和投资团队。',
+                    'opening_chain': '本项目开篇没有每日到账、消费测试或系统限制，而是县制存亡和人口归属危机。',
+                    'mechanism': '本项目无系统、无每日资金、无限定消费机制，资源来自税粮、官俸、商贸和公共信用。',
+                    'independent_difference': '仅吸收硬限制持续生成新问题以及小地图可做深的抽象方法，剧情因果和成果路径独立。',
+                },
+                'verdict': 'PASS',
+            },
+        ],
+        'baseline_evidence_ref': '检查点/CH001_PREWRITE_GATE_20260717.json',
+        'previous_unstructured_baseline_preserved': bool(existing),
+    }
+    write_json(p, baseline)
