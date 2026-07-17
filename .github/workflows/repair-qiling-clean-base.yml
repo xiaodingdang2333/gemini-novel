@@ -24,7 +24,7 @@ jobs:
       - name: Audit semantic duplication and chapter endings CH001-CH042
         run: python scripts/audit_qiling_repair_integrity_ch001_ch042.py
       - name: Run policy-aware P0 Strong QA Creative Craft source and READY gates
-        run: python scripts/run_qiling_final_gates_policy_aware_v2.py
+        run: python scripts/run_qiling_final_gates_policy_aware.py
       - name: Commit final audit receipts and state
         run: |
           git config user.name github-actions[bot]
