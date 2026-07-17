@@ -3,9 +3,10 @@
 """Regression tests for prewrite authorization and long-run continuity gates.
 
 Runs without pytest so GitHub Actions can execute it directly. The synthetic
-fixtures cover candidate validation, exact receipt promotion, stale authority
-bindings, forgotten open debts, unregistered foreshadowing, and periodic gates
-at 10 chapters, a volume boundary, 100 chapters, and 300 chapters.
+fixtures cover candidate validation, exact receipt promotion, stable routing,
+ruleset binding, stale authority bindings, forgotten open debts, unregistered
+foreshadowing, and periodic gates at 10 chapters, a volume boundary, 100
+chapters, and 300 chapters.
 """
 from __future__ import annotations
 
@@ -20,6 +21,8 @@ PROJECT_REL = "novels/测试长篇"
 CONTRACT_REL = "章节合同/CH{chapter:03d}_CONTRACT.json"
 VOLUME_ENDS = [35, 70, 108, 145, 185, 225, 265, 310]
 OPEN_DEBT = "前章留下的未结证据必须在下一章合同中显式继承。"
+RULESET_ID = "TEST_RULESET_V14"
+RULESET_SHA = "0123456789abcdef0123456789abcdef01234567"
 
 
 def write_json(path: Path, payload: dict[str, Any]) -> None:
@@ -87,7 +90,9 @@ def build_fixture(formal_until: int, include_cycle_evidence: bool = True) -> tup
     root = temp
     project = root / PROJECT_REL
     next_chapter = formal_until + 1
+    chapter_id = f"CH{next_chapter:03d}"
     contract_rel = CONTRACT_REL.format(chapter=next_chapter)
+    stable_action = f"RUN_{chapter_id}_PREWRITE_GATE_THEN_DRAFT_IF_AUTHORIZED"
 
     config_path = root / "workflow/v2.2-LTS/PREWRITE_CONTRACT_AND_LONG_RUN_GATE.json"
     write_json(
@@ -107,10 +112,7 @@ def build_fixture(formal_until: int, include_cycle_evidence: bool = True) -> tup
     )
 
     write_text(project / "00_作品总控.md", "# 测试长篇\n\n当前流程只认工程权威文件。\n")
-    write_json(
-        project / "工程元数据/PROJECT_LAYOUT.json",
-        {"workflow_router_path": "00_作品总控.md"},
-    )
+    write_json(project / "工程元数据/PROJECT_LAYOUT.json", {"workflow_router_path": "00_作品总控.md"})
 
     volume_refs: list[str] = []
     start = 1
@@ -140,7 +142,10 @@ def build_fixture(formal_until: int, include_cycle_evidence: bool = True) -> tup
             "schema_version": "1.0",
             "project_id": "synthetic-long-run-001",
             "formal_until": formal_until,
+            "next_action": stable_action,
             "master_plan_lock_ref": "工程元数据/MASTER_PLAN_LOCK.json",
+            "effective_ruleset_id": RULESET_ID,
+            "effective_ruleset_manifest_blob_sha": RULESET_SHA,
         },
     )
 
@@ -164,11 +169,19 @@ def build_fixture(formal_until: int, include_cycle_evidence: bool = True) -> tup
     volume_index, _, _ = volume_for(next_chapter)
     volume_ref = f"L1_卷层/VOL{volume_index:02d}_测试卷.md"
     current = {
-        "system": {"active_project_id": "synthetic-long-run-001", "active_project_path": PROJECT_REL},
+        "system": {
+            "active_project_id": "synthetic-long-run-001",
+            "active_project_path": PROJECT_REL,
+            "effective_ruleset_id": RULESET_ID,
+            "effective_ruleset_manifest_blob_sha": RULESET_SHA,
+        },
         "current_task": {
             "project_id": "synthetic-long-run-001",
             "project_path": PROJECT_REL,
             "formal_until": formal_until,
+            "next_action": stable_action,
+            "effective_ruleset_id": RULESET_ID,
+            "effective_ruleset_manifest_sha": RULESET_SHA,
             "latest_commit_ref": f"{PROJECT_REL}/提交事务/COMMIT_{latest}_R1.json",
             "latest_chapter_ledger_ref": f"{PROJECT_REL}/章节事实账本/{latest}.json",
             "latest_state_snapshot_ref": f"{PROJECT_REL}/状态快照/{latest}_POST.md",
@@ -180,16 +193,18 @@ def build_fixture(formal_until: int, include_cycle_evidence: bool = True) -> tup
     contract = {
         "schema_version": "1.0",
         "project_id": "synthetic-long-run-001",
-        "chapter_id": f"CH{next_chapter:03d}",
+        "chapter_id": chapter_id,
         "status": "CANDIDATE_PENDING_MACHINE_VALIDATION",
         "master_plan_lock_ref": "工程元数据/MASTER_PLAN_LOCK.json",
         "volume_plan_ref": volume_ref,
-        "planned_chapter_id": f"CH{next_chapter:03d}",
+        "planned_chapter_id": chapter_id,
         "planned_chapter_summary": f"第{next_chapter}章锁定任务。",
         "planned_target_length": {"min": 3000, "max": 3500, "measurement": "body_non_whitespace_chinese_chars"},
         "plan_alignment_status": "PASS_CANDIDATE_REQUIRES_RUNTIME",
         "target_body_chars_min": 3000,
         "target_body_chars_max": 3500,
+        "effective_ruleset_id": RULESET_ID,
+        "effective_ruleset_manifest_sha": RULESET_SHA,
         "inherited_open_debts": [OPEN_DEBT],
         "mystery_mode": "FAIR_PLAY_ACTIVE",
         "mystery_refs": ["M001", "F010"],
@@ -231,6 +246,13 @@ def test_exact_receipt_promotion() -> None:
     candidate = validate_prewrite(root, PROJECT_REL, contract_rel)
     assert candidate["result"] == "PASS"
     receipt = project / "audits/CONTRACT_PREWRITE_VALIDATION_CH005.json"
+    candidate["source"] = {
+        "provider": "GitHub Actions",
+        "workflow_run_id": 12345,
+        "head_sha": "a" * 40,
+        "artifact_id": 67890,
+        "artifact_digest": "sha256:" + "b" * 64,
+    }
     write_json(receipt, candidate)
     contract_path = project / contract_rel
     contract = json.loads(contract_path.read_text(encoding="utf-8"))
@@ -241,6 +263,8 @@ def test_exact_receipt_promotion() -> None:
             "validation_receipt_ref": str(receipt.relative_to(root)),
             "validated_candidate_contract_blob_sha": candidate["contract_blob_sha"],
             "validated_content_fingerprint": candidate["content_fingerprint"],
+            "validation_workflow_run_id": 12345,
+            "validation_head_sha": "a" * 40,
         }
     )
     write_json(contract_path, contract)
@@ -278,6 +302,51 @@ def test_unregistered_foreshadow_blocks() -> None:
     assert "MYSTERY_REFS_REGISTERED" in payload["blocking_codes"]
 
 
+def test_stale_route_blocks() -> None:
+    root, _, contract_rel = build_fixture(4)
+    current_path = root / "CURRENT.json"
+    current = json.loads(current_path.read_text(encoding="utf-8"))
+    current["current_task"]["next_action"] = "BUILD_CH005_CONTRACT_FROM_LOCKED_VOL01_PLAN"
+    write_json(current_path, current)
+    payload = validate_prewrite(root, PROJECT_REL, contract_rel)
+    assert "STABLE_PREWRITE_ROUTE_MATCH" in payload["blocking_codes"]
+
+
+def test_ruleset_mismatch_blocks() -> None:
+    root, project, contract_rel = build_fixture(4)
+    path = project / contract_rel
+    contract = json.loads(path.read_text(encoding="utf-8"))
+    contract["effective_ruleset_id"] = "STALE_RULESET"
+    write_json(path, contract)
+    payload = validate_prewrite(root, PROJECT_REL, contract_rel)
+    assert "RULESET_ID_CONSISTENT" in payload["blocking_codes"]
+
+
+def test_receipt_provenance_blocks() -> None:
+    root, project, contract_rel = build_fixture(4)
+    candidate = validate_prewrite(root, PROJECT_REL, contract_rel)
+    receipt = project / "audits/CONTRACT_PREWRITE_VALIDATION_CH005.json"
+    candidate["source"] = {"provider": "MANUAL", "workflow_run_id": 0}
+    write_json(receipt, candidate)
+    path = project / contract_rel
+    contract = json.loads(path.read_text(encoding="utf-8"))
+    contract.update(
+        {
+            "status": "READY_TO_WRITE",
+            "plan_alignment_status": "PASS",
+            "validation_receipt_ref": str(receipt.relative_to(root)),
+            "validated_candidate_contract_blob_sha": candidate["contract_blob_sha"],
+            "validated_content_fingerprint": candidate["content_fingerprint"],
+            "validation_workflow_run_id": 0,
+            "validation_head_sha": "",
+        }
+    )
+    write_json(path, contract)
+    payload = validate_prewrite(root, PROJECT_REL, contract_rel)
+    assert "RECEIPT_SOURCE_GITHUB_ACTIONS" in payload["blocking_codes"]
+    assert "RECEIPT_ARTIFACT_PROVENANCE" in payload["blocking_codes"]
+
+
 def test_missing_cycle_evidence_blocks() -> None:
     for formal_until in (10, 35, 100, 300):
         root, _, contract_rel = build_fixture(formal_until, include_cycle_evidence=False)
@@ -292,6 +361,9 @@ def main() -> int:
     test_stale_hot_state_blocks()
     test_forgotten_debt_blocks()
     test_unregistered_foreshadow_blocks()
+    test_stale_route_blocks()
+    test_ruleset_mismatch_blocks()
+    test_receipt_provenance_blocks()
     for formal_until in (10, 35, 100, 300):
         assert_pass_candidate(formal_until)
     test_missing_cycle_evidence_blocks()
@@ -301,15 +373,18 @@ def main() -> int:
                 "result": "PASS",
                 "scenarios": [
                     "candidate_validates_without_write_authorization",
-                    "exact_receipt_promotes_ready_to_write",
+                    "exact_github_actions_receipt_promotes_ready_to_write",
                     "stale_hot_state_blocks",
                     "forgotten_open_debt_blocks",
                     "unregistered_foreshadow_blocks",
+                    "stale_route_blocks",
+                    "ruleset_mismatch_blocks",
+                    "manual_or_incomplete_receipt_provenance_blocks",
                     "chapter_10_cycle_enforced",
                     "volume_end_cycle_enforced",
                     "chapter_100_cycle_enforced",
-                    "chapter_300_cycle_enforced",
-                ],
+                    "chapter_300_cycle_enforced"
+                ]
             },
             ensure_ascii=False,
             indent=2,
