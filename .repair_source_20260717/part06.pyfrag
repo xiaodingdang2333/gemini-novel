@@ -72,12 +72,12 @@ def patch_project_layout_and_metadata() -> None:
     write_json(PROJECT / "工程元数据/CREATIVE_CRAFT_PROFILE.json", {
         "schema_version":"1.0","profile_id":"DEAD_COUNTY_REVIVAL_CREATIVE_CRAFT_V1","status":"ACTIVE","applies_from_chapter":1,
         "migration":{"mode":"NEW_BOOK","baseline_policy":"NOT_APPLICABLE"},
-        "source_policy":{"method":"INDEPENDENT_FUNCTIONAL_SYNTHESIS","no_source_text_reuse":true,"notes":"仅吸收抽象经营节奏、利益重分配与群像组织方法；禁止复用专名、关系、事件链和表达。"},
+        "source_policy":{"method":"INDEPENDENT_FUNCTIONAL_SYNTHESIS","no_source_text_reuse":True,"notes":"仅吸收抽象经营节奏、利益重分配与群像组织方法；禁止复用专名、关系、事件链和表达。"},
         "reader_promise":{"genre_promise":"县域经营与制度博弈逐级升级，从救一县走向改革天下县制。","emotional_core":"一群被统计表判定应当消失的人，重新争取留下来的资格。","reader_delivery":"每轮危机都通过真实资源代价、利益谈判和可见成果兑现渐进式爽感。","relationship_engine":"四位女主各有独立事业与立场，在共同解决公共问题的合作和冲突中推进关系。"},
         "genre_delivery_card":{"reader_expectations":"快节奏危机、经营成果、官场和地方利益博弈、功能型群像。","story_specific_expression":"撤县倒计时、季度复核、人口税役归属与强县吸弱县的反噬。","prohibited_drift":"不得退化成工业发明清单、无成本改革、脸谱反派或争宠后宫。"},
         "character_voice_card":{"narrative_distance":"第三人称限知，以陆沉视角为主，语言克制、行动优先。","protagonist_agency":"陆沉必须用自己的官俸、信誉、职位和政治风险支付改革成本。","relationship_boundary":"感情推进服从人物事业和价值冲突，不用争宠替代主线。"},
-        "review_policy":{"sequential_lenses":["architecture","character_relationship","prose_emotion","continuity"],"hard_failures_block":true,"high_risk_requires_revision":true,"medium_low_record_and_window_audit":true,"max_revision_rounds":3},
-        "audit_cadence":{"five_chapter_interval":5,"ten_chapter_interval":10,"arc_end_review":true},
+        "review_policy":{"sequential_lenses":["architecture","character_relationship","prose_emotion","continuity"],"hard_failures_block":True,"high_risk_requires_revision":True,"medium_low_record_and_window_audit":True,"max_revision_rounds":3},
+        "audit_cadence":{"five_chapter_interval":5,"ten_chapter_interval":10,"arc_end_review":True},
         "contract_requirements":["reader_promise","emotional_start","emotional_turn","relationship_beat","genre_delivery","scene_texture","anti_repeat_delta"]
     })
     write_text(PROJECT / "07_章节功能与合同协议.md", """# 章节功能与合同协议
