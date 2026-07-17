@@ -31,21 +31,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate current workflow and active project
-        id: validate
-        continue-on-error: true
         run: |
           python scripts/novel_quality_runtime/validate_current_workflow_integrity.py \
             --project-dir 'novels/全县等死，我把死县救活了' \
             --formal-until 4 \
             --output-json /tmp/current-workflow-integrity.json
-      - name: Upload integrity report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: current-workflow-integrity-report
-          path: /tmp/current-workflow-integrity.json
-          if-no-files-found: error
-          retention-days: 30
-      - name: Enforce validator result
-        if: steps.validate.outcome == 'failure'
-        run: exit 1
