@@ -1,10 +1,10 @@
 {
   "schema_version": "2.0",
-  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260717_V13",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V14",
   "status": "CANONICAL_ACTIVE",
   "base_version": "2.2-LTS",
   "source_active_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-  "required_rule_file_count": 51,
+  "required_rule_file_count": 57,
   "required_rule_files": [
     {
       "path": ".github/workflows/current-workflow-integrity.yml",
@@ -17,9 +17,19 @@
       "git_blob_sha": "d23572a16712ec658763dfceb92adae6f73179a1"
     },
     {
+      "path": ".github/workflows/prewrite-contract-and-long-run-validation.yml",
+      "role": "prewrite_and_long_run_ci",
+      "git_blob_sha": "1b2180758a6260ea95274673e9866b23648f42d0"
+    },
+    {
       "path": "scripts/novel_quality_runtime/check_synopsis_gate.py",
       "role": "synopsis_gate_machine_runtime",
       "git_blob_sha": "02c2037f8ad818e43fd548b1b7f309786d4af61c"
+    },
+    {
+      "path": "scripts/novel_quality_runtime/test_prewrite_contract_gate_long_run.py",
+      "role": "prewrite_long_run_regression_test",
+      "git_blob_sha": "bdb103ee174e2baaf7d660fb36b40e3eff712ff9"
     },
     {
       "path": "scripts/novel_quality_runtime/validate_atomic_chapter_state.py",
@@ -35,6 +45,11 @@
       "path": "scripts/novel_quality_runtime/validate_master_plan_lock.py",
       "role": "master_plan_gate_machine_runtime",
       "git_blob_sha": "3a5b279d5db70d8c4e151568215fb957ed4af713"
+    },
+    {
+      "path": "scripts/novel_quality_runtime/validate_prewrite_contract_gate.py",
+      "role": "prewrite_contract_and_long_run_runtime",
+      "git_blob_sha": "998f8a6c95af877b2979c0979addced44e870772"
     },
     {
       "path": "scripts/novel_quality_runtime/validate_project_production_preflight.py",
@@ -112,9 +127,19 @@
       "git_blob_sha": "8bbda4ba35c23b5f7464b18fc1463a92d0bb4cf0"
     },
     {
+      "path": "workflow/v2.2-LTS/PREWRITE_CONTRACT_AND_LONG_RUN_GATE.json",
+      "role": "prewrite_contract_and_long_run_config",
+      "git_blob_sha": "f5b2a92c02d298e66e185c7f18bea220c8158664"
+    },
+    {
       "path": "workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS.json",
       "role": "protocol_gate_bindings",
       "git_blob_sha": "03dd52912aa512200b0298774a3edd16007c9694"
+    },
+    {
+      "path": "workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS_PREWRITE_LONG_RUN_PATCH_20260718.json",
+      "role": "protocol_gate_binding_overlay",
+      "git_blob_sha": "641e59fb9289e25a07c158ec8f964c86ca01beb7"
     },
     {
       "path": "workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS_SYNOPSIS_PATCH_20260715.json",
@@ -124,7 +149,7 @@
     {
       "path": "workflow/v2.2-LTS/PROTOCOL_INDEX.json",
       "role": "protocol_index",
-      "git_blob_sha": "a080e1ad6c9440f0e28b498c5c1d7191ba2ad6cb"
+      "git_blob_sha": "d984ef45837fd477e19887e4f2fd883ba3b76b92"
     },
     {
       "path": "workflow/v2.2-LTS/QUALITY_PROMOTION_MODEL.json",
@@ -222,6 +247,11 @@
       "git_blob_sha": "096f6804c41302e878d7970afeee2ecbf929f9e4"
     },
     {
+      "path": "workflow/v2.2-LTS/WORKFLOW_PREWRITE_CONTRACT_AND_LONG_RUN_CONTINUITY_GATE_20260718.md",
+      "role": "mandatory_overlay",
+      "git_blob_sha": "2d00f298afc2afb6f51541f2d525b3b288248589"
+    },
+    {
       "path": "workflow/v2.2-LTS/WORKFLOW_SAMPLE_IDENTITY_AND_FALLBACK_POOL_PATCH_20260708.md",
       "role": "active_overlay",
       "git_blob_sha": "ab3a9b2e6cb59ad9b832d039500a148a9628c658"
@@ -264,24 +294,30 @@
   ],
   "required_invariants": [
     "ATOMIC_PROMOTION_BINDS_TRANSACTION_LEDGER_CONTRACT_SNAPSHOT_AND_REGISTRIES_TO_EXACT_BLOB",
+    "AUTHORITY_BLOB_CHANGE_INVALIDATES_PREWRITE_RECEIPT",
+    "CANDIDATE_VALIDATION_NEVER_AUTHORIZES_PROSE",
     "CANONICAL_ENTRYPOINT_REACHES_FULL_EFFECTIVE_RULESET",
     "CANONICAL_LAYOUT_AND_PREFLIGHT_USE_IDENTICAL_L1_L2_L3_PATHS",
     "CHAPTER_CONTRACT_BINDS_TO_LOCKED_PLAN",
     "CHAPTER_PROMOTION_UPDATES_ALL_STATE_TARGETS_ATOMICALLY",
+    "CONTRACT_CONTENT_CHANGE_INVALIDATES_PREWRITE_RECEIPT",
     "CURRENT_ACTIVE_TASK_MATCHES_ACTIVE_PROJECT",
     "DRAFT_UPLOAD_NEVER_IMPLIES_PUBLICATION",
+    "DUE_LONG_RUN_CYCLE_EVIDENCE_FAILS_CLOSED",
     "ENTRY_SURFACE_SELECTS_COMPLETE_SESSION_OWNER",
     "EVERY_PLANNED_CHAPTER_HAS_SUMMARY_AND_TARGET_LENGTH",
     "EXACT_CURRENT_BLOB_QUALITY_EVIDENCE_REQUIRED_REGARDLESS_OF_EXECUTOR",
     "EXTERNAL_COLLISION_DISCOVERY_REQUIRED_BEFORE_CH001",
     "EXTERNAL_COLLISION_WATCHLIST_RECEIVES_SAME_EXACT_BLOB_REVIEW_AS_USED_SOURCES",
     "GENERIC_TEMPORARY_REMEDIATION_ARTIFACT_SCAN_REQUIRED",
+    "HOT_STATE_WINDOW_MUST_COVER_TARGET_CHAPTER",
     "HUMAN_CONFIRMED_MASTER_PLAN_REQUIRED_BEFORE_CH001",
     "INTEGRITY_PROBES_DO_NOT_CREATE_DUPLICATE_PROJECT_EVIDENCE",
     "INTEGRITY_VALIDATOR_DOES_NOT_SELF_MATCH_FORBIDDEN_TOKEN_DEFINITIONS",
     "LAYOUT_VALIDATION_SCOPED_TO_NEW_TOUCHED_OR_ACTIVE_PROJECTS",
     "LEGACY_PROJECTS_REQUIRE_REAL_SOURCE_AUDIT_ON_NEXT_TOUCH",
     "LEGACY_SOURCE_AUDIT_READ_ONLY_ADAPTER_NEVER_BYPASSES_READY",
+    "MACHINE_PASS_DOES_NOT_CLAIM_SEMANTIC_ZERO_HALLUCINATION",
     "MANDATORY_OVERLAY_DISCOVERY_DOES_NOT_DEPEND_ON_MODEL_MEMORY",
     "MASTER_PLAN_CONTRACT_SUMMARY_AND_TARGET_LENGTH_EXACT_MATCH",
     "MISSING_REQUIRED_RULE_FAILS_CLOSED",
@@ -291,6 +327,8 @@
     "NO_SILENT_CROSS_EXECUTOR_TAKEOVER",
     "PLAN_FILE_SHA_CHANGE_REQUIRES_HUMAN_CHANGE_RECEIPT",
     "PREFLIGHT_EVIDENCE_COMPACT_AND_REPO_RELATIVE",
+    "PREVIOUS_OPEN_DEBTS_MUST_BE_INHERITED",
+    "READY_TO_WRITE_REQUIRES_EXACT_MACHINE_RECEIPT",
     "RULESET_ID_AND_MANIFEST_SHA_PERSIST_ACROSS_PROJECT_HANDOFF_AND_SERVER_WRITE",
     "SERVER_ORIGIN_OWNS_COMPLETE_END_TO_END_PRODUCTION",
     "SOURCE_AND_CREATIVE_RANGE_REGISTRIES_USE_CANONICAL_MACHINE_SCHEMAS",
@@ -301,6 +339,7 @@
     "SYNOPSIS_RECEIPT_TEXT_SHA_REQUIRED_AT_SETUP_READY_AND_DRAFT_UPLOAD",
     "TEMPORARY_EXECUTION_FILES_REMOVED_BEFORE_INTEGRITY_VALIDATION",
     "THREE_CLEAN_TREE_INTEGRITY_ROUNDS_PLUS_FINAL_REPORT_REQUIRED_FOR_THIS_REMEDIATION",
+    "UNREGISTERED_FORESHADOWING_CANNOT_ENTER_CONTRACT",
     "WEB_ORIGIN_OWNS_ALL_PRODUCTION_EXCEPT_SERVER_SAMPLE_PACKET_AND_DRAFT_UPLOAD_LISTENERS"
   ],
   "candidate_manifest_policy": {
@@ -310,7 +349,7 @@
     "new_overlay_requires_base_schema_and_error_registry_sync_review": true
   },
   "canonical_runtime": "scripts/novel_quality_runtime",
-  "canonicalized_at": "2026-07-17",
+  "canonicalized_at": "2026-07-18",
   "rule_precedence": [
     "EFFECTIVE_RULESET_MANIFEST_AND_REQUIRED_INVARIANTS",
     "WORKFLOW_MACHINE_CONFIG",
