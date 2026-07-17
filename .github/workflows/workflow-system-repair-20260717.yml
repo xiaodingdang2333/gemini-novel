@@ -1,0 +1,49 @@
+name: Workflow system repair 20260717
+
+on:
+  push:
+    paths:
+      - '.github/workflows/workflow-system-repair-20260717.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Assemble and syntax-check repair script
+        run: |
+          cat .repair_source_20260717/part*.pyfrag > scripts/repair_workflow_system_20260717.py
+          python -m py_compile scripts/repair_workflow_system_20260717.py
+
+      - name: Run repair and closure audit
+        run: python scripts/repair_workflow_system_20260717.py
+
+      - name: Remove bootstrap files
+        run: |
+          rm -rf .repair_source_20260717 .repair_payload_20260717
+          rm -f scripts/repair_workflow_system_20260717.py
+          rm -f .github/workflows/workflow-system-repair-20260717.yml
+
+      - name: Commit repaired workflow system
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "fix: close workflow state and redundancy gaps"
+            git push
+          fi
