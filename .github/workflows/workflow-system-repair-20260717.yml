@@ -76,8 +76,9 @@ jobs:
       - name: Remove bootstrap payloads
         if: steps.compile.outcome == 'success' && steps.repair.outcome == 'success'
         run: |
-          rm -rf .repair_source_20260717 .repair_payload_20260717
+          rm -rf .repair_source_20260717 .repair_payload_20260717 .repair-gate-diagnostics
           rm -f scripts/repair_workflow_system_20260717.py .repair-compile.log .repair-runtime.log
+          rm -f .repair-trigger-20260717 .github/workflows/workflow-system-repair-20260717.yml
 
       - name: Commit repaired workflow system to PR branch
         if: steps.compile.outcome == 'success' && steps.repair.outcome == 'success'
