@@ -23,7 +23,10 @@ replacements = {
     '"hard_rule": "CJK_BODY_CHAR_COUNT_2000_TO_3800; TARGET_2200_TO_3000",':
         '"hard_rule": f"CJK_BODY_CHAR_COUNT_{MIN_CJK}_TO_3800; TARGET_2200_TO_3000",',
     'markers_ok = all(m in text for m in required_markers.get(n, []))':
-        'marker_groups = {30: [("一吨二百公斤", "1200公斤", "一千二百公斤", "一吨两百公斤")]}\n'
+        'marker_groups = {\n'
+        '        29: [("一吨二百公斤", "1200公斤", "一千二百公斤", "一吨两百公斤")],\n'
+        '        30: [("调包通道",), ("修复毛坯",)],\n'
+        '    }\n'
         '    if n in marker_groups:\n'
         '        markers_ok = all(any(v in text for v in group) for group in marker_groups[n])\n'
         '    else:\n'
