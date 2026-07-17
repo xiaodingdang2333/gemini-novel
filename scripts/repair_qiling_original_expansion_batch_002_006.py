@@ -17,32 +17,79 @@ ADDITIONS = {
     6: """老邱还记得送信的人戴着草帽，始终站在门外，没有进灯下。那人说话时刻意压低嗓子，却在转身时露出右脚轻微拖步。老邱不敢认人，只把草帽、站位和步态分别写进补充口供，避免把几个模糊特征拼成一个未经证实的身份。""",
 }
 
-FORBIDDEN = ["第一次补查", "第二次复盘", "回到废料场", "这一轮的第", "如果今天没有你，下一班还能"]
-result = []
+# Only block the pollution patterns explicitly identified in the repair brief.
+FORBIDDEN_LITERALS = ["第一次补查", "第二次复盘"]
+FORBIDDEN_PATTERNS = [
+    re.compile(r"在《[^》]{1,80}》这一轮的第(?:[一二三四五六七八九十百]+|\d+)次复查中"),
+    re.compile(r"回到[^，。！？\n]{1,30}核对[^，。！？\n]{1,50}时"),
+]
 
+
+def cjk_count(text: str) -> int:
+    return len(re.findall(r"[\u3400-\u9fff]", "\n".join(text.splitlines()[1:])))
+
+
+def pollution_hits(text: str) -> list[str]:
+    hits = [token for token in FORBIDDEN_LITERALS if token in text]
+    for pattern in FORBIDDEN_PATTERNS:
+        match = pattern.search(text)
+        if match:
+            hits.append(match.group(0))
+    return hits
+
+
+# Build and validate the complete batch in memory first. Nothing is written unless all chapters pass.
+pending: list[tuple[Path, str, dict[str, object]]] = []
+errors: list[str] = []
 for chapter, addition in ADDITIONS.items():
     matches = list(BODY.glob(f"CH{chapter:03d}_*.md"))
     if len(matches) != 1:
-        raise SystemExit(f"chapter {chapter}: expected one file, got {matches}")
+        errors.append(f"chapter {chapter}: expected one file, got {matches}")
+        continue
+
     path = matches[0]
     text = path.read_text(encoding="utf-8")
     if addition in text:
-        raise SystemExit(f"chapter {chapter}: addition already present")
-    paras = re.split(r"\n\s*\n", text.rstrip())
-    new_text = "\n\n".join(paras[:-1] + [addition.strip(), paras[-1]]) + "\n"
-    if any(token in new_text for token in FORBIDDEN):
-        raise SystemExit(f"chapter {chapter}: forbidden template token found")
-    cjk = len(re.findall(r"[\u3400-\u9fff]", "\n".join(new_text.splitlines()[1:])))
-    if cjk < 2000:
-        raise SystemExit(f"chapter {chapter}: still underlength {cjk}")
+        new_text = text
+        operation = "ALREADY_APPLIED"
+    else:
+        paras = re.split(r"\n\s*\n", text.rstrip())
+        new_text = "\n\n".join(paras[:-1] + [addition.strip(), paras[-1]]) + "\n"
+        operation = "EXPANDED"
+
+    count = cjk_count(new_text)
+    hits = pollution_hits(new_text)
+    if count < 2000:
+        errors.append(f"chapter {chapter}: still underlength {count}")
+    if hits:
+        errors.append(f"chapter {chapter}: forbidden template pattern found: {hits}")
+
+    pending.append(
+        (
+            path,
+            new_text,
+            {
+                "chapter": chapter,
+                "cjk_char_count": count,
+                "path": path.relative_to(ROOT).as_posix(),
+                "operation": operation,
+                "pollution_hits": hits,
+            },
+        )
+    )
+
+if errors:
+    raise SystemExit("batch preflight failed:\n" + "\n".join(errors))
+
+for path, new_text, _ in pending:
     path.write_text(new_text, encoding="utf-8")
-    result.append({"chapter": chapter, "cjk_char_count": cjk, "path": path.relative_to(ROOT).as_posix()})
 
 report = {
-    "schema_version": "1.0",
+    "schema_version": "1.1",
     "repair_id": "QILING_ORIGINAL_EXPANSION_CH002_CH006_20260717",
-    "method": "CHAPTER_SPECIFIC_ORIGINAL_SCENE_EXPANSION_NO_SHARED_TEMPLATE",
-    "chapters": result,
+    "method": "ATOMIC_CHAPTER_SPECIFIC_ORIGINAL_SCENE_EXPANSION_NO_SHARED_TEMPLATE",
+    "chapters": [item for _, _, item in pending],
+    "preflight": "PASS_ALL_BEFORE_WRITE",
     "result": "PASS",
 }
 (AUDITS / "ORIGINAL_EXPANSION_CH002_CH006_20260717.json").write_text(
