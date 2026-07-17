@@ -1,0 +1,157 @@
+name: Post-repair global audit 20260717
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+    paths:
+      - '.post-repair-global-audit-trigger'
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout audited branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.head_ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run all-repository audit
+        run: |
+          python - <<'PY'
+          from __future__ import annotations
+          import hashlib, json, py_compile, re
+          from pathlib import Path
+
+          root = Path.cwd()
+          checks = []
+          blockers = []
+          def add(code, ok, evidence=None):
+              checks.append({'code': code, 'result': 'PASS' if ok else 'FAIL', 'evidence': evidence})
+              if not ok:
+                  blockers.append(code)
+          def load(path):
+              return json.loads(path.read_text(encoding='utf-8-sig'))
+          def git_blob(path):
+              data = path.read_bytes()
+              return hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
+
+          # All novel projects must satisfy the canonical physical layout.
+          import subprocess, sys
+          layout_out = root / 'workflow/route-checkpoints/GLOBAL_ALL_PROJECT_LAYOUT_AUDIT_20260717.json'
+          cp = subprocess.run([sys.executable, 'scripts/validate_novel_project_layout.py', '--json-output', str(layout_out)], text=True, capture_output=True)
+          layout = load(layout_out) if layout_out.exists() else {}
+          add('GLOBAL_ALL_PROJECT_LAYOUT_PASS', cp.returncode == 0 and layout.get('result') == 'PASS', {
+              'returncode': cp.returncode,
+              'failed_projects': [x.get('project') for x in layout.get('projects', []) if x.get('result') != 'PASS'],
+          })
+
+          # Canonical runtime and repository-level validators must compile.
+          compile_failures = []
+          compile_paths = sorted((root / 'scripts/novel_quality_runtime').glob('*.py')) + [root / 'scripts/validate_novel_project_layout.py']
+          for path in compile_paths:
+              try:
+                  py_compile.compile(str(path), doraise=True)
+              except Exception as exc:
+                  compile_failures.append({'path': str(path.relative_to(root)), 'error': str(exc)})
+          add('CANONICAL_RUNTIME_PYTHON_COMPILES', not compile_failures, compile_failures)
+
+          # Effective ruleset is closed and CURRENT points to the exact manifest blob.
+          effective_path = root / 'workflow/v2.2-LTS/EFFECTIVE_RULESET.json'
+          effective = load(effective_path)
+          mismatches = []
+          for row in effective.get('required_rule_files', []):
+              path = root / row.get('path', '')
+              actual = git_blob(path) if path.is_file() else None
+              if actual != row.get('git_blob_sha'):
+                  mismatches.append({'path': row.get('path'), 'expected': row.get('git_blob_sha'), 'actual': actual})
+          add('EFFECTIVE_RULESET_EXACT_BLOB_CLOSURE', not mismatches, mismatches)
+          current = load(root / 'CURRENT.json')
+          system = current.get('system', {})
+          add('CURRENT_EXACT_RULESET_POINTER',
+              system.get('effective_ruleset_id') == effective.get('ruleset_id') and
+              system.get('effective_ruleset_manifest_blob_sha') == git_blob(effective_path),
+              {'current': system, 'ruleset_id': effective.get('ruleset_id'), 'actual_blob': git_blob(effective_path)})
+
+          # Project registry and CURRENT may not contain duplicate IDs or project paths.
+          registry = load(root / 'workflow/PROJECT_REGISTRY.json')
+          projects = registry.get('projects', [])
+          ids = [x.get('project_id') for x in projects]
+          paths = [x.get('project_path') for x in projects]
+          add('PROJECT_REGISTRY_UNIQUE_IDS', len(ids) == len(set(ids)) and all(ids), ids)
+          add('PROJECT_REGISTRY_UNIQUE_PATHS', len(paths) == len(set(paths)) and all(paths), paths)
+          current_ids = list(current.get('novels', {}).keys())
+          add('CURRENT_UNIQUE_PROJECT_IDS', len(current_ids) == len(set(current_ids)), current_ids)
+
+          # Active deprecated paths, repair artifacts and duplicate runtime must be absent.
+          forbidden = [
+              '.repair_source_20260717', '.repair_payload_20260717', '.repair-gate-diagnostics',
+              '.repair-p0-diagnostics', '.repair-runtime.log', '.repair-compile.log',
+              '.repair-trigger-20260717', 'scripts/repair_workflow_system_20260717.py',
+              'scripts/candidate_quality_runtime',
+              'workflow/v2.2-LTS/EFFECTIVE_RULESET_ADDENDUM_20260717_MASTER_PLAN_GATE.json',
+          ]
+          existing_forbidden = [item for item in forbidden if (root / item).exists()]
+          add('NO_ACTIVE_REPAIR_OR_DUPLICATE_RUNTIME_ARTIFACTS', not existing_forbidden, existing_forbidden)
+
+          # Executable/configured canonical paths must not refer to deprecated state-layer names.
+          deprecated_tokens = ['L1_全书主状态.md', 'L2_分卷状态', 'L3_ARC状态', '市场引用/PROJECT_MARKET_SLICE.json']
+          active_machine_files = sorted((root / 'scripts/novel_quality_runtime').glob('*.py')) + [
+              root / 'scripts/validate_novel_project_layout.py',
+              root / 'workflow/v2.2-LTS/workflow.json',
+              root / 'workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS.json',
+              root / 'workflow/v2.2-LTS/PROTOCOL_INDEX.json',
+              root / 'workflow/v2.2-LTS/NOVEL_PROJECT_LAYOUT_STANDARD.json',
+          ]
+          stale_refs = []
+          for path in active_machine_files:
+              if not path.is_file():
+                  continue
+              text = path.read_text(encoding='utf-8-sig')
+              for token in deprecated_tokens:
+                  # The layout standard may name deprecated paths only inside its explicit migration map.
+                  if token in text and not (path.name == 'NOVEL_PROJECT_LAYOUT_STANDARD.json' and token in {'L1_全书主状态.md', 'L2_分卷状态', 'L3_ARC状态'}):
+                      stale_refs.append({'path': str(path.relative_to(root)), 'token': token})
+          add('NO_DEPRECATED_PATHS_IN_ACTIVE_MACHINE_ROUTE', not stale_refs, stale_refs)
+
+          # The current project must have exact-blob promotion and no active conflicting files.
+          project = root / 'novels/全县等死，我把死县救活了'
+          ready = load(project / 'audits/READY_PROMOTION_CH001_CH004_CURRENT_BLOB_20260717.json')
+          add('CURRENT_PROJECT_EXACT_BLOB_READY_PASS', ready.get('result') == 'PASS', ready.get('result'))
+          project_conflicts = [
+              project / '工程元数据/PROJECT_MANIFEST.json',
+              project / '大纲/CH001_CH030_商业主线规划.md',
+              project / '章节事实账本/CH001_CH003_FACT_LEDGER.md',
+              project / '章节事实账本/CH004_FACT_LEDGER.md',
+          ]
+          add('CURRENT_PROJECT_NO_ACTIVE_CONFLICT_FILES', not any(x.exists() for x in project_conflicts), [str(x.relative_to(root)) for x in project_conflicts if x.exists()])
+
+          report = {
+              'schema_version': '1.0',
+              'audit_id': 'POST_REPAIR_GLOBAL_REPOSITORY_AUDIT_20260717',
+              'scope': 'all novel layouts, canonical runtime compile, effective ruleset closure, registry uniqueness, active deprecated paths, active redundancy, current exact-blob readiness',
+              'result': 'PASS' if not blockers else 'FAIL',
+              'checks': checks,
+              'blocking_codes': blockers,
+          }
+          out = root / 'workflow/route-checkpoints/POST_REPAIR_GLOBAL_REPOSITORY_AUDIT_20260717.json'
+          out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          print(json.dumps(report, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Commit audit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add workflow/route-checkpoints/GLOBAL_ALL_PROJECT_LAYOUT_AUDIT_20260717.json workflow/route-checkpoints/POST_REPAIR_GLOBAL_REPOSITORY_AUDIT_20260717.json
+          git commit -m "audit: verify all-repository workflow closure"
+          git push origin HEAD:${{ github.head_ref }}
