@@ -19,14 +19,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Restore clean pre-template prose and revoke READY
-        run: python scripts/repair_qiling_restore_clean_base.py
-      - name: Commit restored chapters and invalidation state
+      - name: Apply chapter-specific original expansion CH002-CH006
+        run: python scripts/repair_qiling_original_expansion_batch_002_006.py
+      - name: Commit repaired chapters and audit
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add "novels/七零听声鉴宝：她靠收破烂掀翻全厂"
-          git diff --cached --quiet || git commit -m "repair(qiling): restore clean CH001-CH042 and revoke polluted READY"
+          git diff --cached --quiet || git commit -m "repair(qiling): original expansion CH002-CH006"
           git push
 
-# trigger: 2026-07-17-clean-base-r1
+# trigger: 2026-07-17-original-expansion-002-006-r1
