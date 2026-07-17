@@ -1,21 +1,24 @@
 name: Workflow system repair 20260717
 
 on:
-  push:
+  pull_request:
+    types: [opened]
     paths:
-      - '.github/workflows/workflow-system-repair-20260717.yml'
+      - '.repair-trigger-20260717'
 
 permissions:
   contents: write
 
 jobs:
   repair:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repair branch
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.head_ref }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -30,13 +33,12 @@ jobs:
       - name: Run repair and closure audit
         run: python scripts/repair_workflow_system_20260717.py
 
-      - name: Remove bootstrap files
+      - name: Remove bootstrap payloads
         run: |
           rm -rf .repair_source_20260717 .repair_payload_20260717
           rm -f scripts/repair_workflow_system_20260717.py
-          rm -f .github/workflows/workflow-system-repair-20260717.yml
 
-      - name: Commit repaired workflow system
+      - name: Commit repaired workflow system to PR branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -45,5 +47,5 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "fix: close workflow state and redundancy gaps"
-            git push
+            git push origin HEAD:${{ github.head_ref }}
           fi
