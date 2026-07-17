@@ -1,13 +1,13 @@
 {
-  "schema_version": "1.5",
+  "schema_version": "1.6",
   "repository": "xiaodingdang2333/chatgpt-novel-production-system",
   "system": {
     "workflow_version": "2.2-LTS",
     "workflow_path": "workflow/v2.2-LTS",
     "status": "LTS",
     "effective_ruleset_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-    "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260717_V13",
-    "effective_ruleset_manifest_blob_sha": "24d26a39499e591069d0b6cd9e89b6bfdd54b9ee",
+    "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V14",
+    "effective_ruleset_manifest_blob_sha": "b0ed7955a254511ada82bd60886751136419e146",
     "project_registry": "workflow/PROJECT_REGISTRY.json",
     "execution_ownership_patch": "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
     "execution_ownership_mode": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
@@ -16,6 +16,10 @@
     "master_plan_gate_policy": "workflow/v2.2-LTS/NEW_BOOK_MASTER_PLAN_GATE.json",
     "master_plan_gate_runtime": "scripts/novel_quality_runtime/validate_master_plan_lock.py",
     "atomic_promotion_runtime": "scripts/novel_quality_runtime/validate_atomic_chapter_state.py",
+    "prewrite_long_run_gate_policy": "workflow/v2.2-LTS/WORKFLOW_PREWRITE_CONTRACT_AND_LONG_RUN_CONTINUITY_GATE_20260718.md",
+    "prewrite_long_run_gate_config": "workflow/v2.2-LTS/PREWRITE_CONTRACT_AND_LONG_RUN_GATE.json",
+    "prewrite_long_run_gate_runtime": "scripts/novel_quality_runtime/validate_prewrite_contract_gate.py",
+    "prewrite_long_run_gate_binding_overlay": "workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS_PREWRITE_LONG_RUN_PATCH_20260718.json",
     "active_project_id": "dead-county-revival-001",
     "active_project_path": "novels/全县等死，我把死县救活了",
     "current_workflow_integrity_runtime": "scripts/novel_quality_runtime/validate_current_workflow_integrity.py"
@@ -288,13 +292,13 @@
     "dead-county-revival-001": {
       "title": "全县等死，我把死县救活了",
       "project_path": "novels/全县等死，我把死县救活了",
-      "status": "READY_CH001_CH004_CH005_CONTRACT_REQUIRED",
+      "status": "READY_CH001_CH004_CH005_PREWRITE_GATE_REQUIRED",
       "expected_author_name": "桃枝醒醒",
       "canonical_formal_until": 4,
       "formal_until": 4,
       "current_volume_id": "VOL01",
       "current_arc_id": "ARC001",
-      "next_action": "BUILD_CH005_CONTRACT_FROM_LOCKED_VOL01_PLAN",
+      "next_action": "RUN_CH005_PREWRITE_GATE_THEN_DRAFT_IF_AUTHORIZED",
       "execution_origin": "web_chatgpt",
       "execution_owner": "web_chatgpt",
       "working_branch": "main",
@@ -302,6 +306,9 @@
       "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
       "master_plan_lock_ref": "novels/全县等死，我把死县救活了/工程元数据/MASTER_PLAN_LOCK.json",
       "master_plan_gate_status": "HUMAN_CONFIRMED_LOCKED",
+      "candidate_contract_ref": "novels/全县等死，我把死县救活了/章节合同/CH005_CONTRACT.json",
+      "prewrite_validation_receipt_ref": "novels/全县等死，我把死县救活了/audits/CONTRACT_PREWRITE_VALIDATION_CH005_CANDIDATE_20260718.json",
+      "long_run_checkpoint_registry_ref": "novels/全县等死，我把死县救活了/工程元数据/LONG_RUN_CHECKPOINT_REGISTRY.json",
       "latest_ready_ref": "novels/全县等死，我把死县救活了/audits/HOLISTIC_READY_CH001_CH004_CANONICAL_20260717.json",
       "formal_quality_state": "READY",
       "publication_upload_status": "NOT_READY",
@@ -313,14 +320,14 @@
       "quality_gate_registry_ref": "novels/全县等死，我把死县救活了/工程元数据/QUALITY_GATE_REGISTRY.json",
       "source_contamination_registry_ref": "novels/全县等死，我把死县救活了/工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json",
       "creative_craft_registry_ref": "novels/全县等死，我把死县救活了/工程元数据/CREATIVE_CRAFT_AUDIT_REGISTRY.json",
-      "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260717_V13",
-      "effective_ruleset_manifest_sha": "24d26a39499e591069d0b6cd9e89b6bfdd54b9ee"
+      "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V14",
+      "effective_ruleset_manifest_sha": "b0ed7955a254511ada82bd60886751136419e146"
     }
   },
   "current_task": {
-    "status": "READY_CH001_CH004_CH005_CONTRACT_REQUIRED",
+    "status": "READY_CH001_CH004_CH005_PREWRITE_GATE_REQUIRED",
     "type": "DEAD_COUNTY_REVIVAL_CONTINUE",
-    "phase": "CH004_CANONICAL_READY_CH005_CONTRACT_REQUIRED",
+    "phase": "CH004_CANONICAL_READY_CH005_PREWRITE_GATE",
     "selected_title": "全县等死，我把死县救活了",
     "project_id": "dead-county-revival-001",
     "project_path": "novels/全县等死，我把死县救活了",
@@ -332,24 +339,27 @@
     "formal_until": 4,
     "current_volume_id": "VOL01",
     "current_arc_id": "ARC001",
-    "next_action": "BUILD_CH005_CONTRACT_FROM_LOCKED_VOL01_PLAN",
+    "next_action": "RUN_CH005_PREWRITE_GATE_THEN_DRAFT_IF_AUTHORIZED",
     "publication_upload_status": "NOT_READY",
-    "prose_production_status": "READY_FOR_CH005_CONTRACT",
+    "prose_production_status": "CH005_CONTRACT_MUST_PASS_EXACT_PREWRITE_AUTHORIZATION_BEFORE_DRAFT",
     "session_rotation_required": false,
     "master_plan_lock_ref": "novels/全县等死，我把死县救活了/工程元数据/MASTER_PLAN_LOCK.json",
+    "candidate_contract_ref": "novels/全县等死，我把死县救活了/章节合同/CH005_CONTRACT.json",
+    "prewrite_validation_receipt_ref": "novels/全县等死，我把死县救活了/audits/CONTRACT_PREWRITE_VALIDATION_CH005_CANDIDATE_20260718.json",
+    "long_run_checkpoint_registry_ref": "novels/全县等死，我把死县救活了/工程元数据/LONG_RUN_CHECKPOINT_REGISTRY.json",
     "latest_commit_ref": "novels/全县等死，我把死县救活了/提交事务/COMMIT_CH004_R2.json",
     "latest_chapter_ledger_ref": "novels/全县等死，我把死县救活了/章节事实账本/CH004.json",
     "latest_state_snapshot_ref": "novels/全县等死，我把死县救活了/状态快照/CH004_POST_STATE_20260717.md",
     "latest_hot_state_ref": "novels/全县等死，我把死县救活了/L4_热状态/HOT_CH001_CH010.md",
     "latest_ready_ref": "novels/全县等死，我把死县救活了/audits/HOLISTIC_READY_CH001_CH004_CANONICAL_20260717.json",
-    "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260717_V13",
-    "effective_ruleset_manifest_sha": "24d26a39499e591069d0b6cd9e89b6bfdd54b9ee"
+    "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V14",
+    "effective_ruleset_manifest_sha": "b0ed7955a254511ada82bd60886751136419e146"
   },
   "short_command_protocol": {
     "command": "启动当前小说生产任务",
     "mode": "EXECUTE_CURRENT_NEXT_ACTION_TO_TERMINAL_STATE",
     "status_only_response_forbidden": true,
-    "current_required_terminal_state": "CH005_CONTRACT_AND_PLAN_ALIGNMENT_PASS_OR_EXPLICIT_GATE_FAILURE",
+    "current_required_terminal_state": "CH005_DRAFT_CHECKPOINT_OR_EXPLICIT_GATE_FAILURE",
     "stop_only_for": [
       "LOGIN_REQUIRED",
       "USER_EXCLUSIVE_AUTHORIZATION_REQUIRED",
@@ -429,15 +439,16 @@
         "canonical_formal_gate": "ZERO_UNTIL_EXACT_BLOB_PROMOTION"
       },
       "dead-county-revival-001": {
-        "prose_gate": "CH005_CONTRACT_MUST_BIND_MASTER_PLAN_LOCK_AND_VOL01_CH005",
+        "prose_gate": "RUN_PREWRITE_GATE_AND_REQUIRE_WRITE_AUTHORIZED_TRUE_FOR_CH005",
         "machine_gate_executor": "web_chatgpt",
         "server_listener_only": true,
         "master_plan_gate": "SATISFIED_HUMAN_CONFIRMED_LOCKED",
-        "source_contamination_gate": "SATISFIED_CH001_CH004_CURRENT_BLOB_PASS"
+        "source_contamination_gate": "SATISFIED_CH001_CH004_CURRENT_BLOB_PASS",
+        "long_run_gate": "ENFORCE_5_10_VOLUME_100_FINAL_CHECKPOINTS"
       }
     }
   },
-  "updated_at": "2026-07-17",
+  "updated_at": "2026-07-18",
   "source_contamination": {
     "protocol": "SOURCE_CONTAMINATION_FIREWALL",
     "policy_ref": "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md",
