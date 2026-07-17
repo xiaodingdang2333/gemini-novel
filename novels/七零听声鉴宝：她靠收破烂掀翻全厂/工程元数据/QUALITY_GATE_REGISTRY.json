@@ -1,30 +1,28 @@
 {
-  "schema_version": "2.2",
-  "registry_id": "QILING_AUDIO_APPRAISAL_QUALITY_GATE_REGISTRY_20260717_REPAIR_BLOCK",
+  "schema_version": "2.0",
+  "registry_id": "QILING_AUDIO_APPRAISAL_QUALITY_GATE_REGISTRY_20260716",
   "project_id": "qiling-audio-appraisal-001",
-  "formal_until": 0,
-  "status": "BLOCKED_QILING_CH001_CH042_TEMPLATE_POLLUTION_REPAIR",
-  "formal_blob_set_id": null,
+  "formal_until": 42,
+  "status": "READY",
+  "formal_blob_set_id": "eaf473eda2c6e889b6417466aacb7120ec422261b80f70766ae5663534dee28f",
   "gates": {
-    "source_contamination": "PENDING_REPAIR_REVALIDATION",
-    "creative_craft": "FAIL_TEMPLATE_POLLUTION_CONFIRMED",
-    "chapter_strong_qa": "FAIL_TEMPLATE_POLLUTION_CONFIRMED",
-    "p0_numeric_manifest": "PENDING_ORIGINAL_EXPANSION",
-    "local_window_audit": "PENDING_REPAIR_REVALIDATION",
-    "holistic_ready": "REVOKED",
-    "server_revalidation": "REVOKED",
-    "draft_upload_authorization": "REVOKED"
+    "source_contamination": "PASS",
+    "creative_craft": "PASS",
+    "chapter_strong_qa": "PASS",
+    "p0_numeric_manifest": "PASS",
+    "local_window_audit": "PASS",
+    "holistic_ready": "PASS",
+    "server_revalidation": "PASS",
+    "draft_upload_authorization": "AUTHORIZED"
   },
-  "binding_rule": "PRIOR_RECEIPTS_INVALIDATED_BY_TEMPLATE_POLLUTION_REPAIR",
-  "repair_scope": {
-    "chapters": "CH001_CH042",
-    "required_actions": [
-      "REMOVE_ALL_TEMPLATE_PADDING_AND_PREFIX_BASED_FAKE_DEDUP",
-      "RESTORE_COHERENT_PRE_PADDING_PROSE",
-      "ORIGINAL_SCENE_EXPANSION_FOR_UNDERLENGTH_CHAPTERS",
-      "FULL_P0_SOURCE_CREATIVE_STRONG_QA_LOCAL_WINDOW_HOLISTIC_SERVER_REVALIDATION"
-    ]
-  },
-  "previous_ready_blob_set_id": "437fc4059109b3ad08106b4349e8b6fa6242b0f8356430274e39f675ba0eaa2a",
-  "previous_receipts_status": "INVALIDATED_NOT_UPLOADABLE"
+  "binding_rule": "ALL_RECEIPTS_BIND_TO_CURRENT_EXACT正文_BLOB_SHA_SET",
+  "refs": {
+    "p0": "novels/七零听声鉴宝：她靠收破烂掀翻全厂/audits/P0_NUMERIC_MANIFEST_CH001_CH042_FINAL_20260717.json",
+    "source": "novels/七零听声鉴宝：她靠收破烂掀翻全厂/audits/SOURCE_CONTAMINATION_FULL_EXACT_BLOB_CH001_CH042_FINAL_20260717.json",
+    "creative": "novels/七零听声鉴宝：她靠收破烂掀翻全厂/audits/CREATIVE_CRAFT_CH001_CH042_FINAL_20260717.json",
+    "strong": "novels/七零听声鉴宝：她靠收破烂掀翻全厂/audits/CHAPTER_STRONG_QA_CH001_CH042_FINAL_20260717.json",
+    "local": "novels/七零听声鉴宝：她靠收破烂掀翻全厂/检查点/LOCAL_WINDOW_AUDIT_CH001_CH042_FINAL_20260717.json",
+    "holistic": "novels/七零听声鉴宝：她靠收破烂掀翻全厂/检查点/HOLISTIC_READY_PROMOTION_CH001_CH042_20260717.json",
+    "server": "server-integration/revalidation-results/QILING_AUDIO_APPRAISAL_CH001_CH042_EXACT_BLOB_REVALIDATION_20260717.json"
+  }
 }
