@@ -1,0 +1,75 @@
+    control = re.sub(r"- 当前正式正文：.*", "- 当前正式正文：CH001—CH004（当前Blob复验PASS）", control)
+    control = re.sub(r"- 当前任务：.*", "- 当前任务：按VOL01锁定规划建立并执行CH005章节合同", control)
+    if "- 正式晋级状态：" not in control:
+        control = control.replace("- 人工决策凭证：audits/HUMAN_MASTER_PLAN_DECISION_20260717.json", "- 人工决策凭证：audits/HUMAN_MASTER_PLAN_DECISION_20260717.json\n- 正式晋级状态：READY_CH001_CH004_CURRENT_BLOB_VALIDATED\n- 最新原子事务：提交事务/COMMIT_CH004_R1.json")
+    write_text(PROJECT/"00_作品总控.md",control)
+    pj=read_json(PROJECT/"00_PROJECT.json")
+    pj.update({"schema_version":"1.2","book_id":"dead-county-revival-001","book_title":"全县等死，我把死县救活了","expected_author_name":"桃枝醒醒","project_status":"READY_CH001_CH004_CH005_CONTRACT_REQUIRED","status":"READY_CH001_CH004_CH005_CONTRACT_REQUIRED","formal_until":4,"current_formal_chapter":"CH004","next_chapter":"CH005","next_action":"BUILD_CH005_CONTRACT_FROM_LOCKED_VOL01_PLAN","workflow_router_ref":"00_作品总控.md","quality_gate_registry_ref":"工程元数据/QUALITY_GATE_REGISTRY.json","project_layout_ref":"工程元数据/PROJECT_LAYOUT.json","layout_standard_id":"NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2","master_plan_gate_required":True,"master_plan_gate_status":"HUMAN_CONFIRMED_LOCKED","master_plan_lock_ref":"工程元数据/MASTER_PLAN_LOCK.json","effective_ruleset_id":RULESET_ID,"effective_ruleset_manifest_ref":"workflow/v2.2-LTS/EFFECTIVE_RULESET.json","publication_status":"NOT_READY","upload_status":"NOT_READY","updated_at":ISO})
+    write_json(PROJECT/"00_PROJECT.json",pj)
+    pub=read_json(PROJECT/"工程元数据/PUBLICATION_PROFILE.json")
+    pub.update({"publication_status":"NOT_READY","reason":"正文已完成并复验CH001—CH004，尚未达到发布准备章节范围。","formal_until":4,"next_action":"CONTINUE_FROM_CH005"})
+    write_json(PROJECT/"工程元数据/PUBLICATION_PROFILE.json",pub)
+    write_json(PROJECT/"工程元数据/LAYOUT_NORMALIZATION_RECEIPT.json",{"schema_version":"1.1","project_id":"dead-county-revival-001","layout_standard_id":"NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2","normalized_at":ISO,"formal_chapters_preserved":["CH001","CH002","CH003","CH004"],"chapter_content_modified":False,"canonical_paths":{"outline":"全书总纲.md","volume_plans":"L1_卷层/","market_slice":"工程元数据/市场引用/PROJECT_MARKET_SLICE.json","chapter_ledgers":"章节事实账本/CHxxx.json"},"legacy_paths_archived":["工程元数据/PROJECT_MANIFEST.json","大纲/CH001_CH030_商业主线规划.md","章节事实账本/CH001_CH003_FACT_LEDGER.md","章节事实账本/CH004_FACT_LEDGER.md","检查点/CHxxx_STRONG_QA_*.json"],"status":"NORMALIZED_NO_ACTIVE_LEGACY_CONFLICT"})
+
+
+def patch_registries() -> None:
+    # PROJECT_REGISTRY
+    p=ROOT/"workflow/PROJECT_REGISTRY.json"; d=read_json(p); projects=d.get("projects",[]); projects=[x for x in projects if x.get("project_id")!="dead-county-revival-001"]
+    projects.append({"project_id":"dead-county-revival-001","title":"全县等死，我把死县救活了","project_path":PROJECT_REL.as_posix(),"workflow_router_ref":"novels/全县等死，我把死县救活了/00_作品总控.md","status":"READY_CH001_CH004_CH005_CONTRACT_REQUIRED","active_branch_or_ref":"main","canonical_formal_until":4,"formal_until":4,"next_action":"BUILD_CH005_CONTRACT_FROM_LOCKED_VOL01_PLAN","expected_author_name":"桃枝醒醒","layout_standard_id":"NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2","project_layout_ref":"novels/全县等死，我把死县救活了/工程元数据/PROJECT_LAYOUT.json","layout_status":"NORMALIZED","publication_profile_ref":"novels/全县等死，我把死县救活了/工程元数据/PUBLICATION_PROFILE.json","master_plan_lock_ref":"novels/全县等死，我把死县救活了/工程元数据/MASTER_PLAN_LOCK.json","master_plan_gate_status":"HUMAN_CONFIRMED_LOCKED","formal_quality_state":"READY","latest_ready_ref":"novels/全县等死，我把死县救活了/audits/READY_PROMOTION_CH001_CH004_CURRENT_BLOB_20260717.json"})
+    d["projects"]=projects; d["registry_id"]="PROJECT_REGISTRY_20260717_MASTER_PLAN_V3"; write_json(p,d)
+    # CURRENT: update after manifest is written; here add project and scoped gate.
+    p=ROOT/"CURRENT.json"; c=read_json(p); c.setdefault("novels",{})["dead-county-revival-001"]={"title":"全县等死，我把死县救活了","project_path":PROJECT_REL.as_posix(),"status":"READY_CH001_CH004_CH005_CONTRACT_REQUIRED","expected_author_name":"桃枝醒醒","canonical_formal_until":4,"formal_until":4,"current_volume_id":"VOL01","current_arc_id":"ARC001","next_action":"BUILD_CH005_CONTRACT_FROM_LOCKED_VOL01_PLAN","execution_origin":"web_chatgpt","execution_owner":"web_chatgpt","working_branch":"main","project_layout_ref":"novels/全县等死，我把死县救活了/工程元数据/PROJECT_LAYOUT.json","layout_standard_id":"NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2","master_plan_lock_ref":"novels/全县等死，我把死县救活了/工程元数据/MASTER_PLAN_LOCK.json","master_plan_gate_status":"HUMAN_CONFIRMED_LOCKED","latest_ready_ref":"novels/全县等死，我把死县救活了/audits/READY_PROMOTION_CH001_CH004_CURRENT_BLOB_20260717.json","formal_quality_state":"READY","publication_upload_status":"NOT_READY"}
+    c.setdefault("execution_policy",{}).setdefault("scoped_execution_gates",{})["dead-county-revival-001"]={"prose_gate":"CH005_CONTRACT_MUST_BIND_MASTER_PLAN_LOCK_AND_VOL01_CH005","machine_gate_executor":"web_chatgpt","server_listener_only":True,"master_plan_gate":"SATISFIED_HUMAN_CONFIRMED_LOCKED","source_contamination_gate":"SATISFIED_CH001_CH004_CURRENT_BLOB_PASS"}
+    c["updated_at"]="2026-07-17"; write_json(p,c)
+
+
+def patch_ruleset() -> None:
+    p=WF/"EFFECTIVE_RULESET.json"; d=read_json(p)
+    required=d.get("required_rule_files",[])
+    by_path={row["path"]:row for row in required}
+    additions={
+        "workflow/v2.2-LTS/WORKFLOW_NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717.md":"mandatory_overlay",
+        "workflow/v2.2-LTS/NEW_BOOK_MASTER_PLAN_GATE.json":"master_plan_gate_machine_config",
+        "workflow/v2.2-LTS/NEW_BOOK_MASTER_PLAN_LOCK.template.json":"master_plan_lock_template",
+        "scripts/novel_quality_runtime/validate_master_plan_lock.py":"master_plan_gate_machine_runtime",
+        "workflow/v2.2-LTS/WORKFLOW_ATOMIC_CHAPTER_PROMOTION_TRANSACTION_20260717.md":"mandatory_overlay",
+        "workflow/v2.2-LTS/ATOMIC_CHAPTER_PROMOTION_GATE.json":"atomic_promotion_machine_config",
+        "scripts/novel_quality_runtime/validate_atomic_chapter_state.py":"atomic_promotion_machine_runtime",
+        "workflow/v2.2-LTS/NOVEL_PROJECT_LAYOUT_STANDARD.json":"layout_standard",
+        "workflow/v2.2-LTS/PROTOCOL_INDEX.json":"protocol_index",
+        "scripts/validate_novel_project_layout.py":"layout_validator",
+        "scripts/novel_quality_runtime/validate_project_production_preflight.py":"production_preflight_runtime"
+    }
+    for path,role in additions.items():
+        by_path[path]={"path":path,"role":role,"git_blob_sha":git_blob_sha(ROOT/path)}
+    # Refresh hashes for all existing listed paths that exist and remove obsolete addendum.
+    by_path.pop("workflow/v2.2-LTS/EFFECTIVE_RULESET_ADDENDUM_20260717_MASTER_PLAN_GATE.json",None)
+    for path,row in list(by_path.items()):
+        fp=ROOT/path
+        if fp.exists(): row["git_blob_sha"]=git_blob_sha(fp)
+    d["schema_version"]="1.7"; d["ruleset_id"]=RULESET_ID; d["required_rule_files"]=list(by_path.values()); d["required_rule_file_count"]=len(by_path)
+    invariants=set(d.get("required_invariants",[])); invariants.update(["HUMAN_CONFIRMED_MASTER_PLAN_REQUIRED_BEFORE_CH001","EVERY_PLANNED_CHAPTER_HAS_SUMMARY_AND_TARGET_LENGTH","CHAPTER_CONTRACT_BINDS_TO_LOCKED_PLAN","PLAN_FILE_SHA_CHANGE_REQUIRES_HUMAN_CHANGE_RECEIPT","CHAPTER_PROMOTION_UPDATES_ALL_STATE_TARGETS_ATOMICALLY","CANONICAL_LAYOUT_AND_PREFLIGHT_USE_IDENTICAL_L1_L2_L3_PATHS"]); d["required_invariants"]=sorted(invariants); d["canonicalized_at"]="2026-07-17"
+    write_json(p,d)
+    manifest_sha=git_blob_sha(p)
+    c=read_json(ROOT/"CURRENT.json"); c["system"]["effective_ruleset_id"]=RULESET_ID; c["system"]["effective_ruleset_manifest_blob_sha"]=manifest_sha; c["system"]["master_plan_gate_policy"]="workflow/v2.2-LTS/NEW_BOOK_MASTER_PLAN_GATE.json"; c["system"]["master_plan_gate_runtime"]="scripts/novel_quality_runtime/validate_master_plan_lock.py"; c["system"]["atomic_promotion_runtime"]="scripts/novel_quality_runtime/validate_atomic_chapter_state.py"; write_json(ROOT/"CURRENT.json",c)
+    write_json(PROJECT/"工程元数据/EFFECTIVE_RULESET_LOAD_RECEIPT.json",{"schema_version":"1.0","project_id":"dead-county-revival-001","ruleset_id":RULESET_ID,"manifest_ref":"workflow/v2.2-LTS/EFFECTIVE_RULESET.json","manifest_blob_sha":manifest_sha,"ruleset_load_result":"PASS","loaded_at":ISO})
+    pj=read_json(PROJECT/"00_PROJECT.json"); pj["effective_ruleset_id"]=RULESET_ID; pj["effective_ruleset_manifest_blob_sha"]=manifest_sha; write_json(PROJECT/"00_PROJECT.json",pj)
+
+
+def archive_global_redundancy() -> None:
+    addendum=WF/"EFFECTIVE_RULESET_ADDENDUM_20260717_MASTER_PLAN_GATE.json"
+    archive_file(addendum,ROOT/"archive/workflow-migration/EFFECTIVE_RULESET_ADDENDUM_20260717_MASTER_PLAN_GATE.json")
+    candidate=ROOT/"scripts/candidate_quality_runtime"
+    if candidate.exists():
+        target=ROOT/"archive/noncanonical-runtime/candidate_quality_runtime"
+        if target.exists(): shutil.rmtree(target)
+        target.parent.mkdir(parents=True,exist_ok=True); shutil.move(str(candidate),str(target)); write_text(target/"NON_CANONICAL_EXPERIMENTAL.md","# 非正式候选运行时\n\n该目录已退出有效规则集，仅保留历史研究。正式运行时唯一入口为`scripts/novel_quality_runtime/`。\n")
+
+
+def run_preflight_and_atomic() -> None:
+    out="novels/全县等死，我把死县救活了/工程元数据/PRODUCTION_PREFLIGHT.json"
+    cp=run([sys.executable,str(RUNTIME/"validate_project_production_preflight.py"),"--project-dir",PROJECT_REL.as_posix(),"--output-json",out],check=False)
+    if cp.returncode: raise RuntimeError(f"production preflight failed\n{cp.stdout}\n{cp.stderr}")
+    atomic_out="novels/全县等死，我把死县救活了/检查点/ATOMIC_STATE_CH004_20260717.json"
+    cp=run([sys.executable,str(RUNTIME/"validate_atomic_chapter_state.py"),"--project-dir",PROJECT_REL.as_posix(),"--chapter","4","--output-json",atomic_out],check=False)
+    if cp.returncode: raise RuntimeError(f"atomic validator failed\n{cp.stdout}\n{cp.stderr}")
