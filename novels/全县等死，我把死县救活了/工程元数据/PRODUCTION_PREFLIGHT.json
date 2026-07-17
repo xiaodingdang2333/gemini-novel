@@ -3,9 +3,16 @@
   "project": "全县等死，我把死县救活了",
   "project_id": "dead-county-revival-001",
   "project_dir": "novels/全县等死，我把死县救活了",
-  "generated_at": "2026-07-17T14:08:12.545758+00:00",
+  "generated_at": "2026-07-17T16:27:15+00:00",
+  "revalidation_mode": "PROJECT_POLICY_EVIDENCE_REBIND_NO_PROSE_CHANGE",
+  "revalidation_reason": "作品总控接入仅本书生效的公平悬疑规则并修正最新原子事务指针；CH001—CH004正文、合同、审计和锁定卷层未修改。",
+  "revalidation_basis": {
+    "pull_request": 55,
+    "current_workflow_integrity": "SUCCESS",
+    "novel_project_layout_validation": "SUCCESS"
+  },
   "input_router_ref": "novels/全县等死，我把死县救活了/00_作品总控.md",
-  "input_router_blob_sha": "1c70e9752e99f53388023f3c2f48e9cbcec0b54b",
+  "input_router_blob_sha": "213321cef56584a92bf9917d040ee5de911c6ed6",
   "checks": [
     {
       "code": "EFFECTIVE_RULESET_LOAD_RECEIPT_PASS",
@@ -114,6 +121,17 @@
       }
     },
     {
+      "code": "PROJECT_FAIR_PLAY_MYSTERY_POLICY_PRESENT",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": {
+        "truth_authority_ref": "novels/全县等死，我把死县救活了/04_伏笔与谜题库.md",
+        "character_knowledge_ref": "novels/全县等死，我把死县救活了/06_人物认知权限.md",
+        "contract_protocol_ref": "novels/全县等死，我把死县救活了/07_章节功能与合同协议.md",
+        "scope": "PROJECT_ONLY_FROM_CH005"
+      }
+    },
+    {
       "code": "WORKFLOW_ROUTER_EXISTS",
       "scope": "PRODUCTION",
       "result": "PASS",
@@ -168,8 +186,7 @@
       "evidence": {
         "ref": "novels/全县等死，我把死县救活了/工程元数据/MASTER_PLAN_PREFLIGHT.json",
         "returncode": 0,
-        "stderr_tail": "",
-        "stdout_tail": "evidence\": {\n        \"expected\": \"0123f53c51cdefbd06021cc3b7a3f3e3bf06c14679ebb5beadbdfd349916808c\",\n        \"actual\": \"0123f53c51cdefbd06021cc3b7a3f3e3bf06c14679ebb5beadbdfd349916808c\"\n      }\n    },\n    {\n      \"code\": \"LOCKED_SHA_SET_EXACT\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": [\n          \"L1_卷层/VOL01_死县九十日.md\",\n          \"L1_卷层/VOL02_活人比数字重要.md\",\n          \"L1_卷层/VOL03_一条商路养活一座城.md\",\n          \"L1_卷层/VOL04_谁有资格决定一县生死.md\",\n          \"L1_卷层/VOL05_强县吞弱县.md\",\n          \"L1_卷层/VOL06_一郡十二县.md\",\n          \"L1_卷层/VOL07_天下撤县令.md\",\n          \"L1_卷层/VOL08_山河新册.md\",\n          \"全书总纲.md\"\n        ],\n        \"actual\": [\n          \"L1_卷层/VOL01_死县九十日.md\",\n          \"L1_卷层/VOL02_活人比数字重要.md\",\n          \"L1_卷层/VOL03_一条商路养活一座城.md\",\n          \"L1_卷层/VOL04_谁有资格决定一县生死.md\",\n          \"L1_卷层/VOL05_强县吞弱县.md\",\n          \"L1_卷层/VOL06_一郡十二县.md\",\n          \"L1_卷层/VOL07_天下撤县令.md\",\n          \"L1_卷层/VOL08_山河新册.md\",\n          \"全书总纲.md\"\n        ]\n      }\n    }\n  ],\n  \"blocking_codes\": []\n}\n"
+        "blocking_codes": []
       }
     },
     {
@@ -177,10 +194,7 @@
       "scope": "PRODUCTION",
       "result": "PASS",
       "evidence": {
-        "range": [
-          1,
-          4
-        ],
+        "range": [1, 4],
         "range_review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH004_CURRENT_BLOB_20260717.json",
         "blocking_reasons": []
       }
@@ -190,10 +204,7 @@
       "scope": "PRODUCTION",
       "result": "PASS",
       "evidence": {
-        "range": [
-          1,
-          4
-        ],
+        "range": [1, 4],
         "profile_ref": "工程元数据/CREATIVE_CRAFT_PROFILE.json",
         "blocking_reasons": []
       }
