@@ -29,7 +29,11 @@ jobs:
         id: compile
         continue-on-error: true
         run: |
-          cat .repair_source_20260717/part*.pyfrag > scripts/repair_workflow_system_20260717.py
+          : > scripts/repair_workflow_system_20260717.py
+          for part in .repair_source_20260717/part*.pyfrag; do
+            cat "$part" >> scripts/repair_workflow_system_20260717.py
+            printf '\n' >> scripts/repair_workflow_system_20260717.py
+          done
           set -o pipefail
           python -m py_compile scripts/repair_workflow_system_20260717.py 2>&1 | tee .repair-compile.log
 
