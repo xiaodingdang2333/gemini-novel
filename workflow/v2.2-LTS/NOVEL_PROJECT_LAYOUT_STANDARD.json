@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "1.3",
   "standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
   "scope": "ALL_DIRECTORIES_UNDER_NOVELS",
   "authority": "workflow/v2.2-LTS",
@@ -53,7 +53,10 @@
     "format": "CH{num:03d}_{title}.md",
     "regex": "^CH(?P<num>\\d{3})_(?P<title>.+)\\.md$",
     "example": "CH001_章节标题.md",
-    "number_range": [1, 999],
+    "number_range": [
+      1,
+      999
+    ],
     "allowed_non_chapter_files": [
       "README.md",
       ".gitkeep"
@@ -88,7 +91,10 @@
     "追踪": "状态快照/legacy-tracking",
     "封面": "发布资料/封面",
     "备份": "归档/备份",
-    "rewrite": "归档/rewrite"
+    "rewrite": "归档/rewrite",
+    "创建信息": "发布资料",
+    "规划": "大纲",
+    "全书总纲": "根目录全书总纲.md与L1_卷层"
   },
   "deprecated_root_files": {
     "L1_全书主状态.md": "状态快照/L1_全书主状态.md"
@@ -104,5 +110,18 @@
     "00_作品总控.md": "STORY_AND_WORKFLOW_ROUTER",
     "00_PROJECT.json": "SERVER_TRANSPORT_AND_PUBLICATION_BINDING_ONLY",
     "工程元数据/PROJECT_LAYOUT.json": "PHYSICAL_LAYOUT_AND_CHAPTER_FILENAME_AUTHORITY"
+  },
+  "conditional_required_engineering_files": {
+    "when_00_PROJECT_master_plan_gate_required_true": [
+      "工程元数据/MASTER_PLAN_LOCK.json",
+      "audits/HUMAN_MASTER_PLAN_DECISION_YYYYMMDD.json"
+    ]
+  },
+  "canonical_state_layers": {
+    "L0": "L0_永久圣经",
+    "L1": "L1_卷层",
+    "L2": "L2_线路层",
+    "L3": "L3_章层",
+    "L4": "L4_热状态"
   }
 }

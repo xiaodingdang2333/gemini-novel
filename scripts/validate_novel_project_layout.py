@@ -83,6 +83,22 @@ def validate_project(project: Path, standard: dict[str, Any]) -> dict[str, Any]:
     missing_dirs = sorted(name for name in required_dirs if not (project / name).is_dir())
     missing_engineering = sorted(rel for rel in required_engineering if not (project / rel).is_file())
 
+    project_meta = {}
+    project_meta_path = project / "00_PROJECT.json"
+    if project_meta_path.is_file():
+        try:
+            project_meta = load_json(project_meta_path)
+        except Exception:
+            project_meta = {}
+    if project_meta.get("master_plan_gate_required") is True:
+        for rel in ["工程元数据/MASTER_PLAN_LOCK.json"]:
+            if not (project / rel).is_file() and rel not in missing_engineering:
+                missing_engineering.append(rel)
+        decision_glob = list((project / "audits").glob("HUMAN_MASTER_PLAN_DECISION_*.json")) if (project / "audits").is_dir() else []
+        if not decision_glob:
+            missing_engineering.append("audits/HUMAN_MASTER_PLAN_DECISION_YYYYMMDD.json")
+    missing_engineering = sorted(set(missing_engineering))
+
     unexpected: list[str] = []
     deprecated: list[str] = []
     for entry in sorted(project.iterdir(), key=lambda p: p.name):

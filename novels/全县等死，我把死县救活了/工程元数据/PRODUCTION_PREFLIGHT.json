@@ -1,25 +1,785 @@
 {
-  "schema_version": "1.0",
-  "project_id": "dead-county-revival-001",
-  "checked_at": "2026-07-17T16:05:00+08:00",
-  "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
-  "checks": {
-    "canonical_router_present": true,
-    "project_transfer_file_present": true,
-    "full_book_outline_present": true,
-    "project_layout_present": true,
-    "formal_chapter_names_valid": true,
-    "fact_ledger_bound": true,
-    "hot_state_bound": true,
-    "source_baseline_present": true,
-    "quality_registries_present": true,
-    "publication_profile_present": true
-  },
-  "legacy_paths_excluded_from_default_read": [
-    "创建信息/",
-    "规划/",
-    "全书总纲/"
+  "gate": "PROJECT_PRODUCTION_PREFLIGHT_V1_2",
+  "project": "全县等死，我把死县救活了",
+  "project_dir": "novels/全县等死，我把死县救活了",
+  "input_router_blob_sha": "1c70e9752e99f53388023f3c2f48e9cbcec0b54b",
+  "checks": [
+    {
+      "code": "EFFECTIVE_RULESET_LOAD_RECEIPT_PASS",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": "/home/runner/work/chatgpt-novel-production-system/chatgpt-novel-production-system/novels/全县等死，我把死县救活了/工程元数据/EFFECTIVE_RULESET_LOAD_RECEIPT.json"
+    },
+    {
+      "code": "PROJECT_LAYOUT_MANIFEST_PASS",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": "/home/runner/work/chatgpt-novel-production-system/chatgpt-novel-production-system/novels/全县等死，我把死县救活了/工程元数据/PROJECT_LAYOUT.json"
+    },
+    {
+      "code": "CREATIVE_CRAFT_PROFILE_VALID",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": {
+        "result": "PASS",
+        "path": "/home/runner/work/chatgpt-novel-production-system/chatgpt-novel-production-system/novels/全县等死，我把死县救活了/工程元数据/CREATIVE_CRAFT_PROFILE.json",
+        "profile": {
+          "schema_version": "1.0",
+          "profile_id": "DEAD_COUNTY_REVIVAL_CREATIVE_CRAFT_V1",
+          "status": "ACTIVE",
+          "applies_from_chapter": 1,
+          "migration": {
+            "mode": "NEW_BOOK",
+            "baseline_policy": "NOT_APPLICABLE"
+          },
+          "source_policy": {
+            "method": "INDEPENDENT_FUNCTIONAL_SYNTHESIS",
+            "no_source_text_reuse": true,
+            "notes": "仅吸收抽象经营节奏、利益重分配与群像组织方法；禁止复用专名、关系、事件链和表达。"
+          },
+          "reader_promise": {
+            "genre_promise": "县域经营与制度博弈逐级升级，从救一县走向改革天下县制。",
+            "emotional_core": "一群被统计表判定应当消失的人，重新争取留下来的资格。",
+            "reader_delivery": "每轮危机都通过真实资源代价、利益谈判和可见成果兑现渐进式爽感。",
+            "relationship_engine": "四位女主各有独立事业与立场，在共同解决公共问题的合作和冲突中推进关系。"
+          },
+          "genre_delivery_card": {
+            "reader_expectations": "快节奏危机、经营成果、官场和地方利益博弈、功能型群像。",
+            "story_specific_expression": "撤县倒计时、季度复核、人口税役归属与强县吸弱县的反噬。",
+            "prohibited_drift": "不得退化成工业发明清单、无成本改革、脸谱反派或争宠后宫。"
+          },
+          "character_voice_card": {
+            "narrative_distance": "第三人称限知，以陆沉视角为主，语言克制、行动优先。",
+            "protagonist_agency": "陆沉必须用自己的官俸、信誉、职位和政治风险支付改革成本。",
+            "relationship_boundary": "感情推进服从人物事业和价值冲突，不用争宠替代主线。"
+          },
+          "review_policy": {
+            "sequential_lenses": [
+              "architecture",
+              "character_relationship",
+              "prose_emotion",
+              "continuity"
+            ],
+            "hard_failures_block": true,
+            "high_risk_requires_revision": true,
+            "medium_low_record_and_window_audit": true,
+            "max_revision_rounds": 3
+          },
+          "audit_cadence": {
+            "five_chapter_interval": 5,
+            "ten_chapter_interval": 10,
+            "arc_end_review": true
+          },
+          "contract_requirements": [
+            "reader_promise",
+            "emotional_start",
+            "emotional_turn",
+            "relationship_beat",
+            "genre_delivery",
+            "scene_texture",
+            "anti_repeat_delta"
+          ]
+        },
+        "profile_blob_sha": "1dec2697dccc6988d18f12ac6e105c1fb58a5e81",
+        "blockers": [],
+        "checks": [
+          {
+            "code": "SCHEMA_VERSION",
+            "result": "PASS",
+            "evidence": "1.0"
+          },
+          {
+            "code": "PROFILE_ID",
+            "result": "PASS",
+            "evidence": "DEAD_COUNTY_REVIVAL_CREATIVE_CRAFT_V1"
+          },
+          {
+            "code": "STATUS",
+            "result": "PASS",
+            "evidence": "ACTIVE"
+          },
+          {
+            "code": "APPLIES_FROM_CHAPTER",
+            "result": "PASS",
+            "evidence": 1
+          },
+          {
+            "code": "MIGRATION",
+            "result": "PASS",
+            "evidence": {
+              "mode": "NEW_BOOK",
+              "baseline_policy": "NOT_APPLICABLE"
+            }
+          },
+          {
+            "code": "SOURCE_POLICY",
+            "result": "PASS",
+            "evidence": {
+              "method": "INDEPENDENT_FUNCTIONAL_SYNTHESIS",
+              "no_source_text_reuse": true,
+              "notes": "仅吸收抽象经营节奏、利益重分配与群像组织方法；禁止复用专名、关系、事件链和表达。"
+            }
+          },
+          {
+            "code": "READER_PROMISE",
+            "result": "PASS",
+            "evidence": {
+              "genre_promise": "县域经营与制度博弈逐级升级，从救一县走向改革天下县制。",
+              "emotional_core": "一群被统计表判定应当消失的人，重新争取留下来的资格。",
+              "reader_delivery": "每轮危机都通过真实资源代价、利益谈判和可见成果兑现渐进式爽感。",
+              "relationship_engine": "四位女主各有独立事业与立场，在共同解决公共问题的合作和冲突中推进关系。"
+            }
+          },
+          {
+            "code": "GENRE_DELIVERY_CARD",
+            "result": "PASS",
+            "evidence": {
+              "reader_expectations": "快节奏危机、经营成果、官场和地方利益博弈、功能型群像。",
+              "story_specific_expression": "撤县倒计时、季度复核、人口税役归属与强县吸弱县的反噬。",
+              "prohibited_drift": "不得退化成工业发明清单、无成本改革、脸谱反派或争宠后宫。"
+            }
+          },
+          {
+            "code": "CHARACTER_VOICE_CARD",
+            "result": "PASS",
+            "evidence": {
+              "narrative_distance": "第三人称限知，以陆沉视角为主，语言克制、行动优先。",
+              "protagonist_agency": "陆沉必须用自己的官俸、信誉、职位和政治风险支付改革成本。",
+              "relationship_boundary": "感情推进服从人物事业和价值冲突，不用争宠替代主线。"
+            }
+          },
+          {
+            "code": "REVIEW_POLICY",
+            "result": "PASS",
+            "evidence": {
+              "sequential_lenses": [
+                "architecture",
+                "character_relationship",
+                "prose_emotion",
+                "continuity"
+              ],
+              "hard_failures_block": true,
+              "high_risk_requires_revision": true,
+              "medium_low_record_and_window_audit": true,
+              "max_revision_rounds": 3
+            }
+          },
+          {
+            "code": "AUDIT_CADENCE",
+            "result": "PASS",
+            "evidence": {
+              "five_chapter_interval": 5,
+              "ten_chapter_interval": 10,
+              "arc_end_review": true
+            }
+          },
+          {
+            "code": "CONTRACT_REQUIREMENTS",
+            "result": "PASS",
+            "evidence": [
+              "reader_promise",
+              "emotional_start",
+              "emotional_turn",
+              "relationship_beat",
+              "genre_delivery",
+              "scene_texture",
+              "anti_repeat_delta"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "code": "SOURCE_CONTAMINATION_BASELINE_PASS",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": {
+        "gate": "SOURCE_CONTAMINATION_BASELINE_VALIDATOR_V1",
+        "result": "PASS",
+        "path": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+        "baseline": {
+          "schema_version": "1.0",
+          "gate": "SOURCE_CONTAMINATION_BASELINE_V1",
+          "status": "ACTIVE",
+          "project_id": "dead-county-revival-001",
+          "project_title": "全县等死，我把死县救活了",
+          "source_scope": {
+            "market_kb_snapshot_id": "KB-FOUNDATION-023-SATURATED",
+            "market_sample_set_id": "DEAD_COUNTY_FUNCTIONAL_SOURCE_SET_20260717",
+            "writer_context_policy": "FUNCTIONAL_SYNTHESIS_ONLY_PROTECTED_SURFACE_EXCLUDED",
+            "collision_discovery": {
+              "status": "PASS",
+              "search_terms": [
+                "全县等死 我把死县救活了",
+                "历史脑洞 穿越 县令 撤县倒计时"
+              ],
+              "metadata_source_refs": [
+                "检查点/CH001_PREWRITE_GATE_20260717.json",
+                "market-kb/staging/FOUNDATION-24-20260707/TEARDOWN_BATCH_02_QIMAO_MALE.json",
+                "market-kb/staging/FOUNDATION-24-20260707/TEARDOWN_BATCH_02_FANQIE_MALE.json"
+              ],
+              "watchlist_status": "NO_HIGH_RISK_SOURCE_FOUND"
+            }
+          },
+          "source_records": [
+            {
+              "source_id": "KB_QIMAO_WUDI_LIUHUANGZI_LIANGSHANLAOGUI",
+              "record_role": "USED_CREATIVE_SOURCE",
+              "title": "无敌六皇子",
+              "author": "梁山老鬼",
+              "source_public_ref": "market-kb/books/七猫/男频/无敌六皇子__梁山老鬼/README.md",
+              "protected_proper_names": [
+                {
+                  "value": "云铮",
+                  "role": "主角",
+                  "distinctiveness": "HIGH"
+                },
+                {
+                  "value": "北桓",
+                  "role": "敌对势力",
+                  "distinctiveness": "HIGH"
+                },
+                {
+                  "value": "大乾",
+                  "role": "国家",
+                  "distinctiveness": "HIGH"
+                }
+              ],
+              "protected_relationship_anchors": [
+                {
+                  "id": "WDLHZ_REL_01",
+                  "summary": "被视为窝囊的皇子在皇权与兄弟竞争关系中争取赴边和掌兵资格",
+                  "semantic_tags": [
+                    "皇子身份",
+                    "宫廷权斗",
+                    "军权争夺"
+                  ],
+                  "distinctiveness": "HIGH"
+                }
+              ],
+              "protected_opening_event_anchors": [
+                {
+                  "id": "WDLHZ_OPEN_01",
+                  "summary": "边患与宫廷权斗同时压迫弱皇子，主角以请战和越级反击完成首次身份翻转",
+                  "semantic_tags": [
+                    "边患开局",
+                    "皇子请战",
+                    "身份翻转"
+                  ],
+                  "distinctiveness": "HIGH"
+                }
+              ],
+              "protected_mechanism_tags": [
+                "弱皇子争取边关军权",
+                "现代军事知识降维",
+                "战争胜利推动政治权力升级"
+              ],
+              "allowed_functional_takeaways": [
+                "身份权限升级必须伴随治理问题和事件规模升级",
+                "短冲突兑现与长程权力目标并行"
+              ],
+              "excluded_surface": [
+                "云铮、北桓、大乾等专名",
+                "六皇子身份与具体请战夺军权路线",
+                "具体战争事件及原始表达"
+              ],
+              "source_content_ref": null,
+              "source_content_access_basis": null
+            },
+            {
+              "source_id": "KB_FANQIE_MEITIAN_LIUQIANWAN_FENGSHIHUANG",
+              "record_role": "USED_CREATIVE_SOURCE",
+              "title": "每天六千万，只能在县城花？",
+              "author": "凤失凰",
+              "source_public_ref": "market-kb/books/番茄/男频/每天六千万，只能在县城花？__凤失凰/README.md",
+              "protected_proper_names": [
+                {
+                  "value": "云梦县",
+                  "role": "核心县域",
+                  "distinctiveness": "HIGH"
+                }
+              ],
+              "protected_relationship_anchors": [
+                {
+                  "id": "MTLQW_REL_01",
+                  "summary": "受限资金持有人与县城商户、工程团队和地方关系围绕巨额资金落地形成组织链",
+                  "semantic_tags": [
+                    "巨额资金",
+                    "县域商户",
+                    "项目组织"
+                  ],
+                  "distinctiveness": "HIGH"
+                }
+              ],
+              "protected_opening_event_anchors": [
+                {
+                  "id": "MTLQW_OPEN_01",
+                  "summary": "每天到账巨额资金但只能在固定县域消费，主角先测试消费边界再转向公共项目",
+                  "semantic_tags": [
+                    "每日到账",
+                    "县域限制",
+                    "消费测试"
+                  ],
+                  "distinctiveness": "HIGH"
+                }
+              ],
+              "protected_mechanism_tags": [
+                "每日六千万额度",
+                "只能在固定县域消费",
+                "系统资金推动县域项目"
+              ],
+              "allowed_functional_takeaways": [
+                "硬限制应持续生成新的资源决策与组织问题",
+                "小地图可以通过产业层级和组织复杂度做深"
+              ],
+              "excluded_surface": [
+                "每日六千万与县域消费金设定",
+                "云梦县及具体项目",
+                "系统奖励、消费测试链和原始表达"
+              ],
+              "source_content_ref": null,
+              "source_content_access_basis": null
+            }
+          ],
+          "project_surface": {
+            "proper_names": [
+              "陆沉",
+              "青石县",
+              "临水县",
+              "陈九章",
+              "韩魁",
+              "柳婶",
+              "石万山",
+              "沈知微",
+              "苏晚晴",
+              "顾青禾",
+              "谢明昭"
+            ],
+            "relationship_anchors": [
+              {
+                "id": "PROJECT_REL_01",
+                "summary": "县令与被抹去户籍的居民通过权利和义务交换重建公共信用",
+                "semantic_tags": [
+                  "县域治理",
+                  "利益交换",
+                  "公共信用"
+                ],
+                "distinctiveness": "HIGH"
+              }
+            ],
+            "opening_event_anchors": [
+              {
+                "id": "PROJECT_OPEN_01",
+                "summary": "新任县令到任即收到九十日人口复核和三年撤县倒计时，并从黄册发现四百二十六户被人为抹去",
+                "semantic_tags": [
+                  "撤县倒计时",
+                  "人口黑账",
+                  "县权收回"
+                ],
+                "distinctiveness": "HIGH"
+              }
+            ],
+            "mechanism_tags": [
+              "季度复核逐级收回县权",
+              "人口税役与行政归属争夺",
+              "强县繁荣反噬周边弱县"
+            ]
+          },
+          "source_reviews": [
+            {
+              "source_id": "KB_QIMAO_WUDI_LIUHUANGZI_LIANGSHANLAOGUI",
+              "acknowledged_proper_name_overlap": [],
+              "acknowledged_relationship_anchor_ids": [],
+              "acknowledged_opening_event_anchor_ids": [],
+              "acknowledged_mechanism_tags": [],
+              "comparison_evidence": {
+                "names": "本项目不使用云铮、北桓、大乾等专名。",
+                "relationship": "本项目核心关系是县令与被抹户籍居民、地方商户和行政共同体，不是皇子与皇权或兄弟夺权关系。",
+                "opening_chain": "本项目开篇是撤县复核、县印交接和人口黑账，不包含边患、宫廷请战和争夺军权链。",
+                "mechanism": "本项目无皇子军权、现代军事知识降维和战争胜利升级政治权力机制。",
+                "independent_difference": "仅吸收权限扩大必须伴随问题规模升级这一抽象长篇结构，承重事件和人物关系完全独立。"
+              },
+              "verdict": "PASS"
+            },
+            {
+              "source_id": "KB_FANQIE_MEITIAN_LIUQIANWAN_FENGSHIHUANG",
+              "acknowledged_proper_name_overlap": [],
+              "acknowledged_relationship_anchor_ids": [],
+              "acknowledged_opening_event_anchor_ids": [],
+              "acknowledged_mechanism_tags": [],
+              "comparison_evidence": {
+                "names": "本项目不使用云梦县等样本专名。",
+                "relationship": "本项目由县令承担公共治理职责并与真实居民交换权利义务，不是资金持有人组织消费和投资团队。",
+                "opening_chain": "本项目开篇没有每日到账、消费测试或系统限制，而是县制存亡和人口归属危机。",
+                "mechanism": "本项目无系统、无每日资金、无限定消费机制，资源来自税粮、官俸、商贸和公共信用。",
+                "independent_difference": "仅吸收硬限制持续生成新问题以及小地图可做深的抽象方法，剧情因果和成果路径独立。"
+              },
+              "verdict": "PASS"
+            }
+          ],
+          "baseline_evidence_ref": "检查点/CH001_PREWRITE_GATE_20260717.json",
+          "previous_unstructured_baseline_preserved": true
+        },
+        "baseline_blob_sha": "e443346ea35e09e0fa8f62ed089ec88ad1300a95",
+        "layout_mode": "CANONICAL_PROJECT_LAYOUT",
+        "source_scope_fingerprint": "e4b9c69c3a03b103a095f710dc82bff5c152e9bf42fd380ee107cdb2a51e1afc",
+        "source_records": [
+          {
+            "source_id": "KB_QIMAO_WUDI_LIUHUANGZI_LIANGSHANLAOGUI",
+            "record_role": "USED_CREATIVE_SOURCE",
+            "title": "无敌六皇子",
+            "author": "梁山老鬼",
+            "source_public_ref": "market-kb/books/七猫/男频/无敌六皇子__梁山老鬼/README.md",
+            "protected_proper_names": [
+              {
+                "value": "云铮",
+                "role": "主角",
+                "distinctiveness": "HIGH"
+              },
+              {
+                "value": "北桓",
+                "role": "敌对势力",
+                "distinctiveness": "HIGH"
+              },
+              {
+                "value": "大乾",
+                "role": "国家",
+                "distinctiveness": "HIGH"
+              }
+            ],
+            "protected_relationship_anchors": [
+              {
+                "id": "WDLHZ_REL_01",
+                "summary": "被视为窝囊的皇子在皇权与兄弟竞争关系中争取赴边和掌兵资格",
+                "semantic_tags": [
+                  "皇子身份",
+                  "宫廷权斗",
+                  "军权争夺"
+                ],
+                "distinctiveness": "HIGH"
+              }
+            ],
+            "protected_opening_event_anchors": [
+              {
+                "id": "WDLHZ_OPEN_01",
+                "summary": "边患与宫廷权斗同时压迫弱皇子，主角以请战和越级反击完成首次身份翻转",
+                "semantic_tags": [
+                  "边患开局",
+                  "皇子请战",
+                  "身份翻转"
+                ],
+                "distinctiveness": "HIGH"
+              }
+            ],
+            "protected_mechanism_tags": [
+              "弱皇子争取边关军权",
+              "现代军事知识降维",
+              "战争胜利推动政治权力升级"
+            ],
+            "allowed_functional_takeaways": [
+              "身份权限升级必须伴随治理问题和事件规模升级",
+              "短冲突兑现与长程权力目标并行"
+            ],
+            "excluded_surface": [
+              "云铮、北桓、大乾等专名",
+              "六皇子身份与具体请战夺军权路线",
+              "具体战争事件及原始表达"
+            ],
+            "source_content_ref": null,
+            "source_content_access_basis": null
+          },
+          {
+            "source_id": "KB_FANQIE_MEITIAN_LIUQIANWAN_FENGSHIHUANG",
+            "record_role": "USED_CREATIVE_SOURCE",
+            "title": "每天六千万，只能在县城花？",
+            "author": "凤失凰",
+            "source_public_ref": "market-kb/books/番茄/男频/每天六千万，只能在县城花？__凤失凰/README.md",
+            "protected_proper_names": [
+              {
+                "value": "云梦县",
+                "role": "核心县域",
+                "distinctiveness": "HIGH"
+              }
+            ],
+            "protected_relationship_anchors": [
+              {
+                "id": "MTLQW_REL_01",
+                "summary": "受限资金持有人与县城商户、工程团队和地方关系围绕巨额资金落地形成组织链",
+                "semantic_tags": [
+                  "巨额资金",
+                  "县域商户",
+                  "项目组织"
+                ],
+                "distinctiveness": "HIGH"
+              }
+            ],
+            "protected_opening_event_anchors": [
+              {
+                "id": "MTLQW_OPEN_01",
+                "summary": "每天到账巨额资金但只能在固定县域消费，主角先测试消费边界再转向公共项目",
+                "semantic_tags": [
+                  "每日到账",
+                  "县域限制",
+                  "消费测试"
+                ],
+                "distinctiveness": "HIGH"
+              }
+            ],
+            "protected_mechanism_tags": [
+              "每日六千万额度",
+              "只能在固定县域消费",
+              "系统资金推动县域项目"
+            ],
+            "allowed_functional_takeaways": [
+              "硬限制应持续生成新的资源决策与组织问题",
+              "小地图可以通过产业层级和组织复杂度做深"
+            ],
+            "excluded_surface": [
+              "每日六千万与县域消费金设定",
+              "云梦县及具体项目",
+              "系统奖励、消费测试链和原始表达"
+            ],
+            "source_content_ref": null,
+            "source_content_access_basis": null
+          }
+        ],
+        "checks": [
+          {
+            "code": "BASELINE_SCHEMA",
+            "result": "PASS",
+            "evidence": {
+              "schema_version": "1.0",
+              "gate": "SOURCE_CONTAMINATION_BASELINE_V1"
+            }
+          },
+          {
+            "code": "BASELINE_STATUS",
+            "result": "PASS",
+            "evidence": "ACTIVE"
+          },
+          {
+            "code": "BASELINE_PROJECT_ID",
+            "result": "PASS",
+            "evidence": "dead-county-revival-001"
+          },
+          {
+            "code": "BASELINE_PROJECT_TITLE",
+            "result": "PASS",
+            "evidence": "全县等死，我把死县救活了"
+          },
+          {
+            "code": "BASELINE_SOURCE_SCOPE",
+            "result": "PASS",
+            "evidence": {
+              "market_kb_snapshot_id": "KB-FOUNDATION-023-SATURATED",
+              "market_sample_set_id": "DEAD_COUNTY_FUNCTIONAL_SOURCE_SET_20260717",
+              "writer_context_policy": "FUNCTIONAL_SYNTHESIS_ONLY_PROTECTED_SURFACE_EXCLUDED",
+              "collision_discovery": {
+                "status": "PASS",
+                "search_terms": [
+                  "全县等死 我把死县救活了",
+                  "历史脑洞 穿越 县令 撤县倒计时"
+                ],
+                "metadata_source_refs": [
+                  "检查点/CH001_PREWRITE_GATE_20260717.json",
+                  "market-kb/staging/FOUNDATION-24-20260707/TEARDOWN_BATCH_02_QIMAO_MALE.json",
+                  "market-kb/staging/FOUNDATION-24-20260707/TEARDOWN_BATCH_02_FANQIE_MALE.json"
+                ],
+                "watchlist_status": "NO_HIGH_RISK_SOURCE_FOUND"
+              }
+            }
+          },
+          {
+            "code": "SOURCE_RECORDS",
+            "result": "PASS",
+            "evidence": {
+              "count": 2,
+              "errors": []
+            }
+          },
+          {
+            "code": "COLLISION_DISCOVERY",
+            "result": "PASS",
+            "evidence": {
+              "errors": []
+            }
+          },
+          {
+            "code": "PROJECT_SURFACE",
+            "result": "PASS",
+            "evidence": {
+              "errors": []
+            }
+          },
+          {
+            "code": "PROJECT_SURFACE_NAME_SCAN",
+            "result": "PASS",
+            "evidence": []
+          }
+        ],
+        "comparisons": [
+          {
+            "source_id": "KB_QIMAO_WUDI_LIUHUANGZI_LIANGSHANLAOGUI",
+            "title": "无敌六皇子",
+            "author": "梁山老鬼",
+            "automatic_matches": {
+              "proper_names": [],
+              "relationship_anchor_ids": [],
+              "opening_event_anchor_ids": [],
+              "mechanism_tags": []
+            },
+            "high_distinctiveness_matches": {
+              "relationship_anchor_ids": [],
+              "opening_event_anchor_ids": []
+            },
+            "verdict": "PASS",
+            "risk_codes": []
+          },
+          {
+            "source_id": "KB_FANQIE_MEITIAN_LIUQIANWAN_FENGSHIHUANG",
+            "title": "每天六千万，只能在县城花？",
+            "author": "凤失凰",
+            "automatic_matches": {
+              "proper_names": [],
+              "relationship_anchor_ids": [],
+              "opening_event_anchor_ids": [],
+              "mechanism_tags": []
+            },
+            "high_distinctiveness_matches": {
+              "relationship_anchor_ids": [],
+              "opening_event_anchor_ids": []
+            },
+            "verdict": "PASS",
+            "risk_codes": []
+          }
+        ],
+        "protected_name_hits": [],
+        "blockers": []
+      }
+    },
+    {
+      "code": "PROJECT_MARKET_SLICE_EXISTS",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": "/home/runner/work/chatgpt-novel-production-system/chatgpt-novel-production-system/novels/全县等死，我把死县救活了/工程元数据/市场引用/PROJECT_MARKET_SLICE.json"
+    },
+    {
+      "code": "PROJECT_CHAPTER_LENGTH_RECOMMENDATION_PRESENT",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": {
+        "schema_version": "1.0",
+        "project_id": "dead-county-revival-001",
+        "lane": "男频历史脑洞/穿越经营/多女主",
+        "market_kb_snapshot_id": "KB-FOUNDATION-023-SATURATED",
+        "PROJECT_CHAPTER_LENGTH_RECOMMENDATION": {
+          "measurement": "body_non_whitespace_chinese_chars",
+          "normal": {
+            "min": 3000,
+            "max": 3500
+          },
+          "major_turning_point": {
+            "min": 3300,
+            "max": 3800
+          },
+          "finale": {
+            "min": 3300,
+            "max": 4000
+          }
+        },
+        "source_use_policy": "FUNCTIONAL_SYNTHESIS_ONLY_PROTECTED_SURFACE_EXCLUDED"
+      }
+    },
+    {
+      "code": "CHAPTER_LENGTH_CONTRACT_EXISTS",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": "/home/runner/work/chatgpt-novel-production-system/chatgpt-novel-production-system/novels/全县等死，我把死县救活了/CHAPTER_LENGTH_CONTRACT.md"
+    },
+    {
+      "code": "CHAPTER_LENGTH_CONTRACT_LOCKED",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": "/home/runner/work/chatgpt-novel-production-system/chatgpt-novel-production-system/novels/全县等死，我把死县救活了/CHAPTER_LENGTH_CONTRACT.md"
+    },
+    {
+      "code": "QUALITY_GATE_REGISTRY_EXISTS",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": "/home/runner/work/chatgpt-novel-production-system/chatgpt-novel-production-system/novels/全县等死，我把死县救活了/工程元数据/QUALITY_GATE_REGISTRY.json"
+    },
+    {
+      "code": "P0_REFERENCE_POLICY_DECLARED",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": "PROJECT_REFERENCE_BAND"
+    },
+    {
+      "code": "ACTIVE_CONTRACT_MERGED_SCHEMA_FIELDS_PRESENT",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": {
+        "missing": []
+      }
+    },
+    {
+      "code": "WORKFLOW_ROUTER_EXISTS",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": "00_作品总控.md"
+    },
+    {
+      "code": "L0_EXISTS",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": "/home/runner/work/chatgpt-novel-production-system/chatgpt-novel-production-system/novels/全县等死，我把死县救活了/L0_永久圣经"
+    },
+    {
+      "code": "L1_EXISTS",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": "/home/runner/work/chatgpt-novel-production-system/chatgpt-novel-production-system/novels/全县等死，我把死县救活了/L1_卷层"
+    },
+    {
+      "code": "L2_EXISTS",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": "/home/runner/work/chatgpt-novel-production-system/chatgpt-novel-production-system/novels/全县等死，我把死县救活了/L2_线路层"
+    },
+    {
+      "code": "L3_EXISTS",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": "/home/runner/work/chatgpt-novel-production-system/chatgpt-novel-production-system/novels/全县等死，我把死县救活了/L3_章层"
+    },
+    {
+      "code": "L4_EXISTS",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": "/home/runner/work/chatgpt-novel-production-system/chatgpt-novel-production-system/novels/全县等死，我把死县救活了/L4_热状态"
+    },
+    {
+      "code": "MASTER_PLAN_LOCK_GATE_PASS",
+      "scope": "PRODUCTION",
+      "result": "PASS",
+      "evidence": {
+        "stdout": "字重要.md\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": \"a01fad6b05f2dfe282f16cb8b4c85401d8045fa5b7224f944bf68c4ab033e36f\",\n        \"actual\": \"a01fad6b05f2dfe282f16cb8b4c85401d8045fa5b7224f944bf68c4ab033e36f\"\n      }\n    },\n    {\n      \"code\": \"LOCKED_SHA:L1_卷层/VOL03_一条商路养活一座城.md\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": \"8eb77c602e217cec9b88f0d576d83e7c4283ce7743ec274f1cdb07fddf8a4d43\",\n        \"actual\": \"8eb77c602e217cec9b88f0d576d83e7c4283ce7743ec274f1cdb07fddf8a4d43\"\n      }\n    },\n    {\n      \"code\": \"LOCKED_SHA:L1_卷层/VOL04_谁有资格决定一县生死.md\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": \"739f5365a7c324b3039b06b19a9f3b33a4b28aaa25bcae8b8c8bf6f8b9b8ed64\",\n        \"actual\": \"739f5365a7c324b3039b06b19a9f3b33a4b28aaa25bcae8b8c8bf6f8b9b8ed64\"\n      }\n    },\n    {\n      \"code\": \"LOCKED_SHA:L1_卷层/VOL05_强县吞弱县.md\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": \"f18f30dda34c2ea28b5030512c28ec82a960f400d1c411d008173f870ddbef56\",\n        \"actual\": \"f18f30dda34c2ea28b5030512c28ec82a960f400d1c411d008173f870ddbef56\"\n      }\n    },\n    {\n      \"code\": \"LOCKED_SHA:L1_卷层/VOL06_一郡十二县.md\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": \"3b85b5033d3eb21e855d60c72649e3bc0e930692d759e19ef8410293e0c45d0d\",\n        \"actual\": \"3b85b5033d3eb21e855d60c72649e3bc0e930692d759e19ef8410293e0c45d0d\"\n      }\n    },\n    {\n      \"code\": \"LOCKED_SHA:L1_卷层/VOL07_天下撤县令.md\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": \"897edd4710acc25645474c173768d4a2cc2c7047bd5d87cdb21d4ecadc5145c1\",\n        \"actual\": \"897edd4710acc25645474c173768d4a2cc2c7047bd5d87cdb21d4ecadc5145c1\"\n      }\n    },\n    {\n      \"code\": \"LOCKED_SHA:L1_卷层/VOL08_山河新册.md\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": \"0123f53c51cdefbd06021cc3b7a3f3e3bf06c14679ebb5beadbdfd349916808c\",\n        \"actual\": \"0123f53c51cdefbd06021cc3b7a3f3e3bf06c14679ebb5beadbdfd349916808c\"\n      }\n    }\n  ],\n  \"blocking_codes\": []\n}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "code": "PUBLICATION_SETUP_RECEIPT_PASS",
+      "scope": "PUBLICATION",
+      "result": "FAIL",
+      "evidence": null
+    }
   ],
-  "status": "PASS_FOR_CH004_PREWRITE",
-  "next_action": "BUILD_CH004_CONTRACT"
+  "production_blocking_codes": [],
+  "publication_blocking_codes": [
+    "PUBLICATION_SETUP_RECEIPT_PASS"
+  ],
+  "production_preflight_result": "PASS",
+  "publication_preflight_result": "BLOCKED",
+  "candidate_drafting_allowed": true,
+  "publication_or_upload_allowed": false
 }

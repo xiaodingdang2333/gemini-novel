@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "GLOBAL_WORKFLOW_CLOSURE_AUDIT_20260717",
+  "checked_at": "2026-07-17T20:52:03+08:00",
+  "scope": "effective ruleset, canonical runtime, directory standard, project registries, current project exact-blob promotion, active redundancy",
+  "result": "PASS",
+  "checks": [
+    {
+      "code": "EFFECTIVE_RULESET_CLOSURE",
+      "result": "PASS",
+      "evidence": []
+    },
+    {
+      "code": "CURRENT_RULESET_POINTER",
+      "result": "PASS",
+      "evidence": {
+        "workflow_version": "2.2-LTS",
+        "workflow_path": "workflow/v2.2-LTS",
+        "status": "LTS",
+        "effective_ruleset_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+        "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260717_V10",
+        "effective_ruleset_manifest_blob_sha": "dbf99f30154bc43db5a5964c97886132a7171fc1",
+        "project_registry": "workflow/PROJECT_REGISTRY.json",
+        "execution_ownership_patch": "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
+        "execution_ownership_mode": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
+        "synopsis_gate_policy": "workflow/v2.2-LTS/TOMATO_SYNOPSIS_GATE.json",
+        "synopsis_gate_runtime": "scripts/novel_quality_runtime/check_synopsis_gate.py",
+        "master_plan_gate_policy": "workflow/v2.2-LTS/NEW_BOOK_MASTER_PLAN_GATE.json",
+        "master_plan_gate_runtime": "scripts/novel_quality_runtime/validate_master_plan_lock.py",
+        "atomic_promotion_runtime": "scripts/novel_quality_runtime/validate_atomic_chapter_state.py"
+      }
+    },
+    {
+      "code": "PROJECT_IN_CURRENT",
+      "result": "PASS",
+      "evidence": null
+    },
+    {
+      "code": "PROJECT_IN_REGISTRY",
+      "result": "PASS",
+      "evidence": null
+    },
+    {
+      "code": "CURRENT_PROJECT_LAYOUT_PASS",
+      "result": "PASS",
+      "evidence": {
+        "project": "全县等死，我把死县救活了",
+        "result": "PASS",
+        "missing_root_files": [],
+        "missing_root_directories": [],
+        "missing_engineering_files": [],
+        "deprecated_entries": [],
+        "unexpected_root_entries": [],
+        "project_layout_issues": [],
+        "project_json_issues": [],
+        "chapter_filename_validation": {
+          "canonical_regex": "^CH(?P<num>\\d{3})_(?P<title>.+)\\.md$",
+          "chapter_count": 4,
+          "invalid_filenames": [],
+          "duplicate_chapter_numbers": {},
+          "out_of_range_chapters": []
+        }
+      }
+    },
+    {
+      "code": "MASTER_PLAN_VALIDATOR_PASS",
+      "result": "PASS",
+      "evidence": "字重要.md\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": \"a01fad6b05f2dfe282f16cb8b4c85401d8045fa5b7224f944bf68c4ab033e36f\",\n        \"actual\": \"a01fad6b05f2dfe282f16cb8b4c85401d8045fa5b7224f944bf68c4ab033e36f\"\n      }\n    },\n    {\n      \"code\": \"LOCKED_SHA:L1_卷层/VOL03_一条商路养活一座城.md\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": \"8eb77c602e217cec9b88f0d576d83e7c4283ce7743ec274f1cdb07fddf8a4d43\",\n        \"actual\": \"8eb77c602e217cec9b88f0d576d83e7c4283ce7743ec274f1cdb07fddf8a4d43\"\n      }\n    },\n    {\n      \"code\": \"LOCKED_SHA:L1_卷层/VOL04_谁有资格决定一县生死.md\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": \"739f5365a7c324b3039b06b19a9f3b33a4b28aaa25bcae8b8c8bf6f8b9b8ed64\",\n        \"actual\": \"739f5365a7c324b3039b06b19a9f3b33a4b28aaa25bcae8b8c8bf6f8b9b8ed64\"\n      }\n    },\n    {\n      \"code\": \"LOCKED_SHA:L1_卷层/VOL05_强县吞弱县.md\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": \"f18f30dda34c2ea28b5030512c28ec82a960f400d1c411d008173f870ddbef56\",\n        \"actual\": \"f18f30dda34c2ea28b5030512c28ec82a960f400d1c411d008173f870ddbef56\"\n      }\n    },\n    {\n      \"code\": \"LOCKED_SHA:L1_卷层/VOL06_一郡十二县.md\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": \"3b85b5033d3eb21e855d60c72649e3bc0e930692d759e19ef8410293e0c45d0d\",\n        \"actual\": \"3b85b5033d3eb21e855d60c72649e3bc0e930692d759e19ef8410293e0c45d0d\"\n      }\n    },\n    {\n      \"code\": \"LOCKED_SHA:L1_卷层/VOL07_天下撤县令.md\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": \"897edd4710acc25645474c173768d4a2cc2c7047bd5d87cdb21d4ecadc5145c1\",\n        \"actual\": \"897edd4710acc25645474c173768d4a2cc2c7047bd5d87cdb21d4ecadc5145c1\"\n      }\n    },\n    {\n      \"code\": \"LOCKED_SHA:L1_卷层/VOL08_山河新册.md\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": \"0123f53c51cdefbd06021cc3b7a3f3e3bf06c14679ebb5beadbdfd349916808c\",\n        \"actual\": \"0123f53c51cdefbd06021cc3b7a3f3e3bf06c14679ebb5beadbdfd349916808c\"\n      }\n    }\n  ],\n  \"blocking_codes\": []\n}\n"
+    },
+    {
+      "code": "PRODUCTION_PREFLIGHT_PASS",
+      "result": "PASS",
+      "evidence": []
+    },
+    {
+      "code": "ATOMIC_STATE_PASS",
+      "result": "PASS",
+      "evidence": []
+    },
+    {
+      "code": "NO_ACTIVE_REDUNDANT_CONFLICT_PATHS",
+      "result": "PASS",
+      "evidence": []
+    },
+    {
+      "code": "NO_MANUAL_QA_IN_CHECKPOINT",
+      "result": "PASS",
+      "evidence": []
+    },
+    {
+      "code": "STATUS_CH004_SYNC",
+      "result": "PASS",
+      "evidence": {
+        "project": 4,
+        "quality": 4,
+        "source": "PASS",
+        "craft": "PASS"
+      }
+    },
+    {
+      "code": "LEDGERS_CH001_CH004",
+      "result": "PASS",
+      "evidence": null
+    },
+    {
+      "code": "TRANSACTIONS_CH001_CH004",
+      "result": "PASS",
+      "evidence": null
+    }
+  ],
+  "blocking_codes": [],
+  "note": "Global legacy projects are reported by the layout validator but are not silently rewritten by this repair; the current active project and the canonical workflow control plane must pass."
+}

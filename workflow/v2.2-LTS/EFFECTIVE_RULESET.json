@@ -1,20 +1,20 @@
 {
-  "schema_version": "1.6",
-  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260715_V9",
+  "schema_version": "1.7",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260717_V10",
   "status": "CANONICAL_ACTIVE",
   "base_version": "2.2-LTS",
   "source_active_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-  "required_rule_file_count": 38,
+  "required_rule_file_count": 48,
   "required_rule_files": [
     {
       "path": "workflow/v2.2-LTS/workflow.json",
       "role": "machine_config",
-      "git_blob_sha": "af1b6afd30f7fe140a0d4a47fff8eda7f887e826"
+      "git_blob_sha": "9f598193f31e86ab0d00e16980bb47809e3ac140"
     },
     {
       "path": "workflow/v2.2-LTS/PROTOCOL_INDEX.json",
       "role": "protocol_index",
-      "git_blob_sha": "95b0d4dea29b314fa1047c4946f9c60d2ab536bc"
+      "git_blob_sha": "a080e1ad6c9440f0e28b498c5c1d7191ba2ad6cb"
     },
     {
       "path": "workflow/v2.2-LTS/WORKFLOW_BUNDLE_01.md",
@@ -114,7 +114,7 @@
     {
       "path": "workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS.json",
       "role": "protocol_gate_bindings",
-      "git_blob_sha": "8702f9e378787c1394e59b964c5403d67e9f7a5e"
+      "git_blob_sha": "03dd52912aa512200b0298774a3edd16007c9694"
     },
     {
       "path": "workflow/v2.2-LTS/QUALITY_PROMOTION_MODEL.json",
@@ -134,7 +134,7 @@
     {
       "path": "server-integration/schemas/sample-request.schema.json",
       "role": "sample_request_schema",
-      "git_blob_sha": "9ca049cee0e0f6f9bff8720fd3684019f91cdb40"
+      "git_blob_sha": "f64af9fccb47b2c0773329c108df44a7d31973f8"
     },
     {
       "path": "server-integration/schemas/project-upload-fields.schema.json",
@@ -195,29 +195,85 @@
       "path": "scripts/novel_quality_runtime/check_synopsis_gate.py",
       "role": "synopsis_gate_machine_runtime",
       "git_blob_sha": "02c2037f8ad818e43fd548b1b7f309786d4af61c"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717.md",
+      "role": "mandatory_overlay",
+      "git_blob_sha": "096f6804c41302e878d7970afeee2ecbf929f9e4"
+    },
+    {
+      "path": "workflow/v2.2-LTS/NEW_BOOK_MASTER_PLAN_GATE.json",
+      "role": "master_plan_gate_machine_config",
+      "git_blob_sha": "bb9ee059b2cdbebeb6a834a8d12e9723c02ded6e"
+    },
+    {
+      "path": "workflow/v2.2-LTS/NEW_BOOK_MASTER_PLAN_LOCK.template.json",
+      "role": "master_plan_lock_template",
+      "git_blob_sha": "50f3c2a55a9b30e056cde8f12003dde989ad0aaf"
+    },
+    {
+      "path": "scripts/novel_quality_runtime/validate_master_plan_lock.py",
+      "role": "master_plan_gate_machine_runtime",
+      "git_blob_sha": "efe6ff48dd9cf06672382e061d4bd6f481938ac4"
+    },
+    {
+      "path": "workflow/v2.2-LTS/WORKFLOW_ATOMIC_CHAPTER_PROMOTION_TRANSACTION_20260717.md",
+      "role": "mandatory_overlay",
+      "git_blob_sha": "fc2b311d8af820b17b35feec6cf2c05b62090d3b"
+    },
+    {
+      "path": "workflow/v2.2-LTS/ATOMIC_CHAPTER_PROMOTION_GATE.json",
+      "role": "atomic_promotion_machine_config",
+      "git_blob_sha": "4739c824e5fdff8f61ab37814b9c343c4e12ea24"
+    },
+    {
+      "path": "scripts/novel_quality_runtime/validate_atomic_chapter_state.py",
+      "role": "atomic_promotion_machine_runtime",
+      "git_blob_sha": "319bb630c4313276c4a2a5324615954e8ce84eb0"
+    },
+    {
+      "path": "workflow/v2.2-LTS/NOVEL_PROJECT_LAYOUT_STANDARD.json",
+      "role": "layout_standard",
+      "git_blob_sha": "919f9f89c411637e24b006f429acbd3f319a5f57"
+    },
+    {
+      "path": "scripts/validate_novel_project_layout.py",
+      "role": "layout_validator",
+      "git_blob_sha": "0206768772b7a925545e4bbb2a58b4bda78c7aac"
+    },
+    {
+      "path": "scripts/novel_quality_runtime/validate_project_production_preflight.py",
+      "role": "production_preflight_runtime",
+      "git_blob_sha": "1c9e2df45e5cca27437667aac925c02169ed0e72"
     }
   ],
   "required_invariants": [
     "CANONICAL_ENTRYPOINT_REACHES_FULL_EFFECTIVE_RULESET",
-    "MISSING_REQUIRED_RULE_FAILS_CLOSED",
-    "RULESET_ID_AND_MANIFEST_SHA_PERSIST_ACROSS_PROJECT_HANDOFF_AND_SERVER_WRITE",
-    "MANDATORY_OVERLAY_DISCOVERY_DOES_NOT_DEPEND_ON_MODEL_MEMORY",
-    "ENTRY_SURFACE_SELECTS_COMPLETE_SESSION_OWNER",
-    "WEB_ORIGIN_OWNS_ALL_PRODUCTION_EXCEPT_SERVER_SAMPLE_PACKET_AND_DRAFT_UPLOAD_LISTENERS",
-    "SERVER_ORIGIN_OWNS_COMPLETE_END_TO_END_PRODUCTION",
-    "NO_SILENT_CROSS_EXECUTOR_TAKEOVER",
-    "EXACT_CURRENT_BLOB_QUALITY_EVIDENCE_REQUIRED_REGARDLESS_OF_EXECUTOR",
-    "NEW_READY_RANGES_AUTO_UPLOAD_IDEMPOTENTLY_WHEN_PROJECT_GATES_PASS",
+    "CANONICAL_LAYOUT_AND_PREFLIGHT_USE_IDENTICAL_L1_L2_L3_PATHS",
+    "CHAPTER_CONTRACT_BINDS_TO_LOCKED_PLAN",
+    "CHAPTER_PROMOTION_UPDATES_ALL_STATE_TARGETS_ATOMICALLY",
     "DRAFT_UPLOAD_NEVER_IMPLIES_PUBLICATION",
-    "SOURCE_PROTECTED_SURFACE_ISOLATED_FROM_GENERATION",
-    "SOURCE_CONTAMINATION_EVIDENCE_BINDS_TO_EXACT_CURRENT_BLOBS",
-    "LEGACY_PROJECTS_REQUIRE_REAL_SOURCE_AUDIT_ON_NEXT_TOUCH",
+    "ENTRY_SURFACE_SELECTS_COMPLETE_SESSION_OWNER",
+    "EVERY_PLANNED_CHAPTER_HAS_SUMMARY_AND_TARGET_LENGTH",
+    "EXACT_CURRENT_BLOB_QUALITY_EVIDENCE_REQUIRED_REGARDLESS_OF_EXECUTOR",
     "EXTERNAL_COLLISION_DISCOVERY_REQUIRED_BEFORE_CH001",
     "EXTERNAL_COLLISION_WATCHLIST_RECEIVES_SAME_EXACT_BLOB_REVIEW_AS_USED_SOURCES",
+    "HUMAN_CONFIRMED_MASTER_PLAN_REQUIRED_BEFORE_CH001",
+    "LEGACY_PROJECTS_REQUIRE_REAL_SOURCE_AUDIT_ON_NEXT_TOUCH",
     "LEGACY_SOURCE_AUDIT_READ_ONLY_ADAPTER_NEVER_BYPASSES_READY",
+    "MANDATORY_OVERLAY_DISCOVERY_DOES_NOT_DEPEND_ON_MODEL_MEMORY",
+    "MISSING_REQUIRED_RULE_FAILS_CLOSED",
+    "NEW_READY_RANGES_AUTO_UPLOAD_IDEMPOTENTLY_WHEN_PROJECT_GATES_PASS",
+    "NO_SILENT_CROSS_EXECUTOR_TAKEOVER",
+    "PLAN_FILE_SHA_CHANGE_REQUIRES_HUMAN_CHANGE_RECEIPT",
+    "RULESET_ID_AND_MANIFEST_SHA_PERSIST_ACROSS_PROJECT_HANDOFF_AND_SERVER_WRITE",
+    "SERVER_ORIGIN_OWNS_COMPLETE_END_TO_END_PRODUCTION",
+    "SOURCE_CONTAMINATION_EVIDENCE_BINDS_TO_EXACT_CURRENT_BLOBS",
+    "SOURCE_PROTECTED_SURFACE_ISOLATED_FROM_GENERATION",
     "SYNOPSIS_NORMALIZED_CHARACTER_COUNT_MUST_BE_80_TO_480",
     "SYNOPSIS_PROFILE_ALLOWED_RANGE_AND_CONTENT_CHECKS_REQUIRED",
-    "SYNOPSIS_RECEIPT_TEXT_SHA_REQUIRED_AT_SETUP_READY_AND_DRAFT_UPLOAD"
+    "SYNOPSIS_RECEIPT_TEXT_SHA_REQUIRED_AT_SETUP_READY_AND_DRAFT_UPLOAD",
+    "WEB_ORIGIN_OWNS_ALL_PRODUCTION_EXCEPT_SERVER_SAMPLE_PACKET_AND_DRAFT_UPLOAD_LISTENERS"
   ],
   "candidate_manifest_policy": {
     "on_blob_sha_change": "FAIL_PRECHECK_UNTIL_MANIFEST_REVIEWED_OR_REGENERATED",
@@ -226,5 +282,5 @@
     "new_overlay_requires_base_schema_and_error_registry_sync_review": true
   },
   "canonical_runtime": "scripts/novel_quality_runtime",
-  "canonicalized_at": "2026-07-15"
+  "canonicalized_at": "2026-07-17"
 }

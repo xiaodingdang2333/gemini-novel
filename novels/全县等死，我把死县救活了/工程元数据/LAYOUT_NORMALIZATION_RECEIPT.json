@@ -1,27 +1,27 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "project_id": "dead-county-revival-001",
   "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
-  "normalized_at": "2026-07-17T16:00:00+08:00",
-  "formal_chapters_preserved": ["CH001", "CH002", "CH003"],
+  "normalized_at": "2026-07-17T20:52:03+08:00",
+  "formal_chapters_preserved": [
+    "CH001",
+    "CH002",
+    "CH003",
+    "CH004"
+  ],
   "chapter_content_modified": false,
-  "added_canonical_files": [
-    "00_作品总控.md",
-    "00_PROJECT.json",
-    "01_世界观索引.md",
-    "02_人物状态库.md",
-    "03_时间线.md",
-    "04_伏笔与谜题库.md",
-    "05_物品流转表.md",
-    "06_人物认知权限.md",
-    "07_章节功能与合同协议.md",
-    "全书总纲.md",
-    "工程元数据/PROJECT_LAYOUT.json"
+  "canonical_paths": {
+    "outline": "全书总纲.md",
+    "volume_plans": "L1_卷层/",
+    "market_slice": "工程元数据/市场引用/PROJECT_MARKET_SLICE.json",
+    "chapter_ledgers": "章节事实账本/CHxxx.json"
+  },
+  "legacy_paths_archived": [
+    "工程元数据/PROJECT_MANIFEST.json",
+    "大纲/CH001_CH030_商业主线规划.md",
+    "章节事实账本/CH001_CH003_FACT_LEDGER.md",
+    "章节事实账本/CH004_FACT_LEDGER.md",
+    "检查点/CHxxx_STRONG_QA_*.json"
   ],
-  "legacy_noncanonical_paths": [
-    "创建信息/",
-    "规划/",
-    "全书总纲/"
-  ],
-  "legacy_handling": "保留为历史材料，后续迁入归档/原结构，不参与默认生产读取"
+  "status": "NORMALIZED_NO_ACTIVE_LEGACY_CONFLICT"
 }

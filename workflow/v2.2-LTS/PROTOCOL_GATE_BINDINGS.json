@@ -1,12 +1,15 @@
 {
   "schema_version": "1.2",
-  "binding_id": "V2_2_LTS_PROTOCOL_GATE_BINDINGS_20260714_V4",
+  "binding_id": "V2_2_LTS_PROTOCOL_GATE_BINDINGS_20260717_V5",
   "ruleset_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
   "status": "CANONICAL_ACTIVE",
   "fail_closed": true,
   "execution_ownership": {
     "selection_rule": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
-    "allowed_origins": ["web_chatgpt", "server_codex"],
+    "allowed_origins": [
+      "web_chatgpt",
+      "server_codex"
+    ],
     "web_origin": {
       "owner": "web_chatgpt",
       "server_listener_scope": [
@@ -35,7 +38,8 @@
         "workflow/v2.2-LTS/WORKFLOW_TOMATO_TAG_DICTIONARY_VALIDATION_GATE_PATCH_20260708.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CHAPTER_LENGTH_CONTRACT_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md",
-        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
+        "workflow/v2.2-LTS/WORKFLOW_NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717.md"
       ]
     },
     "SAMPLE_COVERAGE_CHECK": {
@@ -75,7 +79,9 @@
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_05_CHAPTER_LENGTH_CONTRACT_PATCH.md",
         "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
-      "additional_candidate_controls": ["SAMPLE_EVIDENCE_SCOPE_VALIDATION"]
+      "additional_candidate_controls": [
+        "SAMPLE_EVIDENCE_SCOPE_VALIDATION"
+      ]
     },
     "SOURCE_CONTAMINATION_FIREWALL": {
       "executor": "ACTIVE_SESSION_OWNER",
@@ -101,7 +107,9 @@
         "workflow/v2.2-LTS/WORKFLOW_TOMATO_TAG_DICTIONARY_VALIDATION_GATE_PATCH_20260708.md",
         "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
       ],
-      "additional_candidate_controls": ["PUBLICATION_SETUP_RECEIPT"]
+      "additional_candidate_controls": [
+        "PUBLICATION_SETUP_RECEIPT"
+      ]
     },
     "PROJECT_PRODUCTION_PREFLIGHT": {
       "executor": "ACTIVE_SESSION_OWNER",
@@ -119,9 +127,12 @@
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md",
         "workflow/v2.2-LTS/WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md",
-        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
+        "workflow/v2.2-LTS/WORKFLOW_NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717.md"
       ],
-      "additional_candidate_controls": ["SOURCE_CONTAMINATION_BASELINE_PASS"]
+      "additional_candidate_controls": [
+        "SOURCE_CONTAMINATION_BASELINE_PASS"
+      ]
     },
     "CHAPTER_FUNCTION_AND_CONTRACT": {
       "executor": "ACTIVE_SESSION_OWNER",
@@ -134,7 +145,8 @@
         "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md",
-        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
+        "workflow/v2.2-LTS/WORKFLOW_NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717.md"
       ]
     },
     "CRITIC_ROUTE": {
@@ -177,9 +189,13 @@
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md",
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md",
         "workflow/v2.2-LTS/WORKFLOW_WEB_MACHINE_GATE_AND_SHARDED_LEDGER_PATCH_20260711.md",
-        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
+        "workflow/v2.2-LTS/WORKFLOW_ATOMIC_CHAPTER_PROMOTION_TRANSACTION_20260717.md"
       ],
-      "required_machine_artifacts": ["QUALITY_PROMOTION_PREFLIGHT_PASS_FOR_EXACT_BLOB"]
+      "required_machine_artifacts": [
+        "QUALITY_PROMOTION_PREFLIGHT_PASS_FOR_EXACT_BLOB",
+        "ATOMIC_CHAPTER_STATE_PASS"
+      ]
     },
     "LOCAL_10_CHAPTER_AUDIT": {
       "executor": "ACTIVE_SESSION_OWNER",
@@ -202,7 +218,8 @@
         "workflow/v2.2-LTS/WORKFLOW_BUNDLE_03.md",
         "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md",
         "workflow/v2.2-LTS/WORKFLOW_CHAT_SESSION_ROTATION_AND_HANDOFF_PATCH_20260709.md",
-        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md"
+        "workflow/v2.2-LTS/WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
+        "workflow/v2.2-LTS/WORKFLOW_NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717.md"
       ],
       "required_machine_artifacts": [
         "EFFECTIVE_RULESET_LOAD_RECEIPT_PASS",
@@ -295,6 +312,33 @@
         "GLOBAL_AUDIT_WITH_FINAL_BOOK_SCOPE",
         "READER_PROMISE_FINAL_AUDIT",
         "FINAL_CURRENT_BLOB_READY_VALIDATION"
+      ]
+    },
+    "NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE": {
+      "executor": "ACTIVE_SESSION_OWNER",
+      "required": [
+        "workflow/v2.2-LTS/WORKFLOW_NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717.md",
+        "workflow/v2.2-LTS/NEW_BOOK_MASTER_PLAN_GATE.json",
+        "scripts/novel_quality_runtime/validate_master_plan_lock.py"
+      ],
+      "required_machine_artifacts": [
+        "HUMAN_DECISION_RECEIPT",
+        "MASTER_PLAN_LOCK",
+        "CONTINUOUS_CHAPTER_COVERAGE",
+        "LOCKED_FILE_SHA_MATCH"
+      ]
+    },
+    "ATOMIC_CHAPTER_PROMOTION_TRANSACTION": {
+      "executor": "ACTIVE_SESSION_OWNER",
+      "required": [
+        "workflow/v2.2-LTS/WORKFLOW_ATOMIC_CHAPTER_PROMOTION_TRANSACTION_20260717.md",
+        "scripts/novel_quality_runtime/validate_atomic_chapter_state.py"
+      ],
+      "required_machine_artifacts": [
+        "CURRENT_BLOB_READY_PASS",
+        "STATE_TARGETS_APPLIED",
+        "REGISTRIES_SYNCHRONIZED",
+        "COMMIT_TRANSACTION_COMMITTED"
       ]
     }
   },

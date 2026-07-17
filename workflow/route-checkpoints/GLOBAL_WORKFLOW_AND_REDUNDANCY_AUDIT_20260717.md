@@ -134,3 +134,7 @@
 `GLOBAL_WORKFLOW_REMEDIATION_REQUIRED`
 
 在上述 P0 修复和 CH001—CH004 复验完成前，不应继续 CH005 正文生产，也不应宣称当前项目已通过完整 v2.2-LTS 正式门禁。
+
+## 修复状态
+
+上述问题已由`GLOBAL_WORKFLOW_CLOSURE_AUDIT_20260717.json`逐项复验关闭。后续以闭环审计JSON为当前状态权威，本文件保留为问题发现历史。

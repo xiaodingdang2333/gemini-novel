@@ -89,9 +89,9 @@
   "lts_change_gate": "MATERIAL_GAP_CHECK",
   "state_layers": {
     "L0": "locked_canon",
-    "L1": "global_state",
-    "L2": "volume_state",
-    "L3": "arc_state",
+    "L1": "volume_state",
+    "L2": "line_or_arc_state",
+    "L3": "chapter_state",
     "L4": "hot_runtime_state"
   },
   "states": [
@@ -169,14 +169,17 @@
     "chapter_delta_legacy_aggregate": "08_章节事实账本.md",
     "review_log": "09_QA问题与修复记录.md",
     "locked_canon": "L0_永久圣经/",
-    "global_state": "L1_全书主状态.md",
-    "volume_state": "L2_分卷状态/current",
-    "arc_state": "L3_ARC状态/current",
+    "volume_state": "L1_卷层/current",
+    "arc_state": "L2_线路层/current",
     "runtime_state": "L4_热状态/current",
     "growth": "成长锁/",
     "scale": "尺度账本/",
     "commit_state": "提交事务/",
-    "market_knowledge": "EXTERNAL:番茄小说市场拆书知识库"
+    "market_knowledge": "EXTERNAL:番茄小说市场拆书知识库",
+    "master_plan_lock": "工程元数据/MASTER_PLAN_LOCK.json",
+    "full_outline": "全书总纲.md",
+    "chapter_state": "L3_章层/current",
+    "project_market_slice": "工程元数据/市场引用/PROJECT_MARKET_SLICE.json"
   },
   "derived_fields_not_persisted": [
     "foreshadow_distance_from_last_progress",
@@ -208,8 +211,15 @@
     "SERVER_DRAFT_UPLOAD"
   ],
   "latest_evidence_based_change": {
-    "date": "2026-07-15",
-    "change": "TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE",
-    "evidence_ref": "market-research/SYNOPSIS_LENGTH_BENCHMARK_20260715.md"
-  }
+    "date": "2026-07-17",
+    "change": "HUMAN_CONFIRMED_MASTER_PLAN_AND_ATOMIC_PROMOTION_GATE",
+    "evidence_ref": "workflow/route-checkpoints/GLOBAL_WORKFLOW_AND_REDUNDANCY_AUDIT_20260717.md"
+  },
+  "master_plan_gate_protocol": "NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE",
+  "master_plan_gate_policy": "workflow/v2.2-LTS/WORKFLOW_NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717.md",
+  "master_plan_gate_runtime": "scripts/novel_quality_runtime/validate_master_plan_lock.py",
+  "master_plan_gate_required_before_chapter_1": true,
+  "master_plan_change_actor": "human_user_only",
+  "atomic_chapter_promotion_protocol": "ATOMIC_CHAPTER_PROMOTION_TRANSACTION",
+  "atomic_chapter_state_runtime": "scripts/novel_quality_runtime/validate_atomic_chapter_state.py"
 }

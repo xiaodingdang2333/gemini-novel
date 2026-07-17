@@ -73,11 +73,15 @@
     "WORKFLOW_WEB_DEFAULT_EXECUTION_OWNERSHIP_PATCH_20260713.md",
     "WORKFLOW_SOURCE_CONTAMINATION_FIREWALL_PATCH_20260714.md",
     "WORKFLOW_MARKET_SAMPLE_HUMAN_NAVIGATION_PATCH_20260714.md",
-    "WORKFLOW_TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_PATCH_20260715.md"
+    "WORKFLOW_TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_PATCH_20260715.md",
+    "WORKFLOW_NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717.md",
+    "WORKFLOW_ATOMIC_CHAPTER_PROMOTION_TRANSACTION_20260717.md"
   ],
   "protocol_overlays": {
     "MARKET_SAMPLE_HUMAN_NAVIGATION": "WORKFLOW_MARKET_SAMPLE_HUMAN_NAVIGATION_PATCH_20260714.md",
-    "TOMATO_SYNOPSIS_GATE": "WORKFLOW_TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_PATCH_20260715.md"
+    "TOMATO_SYNOPSIS_GATE": "WORKFLOW_TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_PATCH_20260715.md",
+    "NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE": "WORKFLOW_NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717.md",
+    "ATOMIC_CHAPTER_PROMOTION_TRANSACTION": "WORKFLOW_ATOMIC_CHAPTER_PROMOTION_TRANSACTION_20260717.md"
   },
   "executor_routing": {
     "selection_rule": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
@@ -101,5 +105,5 @@
   "protocol_gate_binding_overlays": [
     "PROTOCOL_GATE_BINDINGS_SYNOPSIS_PATCH_20260715.json"
   ],
-  "entry_rule": "Read CURRENT.json, workflow.json, EFFECTIVE_RULESET.json, PROTOCOL_GATE_BINDINGS.json, all active protocol-gate binding overlays, the source-contamination policy, the 20260714 source-contamination overlay, the 20260714 market-sample human-navigation overlay and the 20260715 tomato-synopsis overlay before any protocol bundle. Determine execution_origin from where the user issued the new-book or continuation command. Missing or stale effective-ruleset entries fail closed. Apply market-sample human navigation to SAMPLE_DEDUP_CHECK, MARKET_SAMPLE_TEARDOWN and KB_BATCH_MERGE; a sample cannot become COMPLETE or MERGED without a unique Chinese book directory, Chinese index entry and human-readable report. Missing, stale or text-SHA-mismatched synopsis receipts block publication setup, READY promotion and draft upload."
+  "entry_rule": "Read CURRENT.json, workflow.json, EFFECTIVE_RULESET.json, PROTOCOL_INDEX.json and PROTOCOL_GATE_BINDINGS.json before any production action. Load every rule listed by the effective ruleset. New books require multiple full-book options and HUMAN_CONFIRMED_LOCKED master-plan evidence before CH001. Every chapter contract must bind the locked volume plan, and formal promotion must update all state targets atomically. Missing, stale or hash-mismatched evidence fails closed."
 }
