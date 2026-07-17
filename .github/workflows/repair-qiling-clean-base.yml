@@ -21,19 +21,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Add CH038 safe margin
-        run: python scripts/preprocess_qiling_ch038_safe_margin.py
-      - name: Apply chapter-specific original expansion CH037-CH042
-        run: python scripts/repair_qiling_original_expansion_batch_037_042.py
-      - name: Commit repaired chapters and audit
+      - name: Audit semantic duplication and chapter endings CH001-CH042
+        run: python scripts/audit_qiling_repair_integrity_ch001_ch042.py
+      - name: Run policy-aware P0 Strong QA Creative Craft source and READY gates
+        run: python scripts/run_qiling_final_gates_policy_aware.py
+      - name: Commit final audit receipts and state
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add "novels/七零听声鉴宝：她靠收破烂掀翻全厂"
+          git add CURRENT.json \
+            "novels/七零听声鉴宝：她靠收破烂掀翻全厂" \
+            server-integration/revalidation-results
           if git diff --cached --quiet; then
-            echo "No repair changes to commit."
+            echo "No final audit changes to commit."
             exit 0
           fi
-          git commit -m "repair(qiling): original expansion CH037-CH042"
+          git commit -m "audit(qiling): rebuild CH001-CH042 exact-blob READY gates"
           git pull --rebase origin main
           git push origin HEAD:main
