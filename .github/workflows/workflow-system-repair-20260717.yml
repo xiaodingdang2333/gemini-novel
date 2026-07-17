@@ -54,19 +54,23 @@ jobs:
           set -o pipefail
           python scripts/repair_workflow_system_20260717.py 2>&1 | tee .repair-runtime.log
 
-      - name: Commit runtime and P0 diagnostics
+      - name: Commit runtime and gate diagnostics
         if: steps.compile.outcome == 'success' && steps.repair.outcome == 'failure'
         run: |
-          mkdir -p .repair-p0-diagnostics
-          cp novels/全县等死，我把死县救活了/audits/P0_DIALOGUE_VISUAL_*_CURRENT_BLOB_20260717.json .repair-p0-diagnostics/ 2>/dev/null || true
-          cp novels/全县等死，我把死县救活了/audits/CHAPTER_STRONG_QA_CH001_CH004_CURRENT_BLOB_REVALIDATION_20260717.json .repair-p0-diagnostics/ 2>/dev/null || true
-          cp novels/全县等死，我把死县救活了/audits/READY_PROMOTION_CH001_CH004_CURRENT_BLOB_20260717.json .repair-p0-diagnostics/ 2>/dev/null || true
+          mkdir -p .repair-gate-diagnostics
+          cp novels/全县等死，我把死县救活了/audits/P0_DIALOGUE_VISUAL_*_CURRENT_BLOB_20260717.json .repair-gate-diagnostics/ 2>/dev/null || true
+          cp novels/全县等死，我把死县救活了/audits/CHAPTER_STRONG_QA_CH001_CH004_CURRENT_BLOB_REVALIDATION_20260717.json .repair-gate-diagnostics/ 2>/dev/null || true
+          cp novels/全县等死，我把死县救活了/audits/READY_PROMOTION_CH001_CH004_CURRENT_BLOB_20260717.json .repair-gate-diagnostics/ 2>/dev/null || true
+          cp novels/全县等死，我把死县救活了/工程元数据/PRODUCTION_PREFLIGHT.json .repair-gate-diagnostics/ 2>/dev/null || true
+          cp novels/全县等死，我把死县救活了/工程元数据/MASTER_PLAN_PREFLIGHT.json .repair-gate-diagnostics/ 2>/dev/null || true
+          cp novels/全县等死，我把死县救活了/工程元数据/SOURCE_CONTAMINATION_BASELINE.json .repair-gate-diagnostics/ 2>/dev/null || true
+          cp workflow/route-checkpoints/GLOBAL_WORKFLOW_CLOSURE_AUDIT_20260717.json .repair-gate-diagnostics/ 2>/dev/null || true
           git reset --hard HEAD
-          git clean -fd -e .repair-runtime.log -e .repair-p0-diagnostics/
+          git clean -fd -e .repair-runtime.log -e .repair-gate-diagnostics/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .repair-runtime.log .repair-p0-diagnostics
-          git commit -m "chore: record repair P0 diagnostics"
+          git add .repair-runtime.log .repair-gate-diagnostics
+          git commit -m "chore: record repair gate diagnostics"
           git push origin HEAD:${{ github.head_ref }}
 
       - name: Remove bootstrap payloads
