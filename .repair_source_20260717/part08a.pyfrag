@@ -1,0 +1,102 @@
+# Current-blob prose formatting remediation: paragraph boundaries only, no wording changes.
+_original_build_ledgers_and_audits = build_ledgers_and_audits
+
+
+def _short40_ranges(items: list[str]) -> list[tuple[int, int]]:
+    ranges: list[tuple[int, int]] = []
+    start: int | None = None
+    for idx, item in enumerate(items):
+        is_short = len(non_ws(item)) <= 40
+        if is_short and start is None:
+            start = idx
+        elif not is_short and start is not None:
+            ranges.append((start, idx - 1))
+            start = None
+    if start is not None:
+        ranges.append((start, len(items) - 1))
+    return ranges
+
+
+def _is_dialogue_only_paragraph(item: str) -> bool:
+    return bool(re.fullmatch(r'[“\"].+[”\"](?:[。！？?!])?', item.strip(), re.S))
+
+
+def _repair_short40_runs(path: Path, chapter_id: str) -> dict[str, Any]:
+    original = read_text(path)
+    lines = original.splitlines()
+    header = lines[0] if lines and (re.match(r'^#\s*第?\s*\d+\s*章', lines[0]) or re.match(r'^#?\s*CH\d{3}\b', lines[0])) else None
+    items = paragraphs(extract_body(original))
+    before = chapter_metrics(original)
+    merges: list[dict[str, Any]] = []
+
+    while True:
+        ranges = _short40_ranges(items)
+        longest = max(ranges, key=lambda pair: pair[1] - pair[0] + 1, default=None)
+        if longest is None or longest[1] - longest[0] + 1 < 24:
+            break
+        start, end = longest
+        midpoint = (start + end) / 2
+        candidates = sorted(range(start, end), key=lambda idx: abs((idx + 0.5) - midpoint))
+        merge_at: int | None = None
+        for idx in candidates:
+            left, right = items[idx], items[idx + 1]
+            if len(non_ws(left)) + len(non_ws(right)) <= 40:
+                continue
+            if not _is_dialogue_only_paragraph(left) and not _is_dialogue_only_paragraph(right):
+                merge_at = idx
+                break
+        if merge_at is None:
+            for idx in candidates:
+                left, right = items[idx], items[idx + 1]
+                if len(non_ws(left)) + len(non_ws(right)) > 40 and not (
+                    _is_dialogue_only_paragraph(left) and _is_dialogue_only_paragraph(right)
+                ):
+                    merge_at = idx
+                    break
+        if merge_at is None:
+            raise RuntimeError(f'{chapter_id} short-paragraph run cannot be safely repaired without wording changes')
+
+        left, right = items[merge_at], items[merge_at + 1]
+        merges.append({
+            'run_before': {'start_paragraph': start + 1, 'end_paragraph': end + 1, 'length': end - start + 1},
+            'merged_paragraphs': [merge_at + 1, merge_at + 2],
+            'left_preview': left[:50],
+            'right_preview': right[:50],
+        })
+        items[merge_at] = left + '\n' + right
+        del items[merge_at + 1]
+
+    rebuilt_body = '\n\n'.join(items).strip()
+    rebuilt = ((header + '\n\n') if header else '') + rebuilt_body + '\n'
+    if rebuilt != original:
+        write_text(path, rebuilt)
+    after = chapter_metrics(rebuilt)
+    if after['max_short_paragraph_le40_run'] >= 24:
+        raise RuntimeError(f'{chapter_id} paragraph-boundary remediation did not clear SHORT40 gate')
+    return {
+        'chapter': chapter_id,
+        'formal_path': rel(path).replace(PROJECT_REL.as_posix() + '/', ''),
+        'wording_changed': False,
+        'paragraph_boundaries_only': True,
+        'old_utf8_sha256': hashlib.sha256(original.encode('utf-8')).hexdigest(),
+        'new_utf8_sha256': hashlib.sha256(rebuilt.encode('utf-8')).hexdigest(),
+        'before': before,
+        'after': after,
+        'merges': merges,
+    }
+
+
+def build_ledgers_and_audits(plans: dict[int, dict[str, Any]]) -> None:
+    remediation = [
+        _repair_short40_runs(chapter_file(1), 'CH001'),
+        _repair_short40_runs(chapter_file(3), 'CH003'),
+    ]
+    write_json(PROJECT / 'audits/PROSE_FORMAT_REMEDIATION_CH001_CH003_20260717.json', {
+        'schema_version': '1.0',
+        'authorization': 'USER_AUTHORIZED_GLOBAL_REMEDIATION_UNTIL_NO_CONFLICT_OR_REDUNDANCY',
+        'scope': 'PARAGRAPH_BOUNDARIES_ONLY',
+        'wording_or_plot_change': False,
+        'chapters': remediation,
+        'result': 'PASS',
+    })
+    _original_build_ledgers_and_audits(plans)
