@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""One-shot canonical repair for the v2.2-LTS novel production system.
+
+This script is intentionally idempotent. It repairs the control plane, removes
+active conflicts, revalidates the current dead-county project against exact
+current chapter blobs, and writes a final closure report. It is designed to run
+inside a GitHub Actions checkout with git available.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from typing import Any, Iterable
+
+ROOT = Path(__file__).resolve().parents[1]
+PROJECT_REL = Path("novels/全县等死，我把死县救活了")
+PROJECT = ROOT / PROJECT_REL
+WF = ROOT / "workflow/v2.2-LTS"
+RUNTIME = ROOT / "scripts/novel_quality_runtime"
+NOW = datetime.now(timezone(timedelta(hours=8)))
+DATE = NOW.strftime("%Y%m%d")
+ISO = NOW.isoformat(timespec="seconds")
+RULESET_ID = "V2_2_LTS_EFFECTIVE_RULESET_20260717_V10"
+MASTER_GATE_ID = "NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717"
+ATOMIC_GATE_ID = "ATOMIC_CHAPTER_PROMOTION_TRANSACTION_20260717"
+
+
+def read_text(path: Path) -> str:
+    return path.read_text(encoding="utf-8-sig")
+
+
+def write_text(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not content.endswith("\n"):
+        content += "\n"
+    path.write_text(content, encoding="utf-8")
+
+
+def read_json(path: Path) -> dict[str, Any]:
+    return json.loads(read_text(path))
+
+
+def write_json(path: Path, obj: Any) -> None:
+    write_text(path, json.dumps(obj, ensure_ascii=False, indent=2))
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def git_blob_sha_bytes(data: bytes) -> str:
+    return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+
+
+def git_blob_sha(path: Path) -> str:
+    return git_blob_sha_bytes(path.read_bytes())
+
+
+def rel(path: Path) -> str:
+    return path.relative_to(ROOT).as_posix()
+
+
+def run(cmd: list[str], check: bool = True) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True, check=check)
+
+
+def archive_file(src: Path, dst: Path) -> None:
