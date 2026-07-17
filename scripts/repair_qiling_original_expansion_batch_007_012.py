@@ -6,11 +6,16 @@ from pathlib import Path
 
 TITLE = "七零听声鉴宝：她靠收破烂掀翻全厂"
 ROOT = Path(__file__).resolve().parents[1]
-BODY = ROOT / "novels" / TITLE / "正文"
-AUDITS = ROOT / "novels" / TITLE / "audits"
+PROJECT = ROOT / "novels" / TITLE
+BODY = PROJECT / "正文"
+AUDITS = PROJECT / "audits"
+LENGTH_POLICY = PROJECT / "工程元数据" / "CHAPTER_LENGTH_POLICY.json"
+
+policy = json.loads(LENGTH_POLICY.read_text(encoding="utf-8"))
+MIN_CJK_CHARS = int(policy["hard_min_cjk_chars"])
 
 # Each addition is tied to the chapter's existing action, evidence chain and transition.
-# CH012 already exceeds the P0 threshold and is validated without padding.
+# CH012 already exceeds the project P0 threshold and is validated without padding.
 ADDITIONS = {
     7: """为核实那枚半圆验收章究竟在什么时候出现，陆谨行让档案员把技术科旧章登记、运输队油票和城东轧钢场门房收条按日期铺开。旧章登记写着三年前报废，之后却有四张油票留下相同缺口；最早一张正好出现在城东小回炉重新点火的月份。四张油票的司机不同，车辆也不同，说明旧章不是周长河临时拿到的个人物件，而是一件被反复使用的验收工具。苏棠又比对盖章位置：印记总落在油票背面右下角，避开财务核销栏，却能让司机相信货物已经由厂方人员接收。调查组据此把“谁开车”与“谁验收”拆开追查，不再让司机供述承担整条路线。周长河随后补充，那晚接货人没有核对管子数量，只先看捆扎铁丝上的黄色漆点，再盖章放行。黄色漆点正是锅炉房按拆卸顺序做的批次标记，能认出它的人至少接触过大修退料记录。这个细节仍不能直接指向某个人，却把接货者的知情范围缩小到厂内技术、材料和锅炉相关人员，而不是城东随便一个穿工作服的人。""",
     8: """封存取样台前，县化验所人员提出再做一次现场盲取。六个凹槽全部用纸板遮住，由街道干部临时抽签决定取样位置，轧钢场负责人不得靠近。第三槽以外抽出的两块钢样，一块夹杂物超限，一块碳含量偏低；负责人平日指定的第三槽样块却恰好达到标准。三份结果并排后，固定位置取样不再只是磨损痕迹推出来的猜测，而成为一次可重复验证的流程偏差。老徐又交代，每逢红星厂验收前，他们会提前把耐热管熔出的好料切下一小块放进第三槽，剩余钢水再掺入普通废钢。苏棠要求把这段口供与煤耗、熔炼时间和钢坯重量分开核算。账册显示所谓同一炉次有时相隔六个小时才出坯，煤耗却只够一次熔炼，进一步说明“同炉”编号下面实际混着不同批次。这样，即便老徐之后翻供，取样台、化验结果和能源记录仍能彼此支撑。""",
@@ -62,8 +67,8 @@ for chapter in range(7, 13):
 
     count = cjk_count(new_text)
     hits = pollution_hits(new_text)
-    if count < 2000:
-        errors.append(f"chapter {chapter}: still underlength {count}")
+    if count < MIN_CJK_CHARS:
+        errors.append(f"chapter {chapter}: still underlength {count}; required {MIN_CJK_CHARS}")
     if hits:
         errors.append(f"chapter {chapter}: pollution patterns {hits}")
 
@@ -72,18 +77,17 @@ for chapter in range(7, 13):
         "path_obj": path,
         "new_text": new_text,
         "cjk_char_count": count,
+        "required_min_cjk_chars": MIN_CJK_CHARS,
         "operation": operation,
         "pollution_hits": hits,
     })
 
-# Additions must remain chapter-specific; exact shared paragraphs are forbidden.
 if len(addition_paragraphs) != len(set(addition_paragraphs)):
     errors.append("duplicate exact addition paragraph detected across chapters")
 
 if errors:
     raise SystemExit("preflight failed:\n- " + "\n- ".join(errors))
 
-# Atomic write: no chapter is changed until the whole batch passes preflight.
 for item in planned:
     path = item["path_obj"]
     assert isinstance(path, Path)
@@ -93,6 +97,7 @@ report_chapters = [
     {
         "chapter": item["chapter"],
         "cjk_char_count": item["cjk_char_count"],
+        "required_min_cjk_chars": item["required_min_cjk_chars"],
         "path": item["path_obj"].relative_to(ROOT).as_posix(),
         "operation": item["operation"],
         "pollution_hits": item["pollution_hits"],
@@ -101,9 +106,11 @@ report_chapters = [
 ]
 
 report = {
-    "schema_version": "1.1",
+    "schema_version": "1.2",
     "repair_id": "QILING_ORIGINAL_EXPANSION_CH007_CH012_20260717",
     "method": "ATOMIC_CHAPTER_SPECIFIC_ORIGINAL_SCENE_EXPANSION_NO_SHARED_TEMPLATE",
+    "length_policy_ref": LENGTH_POLICY.relative_to(ROOT).as_posix(),
+    "hard_min_cjk_chars": MIN_CJK_CHARS,
     "chapters": report_chapters,
     "preflight": "PASS_ALL_BEFORE_WRITE",
     "result": "PASS",
