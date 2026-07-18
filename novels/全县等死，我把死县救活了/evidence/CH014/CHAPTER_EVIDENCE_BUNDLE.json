@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH014-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH014",
+  "formal_path": "正文/CH014_粮价牌挂出去以后.md",
+  "formal_utf8_sha256": "2dd0cbecae9af3eb82c3703437f205c110a5063a6481a679a6d89be6073be8d9",
+  "formal_git_blob_sha": "f3303258c6183df1af56efbe0ca0dc41f83ffa91",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH014_CONTRACT.json",
+  "contract_content_sha256": "a978afdc0738935e426dba3aceb330e89e8d723e59c378bb98d36ae45ae43134",
+  "authorization_ref": "章节授权/CH014_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3004,
+      "paragraph_count": 157,
+      "short_paragraph_le40_ratio": 0.9045,
+      "dialogue_led_paragraph_ratio": 0.3312,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "三家粮铺以无粮为由同时关门，公开粮价牌遭破坏。",
+      "县衙拒绝强搜，转以库存、成交、货流和斗斛公开核对。",
+      "南驿车队受到伪造强征告示影响。",
+      "青石建立可验证的运粮文书编号制度。"
+    ],
+    "open_debts": [
+      "柳婶发现旧灶房暗格里的赈粮收条，指向前任虚报赈济。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH035_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "2dd0cbecae9af3eb82c3703437f205c110a5063a6481a679a6d89be6073be8d9",
+    "audit_scope": "CH001_CH035_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH014.json",
+    "next_hard_inheritance": [
+      "柳婶发现旧灶房暗格里的赈粮收条，指向前任虚报赈济。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH035_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

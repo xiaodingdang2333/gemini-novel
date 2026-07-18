@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH016-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH016",
+  "formal_path": "正文/CH016_用县衙的信用借粮.md",
+  "formal_utf8_sha256": "e2b8dbea01eebc111c9243522d8f891ade85db41dd622f98bb8bd098e436ed25",
+  "formal_git_blob_sha": "de2053c632225bcdfbfe2c6b0a705a0a9800a32b",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH016_CONTRACT.json",
+  "contract_content_sha256": "326ebc00edb71c09200cbeb244112438cfbfa0ba8ba6beda26b638744d2912c9",
+  "authorization_ref": "章节授权/CH016_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3001,
+      "paragraph_count": 151,
+      "short_paragraph_le40_ratio": 0.8874,
+      "dialogue_led_paragraph_ratio": 0.2781,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "青石以炭税净收入、共同商路分成和陆沉官俸签短期粮契。",
+      "粮契明确债清归契，担保不得转为永久土地权利。",
+      "第二批四十石粮按救急、工粮、平售和机动四账分配。",
+      "沈知微承担供粮和运输风险，双方建立每旬公开偿付。"
+    ],
+    "open_debts": [
+      "修渠实行以工换粮，城民与烧炭户首次共同做工。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH035_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "e2b8dbea01eebc111c9243522d8f891ade85db41dd622f98bb8bd098e436ed25",
+    "audit_scope": "CH001_CH035_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH016.json",
+    "next_hard_inheritance": [
+      "修渠实行以工换粮，城民与烧炭户首次共同做工。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH035_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

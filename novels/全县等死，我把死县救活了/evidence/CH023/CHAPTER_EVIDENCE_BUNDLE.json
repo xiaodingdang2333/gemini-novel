@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH023-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH023",
+  "formal_path": "正文/CH023_沈家的旧船契.md",
+  "formal_utf8_sha256": "e979547d4a1c8057388a0d8cf5198006a065635da4996540300a289f02141c38",
+  "formal_git_blob_sha": "666549ff18e2850d5b76c11aad32ad53c5ff3d28",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH023_CONTRACT.json",
+  "contract_content_sha256": "1c69310aea8a63a9668e11dbf35db2430ee044aedd9c8675a53b072c74abfd8d",
+  "authorization_ref": "章节授权/CH023_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3000,
+      "paragraph_count": 171,
+      "short_paragraph_le40_ratio": 0.9298,
+      "dialogue_led_paragraph_ratio": 0.3801,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "沈家旧茶山道路成为绕行郡城南驿的替代商路。",
+      "旧路占用、茶树、木桥和佃户损失逐项核价。",
+      "共同商路建立成员成本价、非成员服务价和可加入退出规则。",
+      "沈知微因公开旧船契与开放私路被暂停家族继承议事。"
+    ],
+    "open_debts": [
+      "青石县百姓因断粮围堵县衙，陆沉拿出最后官俸稳住一日。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH035_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "e979547d4a1c8057388a0d8cf5198006a065635da4996540300a289f02141c38",
+    "audit_scope": "CH001_CH035_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH023.json",
+    "next_hard_inheritance": [
+      "青石县百姓因断粮围堵县衙，陆沉拿出最后官俸稳住一日。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH035_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH025-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH025",
+  "formal_path": "正文/CH025_石碑不会改口.md",
+  "formal_utf8_sha256": "d00a1d560634d3d75e6241fe5b51cf3ed9fd79f85c45ebcbaa99dbe001bc5644",
+  "formal_git_blob_sha": "03c8b4da0cf641f6aba43623835c7bd901d432ad",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH025_CONTRACT.json",
+  "contract_content_sha256": "f2a944984c84ffc87b4389adce5c25d4e8f5289ae2867beb42c5c2b67f1f3071",
+  "authorization_ref": "章节授权/CH025_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3301,
+      "paragraph_count": 168,
+      "short_paragraph_le40_ratio": 0.9286,
+      "dialogue_led_paragraph_ratio": 0.2024,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3300,
+      "max": 3800,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "黑石沟水权碑、北岭牧地界牌和石门坳役规完成拓验。",
+      "三地证据按水权、坟籍、役票、税货与本人意愿分别解释。",
+      "随机反向抽核接受迁出户和错名等不利结果。",
+      "原件、全套拓抄、逐户摘要与公开说明分层保存。"
+    ],
+    "open_debts": [
+      "陆沉赴郡府申辩，首次与负责存县复核的官员正面交锋。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH035_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "d00a1d560634d3d75e6241fe5b51cf3ed9fd79f85c45ebcbaa99dbe001bc5644",
+    "audit_scope": "CH001_CH035_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH025.json",
+    "next_hard_inheritance": [
+      "陆沉赴郡府申辩，首次与负责存县复核的官员正面交锋。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH035_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH028-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH028",
+  "formal_path": "正文/CH028_她从沈家账上划掉自己的名字.md",
+  "formal_utf8_sha256": "2f881e552e2f14a95b96e465f71c5f55e109affe4c0772ceb6c42347a56fe819",
+  "formal_git_blob_sha": "e01d8bfa782c172c299063c02d7c1a5d1c9f2dbe",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH028_CONTRACT.json",
+  "contract_content_sha256": "de5028284db5c594d4d9946613264bcbb959974bdb4f3560020209c2bdbb62df",
+  "authorization_ref": "章节授权/CH028_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3001,
+      "paragraph_count": 152,
+      "short_paragraph_le40_ratio": 0.8882,
+      "dialogue_led_paragraph_ratio": 0.2237,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "沈知微与沈家公开分账并失去继承议事与季度分红。",
+      "客户、车夫和仓栈按本人选择与市场关系重新签约。",
+      "共同商路承担人伤、货损与探路风险，利润极低但账目独立。",
+      "沈知微首次以个人与共同商路名义签粮单并自担管理错误。"
+    ],
+    "open_debts": [
+      "县衙发现失踪正契被拆成抵押附件，藏在临水县商号账中。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH035_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "2f881e552e2f14a95b96e465f71c5f55e109affe4c0772ceb6c42347a56fe819",
+    "audit_scope": "CH001_CH035_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH028.json",
+    "next_hard_inheritance": [
+      "县衙发现失踪正契被拆成抵押附件，藏在临水县商号账中。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH035_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH031-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH031",
+  "formal_path": "正文/CH031_还差二十七户.md",
+  "formal_utf8_sha256": "4562ba32c623637420cd29de3b8bed42526e6e424b294328879e055ebc7e484a",
+  "formal_git_blob_sha": "0fc59da17b4ed409a9c00c570261a4ed130af3b3",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH031_CONTRACT.json",
+  "contract_content_sha256": "48b612b21f9449ffe20d7b4843eacd10bc88dbb56297c6195913a8f655853dca",
+  "authorization_ref": "章节授权/CH031_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3003,
+      "paragraph_count": 194,
+      "short_paragraph_le40_ratio": 0.9381,
+      "dialogue_led_paragraph_ratio": 0.1598,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "程惟简提前七日入县并高比例抽核户数。",
+      "四证旧案解决后青石仍差底线二十七户。",
+      "返乡政策公开住房、旧欠、工作与本人选择，不把在途户提前计入。",
+      "真实新增与返乡选择将缺口压缩，但暴雨威胁最后到达。"
+    ],
+    "open_debts": [
+      "陆沉拒绝将死人留册，转而召回被迫迁出的真实农户。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH035_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "4562ba32c623637420cd29de3b8bed42526e6e424b294328879e055ebc7e484a",
+    "audit_scope": "CH001_CH035_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH031.json",
+    "next_hard_inheritance": [
+      "陆沉拒绝将死人留册，转而召回被迫迁出的真实农户。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH035_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

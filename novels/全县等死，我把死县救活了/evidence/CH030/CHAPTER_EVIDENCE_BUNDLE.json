@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH030-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH030",
+  "formal_path": "正文/CH030_四证归一.md",
+  "formal_utf8_sha256": "48384fe1c9c0f364ebaf67694d92628b4545b76b988d54c5e7bc12b280f862a1",
+  "formal_git_blob_sha": "58b09c41f73ea14fdd945b4d241590f30c90abf2",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH030_CONTRACT.json",
+  "contract_content_sha256": "c4778003a32fce66dab502a64b1932252dd783ed7ddbdd0be828c2c61aed1ab2",
+  "authorization_ref": "章节授权/CH030_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3329,
+      "paragraph_count": 198,
+      "short_paragraph_le40_ratio": 0.9596,
+      "dialogue_led_paragraph_ratio": 0.2071,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3300,
+      "max": 3800,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "水权、坟籍、役票与炭税四证完成三处人口归属链。",
+      "四证以持续实居和本人意愿为核心，不机械绑定祖坟或产业。",
+      "三百九十九户确认，二十七户因迁出、绝嗣、失踪或证据矛盾排除。",
+      "时间图还原临时安置、文书固化与长期重复征收的分层责任。"
+    ],
+    "open_debts": [
+      "复核官提前抵县，发现青石县数据仍差人口底线二十七户。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH035_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "48384fe1c9c0f364ebaf67694d92628b4545b76b988d54c5e7bc12b280f862a1",
+    "audit_scope": "CH001_CH035_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH030.json",
+    "next_hard_inheritance": [
+      "复核官提前抵县，发现青石县数据仍差人口底线二十七户。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH035_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

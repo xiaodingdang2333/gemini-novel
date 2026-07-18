@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH019-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH019",
+  "formal_path": "正文/CH019_陈九章说出那道口令.md",
+  "formal_utf8_sha256": "e7158b0b4e5ed9066f5b0ccb6197157c4d3fd1274ec5a224b16d4ecbc11379ed",
+  "formal_git_blob_sha": "fefac7c44366d68ec4c4ae040826b389a0d0ca88",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH019_CONTRACT.json",
+  "contract_content_sha256": "56380e5977b8cb2c230da8f08c724c61d749fdd167430b5a33d5a370a92b2513",
+  "authorization_ref": "章节授权/CH019_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3005,
+      "paragraph_count": 156,
+      "short_paragraph_le40_ratio": 0.8846,
+      "dialogue_led_paragraph_ratio": 0.4231,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "陈九章承认十年前改册起于灾后临时挂入临水转运册的口头安排。",
+      "最初安排带有秋后恢复和三月复议意图，后来被改成正式迁出。",
+      "陈九章亲手改过四十二户并接受双人见证限制。",
+      "马文升提前过河，县衙内部信任受损但未将陈九章写成单一主谋。"
+    ],
+    "open_debts": [
+      "陆沉公开审理毁渠案，抓到替邻县商号办事的本地牙人。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH035_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "e7158b0b4e5ed9066f5b0ccb6197157c4d3fd1274ec5a224b16d4ecbc11379ed",
+    "audit_scope": "CH001_CH035_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH019.json",
+    "next_hard_inheritance": [
+      "陆沉公开审理毁渠案，抓到替邻县商号办事的本地牙人。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH035_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}
