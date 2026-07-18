@@ -22,17 +22,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Promote CH005 with existing canonical validators
+      - name: Run CH005 promotion and capture report
+        id: promote
+        continue-on-error: true
         run: |
-          if [ ! -f scripts/promote_ch005_full.py ]; then
-            echo 'CH005 full promotion script already consumed.'
-            exit 0
-          fi
           sed -i "/CH006_CONTRACT.json.*validate_master_plan_lock/d" scripts/promote_ch005_full.py
-          python scripts/promote_ch005_full.py
+          set -o pipefail
+          python scripts/promote_ch005_full.py 2>&1 | tee /tmp/ch005-promotion.log
+      - name: Upload promotion report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ch005-promotion-report
+          path: /tmp/ch005-promotion.log
+          if-no-files-found: error
+          retention-days: 30
+      - name: Commit successful promotion
+        if: steps.promote.outcome == 'success'
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git rm scripts/promote_ch005_full.py
           git add -A
           git commit -m 'CH005正式质检与原子晋级'
           git push origin HEAD:${{ github.head_ref }}
+      - name: Fail when promotion failed
+        if: steps.promote.outcome != 'success'
+        run: exit 1
