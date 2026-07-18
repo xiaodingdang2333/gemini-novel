@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.3",
+  "project_id": "dead-county-revival-001",
+  "chapter_id": "CH007",
+  "title": "仓门一开，全是霉谷",
+  "status": "COMMITTED",
+  "pov": "第三人称限知，陆沉视角",
+  "chapter_jobs": [
+    "兑现CH006章末开仓行动，核对旧仓簿所载新粮与县仓实物",
+    "确认县仓可用粮几乎为零且现存谷物大面积霉变，形成公开粮食危机",
+    "让首批复籍户看见县衙无法兑现基本生存保障，公共信用首次出现反噬",
+    "为CH008粮行入场建立真实供粮缺口，但不得提前引入沈知微"
+  ],
+  "conflict": "县仓账面仍有可支配粮食，实物却可能已经腐坏；陆沉必须在仓吏、百姓和复籍户面前公开盘点，既不能掩盖亏空，也不能让恐慌立即击穿刚恢复的县衙信用。",
+  "required_facts": [
+    "CH006已确认孙有福是异常文书费领取人与正契经手链关键人员，但其权限不足以独立调船、落郡府印、改跨县役册或开仓。",
+    "两笔异常文书费均带旧仓场验记，并与次日县仓动作记录相邻。",
+    "陆沉已决定开县仓核对账面新粮是否真实入仓。",
+    "首批一百零七户暂维青石县现籍，其余三百一十九户仍暂停复籍。",
+    "临水县仍控制渡船，青石县外运与购粮能力受限。",
+    "沈知微尚未正式登场。"
+  ],
+  "inherited_open_debts": [
+    "开县仓核对旧账所载陈粮与实存粮，确认是否只剩霉谷。",
+    "查明异常文书费、仓场验记、正契流转与孙有福购屋资金之间的真实关系。",
+    "继续保持首批一百零七户暂维现籍，同时处理其余三百一十九户冻结复籍和渡船受控问题。"
+  ],
+  "irreversible_change": "县仓实物盘点公开确认可用粮不足，首批复籍户开始质疑县衙是否有能力让人活下去。",
+  "end_hook": "县衙必须在极短时间内找到外部粮源，而城中粮价已经开始上涨。",
+  "forbidden": [
+    "提前引入沈知微",
+    "提前提出土地抵押换粮的完整条件",
+    "把霉谷简单归罪于孙有福",
+    "提前揭晓赈粮完整去向或郡府责任链",
+    "凭现代经验直接断言全部霉变原因",
+    "用突然出现的粮食或万能商人解决危机",
+    "忽略首批复籍户的生存质疑与临水县渡船约束"
+  ],
+  "quality_gates": [
+    "前500字兑现开仓行动",
+    "仓内霉谷必须通过现场盘点和可见细节呈现",
+    "至少一次公开区分账面库存、实物库存与可食用库存",
+    "首批复籍户必须形成有理有据的质疑",
+    "章末自然生成外部购粮压力",
+    "不提前引入沈知微、无未登记真相、无来源污染命中"
+  ],
+  "master_plan_lock_ref": "工程元数据/MASTER_PLAN_LOCK.json",
+  "volume_plan_ref": "L1_卷层/VOL01_死县九十日.md",
+  "planned_chapter_id": "CH007",
+  "planned_chapter_summary": "县仓开仓只见霉谷，复籍户开始质疑县衙能否养活人。",
+  "planned_target_length": {
+    "min": 3000,
+    "max": 3500,
+    "measurement": "body_non_whitespace_chinese_chars"
+  },
+  "plan_alignment_status": "PASS",
+  "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V15",
+  "effective_ruleset_manifest_sha": "0ab0902277b5608e89dbee09818b485479f902fb",
+  "prewrite_gate_ref": "workflow/v2.2-LTS/PREWRITE_CONTRACT_AND_LONG_RUN_GATE.json",
+  "prose_authenticity_priority": "让仓门、霉味、筛粮、称重和百姓反应推动危机，避免财政报告式说明",
+  "scene_anchor": "青石县旧县仓与仓前空地",
+  "environment_or_background_function": "潮气、虫蛀、霉斑、空粮囤和围观人群承担信用崩塌压力",
+  "third_person_narrative_carrier": "陆沉限知视角",
+  "interiority_target": "只呈现影响公开盘点、封仓和购粮顺序的短促判断",
+  "expression_behavior_detail_target": "以开锁、验封、插探杆、筛谷、称重和捻碎霉粒表达信息",
+  "dialogue_scene_function": "核对仓账、追问保管责任、回应复籍户质疑并决定应急购粮",
+  "dialogue_density_risk": "MEDIUM",
+  "transcript_mode_risk": "BLOCK",
+  "prose_reference_band_ref": "工程元数据/CREATIVE_CRAFT_PROFILE.json",
+  "serial_dialogue_absolute_prohibition": true,
+  "expected_dialogue_scene_function": "每段对话必须改变库存判断、信用压力或下一步行动",
+  "dense_dialogue_exception": false,
+  "length_contract_ref": "CHAPTER_LENGTH_CONTRACT.md",
+  "target_body_chars_min": 3000,
+  "target_body_chars_max": 3500,
+  "hard_min_body_chars": 2600,
+  "short_chapter_exception": false,
+  "short_exception_reason": "",
+  "hook_type": "SURVIVAL_CRISIS",
+  "hook_type_zh": "生存危机",
+  "hook_source": "COUNTY_GRANARY_MOLD",
+  "hook_source_zh": "县仓霉谷",
+  "hook_target": "CH008_GRAIN_SUPPLY_OFFER",
+  "hook_target_zh": "CH008外部粮源入场",
+  "hook_causal_link": "The failed granary inventory forces the county to seek emergency grain supply.",
+  "hook_causal_link_zh": "县仓盘点失败迫使青石县立即寻找外部粮源。",
+  "reader_promise": "公开揭开县仓真实库存，让复籍不再只是纸面胜利而必须接受生存检验",
+  "emotional_start": "众人期待开仓能找到可用粮",
+  "emotional_turn": "仓门开启后希望迅速转为霉味、空囤与公开质疑",
+  "relationship_beat": {
+    "applicability": "PUBLIC_TRUST",
+    "reason": "陆沉必须在复籍户面前公开承认县仓无粮，县衙信用从文书胜利转入生存检验"
+  },
+  "genre_delivery": "经营治理中的库存核验、公共信用危机与粮食压力",
+  "scene_texture": "旧铜锁、仓门封条、霉谷黑斑、竹筛、木斗、空囤和围观复籍户",
+  "anti_repeat_delta": "不同于CH006的账簿追查，本章以公开实物盘点和群体信用冲突推进",
+  "mystery_mode": "FAIR_PLAY_ACTIVE",
+  "mystery_refs": [
+    "M002",
+    "R001",
+    "F001",
+    "F002"
+  ],
+  "mystery_action": [
+    "REINFORCE",
+    "DEFER_PAYOFF"
+  ],
+  "reader_belief_before": "异常文书费与县仓动作可能意味着粮食曾被转移。",
+  "reader_belief_after": "县仓确实存在严重实物缺口，但霉变、空囤和旧账之间仍不足以锁定单一责任人。",
+  "visible_clue": [
+    "账面库存与实物库存不符",
+    "仓底霉谷与空粮囤",
+    "旧封条和保管记录",
+    "可食用粮重新筛选后的极低数量"
+  ],
+  "hidden_clue_function": "把县仓问题从旧账疑点转为公开生存危机，同时继续保留粮食去向和责任层级。",
+  "fairness_support_refs": [
+    "F001",
+    "F002",
+    "F006"
+  ],
+  "payoff_target_chapter": "CH015",
+  "mystery_boundary": "确认县仓无可用粮和历史保管异常，不揭晓赈粮完整去向、正契用途或最终责任链。",
+  "no_new_unregistered_truth": true,
+  "continuity_bindings": {
+    "current": {
+      "ref": "CURRENT.json",
+      "git_blob_sha": "67f2188bb0500d05ae09b18ad2df429deb6300a3"
+    },
+    "project": {
+      "ref": "novels/全县等死，我把死县救活了/00_PROJECT.json",
+      "git_blob_sha": "af6bcfa5cae2bde1fa8940bbc251efc259b9f9aa"
+    },
+    "router": {
+      "ref": "novels/全县等死，我把死县救活了/00_作品总控.md",
+      "git_blob_sha": "7b562dc5a6e913d9216280b3acf12b2dd140a09c"
+    },
+    "master_plan_lock": {
+      "ref": "novels/全县等死，我把死县救活了/工程元数据/MASTER_PLAN_LOCK.json",
+      "git_blob_sha": "be3e773e3245ba475cb78d019a997124a56455f6"
+    },
+    "volume_plan": {
+      "ref": "novels/全县等死，我把死县救活了/L1_卷层/VOL01_死县九十日.md",
+      "git_blob_sha": "5ec811462825ec33b5b90ea860da367c566272e0"
+    },
+    "latest_commit": {
+      "ref": "novels/全县等死，我把死县救活了/提交事务/COMMIT_CH006_R1.json",
+      "git_blob_sha": "1eabf3918ebac31d6282f1d475fc72f6833574e2"
+    },
+    "latest_ledger": {
+      "ref": "novels/全县等死，我把死县救活了/章节事实账本/CH006.json",
+      "git_blob_sha": "92a2e11dcdffd602a1ef5486219d4b0daa9452ea"
+    },
+    "latest_state_snapshot": {
+      "ref": "novels/全县等死，我把死县救活了/状态快照/CH006_POST_STATE_20260718.md",
+      "git_blob_sha": "89131788a129c7f8657b8d52eba8b683c2a9c883"
+    },
+    "hot_state": {
+      "ref": "novels/全县等死，我把死县救活了/L4_热状态/HOT_CH001_CH010.md",
+      "git_blob_sha": "fc084358950ac4b6ee02ca002e7f3ead69f9d61d"
+    },
+    "foreshadow_registry": {
+      "ref": "novels/全县等死，我把死县救活了/04_伏笔与谜题库.md",
+      "git_blob_sha": "37985322c3de4810bfc61c560cd19cb5ff953d0b"
+    },
+    "knowledge_authority": {
+      "ref": "novels/全县等死，我把死县救活了/06_人物认知权限.md",
+      "git_blob_sha": "6561470df1fc85b878aab4c83ca8c2c2c0cd4e76"
+    },
+    "long_run_checkpoint_registry": {
+      "ref": "novels/全县等死，我把死县救活了/工程元数据/LONG_RUN_CHECKPOINT_REGISTRY.json",
+      "git_blob_sha": "b4a2820ff74741a558c16e7855f597f82f178a63"
+    }
+  },
+  "validation_receipt_ref": "novels/全县等死，我把死县救活了/audits/PREWRITE_CH007_MACHINE_VALIDATION_20260718.json",
+  "validated_candidate_contract_blob_sha": "f0d21527206585ede3f92a1758d2ae4342210933",
+  "validated_content_fingerprint": "4e7caecc5b140dff3f147ab22d343ac70370b85179b382dc3d09baa25d8951bc",
+  "validation_workflow_run_id": 29632858175,
+  "validation_head_sha": "2e37a15637f463d8505af0d99837de9da6bd5a5f",
+  "machine_validation": {
+    "result": "PASS",
+    "write_authorized": true,
+    "candidate_receipt_ref": "novels/全县等死，我把死县救活了/audits/PREWRITE_CH007_MACHINE_VALIDATION_20260718.json"
+  },
+  "formal_path": "正文/CH007_仓门一开，全是霉谷.md",
+  "formal_git_blob_sha": "4654a10236333d6073dbf7dbcc0f99629f5a18fe",
+  "committed_at": "2026-07-18T05:52:17.457644+00:00"
+}
