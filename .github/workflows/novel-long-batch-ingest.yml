@@ -1,0 +1,57 @@
+name: Novel Long Batch Ingest
+
+on:
+  push:
+    branches:
+      - 'novel/**'
+    paths:
+      - 'handoff/long-batches/*.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: novel-long-batch-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: ${{ !contains(github.event.head_commit.message, '[long-batch-ingest]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Render and ingest pending long-batch payloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(handoff/long-batches/*.json)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo 'No pending payloads.'
+            exit 0
+          fi
+          for file in "${files[@]}"; do
+            python scripts/render_long_batch_simple.py "$file"
+            python scripts/render_long_batch_payload.py "$file"
+            python scripts/novel_long_batch_ingest.py --root . --payload "$file"
+          done
+          python scripts/rebuild_v16_index_and_continuity.py
+      - name: Commit deterministic batch outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet && git diff --cached --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+            echo 'No generated changes.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m '[long-batch-ingest] apply pending novel batch'
+          git push origin HEAD:${{ github.ref_name }}

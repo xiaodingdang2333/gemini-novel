@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH044-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH044",
+  "formal_path": "正文/CH044_县衙自己烧了二十九石.md",
+  "formal_utf8_sha256": "9a79d26a686638ae93d8f7761390fb89cee4d6d990a27801d4d2264266cca26c",
+  "formal_git_blob_sha": "4cb794ee268787ee0cc380d4720c26317a0e7257",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH044_CONTRACT.json",
+  "contract_content_sha256": "157e88863f684b0e1ddac2a066eb04265274c3f9f01fe47461c959443b11db77",
+  "authorization_ref": "章节授权/CH044_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3161,
+      "paragraph_count": 45,
+      "short_paragraph_le40_ratio": 0.3556,
+      "dialogue_led_paragraph_ratio": 0.0,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "二十九石霉谷公开焚毁",
+      "样品账页灰烬三类证据留存",
+      "县仓七日安全粮公开"
+    ],
+    "open_debts": [
+      "七日内补粮",
+      "邻县无粮谣言",
+      "霉谷入账责任链"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH063_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "9a79d26a686638ae93d8f7761390fb89cee4d6d990a27801d4d2264266cca26c",
+    "audit_scope": "CH001_CH063_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH044.json",
+    "next_hard_inheritance": [
+      "七日内补粮",
+      "邻县无粮谣言",
+      "霉谷入账责任链"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH063_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

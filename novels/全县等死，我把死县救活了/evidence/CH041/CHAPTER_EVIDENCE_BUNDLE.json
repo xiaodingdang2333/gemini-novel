@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH041-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH041",
+  "formal_path": "正文/CH041_只封最小的一圈.md",
+  "formal_utf8_sha256": "321c42d01a84a7c6297fd43b4160b98e5392214668f51021d5f3ae9975980275",
+  "formal_git_blob_sha": "e7a4785c0e276f63366ea734446454770ad225ec",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH041_CONTRACT.json",
+  "contract_content_sha256": "c121dfcebb280fc996b5eb7e1775e2a5cc068a122eb6ed860aca270a54a61db1",
+  "authorization_ref": "章节授权/CH041_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3185,
+      "paragraph_count": 45,
+      "short_paragraph_le40_ratio": 0.3111,
+      "dialogue_led_paragraph_ratio": 0.0,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "最小范围封控继续执行",
+      "主粮路未被切断",
+      "新增病例集中在同一送水和旧谷饼链"
+    ],
+    "open_debts": [
+      "旧谷饼批次来源",
+      "封控送水队自身防护",
+      "主官道延期造成的郡府压力"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH063_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "321c42d01a84a7c6297fd43b4160b98e5392214668f51021d5f3ae9975980275",
+    "audit_scope": "CH001_CH063_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH041.json",
+    "next_hard_inheritance": [
+      "旧谷饼批次来源",
+      "封控送水队自身防护",
+      "主官道延期造成的郡府压力"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH063_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

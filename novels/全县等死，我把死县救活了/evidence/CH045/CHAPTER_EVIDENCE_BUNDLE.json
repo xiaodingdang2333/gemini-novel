@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH045-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH045",
+  "formal_path": "正文/CH045_青石已经没有粮了.md",
+  "formal_utf8_sha256": "cc33d73d4acda59fa11440ecf1e027d7dd0c00a79259fae02c56358aa29a9485",
+  "formal_git_blob_sha": "4c066da00819c7ef92d900eacbddd5b2cbb68102",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH045_CONTRACT.json",
+  "contract_content_sha256": "10f3a65b16fee5362d5d857b1ecd96ebcc25e4439a106b835b4c331ac26b6729",
+  "authorization_ref": "章节授权/CH045_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3460,
+      "paragraph_count": 47,
+      "short_paragraph_le40_ratio": 0.3191,
+      "dialogue_led_paragraph_ratio": 0.0,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3300,
+      "max": 3800,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "九户流民自愿离开且未被强留",
+      "县仓与在途粮每日公开",
+      "远粮车队被临水扣住"
+    ],
+    "open_debts": [
+      "被扣远粮如何取回",
+      "剩余七日粮如何分配",
+      "谣言源头与粮商挤兑"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH063_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "cc33d73d4acda59fa11440ecf1e027d7dd0c00a79259fae02c56358aa29a9485",
+    "audit_scope": "CH001_CH063_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH045.json",
+    "next_hard_inheritance": [
+      "被扣远粮如何取回",
+      "剩余七日粮如何分配",
+      "谣言源头与粮商挤兑"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH063_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}
