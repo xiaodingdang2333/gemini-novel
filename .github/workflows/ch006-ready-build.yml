@@ -37,8 +37,10 @@ jobs:
           cat /tmp/ch006-build.log || true
           git status --short
           git diff --binary > /tmp/ch006-ready.patch
+          git diff --name-only -z > /tmp/ch006-changed.list
           git ls-files --others --exclude-standard -z > /tmp/ch006-untracked.list
-          tar --null -T /tmp/ch006-untracked.list -czf /tmp/ch006-untracked.tar.gz || true
+          cat /tmp/ch006-changed.list /tmp/ch006-untracked.list > /tmp/ch006-all-generated.list
+          tar --null -T /tmp/ch006-all-generated.list -czf /tmp/ch006-generated-files.tar.gz
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -46,6 +48,6 @@ jobs:
           path: |
             /tmp/ch006-build.log
             /tmp/ch006-ready.patch
-            /tmp/ch006-untracked.tar.gz
+            /tmp/ch006-generated-files.tar.gz
           if-no-files-found: error
           retention-days: 30
