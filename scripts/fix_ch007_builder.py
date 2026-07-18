@@ -4,7 +4,8 @@ s=p.read_text(encoding='utf-8')
 s=s.replace("'chapter_id':CH,'title':TITLE,'status':'CANDIDATE','plan_alignment_status':'CANDIDATE_PENDING_MACHINE_VALIDATION'","'chapter_id':CH,'title':TITLE,'status':'CANDIDATE_PENDING_MACHINE_VALIDATION','plan_alignment_status':'PENDING_MACHINE_VALIDATION'")
 s=s.replace("'继续维持首批一百零七户现籍并处理其余三百一十九户冻结复籍。'","'继续保持首批一百零七户暂维现籍，同时处理其余三百一十九户冻结复籍和渡船受控问题。'")
 s=s.replace("'knowledge_permissions':str((P/'06_人物认知权限.md').relative_to(ROOT))","'knowledge_authority':str((P/'06_人物认知权限.md').relative_to(ROOT))")
-s=s.replace("# refresh continuity refs from current authority\nrefs=",'''# move route into stable prewrite execution before binding exact blobs
+s=s.replace("# refresh continuity refs from current authority\nrefs=",'''cp=P/f'章节合同/{CH}_CONTRACT.json'
+# move route into stable prewrite execution before binding exact blobs
 cur0=load(ROOT/'CURRENT.json');cur0['current_task']['next_action']=f'RUN_{CH}_PREWRITE_GATE_THEN_DRAFT_IF_AUTHORIZED';cur0['current_task']['candidate_contract_ref']=str(cp.relative_to(ROOT));cur0['current_task']['prewrite_validation_receipt_ref']=None;dump(ROOT/'CURRENT.json',cur0)
 proj0=load(P/'00_PROJECT.json');proj0['next_action']=f'RUN_{CH}_PREWRITE_GATE_THEN_DRAFT_IF_AUTHORIZED';proj0['candidate_contract_ref']=str(cp.relative_to(P));proj0['candidate_contract_status']='CANDIDATE_PENDING_MACHINE_VALIDATION';dump(P/'00_PROJECT.json',proj0)
 # refresh continuity refs from current authority
