@@ -26,12 +26,28 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build and validate CH007
-        run: python scripts/build_ch007_ready.py
+        id: build
+        continue-on-error: true
+        run: python scripts/build_ch007_ready.py > /tmp/ch007-build.log 2>&1
+      - name: Upload build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ch007-build-evidence
+          path: /tmp/ch007-build.log
+          if-no-files-found: error
       - name: Commit exact READY transaction
+        if: steps.build.outcome == 'success'
         run: |
+          cat /tmp/ch007-build.log
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git rm -f scripts/build_ch007_ready.py .github/workflows/ch007-ready-build.yml
           git add -A
           git commit -m '完成CH007正式晋级'
           git push origin HEAD:write/ch007-ready-20260718
+      - name: Fail on blocked build
+        if: steps.build.outcome != 'success'
+        run: |
+          cat /tmp/ch007-build.log
+          exit 1
