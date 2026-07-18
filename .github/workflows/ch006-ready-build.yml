@@ -1,0 +1,42 @@
+name: CH006 Ready Build
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/promote_ch006_ready.py'
+      - '.github/workflows/ch006-ready-build.yml'
+      - 'novels/全县等死，我把死县救活了/**'
+      - 'CURRENT.json'
+      - 'workflow/PROJECT_REGISTRY.json'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and validate CH006 promotion
+        run: python scripts/promote_ch006_ready.py
+      - name: Package exact generated workspace changes
+        run: |
+          git status --short
+          git diff --binary > /tmp/ch006-ready.patch
+          git ls-files --others --exclude-standard -z > /tmp/ch006-untracked.list
+          tar --null -T /tmp/ch006-untracked.list -czf /tmp/ch006-untracked.tar.gz || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ch006-ready-generated
+          path: |
+            /tmp/ch006-ready.patch
+            /tmp/ch006-untracked.tar.gz
+          if-no-files-found: error
+          retention-days: 30
