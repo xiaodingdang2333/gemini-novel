@@ -4,7 +4,7 @@
   "project_id": "dead-county-revival-001",
   "project": "全县等死，我把死县救活了",
   "status": "READY",
-  "formal_until": 6,
+  "formal_until": 7,
   "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V15",
   "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
   "effective_ruleset_manifest_sha": "0ab0902277b5608e89dbee09818b485479f902fb",
@@ -270,7 +270,50 @@
       },
       "local_window_required": false,
       "blocking_codes": []
+    },
+    "CH007": {
+      "current_blob_sha": "4654a10236333d6073dbf7dbcc0f99629f5a18fe",
+      "formal_path": "正文/CH007_仓门一开，全是霉谷.md",
+      "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V15",
+      "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+      "effective_ruleset_manifest_sha": "0ab0902277b5608e89dbee09818b485479f902fb",
+      "length_gate": {
+        "blob_sha": "4654a10236333d6073dbf7dbcc0f99629f5a18fe",
+        "result": "PASS",
+        "manifest_ref": "audits/P0_DIALOGUE_VISUAL_CH007_CURRENT_BLOB_20260718.json"
+      },
+      "p0_numeric_gate": {
+        "blob_sha": "4654a10236333d6073dbf7dbcc0f99629f5a18fe",
+        "result": "PASS",
+        "manifest_ref": "audits/P0_DIALOGUE_VISUAL_CH007_CURRENT_BLOB_20260718.json"
+      },
+      "p0_semantic_gate": {
+        "blob_sha": "4654a10236333d6073dbf7dbcc0f99629f5a18fe",
+        "result": "PASS",
+        "review_ref": "audits/P0_SEMANTIC_SURFACE_CH007_CURRENT_BLOB_20260718.json"
+      },
+      "surface_gate": {
+        "blob_sha": "4654a10236333d6073dbf7dbcc0f99629f5a18fe",
+        "result": "PASS",
+        "review_ref": "audits/P0_SEMANTIC_SURFACE_CH007_CURRENT_BLOB_20260718.json"
+      },
+      "strong_qa": {
+        "blob_sha": "4654a10236333d6073dbf7dbcc0f99629f5a18fe",
+        "result": "PASS",
+        "qa_ref": "audits/STRONG_QA_CH007_CURRENT_BLOB_20260718.json",
+        "evidence_complete": true
+      },
+      "creative_craft_gate": {
+        "blob_sha": "4654a10236333d6073dbf7dbcc0f99629f5a18fe",
+        "result": "PASS",
+        "review_ref": "audits/CREATIVE_CRAFT_REVIEW_CH007_CURRENT_BLOB_20260718.json",
+        "profile_id": "DEAD_COUNTY_REVIVAL_CREATIVE_CRAFT_V1",
+        "profile_blob_sha": "1dec2697dccc6988d18f12ac6e105c1fb58a5e81",
+        "evidence_complete": true
+      },
+      "local_window_required": false,
+      "blocking_codes": []
     }
   },
-  "next_chapter": "CH007"
+  "next_chapter": "CH008"
 }

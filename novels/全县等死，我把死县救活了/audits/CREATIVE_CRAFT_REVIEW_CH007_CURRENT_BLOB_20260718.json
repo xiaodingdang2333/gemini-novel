@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "gate": "CREATIVE_CRAFT_CHAPTER_REVIEW_V1",
+  "chapter": "CH007",
+  "formal_blob_sha": "4654a10236333d6073dbf7dbcc0f99629f5a18fe",
+  "profile_id": "DEAD_COUNTY_REVIVAL_CREATIVE_CRAFT_V1",
+  "profile_blob_sha": "1dec2697dccc6988d18f12ac6e105c1fb58a5e81",
+  "contract_ref": "章节合同/CH007_CONTRACT.json",
+  "review_sequence": [
+    {
+      "lens": "architecture",
+      "result": "PASS",
+      "evidence": {
+        "chapter_function": "SURVIVAL_CRISIS_ESCALATION",
+        "promise_delivery": "开仓、盘点、公开三组库存数字并触发粮价危机",
+        "causal_progress": "CH006异常仓场记录直接推动CH007实物盘点。"
+      }
+    },
+    {
+      "lens": "character_relationship",
+      "result": "PASS",
+      "evidence": {
+        "character_pressure": "复籍户要求县衙解释留籍后的生存保障",
+        "relationship_beat": {
+          "applicability": "REQUIRED",
+          "before": "复籍户刚因现籍文书获得有限信任",
+          "pressure_or_interaction": "县仓无粮公开后，石二柱与妇人直接质问陆沉",
+          "after": "陆沉承认无粮并以公开数字和借粮立契维持最低信用"
+        },
+        "agency_evidence": "陆沉主动公开亏空、封霉谷并启动多路购粮"
+      }
+    },
+    {
+      "lens": "prose_emotion",
+      "result": "PASS",
+      "evidence": {
+        "emotional_start": "开仓前仍期待账面粮食存在",
+        "emotional_turn": "霉味、空囤和三石七斗可食粮击穿期待",
+        "scene_texture": "锁、封泥、探粮杆、霉块、竹筛、木牌与人群共同承载危机"
+      }
+    },
+    {
+      "lens": "continuity",
+      "result": "PASS",
+      "evidence": {
+        "inherited_facts_checked": true,
+        "state_change": [
+          "县仓账面库存二百七十二石，现场可见实物不足七十石，初筛可食粮仅三石七斗。",
+          "第一廒表层好谷之下大面积霉结，第二廒主要为空囤，第三廒仅有十六袋来源不明且部分霉变的粮，第四廒账面三十石备用麦实物为零。",
+          "陆沉公开区分账面库存、实物库存和可食用库存，并把三组数字立于县衙门口。",
+          "首批复籍户开始公开质疑留在青石县是否能够获得基本生存保障。",
+          "陆沉封存霉谷，禁止混卖或充赈；三石七斗好谷仅用于病弱与无粮户。",
+          "城中粟价由每斗六十八文快速上涨至一百一十文，县衙开始向邻县询价并要求临水渡口放行购粮运输。",
+          "章末出现匿名粮价单，要求青石县准备能换粮的东西，但尚未揭示提出者身份与具体条件。"
+        ],
+        "open_debt": [
+          "寻找可立即运入青石县的外部粮源并控制抢粮风险。",
+          "查清县仓多年空囤、霉变、换绳和无记录粮袋对应的责任与粮食去向。",
+          "查明匿名粮价单来源及其要求交换的具体资产。",
+          "继续维持复籍户信任并处理其余三百一十九户冻结复籍。"
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "code": "SHORT_PARAGRAPH_RHYTHM_REVIEW",
+      "risk": "MEDIUM",
+      "short_paragraph_ratio": 0.7653,
+      "disposition": "RESOLVED_NOW"
+    }
+  ],
+  "degradation_report_ref": "audits/CREATIVE_CRAFT_DEGRADATION_CH007_CURRENT_BLOB_20260718.json",
+  "evidence_complete": true,
+  "result": "PASS"
+}
