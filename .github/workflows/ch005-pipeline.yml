@@ -1,41 +1,48 @@
 name: CH005 Pipeline
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
-    branches: [main]
+  issue_comment:
+    types: [created]
 
 permissions:
   contents: write
+  issues: read
   pull-requests: read
 
 jobs:
   run:
-    if: github.event.pull_request.head.ref == 'write/ch005-ready-20260718'
+    if: github.event.issue.pull_request && github.event.issue.number == 58 && startsWith(github.event.comment.body, '/ch005-pipeline ')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.event.pull_request.head.ref }}
+          repository: xiaodingdang2333/chatgpt-novel-production-system
+          ref: write/ch005-ready-20260718
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Read requested phase
+      - name: Resolve requested phase
         id: phase
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
         run: |
-          PHASE="$(tr -d '[:space:]' < .ch005-pipeline-trigger)"
-          echo "value=$PHASE" >> "$GITHUB_OUTPUT"
+          python - <<'PY'
+          import os
+          body = os.environ['COMMENT_BODY'].strip()
+          prefix = '/ch005-pipeline '
+          if not body.startswith(prefix):
+              raise SystemExit('Invalid pipeline command')
+          phase = body[len(prefix):].strip()
+          if not phase or any(ch.isspace() for ch in phase):
+              raise SystemExit('Invalid pipeline phase')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write(f'value={phase}\n')
+          PY
       - name: Run requested pipeline phase
-        if: steps.phase.outputs.value != '' && steps.phase.outputs.value != 'IDLE'
         run: python scripts/ch005_pipeline.py '${{ steps.phase.outputs.value }}'
-      - name: Reset trigger
-        if: steps.phase.outputs.value != '' && steps.phase.outputs.value != 'IDLE'
-        run: printf 'IDLE\n' > .ch005-pipeline-trigger
       - name: Commit pipeline outputs
-        if: steps.phase.outputs.value != '' && steps.phase.outputs.value != 'IDLE'
         run: |
           if git diff --quiet && git diff --cached --quiet; then
             echo "No changes produced."
@@ -45,4 +52,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "执行CH005流水线阶段 ${{ steps.phase.outputs.value }}"
-          git push origin HEAD:${{ github.event.pull_request.head.ref }}
+          git push origin HEAD:write/ch005-ready-20260718
