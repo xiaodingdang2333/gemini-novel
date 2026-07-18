@@ -19,4 +19,13 @@ s=s.replace("'candidate_receipt_ref':str(receipt.relative_to(P))","'candidate_re
 old="dump(cp,base)\nrun('scripts/novel_quality_runtime/validate_prewrite_contract_gate.py','--project-dir',str(P.relative_to(ROOT)),'--chapter-contract',str(cp.relative_to(P)),'--output-json',str(receipt.relative_to(ROOT)))\nif not load(receipt).get('write_authorized'): raise SystemExit('CH007 prose not authorized')"
 new="dump(cp,base)\nready_receipt=Path('/tmp/ch007-ready-authorization.json')\nrun('scripts/novel_quality_runtime/validate_prewrite_contract_gate.py','--project-dir',str(P.relative_to(ROOT)),'--chapter-contract',str(cp.relative_to(P)),'--output-json',str(ready_receipt))\nif not load(ready_receipt).get('write_authorized'): raise SystemExit('CH007 prose not authorized')"
 s=s.replace(old,new)
+s=s.replace('''第二廒更空。
+
+账上应有新谷一百石''','''第二廒更空。
+
+陆沉没有让仓丁只凭眼睛报数。他命人把空囤逐一编号，先量囤壁旧粮线，再核木斗容积，又让两名粮行秤手分别估算，结果写在不同纸上，最后当众比对。两人的数字相差不到两石，却都和仓簿相差九十石以上。陈九章随后查封条年份，发现其中三只粮囤两年前才换过封纸，封纸下却没有搬运、损耗或转廒签押。也就是说，至少在最近两年里，有人重新封过空囤，却仍把它们当作满仓报了上去。
+
+陆沉让石万山也摸了摸囤壁。旧粮留下的油痕只到小腿高，远不够装下一百石。这个差额不是一次雨灾就能冲没的，更不是今日才出现。
+
+账上应有新谷一百石''')
 p.write_text(s,encoding='utf-8')
