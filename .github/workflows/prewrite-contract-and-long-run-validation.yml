@@ -72,7 +72,7 @@ jobs:
           path: /tmp/CH005_PREWRITE_CONTRACT_GATE.json
           if-no-files-found: error
           retention-days: 30
-      - name: Commit prepared V15 non-workflow files to the current PR branch
+      - name: Commit prepared V15 files and remove temporary bridges
         run: |
           if [ ! -f scripts/novel_quality_runtime/validate_prewrite_contract_gate_original_tmp.py ]; then
             echo 'No prepared V15 workspace changes to commit.'
@@ -80,6 +80,12 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout origin/main -- \
+            'scripts/novel_quality_runtime/test_prewrite_contract_gate_long_run.py' \
+            'workflow/v2.2-LTS/PREWRITE_CONTRACT_AND_LONG_RUN_GATE.json'
+          git rm -f -- \
+            'scripts/novel_quality_runtime/sitecustomize.py' \
+            '.ch005-pipeline-trigger'
           git add -- \
             'workflow/v2.2-LTS/EFFECTIVE_RULESET.json' \
             'CURRENT.json' \
@@ -88,10 +94,11 @@ jobs:
             'novels/全县等死，我把死县救活了/工程元数据/QUALITY_GATE_REGISTRY.json' \
             'novels/全县等死，我把死县救活了/工程元数据/EFFECTIVE_RULESET_LOAD_RECEIPT.json' \
             'novels/全县等死，我把死县救活了/章节合同/CH005_CONTRACT.json' \
-            '.ch005-pipeline-trigger'
+            'scripts/novel_quality_runtime/test_prewrite_contract_gate_long_run.py' \
+            'workflow/v2.2-LTS/PREWRITE_CONTRACT_AND_LONG_RUN_GATE.json'
           if git diff --cached --quiet; then
             echo 'Prepared files are unchanged.'
             exit 0
           fi
-          git commit -m '应用V15动态路由与CH005候选绑定'
+          git commit -m '应用V15动态路由并清理临时桥接'
           git push origin HEAD:${{ github.head_ref }}
