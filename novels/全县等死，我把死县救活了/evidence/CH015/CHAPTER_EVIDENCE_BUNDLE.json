@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH015-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH015",
+  "formal_path": "正文/CH015_灶墙里的赈粮收条.md",
+  "formal_utf8_sha256": "0b44488d258ff0a6c961b3aa2c44d9260b57520d0bf0e3840dfdca2296fd51b7",
+  "formal_git_blob_sha": "efdf92c0edbd75b12d0d65dc31d4a6a94c3d01d4",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH015_CONTRACT.json",
+  "contract_content_sha256": "d76208ca60b12cd316a945ce7871bdab9ca3a0ba39243ed70d12295e6664e03b",
+  "authorization_ref": "章节授权/CH015_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3343,
+      "paragraph_count": 173,
+      "short_paragraph_le40_ratio": 0.9249,
+      "dialogue_led_paragraph_ratio": 0.2601,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3300,
+      "max": 3800,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "柳婶在旧灶墙发现四十三张赈粮收条和半本烟熏灶账。",
+      "收条证明粮食真实发放、重复役扣与数量缺口同时存在。",
+      "县衙确认同日部分粮食被运往临水渡口接济。",
+      "F014正式成立：赈粮核销与已迁已亡户记录发生直接冲突。"
+    ],
+    "open_debts": [
+      "陆沉以县衙信用担保短期粮契，沈知微承担第一笔供粮风险。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH035_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "0b44488d258ff0a6c961b3aa2c44d9260b57520d0bf0e3840dfdca2296fd51b7",
+    "audit_scope": "CH001_CH035_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH015.json",
+    "next_hard_inheritance": [
+      "陆沉以县衙信用担保短期粮契，沈知微承担第一笔供粮风险。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH035_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

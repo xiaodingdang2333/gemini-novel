@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH008-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH008",
+  "formal_path": "正文/CH008_粮不是白来的.md",
+  "formal_utf8_sha256": "5400faef12d7d9f41ca2a7ee593e9fff04e35d6be734478e3807c2cb14ce3d5c",
+  "formal_git_blob_sha": "fc4439bcddea1a308ccc1fd7b922c58ab71621ca",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH008_CONTRACT.json",
+  "contract_content_sha256": "658fa889cd9f261c770ab76671c2ec1898cf8a17b1ea9fdf5cde4f62a1416ee3",
+  "authorization_ref": "章节授权/CH008_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3080,
+      "paragraph_count": 129,
+      "short_paragraph_le40_ratio": 0.8527,
+      "dialogue_led_paragraph_ratio": 0.4574,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "沈知微正式代表沈家粮行进入青石县粮荒线。",
+      "沈家提出六十石粮源，但要求炭税优先偿付与北岭土地抵押。",
+      "陆沉拒绝永久土地抵押，改谈有期限、可退出、公开偿付的粮契。",
+      "首批二十石粮仍受临水县渡口和山路阻碍。"
+    ],
+    "open_debts": [
+      "陆沉拒绝土地换粮，公开县库仅余铜钱，引发城内恐慌。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH035_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "5400faef12d7d9f41ca2a7ee593e9fff04e35d6be734478e3807c2cb14ce3d5c",
+    "audit_scope": "CH001_CH035_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH008.json",
+    "next_hard_inheritance": [
+      "陆沉拒绝土地换粮，公开县库仅余铜钱，引发城内恐慌。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH035_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH012-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH012",
+  "formal_path": "正文/CH012_三十七天苦役，今日核销.md",
+  "formal_utf8_sha256": "82a2c32014935b705d3ea46cd79a26257168954e2e3ad0dd3a89ee3aefa75ddb",
+  "formal_git_blob_sha": "b37e682b02e9433e6f299c3488859dcfcd9eed4d",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH012_CONTRACT.json",
+  "contract_content_sha256": "128acfeb830eee5ba9d73141bf0e60e09ff3b8eab8832cfe21861d9cece32dbb",
+  "authorization_ref": "章节授权/CH012_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3001,
+      "paragraph_count": 139,
+      "short_paragraph_le40_ratio": 0.8705,
+      "dialogue_led_paragraph_ratio": 0.2878,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "首批七十八人重复征役得到逐项核验。",
+      "石三成三十七日超额苦役正式核销。",
+      "县衙区分法定役、有偿项目工与本地受益工程。",
+      "错征未成年和死亡户主名字被当场更正。"
+    ],
+    "open_debts": [
+      "沈知微查出县城粮价被三家商号联手推高，提出有限合作。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH035_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "82a2c32014935b705d3ea46cd79a26257168954e2e3ad0dd3a89ee3aefa75ddb",
+    "audit_scope": "CH001_CH035_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH012.json",
+    "next_hard_inheritance": [
+      "沈知微查出县城粮价被三家商号联手推高，提出有限合作。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH035_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

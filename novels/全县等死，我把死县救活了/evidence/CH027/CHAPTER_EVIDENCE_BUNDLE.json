@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH027-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH027",
+  "formal_path": "正文/CH027_先把税粮补齐.md",
+  "formal_utf8_sha256": "1107fb2b0e37379b79ff485d3e63e0977789491ad8339c9dfc036b9632eae25b",
+  "formal_git_blob_sha": "6593dda3d53db68b42b68ccaa7169afdb5c3457b",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH027_CONTRACT.json",
+  "contract_content_sha256": "0317ccb3d6737c0d4f3d5242946cb6879674804594b813f7b8f2340c738590a3",
+  "authorization_ref": "章节授权/CH027_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3000,
+      "paragraph_count": 168,
+      "short_paragraph_le40_ratio": 0.9345,
+      "dialogue_led_paragraph_ratio": 0.1786,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "郡府要求先补税粮再承认争议人口。",
+      "青石拒绝未来商税买断和纸面炭折税，只认真实成交与到期税。",
+      "重复跨县征收获得临时缓征，灾损逐户实核。",
+      "本期税粮仍不合格，但恢复能力进入复核附页。"
+    ],
+    "open_debts": [
+      "沈知微公开与家族分账，保住一批粮食，却失去沈家继承资格。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH035_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "1107fb2b0e37379b79ff485d3e63e0977789491ad8339c9dfc036b9632eae25b",
+    "audit_scope": "CH001_CH035_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH027.json",
+    "next_hard_inheritance": [
+      "沈知微公开与家族分账，保住一批粮食，却失去沈家继承资格。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH035_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

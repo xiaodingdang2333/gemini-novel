@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH021-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH021",
+  "formal_path": "正文/CH021_郡府说，可以添几个虚户.md",
+  "formal_utf8_sha256": "2c82c740620d4251689567232a4e9c58480129f015580d62b59335630bb98705",
+  "formal_git_blob_sha": "27dfcaabb31857b3c1f5d7577ea0b86d6b5a7d44",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH021_CONTRACT.json",
+  "contract_content_sha256": "d96f88725d508b20237941f887abbe190ac8eac37ef608ce88de071a95c607a2",
+  "authorization_ref": "章节授权/CH021_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3001,
+      "paragraph_count": 166,
+      "short_paragraph_le40_ratio": 0.9337,
+      "dialogue_led_paragraph_ratio": 0.2229,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "郡府正式催报之外夹带无印暗示，建议保留难核旧户。",
+      "陆沉拒绝死人留册并建立新增、删除、拆并户口径。",
+      "周何氏等真实住民从旧格式下被重新登记。",
+      "青石人口数字更真实但更接近底线。"
+    ],
+    "open_debts": [
+      "临水县提交三处山民已属其管辖的诉状，并彻底封死渡口。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH035_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "2c82c740620d4251689567232a4e9c58480129f015580d62b59335630bb98705",
+    "audit_scope": "CH001_CH035_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH021.json",
+    "next_hard_inheritance": [
+      "临水县提交三处山民已属其管辖的诉状，并彻底封死渡口。",
+      "继续维护粮食、水利、户籍与旧案证据的现实成本。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH035_20260718.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}
