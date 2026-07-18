@@ -1,0 +1,295 @@
+{
+  "gate": "ATOMIC_CHAPTER_PROMOTION_STATE_V2",
+  "project": "全县等死，我把死县救活了",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH005",
+  "formal_path": "正文/CH005_坟里的人不会迁籍.md",
+  "formal_git_blob_sha": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f",
+  "formal_utf8_sha256": "7e43ffd19179fd443d9a9dc218ad86b2cef0fb3314eb9f5bea53b0a14848548b",
+  "transaction_ref": "提交事务/COMMIT_CH005_R1.json",
+  "result": "PASS",
+  "checks": [
+    {
+      "code": "FORMAL_FILE_UNIQUE",
+      "result": "PASS",
+      "evidence": [
+        "正文/CH005_坟里的人不会迁籍.md"
+      ]
+    },
+    {
+      "code": "COMMIT_TRANSACTION_EXISTS",
+      "result": "PASS",
+      "evidence": [
+        "提交事务/COMMIT_CH005_R1.json"
+      ]
+    },
+    {
+      "code": "COMMIT_TRANSACTION_STATUS",
+      "result": "PASS",
+      "evidence": "COMMITTED"
+    },
+    {
+      "code": "COMMIT_TRANSACTION_CHAPTER",
+      "result": "PASS",
+      "evidence": "CH005"
+    },
+    {
+      "code": "COMMIT_TRANSACTION_FORMAL_PATH",
+      "result": "PASS",
+      "evidence": {
+        "transaction": "正文/CH005_坟里的人不会迁籍.md",
+        "actual": "正文/CH005_坟里的人不会迁籍.md"
+      }
+    },
+    {
+      "code": "COMMIT_TRANSACTION_BLOB",
+      "result": "PASS",
+      "evidence": {
+        "transaction_blob": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f",
+        "actual_blob": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f",
+        "transaction_sha256": "7e43ffd19179fd443d9a9dc218ad86b2cef0fb3314eb9f5bea53b0a14848548b",
+        "actual_sha256": "7e43ffd19179fd443d9a9dc218ad86b2cef0fb3314eb9f5bea53b0a14848548b"
+      }
+    },
+    {
+      "code": "CONTRACT_COMMITTED",
+      "result": "PASS",
+      "evidence": {
+        "chapter_id": "CH005",
+        "status": "COMMITTED"
+      }
+    },
+    {
+      "code": "CONTRACT_PLAN_ALIGNED",
+      "result": "PASS",
+      "evidence": "PASS"
+    },
+    {
+      "code": "SHARDED_LEDGER_COMMITTED",
+      "result": "PASS",
+      "evidence": {
+        "chapter": "CH005",
+        "status": "COMMITTED"
+      }
+    },
+    {
+      "code": "LEDGER_BLOB_MATCH",
+      "result": "PASS",
+      "evidence": {
+        "ledger_blob": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f",
+        "actual": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f"
+      }
+    },
+    {
+      "code": "POST_STATE_SNAPSHOT_EXISTS",
+      "result": "PASS",
+      "evidence": [
+        "状态快照/CH005_POST_STATE_20260718.md"
+      ]
+    },
+    {
+      "code": "POST_STATE_SNAPSHOT_BLOB_MATCH",
+      "result": "PASS",
+      "evidence": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f"
+    },
+    {
+      "code": "POST_STATE_SNAPSHOT_RANGE_MATCH",
+      "result": "PASS",
+      "evidence": "CH005"
+    },
+    {
+      "code": "CONTROL_FORMAL_RANGE_SYNC",
+      "result": "PASS",
+      "evidence": "CH005"
+    },
+    {
+      "code": "HOT_STATE_SYNC",
+      "result": "PASS",
+      "evidence": "CH005"
+    },
+    {
+      "code": "PROJECT_FORMAL_UNTIL_SYNC",
+      "result": "PASS",
+      "evidence": 5
+    },
+    {
+      "code": "QUALITY_REGISTRY_ENTRY_CURRENT",
+      "result": "PASS",
+      "evidence": {
+        "current_blob_sha": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f",
+        "formal_path": "正文/CH005_坟里的人不会迁籍.md",
+        "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V15",
+        "effective_ruleset_manifest_ref": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+        "effective_ruleset_manifest_sha": "0ab0902277b5608e89dbee09818b485479f902fb",
+        "length_gate": {
+          "blob_sha": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f",
+          "result": "PASS",
+          "manifest_ref": "audits/P0_DIALOGUE_VISUAL_CH005_CURRENT_BLOB_20260718.json"
+        },
+        "p0_numeric_gate": {
+          "blob_sha": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f",
+          "result": "PASS",
+          "manifest_ref": "audits/P0_DIALOGUE_VISUAL_CH005_CURRENT_BLOB_20260718.json"
+        },
+        "p0_semantic_gate": {
+          "blob_sha": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f",
+          "result": "PASS",
+          "review_ref": "audits/P0_SEMANTIC_SURFACE_CH005_CURRENT_BLOB_20260718.json"
+        },
+        "surface_gate": {
+          "blob_sha": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f",
+          "result": "PASS",
+          "review_ref": "audits/P0_SEMANTIC_SURFACE_CH005_CURRENT_BLOB_20260718.json"
+        },
+        "strong_qa": {
+          "blob_sha": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f",
+          "result": "PASS",
+          "qa_ref": "audits/STRONG_QA_CH005_CURRENT_BLOB_20260718.json",
+          "evidence_complete": true
+        },
+        "creative_craft_gate": {
+          "blob_sha": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f",
+          "result": "PASS",
+          "review_ref": "audits/CREATIVE_CRAFT_REVIEW_CH005_CURRENT_BLOB_20260718.json",
+          "profile_id": "DEAD_COUNTY_REVIVAL_CREATIVE_CRAFT_V1",
+          "profile_blob_sha": "1dec2697dccc6988d18f12ac6e105c1fb58a5e81",
+          "evidence_complete": true
+        },
+        "local_window_required": false,
+        "blocking_codes": []
+      }
+    },
+    {
+      "code": "QUALITY_REGISTRY_FORMAL_UNTIL",
+      "result": "PASS",
+      "evidence": 5
+    },
+    {
+      "code": "SOURCE_REGISTRY_CURRENT_BLOB",
+      "result": "PASS",
+      "evidence": [
+        {
+          "from_chapter": 1,
+          "to_chapter": 4,
+          "chapter_blob_set": [
+            {
+              "chapter": "CH001",
+              "blob_sha": "1f70b9ae90520edf9e64a90b8e755ca4e97a5801"
+            },
+            {
+              "chapter": "CH002",
+              "blob_sha": "c6c8d5c6760cf88fffa49fe35284d466c388ef1d"
+            },
+            {
+              "chapter": "CH003",
+              "blob_sha": "f1640641287d182f05b52562f5aa5d230277417d"
+            },
+            {
+              "chapter": "CH004",
+              "blob_sha": "a407eac69d0922ace81d747508f91e0367deef8b"
+            }
+          ],
+          "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH004_CURRENT_BLOB_20260717.json",
+          "result": "PASS"
+        },
+        {
+          "from_chapter": 1,
+          "to_chapter": 5,
+          "chapter_blob_set": [
+            {
+              "chapter": "CH001",
+              "blob_sha": "1f70b9ae90520edf9e64a90b8e755ca4e97a5801"
+            },
+            {
+              "chapter": "CH002",
+              "blob_sha": "c6c8d5c6760cf88fffa49fe35284d466c388ef1d"
+            },
+            {
+              "chapter": "CH003",
+              "blob_sha": "f1640641287d182f05b52562f5aa5d230277417d"
+            },
+            {
+              "chapter": "CH004",
+              "blob_sha": "a407eac69d0922ace81d747508f91e0367deef8b"
+            },
+            {
+              "chapter": "CH005",
+              "blob_sha": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f"
+            }
+          ],
+          "review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH005_CURRENT_BLOB_20260718.json",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "code": "CRAFT_GATE_CURRENT_BLOB",
+      "result": "PASS",
+      "evidence": {
+        "blob_sha": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f",
+        "result": "PASS",
+        "review_ref": "audits/CREATIVE_CRAFT_REVIEW_CH005_CURRENT_BLOB_20260718.json",
+        "profile_id": "DEAD_COUNTY_REVIVAL_CREATIVE_CRAFT_V1",
+        "profile_blob_sha": "1dec2697dccc6988d18f12ac6e105c1fb58a5e81",
+        "evidence_complete": true
+      }
+    },
+    {
+      "code": "TRANSACTION_STATE_TARGETS_COMPLETE",
+      "result": "PASS",
+      "evidence": {
+        "missing": [],
+        "applied": [
+          "00_PROJECT.json",
+          "00_作品总控.md",
+          "04_伏笔与谜题库.md",
+          "06_人物认知权限.md",
+          "L4_热状态/HOT_CH001_CH010.md",
+          "工程元数据/CREATIVE_CRAFT_AUDIT_REGISTRY.json",
+          "工程元数据/LONG_RUN_CHECKPOINT_REGISTRY.json",
+          "工程元数据/QUALITY_GATE_REGISTRY.json",
+          "工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json",
+          "状态快照/CH005_POST_STATE_20260718.md",
+          "章节事实账本/CH005.json",
+          "章节合同/CH005_CONTRACT.json"
+        ]
+      }
+    },
+    {
+      "code": "CURRENT_PROJECT_RANGE_SYNC",
+      "result": "PASS",
+      "evidence": 5
+    },
+    {
+      "code": "PROJECT_REGISTRY_RANGE_SYNC",
+      "result": "PASS",
+      "evidence": {
+        "project_id": "dead-county-revival-001",
+        "title": "全县等死，我把死县救活了",
+        "project_path": "novels/全县等死，我把死县救活了",
+        "workflow_router_ref": "novels/全县等死，我把死县救活了/00_作品总控.md",
+        "status": "READY_CH001_CH005_CH006_PREWRITE_GATE_REQUIRED",
+        "active_branch_or_ref": "main",
+        "canonical_formal_until": 5,
+        "formal_until": 5,
+        "next_action": "RUN_CH006_PREWRITE_GATE_THEN_DRAFT_IF_AUTHORIZED",
+        "expected_author_name": "桃枝醒醒",
+        "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260715_V2",
+        "project_layout_ref": "novels/全县等死，我把死县救活了/工程元数据/PROJECT_LAYOUT.json",
+        "layout_status": "NORMALIZED",
+        "publication_profile_ref": "novels/全县等死，我把死县救活了/工程元数据/PUBLICATION_PROFILE.json",
+        "master_plan_lock_ref": "novels/全县等死，我把死县救活了/工程元数据/MASTER_PLAN_LOCK.json",
+        "master_plan_gate_status": "HUMAN_CONFIRMED_LOCKED",
+        "formal_quality_state": "READY",
+        "latest_ready_ref": "novels/全县等死，我把死县救活了/audits/HOLISTIC_READY_CH001_CH005_CANONICAL_20260718.json",
+        "latest_commit_id": "COMMIT_CH005_R1",
+        "quality_gate_registry_ref": "novels/全县等死，我把死县救活了/工程元数据/QUALITY_GATE_REGISTRY.json",
+        "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V15",
+        "effective_ruleset_manifest_sha": "0ab0902277b5608e89dbee09818b485479f902fb",
+        "candidate_contract_ref": "novels/全县等死，我把死县救活了/章节合同/CH006_CONTRACT.json",
+        "prewrite_validation_receipt_ref": null
+      }
+    }
+  ],
+  "blocking_codes": []
+}
