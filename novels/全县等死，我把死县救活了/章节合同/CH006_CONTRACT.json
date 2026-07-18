@@ -3,7 +3,7 @@
   "project_id": "dead-county-revival-001",
   "chapter_id": "CH006",
   "title": "一笔不该有的文书费",
-  "status": "CANDIDATE_PENDING_MACHINE_VALIDATION",
+  "status": "READY_TO_WRITE",
   "pov": "第三人称限知，陆沉视角",
   "chapter_jobs": [
     "承接正契空槽、交接簿割页和经手人名单，逐项追查正契离开县衙的文书路径",
@@ -54,7 +54,7 @@
     "max": 3500,
     "measurement": "body_non_whitespace_chinese_chars"
   },
-  "plan_alignment_status": "PASS_CANDIDATE_REQUIRES_RUNTIME",
+  "plan_alignment_status": "PASS",
   "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V15",
   "effective_ruleset_manifest_sha": "0ab0902277b5608e89dbee09818b485479f902fb",
   "prewrite_gate_ref": "workflow/v2.2-LTS/PREWRITE_CONTRACT_AND_LONG_RUN_GATE.json",
@@ -176,5 +176,18 @@
       "ref": "novels/全县等死，我把死县救活了/工程元数据/LONG_RUN_CHECKPOINT_REGISTRY.json",
       "git_blob_sha": "b4a2820ff74741a558c16e7855f597f82f178a63"
     }
+  },
+  "validation_receipt_ref": "novels/全县等死，我把死县救活了/audits/PREWRITE_CH006_MACHINE_VALIDATION_20260718.json",
+  "validated_candidate_contract_blob_sha": "78c42c2d13ace35e99b1558a17f2e1edb1f15ec8",
+  "validated_content_fingerprint": "5f0315455945740696edf16b760cde932e4d43d4caa67640a5c4e6e83aa5b9b7",
+  "validation_workflow_run_id": 29631373531,
+  "validation_head_sha": "99e3083eae0073c2ad2a6f89844e01b9c4ac9517",
+  "machine_validation": {
+    "gate": "PREWRITE_CONTRACT_AND_LONG_RUN_CONTINUITY_V1",
+    "result": "PASS",
+    "candidate_write_authorized": false,
+    "source_provider": "GitHub Actions",
+    "artifact_id": 8425569714,
+    "artifact_digest": "sha256:8dc5ed4198aeaf7bd79911658a2a9b2a85c1b467589c628d672e351acb5579b7"
   }
 }
