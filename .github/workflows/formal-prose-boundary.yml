@@ -1,0 +1,102 @@
+name: Formal Prose Boundary
+
+on:
+  pull_request:
+    paths:
+      - 'CURRENT.json'
+      - 'novels/**/正文/**'
+      - 'novels/**/章节合同/**'
+      - 'novels/**/章节事实账本/**'
+      - 'novels/**/提交事务/**'
+      - '.github/workflows/formal-prose-boundary.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'CURRENT.json'
+      - 'novels/**/正文/**'
+      - 'novels/**/章节合同/**'
+      - 'novels/**/章节事实账本/**'
+      - 'novels/**/提交事务/**'
+      - '.github/workflows/formal-prose-boundary.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Enforce exact formal prose boundary
+        run: |
+          python - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          root = Path('.')
+          current = json.loads((root / 'CURRENT.json').read_text(encoding='utf-8-sig'))
+          task = current['current_task']
+          project = root / task['project_path']
+          formal_until = int(task['formal_until'])
+
+          prose_dir = project / '正文'
+          pattern = re.compile(r'^CH(\d{3})_.*\.md$')
+          actual = {}
+          for path in prose_dir.glob('CH*.md'):
+              match = pattern.match(path.name)
+              if not match:
+                  raise SystemExit(f'ILLEGAL_FORMAL_FILENAME:{path.as_posix()}')
+              number = int(match.group(1))
+              if number in actual:
+                  raise SystemExit(f'DUPLICATE_FORMAL_CHAPTER:CH{number:03d}')
+              actual[number] = path
+
+          expected = set(range(1, formal_until + 1))
+          found = set(actual)
+          if found != expected:
+              missing = sorted(expected - found)
+              extra = sorted(found - expected)
+              raise SystemExit(f'FORMAL_DIRECTORY_EXACT_RANGE_FAIL missing={missing} extra={extra} formal_until={formal_until}')
+
+          for number in range(1, formal_until + 1):
+              chapter = f'CH{number:03d}'
+              contract_path = project / '章节合同' / f'{chapter}_CONTRACT.json'
+              ledger_path = project / '章节事实账本' / f'{chapter}.json'
+              transaction_path = project / '提交事务' / f'COMMIT_{chapter}_R1.json'
+
+              if not contract_path.is_file():
+                  raise SystemExit(f'MISSING_COMMITTED_CONTRACT:{chapter}')
+              if not ledger_path.is_file():
+                  raise SystemExit(f'MISSING_COMMITTED_LEDGER:{chapter}')
+              if not transaction_path.is_file():
+                  candidates = sorted((project / '提交事务').glob(f'COMMIT_{chapter}_R*.json'))
+                  if len(candidates) != 1:
+                      raise SystemExit(f'MISSING_OR_AMBIGUOUS_COMMIT_TRANSACTION:{chapter}')
+                  transaction_path = candidates[0]
+
+              contract = json.loads(contract_path.read_text(encoding='utf-8-sig'))
+              ledger = json.loads(ledger_path.read_text(encoding='utf-8-sig'))
+              transaction = json.loads(transaction_path.read_text(encoding='utf-8-sig'))
+
+              if contract.get('status') != 'COMMITTED':
+                  raise SystemExit(f'UNCOMMITTED_CONTRACT_IN_FORMAL_DIR:{chapter}:{contract.get("status")}')
+              if ledger.get('status') != 'COMMITTED':
+                  raise SystemExit(f'UNCOMMITTED_LEDGER_IN_FORMAL_DIR:{chapter}:{ledger.get("status")}')
+              if transaction.get('status') != 'COMMITTED':
+                  raise SystemExit(f'UNCOMMITTED_TRANSACTION_IN_FORMAL_DIR:{chapter}:{transaction.get("status")}')
+              if transaction.get('chapter') != chapter:
+                  raise SystemExit(f'TRANSACTION_CHAPTER_MISMATCH:{chapter}')
+              if transaction.get('formal_path') != str(actual[number].relative_to(project)).replace('\\', '/'):
+                  raise SystemExit(f'TRANSACTION_FORMAL_PATH_MISMATCH:{chapter}')
+
+          print(json.dumps({
+              'result': 'PASS',
+              'project': task['project_path'],
+              'formal_until': formal_until,
+              'formal_chapters': [f'CH{n:03d}' for n in sorted(found)],
+          }, ensure_ascii=False, indent=2))
+          PY
