@@ -28,4 +28,5 @@ s=s.replace('''第二廒更空。
 陆沉让石万山也摸了摸囤壁。旧粮留下的油痕只到小腿高，远不够装下一百石。这个差额不是一次雨灾就能冲没的，更不是今日才出现。
 
 账上应有新谷一百石''')
+s=s.replace("'工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json']","'工程元数据/SOURCE_CONTAMINATION_AUDIT_REGISTRY.json','工程元数据/CREATIVE_CRAFT_AUDIT_REGISTRY.json']")
 p.write_text(s,encoding='utf-8')
