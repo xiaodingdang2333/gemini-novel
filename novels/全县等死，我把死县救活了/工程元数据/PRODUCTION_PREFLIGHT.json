@@ -3,16 +3,9 @@
   "project": "全县等死，我把死县救活了",
   "project_id": "dead-county-revival-001",
   "project_dir": "novels/全县等死，我把死县救活了",
-  "generated_at": "2026-07-17T16:27:15+00:00",
-  "revalidation_mode": "PROJECT_POLICY_EVIDENCE_REBIND_NO_PROSE_CHANGE",
-  "revalidation_reason": "作品总控接入仅本书生效的公平悬疑规则并修正最新原子事务指针；CH001—CH004正文、合同、审计和锁定卷层未修改。",
-  "revalidation_basis": {
-    "pull_request": 55,
-    "current_workflow_integrity": "SUCCESS",
-    "novel_project_layout_validation": "SUCCESS"
-  },
+  "generated_at": "2026-07-18T03:41:30.617573+00:00",
   "input_router_ref": "novels/全县等死，我把死县救活了/00_作品总控.md",
-  "input_router_blob_sha": "213321cef56584a92bf9917d040ee5de911c6ed6",
+  "input_router_blob_sha": "a1a821256a23fbd203fe1271a0d1f38f7ebad6f2",
   "checks": [
     {
       "code": "EFFECTIVE_RULESET_LOAD_RECEIPT_PASS",
@@ -20,8 +13,8 @@
       "result": "PASS",
       "evidence": {
         "ref": "novels/全县等死，我把死县救活了/工程元数据/EFFECTIVE_RULESET_LOAD_RECEIPT.json",
-        "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260717_V13",
-        "manifest_blob_sha": "24d26a39499e591069d0b6cd9e89b6bfdd54b9ee"
+        "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V15",
+        "manifest_blob_sha": "0ab0902277b5608e89dbee09818b485479f902fb"
       }
     },
     {
@@ -102,7 +95,7 @@
       "result": "PASS",
       "evidence": {
         "ref": "novels/全县等死，我把死县救活了/工程元数据/QUALITY_GATE_REGISTRY.json",
-        "chapter_count": 4
+        "chapter_count": 5
       }
     },
     {
@@ -118,17 +111,6 @@
       "evidence": {
         "ref": "novels/全县等死，我把死县救活了/07_章节功能与合同协议.md",
         "missing": []
-      }
-    },
-    {
-      "code": "PROJECT_FAIR_PLAY_MYSTERY_POLICY_PRESENT",
-      "scope": "PRODUCTION",
-      "result": "PASS",
-      "evidence": {
-        "truth_authority_ref": "novels/全县等死，我把死县救活了/04_伏笔与谜题库.md",
-        "character_knowledge_ref": "novels/全县等死，我把死县救活了/06_人物认知权限.md",
-        "contract_protocol_ref": "novels/全县等死，我把死县救活了/07_章节功能与合同协议.md",
-        "scope": "PROJECT_ONLY_FROM_CH005"
       }
     },
     {
@@ -186,7 +168,8 @@
       "evidence": {
         "ref": "novels/全县等死，我把死县救活了/工程元数据/MASTER_PLAN_PREFLIGHT.json",
         "returncode": 0,
-        "blocking_codes": []
+        "stderr_tail": "",
+        "stdout_tail": "evidence\": {\n        \"expected\": \"0123f53c51cdefbd06021cc3b7a3f3e3bf06c14679ebb5beadbdfd349916808c\",\n        \"actual\": \"0123f53c51cdefbd06021cc3b7a3f3e3bf06c14679ebb5beadbdfd349916808c\"\n      }\n    },\n    {\n      \"code\": \"LOCKED_SHA_SET_EXACT\",\n      \"result\": \"PASS\",\n      \"evidence\": {\n        \"expected\": [\n          \"L1_卷层/VOL01_死县九十日.md\",\n          \"L1_卷层/VOL02_活人比数字重要.md\",\n          \"L1_卷层/VOL03_一条商路养活一座城.md\",\n          \"L1_卷层/VOL04_谁有资格决定一县生死.md\",\n          \"L1_卷层/VOL05_强县吞弱县.md\",\n          \"L1_卷层/VOL06_一郡十二县.md\",\n          \"L1_卷层/VOL07_天下撤县令.md\",\n          \"L1_卷层/VOL08_山河新册.md\",\n          \"全书总纲.md\"\n        ],\n        \"actual\": [\n          \"L1_卷层/VOL01_死县九十日.md\",\n          \"L1_卷层/VOL02_活人比数字重要.md\",\n          \"L1_卷层/VOL03_一条商路养活一座城.md\",\n          \"L1_卷层/VOL04_谁有资格决定一县生死.md\",\n          \"L1_卷层/VOL05_强县吞弱县.md\",\n          \"L1_卷层/VOL06_一郡十二县.md\",\n          \"L1_卷层/VOL07_天下撤县令.md\",\n          \"L1_卷层/VOL08_山河新册.md\",\n          \"全书总纲.md\"\n        ]\n      }\n    }\n  ],\n  \"blocking_codes\": []\n}\n"
       }
     },
     {
@@ -194,8 +177,11 @@
       "scope": "PRODUCTION",
       "result": "PASS",
       "evidence": {
-        "range": [1, 4],
-        "range_review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH004_CURRENT_BLOB_20260717.json",
+        "range": [
+          1,
+          5
+        ],
+        "range_review_ref": "audits/SOURCE_CONTAMINATION_RANGE_CH001_CH005_CURRENT_BLOB_20260718.json",
         "blocking_reasons": []
       }
     },
@@ -204,7 +190,10 @@
       "scope": "PRODUCTION",
       "result": "PASS",
       "evidence": {
-        "range": [1, 4],
+        "range": [
+          1,
+          5
+        ],
         "profile_ref": "工程元数据/CREATIVE_CRAFT_PROFILE.json",
         "blocking_reasons": []
       }

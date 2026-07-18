@@ -30,9 +30,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Resolve current project and formal range
+        id: route
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          current = json.loads(Path('CURRENT.json').read_text(encoding='utf-8-sig'))
+          task = current['current_task']
+          project_dir = str(task['project_path'])
+          formal_until = int(task['formal_until'])
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write(f'project_dir={project_dir}\n')
+              output.write(f'formal_until={formal_until}\n')
+          PY
       - name: Validate current workflow and active project
         run: |
           python scripts/novel_quality_runtime/validate_current_workflow_integrity.py \
-            --project-dir 'novels/全县等死，我把死县救活了' \
-            --formal-until 4 \
+            --project-dir '${{ steps.route.outputs.project_dir }}' \
+            --formal-until '${{ steps.route.outputs.formal_until }}' \
             --output-json /tmp/current-workflow-integrity.json

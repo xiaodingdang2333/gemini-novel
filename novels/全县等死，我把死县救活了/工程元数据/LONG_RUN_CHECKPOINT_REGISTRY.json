@@ -3,13 +3,24 @@
   "registry_id": "DEAD_COUNTY_LONG_RUN_CHECKPOINTS_V1",
   "project_id": "dead-county-revival-001",
   "authority_policy": "POINTER_REGISTRY_ONLY_NO_FACT_DUPLICATION",
-  "formal_until": 4,
-  "records": [],
+  "formal_until": 5,
+  "records": [
+    {
+      "through_chapter": 5,
+      "evidence": {
+        "light_checkpoint": {
+          "ref": "novels/全县等死，我把死县救活了/检查点/LONG_RUN_CH005_LIGHT_CHECKPOINT_20260718.json",
+          "git_blob_sha": "b90d37e4688633eac92101b39011bb88462fe366"
+        }
+      }
+    }
+  ],
   "next_due": {
-    "through_chapter": 5,
+    "through_chapter": 10,
     "required": [
-      "light_checkpoint"
+      "local_audit",
+      "state_snapshot"
     ]
   },
-  "notes_zh": "本文件只登记周期审计与恢复资产的精确引用，不复制正文、伏笔、人物认知或剧情事实。当前正式章节为CH004，尚未到第5章周期节点。"
+  "notes_zh": "CH005轻量检查点已完成；下一强制周期节点为CH010局部审计与状态快照。"
 }

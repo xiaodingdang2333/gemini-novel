@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.3",
+  "project_id": "dead-county-revival-001",
+  "chapter_id": "CH006",
+  "title": "一笔不该有的文书费",
+  "status": "CANDIDATE_PENDING_MACHINE_VALIDATION",
+  "pov": "第三人称限知，陆沉视角",
+  "chapter_jobs": [
+    "承接正契空槽、交接簿割页和经手人名单，逐项追查正契离开县衙的文书路径",
+    "锁定前任户房经手人及一笔异常文书费，强化R001但不把经手人写成最终主谋",
+    "提示单一书吏权限不足以调动临水县船只、郡府印和跨县役册，为后续重解释保留公平边界",
+    "为CH007开仓见霉谷建立县衙旧账和财政压力入口"
+  ],
+  "conflict": "十年前经手人名单横跨离县、死亡和仍在任人员，县衙缺钱缺人且旧账残缺；陆沉必须在不惊动潜在经手者、不把嫌疑当定罪的前提下锁定正契流转和异常收费。",
+  "required_facts": [
+    "旧水契、坟籍、祖坟、水渠、炭窑、灶屋和历年出炭抵工共同证明首批一百零七户持续在青石县生活并承担义务。",
+    "临水县同意在郡府裁定前暂维首批一百零七户现籍，不得强迫二次登记或重复征役，但只盖河泊所小印，人口归属尚未终局裁定。",
+    "其余三百一十九户仍暂停复籍，青石县为逐户核验证据付出停窑、停工和县令信用担保的成本。",
+    "县衙旧档目录仍登记黑石沟水坟永业正契，东字三十七号契柜存在尺寸吻合的空槽。",
+    "十年前契房交接簿对应页被户房界刀整齐割去，清点数由一百八十四卷变为一百八十三卷却没有遗失或外借说明。",
+    "陈九章能辨认旧式户房界刀并开始列出十年前所有能接触契柜的人，但现有证据不能坐实他或任何单一人物为主谋。",
+    "沈知微尚未正式登场。"
+  ],
+  "inherited_open_debts": [
+    "追查黑石沟正契从县衙失踪后的经手链、前任户房人员去向以及异常文书费。",
+    "确认临水县暂维现籍文书能否撑到郡府裁定，并继续处理其余三百一十九户冻结复籍问题。"
+  ],
+  "irreversible_change": "锁定至少一名前任户房经手人与一笔无法由正常契房支出解释的文书费，并确认该经手人的权限不足以独立完成全部跨县操作。",
+  "end_hook": "异常文书费的入账时间与县仓旧年开仓记录相邻，陆沉决定次日先开县仓核对实物。",
+  "forbidden": [
+    "坐实前任户房经手人为最终主谋",
+    "提前揭晓正契抵押或担保性质",
+    "提前揭晓赈粮完整去向",
+    "提前揭晓郡府完整责任链",
+    "新增未登记的唯一口供、万能密令或秘密组织",
+    "提前引入沈知微",
+    "让陆沉凭现代经验直接猜中完整真相",
+    "忽略其余三百一十九户冻结和渡船仍受控"
+  ],
+  "quality_gates": [
+    "前500字承接契房割页和经手人名单",
+    "异常文书费必须来自可核验旧账而非突然口供",
+    "至少一次展示经手人与决策权限的区别",
+    "章末自然生成CH007开仓行动",
+    "不越过人物认知权限",
+    "无未登记真相、无来源污染命中"
+  ],
+  "master_plan_lock_ref": "工程元数据/MASTER_PLAN_LOCK.json",
+  "volume_plan_ref": "L1_卷层/VOL01_死县九十日.md",
+  "planned_chapter_id": "CH006",
+  "planned_chapter_summary": "追查正契去向，锁定前任户房经手人和一笔异常文书费。",
+  "planned_target_length": {
+    "min": 3000,
+    "max": 3500,
+    "measurement": "body_non_whitespace_chinese_chars"
+  },
+  "plan_alignment_status": "PASS_CANDIDATE_REQUIRES_RUNTIME",
+  "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V15",
+  "effective_ruleset_manifest_sha": "0ab0902277b5608e89dbee09818b485479f902fb",
+  "prewrite_gate_ref": "workflow/v2.2-LTS/PREWRITE_CONTRACT_AND_LONG_RUN_GATE.json",
+  "prose_authenticity_priority": "让名单、旧账、印记和人员去向推动调查，避免审计报告式说明",
+  "scene_anchor": "县衙契房、户房旧账与离任人员名册",
+  "environment_or_background_function": "灰尘、割页、旧账墨色和空缺人名承担时间与权限压力",
+  "third_person_narrative_carrier": "陆沉限知视角",
+  "interiority_target": "只呈现影响追查顺序和嫌疑边界的短促判断",
+  "expression_behavior_detail_target": "以账页折痕、墨色、收据编号、停笔和人员去向表达信息",
+  "dialogue_scene_function": "核对权限、试探知情范围、追问费用来源和分派追查",
+  "dialogue_density_risk": "MEDIUM",
+  "transcript_mode_risk": "BLOCK",
+  "prose_reference_band_ref": "工程元数据/CREATIVE_CRAFT_PROFILE.json",
+  "serial_dialogue_absolute_prohibition": true,
+  "expected_dialogue_scene_function": "每段对话必须改变嫌疑范围、证据强度或下一步行动",
+  "dense_dialogue_exception": false,
+  "length_contract_ref": "CHAPTER_LENGTH_CONTRACT.md",
+  "target_body_chars_min": 3000,
+  "target_body_chars_max": 3500,
+  "hard_min_body_chars": 2600,
+  "short_chapter_exception": false,
+  "short_exception_reason": "",
+  "hook_type": "EVIDENCE_AND_ESCALATION",
+  "hook_type_zh": "新证据与调查升级",
+  "hook_source": "ANOMALOUS_DOCUMENT_FEE",
+  "hook_source_zh": "异常文书费",
+  "hook_target": "CH007_OPEN_COUNTY_GRANARY",
+  "hook_target_zh": "CH007开县仓核对霉谷",
+  "hook_causal_link": "The anomalous fee and adjacent granary record force a physical inventory check.",
+  "hook_causal_link_zh": "异常文书费与相邻县仓记录迫使陆沉开仓核对实物。",
+  "reader_promise": "用可核验账目追查正契经手链，同时保留分层责任而非速抓终极反派",
+  "emotional_start": "县衙内部嫌疑升高而证据仍不足",
+  "emotional_turn": "锁定真实经手人与费用后获得推进，却发现其权限不足以解释全链",
+  "relationship_beat": {
+    "applicability": "CORE_TEAM_TRUST",
+    "reason": "陆沉要求陈九章把旧同僚也纳入名单，团队信任进入可追责阶段"
+  },
+  "genre_delivery": "经营治理中的文书调查、现实权限成本和公平悬疑误导",
+  "scene_texture": "割页交接簿、旧费用账、离任名册、契房界刀和县仓旧记录",
+  "anti_repeat_delta": "不同于CH005的现场证据对验，本章以县衙内部账目与人员经手链调查推进",
+  "mystery_mode": "FAIR_PLAY_ACTIVE",
+  "mystery_refs": [
+    "M002",
+    "R001",
+    "F001",
+    "F002",
+    "F012",
+    "F013"
+  ],
+  "mystery_action": [
+    "REINFORCE",
+    "MISDIRECT"
+  ],
+  "reader_belief_before": "县衙内鬼可能盗走正契，陈九章或前任书吏最可疑。",
+  "reader_belief_after": "前任户房经手人与异常文书费是真线索，但单一书吏的权限无法解释跨县船只、郡府印和多套役册。",
+  "visible_clue": [
+    "十年前契房接触人员名单",
+    "前任户房经手记录",
+    "异常文书费入账",
+    "经手人的离任去向与权限范围"
+  ],
+  "hidden_clue_function": "强化R001的合理误导，同时提前展示执行人、经手人和决策层不是同一权限层级。",
+  "fairness_support_refs": [
+    "F001",
+    "F002",
+    "F006",
+    "F012",
+    "F013"
+  ],
+  "payoff_target_chapter": "CH019",
+  "mystery_boundary": "只锁定经手人与异常费用，不揭晓抵押、赈粮、郡府责任链或最终分层真相。",
+  "no_new_unregistered_truth": true,
+  "continuity_bindings": {
+    "current": {
+      "ref": "CURRENT.json",
+      "git_blob_sha": "b5c6ab3486916d09dce5bdbff38dc2bdb67ed5ac"
+    },
+    "project": {
+      "ref": "novels/全县等死，我把死县救活了/00_PROJECT.json",
+      "git_blob_sha": "04354d2db96f800e769826cfe345c832096d2866"
+    },
+    "router": {
+      "ref": "novels/全县等死，我把死县救活了/00_作品总控.md",
+      "git_blob_sha": "a1a821256a23fbd203fe1271a0d1f38f7ebad6f2"
+    },
+    "master_plan_lock": {
+      "ref": "novels/全县等死，我把死县救活了/工程元数据/MASTER_PLAN_LOCK.json",
+      "git_blob_sha": "be3e773e3245ba475cb78d019a997124a56455f6"
+    },
+    "volume_plan": {
+      "ref": "novels/全县等死，我把死县救活了/L1_卷层/VOL01_死县九十日.md",
+      "git_blob_sha": "5ec811462825ec33b5b90ea860da367c566272e0"
+    },
+    "latest_commit": {
+      "ref": "novels/全县等死，我把死县救活了/提交事务/COMMIT_CH005_R1.json",
+      "git_blob_sha": "5ec3ce0b49c0fa19e1f9437ff874ac4fa8641a2e"
+    },
+    "latest_ledger": {
+      "ref": "novels/全县等死，我把死县救活了/章节事实账本/CH005.json",
+      "git_blob_sha": "83b3a88546d795a1b944685bb33253d8bf92f8ef"
+    },
+    "latest_state_snapshot": {
+      "ref": "novels/全县等死，我把死县救活了/状态快照/CH005_POST_STATE_20260718.md",
+      "git_blob_sha": "84b5782f8e1613a4fd7bf7cece68aff6045df227"
+    },
+    "hot_state": {
+      "ref": "novels/全县等死，我把死县救活了/L4_热状态/HOT_CH001_CH010.md",
+      "git_blob_sha": "78eebdae042de2b0ba72b9cc76d3f2f8a3d5d991"
+    },
+    "foreshadow_registry": {
+      "ref": "novels/全县等死，我把死县救活了/04_伏笔与谜题库.md",
+      "git_blob_sha": "290ffda2fb2f9481ffeeac15bab3755334a14aaf"
+    },
+    "knowledge_authority": {
+      "ref": "novels/全县等死，我把死县救活了/06_人物认知权限.md",
+      "git_blob_sha": "383c4eba8c876882341a867f60f161bfe44cdeb4"
+    },
+    "long_run_checkpoint_registry": {
+      "ref": "novels/全县等死，我把死县救活了/工程元数据/LONG_RUN_CHECKPOINT_REGISTRY.json",
+      "git_blob_sha": "b4a2820ff74741a558c16e7855f597f82f178a63"
+    }
+  }
+}
