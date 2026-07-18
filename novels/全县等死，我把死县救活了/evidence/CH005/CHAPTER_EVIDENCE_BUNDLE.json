@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH005-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH005",
+  "formal_path": "正文/CH005_坟里的人不会迁籍.md",
+  "formal_utf8_sha256": "7e43ffd19179fd443d9a9dc218ad86b2cef0fb3314eb9f5bea53b0a14848548b",
+  "formal_git_blob_sha": "8b6b9d4c00ef6eb125b4efa977a1b64f960a665f",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH005_CONTRACT.json",
+  "contract_content_sha256": "0755dacbb1235a911dc24b77b0f00687f7b23f130d0c80c2dbd4a13be9eb6643",
+  "authorization_ref": "章节授权/CH005_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3331,
+      "paragraph_count": 115,
+      "short_paragraph_le40_ratio": 0.7652,
+      "dialogue_led_paragraph_ratio": 0.3826,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3300,
+      "max": 3800,
+      "hard_min": 3000
+    },
+    "legacy_ref": "audits/P0_DIALOGUE_VISUAL_CH005_CURRENT_BLOB_20260718.json"
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "旧水契、坟籍、祖坟、水渠、炭窑、灶屋和历年出炭抵工共同证明首批一百零七户持续在青石县生活并承担义务。",
+      "临水县同意在郡府裁定前暂维首批一百零七户现籍，不得强迫二次登记或重复征役，但只盖河泊所小印，人口归属尚未终局裁定。",
+      "其余三百一十九户仍暂停复籍，青石县为逐户核验证据付出停窑、停工和县令信用担保的成本。",
+      "县衙旧档目录仍登记黑石沟水坟永业正契，东字三十七号契柜存在尺寸吻合的空槽。",
+      "十年前契房交接簿对应页被户房界刀整齐割去，清点数由一百八十四卷变为一百八十三卷却没有遗失或外借说明。",
+      "陈九章能辨认旧式户房界刀并开始列出十年前所有能接触契柜的人，但现有证据不能坐实他或任何单一人物为主谋。"
+    ],
+    "open_debts": [
+      "追查黑石沟正契从县衙失踪后的经手链、前任户房人员去向以及异常文书费。",
+      "确认临水县暂维现籍文书能否撑到郡府裁定，并继续处理其余三百一十九户冻结复籍问题。"
+    ],
+    "legacy_ref": "audits/P0_SEMANTIC_SURFACE_CH005_CURRENT_BLOB_20260718.json",
+    "review_provenance": "legacy semantic review migrated; facts rebound to current prose SHA"
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "legacy_ref": "audits/CREATIVE_CRAFT_REVIEW_CH005_CURRENT_BLOB_20260718.json",
+    "normalized_metrics_source": "numeric.metrics"
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH007_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "7e43ffd19179fd443d9a9dc218ad86b2cef0fb3314eb9f5bea53b0a14848548b",
+    "audit_scope": "CH001_CH007_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH005.json",
+    "next_hard_inheritance": [
+      "追查黑石沟正契从县衙失踪后的经手链、前任户房人员去向以及异常文书费。",
+      "确认临水县暂维现籍文书能否撑到郡府裁定，并继续处理其余三百一十九户冻结复籍问题。"
+    ]
+  },
+  "legacy_strong_qa": {
+    "result": "PASS",
+    "legacy_ref": "audits/STRONG_QA_CH005_CURRENT_BLOB_20260718.json"
+  },
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH007_20260718.json"
+}

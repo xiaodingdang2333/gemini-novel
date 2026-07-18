@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH002-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH002",
+  "formal_path": "正文/CH002_消失的四百二十六户.md",
+  "formal_utf8_sha256": "d4d7993e2f07d561a5d6e9fc917db680511383c9e21781155388493ede1770bd",
+  "formal_git_blob_sha": "17b2893fb54c32a466b05af17ffb9f7357c7d470",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH002_CONTRACT.json",
+  "contract_content_sha256": "cc4d74e5b9d2892b6f4cc814eb52a44c47d82014e681e5dc43e5c7b0f8aae9e3",
+  "authorization_ref": "章节授权/CH002_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3046,
+      "paragraph_count": 131,
+      "short_paragraph_le40_ratio": 0.855,
+      "dialogue_led_paragraph_ratio": 0.3282,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    },
+    "legacy_ref": "audits/P0_DIALOGUE_VISUAL_CH002_CURRENT_BLOB_20260717.json"
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "四百二十六户集中于黑石沟、石门坳、北岭等地。",
+      "黑石沟居民仍在县境生产并向青石县供应木炭。",
+      "居民遭遇重复征役、旧税混算和权利缺失。",
+      "陆沉签发三日临时手令，石万山要求先解决断渠与重复征役。"
+    ],
+    "open_debts": [],
+    "legacy_ref": "audits/P0_SEMANTIC_SURFACE_CH002_CURRENT_BLOB_20260717.json",
+    "review_provenance": "legacy semantic review migrated; facts rebound to current prose SHA"
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "legacy_ref": "audits/CREATIVE_CRAFT_REVIEW_CH002_CURRENT_BLOB_20260717.json",
+    "normalized_metrics_source": "numeric.metrics"
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH007_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "d4d7993e2f07d561a5d6e9fc917db680511383c9e21781155388493ede1770bd",
+    "audit_scope": "CH001_CH007_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH002.json",
+    "next_hard_inheritance": [
+      "居民遭遇重复征役、旧税混算和权利缺失。",
+      "陆沉签发三日临时手令，石万山要求先解决断渠与重复征役。"
+    ]
+  },
+  "legacy_strong_qa": {
+    "result": "PASS",
+    "legacy_ref": "audits/STRONG_QA_CH002_CURRENT_BLOB_20260717.json"
+  },
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH007_20260718.json"
+}

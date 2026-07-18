@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH006-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH006",
+  "formal_path": "正文/CH006_一笔不该有的文书费.md",
+  "formal_utf8_sha256": "489d29c1cfc91c3126b06557d5b5c8cf76ecff17bdddfcbdef98a3ddd3169bce",
+  "formal_git_blob_sha": "b72810ec017f7449956a5a0bcc0c1b60c8ef3d10",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH006_CONTRACT.json",
+  "contract_content_sha256": "f665801dca3c4f5dc0d6cb05dea686b8bc8c2ab082e909d2f5f3a65fb7965e17",
+  "authorization_ref": "章节授权/CH006_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3067,
+      "paragraph_count": 105,
+      "short_paragraph_le40_ratio": 0.7524,
+      "dialogue_led_paragraph_ratio": 0.3619,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    },
+    "legacy_ref": "audits/P0_DIALOGUE_VISUAL_CH006_CURRENT_BLOB_20260718.json"
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "十年前能接触东字契柜的人员共十七人；陆沉按开柜、改簿和下令三种权限拆分名单。",
+      "前户房书吏孙有福曾代管契房，具备开柜和接触交接簿的经手机会，但无权调动临水县渡船、郡府印或跨县役册。",
+      "十年前六月二十七日，孙有福领取黑石沟契卷誊录、封套和递送文书费一两八钱，金额远超正常契房支出，且缺少递送去向和批准人。",
+      "孙有福另有一笔二两一钱的异常文书费；两笔领讫旁均压有旧仓场验记。",
+      "两笔异常文书费之后均紧邻县仓动作记录，但仓簿缺少具体去向、接收人或村户明细。",
+      "孙有福现居临水县南街且未逃亡；其早年购置临街小屋的资金无法由现有两笔账目完整解释。",
+      "陆沉决定先取得正当传查文书，并于次日开县仓核对实物。"
+    ],
+    "open_debts": [
+      "开县仓核对旧账所载陈粮与实存粮，确认是否只剩霉谷。",
+      "查明异常文书费、仓场验记、正契流转与孙有福购屋资金之间的真实关系。",
+      "继续保持首批一百零七户暂维现籍，同时处理其余三百一十九户冻结复籍和渡船受控问题。"
+    ],
+    "legacy_ref": "audits/P0_SEMANTIC_SURFACE_CH006_CURRENT_BLOB_20260718.json",
+    "review_provenance": "legacy semantic review migrated; facts rebound to current prose SHA"
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "legacy_ref": "audits/CREATIVE_CRAFT_REVIEW_CH006_CURRENT_BLOB_20260718.json",
+    "normalized_metrics_source": "numeric.metrics"
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH007_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "489d29c1cfc91c3126b06557d5b5c8cf76ecff17bdddfcbdef98a3ddd3169bce",
+    "audit_scope": "CH001_CH007_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH006.json",
+    "next_hard_inheritance": [
+      "开县仓核对旧账所载陈粮与实存粮，确认是否只剩霉谷。",
+      "查明异常文书费、仓场验记、正契流转与孙有福购屋资金之间的真实关系。",
+      "继续保持首批一百零七户暂维现籍，同时处理其余三百一十九户冻结复籍和渡船受控问题。"
+    ]
+  },
+  "legacy_strong_qa": {
+    "result": "PASS",
+    "legacy_ref": "audits/STRONG_QA_CH006_CURRENT_BLOB_20260718.json"
+  },
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH007_20260718.json"
+}

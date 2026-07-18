@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "pipeline_id": "V16_SINGLE_STATE_IMMUTABLE_CONTRACT_SINGLE_BUNDLE",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "steps": [
+    "LOAD_PROJECT_STATE",
+    "CREATE_IMMUTABLE_CONTRACT",
+    "ISSUE_SEPARATE_MACHINE_AUTHORIZATION",
+    "DRAFT_PROSE",
+    "BUILD_SINGLE_EVIDENCE_BUNDLE_AND_FACT_DELTA",
+    "ATOMIC_PROMOTION",
+    "MERGE_SINGLE_PULL_REQUEST"
+  ],
+  "single_dynamic_state": "工程元数据/PROJECT_STATE.json",
+  "single_evidence_bundle_pattern": "evidence/CHxxx/CHAPTER_EVIDENCE_BUNDLE.json",
+  "periodic_audits": {
+    "five_chapter": 5,
+    "ten_chapter": 10,
+    "volume_end": true,
+    "full_book": 100
+  },
+  "legacy_migration_policy": "CH001-CH007 may use historical migration authorization; all new chapters require GitHub Actions authorization."
+}

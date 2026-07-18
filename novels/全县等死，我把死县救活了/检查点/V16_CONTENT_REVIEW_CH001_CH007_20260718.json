@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "gate": "V16_MANUAL_AND_MACHINE_CONTENT_REVIEW",
+  "project_id": "dead-county-revival-001",
+  "scope": {
+    "from_chapter": 1,
+    "to_chapter": 7
+  },
+  "review_dimensions": [
+    "contract_delivery",
+    "continuity",
+    "causal_progression",
+    "character_agency",
+    "dialogue_function",
+    "length",
+    "source_contamination",
+    "ending_hook"
+  ],
+  "resolved_findings": [
+    {
+      "code": "CH002_LENGTH_BELOW_CONTRACT",
+      "chapter": "CH002",
+      "before": 2957,
+      "after": 3046,
+      "resolution": "补入韩魁检查断渠、陆沉记录临时引水方案的有效剧情段落。",
+      "status": "RESOLVED"
+    },
+    {
+      "code": "CH001_TO_CH002_LOCATION_NAME_BREAK",
+      "chapter": "CH001",
+      "before": [
+        "黑松沟",
+        "白羊坳",
+        "乌石岭"
+      ],
+      "after": [
+        "黑石沟",
+        "石门坳",
+        "北岭"
+      ],
+      "resolution": "统一为卷纲及CH002—CH007持续使用的正式地名。",
+      "status": "RESOLVED"
+    }
+  ],
+  "chapter_results": [
+    {
+      "chapter": "CH001",
+      "formal_path": "正文/CH001_这座县已经判了死刑.md",
+      "formal_utf8_sha256": "7d2b84a28f430cd37cc86689ded19366f7018fd46190309e29482a4b84b2a055",
+      "body_chars_non_whitespace": 3365,
+      "result": "PASS"
+    },
+    {
+      "chapter": "CH002",
+      "formal_path": "正文/CH002_消失的四百二十六户.md",
+      "formal_utf8_sha256": "d4d7993e2f07d561a5d6e9fc917db680511383c9e21781155388493ede1770bd",
+      "body_chars_non_whitespace": 3046,
+      "result": "PASS"
+    },
+    {
+      "chapter": "CH003",
+      "formal_path": "正文/CH003_第一百零七户.md",
+      "formal_utf8_sha256": "25ab96b209c35717cdf9a91cc617aea6502753f67bbc318ace4c082459960d61",
+      "body_chars_non_whitespace": 3165,
+      "result": "PASS"
+    },
+    {
+      "chapter": "CH004",
+      "formal_path": "正文/CH004_过河也要交一个人.md",
+      "formal_utf8_sha256": "05c88cf5d152cb53c49232c6ad02d6d083fb43181a1105e683646e1c1c2b82a3",
+      "body_chars_non_whitespace": 3094,
+      "result": "PASS"
+    },
+    {
+      "chapter": "CH005",
+      "formal_path": "正文/CH005_坟里的人不会迁籍.md",
+      "formal_utf8_sha256": "7e43ffd19179fd443d9a9dc218ad86b2cef0fb3314eb9f5bea53b0a14848548b",
+      "body_chars_non_whitespace": 3331,
+      "result": "PASS"
+    },
+    {
+      "chapter": "CH006",
+      "formal_path": "正文/CH006_一笔不该有的文书费.md",
+      "formal_utf8_sha256": "489d29c1cfc91c3126b06557d5b5c8cf76ecff17bdddfcbdef98a3ddd3169bce",
+      "body_chars_non_whitespace": 3067,
+      "result": "PASS"
+    },
+    {
+      "chapter": "CH007",
+      "formal_path": "正文/CH007_仓门一开，全是霉谷.md",
+      "formal_utf8_sha256": "4b881a8973a34fb04d65f7d1d4ec52fe35a8a562e725038cb22e58b377c0d75f",
+      "body_chars_non_whitespace": 3010,
+      "result": "PASS"
+    }
+  ],
+  "source_review_ref": "evidence/RANGE_CH001_CH007_SOURCE_REVIEW.json",
+  "current_blob_set_sha256": "86be1b6859bff6fb0775fe90788c86ae19a4c32362624a036d0a67ee488b7b9a",
+  "remaining_blockers": [],
+  "result": "PASS",
+  "reviewed_at": "2026-07-18T08:20:42.042621+00:00"
+}

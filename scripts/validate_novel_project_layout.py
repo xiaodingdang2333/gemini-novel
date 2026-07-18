@@ -53,8 +53,14 @@ def validate_chapter_filenames(project: Path, standard: dict[str, Any]) -> dict[
 
 def validate_project(project: Path, standard: dict[str, Any]) -> dict[str, Any]:
     required_files = set(standard["required_root_files"])
-    required_dirs = set(standard["required_root_directories"])
-    required_engineering = set(standard["required_engineering_files"])
+    project_state_path = project / "工程元数据/PROJECT_STATE.json"
+    project_state = load_json(project_state_path) if project_state_path.is_file() else {}
+    profiles = standard.get("layout_profiles") or {}
+    profile_name = "v16_single_state" if project_state.get("state_model") == "V16_SINGLE_DYNAMIC_SOURCE" else "legacy"
+    profile = profiles.get(profile_name) or {}
+    required_dirs = set(profile.get("required_root_directories") or standard["required_root_directories"])
+    required_engineering = set(profile.get("required_engineering_files") or standard["required_engineering_files"])
+    forbidden_engineering = set(profile.get("forbidden_engineering_files") or [])
     optional_patterns = [re.compile(pattern) for pattern in standard.get("allowed_optional_root_file_patterns", [])]
     deprecated_dirs = set(standard.get("deprecated_root_directories", {}))
     deprecated_files = set(standard.get("deprecated_root_files", {}))
@@ -62,6 +68,7 @@ def validate_project(project: Path, standard: dict[str, Any]) -> dict[str, Any]:
     missing_files = sorted(name for name in required_files if not (project / name).is_file())
     missing_dirs = sorted(name for name in required_dirs if not (project / name).is_dir())
     missing_engineering = sorted(rel for rel in required_engineering if not (project / rel).is_file())
+    forbidden_engineering_present = sorted(rel for rel in forbidden_engineering if (project / rel).exists())
 
     project_json_path = project / "00_PROJECT.json"
     project_json = load_json(project_json_path) if project_json_path.is_file() else {}
@@ -127,7 +134,7 @@ def validate_project(project: Path, standard: dict[str, Any]) -> dict[str, Any]:
 
     filenames = validate_chapter_filenames(project, standard)
     filename_issues = bool(filenames["invalid_filenames"] or filenames["duplicate_chapter_numbers"] or filenames["out_of_range_chapters"])
-    passed = not any([missing_files, missing_dirs, missing_engineering, unexpected, deprecated, layout_issues, project_json_issues, filename_issues])
+    passed = not any([missing_files, missing_dirs, missing_engineering, forbidden_engineering_present, unexpected, deprecated, layout_issues, project_json_issues, filename_issues])
     return {
         "project": project.name,
         "project_path": str(project.relative_to(ROOT)),
@@ -135,6 +142,8 @@ def validate_project(project: Path, standard: dict[str, Any]) -> dict[str, Any]:
         "missing_root_files": missing_files,
         "missing_root_directories": missing_dirs,
         "missing_engineering_files": missing_engineering,
+        "forbidden_engineering_files_present": forbidden_engineering_present,
+        "layout_profile": profile_name,
         "deprecated_entries": deprecated,
         "unexpected_root_entries": unexpected,
         "project_layout_issues": layout_issues,

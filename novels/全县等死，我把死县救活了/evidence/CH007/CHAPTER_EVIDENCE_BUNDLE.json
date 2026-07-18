@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH007-V16",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH007",
+  "formal_path": "正文/CH007_仓门一开，全是霉谷.md",
+  "formal_utf8_sha256": "4b881a8973a34fb04d65f7d1d4ec52fe35a8a562e725038cb22e58b377c0d75f",
+  "formal_git_blob_sha": "4654a10236333d6073dbf7dbcc0f99629f5a18fe",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH007_CONTRACT.json",
+  "contract_content_sha256": "7d66ada65a4bc262da79bb8eccc95c7ddfd1b129d30ebe6e2059af6684e1fa1e",
+  "authorization_ref": "章节授权/CH007_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3010,
+      "paragraph_count": 98,
+      "short_paragraph_le40_ratio": 0.7653,
+      "dialogue_led_paragraph_ratio": 0.2449,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    },
+    "legacy_ref": "audits/P0_DIALOGUE_VISUAL_CH007_CURRENT_BLOB_20260718.json"
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "县仓账面库存二百七十二石，现场可见实物不足七十石，初筛可食粮仅三石七斗。",
+      "第一廒表层好谷之下大面积霉结，第二廒主要为空囤，第三廒仅有十六袋来源不明且部分霉变的粮，第四廒账面三十石备用麦实物为零。",
+      "陆沉公开区分账面库存、实物库存和可食用库存，并把三组数字立于县衙门口。",
+      "首批复籍户开始公开质疑留在青石县是否能够获得基本生存保障。",
+      "陆沉封存霉谷，禁止混卖或充赈；三石七斗好谷仅用于病弱与无粮户。",
+      "城中粟价由每斗六十八文快速上涨至一百一十文，县衙开始向邻县询价并要求临水渡口放行购粮运输。",
+      "章末出现匿名粮价单，要求青石县准备能换粮的东西，但尚未揭示提出者身份与具体条件。"
+    ],
+    "open_debts": [
+      "寻找可立即运入青石县的外部粮源并控制抢粮风险。",
+      "查清县仓多年空囤、霉变、换绳和无记录粮袋对应的责任与粮食去向。",
+      "查明匿名粮价单来源及其要求交换的具体资产。",
+      "继续维持复籍户信任并处理其余三百一十九户冻结复籍。"
+    ],
+    "legacy_ref": "audits/P0_SEMANTIC_SURFACE_CH007_CURRENT_BLOB_20260718.json",
+    "review_provenance": "legacy semantic review migrated; facts rebound to current prose SHA"
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "legacy_ref": "audits/CREATIVE_CRAFT_REVIEW_CH007_CURRENT_BLOB_20260718.json",
+    "normalized_metrics_source": "numeric.metrics"
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH007_SOURCE_REVIEW.json",
+    "reviewed_formal_utf8_sha256": "4b881a8973a34fb04d65f7d1d4ec52fe35a8a562e725038cb22e58b377c0d75f",
+    "audit_scope": "CH001_CH007_CURRENT_BLOB_RANGE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH007.json",
+    "next_hard_inheritance": [
+      "寻找可立即运入青石县的外部粮源并控制抢粮风险。",
+      "查清县仓多年空囤、霉变、换绳和无记录粮袋对应的责任与粮食去向。",
+      "查明匿名粮价单来源及其要求交换的具体资产。",
+      "继续维持复籍户信任并处理其余三百一十九户冻结复籍。"
+    ]
+  },
+  "legacy_strong_qa": {
+    "result": "PASS",
+    "legacy_ref": "audits/STRONG_QA_CH007_CURRENT_BLOB_20260718.json"
+  },
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH007_20260718.json"
+}
