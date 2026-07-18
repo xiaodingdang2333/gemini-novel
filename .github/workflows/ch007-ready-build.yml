@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/build_ch007_ready.py'
+      - 'scripts/fix_ch007_builder.py'
       - '.github/workflows/ch007-ready-build.yml'
       - 'novels/全县等死，我把死县救活了/**'
       - 'CURRENT.json'
@@ -28,7 +29,9 @@ jobs:
       - name: Build and validate CH007
         id: build
         continue-on-error: true
-        run: python scripts/build_ch007_ready.py > /tmp/ch007-build.log 2>&1
+        run: |
+          python scripts/fix_ch007_builder.py
+          python scripts/build_ch007_ready.py > /tmp/ch007-build.log 2>&1
       - name: Upload build evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -42,7 +45,7 @@ jobs:
           cat /tmp/ch007-build.log
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git rm -f scripts/build_ch007_ready.py .github/workflows/ch007-ready-build.yml
+          git rm -f scripts/build_ch007_ready.py scripts/fix_ch007_builder.py .github/workflows/ch007-ready-build.yml
           git add -A
           git commit -m '完成CH007正式晋级'
           git push origin HEAD:write/ch007-ready-20260718
