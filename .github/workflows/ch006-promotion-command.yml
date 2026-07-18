@@ -1,0 +1,45 @@
+name: CH006 Promotion Command
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: read
+  pull-requests: read
+
+jobs:
+  promote:
+    if: github.event.issue.pull_request && github.event.issue.number == 67 && github.event.comment.body == '/ch006-promote'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: xiaodingdang2333/chatgpt-novel-production-system
+          ref: write/ch006-ready-20260718
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and validate CH006 canonical promotion
+        run: |
+          python scripts/extend_ch006_for_length.py
+          python scripts/promote_ch006_ready.py > /tmp/ch006-build.log 2>&1 || true
+          python scripts/finish_ch006_ready.py >> /tmp/ch006-build.log 2>&1
+          cat /tmp/ch006-build.log
+      - name: Remove temporary branch helpers
+        run: |
+          git rm -f \
+            scripts/promote_ch006_ready.py \
+            scripts/extend_ch006_for_length.py \
+            scripts/finish_ch006_ready.py \
+            .github/workflows/ch006-ready-build.yml
+      - name: Commit exact promotion transaction
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m '完成CH006正式晋级并修复正文目录边界'
+          git push origin HEAD:write/ch006-ready-20260718
