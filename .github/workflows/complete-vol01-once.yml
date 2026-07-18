@@ -5,7 +5,9 @@ on:
     branches: [agent/vol01-ch008-ch035-ready-20260718]
     paths:
       - 'scripts/migrations/complete_vol01_ch008_ch035.py'
+      - 'scripts/migrations/unpack_vol01_payload.py'
       - 'scripts/migrations/vol01_ch008_ch035_meta.json'
+      - 'scripts/migrations/vol01_payload_lzma/**'
       - 'scripts/migrations/vol01_phase.json'
       - 'novels/全县等死，我把死县救活了/正文/CH0*.md'
       - '.github/workflows/complete-vol01-once.yml'
@@ -14,7 +16,9 @@ on:
     types: [opened, reopened, synchronize]
     paths:
       - 'scripts/migrations/complete_vol01_ch008_ch035.py'
+      - 'scripts/migrations/unpack_vol01_payload.py'
       - 'scripts/migrations/vol01_ch008_ch035_meta.json'
+      - 'scripts/migrations/vol01_payload_lzma/**'
       - 'scripts/migrations/vol01_phase.json'
       - 'novels/全县等死，我把死县救活了/正文/CH0*.md'
       - '.github/workflows/complete-vol01-once.yml'
@@ -39,10 +43,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run sequential V16 production
+      - name: Unpack authorized prose and run sequential V16 production
         run: |
           set +e
-          python scripts/migrations/complete_vol01_ch008_ch035.py > /tmp/vol01.log 2>&1
+          {
+            python scripts/migrations/unpack_vol01_payload.py
+            python scripts/migrations/complete_vol01_ch008_ch035.py
+          } > /tmp/vol01.log 2>&1
           code=$?
           tail -200 /tmp/vol01.log
           exit $code
@@ -57,10 +64,10 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A -- ':!.github/workflows/complete-vol01-once.yml' ':!scripts/migrations/complete_vol01_ch008_ch035.py' ':!scripts/migrations/vol01_ch008_ch035_meta.json'
+          git add -A -- ':!.github/workflows/complete-vol01-once.yml' ':!scripts/migrations/complete_vol01_ch008_ch035.py' ':!scripts/migrations/unpack_vol01_payload.py' ':!scripts/migrations/vol01_ch008_ch035_meta.json' ':!scripts/migrations/vol01_payload_lzma/**'
           if git diff --cached --quiet; then
             echo 'No generated changes.'
             exit 0
           fi
-          git commit -m '按V16生成第一卷合同授权或晋级产物'
+          git commit -m '按V16完成第一卷CH012至CH035并生成READY证据'
           git push origin HEAD:agent/vol01-ch008-ch035-ready-20260718
