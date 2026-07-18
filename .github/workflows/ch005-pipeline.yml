@@ -1,29 +1,41 @@
 name: CH005 Pipeline
 
 on:
-  push:
-    branches:
-      - write/ch005-ready-20260718
-    paths:
-      - '.ch005-pipeline-trigger'
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    branches: [main]
 
 permissions:
   contents: write
+  pull-requests: read
 
 jobs:
   run:
+    if: github.event.pull_request.head.ref == 'write/ch005-ready-20260718'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: write/ch005-ready-20260718
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.ref }}
           fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Read requested phase
+        id: phase
+        run: |
+          PHASE="$(tr -d '[:space:]' < .ch005-pipeline-trigger)"
+          echo "value=$PHASE" >> "$GITHUB_OUTPUT"
       - name: Run requested pipeline phase
-        run: python scripts/ch005_pipeline.py "$(cat .ch005-pipeline-trigger)"
+        if: steps.phase.outputs.value != '' && steps.phase.outputs.value != 'IDLE'
+        run: python scripts/ch005_pipeline.py '${{ steps.phase.outputs.value }}'
+      - name: Reset trigger
+        if: steps.phase.outputs.value != '' && steps.phase.outputs.value != 'IDLE'
+        run: printf 'IDLE\n' > .ch005-pipeline-trigger
       - name: Commit pipeline outputs
+        if: steps.phase.outputs.value != '' && steps.phase.outputs.value != 'IDLE'
         run: |
           if git diff --quiet && git diff --cached --quiet; then
             echo "No changes produced."
@@ -32,5 +44,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "执行CH005流水线阶段 $(cat .ch005-pipeline-trigger)"
-          git push origin HEAD:write/ch005-ready-20260718
+          git commit -m "执行CH005流水线阶段 ${{ steps.phase.outputs.value }}"
+          git push origin HEAD:${{ github.event.pull_request.head.ref }}
