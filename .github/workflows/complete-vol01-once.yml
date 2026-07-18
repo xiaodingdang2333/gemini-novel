@@ -9,6 +9,15 @@ on:
       - 'scripts/migrations/vol01_phase.json'
       - 'novels/全县等死，我把死县救活了/正文/CH0*.md'
       - '.github/workflows/complete-vol01-once.yml'
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize]
+    paths:
+      - 'scripts/migrations/complete_vol01_ch008_ch035.py'
+      - 'scripts/migrations/vol01_ch008_ch035_meta.json'
+      - 'scripts/migrations/vol01_phase.json'
+      - 'novels/全县等死，我把死县救活了/正文/CH0*.md'
+      - '.github/workflows/complete-vol01-once.yml'
 
 permissions:
   contents: write
