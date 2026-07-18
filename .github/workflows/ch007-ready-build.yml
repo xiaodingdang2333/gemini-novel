@@ -1,0 +1,37 @@
+name: CH007 Ready Build
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/build_ch007_ready.py'
+      - '.github/workflows/ch007-ready-build.yml'
+      - 'novels/全县等死，我把死县救活了/**'
+      - 'CURRENT.json'
+      - 'workflow/PROJECT_REGISTRY.json'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and validate CH007
+        run: python scripts/build_ch007_ready.py
+      - name: Commit exact READY transaction
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -f scripts/build_ch007_ready.py .github/workflows/ch007-ready-build.yml
+          git add -A
+          git commit -m '完成CH007正式晋级'
+          git push origin HEAD:write/ch007-ready-20260718
