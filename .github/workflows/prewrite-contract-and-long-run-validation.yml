@@ -72,7 +72,7 @@ jobs:
           path: /tmp/CH005_PREWRITE_CONTRACT_GATE.json
           if-no-files-found: error
           retention-days: 30
-      - name: Commit prepared V15 files to the current PR branch
+      - name: Commit prepared V15 non-workflow files to the current PR branch
         run: |
           if [ ! -f scripts/novel_quality_runtime/validate_prewrite_contract_gate_original_tmp.py ]; then
             echo 'No prepared V15 workspace changes to commit.'
@@ -81,8 +81,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- \
-            '.github/workflows/current-workflow-integrity.yml' \
-            '.github/workflows/prewrite-contract-and-long-run-validation.yml' \
             'workflow/v2.2-LTS/EFFECTIVE_RULESET.json' \
             'CURRENT.json' \
             'workflow/PROJECT_REGISTRY.json' \
