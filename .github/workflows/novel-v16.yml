@@ -1,8 +1,9 @@
-name: Novel V16 Single Pipeline
+name: Novel V16 Pipeline
 
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'CURRENT.json'
       - 'workflow/**'
@@ -27,6 +28,7 @@ concurrency:
 
 jobs:
   validate:
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

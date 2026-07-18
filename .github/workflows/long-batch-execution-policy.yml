@@ -1,0 +1,47 @@
+name: Long Batch Execution Policy
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'workflow/v2.2-LTS/WEB_GITHUB_LONG_BATCH_POLICY.*'
+      - 'scripts/novel_quality_runtime/validate_long_batch_execution_policy.py'
+      - 'scripts/novel_quality_runtime/test_long_batch_execution_policy.py'
+      - 'scripts/maintenance/cleanup_remote_branches.py'
+      - '.github/workflows/remote-branch-lifecycle.yml'
+      - '.github/workflows/long-batch-execution-policy.yml'
+      - 'CURRENT.json'
+      - 'novels/**/工程元数据/PROJECT_STATE.json'
+  push:
+    branches: [main]
+    paths:
+      - 'workflow/v2.2-LTS/WEB_GITHUB_LONG_BATCH_POLICY.*'
+      - 'scripts/novel_quality_runtime/validate_long_batch_execution_policy.py'
+      - 'scripts/novel_quality_runtime/test_long_batch_execution_policy.py'
+      - 'scripts/maintenance/cleanup_remote_branches.py'
+      - '.github/workflows/remote-branch-lifecycle.yml'
+      - '.github/workflows/long-batch-execution-policy.yml'
+      - 'CURRENT.json'
+      - 'novels/**/工程元数据/PROJECT_STATE.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: long-batch-policy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run policy regression tests
+        run: python scripts/novel_quality_runtime/test_long_batch_execution_policy.py
+      - name: Validate repository execution defaults
+        run: python scripts/novel_quality_runtime/validate_long_batch_execution_policy.py .

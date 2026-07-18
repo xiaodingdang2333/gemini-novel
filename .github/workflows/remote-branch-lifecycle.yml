@@ -1,0 +1,50 @@
+name: Remote Branch Lifecycle
+
+on:
+  pull_request:
+    types: [closed]
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/remote-branch-lifecycle.yml'
+      - 'scripts/maintenance/cleanup_remote_branches.py'
+      - 'workflow/v2.2-LTS/WEB_GITHUB_LONG_BATCH_POLICY.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: remote-branch-lifecycle
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Keep main and open-task PR branches only
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOSED_HEAD: ${{ github.event.pull_request.head.ref || '' }}
+          CLOSED_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name || '' }}
+        run: |
+          python scripts/maintenance/cleanup_remote_branches.py \
+            --repo "$GITHUB_REPOSITORY" \
+            --execute \
+            --grace-minutes 30 \
+            --closed-head "$CLOSED_HEAD" \
+            --closed-head-repo "$CLOSED_HEAD_REPO" \
+            --output branch-cleanup-result.json
+          cat branch-cleanup-result.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: remote-branch-cleanup-result
+          path: branch-cleanup-result.json
+          if-no-files-found: error
