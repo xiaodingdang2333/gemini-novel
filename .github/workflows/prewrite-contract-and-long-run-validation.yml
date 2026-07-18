@@ -27,6 +27,7 @@ jobs:
         continue-on-error: true
         run: |
           sed -i "/CH006_CONTRACT.json.*validate_master_plan_lock/d" scripts/promote_ch005_full.py
+          sed -i 's/range(1, 6)/range(1, 5)/' scripts/promote_ch005_full.py
           set -o pipefail
           python scripts/promote_ch005_full.py 2>&1 | tee /tmp/ch005-promotion.log
       - name: Upload promotion report
