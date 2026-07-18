@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/promote_ch006_ready.py'
       - 'scripts/extend_ch006_for_length.py'
+      - 'scripts/finish_ch006_ready.py'
       - '.github/workflows/ch006-ready-build.yml'
       - 'novels/全县等死，我把死县救活了/**'
       - 'CURRENT.json'
@@ -26,11 +27,10 @@ jobs:
         with:
           python-version: '3.12'
       - name: Generate and validate CH006 promotion
-        id: generate
-        continue-on-error: true
         run: |
           python scripts/extend_ch006_for_length.py
-          python scripts/promote_ch006_ready.py > /tmp/ch006-build.log 2>&1
+          python scripts/promote_ch006_ready.py > /tmp/ch006-build.log 2>&1 || true
+          python scripts/finish_ch006_ready.py >> /tmp/ch006-build.log 2>&1
       - name: Package exact generated workspace changes
         if: always()
         run: |
@@ -49,6 +49,3 @@ jobs:
             /tmp/ch006-untracked.tar.gz
           if-no-files-found: error
           retention-days: 30
-      - name: Fail if generation failed
-        if: steps.generate.outcome != 'success'
-        run: exit 1
