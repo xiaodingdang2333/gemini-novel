@@ -49,10 +49,23 @@ jobs:
               raise SystemExit('finalization Python body not found')
           Path('/tmp/finalize_dead_county.py').write_text(textwrap.dedent(match.group(1)), encoding='utf-8')
           PY
-          python /tmp/finalize_dead_county.py
+          set +e
+          python /tmp/finalize_dead_county.py > /tmp/finalize.log 2>&1
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then
+            cp /tmp/finalize.log handoff/finalize-dead-county-error.txt
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add handoff/finalize-dead-county-error.txt
+            git commit -m '记录CH036至CH063收口失败原因' || true
+            git push origin HEAD:${GITHUB_HEAD_REF}
+            cat /tmp/finalize.log
+            exit "$status"
+          fi
           git fetch origin main --depth=1
           git checkout origin/main -- .github/workflows/novel-layout-validation.yml
-          rm -f "$driver" "$trigger"
+          rm -f "$driver" "$trigger" handoff/finalize-dead-county-error.txt
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
