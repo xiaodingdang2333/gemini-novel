@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.0",
+  "project_id": "dead-county-revival-001",
+  "chapter_id": "CH040",
+  "title": "封村会少掉多少人",
+  "pov": "第三人称限知，陆沉视角",
+  "chapter_jobs": [
+    "把封村争议拆成病源、接触链、粮水、工作和解除条件，而非抽象立场。",
+    "建立最小范围封控及明确扩围门槛，并让郡府首先询问人口损失。"
+  ],
+  "conflict": "全封可能快速切断传播却让村庄断粮、磨坊停工和安置失败；小范围封控保留生活线，却要求在病因未定时承担漏控风险。",
+  "required_facts": [
+    "城南与柳河新增病例，多数可追到同批旧谷饼或相关摊点。",
+    "青石采用按病家、共井与接触链的最小范围封控，写明五项扩围门槛。",
+    "柳河小集停两日，磨坊分班，北门普通安置区暂不封。",
+    "有人在小集免费发放带霉味的临水县赈济剩余谷饼。"
+  ],
+  "inherited_open_debts": [
+    "两个病童的症状与旧谷饼关系未证实。",
+    "北门四十七户尚未分流。",
+    "六个月整改首月官道与新增户任务同时受威胁。"
+  ],
+  "irreversible_change": "陆沉拒绝按行政村界一刀切，承担最小封控责任；同批旧谷饼已从县仓之外进入小集，病源追查升级为跨地流通问题。",
+  "end_hook": "CH041必须在病例仍增加时维持最小封控、守住粮路并验证失败条件。",
+  "forbidden": [
+    "无成本资源或主角全知",
+    "修改锁定卷事件顺序",
+    "把临时成果写成永久解决",
+    "把单一人物写成全部幕后",
+    "复用来源样本专名或事件链",
+    "无来源唯一口供",
+    "程序扩写正文",
+    "循环段落补字",
+    "跨章复用统一叙事模板"
+  ],
+  "quality_gates": [
+    "正文非空白字符3300—3800",
+    "行动成本结果链完整",
+    "对话改变信息关系成本或行动",
+    "章末生成下一行动",
+    "无提示泄露、近似长段重复和来源污染",
+    "相邻章节结构与收尾具有差异"
+  ],
+  "master_plan_lock_ref": "工程元数据/MASTER_PLAN_LOCK.json",
+  "volume_plan_ref": "L1_卷层/VOL02_活人比数字重要.md",
+  "planned_chapter_id": "CH040",
+  "planned_chapter_summary": "县内出现热病，是否封村将直接影响人口复核。",
+  "planned_target_length": {
+    "min": 3300,
+    "max": 3800,
+    "measurement": "body_non_whitespace_chinese_chars"
+  },
+  "target_body_chars_min": 3300,
+  "target_body_chars_max": 3800,
+  "hard_min_body_chars": 2600,
+  "length_contract_ref": "CHAPTER_LENGTH_CONTRACT.md",
+  "scene_anchor": "县图上的麻线、柳河黄绳与署名担责的封控令",
+  "reader_promise": "真实资源代价下的县域经营、制度博弈与人物关系推进",
+  "mystery_mode": "FAIR_PLAY_ACTIVE",
+  "mystery_refs": [],
+  "mystery_action": [
+    "ADVANCE_VISIBLE_CAUSAL_CHAIN"
+  ],
+  "reader_belief_before": "出现多地病例后，封整村是唯一安全且负责的选择。",
+  "reader_belief_after": "封控边界若不匹配传播链和供给能力，可能制造逃离与隐瞒；最小封控可行但必须预设扩围门槛。",
+  "visible_clue": [
+    "城南与柳河新增病例，多数可追到同批旧谷饼或相关摊点。",
+    "青石采用按病家、共井与接触链的最小范围封控，写明五项扩围门槛。",
+    "柳河小集停两日，磨坊分班，北门普通安置区暂不封。",
+    "有人在小集免费发放带霉味的临水县赈济剩余谷饼。"
+  ],
+  "hidden_clue_function": "免费谷饼让病源供应链超出县仓，但只确认基层流通，不提前确定谁在有意投放。",
+  "fairness_support_refs": [],
+  "payoff_target_chapter": null,
+  "mystery_boundary": "不提前给出州府调卷、条件页或存县制度终局。",
+  "no_new_unregistered_truth": true,
+  "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_state": "IMMUTABLE",
+  "lifecycle_state_ref": "章节授权/CH040_PREWRITE_AUTHORIZATION.json",
+  "contract_content_sha256": "4b6f50fd4de2b29400b4d8e9ae70dfc7b9166624bae718e651750e9e60991003"
+}

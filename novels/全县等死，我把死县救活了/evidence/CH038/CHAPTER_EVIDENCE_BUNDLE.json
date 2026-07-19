@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH038-V16-EXACT",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH038",
+  "formal_path": "正文/CH038_死人又领了一袋粮.md",
+  "formal_utf8_sha256": "29c8f0d7520cf9c5fcc51b945880bdb45437aa6a5b6ad924c5cecc41027e3cb2",
+  "formal_git_blob_sha": "1d62b79622f04da38b59fec0f1b90db2a4b6c968",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH038_CONTRACT.json",
+  "contract_content_sha256": "e2598b85c3a34b259fbcb4aefcdf23c141f21190fd43dbbb758b425ebe8ea448",
+  "authorization_ref": "章节授权/CH038_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3009,
+      "paragraph_count": 119,
+      "short_paragraph_le40_ratio": 0.7647,
+      "dialogue_led_paragraph_ratio": 0.2101,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "粮棚收回十九张可疑安置凭条，其中多张使用已死亡的青石旧户姓名。",
+      "假条来自西河渡口外的书手式摊点，疑似使用半枚里正印并按领粮抽成。",
+      "青石改为按现场真实家庭与急难需要发粮，外县凭条不作为入籍依据。",
+      "无名少年提到南桥也有人卖名字，右耳缺角特征与茶摊证言一致。"
+    ],
+    "open_debts": [
+      "右耳缺角卖名者与南桥补户点待追查。",
+      "无名少年见过卖身份者但尚未清醒作证。",
+      "北门热病与旧谷饼是否相关仍未知。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH063_SOURCE_REVIEW_REWRITE_20260719.json",
+    "reviewed_formal_utf8_sha256": "29c8f0d7520cf9c5fcc51b945880bdb45437aa6a5b6ad924c5cecc41027e3cb2",
+    "audit_scope": "CH001_CH063_CURRENT_BLOB_RANGE_REWRITE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH038.json",
+    "next_hard_inheritance": [
+      "右耳缺角卖名者与南桥补户点待追查。",
+      "无名少年见过卖身份者但尚未清醒作证。",
+      "北门热病与旧谷饼是否相关仍未知。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH063_REWRITE_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}
