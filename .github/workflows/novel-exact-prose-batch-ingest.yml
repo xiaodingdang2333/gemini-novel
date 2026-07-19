@@ -47,9 +47,15 @@ jobs:
           path = Path(sys.argv[1])
           data = json.loads(path.read_text(encoding='utf-8-sig'))
           if data.get('encoding') == 'gzip_base64_json':
-              raw = gzip.decompress(base64.b64decode(data['payload_gzip_base64']))
+              encoded = data.get('payload_gzip_base64', '')
+              part_paths = [Path(value) for value in data.get('payload_parts', [])]
+              if part_paths:
+                  encoded = ''.join(part.read_text(encoding='ascii').strip() for part in part_paths)
+              raw = gzip.decompress(base64.b64decode(encoded))
               decoded = json.loads(raw.decode('utf-8'))
               path.write_text(json.dumps(decoded, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+              for part in part_paths:
+                  part.unlink()
           PY
             python scripts/novel_exact_prose_batch_ingest.py --root . --payload "$file"
           done
