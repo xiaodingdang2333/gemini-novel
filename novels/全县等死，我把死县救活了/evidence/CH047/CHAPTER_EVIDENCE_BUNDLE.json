@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH047-V16-REWRITE",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH047",
+  "formal_path": "正文/CH047_这口井只给本村人.md",
+  "formal_utf8_sha256": "103dd7c7cd89ececdb1e972aaee5938eed4936f431c3c78567a7d5e36170cf80",
+  "formal_git_blob_sha": "0a50646ea97b0214c1a03b7e0217948189160f8e",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH047_CONTRACT.json",
+  "contract_content_sha256": "6054a6b0197d9ee21ac205f5efc7f5f67c28bb8f6a6709847c851a4d40c901b2",
+  "authorization_ref": "章节授权/CH047_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3002,
+      "paragraph_count": 97,
+      "short_paragraph_le40_ratio": 0.6804,
+      "dialogue_led_paragraph_ratio": 0.134,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "柳河井由公款与村民长期维护共同形成。",
+      "安置线获得限量取水时段并承担修井工。",
+      "废砖窑后发现被封旧井。"
+    ],
+    "open_debts": [
+      "旧井水质与封井原因待查。",
+      "柳河村与安置线的长期用水份额未定。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH063_SOURCE_REVIEW_REWRITE_20260719.json",
+    "reviewed_formal_utf8_sha256": "103dd7c7cd89ececdb1e972aaee5938eed4936f431c3c78567a7d5e36170cf80",
+    "audit_scope": "CH001_CH063_CURRENT_BLOB_RANGE_REWRITE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH047.json",
+    "next_hard_inheritance": [
+      "旧井水质与封井原因待查。",
+      "柳河村与安置线的长期用水份额未定。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH063_REWRITE_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

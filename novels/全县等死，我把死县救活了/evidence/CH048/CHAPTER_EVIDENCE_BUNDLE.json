@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH048-V16-REWRITE",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH048",
+  "formal_path": "正文/CH048_水烧开了也有人反对.md",
+  "formal_utf8_sha256": "2d7bbb32f28cc6554205995fd789076ecb97b16a657cd19ec736eb613e6c30bb",
+  "formal_git_blob_sha": "7b1f74111a7dc40f34e647fff7c93af47d0b943a",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH048_CONTRACT.json",
+  "contract_content_sha256": "a1edcd7852f8f78beb08870ed6d90e0a231c23fb984dc9a5da4ee1ffc82822e1",
+  "authorization_ref": "章节授权/CH048_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3002,
+      "paragraph_count": 102,
+      "short_paragraph_le40_ratio": 0.7059,
+      "dialogue_led_paragraph_ratio": 0.2255,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "高风险区域先执行烧水与分桶。",
+      "毁灶者与旧井封存历史有关。",
+      "旧井出土赈谷编号木牌。"
+    ],
+    "open_debts": [
+      "旧井是否可恢复为备用水源。",
+      "十年前赈谷与封井记录仍缺完整链条。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH063_SOURCE_REVIEW_REWRITE_20260719.json",
+    "reviewed_formal_utf8_sha256": "2d7bbb32f28cc6554205995fd789076ecb97b16a657cd19ec736eb613e6c30bb",
+    "audit_scope": "CH001_CH063_CURRENT_BLOB_RANGE_REWRITE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH048.json",
+    "next_hard_inheritance": [
+      "旧井是否可恢复为备用水源。",
+      "十年前赈谷与封井记录仍缺完整链条。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH063_REWRITE_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

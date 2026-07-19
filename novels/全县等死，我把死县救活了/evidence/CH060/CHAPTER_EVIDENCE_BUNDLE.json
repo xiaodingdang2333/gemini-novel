@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH060-V16-REWRITE",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH060",
+  "formal_path": "正文/CH060_抓牙人，不抓被卖的人.md",
+  "formal_utf8_sha256": "1e485497f1ec2d36451389ecb5a4d4b283705985d5878d809cd1d2dc1a208761",
+  "formal_git_blob_sha": "73c3fd8ded255d4fc095b5fdc1b894f0d99b97d8",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH060_CONTRACT.json",
+  "contract_content_sha256": "25e19668a8e4be908c09e8a1817b726b9aa92859670c997554ae54871116a3c6",
+  "authorization_ref": "章节授权/CH060_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3710,
+      "paragraph_count": 148,
+      "short_paragraph_le40_ratio": 0.7905,
+      "dialogue_led_paragraph_ratio": 0.0946,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3300,
+      "max": 3800,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "组织者按拐骗、胁迫和冒领分别处置。",
+      "被胁迫流民不因参与跑腿一律定罪。",
+      "救治营补回被侵占粮额。"
+    ],
+    "open_debts": [
+      "释放人员如何获得真实生活记录。",
+      "病患名册仍与黄册分离。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH063_SOURCE_REVIEW_REWRITE_20260719.json",
+    "reviewed_formal_utf8_sha256": "1e485497f1ec2d36451389ecb5a4d4b283705985d5878d809cd1d2dc1a208761",
+    "audit_scope": "CH001_CH063_CURRENT_BLOB_RANGE_REWRITE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH060.json",
+    "next_hard_inheritance": [
+      "释放人员如何获得真实生活记录。",
+      "病患名册仍与黄册分离。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH063_REWRITE_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

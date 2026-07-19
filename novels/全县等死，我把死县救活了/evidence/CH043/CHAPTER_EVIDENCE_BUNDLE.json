@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH043-V16-EXACT",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH043",
+  "formal_path": "正文/CH043_烧掉还是记在账上.md",
+  "formal_utf8_sha256": "cb2f62d04876a030123b66861939e388916ba4962680bae337a2d331431f0a8b",
+  "formal_git_blob_sha": "7a8ef991f45f24bcde925c37e9357221d4549147",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH043_CONTRACT.json",
+  "contract_content_sha256": "095c740ca128a70ac0984f0ad6f8b07d08f37b47b860f232d32976974b2d39f7",
+  "authorization_ref": "章节授权/CH043_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3087,
+      "paragraph_count": 136,
+      "short_paragraph_le40_ratio": 0.8529,
+      "dialogue_led_paragraph_ratio": 0.2574,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "三十一石全部退出人口粮，其中二十九石销毁、两石仅作种用和非食用试验。",
+      "实物结果、经手责任与制度责任分三层入账。",
+      "病患、幼童孕产妇和仍执行重体力者列为不可削减口粮。",
+      "十年前也曾以役夫消耗名义处理受潮粮，孙有福姓名再次出现。"
+    ],
+    "open_debts": [
+      "公开销毁现场的秩序和郡府态度未定。",
+      "补粮与减工顺序仍可能引发离开。",
+      "右耳缺角粮车管事身份未明。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH063_SOURCE_REVIEW_REWRITE_20260719.json",
+    "reviewed_formal_utf8_sha256": "cb2f62d04876a030123b66861939e388916ba4962680bae337a2d331431f0a8b",
+    "audit_scope": "CH001_CH063_CURRENT_BLOB_RANGE_REWRITE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH043.json",
+    "next_hard_inheritance": [
+      "公开销毁现场的秩序和郡府态度未定。",
+      "补粮与减工顺序仍可能引发离开。",
+      "右耳缺角粮车管事身份未明。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH063_REWRITE_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

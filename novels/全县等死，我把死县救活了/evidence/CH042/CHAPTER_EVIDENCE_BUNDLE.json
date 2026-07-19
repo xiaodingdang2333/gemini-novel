@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH042-V16-EXACT",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH042",
+  "formal_path": "正文/CH042_病从旧谷里来.md",
+  "formal_utf8_sha256": "86afd551c9520416f22473585c2bb5acebda0486f0cd03eaecad27860658e56a",
+  "formal_git_blob_sha": "8a2fbaa2bfd227df05d93525f6b09bc29f4fffa1",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH042_CONTRACT.json",
+  "contract_content_sha256": "d8d33efad3911ddd7b191cebd3f1f53383713d0d13f652917f119fd0e02f4755",
+  "authorization_ref": "章节授权/CH042_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3216,
+      "paragraph_count": 145,
+      "short_paragraph_le40_ratio": 0.8552,
+      "dialogue_led_paragraph_ratio": 0.2552,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "多组病例的发病差异均与同批旧谷或旧谷制品高度关联。",
+      "县仓东囤表层干粮掩盖内层受潮霉谷，旧封条和领用签押均有伪造。",
+      "账上七石、磨坊实收九石六斗，额外两石六斗流向北门、小集和南桥。",
+      "停用东囤后县仓安全口粮不足八日。"
+    ],
+    "open_debts": [
+      "三十一石停用粮的处置与公开方式未定。",
+      "两只西字量斗和右耳缺角管事待追。",
+      "安全粮不足八日，北门和官道需重新分配。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH063_SOURCE_REVIEW_REWRITE_20260719.json",
+    "reviewed_formal_utf8_sha256": "86afd551c9520416f22473585c2bb5acebda0486f0cd03eaecad27860658e56a",
+    "audit_scope": "CH001_CH063_CURRENT_BLOB_RANGE_REWRITE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH042.json",
+    "next_hard_inheritance": [
+      "三十一石停用粮的处置与公开方式未定。",
+      "两只西字量斗和右耳缺角管事待追。",
+      "安全粮不足八日，北门和官道需重新分配。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH063_REWRITE_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

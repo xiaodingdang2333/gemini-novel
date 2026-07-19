@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH044-V16-EXACT",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH044",
+  "formal_path": "正文/CH044_县衙自己烧了二十九石.md",
+  "formal_utf8_sha256": "94796e92556ecac340d877333d99142b083f36b3a14e86b16f82cf9f9ca4ea66",
+  "formal_git_blob_sha": "4d2e317c6b03ad08a41fe8a472e761883b98c7ce",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH044_CONTRACT.json",
+  "contract_content_sha256": "1c7672fabf668880843e07585b7f1dd5327c6921a9bf0d227d05ab565ad1226d",
+  "authorization_ref": "章节授权/CH044_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3118,
+      "paragraph_count": 135,
+      "short_paragraph_le40_ratio": 0.8,
+      "dialogue_led_paragraph_ratio": 0.2889,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "二十九石霉谷公开焚毁，两石染墨剪袋角后封存试验。",
+      "县衙公开剩余七日粮、减工顺序及未决责任。",
+      "许茂承认违规开仓与隐瞒两袋差额，并描述右耳缺角粮车管事。",
+      "郡府仓曹书吏要求停烧，陆沉以留样与见证完成处置并署名担责。"
+    ],
+    "open_debts": [
+      "临水扣押粮车，三日检疫将逼近断粮线。",
+      "青石无粮谣言开始外传。",
+      "首月新增户目标因烧粮进一步恶化。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH063_SOURCE_REVIEW_REWRITE_20260719.json",
+    "reviewed_formal_utf8_sha256": "94796e92556ecac340d877333d99142b083f36b3a14e86b16f82cf9f9ca4ea66",
+    "audit_scope": "CH001_CH063_CURRENT_BLOB_RANGE_REWRITE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH044.json",
+    "next_hard_inheritance": [
+      "临水扣押粮车，三日检疫将逼近断粮线。",
+      "青石无粮谣言开始外传。",
+      "首月新增户目标因烧粮进一步恶化。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH063_REWRITE_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

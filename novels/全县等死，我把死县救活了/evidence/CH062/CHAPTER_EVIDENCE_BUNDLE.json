@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH062-V16-REWRITE",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH062",
+  "formal_path": "正文/CH062_这一架不偏本地人.md",
+  "formal_utf8_sha256": "f31cc4d1d5b67fc401ad1d8f8d13250af1d6293d0fca4f2b8f5c43ae63b1fdaa",
+  "formal_git_blob_sha": "cf56309b73227b3c15e9620078c380015cde8be9",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH062_CONTRACT.json",
+  "contract_content_sha256": "34227836f2a4727095383e7768a39ac549bb4a051cbcdc7913e08ad77182f642",
+  "authorization_ref": "章节授权/CH062_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3245,
+      "paragraph_count": 124,
+      "short_paragraph_le40_ratio": 0.7903,
+      "dialogue_led_paragraph_ratio": 0.0726,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "本地与流民按具体行为和伤害取证。",
+      "先动手者与煽动者不按身份预设。",
+      "共同水井和工段规则重新谈判。"
+    ],
+    "open_debts": [
+      "本地人认为复籍功劳未被优待。",
+      "粮食分配仍被身份排序争夺。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH063_SOURCE_REVIEW_REWRITE_20260719.json",
+    "reviewed_formal_utf8_sha256": "f31cc4d1d5b67fc401ad1d8f8d13250af1d6293d0fca4f2b8f5c43ae63b1fdaa",
+    "audit_scope": "CH001_CH063_CURRENT_BLOB_RANGE_REWRITE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH062.json",
+    "next_hard_inheritance": [
+      "本地人认为复籍功劳未被优待。",
+      "粮食分配仍被身份排序争夺。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH063_REWRITE_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}
