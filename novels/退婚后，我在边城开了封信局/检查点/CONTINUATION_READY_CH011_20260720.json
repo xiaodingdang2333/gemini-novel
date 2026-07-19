@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "checkpoint_id": "CONTINUATION_READY_CH011_20260720",
+  "project_id": "frontier-letter-office-001",
+  "project": "退婚后，我在边城开了封信局",
+  "effective_ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260718_V3",
+  "canonical_formal_until": 10,
+  "next_chapter": "CH011",
+  "platform_identity": {
+    "result": "PASS_RENAMED_EXISTING_BOOK",
+    "fanqie_account": "account-a",
+    "expected_author_name": "西大水怪",
+    "fanqie_book_id": "7660787631877278744",
+    "migration_ref": "audits/PLATFORM_BOOK_RENAME_MIGRATION_20260720.json",
+    "legacy_project_disabled": true
+  },
+  "prerequisites": {
+    "master_plan_lock": "PASS",
+    "production_preflight": "PASS",
+    "source_contamination_ch001_ch010": "PASS",
+    "creative_craft_ch001_ch010": "PASS",
+    "p0_ch001_ch010": "PASS",
+    "holistic_ready_ch001_ch010": "PASS",
+    "project_layout_duplicate_key_fixed": true
+  },
+  "continuation_authorization": {
+    "result": "AUTHORIZED_WITH_STANDARD_CH011_GATES",
+    "direct_uncontracted_draft_allowed": false,
+    "required_next_steps": [
+      "READ_CH010_AND_LEDGER",
+      "RUN_CH011_PREWRITE_REVIEW",
+      "CREATE_CH011_CHAPTER_CONTRACT",
+      "VALIDATE_CONTRACT",
+      "WRITE_CH011_CANDIDATE",
+      "RUN_STANDARD_QUALITY_AND_PROMOTION_CHAIN"
+    ]
+  },
+  "blocking_reasons": [],
+  "result": "PASS"
+}
