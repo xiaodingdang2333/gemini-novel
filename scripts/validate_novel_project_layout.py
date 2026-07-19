@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -49,6 +50,58 @@ def validate_chapter_filenames(project: Path, standard: dict[str, Any]) -> dict[
         "duplicate_chapter_numbers": {f"CH{number:03d}": names for number, names in sorted(by_number.items()) if len(names) > 1},
         "out_of_range_chapters": out_of_range,
     }
+
+
+def git_blob_sha(path: Path) -> str:
+    """Return the Git blob id for the exact bytes that a quality gate reviewed."""
+    return subprocess.check_output(
+        ["git", "hash-object", str(path.relative_to(ROOT))], cwd=ROOT, text=True
+    ).strip()
+
+
+def validate_formal_ready_bindings(project: Path, standard: dict[str, Any]) -> dict[str, Any]:
+    """Fail closed when a candidate is placed in 正文 before READY promotion.
+
+    Filename validation alone cannot distinguish a properly promoted chapter from
+    a hand-moved candidate. Every file in the formal directory must therefore
+    have a current-blob READY entry in the project quality registry.
+    """
+    config = standard.get("chapter_filename_standard") or {}
+    formal_dir = project / str(config.get("directory") or "正文")
+    pattern = re.compile(str(config.get("regex") or r"^CH(?P<num>\d{3})_(?P<title>.+)\.md$"))
+    registry_path = project / "工程元数据/QUALITY_GATE_REGISTRY.json"
+    issues: list[str] = []
+    checked: list[dict[str, str]] = []
+    registry: dict[str, Any] = {}
+    if formal_dir.is_dir() and any(formal_dir.glob("CH*.md")):
+        if not registry_path.is_file():
+            return {"registry": str(registry_path.relative_to(project)), "checked": checked, "issues": ["QUALITY_GATE_REGISTRY_MISSING_FOR_FORMAL_CHAPTERS"]}
+        try:
+            registry = load_json(registry_path)
+        except Exception as exc:
+            return {"registry": str(registry_path.relative_to(project)), "checked": checked, "issues": [f"QUALITY_GATE_REGISTRY_UNREADABLE:{exc}"]}
+    chapters = registry.get("chapters") if isinstance(registry.get("chapters"), dict) else {}
+    for path in sorted(formal_dir.glob("*.md")) if formal_dir.is_dir() else []:
+        match = pattern.fullmatch(path.name)
+        if not match:
+            continue
+        chapter = f"CH{int(match.group('num')):03d}"
+        blob_sha = git_blob_sha(path)
+        entry = chapters.get(chapter)
+        checked.append({"chapter": chapter, "blob_sha": blob_sha})
+        if not isinstance(entry, dict):
+            issues.append(f"{chapter}:FORMAL_CHAPTER_WITHOUT_QUALITY_REGISTRY_ENTRY")
+            continue
+        if entry.get("current_blob_sha") != blob_sha:
+            issues.append(f"{chapter}:FORMAL_CHAPTER_READY_BLOB_MISMATCH")
+        if entry.get("quality_state") != "READY":
+            issues.append(f"{chapter}:FORMAL_CHAPTER_QUALITY_STATE_NOT_READY")
+        # Historical V16 registries used `holistic_ready`; newer registries may
+        # use `ready_validator`. Both must bind a PASS to the exact file blob.
+        ready = entry.get("ready_validator") or entry.get("holistic_ready")
+        if not isinstance(ready, dict) or ready.get("result") != "PASS" or ready.get("blob_sha") != blob_sha:
+            issues.append(f"{chapter}:FORMAL_CHAPTER_READY_VALIDATOR_NOT_CURRENT_PASS")
+    return {"registry": str(registry_path.relative_to(project)), "checked": checked, "issues": issues}
 
 
 def validate_project(project: Path, standard: dict[str, Any]) -> dict[str, Any]:
@@ -133,8 +186,9 @@ def validate_project(project: Path, standard: dict[str, Any]) -> dict[str, Any]:
             project_json_issues.append("00_PROJECT.json must not own story_state/chapter_contract")
 
     filenames = validate_chapter_filenames(project, standard)
+    formal_ready = validate_formal_ready_bindings(project, standard)
     filename_issues = bool(filenames["invalid_filenames"] or filenames["duplicate_chapter_numbers"] or filenames["out_of_range_chapters"])
-    passed = not any([missing_files, missing_dirs, missing_engineering, forbidden_engineering_present, unexpected, deprecated, layout_issues, project_json_issues, filename_issues])
+    passed = not any([missing_files, missing_dirs, missing_engineering, forbidden_engineering_present, unexpected, deprecated, layout_issues, project_json_issues, filename_issues, formal_ready["issues"]])
     return {
         "project": project.name,
         "project_path": str(project.relative_to(ROOT)),
@@ -149,6 +203,7 @@ def validate_project(project: Path, standard: dict[str, Any]) -> dict[str, Any]:
         "project_layout_issues": layout_issues,
         "project_json_issues": project_json_issues,
         "chapter_filename_validation": filenames,
+        "formal_ready_validation": formal_ready,
     }
 
 
