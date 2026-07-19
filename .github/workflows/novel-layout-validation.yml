@@ -18,7 +18,7 @@ on:
       - '.github/workflows/novel-layout-validation.yml'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   validate-layout:
@@ -26,63 +26,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Bind formal chapters to current READY blobs once
-        if: github.event_name == 'pull_request' && github.head_ref == 'novel/dead-county-ch036-ch063-rewrite-20260719'
-        shell: bash
-        run: |
-          set -euo pipefail
-          registry='novels/全县等死，我把死县救活了/工程元数据/QUALITY_GATE_REGISTRY.json'
-          [ ! -f "$registry" ] || exit 0
-          python - <<'PY'
-          import json
-          import subprocess
-          from pathlib import Path
-          project = Path('novels/全县等死，我把死县救活了')
-          chapters = {}
-          for number in range(1, 64):
-              chapter = f'CH{number:03d}'
-              matches = sorted((project / '正文').glob(f'{chapter}_*.md'))
-              if len(matches) != 1:
-                  raise SystemExit(f'{chapter} prose count={len(matches)}')
-              path = matches[0]
-              blob = subprocess.check_output(['git','hash-object',str(path)], text=True).strip()
-              transaction = json.loads((project / '提交事务' / f'COMMIT_{chapter}_R1.json').read_text(encoding='utf-8-sig'))
-              if transaction.get('formal_git_blob_sha') != blob:
-                  raise SystemExit(f'{chapter} transaction blob mismatch')
-              chapters[chapter] = {
-                  'formal_path': f'正文/{path.name}',
-                  'current_blob_sha': blob,
-                  'quality_state': 'READY',
-                  'ready_validator': {
-                      'result': 'PASS',
-                      'blob_sha': blob,
-                      'evidence_ref': f'evidence/{chapter}/CHAPTER_EVIDENCE_BUNDLE.json'
-                  }
-              }
-          data = {
-              'schema_version':'2.0',
-              'registry_id':'dead-county-revival-001-QUALITY-GATE-REGISTRY',
-              'project':'全县等死，我把死县救活了',
-              'formal_until':63,
-              'status':'READY',
-              'chapters':chapters,
-              'truthfulness_note':'Every READY entry is bound to the current formal Git blob and V16 evidence bundle.'
-          }
-          path = project / '工程元数据/QUALITY_GATE_REGISTRY.json'
-          path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-          PY
-          git fetch origin main --depth=1
-          git checkout origin/main -- .github/workflows/novel-layout-validation.yml
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A
-          git commit -m '绑定CH001至CH063正式正文READY Blob登记'
-          git push origin HEAD:${GITHUB_HEAD_REF}
       - name: Resolve new, touched or active project scope
         shell: bash
         run: |
