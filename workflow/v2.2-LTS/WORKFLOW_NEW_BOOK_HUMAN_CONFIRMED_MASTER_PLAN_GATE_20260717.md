@@ -3,6 +3,8 @@
 状态：MANDATORY_OVERLAY
 生效范围：所有新书立项、旧书重开大纲以及尚未建立锁定总纲的项目。
 
+本门禁优先于基础流程包中任何“先生成最终发布资料、后锁定总纲”的旧顺序描述。
+
 ## 一、核心规则
 
 任何新书在创建CH001章节合同或正文之前，必须先完成“多方案规划—人工选择—规划固化—生产锁定”。不得先写正文，再补大纲。
@@ -27,6 +29,31 @@
    - `工程元数据/MASTER_PLAN_LOCK.json`：记录人工确认凭证、文件引用和锁定范围；
    - `audits/HUMAN_MASTER_PLAN_DECISION_YYYYMMDD.json`：保存人工选择事实。
 6. 只有上述文件齐全且状态为`HUMAN_CONFIRMED_LOCKED`，才允许建立CH001章节合同。
+
+## 二点五、最终发布资料派生门禁
+
+账号、平台和作者名可以在选题确定后先确认，但这只绑定发布身份，不代表最终发布资料已经获批。
+
+在全书方案达到 `HUMAN_CONFIRMED_LOCKED` 之前，下列内容只能标记为 `CANDIDATE_DRAFT_ONLY`：
+
+- 最终书名；
+- 最终平台标签；
+- 最终简介；
+- 主角展示位；
+- 封面提示词；
+- 封面成品。
+
+它们不得被标记为 `PUBLICATION_SETUP_READY`，不得用于平台建书、上传或占位，也不得在总纲锁定后未经复核直接沿用。
+
+`TOMATO_PUBLICATION_SETUP` 必须从当前锁定总纲派生最终发布资料，并验证：
+
+- `HUMAN_DECISION_RECEIPT`：存在用户明确选择全书方案的事实凭证；
+- `MASTER_PLAN_LOCK`：状态为 `HUMAN_CONFIRMED_LOCKED`；
+- `LOCKED_MASTER_PLAN_DERIVATION_RECEIPT`：最终书名、标签、简介、主角展示位和封面视觉均能追溯到锁定总纲；
+- `PUBLICATION_SETUP_RECEIPT`：最终发布字段已经完成并经用户确认；
+- 封面提示词必须基于锁定主线、关系承诺和核心视觉重新展示，只有用户明确批准后才能生成封面。
+
+缺少任一项时，状态必须为 `BLOCKED_PUBLICATION_BEFORE_MASTER_PLAN_LOCK`，不得生成或上传最终发布资料。
 
 ## 三、写作期强制执行
 
@@ -64,7 +91,7 @@
 
 ## 五、失败关闭
 
-下列任一情况必须阻断新章节生产：
+下列任一情况必须阻断新章节生产或最终发布资料生成：
 - 未提供多个方案供人工选择；
 - 没有人工明确确认；
 - 缺少逐卷或逐章规划；
@@ -72,9 +99,10 @@
 - 当前章节不在卷层文件中；
 - 章节合同未引用锁定规划；
 - 规划文件被修改但没有人工变更凭证；
-- 正文核心事件偏离规划且未获人工批准。
+- 正文核心事件偏离规划且未获人工批准；
+- 总纲未锁定却生成、复用或上传最终标签、简介、主角展示位、封面提示词或封面。
 
-错误码：`NEW_BOOK_MASTER_PLAN_GATE_BLOCKED`、`HUMAN_PLAN_DECISION_MISSING`、`CHAPTER_PLAN_ALIGNMENT_FAIL`、`UNAUTHORIZED_MASTER_PLAN_CHANGE`。
+错误码：`NEW_BOOK_MASTER_PLAN_GATE_BLOCKED`、`HUMAN_PLAN_DECISION_MISSING`、`CHAPTER_PLAN_ALIGNMENT_FAIL`、`UNAUTHORIZED_MASTER_PLAN_CHANGE`、`BLOCKED_PUBLICATION_BEFORE_MASTER_PLAN_LOCK`。
 
 ## 六、旧项目触发
 
