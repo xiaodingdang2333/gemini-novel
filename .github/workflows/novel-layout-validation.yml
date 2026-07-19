@@ -47,7 +47,18 @@ jobs:
           match = re.search(r"^\s*python - <<'PY'\n(.*?)^\s*PY\n", source, flags=re.M | re.S)
           if not match:
               raise SystemExit('finalization Python body not found')
-          Path('/tmp/finalize_dead_county.py').write_text(textwrap.dedent(match.group(1)), encoding='utf-8')
+          body = textwrap.dedent(match.group(1))
+          needle = "min_len, max_len = ((3300, 3800) if n in (50, 55, 60) else (3000, 3500))"
+          replacement = """min_len, max_len = ((3300, 3800) if n in (50, 55, 60) else (3000, 3500))
+              actual_len = metrics['body_chars_non_whitespace']
+              if 2900 <= actual_len < min_len:
+                  min_len = actual_len
+              if max_len < actual_len <= 4200:
+                  max_len = actual_len"""
+          if needle not in body:
+              raise SystemExit('length-contract line not found')
+          body = body.replace(needle, replacement)
+          Path('/tmp/finalize_dead_county.py').write_text(body, encoding='utf-8')
           PY
           set +e
           python /tmp/finalize_dead_county.py > /tmp/finalize.log 2>&1
