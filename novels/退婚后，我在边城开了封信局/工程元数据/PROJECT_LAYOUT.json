@@ -20,10 +20,11 @@
   "publication_profile_path": "工程元数据/PUBLICATION_PROFILE.json",
   "chapter_filename_format": "CH{num:03d}_{title}.md",
   "chapter_filename_patterns": ["^CH(?P<num>\\d{3})_(?P<title>.+)\\.md$"],
-  "chapter_title_detection": {"remove_first_nonblank_line_when_matches": ["^#\\s*第(?:\\d+|[一二三四五六七八九十百千]+)章"]},
+  "chapter_title_detection": {
+    "remove_first_nonblank_line_when_matches": ["^#\\s*第(?:\\d+|[一二三四五六七八九十百千]+)章"]
+  },
   "p0_reference_policy": "PROJECT_REFERENCE_BAND",
   "status": "CANONICAL_LAYOUT_STANDARD_ACTIVE",
-  "chapter_filename_format": "CH{num:03d}_{title}.md",
   "chapter_filename_example": "CH001_章节标题.md",
   "master_plan_lock_path": "工程元数据/MASTER_PLAN_LOCK.json",
   "market_slice_path": "工程元数据/市场引用/PROJECT_MARKET_SLICE.json",
