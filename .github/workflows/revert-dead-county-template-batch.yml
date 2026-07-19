@@ -1,0 +1,37 @@
+name: Revert Dead County Template Batch
+
+on:
+  push:
+    branches:
+      - 'revert/dead-county-ch036-ch063-template-20260719'
+    paths:
+      - 'handoff/revert-dead-county-template-batch.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: revert-dead-county-template-batch
+  cancel-in-progress: false
+
+jobs:
+  revert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Revert invalid CH036-CH063 production and remove temporary driver
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git revert -m 1 --no-commit 7be8fe6f1bd8380699d52712a946fcf5f9de066b
+          git revert -m 1 --no-commit 916807c4f9e20925105d17bb617990fc14644b9f
+          git rm -f .github/workflows/revert-dead-county-template-batch.yml
+          git rm -f handoff/revert-dead-county-template-batch.json
+          git add -A
+          git commit -m '回滚CH036至CH063模板化无效生产'
+          git push origin HEAD:${{ github.ref_name }}
