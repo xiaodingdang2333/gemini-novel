@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "project_id": "frontier-letter-office-001",
+  "status": "HUMAN_CONFIRMED_LOCKED",
+  "selected_plan_id": "A_FRONTIER_LETTER_NETWORK_180",
+  "decision_ref": "audits/HUMAN_MASTER_PLAN_DECISION_20260719.json",
+  "master_outline_ref": "全书总纲.md",
+  "volume_plan_refs": [
+    "L1_卷层/VOL01_三百封无人敢送的信.md",
+    "L1_卷层/VOL02_盐道上的回信.md",
+    "L1_卷层/VOL03_烽堡没有等到的家书.md",
+    "L1_卷层/VOL04_城门外的寄信人.md",
+    "L1_卷层/VOL05_谁有资格让信抵达.md",
+    "L1_卷层/VOL06_万封信抵达人间.md"
+  ],
+  "planned_total_volumes": 6,
+  "planned_total_chapters": 180,
+  "planned_total_words": "约54万字",
+  "chapter_length_policy": {"normal": "2800—3300字"},
+  "write_preconditions": ["READ_00_CONTROL", "READ_MASTER_OUTLINE", "READ_CURRENT_VOLUME_PLAN", "MATCH_CHAPTER_ID_AND_SUMMARY", "BIND_CHAPTER_CONTRACT_TO_PLAN"],
+  "deviation_policy": "FAIL_CLOSED",
+  "unauthorized_change_status": "BLOCKED_PLAN_DEVIATION",
+  "human_change_receipt_required": true,
+  "last_confirmed_at": "2026-07-19T00:00:00+08:00",
+  "locked_file_sha256": {
+    "全书总纲.md": "750f107d81269445a21fba415596281b32c53d01e796ee1879d139c6f32b9a15",
+    "L1_卷层/VOL01_三百封无人敢送的信.md": "3bb71ad3a50d3ac2c0c0dbed0dca9108121ae8426a0eaed84f81bfdc7368272c",
+    "L1_卷层/VOL02_盐道上的回信.md": "af52a29614cf0fbef3674856b945d97355f0197c7ff622bfae268e3144666084",
+    "L1_卷层/VOL03_烽堡没有等到的家书.md": "47152d381ac4a904ee9ae8245343437b86c3187202fb9cc7e03af27dcfcfb314",
+    "L1_卷层/VOL04_城门外的寄信人.md": "0558de7441833301a387eba939c183eb28f808d6332f0db2c916252f12a8df83",
+    "L1_卷层/VOL05_谁有资格让信抵达.md": "8da9788817dadd9444b6050523fb751a0363cca69a24ed9e1382242295173f42",
+    "L1_卷层/VOL06_万封信抵达人间.md": "d41a20967242814de2c93ab6d9367bca34d0004ab2fb770059c498331a7342f8"
+  },
+  "lock_version": 1,
+  "target_length_completion_status": "COMPLETE_CH001_CH180",
+  "target_length_measurement": "body_non_whitespace_chinese_chars"
+}

@@ -1,0 +1,192 @@
+{
+  "gate": "MASTER_PLAN_LOCK_GATE_V2",
+  "project": "退婚后，我在边城开了封信局",
+  "checked_at": "2026-07-19T08:24:17.665444+00:00",
+  "result": "PASS",
+  "checks": [
+    {
+      "code": "MASTER_PLAN_LOCK_EXISTS",
+      "result": "PASS",
+      "evidence": "novels/退婚后，我在边城开了封信局/工程元数据/MASTER_PLAN_LOCK.json"
+    },
+    {
+      "code": "MASTER_PLAN_LOCK_SCHEMA",
+      "result": "PASS",
+      "evidence": "1.0"
+    },
+    {
+      "code": "MASTER_PLAN_PROJECT_MATCH",
+      "result": "PASS",
+      "evidence": {
+        "lock": "frontier-letter-office-001",
+        "project": "frontier-letter-office-001"
+      }
+    },
+    {
+      "code": "HUMAN_CONFIRMED_LOCKED",
+      "result": "PASS",
+      "evidence": "HUMAN_CONFIRMED_LOCKED"
+    },
+    {
+      "code": "HUMAN_DECISION_RECEIPT_EXISTS",
+      "result": "PASS",
+      "evidence": "/home/admin/chatgpt-novel-production-system/novels/退婚后，我在边城开了封信局/audits/HUMAN_MASTER_PLAN_DECISION_20260719.json"
+    },
+    {
+      "code": "HUMAN_DECISION_PROJECT_MATCH",
+      "result": "PASS",
+      "evidence": "frontier-letter-office-001"
+    },
+    {
+      "code": "HUMAN_DECISION_PLAN_MATCH",
+      "result": "PASS",
+      "evidence": {
+        "decision": "A_FRONTIER_LETTER_NETWORK_180",
+        "lock": "A_FRONTIER_LETTER_NETWORK_180"
+      }
+    },
+    {
+      "code": "MASTER_OUTLINE_EXISTS",
+      "result": "PASS",
+      "evidence": "/home/admin/chatgpt-novel-production-system/novels/退婚后，我在边城开了封信局/全书总纲.md"
+    },
+    {
+      "code": "VOLUME_REF_COUNT",
+      "result": "PASS",
+      "evidence": [
+        "L1_卷层/VOL01_三百封无人敢送的信.md",
+        "L1_卷层/VOL02_盐道上的回信.md",
+        "L1_卷层/VOL03_烽堡没有等到的家书.md",
+        "L1_卷层/VOL04_城门外的寄信人.md",
+        "L1_卷层/VOL05_谁有资格让信抵达.md",
+        "L1_卷层/VOL06_万封信抵达人间.md"
+      ]
+    },
+    {
+      "code": "VOLUME_EXISTS:L1_卷层/VOL01_三百封无人敢送的信.md",
+      "result": "PASS",
+      "evidence": "/home/admin/chatgpt-novel-production-system/novels/退婚后，我在边城开了封信局/L1_卷层/VOL01_三百封无人敢送的信.md"
+    },
+    {
+      "code": "VOLUME_EXISTS:L1_卷层/VOL02_盐道上的回信.md",
+      "result": "PASS",
+      "evidence": "/home/admin/chatgpt-novel-production-system/novels/退婚后，我在边城开了封信局/L1_卷层/VOL02_盐道上的回信.md"
+    },
+    {
+      "code": "VOLUME_EXISTS:L1_卷层/VOL03_烽堡没有等到的家书.md",
+      "result": "PASS",
+      "evidence": "/home/admin/chatgpt-novel-production-system/novels/退婚后，我在边城开了封信局/L1_卷层/VOL03_烽堡没有等到的家书.md"
+    },
+    {
+      "code": "VOLUME_EXISTS:L1_卷层/VOL04_城门外的寄信人.md",
+      "result": "PASS",
+      "evidence": "/home/admin/chatgpt-novel-production-system/novels/退婚后，我在边城开了封信局/L1_卷层/VOL04_城门外的寄信人.md"
+    },
+    {
+      "code": "VOLUME_EXISTS:L1_卷层/VOL05_谁有资格让信抵达.md",
+      "result": "PASS",
+      "evidence": "/home/admin/chatgpt-novel-production-system/novels/退婚后，我在边城开了封信局/L1_卷层/VOL05_谁有资格让信抵达.md"
+    },
+    {
+      "code": "VOLUME_EXISTS:L1_卷层/VOL06_万封信抵达人间.md",
+      "result": "PASS",
+      "evidence": "/home/admin/chatgpt-novel-production-system/novels/退婚后，我在边城开了封信局/L1_卷层/VOL06_万封信抵达人间.md"
+    },
+    {
+      "code": "CHAPTER_COVERAGE_CONTINUOUS",
+      "result": "PASS",
+      "evidence": {
+        "planned": 180,
+        "found": 180,
+        "first": 1,
+        "last": 180
+      }
+    },
+    {
+      "code": "TARGET_LENGTH_COMPLETE",
+      "result": "PASS",
+      "evidence": []
+    },
+    {
+      "code": "LOCKED_SHA:全书总纲.md",
+      "result": "PASS",
+      "evidence": {
+        "expected": "750f107d81269445a21fba415596281b32c53d01e796ee1879d139c6f32b9a15",
+        "actual": "750f107d81269445a21fba415596281b32c53d01e796ee1879d139c6f32b9a15"
+      }
+    },
+    {
+      "code": "LOCKED_SHA:L1_卷层/VOL01_三百封无人敢送的信.md",
+      "result": "PASS",
+      "evidence": {
+        "expected": "3bb71ad3a50d3ac2c0c0dbed0dca9108121ae8426a0eaed84f81bfdc7368272c",
+        "actual": "3bb71ad3a50d3ac2c0c0dbed0dca9108121ae8426a0eaed84f81bfdc7368272c"
+      }
+    },
+    {
+      "code": "LOCKED_SHA:L1_卷层/VOL02_盐道上的回信.md",
+      "result": "PASS",
+      "evidence": {
+        "expected": "af52a29614cf0fbef3674856b945d97355f0197c7ff622bfae268e3144666084",
+        "actual": "af52a29614cf0fbef3674856b945d97355f0197c7ff622bfae268e3144666084"
+      }
+    },
+    {
+      "code": "LOCKED_SHA:L1_卷层/VOL03_烽堡没有等到的家书.md",
+      "result": "PASS",
+      "evidence": {
+        "expected": "47152d381ac4a904ee9ae8245343437b86c3187202fb9cc7e03af27dcfcfb314",
+        "actual": "47152d381ac4a904ee9ae8245343437b86c3187202fb9cc7e03af27dcfcfb314"
+      }
+    },
+    {
+      "code": "LOCKED_SHA:L1_卷层/VOL04_城门外的寄信人.md",
+      "result": "PASS",
+      "evidence": {
+        "expected": "0558de7441833301a387eba939c183eb28f808d6332f0db2c916252f12a8df83",
+        "actual": "0558de7441833301a387eba939c183eb28f808d6332f0db2c916252f12a8df83"
+      }
+    },
+    {
+      "code": "LOCKED_SHA:L1_卷层/VOL05_谁有资格让信抵达.md",
+      "result": "PASS",
+      "evidence": {
+        "expected": "8da9788817dadd9444b6050523fb751a0363cca69a24ed9e1382242295173f42",
+        "actual": "8da9788817dadd9444b6050523fb751a0363cca69a24ed9e1382242295173f42"
+      }
+    },
+    {
+      "code": "LOCKED_SHA:L1_卷层/VOL06_万封信抵达人间.md",
+      "result": "PASS",
+      "evidence": {
+        "expected": "d41a20967242814de2c93ab6d9367bca34d0004ab2fb770059c498331a7342f8",
+        "actual": "d41a20967242814de2c93ab6d9367bca34d0004ab2fb770059c498331a7342f8"
+      }
+    },
+    {
+      "code": "LOCKED_SHA_SET_EXACT",
+      "result": "PASS",
+      "evidence": {
+        "expected": [
+          "L1_卷层/VOL01_三百封无人敢送的信.md",
+          "L1_卷层/VOL02_盐道上的回信.md",
+          "L1_卷层/VOL03_烽堡没有等到的家书.md",
+          "L1_卷层/VOL04_城门外的寄信人.md",
+          "L1_卷层/VOL05_谁有资格让信抵达.md",
+          "L1_卷层/VOL06_万封信抵达人间.md",
+          "全书总纲.md"
+        ],
+        "actual": [
+          "L1_卷层/VOL01_三百封无人敢送的信.md",
+          "L1_卷层/VOL02_盐道上的回信.md",
+          "L1_卷层/VOL03_烽堡没有等到的家书.md",
+          "L1_卷层/VOL04_城门外的寄信人.md",
+          "L1_卷层/VOL05_谁有资格让信抵达.md",
+          "L1_卷层/VOL06_万封信抵达人间.md",
+          "全书总纲.md"
+        ]
+      }
+    }
+  ],
+  "blocking_codes": []
+}
