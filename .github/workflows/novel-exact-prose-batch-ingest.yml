@@ -1,0 +1,54 @@
+name: Novel Exact Prose Batch Ingest
+
+on:
+  push:
+    branches:
+      - 'novel/**'
+    paths:
+      - 'handoff/exact-prose-batches/*.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: novel-exact-prose-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: ${{ !contains(github.event.head_commit.message, '[exact-prose-ingest]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ingest exact model-authored prose payloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(handoff/exact-prose-batches/*.json)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo 'No pending exact-prose payloads.'
+            exit 0
+          fi
+          for file in "${files[@]}"; do
+            python scripts/novel_exact_prose_batch_ingest.py --root . --payload "$file"
+          done
+      - name: Commit deterministic engineering outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet && git diff --cached --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+            echo 'No generated changes.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m '[exact-prose-ingest] apply authored chapter batch'
+          git push origin HEAD:${{ github.ref_name }}
