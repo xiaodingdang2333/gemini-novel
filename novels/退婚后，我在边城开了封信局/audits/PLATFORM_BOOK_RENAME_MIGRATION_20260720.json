@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "PLATFORM_BOOK_RENAME_MIGRATION_20260720_FRONTIER_LETTER_OFFICE",
+  "result": "PASS",
+  "confirmed_by": "user",
+  "confirmed_at": "2026-07-20",
+  "platform": "番茄小说",
+  "fanqie_account": "account-a",
+  "expected_author_name": "西大水怪",
+  "fanqie_book_id": "7660787631877278744",
+  "migration_type": "EXISTING_PLATFORM_BOOK_RENAMED_AND_REPURPOSED",
+  "from_project": {
+    "project_id": "male-harem-e2e-001",
+    "title": "她们都以为我只救了她",
+    "project_path": "novels/她们都以为我只救了她",
+    "legacy_formal_until": 3,
+    "disposition": "RENAMED_AND_SUPERSEDED",
+    "prose_continuation_allowed": false,
+    "upload_allowed": false
+  },
+  "to_project": {
+    "project_id": "frontier-letter-office-001",
+    "title": "退婚后，我在边城开了封信局",
+    "project_path": "novels/退婚后，我在边城开了封信局",
+    "canonical_formal_until": 10,
+    "authority": "SOLE_CANONICAL_PROJECT_FOR_PLATFORM_BOOK_ID",
+    "prose_continuation_allowed": true,
+    "upload_allowed_subject_to_existing_upload_gates": true
+  },
+  "identity_interpretation": "SAME_PLATFORM_WORK_RENAMED_NOT_DUPLICATE_BOOK_ID",
+  "routing_rules": [
+    "OLD_PROJECT_MUST_NOT_CONTINUE",
+    "OLD_PROJECT_MUST_NOT_UPLOAD",
+    "ALL_NEW_PROSE_AND_UPLOADS_ROUTE_TO_FRONTIER_LETTER_OFFICE_001",
+    "LEGACY_FILES_REMAIN_HISTORICAL_AUDIT_EVIDENCE_ONLY"
+  ],
+  "blocking_reasons": []
+}
