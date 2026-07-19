@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH059-V16-REWRITE",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH059",
+  "formal_path": "正文/CH059_病牌也能拿来骗粮.md",
+  "formal_utf8_sha256": "0cc9088dbc2d6457da8e5c6669a3372cf5a37f47d0c261fed0d910e2caa9c0a3",
+  "formal_git_blob_sha": "17bf97c1ad24dcf471b3f6b5985556cc602ef3cb",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH059_CONTRACT.json",
+  "contract_content_sha256": "562de193338a20b58a3dbd960817951945fa6fa673a000474fa61c83c99dc115",
+  "authorization_ref": "章节授权/CH059_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3088,
+      "paragraph_count": 116,
+      "short_paragraph_le40_ratio": 0.75,
+      "dialogue_led_paragraph_ratio": 0.0862,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "病牌冒领并非单纯个人贪粮。",
+      "韩魁追到人牙团伙的分粮与控制链。",
+      "被胁迫帮工与组织者被区分。"
+    ],
+    "open_debts": [
+      "人牙团伙核心成员仍有逃逸。",
+      "被控制者的身份与去留需要重新核验。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH063_SOURCE_REVIEW_REWRITE_20260719.json",
+    "reviewed_formal_utf8_sha256": "0cc9088dbc2d6457da8e5c6669a3372cf5a37f47d0c261fed0d910e2caa9c0a3",
+    "audit_scope": "CH001_CH063_CURRENT_BLOB_RANGE_REWRITE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH059.json",
+    "next_hard_inheritance": [
+      "人牙团伙核心成员仍有逃逸。",
+      "被控制者的身份与去留需要重新核验。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH063_REWRITE_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

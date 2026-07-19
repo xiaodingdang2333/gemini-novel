@@ -18,7 +18,7 @@ on:
       - '.github/workflows/novel-layout-validation.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate-layout:
@@ -76,11 +76,23 @@ jobs:
               print(project)
           PY
           cat /tmp/projects.txt
-      - name: Validate selected projects
+      - name: Validate selected projects and persist exact failure
         shell: bash
         run: |
+          set +e
           args=()
           while IFS= read -r project; do
             [ -z "$project" ] || args+=(--project-dir "$project")
           done < /tmp/projects.txt
           python scripts/validate_novel_project_layout.py "${args[@]}" --json-output /tmp/novel-layout-validation.json
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then
+            cp /tmp/novel-layout-validation.json handoff/NOVEL_LAYOUT_ERROR_PR75.json
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add handoff/NOVEL_LAYOUT_ERROR_PR75.json
+            git commit -m '记录PR75目录校验精确失败项'
+            git push origin HEAD:${GITHUB_HEAD_REF}
+          fi
+          exit "$status"

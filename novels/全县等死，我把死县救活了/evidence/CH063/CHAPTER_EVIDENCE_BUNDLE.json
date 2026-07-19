@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH063-V16-REWRITE",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH063",
+  "formal_path": "正文/CH063_粮不先认户帖.md",
+  "formal_utf8_sha256": "3c5ca2794098e9b66a07b99d741d877d80f9bfbd903c72f2af60fee440aca9a4",
+  "formal_git_blob_sha": "107ca7317b079acb318e38f81f2feb8b0326b216",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH063_CONTRACT.json",
+  "contract_content_sha256": "fd7181152910656759295955a1a96261f184aa4b3bc6896e01665a179f07eb36",
+  "authorization_ref": "章节授权/CH063_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3376,
+      "paragraph_count": 136,
+      "short_paragraph_le40_ratio": 0.7647,
+      "dialogue_led_paragraph_ratio": 0.0735,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "工分只决定劳动分配部分，不取消病弱救济。",
+      "本地户帖不再自动排在临时住民之前。",
+      "反对者的既有役债与损失被单列。"
+    ],
+    "open_debts": [
+      "CH064新渠支线完工后的灌水分配。",
+      "入籍观察期与长期养人能力仍待推进。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH063_SOURCE_REVIEW_REWRITE_20260719.json",
+    "reviewed_formal_utf8_sha256": "3c5ca2794098e9b66a07b99d741d877d80f9bfbd903c72f2af60fee440aca9a4",
+    "audit_scope": "CH001_CH063_CURRENT_BLOB_RANGE_REWRITE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH063.json",
+    "next_hard_inheritance": [
+      "CH064新渠支线完工后的灌水分配。",
+      "入籍观察期与长期养人能力仍待推进。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH063_REWRITE_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}
