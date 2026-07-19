@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH067-V16-VOL02-CLOSE",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH067",
+  "formal_path": "正文/CH067_户帖第一次真的救了人.md",
+  "formal_utf8_sha256": "fe393228e364a14153f714a51c106b4ff2e39aa93ff78f867348dcfba3b7a9e8",
+  "formal_git_blob_sha": "b7cc668c4d6246711df90aa73bb8034e8e65fc12",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH067_CONTRACT.json",
+  "contract_content_sha256": "3791efdbeda3f0596faf19fddecb3ac85318a8f09d4b1098c6b492d6ae81e315",
+  "authorization_ref": "章节授权/CH067_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3000,
+      "paragraph_count": 109,
+      "short_paragraph_le40_ratio": 0.7523,
+      "dialogue_led_paragraph_ratio": 0.156,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "周禾在观察期内先获急救，药账不倒填为正式户救济。",
+      "公共急救池从身份结算中分离。",
+      "赵守田完成三十日核验成为首批真实新增户。",
+      "牛旺妻子受伤后跨册救济自动接上家庭与工段。"
+    ],
+    "open_debts": [
+      "正式净增仍未达到五十户。",
+      "事实生活户的后续照护仍比正式户接得慢。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture",
+      "no_loop_padding"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH070_SOURCE_REVIEW_VOL02_READY_20260719.json",
+    "reviewed_formal_utf8_sha256": "fe393228e364a14153f714a51c106b4ff2e39aa93ff78f867348dcfba3b7a9e8",
+    "audit_scope": "CH001_CH070_CURRENT_BLOB_RANGE_VOL02_READY"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH067.json",
+    "next_hard_inheritance": [
+      "正式净增仍未达到五十户。",
+      "事实生活户的后续照护仍比正式户接得慢。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH070_VOL02_READY_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

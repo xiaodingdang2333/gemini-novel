@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH068-V16-VOL02-CLOSE",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH068",
+  "formal_path": "正文/CH068_账能救人数字也能杀人.md",
+  "formal_utf8_sha256": "afb394fabfd1b2905d9a8fee77043ffffbec251a51444c095ed10b25f25b67e0",
+  "formal_git_blob_sha": "6bc98310de0ce663d26f2804d4a6cea0974a999a",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH068_CONTRACT.json",
+  "contract_content_sha256": "2a97e0688c05e40c5c40929dcd29a175ccdb636d3f063d97f3ef620e48934bfe",
+  "authorization_ref": "章节授权/CH068_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3138,
+      "paragraph_count": 105,
+      "short_paragraph_le40_ratio": 0.7238,
+      "dialogue_led_paragraph_ratio": 0.2667,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "十五户被逐户区分真实入籍需求与资源胁迫。",
+      "只有五户明确选择提前转正。",
+      "新渠等新公共物按实际投入和承担联合议事。",
+      "第三十日前主动迁入的二十七户到达青石。"
+    ],
+    "open_debts": [
+      "青石正式净增仍离五十户警戒线有缺口。",
+      "主动迁入队伍的二十七户结构与原籍责任待核。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture",
+      "no_loop_padding"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH070_SOURCE_REVIEW_VOL02_READY_20260719.json",
+    "reviewed_formal_utf8_sha256": "afb394fabfd1b2905d9a8fee77043ffffbec251a51444c095ed10b25f25b67e0",
+    "audit_scope": "CH001_CH070_CURRENT_BLOB_RANGE_VOL02_READY"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH068.json",
+    "next_hard_inheritance": [
+      "青石正式净增仍离五十户警戒线有缺口。",
+      "主动迁入队伍的二十七户结构与原籍责任待核。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH070_VOL02_READY_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

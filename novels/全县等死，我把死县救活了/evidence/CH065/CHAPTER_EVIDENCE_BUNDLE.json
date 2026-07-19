@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH065-V16-VOL02-CLOSE",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH065",
+  "formal_path": "正文/CH065_住满三十日才算留下.md",
+  "formal_utf8_sha256": "9b01d062db8da83199810d4f9e14c9626f47b21369b7bb1b1e63639cac7afc8f",
+  "formal_git_blob_sha": "fb4ec9f4a0be036df0b272cee129173b231628c1",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH065_CONTRACT.json",
+  "contract_content_sha256": "6544fdaa5d02821b16c9236453c94418176271a670b2d32f84ee7d1d196e60a2",
+  "authorization_ref": "章节授权/CH065_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3433,
+      "paragraph_count": 109,
+      "short_paragraph_le40_ratio": 0.7248,
+      "dialogue_led_paragraph_ratio": 0.2569,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3300,
+      "max": 3800,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "最低口粮、急救、工粮和离开自由不等待正式入籍。",
+      "长期田份、冬屋和固定役责在三十日后确认。",
+      "已发生的真实居住日可由独立生活痕迹追认。",
+      "旧户进入年度活户核验而非永久免查。"
+    ],
+    "open_debts": [
+      "郡府催要新增实户的压力升级。",
+      "冬屋与粮线可能使观察户改变选择。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture",
+      "no_loop_padding"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH070_SOURCE_REVIEW_VOL02_READY_20260719.json",
+    "reviewed_formal_utf8_sha256": "9b01d062db8da83199810d4f9e14c9626f47b21369b7bb1b1e63639cac7afc8f",
+    "audit_scope": "CH001_CH070_CURRENT_BLOB_RANGE_VOL02_READY"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH065.json",
+    "next_hard_inheritance": [
+      "郡府催要新增实户的压力升级。",
+      "冬屋与粮线可能使观察户改变选择。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH070_VOL02_READY_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}
