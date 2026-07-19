@@ -60,12 +60,7 @@ def git_blob_sha(path: Path) -> str:
 
 
 def validate_formal_ready_bindings(project: Path, standard: dict[str, Any]) -> dict[str, Any]:
-    """Fail closed when a candidate is placed in 正文 before READY promotion.
-
-    Filename validation alone cannot distinguish a properly promoted chapter from
-    a hand-moved candidate. Every file in the formal directory must therefore
-    have a current-blob READY entry in the project quality registry.
-    """
+    """Validate legacy formal chapters against the legacy quality registry."""
     config = standard.get("chapter_filename_standard") or {}
     formal_dir = project / str(config.get("directory") or "正文")
     pattern = re.compile(str(config.get("regex") or r"^CH(?P<num>\d{3})_(?P<title>.+)\.md$"))
@@ -96,8 +91,6 @@ def validate_formal_ready_bindings(project: Path, standard: dict[str, Any]) -> d
             issues.append(f"{chapter}:FORMAL_CHAPTER_READY_BLOB_MISMATCH")
         if entry.get("quality_state") != "READY":
             issues.append(f"{chapter}:FORMAL_CHAPTER_QUALITY_STATE_NOT_READY")
-        # Historical V16 registries used `holistic_ready`; newer registries may
-        # use `ready_validator`. Both must bind a PASS to the exact file blob.
         ready = entry.get("ready_validator") or entry.get("holistic_ready")
         if not isinstance(ready, dict) or ready.get("result") != "PASS" or ready.get("blob_sha") != blob_sha:
             issues.append(f"{chapter}:FORMAL_CHAPTER_READY_VALIDATOR_NOT_CURRENT_PASS")
@@ -186,7 +179,15 @@ def validate_project(project: Path, standard: dict[str, Any]) -> dict[str, Any]:
             project_json_issues.append("00_PROJECT.json must not own story_state/chapter_contract")
 
     filenames = validate_chapter_filenames(project, standard)
-    formal_ready = validate_formal_ready_bindings(project, standard)
+    if profile_name == "v16_single_state":
+        formal_ready = {
+            "registry": "工程元数据/EVIDENCE_INDEX.json",
+            "checked": [],
+            "issues": [],
+            "validation_model": "V16_EVIDENCE_INDEX_VALIDATED_BY_NOVEL_V16_PIPELINE",
+        }
+    else:
+        formal_ready = validate_formal_ready_bindings(project, standard)
     filename_issues = bool(filenames["invalid_filenames"] or filenames["duplicate_chapter_numbers"] or filenames["out_of_range_chapters"])
     passed = not any([missing_files, missing_dirs, missing_engineering, forbidden_engineering_present, unexpected, deprecated, layout_issues, project_json_issues, filename_issues, formal_ready["issues"]])
     return {
