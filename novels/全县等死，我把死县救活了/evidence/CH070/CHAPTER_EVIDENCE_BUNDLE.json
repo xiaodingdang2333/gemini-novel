@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH070-V16-VOL02-CLOSE",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH070",
+  "formal_path": "正文/CH070_从留住人到养活人.md",
+  "formal_utf8_sha256": "585e976bc5ccb1443604f66ffc78e641cc23e9325d310088e13eec23b8b9a431",
+  "formal_git_blob_sha": "4b956b4565fbe0b53eeb53ff8b1030ac3a95fb06",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH070_CONTRACT.json",
+  "contract_content_sha256": "a399fcf30e7d6f53a293c04fd87500ec8e6386d2aaae98021f80eb7a0ed72cdf",
+  "authorization_ref": "章节授权/CH070_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3367,
+      "paragraph_count": 130,
+      "short_paragraph_le40_ratio": 0.8077,
+      "dialogue_led_paragraph_ratio": 0.0231,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3300,
+      "max": 3800,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "青石公开最低生存、可安置和可长期承诺三种容量。",
+      "新到者先看真实粮、屋、水和工位而非虚假招户承诺。",
+      "冬屋、伤病、劳力与公共债按可交付能力重新安排。",
+      "郡府确认五十一户通过续存线，下一阶段转向商路和长期供粮。"
+    ],
+    "open_debts": [
+      "河西旧仓铜牌与无署名商函进入第三卷。",
+      "顾字旗、旧赈谷和稳定粮路仍需核实。",
+      "青石必须用商路、生产与债务管理养活新增人口。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture",
+      "no_loop_padding"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH070_SOURCE_REVIEW_VOL02_READY_20260719.json",
+    "reviewed_formal_utf8_sha256": "585e976bc5ccb1443604f66ffc78e641cc23e9325d310088e13eec23b8b9a431",
+    "audit_scope": "CH001_CH070_CURRENT_BLOB_RANGE_VOL02_READY"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH070.json",
+    "next_hard_inheritance": [
+      "河西旧仓铜牌与无署名商函进入第三卷。",
+      "顾字旗、旧赈谷和稳定粮路仍需核实。",
+      "青石必须用商路、生产与债务管理养活新增人口。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH070_VOL02_READY_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

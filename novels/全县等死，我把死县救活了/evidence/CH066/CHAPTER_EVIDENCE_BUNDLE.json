@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH066-V16-VOL02-CLOSE",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH066",
+  "formal_path": "正文/CH066_郡府只要一个好看的数.md",
+  "formal_utf8_sha256": "8f00b6fb54da8109e4d8e6408dd54311315e3fdbdf2bfbdaf4d6105f1662d057",
+  "formal_git_blob_sha": "40cfe76262f352ea867e048f5ff7ef1cca0fa1ff",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH066_CONTRACT.json",
+  "contract_content_sha256": "8670b6005d3a05b2e7ccf046dd10f393358cdab0704c09df3c7b25ed09d06f31",
+  "authorization_ref": "章节授权/CH066_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3133,
+      "paragraph_count": 128,
+      "short_paragraph_le40_ratio": 0.7812,
+      "dialogue_led_paragraph_ratio": 0.2109,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "郡府要求净增五十户且拒绝延期。",
+      "青石主表只报已完成的十九户并附观察与资源表。",
+      "观察户逐户确认是否同意提前计入。",
+      "郡府派魏承礼按四种痕迹直接抽查成户。"
+    ],
+    "open_debts": [
+      "三十日规则与郡府四痕即成户口径正面冲突。",
+      "若未达五十户，续存责任由陆沉承担。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture",
+      "no_loop_padding"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH070_SOURCE_REVIEW_VOL02_READY_20260719.json",
+    "reviewed_formal_utf8_sha256": "8f00b6fb54da8109e4d8e6408dd54311315e3fdbdf2bfbdaf4d6105f1662d057",
+    "audit_scope": "CH001_CH070_CURRENT_BLOB_RANGE_VOL02_READY"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH066.json",
+    "next_hard_inheritance": [
+      "三十日规则与郡府四痕即成户口径正面冲突。",
+      "若未达五十户，续存责任由陆沉承担。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH070_VOL02_READY_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

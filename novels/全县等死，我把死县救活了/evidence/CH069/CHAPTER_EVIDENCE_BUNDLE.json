@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH069-V16-VOL02-CLOSE",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH069",
+  "formal_path": "正文/CH069_五十一户没有一个死人挂册.md",
+  "formal_utf8_sha256": "97f7eea3e5a2816602f6c5232da88e1151d7e14fee00bc879b2eefa6d2e6fc0f",
+  "formal_git_blob_sha": "bf851626e195d9a7ec2a52c3474293aa42fd5bab",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH069_CONTRACT.json",
+  "contract_content_sha256": "6e82125feadea8d48206c242937540ae1ff39a59ad70edb1f34a72afba67d2c7",
+  "authorization_ref": "章节授权/CH069_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3489,
+      "paragraph_count": 140,
+      "short_paragraph_le40_ratio": 0.8071,
+      "dialogue_led_paragraph_ratio": 0.1286,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "石梁二十七户总文被还原为二十二个实际生活单位。",
+      "青石没有为越线提前计算不真实分户。",
+      "满仓未被虚构为独立户，延期者未被强按。",
+      "郡府确认净增五十一户且未发现死人挂册。"
+    ],
+    "open_debts": [
+      "安全粮只剩八日半。",
+      "冬屋仍缺二十二间。",
+      "新增人口的长期生计与商路尚未解决。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture",
+      "no_loop_padding"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH070_SOURCE_REVIEW_VOL02_READY_20260719.json",
+    "reviewed_formal_utf8_sha256": "97f7eea3e5a2816602f6c5232da88e1151d7e14fee00bc879b2eefa6d2e6fc0f",
+    "audit_scope": "CH001_CH070_CURRENT_BLOB_RANGE_VOL02_READY"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH069.json",
+    "next_hard_inheritance": [
+      "安全粮只剩八日半。",
+      "冬屋仍缺二十二间。",
+      "新增人口的长期生计与商路尚未解决。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH070_VOL02_READY_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

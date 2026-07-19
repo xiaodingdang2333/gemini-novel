@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH064-V16-VOL02-CLOSE",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH064",
+  "formal_path": "正文/CH064_第一股水不先认谁的田.md",
+  "formal_utf8_sha256": "732325570290fc94e9778bea19c80bdf1ddeed5c96209ffd5115880f28c352a2",
+  "formal_git_blob_sha": "1628c6700747c8299ae2613d626c5739ca519834",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH064_CONTRACT.json",
+  "contract_content_sha256": "308377444b26289e3163d0e166fc0579b55323676bb72fcab10dde4f237d8750",
+  "authorization_ref": "章节授权/CH064_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3022,
+      "paragraph_count": 86,
+      "short_paragraph_le40_ratio": 0.6628,
+      "dialogue_led_paragraph_ratio": 0.1047,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "新渠首轮水没有按本地或新户身份排序。",
+      "柳河旧田与安置田分别获得保命水和播种水。",
+      "病后工田被纳入公共最低水量。",
+      "暗口偷水按具体损失、修复和下一轮份额处理。"
+    ],
+    "open_debts": [
+      "三十日真实居住期需要正式落地。",
+      "新渠稳定水量仍低于全部计划田需求。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture",
+      "no_loop_padding"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH070_SOURCE_REVIEW_VOL02_READY_20260719.json",
+    "reviewed_formal_utf8_sha256": "732325570290fc94e9778bea19c80bdf1ddeed5c96209ffd5115880f28c352a2",
+    "audit_scope": "CH001_CH070_CURRENT_BLOB_RANGE_VOL02_READY"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH064.json",
+    "next_hard_inheritance": [
+      "三十日真实居住期需要正式落地。",
+      "新渠稳定水量仍低于全部计划田需求。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH070_VOL02_READY_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}
