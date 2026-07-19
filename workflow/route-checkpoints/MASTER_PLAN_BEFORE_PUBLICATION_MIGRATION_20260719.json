@@ -3,7 +3,9 @@
   "decision_id": "MASTER_PLAN_BEFORE_PUBLICATION_MIGRATION_20260719",
   "source_pr": 76,
   "source_branch": "agent/master-plan-before-publication",
+  "migration_pr": 80,
   "migration_branch": "policy/master-plan-before-publication-v16-20260719",
+  "migration_merge_sha": "15332b58321d62deda924b0774a2c00e5cb6ee18",
   "decision": "PORT_CORE_RULE_ONLY_TO_CURRENT_V16",
   "ported_rule": "Final Tomato publication metadata and cover assets must be derived from a human-confirmed locked master plan; pre-lock assets are candidate drafts only.",
   "files_updated": [
@@ -16,8 +18,12 @@
     "outdated workflow.json rewrite",
     "outdated PROTOCOL_GATE_BINDINGS.json base snapshot"
   ],
-  "reason": "The old branch is 98 commits behind main. Current mandatory overlays already have higher precedence than base bundles, so the rule is migrated as a minimal current-V16 change without restoring obsolete workflow content.",
-  "old_pr_close_after_merge": true,
-  "old_branch_delete_after_close": true,
-  "result": "PENDING_CI_AND_MERGE"
+  "reason": "The old branch was 98 commits behind main. Current mandatory overlays already have higher precedence than base bundles, so the rule was migrated as a minimal current-V16 change without restoring obsolete workflow content.",
+  "validation": {
+    "novel_v16_pipeline": "SUCCESS"
+  },
+  "old_pr_state": "CLOSED_SUPERSEDED_BY_PR_80",
+  "old_branch_deleted": true,
+  "migration_branch_deleted": true,
+  "result": "COMPLETED"
 }
