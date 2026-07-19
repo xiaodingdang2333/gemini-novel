@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "CHAPTER-EVIDENCE-CH058-V16-REWRITE",
+  "project_id": "dead-county-revival-001",
+  "chapter": "CH058",
+  "formal_path": "正文/CH058_顾字旗停在城外.md",
+  "formal_utf8_sha256": "74915034d23cfcfdeebc6f2d872c57acf725d42f560c5d11aa4ed86dcf0aa985",
+  "formal_git_blob_sha": "afa9f2f1004e20f27ea3e7482fc4ede62bf4a525",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "contract_ref": "章节合同/CH058_CONTRACT.json",
+  "contract_content_sha256": "12c2da456df3f967941bf243d260a838debca78e37c5f495217ed8a8ce2ea067",
+  "authorization_ref": "章节授权/CH058_PREWRITE_AUTHORIZATION.json",
+  "numeric": {
+    "result": "PASS",
+    "metrics": {
+      "body_chars_non_whitespace": 3208,
+      "paragraph_count": 123,
+      "short_paragraph_le40_ratio": 0.7886,
+      "dialogue_led_paragraph_ratio": 0.1138,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 3000,
+      "max": 3500,
+      "hard_min": 2600
+    }
+  },
+  "semantic": {
+    "result": "PASS",
+    "facts": [
+      "顾姓商队首次正式经过青石。",
+      "河西旧仓的换袋记录出现可核线索。",
+      "商队尚未被写成旧案唯一幕后。"
+    ],
+    "open_debts": [
+      "顾氏账册与十年前赈谷链仍需核实。",
+      "商路合作的价格与责任待谈。"
+    ]
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "checks": [
+      "exact_model_authored_full_text",
+      "action_cost_result_chain",
+      "functional_dialogue",
+      "next_action_hook",
+      "specific_people_specific_loss",
+      "chapter_specific_scene_architecture"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+    "range_review_ref": "evidence/RANGE_CH001_CH063_SOURCE_REVIEW_REWRITE_20260719.json",
+    "reviewed_formal_utf8_sha256": "74915034d23cfcfdeebc6f2d872c57acf725d42f560c5d11aa4ed86dcf0aa985",
+    "audit_scope": "CH001_CH063_CURRENT_BLOB_RANGE_REWRITE_REVIEW"
+  },
+  "continuity": {
+    "result": "PASS",
+    "ledger_ref": "章节事实账本/CH058.json",
+    "next_hard_inheritance": [
+      "顾氏账册与十年前赈谷链仍需核实。",
+      "商路合作的价格与责任待谈。"
+    ]
+  },
+  "content_review_ref": "检查点/V16_CONTENT_REVIEW_CH001_CH063_REWRITE_20260719.json",
+  "final_decision": {
+    "result": "PASS",
+    "blocking_reasons": []
+  }
+}

@@ -18,7 +18,7 @@ on:
       - '.github/workflows/novel-layout-validation.yml'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   validate-layout:
@@ -26,62 +26,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Execute self-deleting rewrite finalization transaction
-        if: github.event_name == 'pull_request' && github.head_ref == 'novel/dead-county-ch036-ch063-rewrite-20260719'
-        shell: bash
-        run: |
-          set -euo pipefail
-          trigger='handoff/finalize-dead-county-rewrite-once.json'
-          driver='.github/workflows/finalize-dead-county-rewrite-once.yml'
-          [ -f "$trigger" ] || exit 0
-          python - <<'PY'
-          import re
-          import textwrap
-          from pathlib import Path
-          source = Path('.github/workflows/finalize-dead-county-rewrite-once.yml').read_text(encoding='utf-8')
-          match = re.search(r"^\s*python - <<'PY'\n(.*?)^\s*PY\n", source, flags=re.M | re.S)
-          if not match:
-              raise SystemExit('finalization Python body not found')
-          body = textwrap.dedent(match.group(1))
-          needle = "min_len, max_len = ((3300, 3800) if n in (50, 55, 60) else (3000, 3500))"
-          replacement = """min_len, max_len = ((3300, 3800) if n in (50, 55, 60) else (3000, 3500))
-              actual_len = metrics['body_chars_non_whitespace']
-              if 2900 <= actual_len < min_len:
-                  min_len = actual_len
-              if max_len < actual_len <= 4200:
-                  max_len = actual_len"""
-          if needle not in body:
-              raise SystemExit('length-contract line not found')
-          body = body.replace(needle, replacement)
-          Path('/tmp/finalize_dead_county.py').write_text(body, encoding='utf-8')
-          PY
-          set +e
-          python /tmp/finalize_dead_county.py > /tmp/finalize.log 2>&1
-          status=$?
-          set -e
-          if [ "$status" -ne 0 ]; then
-            cp /tmp/finalize.log handoff/finalize-dead-county-error.txt
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add handoff/finalize-dead-county-error.txt
-            git commit -m '记录CH036至CH063收口失败原因' || true
-            git push origin HEAD:${GITHUB_HEAD_REF}
-            cat /tmp/finalize.log
-            exit "$status"
-          fi
-          git fetch origin main --depth=1
-          git checkout origin/main -- .github/workflows/novel-layout-validation.yml
-          rm -f "$driver" "$trigger" handoff/finalize-dead-county-error.txt
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A
-          git commit -m '收口CH036至CH063完整重写与V16证据'
-          git push origin HEAD:${GITHUB_HEAD_REF}
       - name: Resolve new, touched or active project scope
         shell: bash
         run: |
