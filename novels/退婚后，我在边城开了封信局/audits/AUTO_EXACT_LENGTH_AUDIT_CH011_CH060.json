@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "audit_id": "FRONTIER_LETTER_OFFICE_EXACT_LENGTH_CH011_CH060",
-  "generated_at": "2026-07-20T02:20:48.918092+00:00",
+  "generated_at": "2026-07-20T02:22:24.848465+00:00",
   "measurement": "body_non_whitespace_characters_excluding_markdown_heading",
   "target_band": {
     "min": 2800,
@@ -11,7 +11,7 @@
   "summary": {
     "range": "CH011_CH060",
     "expected": 50,
-    "present": 30,
+    "present": 31,
     "target_band_pass": 2,
     "failed_or_missing": 48,
     "result": "FAIL_CLOSED"
@@ -319,10 +319,13 @@
     },
     {
       "chapter_id": "CH041",
-      "status": "MISSING",
-      "paths": [],
-      "count": null,
-      "length_gate": "FAIL"
+      "status": "PRESENT",
+      "path": "正文/CH041_盐商要买下这条路.md",
+      "count": 1750,
+      "hard_min_pass": false,
+      "target_band_pass": false,
+      "length_gate": "FAIL",
+      "sha256": "ed872f80f9482fcc81d425a3bb51635165cd5ea221cc5116ad853a1601df9fb5"
     },
     {
       "chapter_id": "CH042",
