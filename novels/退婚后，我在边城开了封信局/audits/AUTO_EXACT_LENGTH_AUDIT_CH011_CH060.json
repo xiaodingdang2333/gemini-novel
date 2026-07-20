@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "audit_id": "FRONTIER_LETTER_OFFICE_EXACT_LENGTH_CH011_CH060",
-  "generated_at": "2026-07-20T01:17:56.352217+00:00",
+  "generated_at": "2026-07-20T01:19:08.294110+00:00",
   "measurement": "body_non_whitespace_characters_excluding_markdown_heading",
   "target_band": {
     "min": 2800,
@@ -11,7 +11,7 @@
   "summary": {
     "range": "CH011_CH060",
     "expected": 50,
-    "present": 5,
+    "present": 6,
     "target_band_pass": 2,
     "failed_or_missing": 48,
     "result": "FAIL_CLOSED"
@@ -69,10 +69,13 @@
     },
     {
       "chapter_id": "CH016",
-      "status": "MISSING",
-      "paths": [],
-      "count": null,
-      "length_gate": "FAIL"
+      "status": "PRESENT",
+      "path": "正文/CH016_第一笔赔付账.md",
+      "count": 2238,
+      "hard_min_pass": false,
+      "target_band_pass": false,
+      "length_gate": "FAIL",
+      "sha256": "fdcce86fe441d4044798a31366b10178e325933c49e5889c671e47ad8ad181a6"
     },
     {
       "chapter_id": "CH017",
