@@ -1,20 +1,25 @@
 {
-  "schema_version": "1.0",
-  "audit_id": "FRONTIER_LETTER_OFFICE_EXACT_LENGTH_CH011_CH060",
-  "generated_at": "2026-07-20T03:14:56.485812+00:00",
+  "schema_version": "2.0",
+  "audit_id": "FRONTIER_LETTER_OFFICE_LENGTH_QUALITY_PRIORITY_CH011_CH060",
+  "generated_at": "2026-07-20T03:23:59.699914+00:00",
+  "policy_ref": "workflow/creative-craft/CHAPTER_LENGTH_QUALITY_PRIORITY_POLICY.md",
   "measurement": "body_non_whitespace_characters_excluding_markdown_heading",
-  "target_band": {
-    "min": 2800,
-    "max": 3300,
-    "hard_min": 2500
+  "thresholds": {
+    "severe_short_below": 2000,
+    "target_min": 2800,
+    "target_max": 3300
   },
   "summary": {
     "range": "CH011_CH060",
     "expected": 50,
     "present": 50,
+    "accepted": 5,
     "target_band_pass": 5,
-    "failed_or_missing": 45,
-    "result": "FAIL_CLOSED"
+    "quality_priority_exception_pass": 0,
+    "severe_short_requires_remediation": 17,
+    "semantic_review_required": 28,
+    "missing_or_duplicate": 0,
+    "result": "FAIL_CLOSED_PENDING_REMEDIATION_OR_REVIEW"
   },
   "chapters": [
     {
@@ -22,9 +27,11 @@
       "status": "PRESENT",
       "path": "正文/CH011_名册里的人.md",
       "count": 3095,
-      "hard_min_pass": true,
+      "severe_short": false,
       "target_band_pass": true,
-      "length_gate": "PASS",
+      "quality_priority_exception_valid": false,
+      "length_gate": "PASS_TARGET_BAND",
+      "git_blob_sha": "b4ba271fd4a86b539e0a629aa5eaef0bd5601ccf",
       "sha256": "74bd376ce68705bddd27d90d1d2e53a1d0bb2c0e3d5061d15359325e2f2905d3"
     },
     {
@@ -32,9 +39,11 @@
       "status": "PRESENT",
       "path": "正文/CH012_只有他认得的话.md",
       "count": 2895,
-      "hard_min_pass": true,
+      "severe_short": false,
       "target_band_pass": true,
-      "length_gate": "PASS",
+      "quality_priority_exception_valid": false,
+      "length_gate": "PASS_TARGET_BAND",
+      "git_blob_sha": "8df40b79954b1f83db575456bba8c059bd989ae5",
       "sha256": "ba3af366f36f79e4adec35994cd320f341ee8c1d6079b61abf30162bd5a4dd5b"
     },
     {
@@ -42,9 +51,11 @@
       "status": "PRESENT",
       "path": "正文/CH013_谁留下等回音.md",
       "count": 2822,
-      "hard_min_pass": true,
+      "severe_short": false,
       "target_band_pass": true,
-      "length_gate": "PASS",
+      "quality_priority_exception_valid": false,
+      "length_gate": "PASS_TARGET_BAND",
+      "git_blob_sha": "aa31c55729ff15fbf38171a689af744d23ef0e01",
       "sha256": "4c2393de85c122ece0f521dcfe9aefaeeadb6198996434d5e2652bea23925075"
     },
     {
@@ -52,9 +63,11 @@
       "status": "PRESENT",
       "path": "正文/CH014_废矿道里的布箱.md",
       "count": 2595,
-      "hard_min_pass": true,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "d8bb7e0a1384d97df8ae34a3c2ffc082c90ef548",
       "sha256": "8845566824af9dbd269da3489f0b045a66d5f672c827fbc11572bc0e87f80a30"
     },
     {
@@ -62,9 +75,11 @@
       "status": "PRESENT",
       "path": "正文/CH015_她该知道哪一句.md",
       "count": 2430,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "9d5762b48a4345c503af79ecc5be04519c0a4d9f",
       "sha256": "3f338da704bdad793e0c5e27774021d4acc31c25758cd98080d06a2d293c096c"
     },
     {
@@ -72,9 +87,11 @@
       "status": "PRESENT",
       "path": "正文/CH016_第一笔赔付账.md",
       "count": 2238,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "3963bde442b16cb04992222ba5c17fb404f5dfc4",
       "sha256": "fdcce86fe441d4044798a31366b10178e325933c49e5889c671e47ad8ad181a6"
     },
     {
@@ -82,9 +99,11 @@
       "status": "PRESENT",
       "path": "正文/CH017_这道门不回.md",
       "count": 2437,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "b3f491931617ce643bfe0d8c751e14e7c668efac",
       "sha256": "7a435dacfa22d1941e279ef375712d98ba34f97b9b2bb1f29ba114e65fe49b5e"
     },
     {
@@ -92,9 +111,11 @@
       "status": "PRESENT",
       "path": "正文/CH018_谁的保金.md",
       "count": 2538,
-      "hard_min_pass": true,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "3c2c9f2412cc224ab530d0b96eeabeef00cae509",
       "sha256": "04772d44a9d887426abea5423af675fcf93b0da5ed799930676574f67128dc0e"
     },
     {
@@ -102,9 +123,11 @@
       "status": "PRESENT",
       "path": "正文/CH019_一张太快的回执.md",
       "count": 2266,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "a7bd3723e37d1903f6d6a300e8d9755bf3839424",
       "sha256": "2c23c9d33f7768ca0102bee652e97e4403858037a4ccbd13af4d371bfd18d71a"
     },
     {
@@ -112,9 +135,11 @@
       "status": "PRESENT",
       "path": "正文/CH020_只给你看这一张.md",
       "count": 2579,
-      "hard_min_pass": true,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "7a3d3d152e5f6c79e2e2f3e12f14c8f81f2c6061",
       "sha256": "ffde1082d6369116186091125794bd03587e805387a0064b662747a91747aaa6"
     },
     {
@@ -122,9 +147,11 @@
       "status": "PRESENT",
       "path": "正文/CH021_代读不代决.md",
       "count": 2089,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "0f162bd1a67c83903a96054d3f18dc58ddea2326",
       "sha256": "addf6b902fad7ee93a320cf1e81c4de7412b3b763057cf8295698ed63902e60a"
     },
     {
@@ -132,9 +159,11 @@
       "status": "PRESENT",
       "path": "正文/CH022_今日只收两封急信.md",
       "count": 2569,
-      "hard_min_pass": true,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "f67a7793014a5918ded4f7739d9b02a9ea916ca7",
       "sha256": "d7c7c88de21c38334c05c9e082d15fd799a9fd12f5bcb98f00b69fa0a14e45ac"
     },
     {
@@ -142,9 +171,11 @@
       "status": "PRESENT",
       "path": "正文/CH023_牌匾先押在这里.md",
       "count": 2327,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "d925a923863aec2ad6dcbcae5d85af0ca9027148",
       "sha256": "949103a4c6eb5b0d54877353128d35a5d8810088b2e4d8a0fe0d075593904856"
     },
     {
@@ -152,9 +183,11 @@
       "status": "PRESENT",
       "path": "正文/CH024_阿梨的第一枚印.md",
       "count": 2128,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "ec368dec88e32bdb2ad42e2ad72d25180115320c",
       "sha256": "81cbe9396233104d099f1dbbe66087c5330249fb1941b9f87459a3a3edabc2b7"
     },
     {
@@ -162,9 +195,11 @@
       "status": "PRESENT",
       "path": "正文/CH025_没有字的地址.md",
       "count": 2281,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "9fb5fce54d9a100e402158bb52b5ddabc0e91c21",
       "sha256": "133c75bbafa1f94b6d3f013d80f5a434836f28c29250788cfce10c00e2d3e5bf"
     },
     {
@@ -172,9 +207,11 @@
       "status": "PRESENT",
       "path": "正文/CH026_这张图值多少.md",
       "count": 2518,
-      "hard_min_pass": true,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "bcae61593bd068053e3da19075388a8a8e6e5489",
       "sha256": "458d550ef65e3d99de61b1be9fcc714d6004befa76591fcc09cffa5022b1224e"
     },
     {
@@ -182,9 +219,11 @@
       "status": "PRESENT",
       "path": "正文/CH027_每一段多少钱.md",
       "count": 2060,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "023f600e0a57444636847c18baff63840c6df8b4",
       "sha256": "8cce609021adc5db2bce259dc7647d7ec39dc909c8324928a3701bf098ce4887"
     },
     {
@@ -192,9 +231,11 @@
       "status": "PRESENT",
       "path": "正文/CH028_少了一枚铃牌.md",
       "count": 2213,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "82fd648a6b6075a0dc4ea8f5494bb9fff8302cec",
       "sha256": "07f89f7f91cd592956e0d2dc5b75dfc99fb5e35d0fe482cb6d235433bea0cf51"
     },
     {
@@ -202,9 +243,11 @@
       "status": "PRESENT",
       "path": "正文/CH029_这次送的不是信.md",
       "count": 2510,
-      "hard_min_pass": true,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "f266982b3007d5a6a91fbbead4f0485e74ac4416",
       "sha256": "a7a911427ce325340c642faeee18b5aac5b9341286ad8faa94fa86ad8d3d9268"
     },
     {
@@ -212,9 +255,11 @@
       "status": "PRESENT",
       "path": "正文/CH030_第一条雪路.md",
       "count": 2620,
-      "hard_min_pass": true,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "bbefd068beca570abe184d623418953bab09d78e",
       "sha256": "01728a9f21c71372ded3b03ee68f802efdf27e70383667ed38b6a867e7cc644e"
     },
     {
@@ -222,9 +267,11 @@
       "status": "PRESENT",
       "path": "正文/CH031_她们的信去哪了.md",
       "count": 2453,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "f1ef9d13564466fb0dbabbf695585baeea6e053b",
       "sha256": "bd935ea2387084fb2853c555a49327facb93e9b4f0f651e5618cb098bfb1e9b5"
     },
     {
@@ -232,9 +279,11 @@
       "status": "PRESENT",
       "path": "正文/CH032_同一只手的签名.md",
       "count": 2094,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "dd863968574ec227608e79d5154250bd0ab06d34",
       "sha256": "60c146d56d36ef1a4297ae35e3bcacabb7d533389bf52883b415b0a5e9d5a4c4"
     },
     {
@@ -242,9 +291,11 @@
       "status": "PRESENT",
       "path": "正文/CH033_新线先付谁的钱.md",
       "count": 2038,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "f086809ef7935698b430be4c2631cd49b9b51c01",
       "sha256": "e825859e482d7b38a162bdd48ea5bc1ada30acb6f7434c9b3f9468dce9fc6265"
     },
     {
@@ -252,9 +303,11 @@
       "status": "PRESENT",
       "path": "正文/CH034_夜渡的时辰.md",
       "count": 2344,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "b70cec858dd576f79de2093525cdfed4c6d754e8",
       "sha256": "4f959a3219705aa488aaf48ae91cbb7525329006cc048676e0c6c1577dba3f77"
     },
     {
@@ -262,9 +315,11 @@
       "status": "PRESENT",
       "path": "正文/CH035_只报十封.md",
       "count": 2524,
-      "hard_min_pass": true,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "4888eaaabe0eb4f27889d7ccee3fc5682d9b2486",
       "sha256": "6098f5983a3e0ccd18c290ba3b182df1c3e33be8e2d7ea6f958456fea69f1205"
     },
     {
@@ -272,9 +327,11 @@
       "status": "PRESENT",
       "path": "正文/CH036_没有名字的证词.md",
       "count": 1964,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "8ccdf14db2715a57993141b2fe6a26b5d875eb1d",
       "sha256": "207e749df648388755d55b78fff930508ae60e578ef42b780d172cbcaab8d519"
     },
     {
@@ -282,9 +339,11 @@
       "status": "PRESENT",
       "path": "正文/CH037_图不能替你翻案.md",
       "count": 2077,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "2fcb46fa3db837b3c78d57a218b8588a6f71e6ad",
       "sha256": "ed0bd05fd95a0fb6e2146309954e31fca0e740d7e913adb2a55f22536fca8af0"
     },
     {
@@ -292,9 +351,11 @@
       "status": "PRESENT",
       "path": "正文/CH038_渔妇的小舟.md",
       "count": 2229,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "770bddbb9c07ba7633c1be25374be3ad4ca14ba6",
       "sha256": "c455c80765ad35cb728871b29ade9b14440a72bc14a98d7da96eb736de5ca561"
     },
     {
@@ -302,9 +363,11 @@
       "status": "PRESENT",
       "path": "正文/CH039_谁来守第一站.md",
       "count": 2467,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "c18d7541327819a6c1130c50e0a5ae29bc821d52",
       "sha256": "3d3c24011c1e2c6c78adeaa1797faf604cbb40e08988acca1ca9392349d442a6"
     },
     {
@@ -312,9 +375,11 @@
       "status": "PRESENT",
       "path": "正文/CH040_错在第几只手.md",
       "count": 2080,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "97afff9156d6b3717900aed86c7c78c273c1440b",
       "sha256": "d05773e4279606811156dad7339c4cbbf555df04e5ecc8c1ff9090d7d80a6717"
     },
     {
@@ -322,9 +387,11 @@
       "status": "PRESENT",
       "path": "正文/CH041_盐商要买下这条路.md",
       "count": 1750,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "eec4635d83a7f042186dbe058eedb6e2120359cb",
       "sha256": "ed872f80f9482fcc81d425a3bb51635165cd5ea221cc5116ad853a1601df9fb5"
     },
     {
@@ -332,9 +399,11 @@
       "status": "PRESENT",
       "path": "正文/CH042_十封信也能入股.md",
       "count": 1887,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "dafeab54b14b9443f3a66e22e5e44504d65df7c9",
       "sha256": "38266b4a9f739b0278d9047f29cfe6a9ee54a707824161428e365bb996db483d"
     },
     {
@@ -342,9 +411,11 @@
       "status": "PRESENT",
       "path": "正文/CH043_集市代取.md",
       "count": 1728,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "ed957b37c5373995bb579d9c2b8376b522390a4a",
       "sha256": "b6a1e76ec20df44016db2a3578021dbff1249923c18b5acf8642f6fc9b37d96f"
     },
     {
@@ -352,9 +423,11 @@
       "status": "PRESENT",
       "path": "正文/CH044_谁来守第二站.md",
       "count": 1702,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "59b6612e59bd894df9ceedd7b9189737dfd7075e",
       "sha256": "6825532a2134bc28ecef0c2242dec2276bbebafc19826ec25ab0335e2715077a"
     },
     {
@@ -362,9 +435,11 @@
       "status": "PRESENT",
       "path": "正文/CH045_桥断以后先送谁.md",
       "count": 1547,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "5c8888e0a9782c682520629105b2f46d95a10a3e",
       "sha256": "4ecf72d36770d238834d60fed594ca0d4fb6278d6f2dec3b8d89b1e21ef57f1f"
     },
     {
@@ -372,9 +447,11 @@
       "status": "PRESENT",
       "path": "正文/CH046_一张不能白拿的便桥图.md",
       "count": 1696,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "a49df3f72685c93df62852dbc0657cf1bb6bef44",
       "sha256": "8b161f5e4bb4a6e2b4398bfc0fd33db2bf949bccf527567f76ff6cd40762af10"
     },
     {
@@ -382,9 +459,11 @@
       "status": "PRESENT",
       "path": "正文/CH047_桥头只报封数.md",
       "count": 1552,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "d1c9133a78c9efb854c202f702a6df6bf5fe94b0",
       "sha256": "0faa0cf59ddb8d4387040a3734de053b72334de7f83adf52fbb3fa5f9ff4df3d"
     },
     {
@@ -392,9 +471,11 @@
       "status": "PRESENT",
       "path": "正文/CH048_比低价更贵的东西.md",
       "count": 1637,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "9a4139c288d60403560522cf9546c9b0434f4f0f",
       "sha256": "765d16ab753d23d144437a53d4ddbdc8237f9755b5d2c9d2f537b2ce5202a88e"
     },
     {
@@ -402,9 +483,11 @@
       "status": "PRESENT",
       "path": "正文/CH049_找回也要退钱.md",
       "count": 1558,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "1910bcbb323eba5f86b7656bed07c399098a6420",
       "sha256": "5cf45d71ce12e2fc56d4c151bdbd1fedf3fc0075dc282bf2d0e414194456aca8"
     },
     {
@@ -412,9 +495,11 @@
       "status": "PRESENT",
       "path": "正文/CH050_夜班线由谁决定.md",
       "count": 1790,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "b7d4376e276046dbc856012516b3d6265dc4c9bb",
       "sha256": "96e83a4f5c9056a1520c7a97835c49c49d28a515f72d240785ec2dbb48119e50"
     },
     {
@@ -422,9 +507,11 @@
       "status": "PRESENT",
       "path": "正文/CH051_停运一日.md",
       "count": 1663,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "7d2d0ef3e8a3e71d1f4741918c6515d09ba99137",
       "sha256": "74a72e7577ca7b61e348f3445c4983edc8d4ba87e6307b15179e276e4fb0a9b5"
     },
     {
@@ -432,9 +519,11 @@
       "status": "PRESENT",
       "path": "正文/CH052_分红不是分人情.md",
       "count": 1642,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "94302e3c0bbe3e7a944b4fd10b9d86e83e3b982c",
       "sha256": "23fe4d444618b743932b81837e5520de627af8feda140ddb2d39b27e95b3ebc8"
     },
     {
@@ -442,9 +531,11 @@
       "status": "PRESENT",
       "path": "正文/CH053_先保人再保站.md",
       "count": 3089,
-      "hard_min_pass": true,
+      "severe_short": false,
       "target_band_pass": true,
-      "length_gate": "PASS",
+      "quality_priority_exception_valid": false,
+      "length_gate": "PASS_TARGET_BAND",
+      "git_blob_sha": "3f6e00abb80b2c299f958b7a9e16dcac131993bf",
       "sha256": "990edc7fce81c9de6f0419d93de17011605e01f88109ac2906d0e4ec857ecb2a"
     },
     {
@@ -452,9 +543,11 @@
       "status": "PRESENT",
       "path": "正文/CH054_河渡站重新开门.md",
       "count": 2814,
-      "hard_min_pass": true,
+      "severe_short": false,
       "target_band_pass": true,
-      "length_gate": "PASS",
+      "quality_priority_exception_valid": false,
+      "length_gate": "PASS_TARGET_BAND",
+      "git_blob_sha": "0fc3769ce36c0414f669b84188bb109ef1424061",
       "sha256": "5d9c8bf59c348cde5c219b7c44b8eb0c438198ea58557e291fe8e415d7c451c5"
     },
     {
@@ -462,9 +555,11 @@
       "status": "PRESENT",
       "path": "正文/CH055_图只服务谁.md",
       "count": 2587,
-      "hard_min_pass": true,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "08b4d1c538911ce87a1cd1c02a46f1c2b9d9fe6d",
       "sha256": "d3248ca7e11bc699566eba96704924aec11993b249e1f6a056b807190bc58406"
     },
     {
@@ -472,9 +567,11 @@
       "status": "PRESENT",
       "path": "正文/CH056_盐商的急件.md",
       "count": 1519,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "d9031b67a3219c6484677a56af2f18b08572cb66",
       "sha256": "78be6e5737f2444c62c9d8475c2919a47c3ca7a7076124e9edb72aff4a014f13"
     },
     {
@@ -482,9 +579,11 @@
       "status": "PRESENT",
       "path": "正文/CH057_把假回执摆到集市上.md",
       "count": 1685,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "0ecf1df0f01eee9a1521662b753c9ed7a884a053",
       "sha256": "a74ca1059895a5cd5459f8a45a67e7d1dc1bc8e385d1cb21562df9cf173e8517"
     },
     {
@@ -492,9 +591,11 @@
       "status": "PRESENT",
       "path": "正文/CH058_信局不能替所有人担保.md",
       "count": 1647,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "ce005a8b8772aacc995fee1951a0b966aeefc54c",
       "sha256": "7964ed951b9cbeaa744f8ca429ba20488fa0ffd71ddf3e1fdce627a9a2ab4ad5"
     },
     {
@@ -502,9 +603,11 @@
       "status": "PRESENT",
       "path": "正文/CH059_烧掉牌子烧不掉凭据.md",
       "count": 1949,
-      "hard_min_pass": false,
+      "severe_short": true,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
+      "git_blob_sha": "71a73c865f703c5b645bf454b3815dad38f2279e",
       "sha256": "7aefec693e6e18b973c11c0999d4068a6aa89370861ca457d33369bbc5313edf"
     },
     {
@@ -512,9 +615,11 @@
       "status": "PRESENT",
       "path": "正文/CH060_三站之外是自己的路.md",
       "count": 2418,
-      "hard_min_pass": false,
+      "severe_short": false,
       "target_band_pass": false,
-      "length_gate": "FAIL",
+      "quality_priority_exception_valid": false,
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "2c51e669381558f4095d658f09fa5b40323fb5db",
       "sha256": "07eabb817dd93b0633f31877dcdbc1c5c2afcb854ae4bf574d0ee0b0e3103f43"
     }
   ]
