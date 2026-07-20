@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "audit_id": "FRONTIER_LETTER_OFFICE_EXACT_LENGTH_CH011_CH060",
-  "generated_at": "2026-07-20T01:57:45.480380+00:00",
+  "generated_at": "2026-07-20T01:59:35.956982+00:00",
   "measurement": "body_non_whitespace_characters_excluding_markdown_heading",
   "target_band": {
     "min": 2800,
@@ -11,7 +11,7 @@
   "summary": {
     "range": "CH011_CH060",
     "expected": 50,
-    "present": 28,
+    "present": 29,
     "target_band_pass": 2,
     "failed_or_missing": 48,
     "result": "FAIL_CLOSED"
@@ -299,10 +299,13 @@
     },
     {
       "chapter_id": "CH039",
-      "status": "MISSING",
-      "paths": [],
-      "count": null,
-      "length_gate": "FAIL"
+      "status": "PRESENT",
+      "path": "正文/CH039_谁来守第一站.md",
+      "count": 2467,
+      "hard_min_pass": false,
+      "target_band_pass": false,
+      "length_gate": "FAIL",
+      "sha256": "3d3c24011c1e2c6c78adeaa1797faf604cbb40e08988acca1ca9392349d442a6"
     },
     {
       "chapter_id": "CH040",
