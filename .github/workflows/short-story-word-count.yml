@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   count:
@@ -20,31 +20,59 @@ jobs:
         run: |
           from pathlib import Path
           import hashlib
+          import json
           import re
 
           files = [
-              ('SS001', Path('short-stories/PILOT_BATCH_001/SS001/正文/《弟弟婚礼上，我见到了替我家催债八年的债主》_连续正文_V1.md')),
-              ('SS002', Path('short-stories/PILOT_BATCH_001/SS002/正文/《丈夫转移财产后，我把他的白月光送上了法庭》_连续正文_V2.md')),
-              ('SS003', Path('short-stories/PILOT_BATCH_001/SS003/正文/《我的大学录取通知书，被堂姐用了十二年》_连续正文_V2.md')),
+              ('SS001', '弟弟婚礼上，我见到了替我家催债八年的债主', Path('short-stories/PILOT_BATCH_001/SS001/正文/《弟弟婚礼上，我见到了替我家催债八年的债主》_连续正文_V1.md')),
+              ('SS002', '丈夫转移财产后，我把他的白月光送上了法庭', Path('short-stories/PILOT_BATCH_001/SS002/正文/《丈夫转移财产后，我把他的白月光送上了法庭》_连续正文_V2.md')),
+              ('SS003', '我的大学录取通知书，被堂姐用了十二年', Path('short-stories/PILOT_BATCH_001/SS003/正文/《我的大学录取通知书，被堂姐用了十二年》_连续正文_V2.md')),
           ]
 
-          print('COUNT_SCHEMA=non_whitespace excludes title line, author line and blank lines; cjk counts U+3400-U+4DBF and U+4E00-U+9FFF')
+          results = []
           total_non_ws = 0
           total_cjk = 0
-          for story_id, path in files:
+          for story_id, title, path in files:
               text = path.read_text(encoding='utf-8')
-              lines = text.splitlines()
-              body_lines = [line for line in lines if line.strip()]
-              if body_lines and body_lines[0].lstrip().startswith('#'):
-                  body_lines.pop(0)
-              if body_lines and body_lines[0].strip().startswith('作者：'):
-                  body_lines.pop(0)
-              body = '\n'.join(body_lines)
+              lines = [line for line in text.splitlines() if line.strip()]
+              if lines and lines[0].lstrip().startswith('#'):
+                  lines.pop(0)
+              if lines and lines[0].strip().startswith('作者：'):
+                  lines.pop(0)
+              body = '\n'.join(lines)
               non_ws = len(re.sub(r'\s+', '', body))
               cjk = len(re.findall(r'[\u3400-\u4DBF\u4E00-\u9FFF]', body))
-              punctuation_and_other = non_ws - cjk
-              sha256 = hashlib.sha256(text.encode('utf-8')).hexdigest()
+              result = {
+                  'id': story_id,
+                  'title': title,
+                  'file': str(path),
+                  'non_whitespace_characters': non_ws,
+                  'cjk_characters': cjk,
+                  'punctuation_digits_latin_other': non_ws - cjk,
+                  'sha256': hashlib.sha256(text.encode('utf-8')).hexdigest(),
+              }
+              results.append(result)
               total_non_ws += non_ws
               total_cjk += cjk
-              print(f'{story_id}|non_whitespace={non_ws}|cjk={cjk}|punctuation_other={punctuation_and_other}|sha256={sha256}')
-          print(f'TOTAL|non_whitespace={total_non_ws}|cjk={total_cjk}|punctuation_other={total_non_ws-total_cjk}')
+
+          report = {
+              'schema': 'title_and_author_excluded; blank_lines_and_all_whitespace_excluded',
+              'works': results,
+              'total': {
+                  'non_whitespace_characters': total_non_ws,
+                  'cjk_characters': total_cjk,
+                  'punctuation_digits_latin_other': total_non_ws - total_cjk,
+              },
+          }
+          out = Path('short-stories/PILOT_BATCH_001/EXACT_WORD_COUNT.json')
+          out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          print(json.dumps(report, ensure_ascii=False, indent=2))
+      - name: Commit count report
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add short-stories/PILOT_BATCH_001/EXACT_WORD_COUNT.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'chore: update exact short-story word counts'
+          git push
