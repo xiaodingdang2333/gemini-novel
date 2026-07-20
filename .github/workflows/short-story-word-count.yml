@@ -1,0 +1,50 @@
+name: Short Story Word Count
+
+on:
+  push:
+    paths:
+      - '.github/workflows/short-story-word-count.yml'
+      - 'short-stories/PILOT_BATCH_001/**/正文/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Count final story text
+        shell: python
+        run: |
+          from pathlib import Path
+          import hashlib
+          import re
+
+          files = [
+              ('SS001', Path('short-stories/PILOT_BATCH_001/SS001/正文/《弟弟婚礼上，我见到了替我家催债八年的债主》_连续正文_V1.md')),
+              ('SS002', Path('short-stories/PILOT_BATCH_001/SS002/正文/《丈夫转移财产后，我把他的白月光送上了法庭》_连续正文_V2.md')),
+              ('SS003', Path('short-stories/PILOT_BATCH_001/SS003/正文/《我的大学录取通知书，被堂姐用了十二年》_连续正文_V2.md')),
+          ]
+
+          print('COUNT_SCHEMA=non_whitespace excludes title line, author line and blank lines; cjk counts U+3400-U+4DBF and U+4E00-U+9FFF')
+          total_non_ws = 0
+          total_cjk = 0
+          for story_id, path in files:
+              text = path.read_text(encoding='utf-8')
+              lines = text.splitlines()
+              body_lines = [line for line in lines if line.strip()]
+              if body_lines and body_lines[0].lstrip().startswith('#'):
+                  body_lines.pop(0)
+              if body_lines and body_lines[0].strip().startswith('作者：'):
+                  body_lines.pop(0)
+              body = '\n'.join(body_lines)
+              non_ws = len(re.sub(r'\s+', '', body))
+              cjk = len(re.findall(r'[\u3400-\u4DBF\u4E00-\u9FFF]', body))
+              punctuation_and_other = non_ws - cjk
+              sha256 = hashlib.sha256(text.encode('utf-8')).hexdigest()
+              total_non_ws += non_ws
+              total_cjk += cjk
+              print(f'{story_id}|non_whitespace={non_ws}|cjk={cjk}|punctuation_other={punctuation_and_other}|sha256={sha256}')
+          print(f'TOTAL|non_whitespace={total_non_ws}|cjk={total_cjk}|punctuation_other={total_non_ws-total_cjk}')
