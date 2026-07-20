@@ -1,0 +1,63 @@
+name: Apply Short Story Expansions
+
+on:
+  push:
+    paths:
+      - 'short-stories/PILOT_BATCH_001/SS001/补写_过6000门禁.txt'
+      - 'short-stories/PILOT_BATCH_001/SS002/补写_过6000门禁.txt'
+      - 'short-stories/PILOT_BATCH_001/SS003/补写_过6000门禁.txt'
+      - '.github/workflows/apply-short-story-expansions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply-and-count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Append functional expansions and count
+        shell: python
+        run: |
+          from pathlib import Path
+          import json, re, hashlib
+
+          items = [
+            ('SS001', '弟弟婚礼上，我见到了替我家催债八年的债主', Path('short-stories/PILOT_BATCH_001/SS001/正文/《弟弟婚礼上，我见到了替我家催债八年的债主》_连续正文_V1.md'), Path('short-stories/PILOT_BATCH_001/SS001/补写_过6000门禁.txt')),
+            ('SS002', '丈夫转移财产后，我把他的白月光送上了法庭', Path('short-stories/PILOT_BATCH_001/SS002/正文/《丈夫转移财产后，我把他的白月光送上了法庭》_连续正文_V2.md'), Path('short-stories/PILOT_BATCH_001/SS002/补写_过6000门禁.txt')),
+            ('SS003', '我的大学录取通知书，被堂姐用了十二年', Path('short-stories/PILOT_BATCH_001/SS003/正文/《我的大学录取通知书，被堂姐用了十二年》_连续正文_V2.md'), Path('short-stories/PILOT_BATCH_001/SS003/补写_过6000门禁.txt')),
+          ]
+
+          works=[]
+          for sid,title,target,supp in items:
+            text=target.read_text(encoding='utf-8').rstrip()
+            addition=supp.read_text(encoding='utf-8').strip()
+            sentinel=addition[:40]
+            if sentinel not in text:
+              text=text+'\n\n'+addition+'\n'
+              target.write_text(text,encoding='utf-8')
+            lines=[x for x in text.splitlines() if x.strip()]
+            if lines and lines[0].lstrip().startswith('#'): lines.pop(0)
+            if lines and lines[0].strip().startswith('作者：'): lines.pop(0)
+            body='\n'.join(lines)
+            non_ws=len(re.sub(r'\s+','',body))
+            cjk=len(re.findall(r'[\u3400-\u4DBF\u4E00-\u9FFF]',body))
+            if non_ws < 6000:
+              raise SystemExit(f'{sid} under gate: {non_ws}')
+            works.append({'id':sid,'title':title,'file':str(target),'non_whitespace_characters':non_ws,'cjk_characters':cjk,'punctuation_digits_latin_other':non_ws-cjk,'sha256':hashlib.sha256(text.encode()).hexdigest(),'gate':'PASS'})
+          out={'schema':'title_and_author_excluded; blank_lines_and_all_whitespace_excluded','works':works,'total':{'non_whitespace_characters':sum(x['non_whitespace_characters'] for x in works),'cjk_characters':sum(x['cjk_characters'] for x in works)}}
+          Path('short-stories/PILOT_BATCH_001/EXACT_WORD_COUNT.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+      - name: Commit merged final text
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add short-stories/PILOT_BATCH_001
+          if git diff --cached --quiet; then
+            echo 'No changes'
+          else
+            git commit -m 'fix(short-story): merge functional expansions and pass 6000-char gate'
+            git push
+          fi
