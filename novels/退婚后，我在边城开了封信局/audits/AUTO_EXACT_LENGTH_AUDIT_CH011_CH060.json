@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "audit_id": "FRONTIER_LETTER_OFFICE_LENGTH_QUALITY_PRIORITY_CH011_CH060",
-  "generated_at": "2026-07-20T06:22:31.321875+00:00",
+  "generated_at": "2026-07-20T06:23:38.688503+00:00",
   "policy_ref": "workflow/creative-craft/CHAPTER_LENGTH_QUALITY_PRIORITY_POLICY.md",
   "measurement": "body_non_whitespace_characters_excluding_markdown_heading",
   "thresholds": {
@@ -16,8 +16,8 @@
     "accepted": 5,
     "target_band_pass": 5,
     "quality_priority_exception_pass": 0,
-    "severe_short_requires_remediation": 6,
-    "semantic_review_required": 39,
+    "severe_short_requires_remediation": 5,
+    "semantic_review_required": 40,
     "missing_or_duplicate": 0,
     "result": "FAIL_CLOSED_PENDING_REMEDIATION_OR_REVIEW"
   },
@@ -518,13 +518,13 @@
       "chapter_id": "CH052",
       "status": "PRESENT",
       "path": "正文/CH052_分红不是分人情.md",
-      "count": 1642,
-      "severe_short": true,
+      "count": 2458,
+      "severe_short": false,
       "target_band_pass": false,
       "quality_priority_exception_valid": false,
-      "length_gate": "FAIL_SEVERE_SHORT_REQUIRES_REMEDIATION",
-      "git_blob_sha": "94302e3c0bbe3e7a944b4fd10b9d86e83e3b982c",
-      "sha256": "23fe4d444618b743932b81837e5520de627af8feda140ddb2d39b27e95b3ebc8"
+      "length_gate": "REVIEW_REQUIRED_QUALITY_PRIORITY_ZONE",
+      "git_blob_sha": "304d68775abaddba801953dadfcb4227a2358043",
+      "sha256": "c29d87ca55eba9ce6f563066d554f1ebbcc38c107e59b23046139dbbbf6437a3"
     },
     {
       "chapter_id": "CH053",
