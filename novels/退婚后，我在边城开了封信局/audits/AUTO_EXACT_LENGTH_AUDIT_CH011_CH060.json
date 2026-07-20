@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "audit_id": "FRONTIER_LETTER_OFFICE_EXACT_LENGTH_CH011_CH060",
-  "generated_at": "2026-07-20T01:39:15.891020+00:00",
+  "generated_at": "2026-07-20T01:41:14.290304+00:00",
   "measurement": "body_non_whitespace_characters_excluding_markdown_heading",
   "target_band": {
     "min": 2800,
@@ -11,7 +11,7 @@
   "summary": {
     "range": "CH011_CH060",
     "expected": 50,
-    "present": 17,
+    "present": 18,
     "target_band_pass": 2,
     "failed_or_missing": 48,
     "result": "FAIL_CLOSED"
@@ -189,10 +189,13 @@
     },
     {
       "chapter_id": "CH028",
-      "status": "MISSING",
-      "paths": [],
-      "count": null,
-      "length_gate": "FAIL"
+      "status": "PRESENT",
+      "path": "正文/CH028_少了一枚铃牌.md",
+      "count": 2213,
+      "hard_min_pass": false,
+      "target_band_pass": false,
+      "length_gate": "FAIL",
+      "sha256": "07f89f7f91cd592956e0d2dc5b75dfc99fb5e35d0fe482cb6d235433bea0cf51"
     },
     {
       "chapter_id": "CH029",
