@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "SHORT_STORY_PILOT_BATCH_001_MIN6000_NO_PADDING_QA_20260720",
+  "batch": "PILOT_BATCH_001",
+  "policy_ref": "workflow/short-story-pilot/v0.1/SHORT_STORY_MINIMUM_LENGTH_AND_NO_PADDING_GATE_20260720.md",
+  "counting_note": "以投稿正文口径复核，标题与作者行不作为有效情节字数；最终发布前仍需由本地脚本重新计算精确字符数并绑定正文SHA。",
+  "works": [
+    {
+      "id": "SS001",
+      "title": "弟弟婚礼上，我见到了替我家催债八年的债主",
+      "active_draft": "short-stories/PILOT_BATCH_001/SS001/正文/《弟弟婚礼上，我见到了替我家催债八年的债主》_连续正文_V1.md",
+      "length_gate": "PASS_BY_PRIOR_COUNT_APPROX_6200",
+      "padding_risk": "LOW",
+      "qa": {
+        "opening_hook": "PASS",
+        "protagonist_action": "PASS",
+        "evidence_chain": "PASS",
+        "opponent_counteraction": "PASS",
+        "emotional_closure": "PASS",
+        "legal_overclaim": "PASS_WITH_REALISM_CAVEAT"
+      },
+      "decision": "KEEP_V1_NO_FORCED_EXPANSION"
+    },
+    {
+      "id": "SS002",
+      "title": "丈夫转移财产后，我把他的白月光送上了法庭",
+      "active_draft": "short-stories/PILOT_BATCH_001/SS002/正文/《丈夫转移财产后，我把他的白月光送上了法庭》_连续正文_V2.md",
+      "supersedes": "SS002连续正文V1",
+      "length_gate": "PASS_EXPECTED_OVER_6000_PENDING_EXACT_SCRIPT_COUNT",
+      "added_functional_content": [
+        "补足女主早期对公司的真实资金和劳动投入",
+        "通过扫描缓存、离职员工和项目群材料完善业务转移证据链",
+        "增加丈夫利用孩子施压以及诱签共同经营债务确认条款",
+        "增加第一次庭审受挫，避免证据一出现即胜诉",
+        "明确争议核心是资金流与交易实质而不是婚外感情"
+      ],
+      "padding_risk": "LOW",
+      "decision": "V2_ACTIVE_PENDING_EXACT_COUNT_AND_FINAL_PROOFREAD"
+    },
+    {
+      "id": "SS003",
+      "title": "我的大学录取通知书，被堂姐用了十二年",
+      "active_draft": "short-stories/PILOT_BATCH_001/SS003/正文/《我的大学录取通知书，被堂姐用了十二年》_连续正文_V2.md",
+      "supersedes": "SS003连续正文V1",
+      "length_gate": "PASS_EXPECTED_OVER_6000_PENDING_EXACT_SCRIPT_COUNT",
+      "added_functional_content": [
+        "补足身份证件长期被控制和证件照被批量加洗的来源链",
+        "加入照相馆收据作为非决定性但有效的旁证",
+        "展开录取通知书原件被发现和封存的现场",
+        "区分十八岁受控制与成年后多次主动使用身份的责任",
+        "展开成人高考备考，使结尾的新选择由行动支撑"
+      ],
+      "padding_risk": "LOW",
+      "decision": "V2_ACTIVE_PENDING_EXACT_COUNT_AND_FINAL_PROOFREAD"
+    }
+  ],
+  "batch_decision": "THREE_STORIES_CONTENT_COMPLETE; SS002_AND_SS003_V2_REPLACE_V1; EXACT_LENGTH_SHA_BINDING_REQUIRED_BEFORE_UPLOAD_READY"
+}
