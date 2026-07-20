@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "policy_ref": "workflow/creative-craft/CHAPTER_LENGTH_QUALITY_PRIORITY_POLICY.md",
+  "source_audit_ref": "audits/AUTO_EXACT_LENGTH_AUDIT_CH011_CH060.json",
+  "decision_date": "2026-07-20",
+  "range": "CH011_CH060",
+  "summary": {
+    "target_band_pass": 5,
+    "severe_short_mandatory_remediation": 17,
+    "semantic_quality_review_before_any_expansion": 28,
+    "automatic_padding_for_2000_plus_chapters": "PROHIBITED"
+  },
+  "target_band_pass_chapters": [
+    "CH011", "CH012", "CH013", "CH053", "CH054"
+  ],
+  "severe_short_mandatory_remediation": [
+    "CH036",
+    "CH041", "CH042", "CH043", "CH044", "CH045", "CH046", "CH047", "CH048", "CH049", "CH050", "CH051", "CH052",
+    "CH056", "CH057", "CH058", "CH059"
+  ],
+  "semantic_quality_review_before_any_expansion": [
+    "CH014", "CH015", "CH016", "CH017", "CH018", "CH019", "CH020", "CH021", "CH022", "CH023", "CH024", "CH025", "CH026", "CH027", "CH028", "CH029", "CH030", "CH031", "CH032", "CH033", "CH034", "CH035",
+    "CH037", "CH038", "CH039", "CH040", "CH055", "CH060"
+  ],
+  "review_rule": {
+    "pass_without_expansion_only_when": [
+      "chapter_contract_fully_realized",
+      "no_non_length_quality_defect",
+      "causality_continuity_character_motivation_and_chapter_hook_pass",
+      "proposed_expansion_would_mainly_repeat_known_information_or_add_non_load_bearing_scenes",
+      "keeping_current_length_is_better_for_pacing_and_quality"
+    ],
+    "required_result_if_passed": "QUALITY_PRIORITY_LENGTH_EXCEPTION_BOUND_TO_EXACT_CURRENT_BLOB",
+    "required_result_if_failed": "TARGETED_REMEDIATION_FOR_IDENTIFIED_REAL_GAP"
+  },
+  "next_action": "REMEDIATE_ONLY_THE_17_CHAPTERS_BELOW_2000_WHILE_SEMANTICALLY_REVIEWING_THE_28_CHAPTERS_AT_OR_ABOVE_2000_BEFORE_DECIDING_ANY_EXPANSION"
+}
