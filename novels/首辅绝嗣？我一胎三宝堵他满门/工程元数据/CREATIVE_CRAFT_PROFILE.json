@@ -1,11 +1,58 @@
 {
   "schema_version": "1.0",
-  "profile_id": "shoufu-triplets-001-CREATIVE-CRAFT-PROFILE",
-  "project": "首辅绝嗣？我一胎三宝堵他满门",
-  "status": "REVALIDATION_REQUIRED",
-  "reader_promise": null,
-  "architecture": null,
-  "character_relationship": null,
-  "prose_emotion": null,
-  "continuity": null
+  "profile_id": "SHOUFU_TRIPLETS_CREATIVE_CRAFT_V2_20260720",
+  "status": "ACTIVE",
+  "applies_from_chapter": 89,
+  "migration": {
+    "mode": "LEGACY_ON_NEXT_TOUCH",
+    "legacy_context_until": 88,
+    "formal_revalidation_status": "BLOCKED_SEPARATELY"
+  },
+  "source_policy": {
+    "method": "INDEPENDENT_CONTINUATION_FROM_USER_OWN_LEGACY_TEXT_AND_LOCKED_OUTLINES",
+    "no_source_text_reuse": true,
+    "notes": "只读取本项目旧稿、细纲与公开元数据观察项；不输入外部小说正文。"
+  },
+  "reader_promise": {
+    "genre_promise": "古言权谋宅斗外壳下，以孕期自主权、旧案追责和可执行规则推进女主成长与关系修复。",
+    "emotional_core": "江明棠要让自己、母亲和其他被代签的妇人不再被当成家族续嗣与体面的工具。",
+    "reader_delivery": "每章由一件具体物证或规则进入冲突，交付查证、边界选择、代价与下一条可行动线索。",
+    "relationship_engine": "谢玄辞从保护即控制转向先问、停手和共同承担；感情推进不得替代女主选择权。"
+  },
+  "genre_delivery_card": {
+    "reader_expectations": "古言悬疑、家族旧案、孕期危机、情感拉扯、女性互助与规则落地。",
+    "story_specific_expression": "灯油账、接生记、拒见回信、查封先敲门、产房四行纸单共同推进。",
+    "prohibited_drift": "禁止突然金手指、男主权势包办、以三胎祥瑞压案、把规则写成口号、重复旧案复盘、强行让受害者原谅。"
+  },
+  "character_voice_card": {
+    "narrative_distance": "近距离第三人称，以江明棠的判断和身体感受为主，必要时短切现场人物。",
+    "protagonist_agency": "江明棠必须通过提问、分卷、留证、拒绝代签和承担查案变慢的代价推进。",
+    "relationship_boundary": "谢玄辞可提供资源、程序和保护，但每次接触、进入、封院和公开信息都先问或留可撤回路径。"
+  },
+  "review_policy": {
+    "sequential_lenses": [
+      "architecture",
+      "character_relationship",
+      "prose_emotion",
+      "continuity"
+    ],
+    "hard_failures_block": true,
+    "high_risk_requires_revision": true,
+    "medium_low_record_and_window_audit": true,
+    "max_revision_rounds": 3
+  },
+  "audit_cadence": {
+    "five_chapter_interval": 5,
+    "ten_chapter_interval": 10,
+    "arc_end_review": true
+  },
+  "contract_requirements": [
+    "reader_promise",
+    "emotional_start",
+    "emotional_turn",
+    "relationship_beat",
+    "genre_delivery",
+    "scene_texture",
+    "anti_repeat_delta"
+  ]
 }

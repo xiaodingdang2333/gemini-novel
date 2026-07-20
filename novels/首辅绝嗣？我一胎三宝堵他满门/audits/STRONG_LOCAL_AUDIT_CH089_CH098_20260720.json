@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "audit_type": "TEN_CHAPTER_STRONG_LOCAL_AUDIT",
+  "scope": {
+    "from_chapter": "CH089",
+    "to_chapter": "CH098",
+    "directory": "草稿"
+  },
+  "exact_blob_set_id": "b25fad26052718e368b7180b1f6a595275273378d44ff544fd72e29f2cb3ee47",
+  "chapter_delivery": {
+    "CH089": "别宫冬账异常灯油进入城南产舍，章末锁定被旧规赶走的柳娘。",
+    "CH090": "柳娘自主签入住条，旧灯被确认可用于逼产，灯芯出现沈绾。",
+    "CH091": "沈绾由“病亡宫女”改证为失踪产婆，接生记牵出姜令仪同日记录。",
+    "CH092": "两个孩子记录分开核验，幸存者明确拒见，调查承担证词缺失代价。",
+    "CH093": "补偿与拒见权一并送达，药方指出仍在运作的灯油路线。",
+    "CH094": "三司按手续敲门查院，取得名单副册，末行出现柳娘。",
+    "CH095": "柳娘查明丈夫收银后自主报官，江明棠出现早产征兆。",
+    "CH096": "早产假警中产房规矩经受实战，未恢复封院灌药旧规。",
+    "CH097": "产房规则压缩为求助、拒绝、陪同、转送四项，开始脱离谢府个人权威。",
+    "CH098": "乔素只交名字与活法、不被逼作证；普通春灯取代旧灯，进入临产新阶段。"
+  },
+  "architecture": {
+    "result": "PASS",
+    "evidence": [
+      "三段递进清楚：证物追查CH089-CH094、人物选择与规则承压CH095-CH096、规则外溢与意象收束CH097-CH098。",
+      "每章均有目标、阻力、选择代价、状态变化和下一章钩子。",
+      "CH098只进入临产新阶段，没有提前完成分娩或终审。"
+    ]
+  },
+  "character_relationship": {
+    "result": "PASS",
+    "evidence": [
+      "江明棠始终保有身体、查案与信息公开的最终决定权。",
+      "谢玄辞在封库、进门、扶抱和产房处继续执行先问后动，没有以保护替代决定。",
+      "柳娘与乔素均可拒见、拒签或只交部分信息，案件需要承担证据不足的代价。"
+    ]
+  },
+  "prose_emotion": {
+    "result": "PASS",
+    "evidence": [
+      "冲突依托冬账、灯芯、接生记、副册、纸单和普通春灯等具体物件推进。",
+      "对白占比均低于P0上限，没有聊天记录化页面。",
+      "没有长段精确复用、三章以上20字串模板复用或流程提示泄露。"
+    ]
+  },
+  "continuity": {
+    "result": "PASS",
+    "evidence": [
+      "承接CH088门规、别宫冬账、春鹂幸存者网络、产房条目与三胎稳定状态。",
+      "早产征兆最终确认为劳累诱发假警，保持“尚未正式临产”的时间线。",
+      "赵昀、太妃旧党与最终刑决均未被无证据提前收口。"
+    ]
+  },
+  "source_contamination": {
+    "result": "PASS_WITH_TITLE_COMBINATION_WATCHLIST",
+    "evidence": [
+      "只使用公开元数据建立“绝嗣+一胎三宝”撞题观察项，不输入外部正文。",
+      "候选十章未使用观察项的专名、现代豪门关系链、冲喜/花神能力或一夜错情机制。",
+      "承重面保持为古言旧案、产妇拒绝权、药灯证物与家族责任清算。"
+    ]
+  },
+  "numeric_p0": {
+    "result": "PASS_NUMERIC_ONLY",
+    "body_chars_range": [
+      2032,
+      2153
+    ],
+    "absolute_failure_chapters": []
+  },
+  "duplication_and_leak_checks": {
+    "headings_match_filename": true,
+    "body_chars_min": 2032,
+    "body_chars_max": 2153,
+    "all_body_chars_at_least_2000": true,
+    "exact_long_duplicate_paragraph_count": 0,
+    "twenty_char_ngram_reused_in_three_or_more_chapters_count": 0,
+    "prompt_or_workflow_leak_hits": [],
+    "forbidden_collision_surface_hits": []
+  },
+  "result": "PASS_FOR_FORMAL_MERGE_BY_USER_DECISION",
+  "formal_promotion_status": "AUTHORIZED_BY_EXPLICIT_USER_DECISION",
+  "publication_upload_status": "NOT_REQUESTED_MANUAL_ONLY",
+  "blocking_reasons": [],
+  "truthfulness_note": "CH089-CH098 passed their recorded candidate QA and were promoted for main merge by explicit user decision. This does not retroactively claim CH001-CH088 passed V16 revalidation.",
+  "user_decision_ref": "audits/USER_DECISION_SKIP_LEGACY_REVALIDATION_20260720.json"
+}
