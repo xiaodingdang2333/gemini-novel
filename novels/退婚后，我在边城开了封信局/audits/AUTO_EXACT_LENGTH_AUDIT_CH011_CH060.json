@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "audit_id": "FRONTIER_LETTER_OFFICE_EXACT_LENGTH_CH011_CH060",
-  "generated_at": "2026-07-20T01:48:00.862866+00:00",
+  "generated_at": "2026-07-20T01:49:23.720190+00:00",
   "measurement": "body_non_whitespace_characters_excluding_markdown_heading",
   "target_band": {
     "min": 2800,
@@ -11,7 +11,7 @@
   "summary": {
     "range": "CH011_CH060",
     "expected": 50,
-    "present": 22,
+    "present": 23,
     "target_band_pass": 2,
     "failed_or_missing": 48,
     "result": "FAIL_CLOSED"
@@ -239,10 +239,13 @@
     },
     {
       "chapter_id": "CH033",
-      "status": "MISSING",
-      "paths": [],
-      "count": null,
-      "length_gate": "FAIL"
+      "status": "PRESENT",
+      "path": "正文/CH033_新线先付谁的钱.md",
+      "count": 2038,
+      "hard_min_pass": false,
+      "target_band_pass": false,
+      "length_gate": "FAIL",
+      "sha256": "e825859e482d7b38a162bdd48ea5bc1ada30acb6f7434c9b3f9468dce9fc6265"
     },
     {
       "chapter_id": "CH034",
