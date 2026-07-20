@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "policy_ref": "workflow/creative-craft/CHAPTER_LENGTH_QUALITY_PRIORITY_POLICY.md",
+  "range": "CH011_CH060",
+  "rules": {
+    "severe_short_below": 2000,
+    "quality_review_zone_min": 2000,
+    "contract_target_min": 2800,
+    "blob_change_invalidates_exception": true
+  },
+  "exceptions": [],
+  "note": "只有完成当前exact blob人工语义审查，确认除字数外无质量问题且扩容会降低质量后，才能写入例外。机器不得自动签发。"
+}
