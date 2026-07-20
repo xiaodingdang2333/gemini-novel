@@ -116,3 +116,5 @@ payload = {
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(json.dumps({'exceptions': len(exceptions)}, ensure_ascii=False))
+
+# Trigger note: exact-blob registry generation requested after CH049 remediation.
