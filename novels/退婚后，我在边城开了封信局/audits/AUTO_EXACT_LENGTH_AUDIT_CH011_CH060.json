@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "audit_id": "FRONTIER_LETTER_OFFICE_EXACT_LENGTH_CH011_CH060",
-  "generated_at": "2026-07-20T01:26:26.776331+00:00",
+  "generated_at": "2026-07-20T01:28:27.342671+00:00",
   "measurement": "body_non_whitespace_characters_excluding_markdown_heading",
   "target_band": {
     "min": 2800,
@@ -11,7 +11,7 @@
   "summary": {
     "range": "CH011_CH060",
     "expected": 50,
-    "present": 11,
+    "present": 12,
     "target_band_pass": 2,
     "failed_or_missing": 48,
     "result": "FAIL_CLOSED"
@@ -129,10 +129,13 @@
     },
     {
       "chapter_id": "CH022",
-      "status": "MISSING",
-      "paths": [],
-      "count": null,
-      "length_gate": "FAIL"
+      "status": "PRESENT",
+      "path": "正文/CH022_今日只收两封急信.md",
+      "count": 2569,
+      "hard_min_pass": true,
+      "target_band_pass": false,
+      "length_gate": "FAIL",
+      "sha256": "d7c7c88de21c38334c05c9e082d15fd799a9fd12f5bcb98f00b69fa0a14e45ac"
     },
     {
       "chapter_id": "CH023",
