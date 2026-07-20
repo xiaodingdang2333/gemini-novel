@@ -41,3 +41,5 @@ jobs:
             git commit -m 'Remediate frontier letter office CH013-CH022 to target length'
             git push origin HEAD:main
           fi
+      - name: Confirm batch completion
+        run: echo 'CH013-CH022 remediation workflow completed'
