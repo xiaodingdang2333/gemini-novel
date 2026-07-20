@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "audit_id": "FRONTIER_LETTER_OFFICE_EXACT_LENGTH_CH011_CH060",
-  "generated_at": "2026-07-20T01:46:38.318780+00:00",
+  "generated_at": "2026-07-20T01:48:00.862866+00:00",
   "measurement": "body_non_whitespace_characters_excluding_markdown_heading",
   "target_band": {
     "min": 2800,
@@ -11,7 +11,7 @@
   "summary": {
     "range": "CH011_CH060",
     "expected": 50,
-    "present": 21,
+    "present": 22,
     "target_band_pass": 2,
     "failed_or_missing": 48,
     "result": "FAIL_CLOSED"
@@ -229,10 +229,13 @@
     },
     {
       "chapter_id": "CH032",
-      "status": "MISSING",
-      "paths": [],
-      "count": null,
-      "length_gate": "FAIL"
+      "status": "PRESENT",
+      "path": "正文/CH032_同一只手的签名.md",
+      "count": 2094,
+      "hard_min_pass": false,
+      "target_band_pass": false,
+      "length_gate": "FAIL",
+      "sha256": "60c146d56d36ef1a4297ae35e3bcacabb7d533389bf52883b415b0a5e9d5a4c4"
     },
     {
       "chapter_id": "CH033",
