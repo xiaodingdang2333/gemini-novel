@@ -229,3 +229,5 @@ state.update({
 })
 STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(json.dumps({'formalized': 49, 'formal_until': 60, 'latest_blob': manifest[-1]['formal_git_blob_sha']}, ensure_ascii=False))
+
+# Trigger note: run exact-blob finalization after all length gates passed.
