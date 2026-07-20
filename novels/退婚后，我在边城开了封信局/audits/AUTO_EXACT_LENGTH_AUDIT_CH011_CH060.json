@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "audit_id": "FRONTIER_LETTER_OFFICE_EXACT_LENGTH_CH011_CH060",
-  "generated_at": "2026-07-20T01:44:53.610600+00:00",
+  "generated_at": "2026-07-20T01:46:38.318780+00:00",
   "measurement": "body_non_whitespace_characters_excluding_markdown_heading",
   "target_band": {
     "min": 2800,
@@ -11,7 +11,7 @@
   "summary": {
     "range": "CH011_CH060",
     "expected": 50,
-    "present": 20,
+    "present": 21,
     "target_band_pass": 2,
     "failed_or_missing": 48,
     "result": "FAIL_CLOSED"
@@ -219,10 +219,13 @@
     },
     {
       "chapter_id": "CH031",
-      "status": "MISSING",
-      "paths": [],
-      "count": null,
-      "length_gate": "FAIL"
+      "status": "PRESENT",
+      "path": "正文/CH031_她们的信去哪了.md",
+      "count": 2453,
+      "hard_min_pass": false,
+      "target_band_pass": false,
+      "length_gate": "FAIL",
+      "sha256": "bd935ea2387084fb2853c555a49327facb93e9b4f0f651e5618cb098bfb1e9b5"
     },
     {
       "chapter_id": "CH032",
