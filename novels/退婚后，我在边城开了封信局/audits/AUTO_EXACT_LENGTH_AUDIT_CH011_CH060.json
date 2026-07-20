@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "audit_id": "FRONTIER_LETTER_OFFICE_EXACT_LENGTH_CH011_CH060",
-  "generated_at": "2026-07-20T02:25:38.216308+00:00",
+  "generated_at": "2026-07-20T02:27:18.392951+00:00",
   "measurement": "body_non_whitespace_characters_excluding_markdown_heading",
   "target_band": {
     "min": 2800,
@@ -11,7 +11,7 @@
   "summary": {
     "range": "CH011_CH060",
     "expected": 50,
-    "present": 33,
+    "present": 34,
     "target_band_pass": 2,
     "failed_or_missing": 48,
     "result": "FAIL_CLOSED"
@@ -349,10 +349,13 @@
     },
     {
       "chapter_id": "CH044",
-      "status": "MISSING",
-      "paths": [],
-      "count": null,
-      "length_gate": "FAIL"
+      "status": "PRESENT",
+      "path": "正文/CH044_谁来守第二站.md",
+      "count": 1702,
+      "hard_min_pass": false,
+      "target_band_pass": false,
+      "length_gate": "FAIL",
+      "sha256": "6825532a2134bc28ecef0c2242dec2276bbebafc19826ec25ab0335e2715077a"
     },
     {
       "chapter_id": "CH045",
