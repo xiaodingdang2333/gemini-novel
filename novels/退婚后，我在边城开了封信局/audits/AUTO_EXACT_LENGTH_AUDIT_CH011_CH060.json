@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "audit_id": "FRONTIER_LETTER_OFFICE_EXACT_LENGTH_CH011_CH060",
-  "generated_at": "2026-07-20T02:34:02.752189+00:00",
+  "generated_at": "2026-07-20T02:35:26.657559+00:00",
   "measurement": "body_non_whitespace_characters_excluding_markdown_heading",
   "target_band": {
     "min": 2800,
@@ -11,7 +11,7 @@
   "summary": {
     "range": "CH011_CH060",
     "expected": 50,
-    "present": 39,
+    "present": 40,
     "target_band_pass": 2,
     "failed_or_missing": 48,
     "result": "FAIL_CLOSED"
@@ -409,10 +409,13 @@
     },
     {
       "chapter_id": "CH050",
-      "status": "MISSING",
-      "paths": [],
-      "count": null,
-      "length_gate": "FAIL"
+      "status": "PRESENT",
+      "path": "正文/CH050_夜班线由谁决定.md",
+      "count": 1790,
+      "hard_min_pass": false,
+      "target_band_pass": false,
+      "length_gate": "FAIL",
+      "sha256": "96e83a4f5c9056a1520c7a97835c49c49d28a515f72d240785ec2dbb48119e50"
     },
     {
       "chapter_id": "CH051",
