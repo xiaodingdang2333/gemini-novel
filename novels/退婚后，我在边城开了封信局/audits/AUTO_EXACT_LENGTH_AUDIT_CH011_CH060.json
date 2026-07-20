@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "audit_id": "FRONTIER_LETTER_OFFICE_EXACT_LENGTH_CH011_CH060",
-  "generated_at": "2026-07-20T01:22:05.258996+00:00",
+  "generated_at": "2026-07-20T01:23:22.509591+00:00",
   "measurement": "body_non_whitespace_characters_excluding_markdown_heading",
   "target_band": {
     "min": 2800,
@@ -11,7 +11,7 @@
   "summary": {
     "range": "CH011_CH060",
     "expected": 50,
-    "present": 8,
+    "present": 9,
     "target_band_pass": 2,
     "failed_or_missing": 48,
     "result": "FAIL_CLOSED"
@@ -99,10 +99,13 @@
     },
     {
       "chapter_id": "CH019",
-      "status": "MISSING",
-      "paths": [],
-      "count": null,
-      "length_gate": "FAIL"
+      "status": "PRESENT",
+      "path": "正文/CH019_一张太快的回执.md",
+      "count": 2266,
+      "hard_min_pass": false,
+      "target_band_pass": false,
+      "length_gate": "FAIL",
+      "sha256": "2c23c9d33f7768ca0102bee652e97e4403858037a4ccbd13af4d371bfd18d71a"
     },
     {
       "chapter_id": "CH020",
