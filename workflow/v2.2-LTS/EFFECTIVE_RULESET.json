@@ -1,10 +1,10 @@
 {
-  "schema_version": "3.0",
-  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "schema_version": "3.1",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260720_V17",
   "status": "CANONICAL_ACTIVE",
   "base_version": "2.2-LTS",
   "source_active_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-  "required_rule_file_count": 14,
+  "required_rule_file_count": 15,
   "required_rule_files": [
     {
       "path": ".github/workflows/novel-layout-validation.yml",
@@ -57,6 +57,11 @@
       "git_blob_sha": "da5714c48e02d36e572b4a6121751e7ce14ff98d"
     },
     {
+      "path": "workflow/creative-craft/CHAPTER_LENGTH_QUALITY_PRIORITY_POLICY.md",
+      "role": "chapter_length_quality_priority_policy",
+      "git_blob_sha": "3795375ddc74f6ccbbef89c9fc6062913f8e72c7"
+    },
+    {
       "path": "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md",
       "role": "source_contamination_policy",
       "git_blob_sha": "c5b9831682e68da5e635b936c90604fdd746f8f4"
@@ -69,12 +74,12 @@
     {
       "path": "workflow/v2.2-LTS/V16_CHAPTER_PIPELINE.json",
       "role": "canonical_workflow_config",
-      "git_blob_sha": "8996948195c9830b8304b1712ebdf94e625f7583"
+      "git_blob_sha": "bfe99b76edd161a69aab6d7b3c483d0a378a1786"
     },
     {
       "path": "workflow/v2.2-LTS/V16_SIMPLIFIED_CHAPTER_WORKFLOW.md",
       "role": "canonical_workflow_policy",
-      "git_blob_sha": "9482fef3582bc0fe46a3e36e93ebc2a4f8e85769"
+      "git_blob_sha": "e4cd9d8f5f71e34bfad4aab28c8d4eb50083f6ce"
     }
   ],
   "required_invariants": [
@@ -102,6 +107,9 @@
     "LAYOUT_VALIDATION_SCOPED_TO_NEW_TOUCHED_OR_ACTIVE_PROJECTS",
     "LEGACY_PROJECTS_REQUIRE_REAL_SOURCE_AUDIT_ON_NEXT_TOUCH",
     "LEGACY_SOURCE_AUDIT_READ_ONLY_ADAPTER_NEVER_BYPASSES_READY",
+    "LENGTH_BELOW_2000_DEFAULTS_TO_REMEDIATION_UNLESS_PREDECLARED_SPECIAL_CHAPTER",
+    "LENGTH_QUALITY_EXCEPTION_REQUIRES_HUMAN_SEMANTIC_REVIEW_AND_EXACT_BLOB_BINDING",
+    "MACHINE_MUST_NOT_ISSUE_QUALITY_PRIORITY_LENGTH_EXCEPTION",
     "MACHINE_PASS_DOES_NOT_CLAIM_SEMANTIC_ZERO_HALLUCINATION",
     "MANDATORY_OVERLAY_DISCOVERY_DOES_NOT_DEPEND_ON_MODEL_MEMORY",
     "MASTER_PLAN_CONTRACT_SUMMARY_AND_TARGET_LENGTH_EXACT_MATCH",
@@ -110,9 +118,11 @@
     "NEW_READY_RANGES_AUTO_UPLOAD_IDEMPOTENTLY_WHEN_PROJECT_GATES_PASS",
     "NO_ONE_TIME_REMEDIATION_WORKFLOWS_ACTIVE",
     "NO_SILENT_CROSS_EXECUTOR_TAKEOVER",
+    "PADDING_RISK_MUST_NOT_OVERRIDE_REAL_SCENE_OR_CAUSAL_GAPS",
     "PLAN_FILE_SHA_CHANGE_REQUIRES_HUMAN_CHANGE_RECEIPT",
     "PREFLIGHT_EVIDENCE_COMPACT_AND_REPO_RELATIVE",
     "PREVIOUS_OPEN_DEBTS_MUST_BE_INHERITED",
+    "QUALITY_TAKES_PRECEDENCE_OVER_MECHANICAL_TARGET_LENGTH_PADDING",
     "READY_TO_WRITE_REQUIRES_EXACT_MACHINE_RECEIPT",
     "RULESET_ID_AND_MANIFEST_SHA_PERSIST_ACROSS_PROJECT_HANDOFF_AND_SERVER_WRITE",
     "SERVER_ORIGIN_OWNS_COMPLETE_END_TO_END_PRODUCTION",
@@ -134,7 +144,7 @@
     "new_overlay_requires_base_schema_and_error_registry_sync_review": true
   },
   "canonical_runtime": "scripts/novel_quality_runtime",
-  "canonicalized_at": "2026-07-18",
+  "canonicalized_at": "2026-07-20",
   "rule_precedence": [
     "EFFECTIVE_RULESET_MANIFEST_AND_REQUIRED_INVARIANTS",
     "WORKFLOW_MACHINE_CONFIG",
@@ -149,8 +159,9 @@
     "separate_authorization": true,
     "single_evidence_bundle": true,
     "single_chapter_pull_request": true,
-    "incremental_daily_full_periodic": true
+    "incremental_daily_full_periodic": true,
+    "chapter_length_quality_priority_exception": true
   },
-  "supersedes": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V15",
+  "supersedes": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
   "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260718_V3"
 }
