@@ -8,9 +8,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STORY = ROOT / "short-stories/PILOT_BATCH_003/SS007"
 MID = STORY / "草稿/连续正文_至中点_V1.md"
+SUPPLEMENT = STORY / "草稿/客户责任补强场景_V2.md"
 END = STORY / "草稿/后半段与结尾_V1.md"
-OUT = STORY / "草稿/《事故名单上，签字的人是我》_连续正文_V1.md"
-REPORT = STORY / "audits/EXACT_COUNT_AND_ASSEMBLY_V1.json"
+OUT = STORY / "草稿/《事故名单上，签字的人是我》_连续正文_V2.md"
+REPORT = STORY / "audits/EXACT_COUNT_AND_ASSEMBLY_V2.json"
 
 
 def body_without_heading(text: str) -> str:
@@ -26,8 +27,9 @@ def body_without_heading(text: str) -> str:
 
 def main() -> None:
     mid = MID.read_text(encoding="utf-8").rstrip() + "\n"
+    supplement = body_without_heading(SUPPLEMENT.read_text(encoding="utf-8"))
     ending = body_without_heading(END.read_text(encoding="utf-8"))
-    assembled = mid + "\n" + ending
+    assembled = mid + "\n" + supplement + "\n" + ending
     OUT.write_text(assembled, encoding="utf-8")
 
     count_source = body_without_heading(assembled)
@@ -36,9 +38,13 @@ def main() -> None:
     digest = hashlib.sha256(assembled.encode("utf-8")).hexdigest()
     report = {
         "story_id": "SS007",
-        "source_files": [str(MID.relative_to(ROOT)), str(END.relative_to(ROOT))],
+        "source_files": [
+            str(MID.relative_to(ROOT)),
+            str(SUPPLEMENT.relative_to(ROOT)),
+            str(END.relative_to(ROOT)),
+        ],
         "output_file": str(OUT.relative_to(ROOT)),
-        "assembly": "verbatim concatenation; duplicate title removed from ending only",
+        "assembly": "verbatim concatenation; duplicate headings removed from supplement and ending",
         "non_whitespace_characters_excluding_title": non_ws,
         "cjk_characters_excluding_title": cjk,
         "target_non_whitespace_characters": [8000, 12000],
