@@ -1,6 +1,7 @@
 {
   "batch_id": "PILOT_BATCH_003",
-  "status": "LOCKED_PREWRITE",
+  "status": "ASSIGNED_LOCKED",
+  "result_ref": "short-stories/PILOT_BATCH_003/FINAL_ACCOUNT_ASSIGNMENT_20260721.json",
   "accounts": {
     "account_a": "桃枝醒醒",
     "account_b": "西大水怪"
@@ -20,6 +21,8 @@
     "input_order": ["SS007", "SS008", "SS009", "SS010"],
     "input": "concatenate_first_8_hex_chars_of_each_story_sha256",
     "digest": "sha256(input)",
+    "resolved_digest": "32db104299e58ca508fefe0831f7a3d016298d0f5f157a2494c918553e71ca8a",
+    "resolved_parity": "EVEN",
     "decision": {
       "even_last_hex": {
         "桃枝醒醒": ["SS007", "SS009"],
