@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 
+# Deterministic assembly, counting, and hashing only.
 ROOT = Path(__file__).resolve().parents[1]
 STORY = ROOT / "short-stories/PILOT_BATCH_003/SS008"
 MID = STORY / "草稿/连续正文_至中点_V1.md"
