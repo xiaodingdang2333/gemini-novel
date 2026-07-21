@@ -4,7 +4,7 @@
   "working_title": "事故名单上，签字的人是我",
   "author_account": "UNASSIGNED",
   "workflow": "workflow/short-story-pilot",
-  "quality_state": "OPENING_CANDIDATE",
+  "quality_state": "CONTENT_PASS_MACHINE_GATE_BLOCKED",
   "target_non_whitespace_characters": [8000, 12000],
   "viewpoint": "first_person",
   "genre": ["现实职场", "亲属利益", "责任清算"],
@@ -13,5 +13,22 @@
   "beat_sheet": "../PREWRITE_BEAT_SHEETS_V1.md#SS007事故名单上签字的人是我",
   "assigned_account": "UNASSIGNED",
   "publication_state": "NOT_READY",
-  "next_action": "run_opening_gate_on_draft_v1"
+  "prose_state": {
+    "opening": "COMPLETE",
+    "midpoint": "COMPLETE",
+    "ending": "COMPLETE",
+    "continuous_candidate": "PENDING_ASSEMBLY",
+    "formal_prose": "NOT_CREATED"
+  },
+  "gate_state": {
+    "opening_gate": "PASS_WITH_REQUIRED_CONTINUATION_CONSTRAINTS",
+    "midpoint_audit": "PASS_WITH_REVISION_REQUIREMENTS",
+    "strong_qa": "PASS_WITH_MINOR_REVISION",
+    "exact_count": "BLOCKED",
+    "sha256": "BLOCKED",
+    "repetition_check": "BLOCKED",
+    "source_contamination": "PROVISIONAL_PASS",
+    "ready": false
+  },
+  "next_action": "resolve deterministic assembly/count execution, apply minor revision, then run final gates"
 }
