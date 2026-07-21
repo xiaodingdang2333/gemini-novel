@@ -1,0 +1,42 @@
+name: Promote Pilot Batch003 Speculative
+
+on:
+  push:
+    branches:
+      - write/ss009-full-v1
+      - write/ss010-full-v1
+    paths:
+      - 'short-stories/PILOT_BATCH_003/SS009/草稿/《明天，全城会忘记我》_连续正文_V1.md'
+      - 'short-stories/PILOT_BATCH_003/SS010/草稿/《我收到了七天后的报案记录》_连续正文_V1.md'
+      - 'scripts/promote_pilot_batch003_speculative.py'
+      - '.github/workflows/promote-pilot-batch003-speculative.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve story id
+        id: story
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF_NAME}" == "write/ss009-full-v1" ]]; then
+            echo "id=SS009" >> "$GITHUB_OUTPUT"
+          elif [[ "${GITHUB_REF_NAME}" == "write/ss010-full-v1" ]]; then
+            echo "id=SS010" >> "$GITHUB_OUTPUT"
+          else
+            exit 1
+          fi
+      - name: Count, hash and promote when passing
+        run: python3 scripts/promote_pilot_batch003_speculative.py '${{ steps.story.outputs.id }}'
+      - name: Commit generated audit and formal files
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add "short-stories/PILOT_BATCH_003/${{ steps.story.outputs.id }}"
+          git diff --cached --quiet && exit 0
+          git commit -m "build(${{ steps.story.outputs.id }}): exact gate and formal promotion"
+          git push
