@@ -1,0 +1,52 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+STORY = ROOT / "short-stories/PILOT_BATCH_003/SS007"
+MID = STORY / "草稿/连续正文_至中点_V1.md"
+END = STORY / "草稿/后半段与结尾_V1.md"
+OUT = STORY / "草稿/《事故名单上，签字的人是我》_连续正文_V1.md"
+REPORT = STORY / "audits/EXACT_COUNT_AND_ASSEMBLY_V1.json"
+
+
+def body_without_heading(text: str) -> str:
+    lines = text.splitlines()
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    if lines and lines[0].startswith("# "):
+        lines.pop(0)
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def main() -> None:
+    mid = MID.read_text(encoding="utf-8").rstrip() + "\n"
+    ending = body_without_heading(END.read_text(encoding="utf-8"))
+    assembled = mid + "\n" + ending
+    OUT.write_text(assembled, encoding="utf-8")
+
+    count_source = body_without_heading(assembled)
+    non_ws = len(re.sub(r"\s+", "", count_source))
+    cjk = len(re.findall(r"[\u3400-\u4dbf\u4e00-\u9fff]", count_source))
+    digest = hashlib.sha256(assembled.encode("utf-8")).hexdigest()
+    report = {
+        "story_id": "SS007",
+        "source_files": [str(MID.relative_to(ROOT)), str(END.relative_to(ROOT))],
+        "output_file": str(OUT.relative_to(ROOT)),
+        "assembly": "verbatim concatenation; duplicate title removed from ending only",
+        "non_whitespace_characters_excluding_title": non_ws,
+        "cjk_characters_excluding_title": cjk,
+        "target_non_whitespace_characters": [8000, 12000],
+        "word_count_gate": "PASS" if 8000 <= non_ws <= 12000 else "FAIL",
+        "sha256": digest,
+    }
+    REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
