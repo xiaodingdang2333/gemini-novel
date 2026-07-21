@@ -1,0 +1,42 @@
+name: Build SS007 Candidate
+
+on:
+  push:
+    branches:
+      - write/ss007-opening-v1
+    paths:
+      - 'scripts/build_ss007_candidate.py'
+      - 'scripts/promote_ss007.py'
+      - 'short-stories/PILOT_BATCH_003/SS007/草稿/连续正文_至中点_V1.md'
+      - 'short-stories/PILOT_BATCH_003/SS007/草稿/客户责任补强场景_V2.md'
+      - 'short-stories/PILOT_BATCH_003/SS007/草稿/后半段与结尾_V1.md'
+      - 'short-stories/PILOT_BATCH_003/SS007/audits/FINAL_QA_V2.md'
+      - '.github/workflows/build-ss007-candidate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble-and-promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: write/ss007-opening-v1
+      - name: Assemble and count
+        run: python3 scripts/build_ss007_candidate.py
+      - name: Promote approved candidate
+        run: python3 scripts/promote_ss007.py
+      - name: Commit generated candidate, audit and formal text
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add 'short-stories/PILOT_BATCH_003/SS007/草稿/《事故名单上，签字的人是我》_连续正文_V2.md' \
+                  'short-stories/PILOT_BATCH_003/SS007/audits/EXACT_COUNT_AND_ASSEMBLY_V2.json' \
+                  'short-stories/PILOT_BATCH_003/SS007/正文/《事故名单上，签字的人是我》_正式正文_V1.md' \
+                  'short-stories/PILOT_BATCH_003/SS007/audits/FINAL_MANIFEST_V1.json' \
+                  'short-stories/PILOT_BATCH_003/SS007/00_PROJECT.json'
+          git diff --cached --quiet && exit 0
+          git commit -m 'build(ss007): promote approved V2 text to formal manuscript'
+          git push origin HEAD:write/ss007-opening-v1
