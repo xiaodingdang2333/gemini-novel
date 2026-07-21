@@ -1,0 +1,34 @@
+name: Build SS008 Candidate
+
+on:
+  push:
+    branches:
+      - write/ss008-opening-v1
+    paths:
+      - 'scripts/build_ss008_candidate.py'
+      - 'short-stories/PILOT_BATCH_003/SS008/草稿/连续正文_至中点_V1.md'
+      - 'short-stories/PILOT_BATCH_003/SS008/草稿/后半段与结尾_V1.md'
+      - '.github/workflows/build-ss008-candidate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: write/ss008-opening-v1
+      - name: Assemble and count
+        run: python3 scripts/build_ss008_candidate.py
+      - name: Commit generated candidate and audit
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add 'short-stories/PILOT_BATCH_003/SS008/草稿/《项目出事那天，合伙人已经成立了新公司》_连续正文_V1.md' \
+                  'short-stories/PILOT_BATCH_003/SS008/audits/EXACT_COUNT_AND_ASSEMBLY_V1.json'
+          git diff --cached --quiet && exit 0
+          git commit -m 'build(ss008): assemble candidate and exact count'
+          git push origin HEAD:write/ss008-opening-v1
