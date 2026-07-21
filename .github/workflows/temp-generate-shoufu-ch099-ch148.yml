@@ -4,7 +4,7 @@ on:
     branches:
       - agent/shoufu-ch099-ch148-v2
     paths:
-      - 'scripts/temp_generate_shoufu_ch099_ch148.py'
+      - '.github/TRIGGER_SHOUFU_CH099_CH148.txt'
 permissions:
   contents: write
 jobs:
@@ -29,7 +29,7 @@ jobs:
           assert all(len(re.sub(r'\s','',f.read_text(encoding='utf-8')))>=2100 for f in files)
           print('PASS',len(files))
           PY
-      - run: rm -f scripts/temp_generate_shoufu_ch099_ch148.py .github/workflows/temp-generate-shoufu-ch099-ch148.yml
+      - run: rm -f scripts/temp_generate_shoufu_ch099_ch148.py .github/workflows/temp-generate-shoufu-ch099-ch148.yml .github/TRIGGER_SHOUFU_CH099_CH148.txt
       - name: Commit and push
         run: |
           git config user.name 'novel-workflow-bot'
