@@ -1,0 +1,56 @@
+{
+  "batch_id": "PILOT_BATCH_003",
+  "status": "LOCKED_PREWRITE",
+  "accounts": {
+    "account_a": "桃枝醒醒",
+    "account_b": "西大水怪"
+  },
+  "pairs": {
+    "reality": ["SS007", "SS008"],
+    "speculative": ["SS009", "SS010"]
+  },
+  "preconditions": [
+    "all_four_stories_quality_state_READY",
+    "all_exact_sha256_present",
+    "anonymous_scores_within_8_points_inside_each_pair",
+    "source_contamination_gate_PASS",
+    "no_account_preassignment"
+  ],
+  "seed_algorithm": {
+    "input_order": ["SS007", "SS008", "SS009", "SS010"],
+    "input": "concatenate_first_8_hex_chars_of_each_story_sha256",
+    "digest": "sha256(input)",
+    "decision": {
+      "even_last_hex": {
+        "桃枝醒醒": ["SS007", "SS009"],
+        "西大水怪": ["SS008", "SS010"]
+      },
+      "odd_last_hex": {
+        "桃枝醒醒": ["SS008", "SS010"],
+        "西大水怪": ["SS007", "SS009"]
+      }
+    }
+  },
+  "forbidden": [
+    "assign_before_READY",
+    "swap_after_randomization",
+    "cross_account_same_story_submission",
+    "near_duplicate_submission",
+    "selectively_revise_only_for_preferred_account"
+  ],
+  "result_fields": [
+    "story_id",
+    "title",
+    "genre_pair",
+    "exact_sha256",
+    "anonymous_score",
+    "assigned_account",
+    "submitted_at",
+    "contract_result",
+    "review_duration",
+    "recommendation_result",
+    "visible_metrics",
+    "manual_changes",
+    "platform_feedback"
+  ]
+}
