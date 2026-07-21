@@ -1,0 +1,125 @@
+{
+  "schema_version": "0.1",
+  "status": "PILOT_NOT_LTS",
+  "evidence_policy": "EXACT_GIT_BLOB_REQUIRED",
+  "gate_groups": [
+    {
+      "id": "SSG-001",
+      "name": "PROJECT_AND_EXPERIMENT_BINDING",
+      "hard": true,
+      "checks": [
+        "project metadata complete",
+        "platform and author account recorded",
+        "experiment variables locked before drafting",
+        "market and internal evidence references recorded"
+      ]
+    },
+    {
+      "id": "SSG-002",
+      "name": "TITLE_LEAD_BODY_ALIGNMENT",
+      "hard": true,
+      "checks": [
+        "title promise is concrete",
+        "lead establishes event and question",
+        "opening fulfills the same promise",
+        "no packaging-body mismatch"
+      ]
+    },
+    {
+      "id": "SSG-003",
+      "name": "OPENING_AND_AGENCY",
+      "hard": true,
+      "checks": [
+        "opening contains a present scene or actionable abnormality",
+        "core question is visible early",
+        "protagonist makes a meaningful choice",
+        "background exposition does not dominate the opening"
+      ]
+    },
+    {
+      "id": "SSG-004",
+      "name": "CAUSALITY_AND_CHARACTER",
+      "hard": true,
+      "checks": [
+        "major actions have motives and resources",
+        "opposition is not purely irrational",
+        "protagonist has limitation or cost",
+        "state changes follow from prior causes"
+      ]
+    },
+    {
+      "id": "SSG-005",
+      "name": "INFORMATION_AND_REVERSAL_FAIRNESS",
+      "hard": true,
+      "checks": [
+        "reader character and objective knowledge are distinguished",
+        "major reversals have prior support",
+        "reversal changes interpretation choice or interest",
+        "no late all-solving evidence without setup"
+      ]
+    },
+    {
+      "id": "SSG-006",
+      "name": "EMOTION_AND_PAYOFF",
+      "hard": true,
+      "checks": [
+        "emotion changes across stages",
+        "conflict escalation is not repeated humiliation",
+        "payoff changes a real state",
+        "dialogue and action carry emotion instead of verdict phrases"
+      ]
+    },
+    {
+      "id": "SSG-007",
+      "name": "ENDING_SETTLEMENT",
+      "hard": true,
+      "checks": [
+        "external event settled",
+        "protagonist choice settled",
+        "relationship or interest consequences settled",
+        "core emotional promise settled",
+        "key setup details recovered"
+      ]
+    },
+    {
+      "id": "SSG-008",
+      "name": "PROSE_AND_AI_PATTERN_RISK",
+      "hard": true,
+      "checks": [
+        "character voices distinguishable",
+        "sentence rhythm not uniformly mechanical",
+        "template transition and verdict phrases controlled",
+        "summary does not replace dramatized events",
+        "no repeated scene function disguised by wording"
+      ]
+    },
+    {
+      "id": "SSG-009",
+      "name": "SOURCE_CONTAMINATION",
+      "hard": true,
+      "checks": [
+        "source baseline exists",
+        "no reused proper nouns or distinctive relationships",
+        "no reused opening event chain",
+        "no copied distinctive reversal sequence",
+        "cross-sample abstractions only"
+      ]
+    },
+    {
+      "id": "SSG-010",
+      "name": "FINAL_READY",
+      "hard": true,
+      "checks": [
+        "all hard gates pass on current exact blob",
+        "quality registry records READY",
+        "publication package matches same blob",
+        "result tracking record initialized"
+      ]
+    }
+  ],
+  "prohibited_claims": [
+    "guaranteed signing",
+    "guaranteed recommendation",
+    "guaranteed viral performance"
+  ]
+}

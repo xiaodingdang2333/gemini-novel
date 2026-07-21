@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1",
+  "updated_at": "2026-07-21",
+  "status": "INITIALIZED_PENDING_COLLECTION",
+  "copyright_policy": {
+    "store_full_text_only_when": [
+      "user_owned",
+      "user_authorized",
+      "public_domain",
+      "explicitly_licensed"
+    ],
+    "otherwise_store": [
+      "source URL",
+      "metadata",
+      "structured analysis",
+      "minimal necessary short quotations",
+      "fingerprints and contamination notes"
+    ]
+  },
+  "sources": [],
+  "internal_result_groups": [
+    {
+      "group_id": "INTERNAL_SHORT_STORY_BATCH_001_ORIGINAL_VS_REVISED",
+      "evidence_level": "E3_INTERNAL_OBSERVED_RESULT",
+      "known_result": "three originals on 桃枝醒醒 failed signing; three revised versions on 西大水怪 passed signing",
+      "confounders": [
+        "manuscript version changed",
+        "author account changed",
+        "review batch and time may differ"
+      ],
+      "required_next_action": "locate exact original and passed blobs and perform version-difference audit"
+    }
+  ],
+  "planned_collection": {
+    "target_seed_samples": 30,
+    "priority_platforms": [
+      "番茄短故事",
+      "七猫",
+      "知乎盐言"
+    ],
+    "secondary_sources": [
+      "小红书作者讨论",
+      "其他公开合法渠道"
+    ],
+    "priority_dimensions": [
+      "current hits",
+      "rising stories",
+      "official guidance",
+      "internal results",
+      "low-signal comparisons"
+    ]
+  }
+}
