@@ -1,0 +1,68 @@
+{
+  "batch_id": "PILOT_BATCH_003",
+  "status": "ASSIGNED_LOCKED",
+  "assigned_at": "2026-07-21",
+  "protocol_ref": "short-stories/PILOT_BATCH_003/ASSIGNMENT_PROTOCOL.json",
+  "preconditions": {
+    "all_four_ready": true,
+    "all_exact_sha256_present": true,
+    "source_contamination_gate_pass": true,
+    "no_preassignment_before_ready": true,
+    "anonymous_score_pair_gap_within_8": true
+  },
+  "anonymous_scoring": {
+    "method": "internal blind rubric based on final QA, account labels hidden during scoring",
+    "scores": {
+      "SS007": 89,
+      "SS008": 88,
+      "SS009": 90,
+      "SS010": 89
+    },
+    "reality_pair_gap": 1,
+    "speculative_pair_gap": 1
+  },
+  "sha256": {
+    "SS007": "9459d38d8c065132ff747e54f259a588804143c4eff908ec5fb6b7f9f853a260",
+    "SS008": "ca13813cb859d49703f64b18626b07de436ebfb3d1b4c78e5906e2837c18beb3",
+    "SS009": "ee1e559e70a12bf40bba8c0c4389e0c7bdeb47cfeae319d4212cb5c7e29b0df9",
+    "SS010": "91eca80b5c0b79568393f28c7dde6c8ec65fbd94385fe3fe4a4496d43a4a4b02"
+  },
+  "seed_algorithm": {
+    "input_order": ["SS007", "SS008", "SS009", "SS010"],
+    "input_first_8_hex": "9459d38dca13813cee1e559e91eca80b",
+    "digest": "32db104299e58ca508fefe0831f7a3d016298d0f5f157a2494c918553e71ca8a",
+    "last_hex": "a",
+    "parity": "EVEN"
+  },
+  "assignments": [
+    {
+      "story_id": "SS007",
+      "title": "事故名单上，签字的人是我",
+      "genre_pair": "reality",
+      "assigned_account": "桃枝醒醒"
+    },
+    {
+      "story_id": "SS008",
+      "title": "项目出事那天，合伙人已经成立了新公司",
+      "genre_pair": "reality",
+      "assigned_account": "西大水怪"
+    },
+    {
+      "story_id": "SS009",
+      "title": "明天，全城会忘记我",
+      "genre_pair": "speculative",
+      "assigned_account": "桃枝醒醒"
+    },
+    {
+      "story_id": "SS010",
+      "title": "我收到了七天后的报案记录",
+      "genre_pair": "speculative",
+      "assigned_account": "西大水怪"
+    }
+  ],
+  "constraints": {
+    "swap_after_assignment": "FORBIDDEN",
+    "cross_account_duplicate_submission": "FORBIDDEN",
+    "selective_revision_for_preferred_account": "FORBIDDEN"
+  }
+}
