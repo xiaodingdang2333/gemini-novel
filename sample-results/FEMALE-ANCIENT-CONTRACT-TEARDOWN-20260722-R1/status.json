@@ -2,15 +2,15 @@
   "schema_version": "1.0",
   "request_id": "FEMALE-ANCIENT-CONTRACT-TEARDOWN-20260722-R1",
   "status": "running",
-  "updated_at": "2026-07-22T17:28:08+08:00",
-  "effective_sample_count": 0,
+  "updated_at": "2026-07-22T17:29:26+08:00",
+  "effective_sample_count": 1,
   "packet_dir": "sample-results/FEMALE-ANCIENT-CONTRACT-TEARDOWN-20260722-R1/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 2 candidate(s) in required order; target is 6 effective result(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 1/8.",
     "current_index": 1,
     "total_candidates": 8,
-    "effective_sample_count": 0,
+    "effective_sample_count": 1,
     "target_effective_sample_count": 6,
     "max_attempts": 15,
     "current_book": {
@@ -27,18 +27,28 @@
       "identity_confidence": "exact",
       "provider": "sonovel_key_chapter_packet",
       "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
-    },
-    {
-      "title": "四夷译字传奇",
-      "author": "小狐濡尾",
-      "legal_access_status": "user_authorized_material",
-      "identity_confidence": "exact",
-      "provider": "sonovel_key_chapter_packet",
-      "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "packet_ready",
+      "quality_status": "effective",
+      "packet_path": "sample-results/FEMALE-ANCIENT-CONTRACT-TEARDOWN-20260722-R1/packets/001_胡善围.json",
+      "packet_kind": "web_readable_structural_metadata",
+      "packet_generated_at": "2026-07-22T17:28:29+08:00",
+      "packet_git_push_status": "pending",
+      "web_analysis_ready": false,
+      "source_quality_audit": {
+        "passed": true,
+        "kind": "local_study_packet",
+        "selected_chapter_count": 13,
+        "selected_characters": 22637,
+        "non_story_notice_count": 0,
+        "tiny_fragment_count": 0,
+        "duplicate_chapter_number_count": 0,
+        "reasons": []
+      },
+      "performance": {
+        "elapsed_seconds": 18.16,
+        "selected_chapter_count": 13,
+        "chapter_concurrency": 6
+      }
     }
   ],
   "dry_run": false
