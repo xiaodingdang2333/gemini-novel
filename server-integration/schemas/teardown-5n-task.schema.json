@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "server-integration/schemas/teardown-5n-task.schema.json",
+  "title": "Novel Teardown 5N Task",
+  "description": "Canonical task format: N independent teardown directions, exactly 5 ordered candidates per direction, exactly 1 effective teardown required per direction.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_type",
+    "task_id",
+    "status",
+    "created_at",
+    "requested_by",
+    "execution_origin",
+    "session_owner",
+    "target_platform",
+    "genre",
+    "research_purpose",
+    "priority",
+    "five_n_policy",
+    "material_defaults",
+    "legal_policy",
+    "directions"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "task_type": {"const": "novel_teardown_5n"},
+    "task_id": {"type": "string", "minLength": 8, "pattern": "^[A-Z0-9][A-Z0-9_-]+$"},
+    "status": {"enum": ["pending", "running", "partially_completed", "completed", "manual_material_required", "failed"]},
+    "created_at": {"type": "string", "minLength": 10},
+    "updated_at": {"type": "string", "minLength": 10},
+    "requested_by": {"enum": ["web_chatgpt", "server_codex", "user"]},
+    "execution_origin": {"enum": ["web_chatgpt", "server_codex"]},
+    "session_owner": {"enum": ["web_chatgpt", "server_codex"]},
+    "requesting_book_branch": {"type": "string", "minLength": 1, "default": "main"},
+    "target_platform": {"type": "string", "minLength": 1},
+    "genre": {"type": "string", "minLength": 1},
+    "research_purpose": {"type": "string", "minLength": 1},
+    "priority": {"enum": ["low", "normal", "high", "urgent"]},
+    "five_n_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidates_per_direction",
+        "required_effective_books_per_direction",
+        "all_directions_must_pass",
+        "cross_direction_substitution_allowed",
+        "stop_after_first_effective_candidate"
+      ],
+      "properties": {
+        "candidates_per_direction": {"const": 5},
+        "required_effective_books_per_direction": {"const": 1},
+        "all_directions_must_pass": {"const": true},
+        "cross_direction_substitution_allowed": {"const": false},
+        "stop_after_first_effective_candidate": {"const": true}
+      }
+    },
+    "material_defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["material_scope", "packet_plan", "analysis_engine", "codex_scope"],
+      "properties": {
+        "material_scope": {"enum": ["key_chapter_packet", "full_authorized_text"]},
+        "analysis_engine": {"enum": ["web_chatgpt", "server_scripts", "server_codex"]},
+        "codex_scope": {"enum": ["none", "packet_deep_teardown"]},
+        "packet_plan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["front_chapters", "middle_chapters", "tail_chapters", "chapter_concurrency"],
+          "properties": {
+            "front_chapters": {"type": "integer", "minimum": 1, "maximum": 8},
+            "middle_chapters": {"type": "integer", "minimum": 0, "maximum": 4},
+            "tail_chapters": {"type": "integer", "minimum": 0, "maximum": 4},
+            "chapter_concurrency": {"type": "integer", "minimum": 1, "maximum": 12}
+          }
+        }
+      }
+    },
+    "legal_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["legal_access_basis", "automation_allowed", "forbidden_bypasses", "on_unavailable"],
+      "properties": {
+        "legal_access_basis": {"enum": ["public_domain", "open_license", "official_download", "user_authorized_material", "manual_review_required", "unknown"]},
+        "automation_allowed": {"type": "boolean"},
+        "forbidden_bypasses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"enum": ["paywall", "login", "captcha", "drm", "anti_crawl"]},
+          "uniqueItems": true
+        },
+        "on_unavailable": {"const": "manual_material_required"}
+      }
+    },
+    "effective_book_definition": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "directions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "direction_id",
+          "name",
+          "functional_duty",
+          "research_questions",
+          "material_scope",
+          "material_scope_reason",
+          "full_text_required",
+          "required_teardown_fields",
+          "candidates"
+        ],
+        "properties": {
+          "direction_id": {"type": "string", "minLength": 1, "pattern": "^[A-Z0-9_-]+$"},
+          "name": {"type": "string", "minLength": 1},
+          "functional_duty": {"type": "string", "minLength": 1},
+          "research_questions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "material_scope": {"enum": ["key_chapter_packet", "full_authorized_text"]},
+          "material_scope_reason": {"type": "string", "minLength": 1},
+          "full_text_required": {"type": "boolean"},
+          "packet_plan": {"$ref": "#/$defs/packetPlan"},
+          "required_teardown_fields": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "candidates": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {"$ref": "#/$defs/candidate"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "packetPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["front_chapters", "middle_chapters", "tail_chapters", "chapter_concurrency"],
+      "properties": {
+        "front_chapters": {"type": "integer", "minimum": 1, "maximum": 8},
+        "middle_chapters": {"type": "integer", "minimum": 0, "maximum": 4},
+        "tail_chapters": {"type": "integer", "minimum": 0, "maximum": 4},
+        "chapter_concurrency": {"type": "integer", "minimum": 1, "maximum": 12}
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rank", "title", "author", "channel", "identity_confidence", "legal_access_basis", "automation_allowed"],
+      "properties": {
+        "rank": {"type": "integer", "minimum": 1, "maximum": 5},
+        "title": {"type": "string", "minLength": 1},
+        "author": {"type": "string", "minLength": 1},
+        "channel": {"type": "string", "minLength": 1},
+        "identity_confidence": {"enum": ["exact", "high", "medium", "low", "unknown"]},
+        "legal_access_basis": {"enum": ["public_domain", "open_license", "official_download", "user_authorized_material", "manual_review_required", "unknown"]},
+        "automation_allowed": {"type": "boolean"},
+        "source_hint": {"type": "string"},
+        "source_url": {"type": "string", "format": "uri"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}
