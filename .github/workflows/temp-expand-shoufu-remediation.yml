@@ -6,6 +6,9 @@ on:
       - agent/shoufu-expand-remediation-ch001-ch030
     paths:
       - '.github/TRIGGER_EXPAND_SHOUFU_REMEDIATION.txt'
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -13,6 +16,7 @@ permissions:
 
 jobs:
   expand:
+    if: github.head_ref == 'agent/shoufu-expand-remediation-ch001-ch030' || github.ref_name == 'agent/shoufu-expand-remediation-ch001-ch030'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
