@@ -2,15 +2,15 @@
   "schema_version": "1.0",
   "request_id": "FEMALE-ANCIENT-CONTRACT-TEARDOWN-20260722-R1",
   "status": "running",
-  "updated_at": "2026-07-22T17:30:45+08:00",
-  "effective_sample_count": 2,
+  "updated_at": "2026-07-22T17:31:00+08:00",
+  "effective_sample_count": 3,
   "packet_dir": "sample-results/FEMALE-ANCIENT-CONTRACT-TEARDOWN-20260722-R1/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 2 candidate(s) in required order; target is 6 effective result(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 7/8.",
     "current_index": 7,
     "total_candidates": 8,
-    "effective_sample_count": 2,
+    "effective_sample_count": 3,
     "target_effective_sample_count": 6,
     "max_attempts": 15,
     "current_book": {
@@ -145,18 +145,28 @@
       "identity_confidence": "exact",
       "provider": "sonovel_key_chapter_packet",
       "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
-    },
-    {
-      "title": "恰逢雨连天",
-      "author": "沉筱之",
-      "legal_access_status": "user_authorized_material",
-      "identity_confidence": "exact",
-      "provider": "sonovel_key_chapter_packet",
-      "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "packet_ready",
+      "quality_status": "effective",
+      "packet_path": "sample-results/FEMALE-ANCIENT-CONTRACT-TEARDOWN-20260722-R1/packets/007_大理寺女少卿.json",
+      "packet_kind": "web_readable_structural_metadata",
+      "packet_generated_at": "2026-07-22T17:30:59+08:00",
+      "packet_git_push_status": "pending",
+      "web_analysis_ready": false,
+      "source_quality_audit": {
+        "passed": true,
+        "kind": "local_study_packet",
+        "selected_chapter_count": 13,
+        "selected_characters": 14123,
+        "non_story_notice_count": 0,
+        "tiny_fragment_count": 0,
+        "duplicate_chapter_number_count": 0,
+        "reasons": []
+      },
+      "performance": {
+        "elapsed_seconds": 10.5,
+        "selected_chapter_count": 13,
+        "chapter_concurrency": 6
+      }
     }
   ],
   "dry_run": false
