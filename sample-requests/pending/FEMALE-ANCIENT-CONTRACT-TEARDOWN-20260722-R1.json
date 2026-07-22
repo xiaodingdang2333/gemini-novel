@@ -7,9 +7,106 @@
   "requesting_book_branch": "main",
   "target_platform": "多平台女频古言样本",
   "genre": "女频古言职业成长、女官、县衙律法、契籍与女性身份财产",
-  "research_purpose": "新书方向‘古代契书复核女吏’立项前强制拆书门禁：获取合法可用关键章节Packet，供Web ChatGPT逐本拆解、结构碰撞矩阵与最高级原创审计；未完成拆书前禁止正式立项、定稿书名简介人物细纲封面或正文",
+  "research_purpose": "新书方向‘古代契书复核女吏’立项前强制拆书门禁：按3个研究方向获取合法可用关键章节Packet，供Web ChatGPT逐本拆解、结构碰撞矩阵与最高级原创审计；3个方向必须分别达到最低成功数，且总有效样本不少于6本。未完成方向门槛和网页端可读Packet验收前，禁止正式立项、定稿书名简介人物细纲封面或正文。",
   "priority": "urgent",
+  "candidate_book_count": 8,
+  "direction_count": 3,
   "min_effective_samples": 6,
+  "success_gate": {
+    "all_directions_must_pass": true,
+    "minimum_total_effective_books": 6,
+    "candidate_total": 8,
+    "direction_success_rule": "每个方向的effective_packet_count必须达到该方向minimum_effective_books；不得用其他方向的超额样本抵消某方向缺口",
+    "effective_book_definition": [
+      "书名与作者身份核验通过",
+      "材料来源合法或已获用户授权，未绕过付费、登录、验证码、DRM或反爬",
+      "服务器已生成关键章节Packet并提交到仓库结果目录",
+      "Packet包含可供网页端拆解的实际正文或合法授权材料，而非仅简介、书单、元数据或网页摘要",
+      "网页端能够读取Packet；worker显示completed但网页端无可读Packet，不计为有效成功",
+      "章节覆盖足以分析开篇、前十章节奏、职业入口、职业升级、关系线、长线衔接与中后期回收；不足时必须标为partial或manual_material_required"
+    ],
+    "overall_success": "DIRECTION_A_PASS && DIRECTION_B_PASS && DIRECTION_C_PASS && TOTAL_EFFECTIVE_BOOKS>=6 && WEB_PACKET_READABLE_ACCEPTANCE_PASS",
+    "failure_or_partial_conditions": [
+      "任一方向未达到最低成功数",
+      "总有效样本少于6本",
+      "仅下载成功但未生成可读Packet",
+      "仅有简介、公开元数据或表层分析，不能支持逐本拆书",
+      "网页端无法消费结果",
+      "身份、来源或章节完整性审核未通过"
+    ]
+  },
+  "directions": [
+    {
+      "direction_id": "A",
+      "name": "女性入仕与职业成长",
+      "research_goal": "拆解女性如何凭真实专业进入公共机构，职业权限如何分阶段升级，以及职业线如何持续兑现为公共事务成果",
+      "candidate_book_count": 4,
+      "minimum_effective_books": 3,
+      "candidate_books": [
+        "《胡善围》—作者：暮兰舟",
+        "《四夷译字传奇》—作者：小狐濡尾",
+        "《云上青梅》—作者：许乘月",
+        "《以农为本》—作者：经年未醒"
+      ],
+      "required_teardown_fields": [
+        "开篇3章钩子",
+        "前10章节奏",
+        "职业进入方式",
+        "权限与职业升级路径",
+        "专业能力兑现节点",
+        "事业线与感情线关系",
+        "中期扩展机制",
+        "结局或阶段成果回收",
+        "可复用抽象规律",
+        "必须隔离的具体结构"
+      ]
+    },
+    {
+      "direction_id": "B",
+      "name": "县衙、律法与基层案件结构",
+      "research_goal": "拆解基层事务、律法变化、案件日常与人物关系如何结合，并识别司法职业文中需主动规避的常规搭档与探案结构",
+      "candidate_book_count": 3,
+      "minimum_effective_books": 2,
+      "candidate_books": [
+        "《清寥记》—作者：僵尸嬷嬷",
+        "《清寥记2》—作者：僵尸嬷嬷",
+        "《大理寺女少卿》—作者：卷阿七七"
+      ],
+      "required_teardown_fields": [
+        "开篇3章钩子",
+        "前10章节奏",
+        "案件或事务入口",
+        "单元与长线主线衔接",
+        "律法或规则变化的冲突生成方式",
+        "男女主合作与冲突结构",
+        "爽点、反转点和章节卡点",
+        "中期案件扩展机制",
+        "结局或阶段回收",
+        "近邻结构隔离项"
+      ]
+    },
+    {
+      "direction_id": "C",
+      "name": "朝堂权谋与小事扩展为大局",
+      "research_goal": "识别小事件进入朝堂长线的成熟结构及高风险套路，重点用于隔离女扮男装入仕、故友失踪、父辈翻案和唯一幕后黑手",
+      "candidate_book_count": 1,
+      "minimum_effective_books": 1,
+      "candidate_books": [
+        "《恰逢雨连天》—作者：沉筱之"
+      ],
+      "required_teardown_fields": [
+        "开篇3章钩子",
+        "小事件扩展为大局的节点",
+        "朝堂线启动时间",
+        "主角身份与晋升路径",
+        "长线阴谋组织方式",
+        "感情线与权谋线关系",
+        "中期升级机制",
+        "终局回收",
+        "本项目必须隔离的具体结构"
+      ]
+    }
+  ],
   "max_attempts": 15,
   "fallback_round": 0,
   "analysis_engine": "server_scripts",
@@ -30,6 +127,7 @@
       "title": "胡善围",
       "author": "暮兰舟",
       "channel": "晋江文学城/女频古言女官",
+      "direction_id": "A",
       "identity_confidence": "exact",
       "legal_access_basis": "user_authorized_material",
       "automation_allowed": true,
@@ -39,6 +137,7 @@
       "title": "四夷译字传奇",
       "author": "小狐濡尾",
       "channel": "豆瓣阅读/女频古言职业",
+      "direction_id": "A",
       "identity_confidence": "exact",
       "legal_access_basis": "user_authorized_material",
       "automation_allowed": true,
@@ -48,6 +147,7 @@
       "title": "云上青梅",
       "author": "许乘月",
       "channel": "晋江文学城/女频古言成长",
+      "direction_id": "A",
       "identity_confidence": "exact",
       "legal_access_basis": "user_authorized_material",
       "automation_allowed": true,
@@ -57,6 +157,7 @@
       "title": "以农为本",
       "author": "经年未醒",
       "channel": "晋江文学城/女频古言职业",
+      "direction_id": "A",
       "identity_confidence": "exact",
       "legal_access_basis": "user_authorized_material",
       "automation_allowed": true,
@@ -66,6 +167,7 @@
       "title": "清寥记",
       "author": "僵尸嬷嬷",
       "channel": "晋江文学城/女频古言县衙",
+      "direction_id": "B",
       "identity_confidence": "exact",
       "legal_access_basis": "user_authorized_material",
       "automation_allowed": true,
@@ -75,6 +177,7 @@
       "title": "清寥记2",
       "author": "僵尸嬷嬷",
       "channel": "晋江文学城/女频古言律法",
+      "direction_id": "B",
       "identity_confidence": "exact",
       "legal_access_basis": "user_authorized_material",
       "automation_allowed": true,
@@ -84,6 +187,7 @@
       "title": "大理寺女少卿",
       "author": "卷阿七七",
       "channel": "晋江文学城/女频古言司法",
+      "direction_id": "B",
       "identity_confidence": "exact",
       "legal_access_basis": "user_authorized_material",
       "automation_allowed": true,
@@ -93,11 +197,12 @@
       "title": "恰逢雨连天",
       "author": "沉筱之",
       "channel": "晋江文学城/女频古言朝堂",
+      "direction_id": "C",
       "identity_confidence": "exact",
       "legal_access_basis": "user_authorized_material",
       "automation_allowed": true,
       "notes": "仅从合法公开或已授权渠道获取；不得绕过付费、登录、验证码、DRM或反爬。无法合法自动取得时标记manual_material_required。女扮男装入仕、故友失踪和朝堂阴谋仅作隔离样本。"
     }
   ],
-  "updated_at": "2026-07-22T17:31:11+08:00"
+  "updated_at": "2026-07-22T17:48:00+08:00"
 }
