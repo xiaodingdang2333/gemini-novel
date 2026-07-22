@@ -160,6 +160,12 @@ def effective_book_for_direction(
             continue
         if book.get("material_scope") != required_scope:
             continue
+        # A downloaded packet/text becomes an effective directional sample
+        # only after its isolated teardown has passed validation.  Without
+        # this gate a failed or blocked analysis could incorrectly advance the
+        # parent task merely because acquisition succeeded.
+        if book.get("teardown_validation_status") != "passed" or book.get("kb_merge_eligible") is not True:
+            continue
         if required_scope == "full_authorized_text":
             if book.get("acquisition_status") not in {"downloaded", "teardown_ready"}:
                 continue
