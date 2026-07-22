@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "request_id": "FEMALE-ANCIENT-CONTRACT-TEARDOWN-20260722-R1",
   "status": "running",
-  "updated_at": "2026-07-22T17:29:37+08:00",
+  "updated_at": "2026-07-22T17:30:02+08:00",
   "effective_sample_count": 1,
   "packet_dir": "sample-results/FEMALE-ANCIENT-CONTRACT-TEARDOWN-20260722-R1/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 2 candidate(s) in required order; target is 6 effective result(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 3/8.",
     "current_index": 3,
     "total_candidates": 8,
     "effective_sample_count": 1,
@@ -72,18 +72,12 @@
       "identity_confidence": "exact",
       "provider": "sonovel_key_chapter_packet",
       "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
-    },
-    {
-      "title": "以农为本",
-      "author": "经年未醒",
-      "legal_access_status": "user_authorized_material",
-      "identity_confidence": "exact",
-      "provider": "sonovel_key_chapter_packet",
-      "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "failed",
+      "quality_status": "failed",
+      "failure_reason": "sonovel-client: Traceback (most recent call last):\n  File \"/home/admin/ai/scripts/fetch-novel-study-packet.py\", line 263, in <module>\n    main()\n  File \"/home/admin/ai/scripts/fetch-novel-study-packet.py\", line 153, in main\n    source = first_html if page_url == args.url else fetch(page_url)\n  File \"/home/admin/ai/scripts/fetch-novel-study-packet.py\", line 20, in fetch\n    with urllib.request.urlopen(request, timeout=30) as response:\n  File \"/usr/lib/python3.10/urllib/request.py\", line 216, in urlopen\n    return opener.open(url, data, timeout)\n  File \"/usr/lib/python3.10/urllib/request.py\", line 525, in open\n    response = meth(req, response)\n  File \"/usr/lib/python3.10/urllib/request.py\", line 634, in http_response\n    response = self.parent.error(\n  File \"/usr/lib/python3.10/urllib/request.py\", line 563, in error\n    return self._call_chain(*args)\n  File \"/usr/lib/python3.10/urllib/request.py\", line 496, in _call_chain\n    result = func(*args)\n  File \"/usr/lib/python3.10/urllib/reque",
+      "performance": {
+        "elapsed_seconds": 21.61
+      }
     }
   ],
   "dry_run": false
