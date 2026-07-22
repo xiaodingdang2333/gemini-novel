@@ -1,0 +1,32 @@
+name: temp-expand-shoufu-remediation
+
+on:
+  push:
+    branches:
+      - agent/shoufu-expand-remediation-ch001-ch030
+    paths:
+      - '.github/TRIGGER_EXPAND_SHOUFU_REMEDIATION.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agent/shoufu-expand-remediation-ch001-ch030
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Expand and validate chapters
+        run: python scripts/temp_expand_shoufu_remediation_ch001_ch030.py
+      - name: Commit generated chapters
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 'novels/首辅绝嗣？我一胎三宝堵他满门/整改版正文' 'novels/首辅绝嗣？我一胎三宝堵他满门/audits/REMEDIATION_CH001_CH030_LENGTH_REPORT_20260722.json'
+          git diff --cached --quiet || git commit -m 'expand remediation CH001-CH030 above 1500 chars'
+          git push origin HEAD:agent/shoufu-expand-remediation-ch001-ch030
