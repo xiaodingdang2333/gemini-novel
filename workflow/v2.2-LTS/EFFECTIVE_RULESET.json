@@ -1,86 +1,33 @@
 {
   "schema_version": "3.1",
-  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260720_V17",
+  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260722_V18",
   "status": "CANONICAL_ACTIVE",
   "base_version": "2.2-LTS",
   "source_active_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-  "required_rule_file_count": 15,
+  "required_rule_file_count": 22,
   "required_rule_files": [
-    {
-      "path": ".github/workflows/novel-layout-validation.yml",
-      "role": "scoped_layout_validation_ci",
-      "git_blob_sha": "d23572a16712ec658763dfceb92adae6f73179a1"
-    },
-    {
-      "path": ".github/workflows/novel-v16.yml",
-      "role": "single_chapter_ci",
-      "git_blob_sha": "70eaaff9d291bbef746d583c630abf243326bb44"
-    },
-    {
-      "path": "scripts/novel_quality_runtime/test_v16_pipeline.py",
-      "role": "regression_tests",
-      "git_blob_sha": "4b645beee6fdc5927a1133c489576274f803d200"
-    },
-    {
-      "path": "scripts/novel_quality_runtime/v16_common.py",
-      "role": "shared_runtime",
-      "git_blob_sha": "29a00c7e090eb1cf067c4a0f805c67efcee856c0"
-    },
-    {
-      "path": "scripts/novel_quality_runtime/validate_master_plan_lock.py",
-      "role": "master_plan_lock_validator",
-      "git_blob_sha": "3a5b279d5db70d8c4e151568215fb957ed4af713"
-    },
-    {
-      "path": "scripts/novel_quality_runtime/validate_v16_all.py",
-      "role": "canonical_validation_entrypoint",
-      "git_blob_sha": "899c4a7b375b9967af6a194cc8f074ee55cf5704"
-    },
-    {
-      "path": "scripts/novel_quality_runtime/validate_v16_chapter_pipeline.py",
-      "role": "single_bundle_and_promotion_validator",
-      "git_blob_sha": "694db74261a590ecb705f000f2dac9b2ee66d75d"
-    },
-    {
-      "path": "scripts/novel_quality_runtime/validate_v16_project_state.py",
-      "role": "single_state_validator",
-      "git_blob_sha": "7eb933462b3aaf7cfb383d65d4c1e971f53f6230"
-    },
-    {
-      "path": "scripts/validate_novel_project_layout.py",
-      "role": "layout_validator",
-      "git_blob_sha": "e6259d9276d2caa65186dee8d5c154a780603326"
-    },
-    {
-      "path": "workflow/creative-craft/CREATIVE_CRAFT_EXECUTION_POLICY.md",
-      "role": "creative_craft_policy",
-      "git_blob_sha": "da5714c48e02d36e572b4a6121751e7ce14ff98d"
-    },
-    {
-      "path": "workflow/creative-craft/CHAPTER_LENGTH_QUALITY_PRIORITY_POLICY.md",
-      "role": "chapter_length_quality_priority_policy",
-      "git_blob_sha": "8e2779dcab62a4bfb9b166b34d20e1bbba912199"
-    },
-    {
-      "path": "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md",
-      "role": "source_contamination_policy",
-      "git_blob_sha": "c5b9831682e68da5e635b936c90604fdd746f8f4"
-    },
-    {
-      "path": "workflow/v2.2-LTS/NOVEL_PROJECT_LAYOUT_STANDARD.json",
-      "role": "layout_standard",
-      "git_blob_sha": "d5e6ff57421217dd2efcbe58bb0af33a09759aeb"
-    },
-    {
-      "path": "workflow/v2.2-LTS/V16_CHAPTER_PIPELINE.json",
-      "role": "canonical_workflow_config",
-      "git_blob_sha": "bfe99b76edd161a69aab6d7b3c483d0a378a1786"
-    },
-    {
-      "path": "workflow/v2.2-LTS/V16_SIMPLIFIED_CHAPTER_WORKFLOW.md",
-      "role": "canonical_workflow_policy",
-      "git_blob_sha": "e4cd9d8f5f71e34bfad4aab28c8d4eb50083f6ce"
-    }
+    {"path":".github/workflows/novel-layout-validation.yml","role":"scoped_layout_validation_ci","git_blob_sha":"d23572a16712ec658763dfceb92adae6f73179a1"},
+    {"path":".github/workflows/novel-v16.yml","role":"single_chapter_ci","git_blob_sha":"70eaaff9d291bbef746d583c630abf243326bb44"},
+    {"path":"scripts/novel_quality_runtime/test_v16_pipeline.py","role":"regression_tests","git_blob_sha":"4b645beee6fdc5927a1133c489576274f803d200"},
+    {"path":"scripts/novel_quality_runtime/v16_common.py","role":"shared_runtime","git_blob_sha":"29a00c7e090eb1cf067c4a0f805c67efcee856c0"},
+    {"path":"scripts/novel_quality_runtime/validate_master_plan_lock.py","role":"master_plan_lock_validator","git_blob_sha":"3a5b279d5db70d8c4e151568215fb957ed4af713"},
+    {"path":"scripts/novel_quality_runtime/validate_v16_all.py","role":"canonical_validation_entrypoint","git_blob_sha":"899c4a7b375b9967af6a194cc8f074ee55cf5704"},
+    {"path":"scripts/novel_quality_runtime/validate_v16_chapter_pipeline.py","role":"single_bundle_and_promotion_validator","git_blob_sha":"694db74261a590ecb705f000f2dac9b2ee66d75d"},
+    {"path":"scripts/novel_quality_runtime/validate_v16_project_state.py","role":"single_state_validator","git_blob_sha":"7eb933462b3aaf7cfb383d65d4c1e971f53f6230"},
+    {"path":"scripts/validate_novel_project_layout.py","role":"layout_validator","git_blob_sha":"e6259d9276d2caa65186dee8d5c154a780603326"},
+    {"path":"workflow/creative-craft/CREATIVE_CRAFT_EXECUTION_POLICY.md","role":"creative_craft_policy","git_blob_sha":"da5714c48e02d36e572b4a6121751e7ce14ff98d"},
+    {"path":"workflow/creative-craft/CHAPTER_LENGTH_QUALITY_PRIORITY_POLICY.md","role":"chapter_length_quality_priority_policy","git_blob_sha":"8e2779dcab62a4bfb9b166b34d20e1bbba912199"},
+    {"path":"workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md","role":"source_contamination_policy","git_blob_sha":"c5b9831682e68da5e635b936c90604fdd746f8f4"},
+    {"path":"workflow/v2.2-LTS/NOVEL_PROJECT_LAYOUT_STANDARD.json","role":"layout_standard","git_blob_sha":"d5e6ff57421217dd2efcbe58bb0af33a09759aeb"},
+    {"path":"workflow/v2.2-LTS/V16_CHAPTER_PIPELINE.json","role":"canonical_workflow_config","git_blob_sha":"bfe99b76edd161a69aab6d7b3c483d0a378a1786"},
+    {"path":"workflow/v2.2-LTS/V16_SIMPLIFIED_CHAPTER_WORKFLOW.md","role":"canonical_workflow_policy","git_blob_sha":"e4cd9d8f5f71e34bfad4aab28c8d4eb50083f6ce"},
+    {"path":"workflow/v2.2-LTS/NEW_BOOK_TEARDOWN_5N_GATE.json","role":"new_book_teardown_gate_config","git_blob_sha":"ea9a8f24f2e5af389cc5d149dd91f8685745db90"},
+    {"path":"workflow/v2.2-LTS/WORKFLOW_NEW_BOOK_TEARDOWN_5N_GATE_20260722.md","role":"new_book_teardown_gate_policy","git_blob_sha":"6cf57c3d9e24e8f57ea7530ff61cdc7f9fd1db9b"},
+    {"path":"scripts/novel_quality_runtime/validate_new_book_teardown_gate.py","role":"new_book_teardown_gate_validator","git_blob_sha":"3f17e74976ac67b3318da943fa0bd5a44fb34627"},
+    {"path":"server-integration/schemas/teardown-5n-task.schema.json","role":"teardown_5n_task_schema","git_blob_sha":"732acf3f8b0bb5465103a9d4fe4412214ff49b93"},
+    {"path":"scripts/novel_teardown_5n_task.py","role":"teardown_5n_task_parser","git_blob_sha":"e588af9b7beacee2b00fe3cf70ab4c65c4220067"},
+    {"path":"scripts/novel_git_teardown_5n_orchestrator.py","role":"teardown_5n_task_orchestrator","git_blob_sha":"fd07f56f5c12a1d30fdb89bd61bc12ba85c6bd5a"},
+    {"path":"server-integration/TEARDOWN_5N_TASK_CONTRACT.md","role":"teardown_5n_server_contract","git_blob_sha":"79b274e396555bbd723dcb05baedfbcdcdbb5125"}
   ],
   "required_invariants": [
     "ATOMIC_PROMOTION_BINDS_TRANSACTION_LEDGER_CONTRACT_SNAPSHOT_AND_REGISTRIES_TO_EXACT_BLOB",
@@ -115,6 +62,13 @@
     "MASTER_PLAN_CONTRACT_SUMMARY_AND_TARGET_LENGTH_EXACT_MATCH",
     "MISSING_REQUIRED_RULE_FAILS_CLOSED",
     "MULTI_ROUND_CLOSURE_RETAINS_ONE_SUMMARY_AND_ONE_FINAL_REPORT",
+    "NEW_BOOK_DIRECTION_SELECTION_REQUIRES_TEARDOWN_BEFORE_FORMAL_PROJECT_APPROVAL",
+    "NEW_BOOK_TEARDOWN_USES_PER_DIRECTION_5N_QUOTA",
+    "EVERY_TEARDOWN_DIRECTION_MUST_REACH_ITS_OWN_EFFECTIVE_BOOK_QUOTA",
+    "CROSS_DIRECTION_TEARDOWN_SUBSTITUTION_FORBIDDEN",
+    "TEARDOWN_REUSE_REQUIRES_EXPLICIT_REVALIDATION_RECEIPT",
+    "TEARDOWN_GATE_BLOCKS_TITLE_SYNOPSIS_CHARACTERS_OUTLINE_COVER_AND_PROSE",
+    "STRUCTURAL_COLLISION_MATRIX_REQUIRED_AFTER_TEARDOWN",
     "NEW_READY_RANGES_AUTO_UPLOAD_IDEMPOTENTLY_WHEN_PROJECT_GATES_PASS",
     "NO_ONE_TIME_REMEDIATION_WORKFLOWS_ACTIVE",
     "NO_SILENT_CROSS_EXECUTOR_TAKEOVER",
@@ -144,7 +98,7 @@
     "new_overlay_requires_base_schema_and_error_registry_sync_review": true
   },
   "canonical_runtime": "scripts/novel_quality_runtime",
-  "canonicalized_at": "2026-07-20",
+  "canonicalized_at": "2026-07-22",
   "rule_precedence": [
     "EFFECTIVE_RULESET_MANIFEST_AND_REQUIRED_INVARIANTS",
     "WORKFLOW_MACHINE_CONFIG",
@@ -160,8 +114,9 @@
     "single_evidence_bundle": true,
     "single_chapter_pull_request": true,
     "incremental_daily_full_periodic": true,
-    "chapter_length_quality_priority_exception": true
+    "chapter_length_quality_priority_exception": true,
+    "new_book_teardown_gate": "MANDATORY_FAIL_CLOSED"
   },
-  "supersedes": "V2_2_LTS_EFFECTIVE_RULESET_20260718_V16",
+  "supersedes": "V2_2_LTS_EFFECTIVE_RULESET_20260720_V17",
   "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260718_V3"
 }
