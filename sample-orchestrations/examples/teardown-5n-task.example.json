@@ -1,23 +1,22 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "2.1",
   "task_type": "novel_teardown_5n",
-  "task_id": "FEMALE-ANCIENT-CONTRACT-5N-EXAMPLE",
+  "task_id": "TEARDOWN-5N-EXAMPLE",
   "status": "pending",
   "created_at": "2026-07-22T18:00:00+08:00",
   "requested_by": "web_chatgpt",
   "execution_origin": "web_chatgpt",
   "session_owner": "web_chatgpt",
   "requesting_book_branch": "main",
-  "target_platform": "多平台女频古言样本",
-  "genre": "女频古言职业成长",
-  "research_purpose": "示例：在新书正式立项前完成5N拆书门禁。",
+  "target_platform": "多平台小说样本",
+  "genre": "示例题材",
+  "research_purpose": "示例：方向需要N本有效拆书时提供5N本候选。",
   "priority": "urgent",
   "five_n_policy": {
-    "candidates_per_direction": 5,
-    "required_effective_books_per_direction": 1,
+    "candidate_multiplier": 5,
     "all_directions_must_pass": true,
     "cross_direction_substitution_allowed": false,
-    "stop_after_first_effective_candidate": true
+    "stop_after_direction_quota_met": true
   },
   "material_defaults": {
     "material_scope": "key_chapter_packet",
@@ -37,83 +36,29 @@
     "on_unavailable": "manual_material_required"
   },
   "effective_book_definition": [
-    "书名与作者身份核验通过",
-    "合法获取或用户授权",
-    "生成可读关键章节Packet",
-    "完成逐本深度拆解并通过校验",
-    "结果已提交仓库且网页端可读取"
+    "身份核验通过",
+    "合法获取材料",
+    "生成可读Packet",
+    "完成逐本拆解并通过校验",
+    "远端可读取"
   ],
   "directions": [
     {
       "direction_id": "D01",
-      "name": "女性职业进入与权限升级",
-      "functional_duty": "分析女主如何凭真实专业进入公共机构，权限如何逐级扩大。",
-      "research_questions": [
-        "开篇如何证明职业价值",
-        "职业权限何时第一次升级",
-        "专业能力如何反复兑现"
-      ],
+      "name": "示例研究方向",
+      "functional_duty": "演示N=1时必须提供5本候选。N=3时同字段应提供15本候选。",
+      "research_questions": ["开篇结构如何建立", "中期如何扩展"],
+      "required_effective_books": 1,
       "material_scope": "key_chapter_packet",
-      "material_scope_reason": "开篇、阶段升级和中后期代表章节足以支持本方向分析。",
+      "material_scope_reason": "关键章节足以完成该方向拆解。",
       "full_text_required": false,
-      "required_teardown_fields": [
-        "开篇3章钩子",
-        "前10章节奏",
-        "职业进入方式",
-        "权限升级路径",
-        "中期扩展机制",
-        "结局或阶段回收",
-        "可复用抽象规律",
-        "必须隔离的具体结构"
-      ],
+      "required_teardown_fields": ["开篇3章", "前10章节奏", "中期扩展", "结局回收", "隔离项"],
       "candidates": [
-        {
-          "rank": 1,
-          "title": "示例书一",
-          "author": "示例作者一",
-          "channel": "示例平台",
-          "identity_confidence": "exact",
-          "legal_access_basis": "user_authorized_material",
-          "automation_allowed": true,
-          "notes": "第一优先候选"
-        },
-        {
-          "rank": 2,
-          "title": "示例书二",
-          "author": "示例作者二",
-          "channel": "示例平台",
-          "identity_confidence": "exact",
-          "legal_access_basis": "user_authorized_material",
-          "automation_allowed": true
-        },
-        {
-          "rank": 3,
-          "title": "示例书三",
-          "author": "示例作者三",
-          "channel": "示例平台",
-          "identity_confidence": "exact",
-          "legal_access_basis": "user_authorized_material",
-          "automation_allowed": true
-        },
-        {
-          "rank": 4,
-          "title": "示例书四",
-          "author": "示例作者四",
-          "channel": "示例平台",
-          "identity_confidence": "exact",
-          "legal_access_basis": "user_authorized_material",
-          "automation_allowed": true
-        },
-        {
-          "rank": 5,
-          "title": "示例书五",
-          "author": "示例作者五",
-          "channel": "示例平台",
-          "identity_confidence": "exact",
-          "legal_access_basis": "user_authorized_material",
-          "automation_allowed": true,
-          "notes": "最后备用候选"
-        }
+        {"rank": 1, "title": "示例书一", "author": "示例作者一", "channel": "示例平台", "identity_confidence": "exact", "legal_access_basis": "user_authorized_material", "automation_allowed": true},
+        {"rank": 2, "title": "示例书二", "author": "示例作者二", "channel": "示例平台", "identity_confidence": "exact", "legal_access_basis": "user_authorized_material", "automation_allowed": true},
+        {"rank": 3, "title": "示例书三", "author": "示例作者三", "channel": "示例平台", "identity_confidence": "exact", "legal_access_basis": "user_authorized_material", "automation_allowed": true},
+        {"rank": 4, "title": "示例书四", "author": "示例作者四", "channel": "示例平台", "identity_confidence": "exact", "legal_access_basis": "user_authorized_material", "automation_allowed": true},
+        {"rank": 5, "title": "示例书五", "author": "示例作者五", "channel": "示例平台", "identity_confidence": "exact", "legal_access_basis": "user_authorized_material", "automation_allowed": true}
       ]
     }
   ]
