@@ -1,11 +1,32 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "gate_id": "NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717",
   "status": "MANDATORY_FAIL_CLOSED",
   "policy_ref": "workflow/v2.2-LTS/WORKFLOW_NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717.md",
   "applies_to": [
     "NEW_BOOK_BEFORE_CH001",
     "OLD_PROJECT_WITHOUT_LOCKED_MASTER_PLAN_BEFORE_NEXT_WRITE"
+  ],
+  "mandatory_prerequisite_gates": [
+    {
+      "gate_id": "NEW_BOOK_TEARDOWN_5N_GATE_20260722",
+      "policy_ref": "workflow/v2.2-LTS/NEW_BOOK_TEARDOWN_5N_GATE.json",
+      "runtime_ref": "scripts/novel_quality_runtime/validate_new_book_teardown_gate.py",
+      "required_status": "PASS",
+      "fail_closed": true,
+      "blocked_surfaces_before_pass": [
+        "FINAL_PROJECT_APPROVAL",
+        "FINAL_TITLE",
+        "FINAL_SYNOPSIS",
+        "FINAL_CHARACTER_NAMES",
+        "FINAL_CHARACTER_RELATIONSHIPS",
+        "FINAL_CORE_SETTING",
+        "MASTER_PLAN_LOCK",
+        "CHAPTER_OUTLINE",
+        "FORMAL_COVER",
+        "CH001_OR_ANY_PROSE"
+      ]
+    }
   ],
   "required_candidate_plan_count": {
     "min": 2,
@@ -23,7 +44,9 @@
     "main_plot_progression",
     "character_and_relationship_entry_timing",
     "ending_direction",
-    "commercial_strengths_and_risks"
+    "commercial_strengths_and_risks",
+    "teardown_5n_gate_receipt_ref",
+    "structural_collision_matrix_ref"
   ],
   "required_human_state": "HUMAN_CONFIRMED_LOCKED",
   "required_project_files": [
@@ -31,7 +54,9 @@
     "全书总纲.md",
     "L1_卷层/VOLNN_卷名.md",
     "工程元数据/MASTER_PLAN_LOCK.json",
-    "audits/HUMAN_MASTER_PLAN_DECISION_YYYYMMDD.json"
+    "audits/HUMAN_MASTER_PLAN_DECISION_YYYYMMDD.json",
+    "audits/NEW_BOOK_TEARDOWN_5N_GATE_RECEIPT.json",
+    "audits/STRUCTURAL_COLLISION_MATRIX.json"
   ],
   "chapter_contract_required_fields": [
     "master_plan_lock_ref",
@@ -39,7 +64,8 @@
     "planned_chapter_id",
     "planned_chapter_summary",
     "planned_target_length",
-    "plan_alignment_status"
+    "plan_alignment_status",
+    "teardown_5n_gate_receipt_ref"
   ],
   "allowed_plan_change_actor": "human_user_only",
   "human_change_receipt_pattern": "audits/HUMAN_MASTER_PLAN_CHANGE_YYYYMMDD_NN.json",
@@ -48,6 +74,9 @@
     "NEW_BOOK_MASTER_PLAN_GATE_BLOCKED",
     "HUMAN_PLAN_DECISION_MISSING",
     "CHAPTER_PLAN_ALIGNMENT_FAIL",
-    "UNAUTHORIZED_MASTER_PLAN_CHANGE"
+    "UNAUTHORIZED_MASTER_PLAN_CHANGE",
+    "NEW_BOOK_TEARDOWN_GATE_BLOCKED",
+    "TEARDOWN_GATE_RECEIPT_MISSING",
+    "STRUCTURAL_COLLISION_MATRIX_MISSING_OR_FAILED"
   ]
 }
