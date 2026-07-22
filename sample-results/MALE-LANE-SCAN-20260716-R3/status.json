@@ -2,15 +2,15 @@
   "schema_version": "1.0",
   "request_id": "MALE-LANE-SCAN-20260716-R3",
   "status": "running",
-  "updated_at": "2026-07-22T17:35:38+08:00",
-  "effective_sample_count": 1,
+  "updated_at": "2026-07-22T17:36:06+08:00",
+  "effective_sample_count": 2,
   "packet_dir": "sample-results/MALE-LANE-SCAN-20260716-R3/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 1 candidate(s) in required order; target is 3 effective result(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 2/9.",
     "current_index": 2,
     "total_candidates": 9,
-    "effective_sample_count": 1,
+    "effective_sample_count": 2,
     "target_effective_sample_count": 3,
     "max_attempts": 9,
     "current_book": {
@@ -58,8 +58,28 @@
       "identity_confidence": "exact",
       "provider": "sonovel_key_chapter_packet",
       "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "packet_ready",
+      "quality_status": "effective",
+      "packet_path": "sample-results/MALE-LANE-SCAN-20260716-R3/packets/002_我才三岁_怎么会是灭世级灾厄.json",
+      "packet_kind": "web_readable_structural_metadata",
+      "packet_generated_at": "2026-07-22T17:36:06+08:00",
+      "packet_git_push_status": "pending",
+      "web_analysis_ready": false,
+      "source_quality_audit": {
+        "passed": true,
+        "kind": "local_study_packet",
+        "selected_chapter_count": 10,
+        "selected_characters": 13557,
+        "non_story_notice_count": 0,
+        "tiny_fragment_count": 0,
+        "duplicate_chapter_number_count": 0,
+        "reasons": []
+      },
+      "performance": {
+        "elapsed_seconds": 24.34,
+        "selected_chapter_count": 10,
+        "chapter_concurrency": 4
+      }
     }
   ],
   "dry_run": false
