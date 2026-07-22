@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "request_id": "MALE-LANE-SCAN-20260716-DEEP-R1",
   "status": "running",
-  "updated_at": "2026-07-22T17:25:24+08:00",
+  "updated_at": "2026-07-22T17:26:41+08:00",
   "effective_sample_count": 0,
   "packet_dir": "sample-results/MALE-LANE-SCAN-20260716-DEEP-R1/packets",
   "progress": {
-    "stage": "acquiring_sample_batch",
-    "message": "Attempting 1 candidate(s) in required order; target is 3 effective result(s).",
+    "stage": "candidate_finished",
+    "message": "Finished candidate 2/3.",
     "current_index": 2,
     "total_candidates": 3,
     "effective_sample_count": 0,
@@ -41,8 +41,12 @@
       "identity_confidence": "exact",
       "provider": "sonovel_key_chapter_packet",
       "material_scope": "key_chapter_packet",
-      "acquisition_status": "running",
-      "quality_status": "checking"
+      "acquisition_status": "failed",
+      "quality_status": "failed",
+      "failure_reason": "single book packet timed out after 60s",
+      "performance": {
+        "elapsed_seconds": 75.08
+      }
     }
   ],
   "dry_run": false
