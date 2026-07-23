@@ -1,11 +1,11 @@
 {
-  "schema_version": "3.1",
-  "ruleset_id": "V2_2_LTS_EFFECTIVE_RULESET_20260722_V19",
-  "status": "CANONICAL_ACTIVE",
-  "base_version": "2.2-LTS",
-  "source_active_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-  "required_rule_file_count": 24,
-  "required_rule_files": [
+  "schema_version":"3.1",
+  "ruleset_id":"V2_2_LTS_EFFECTIVE_RULESET_20260723_V20",
+  "status":"CANONICAL_ACTIVE",
+  "base_version":"2.2-LTS",
+  "source_active_manifest":"workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+  "required_rule_file_count":30,
+  "required_rule_files":[
     {"path":".github/workflows/novel-layout-validation.yml","role":"scoped_layout_validation_ci","git_blob_sha":"d23572a16712ec658763dfceb92adae6f73179a1"},
     {"path":".github/workflows/novel-v16.yml","role":"single_chapter_ci","git_blob_sha":"70eaaff9d291bbef746d583c630abf243326bb44"},
     {"path":"scripts/novel_quality_runtime/test_v16_pipeline.py","role":"regression_tests","git_blob_sha":"4b645beee6fdc5927a1133c489576274f803d200"},
@@ -29,9 +29,15 @@
     {"path":"server-integration/schemas/teardown-5n-task.schema.json","role":"teardown_5n_task_schema","git_blob_sha":"732acf3f8b0bb5465103a9d4fe4412214ff49b93"},
     {"path":"scripts/novel_teardown_5n_task.py","role":"teardown_5n_task_parser","git_blob_sha":"e588af9b7beacee2b00fe3cf70ab4c65c4220067"},
     {"path":"scripts/novel_git_teardown_5n_orchestrator.py","role":"teardown_5n_task_orchestrator","git_blob_sha":"fd07f56f5c12a1d30fdb89bd61bc12ba85c6bd5a"},
-    {"path":"server-integration/TEARDOWN_5N_TASK_CONTRACT.md","role":"teardown_5n_server_contract","git_blob_sha":"79b274e396555bbd723dcb05baedfbcdcdbb5125"}
+    {"path":"server-integration/TEARDOWN_5N_TASK_CONTRACT.md","role":"teardown_5n_server_contract","git_blob_sha":"79b274e396555bbd723dcb05baedfbcdcdbb5125"},
+    {"path":"workflow/v2.2-LTS/WORKFLOW_SAMPLE_SELECTION_5N_MACHINE_GATE_PATCH_20260723.md","role":"sample_selection_5n_gate_policy","git_blob_sha":"2ac6c17adcd05aec095ff33416fe7ad5d731694c"},
+    {"path":"workflow/v2.2-LTS/SAMPLE_SELECTION_5N_GATE.schema.json","role":"sample_selection_5n_gate_schema","git_blob_sha":"d7929b36a54c04c4ebaadce0cceba1d0d182b9be"},
+    {"path":"scripts/novel_quality_runtime/validate_sample_selection_5n_gate.py","role":"sample_selection_5n_gate_validator","git_blob_sha":"6455646bba367782f9f390223d2791ae1d1cb316"},
+    {"path":"scripts/novel_quality_runtime/test_sample_selection_5n_gate.py","role":"sample_selection_5n_gate_regression_tests","git_blob_sha":"67e3a7438ddeb7596ba9698f8e5b8b84d6614467"},
+    {"path":".github/workflows/sample-selection-5n-gate.yml","role":"sample_selection_5n_gate_ci","git_blob_sha":"273c9ec2729469ef9f3373a9548ca895102612ba"},
+    {"path":"workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS_SAMPLE_SELECTION_5N_PATCH_20260723.json","role":"sample_selection_5n_gate_binding_overlay","git_blob_sha":"3e2204ff3c1359dd64d76ef9b75e99d7f5d25aa2"}
   ],
-  "required_invariants": [
+  "required_invariants":[
     "ATOMIC_PROMOTION_BINDS_TRANSACTION_LEDGER_CONTRACT_SNAPSHOT_AND_REGISTRIES_TO_EXACT_BLOB",
     "AUTHORITY_BLOB_CHANGE_INVALIDATES_PREWRITE_RECEIPT",
     "CANDIDATE_VALIDATION_NEVER_AUTHORIZES_PROSE",
@@ -75,6 +81,11 @@
     "TEARDOWN_GATE_BLOCKS_TITLE_SYNOPSIS_CHARACTERS_OUTLINE_COVER_AND_PROSE",
     "STRUCTURAL_COLLISION_MATRIX_REQUIRED_AFTER_TEARDOWN",
     "STRUCTURAL_COLLISION_MATRIX_REQUIRES_EXPLICIT_KEEP_REBUILD_OR_DISCARD_DECISION",
+    "SAMPLE_DOWNLOAD_LIST_REQUIRES_PER_DIRECTION_5N_MACHINE_PASS",
+    "SAMPLE_SELECTION_RULESET_LOAD_RECEIPT_REQUIRED",
+    "SAMPLE_SELECTION_RECEIPT_BINDS_EXACT_INPUT_SHA256",
+    "SAMPLE_SELECTION_TOTAL_COUNT_CANNOT_HIDE_DIRECTION_SHORTFALL",
+    "SAMPLE_SELECTION_DUPLICATES_DO_NOT_COUNT_TOWARD_5N",
     "NEW_READY_RANGES_AUTO_UPLOAD_IDEMPOTENTLY_WHEN_PROJECT_GATES_PASS",
     "NO_ONE_TIME_REMEDIATION_WORKFLOWS_ACTIVE",
     "NO_SILENT_CROSS_EXECUTOR_TAKEOVER",
@@ -97,33 +108,11 @@
     "UNREGISTERED_FORESHADOWING_CANNOT_ENTER_CONTRACT",
     "WEB_ORIGIN_OWNS_ALL_PRODUCTION_EXCEPT_SERVER_SAMPLE_PACKET_AND_DRAFT_UPLOAD_LISTENERS"
   ],
-  "candidate_manifest_policy": {
-    "on_blob_sha_change": "FAIL_PRECHECK_UNTIL_MANIFEST_REVIEWED_OR_REGENERATED",
-    "new_mandatory_overlay_requires_manifest_update": true,
-    "new_overlay_requires_protocol_binding_review": true,
-    "new_overlay_requires_base_schema_and_error_registry_sync_review": true
-  },
-  "canonical_runtime": "scripts/novel_quality_runtime",
-  "canonicalized_at": "2026-07-22",
-  "rule_precedence": [
-    "EFFECTIVE_RULESET_MANIFEST_AND_REQUIRED_INVARIANTS",
-    "WORKFLOW_MACHINE_CONFIG",
-    "NOVEL_PROJECT_LAYOUT_STANDARD_FOR_ALL_PATHS",
-    "MANDATORY_AND_ACTIVE_OVERLAYS",
-    "BASE_BUNDLES",
-    "LEGACY_MIGRATION_ADAPTERS_READ_ONLY"
-  ],
-  "v16_design": {
-    "single_dynamic_state": "novels/全县等死，我把死县救活了/工程元数据/PROJECT_STATE.json",
-    "immutable_contracts": true,
-    "separate_authorization": true,
-    "single_evidence_bundle": true,
-    "single_chapter_pull_request": true,
-    "incremental_daily_full_periodic": true,
-    "chapter_length_quality_priority_exception": true,
-    "new_book_teardown_gate": "MANDATORY_FAIL_CLOSED",
-    "master_plan_requires_teardown_gate": true
-  },
-  "supersedes": "V2_2_LTS_EFFECTIVE_RULESET_20260722_V18",
-  "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260718_V3"
+  "candidate_manifest_policy":{"on_blob_sha_change":"FAIL_PRECHECK_UNTIL_MANIFEST_REVIEWED_OR_REGENERATED","new_mandatory_overlay_requires_manifest_update":true,"new_overlay_requires_protocol_binding_review":true,"new_overlay_requires_base_schema_and_error_registry_sync_review":true},
+  "canonical_runtime":"scripts/novel_quality_runtime",
+  "canonicalized_at":"2026-07-23",
+  "rule_precedence":["EFFECTIVE_RULESET_MANIFEST_AND_REQUIRED_INVARIANTS","WORKFLOW_MACHINE_CONFIG","NOVEL_PROJECT_LAYOUT_STANDARD_FOR_ALL_PATHS","MANDATORY_AND_ACTIVE_OVERLAYS","BASE_BUNDLES","LEGACY_MIGRATION_ADAPTERS_READ_ONLY"],
+  "v16_design":{"single_dynamic_state":"novels/全县等死，我把死县救活了/工程元数据/PROJECT_STATE.json","immutable_contracts":true,"separate_authorization":true,"single_evidence_bundle":true,"single_chapter_pull_request":true,"incremental_daily_full_periodic":true,"chapter_length_quality_priority_exception":true,"new_book_teardown_gate":"MANDATORY_FAIL_CLOSED","sample_selection_5n_gate":"MANDATORY_FAIL_CLOSED_BEFORE_USER_DISPLAY","master_plan_requires_teardown_gate":true},
+  "supersedes":"V2_2_LTS_EFFECTIVE_RULESET_20260722_V19",
+  "layout_standard_id":"NOVEL_PROJECT_LAYOUT_STANDARD_20260718_V3"
 }
