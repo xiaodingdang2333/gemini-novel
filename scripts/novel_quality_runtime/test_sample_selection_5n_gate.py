@@ -43,6 +43,10 @@ class GateTests(unittest.TestCase):
         p=base_payload(); p["directions"][2]["candidates"][-1]=copy.deepcopy(p["directions"][2]["candidates"][0])
         codes={x["code"] for x in self.run_gate(p)["errors"]}
         self.assertIn("DIRECTION_CANDIDATE_DUPLICATE",codes); self.assertIn("SAMPLE_SELECTION_CANDIDATE_POOL_INSUFFICIENT",codes)
+    def test_cross_direction_duplicate_fails(self):
+        p=base_payload(); p["directions"][1]["candidates"][0]=copy.deepcopy(p["directions"][0]["candidates"][0])
+        codes={x["code"] for x in self.run_gate(p)["errors"]}
+        self.assertIn("CROSS_DIRECTION_CANDIDATE_DUPLICATE",codes); self.assertIn("GLOBAL_UNIQUE_CANDIDATE_POOL_INSUFFICIENT",codes)
     def test_missing_author_fails(self):
         p=base_payload(); p["directions"][0]["candidates"][0]["author"]=""
         self.assertEqual(self.run_gate(p)["status"],"FAIL")
