@@ -21,14 +21,6 @@ Always load:
 
 The authoritative rule-file count and blob closure are stored in `EFFECTIVE_RULESET.json`; this Markdown file is navigation only.
 
-## Base protocol bundles
-
-- `WORKFLOW_BUNDLE_01.md`
-- `WORKFLOW_BUNDLE_02.md`
-- `WORKFLOW_BUNDLE_03.md`
-- `WORKFLOW_BUNDLE_04.md`
-- `WORKFLOW_BUNDLE_05.md`
-
 ## Sample-selection 5N gate
 
 Before a sample download list may be shown, load and execute:
@@ -38,7 +30,13 @@ Before a sample download list may be shown, load and execute:
 - `PROTOCOL_GATE_BINDINGS_SAMPLE_SELECTION_5N_PATCH_20260723.json`;
 - `validate_sample_selection_5n_gate.py`;
 - `test_sample_selection_5n_gate.py`;
-- `.github/workflows/sample-selection-5n-gate.yml`.
+- `run_sample_selection_5n_local_gate.py`.
+
+The authoritative verification path is local:
+
+`python scripts/novel_quality_runtime/run_sample_selection_5n_local_gate.py --receipt <LOCAL_RECEIPT_PATH>`
+
+A PASS local receipt plus manual diff review authorizes merge. GitHub Actions is optional secondary verification and is not required when Actions quota, billing, budget, or runner availability prevents execution.
 
 Required transition:
 
