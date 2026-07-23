@@ -1,0 +1,32 @@
+name: finalize-qiling-ch045-ch054
+
+on:
+  push:
+    branches:
+      - main
+      - agent/qiling-ch045-ch054
+    paths:
+      - '.github/workflows/finalize-qiling-ch045-ch054.yml'
+      - 'scripts/finalize_qiling_ch045_ch054.py'
+      - 'novels/七零听声鉴宝：她靠收破烂掀翻全厂/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: finalize-qiling-ch045-ch054-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout triggering ref
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate, promote and bind exact blobs
+        shell: bash
+        run: python scripts/finalize_qiling_ch045_ch054.py
