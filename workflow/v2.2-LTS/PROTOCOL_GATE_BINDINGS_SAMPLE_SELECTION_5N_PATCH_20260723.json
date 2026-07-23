@@ -1,6 +1,6 @@
 {
-  "schema_version":"1.0",
-  "binding_overlay_id":"SAMPLE_SELECTION_5N_BINDING_20260723_V1",
+  "schema_version":"1.1",
+  "binding_overlay_id":"SAMPLE_SELECTION_5N_BINDING_20260723_V2",
   "status":"CANONICAL_ACTIVE",
   "fail_closed":true,
   "target_binding":"SAMPLE_SELECTION_REQUEST",
@@ -8,12 +8,21 @@
   "required":[
     "workflow/v2.2-LTS/WORKFLOW_SAMPLE_SELECTION_5N_MACHINE_GATE_PATCH_20260723.md",
     "workflow/v2.2-LTS/SAMPLE_SELECTION_5N_GATE.schema.json",
-    "scripts/novel_quality_runtime/validate_sample_selection_5n_gate.py"
+    "scripts/novel_quality_runtime/validate_sample_selection_5n_gate.py",
+    "scripts/novel_quality_runtime/run_sample_selection_5n_local_gate.py"
   ],
   "required_machine_artifacts":[
     "EFFECTIVE_RULESET_LOAD_RECEIPT_PASS",
+    "SAMPLE_SELECTION_5N_LOCAL_VALIDATION_RECEIPT_PASS",
     "SAMPLE_SELECTION_GATE_RECEIPT_PASS_FOR_EXACT_INPUT_SHA256"
   ],
+  "merge_authorization":{
+    "required_validation_mode":"LOCAL_MACHINE",
+    "requires_local_receipt_status":"PASS",
+    "requires_manual_diff_review":true,
+    "github_actions_required":false,
+    "github_actions_role":"OPTIONAL_SECONDARY_VERIFICATION"
+  },
   "transition_guard":{"from":"SAMPLE_SELECTION_REQUEST","to":"USER_VISIBLE_SAMPLE_DOWNLOAD_LIST","requires":"SAMPLE_SELECTION_GATE_RECEIPT.status=PASS"},
   "blocked_transitions":[
     "SAMPLE_SELECTION_REQUEST->BLOCKED_PENDING_HUMAN_SAMPLE_UPLOAD_WITHOUT_GATE_PASS",
