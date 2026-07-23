@@ -2,56 +2,63 @@
 
 Entrypoint: `CURRENT.json`
 
-Active workflow pointer:
+## Active workflow
 
 - `system.workflow_version`: `2.2-LTS`
 - `system.workflow_path`: `workflow/v2.2-LTS`
 - workflow status: `LTS`
+- active version: `2.2-LTS plus mandatory/active overlays`
 
-Base version: `2.2-LTS`
+## Canonical machine discovery
 
-Active version: `2.2-LTS plus mandatory/active overlays`
-
-Core machine files:
+Always load:
 
 - `workflow/v2.2-LTS/workflow.json`
+- `workflow/v2.2-LTS/EFFECTIVE_RULESET.json`
 - `workflow/v2.2-LTS/PROTOCOL_INDEX.json`
+- `workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS.json`
+- every file listed by `protocol_gate_binding_overlays`
 
-Base protocol bundles:
+The authoritative rule-file count and blob closure are stored in `EFFECTIVE_RULESET.json`; this Markdown file is navigation only.
 
-- `WORKFLOW_BUNDLE_01.md`
-- `WORKFLOW_BUNDLE_02.md`
-- `WORKFLOW_BUNDLE_03.md`
-- `WORKFLOW_BUNDLE_04.md`
-- `WORKFLOW_BUNDLE_05.md`
+## Sample-selection 5N gate
 
-Active or mandatory overlays:
+Before a sample download list may be shown, load and execute:
 
-- `WORKFLOW_BUNDLE_05_PARAGRAPH_FRAGMENTATION_PATCH.md` - mandatory
-- `WORKFLOW_BUNDLE_05_CHAPTER_LENGTH_CONTRACT_PATCH.md` - mandatory
-- `WORKFLOW_BUNDLE_05_HOOK_TYPE_AND_CAUSAL_SOURCE_PATCH.md` - mandatory
-- `WORKFLOW_BUNDLE_05_EXPLICIT_SURFACE_CONSISTENCY_PATCH.md` - mandatory
-- `WORKFLOW_BUNDLE_05_PROSE_AUTHENTICITY_P0_PATCH.md` - mandatory
-- `WORKFLOW_BUNDLE_05_CONSOLIDATED_REGISTRY_AND_BASE_SYNC_PATCH.md` - mandatory
-- `WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_ABSOLUTE_HARD_GATE.md` - mandatory
-- `WORKFLOW_BUNDLE_06_DIALOGUE_VISUAL_GATE_REGISTRY_SYNC.md` - mandatory
-- `WORKFLOW_SAMPLE_IDENTITY_AND_FALLBACK_POOL_PATCH_20260708.md` - active
-- `WORKFLOW_TOMATO_COVER_PROMPT_APPROVAL_GATE_PATCH_20260708.md` - active
-- `WORKFLOW_TOMATO_TAG_DICTIONARY_VALIDATION_GATE_PATCH_20260708.md` - active
-- `WORKFLOW_CHAT_SESSION_ROTATION_AND_HANDOFF_PATCH_20260709.md` - active
+- `WORKFLOW_SAMPLE_SELECTION_5N_MACHINE_GATE_PATCH_20260723.md`;
+- `SAMPLE_SELECTION_5N_GATE.schema.json`;
+- `PROTOCOL_GATE_BINDINGS_SAMPLE_SELECTION_5N_PATCH_20260723.json`;
+- `validate_sample_selection_5n_gate.py`;
+- `test_sample_selection_5n_gate.py`;
+- `run_sample_selection_5n_local_gate.py`.
 
-Supporting evidence files:
+The authoritative verification path is local:
 
-- `LTS_RELEASE_NOTE.md`
-- `V2_2_LTS_MATERIAL_GAP_CHECK_20260708_PROSE_AUTHENTICITY.md`
+`python scripts/novel_quality_runtime/run_sample_selection_5n_local_gate.py --receipt <LOCAL_RECEIPT_PATH>`
 
-Effective rule-file count: 19 protocol/rule files, excluding `CURRENT.json` as router and excluding release/evidence notes.
+A PASS local receipt plus manual diff review authorizes merge. GitHub Actions is optional secondary verification and is not required when Actions quota, billing, budget, or runner availability prevents execution.
 
-Superseded or narrowed behavior:
+Required transition:
 
-- Looser paragraph and dialogue checks are superseded by P0 dialogue visual absolute hard gate.
-- Strong QA cannot rely on stale Markdown pass text; current Git blob evidence is required.
-- Sample counts are not mechanical quotas; coverage and saturation govern expansion.
-- Cover generation cannot start before prompt approval.
-- Tomato tags cannot be invented outside the confirmed dictionary.
+`SAMPLE_COVERAGE_CHECK`
+→ `SAMPLE_SELECTION_REQUEST`
+→ `SAMPLE_SELECTION_5N_MACHINE_GATE`
+→ `USER_VISIBLE_SAMPLE_DOWNLOAD_LIST`
+→ `BLOCKED_PENDING_HUMAN_SAMPLE_UPLOAD`
 
+Without a `SAMPLE_SELECTION_GATE_RECEIPT.status=PASS` bound to the exact request SHA256, neither of the final two transitions is allowed.
+
+## Boundary with the existing teardown gate
+
+- This gate validates the **pre-download candidate pool**.
+- The existing new-book teardown 5N gate validates the **uploaded, deduplicated and analyzed effective sample set**.
+- They are sequential and do not replace each other.
+
+## Fail-closed rules
+
+- Each direction is checked independently: required candidates = `5 × N`.
+- A correct grand total cannot hide a short direction.
+- Duplicate title+author entries do not count.
+- Cross-direction duplicates fail.
+- Missing title, author, selection reason, dedup state or ruleset-load evidence fails.
+- Markdown claims and conversational confirmation cannot replace the machine receipt.

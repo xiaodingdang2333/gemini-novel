@@ -1,0 +1,54 @@
+{
+  "receipt_type": "SAMPLE_SELECTION_5N_LOCAL_VALIDATION_RECEIPT",
+  "status": "PASS",
+  "validation_mode": "LOCAL_MACHINE",
+  "github_actions_required": false,
+  "github_actions_observed_status": "NOT_STARTED_BILLING_OR_SPENDING_LIMIT",
+  "validated_scope": "PR_103_SAMPLE_SELECTION_5N_GATE_IMPLEMENTATION",
+  "regression": {
+    "framework": "python_unittest",
+    "tests_run": 7,
+    "passed": 7,
+    "failed": 0,
+    "result": "OK",
+    "covered_cases": [
+      "VALID_15_10_5_PASS",
+      "N3_ONLY_5_FAIL",
+      "TOTAL_OK_DIRECTION_SHORT_FAIL",
+      "IN_DIRECTION_DUPLICATE_FAIL",
+      "CROSS_DIRECTION_DUPLICATE_FAIL",
+      "MISSING_AUTHOR_FAIL",
+      "MISSING_RULESET_RECEIPT_FAIL"
+    ]
+  },
+  "validated_git_blobs": {
+    "scripts/novel_quality_runtime/validate_sample_selection_5n_gate.py": "c541109e7111e5a411633c6fc3d1c0e1eb5c35fe",
+    "scripts/novel_quality_runtime/test_sample_selection_5n_gate.py": "329daa15e008262ba34026257b73640843525fc5",
+    "scripts/novel_quality_runtime/run_sample_selection_5n_local_gate.py": "24bf5ad34c01c68bb23e053d3d6869d825ca3328",
+    "workflow/v2.2-LTS/SAMPLE_SELECTION_5N_GATE.schema.json": "d7929b36a54c04c4ebaadce0cceba1d0d182b9be",
+    "workflow/v2.2-LTS/WORKFLOW_SAMPLE_SELECTION_5N_MACHINE_GATE_PATCH_20260723.md": "907c241954356717732924179017ada634f9b115",
+    "workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS_SAMPLE_SELECTION_5N_PATCH_20260723.json": "95e91d96c330db15051a37be5396f4b13c1bee49"
+  },
+  "checks": {
+    "python_regression_tests": "PASS",
+    "python_compile_and_import": "PASS",
+    "json_documents_parse": "PASS",
+    "per_direction_5n": "PASS",
+    "duplicate_handling": "PASS",
+    "ruleset_load_receipt_requirement": "PASS",
+    "exact_input_sha256_binding": "PASS",
+    "manual_diff_review": "PASS",
+    "unexpected_project_or_prose_changes": "NONE"
+  },
+  "diff_review": {
+    "base": "main",
+    "review_result": "EXPECTED_GATE_ONLY_FILES",
+    "branch_was_behind_main_by_commits": 2,
+    "merge_policy": "GITHUB_MERGE_ON_LATEST_MAIN_OR_FAIL_ON_CONFLICT"
+  },
+  "authorization_policy": {
+    "local_pass_plus_manual_diff_review_authorizes_merge": true,
+    "github_actions_role": "OPTIONAL_SECONDARY_VERIFICATION"
+  },
+  "validated_at": "2026-07-23T09:30:00Z"
+}

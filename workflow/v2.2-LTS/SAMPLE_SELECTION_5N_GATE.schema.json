@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "SAMPLE_SELECTION_5N_GATE.schema.json",
+  "title": "Sample Selection 5N Gate Input",
+  "type": "object",
+  "required": ["workflow_version","protocol_id","candidate_multiplier","ruleset_load_receipt","directions","declared_total_required_samples","declared_total_required_candidates"],
+  "properties": {
+    "workflow_version": {"type":"string","minLength":1},
+    "protocol_id": {"const":"SAMPLE_SELECTION_5N_MACHINE_GATE"},
+    "candidate_multiplier": {"const":5},
+    "ruleset_load_receipt": {
+      "type":"object",
+      "required":["status","loaded_rules","ruleset_files","task_scope","generated_at"],
+      "properties": {
+        "status":{"const":"PASS"},
+        "loaded_rules":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}},
+        "ruleset_files":{"type":"array","minItems":1,"items":{"type":"object","required":["path","sha256"],"properties":{"path":{"type":"string","minLength":1},"sha256":{"type":"string","pattern":"^[0-9a-fA-F]{64}$"}},"additionalProperties":true}},
+        "task_scope":{"type":"string","minLength":1},
+        "generated_at":{"type":"string","minLength":1}
+      },
+      "additionalProperties":true
+    },
+    "directions": {
+      "type":"array","minItems":1,
+      "items": {
+        "type":"object",
+        "required":["direction_id","direction_name","required_samples","required_candidate_count","candidates"],
+        "properties": {
+          "direction_id":{"type":"string","minLength":1},
+          "direction_name":{"type":"string","minLength":1},
+          "required_samples":{"type":"integer","minimum":0},
+          "required_candidate_count":{"type":"integer","minimum":0},
+          "candidates":{"type":"array","items":{"type":"object","required":["title","author","selection_reason","dedup_status"],"properties":{"title":{"type":"string","minLength":1},"author":{"type":"string","minLength":1},"selection_reason":{"type":"string","minLength":1},"dedup_status":{"enum":["CHECKED","PASS"]},"priority":{"type":"integer","minimum":1},"sample_role":{"type":"string"}},"additionalProperties":true}}
+        },
+        "additionalProperties":true
+      }
+    },
+    "declared_total_required_samples":{"type":"integer","minimum":0},
+    "declared_total_required_candidates":{"type":"integer","minimum":0}
+  },
+  "additionalProperties":true
+}
