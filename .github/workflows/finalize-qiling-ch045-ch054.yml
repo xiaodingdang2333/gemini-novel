@@ -1,0 +1,43 @@
+name: finalize-qiling-ch045-ch054
+
+on:
+  push:
+    branches:
+      - agent/qiling-ch045-ch054
+    paths:
+      - '.github/workflows/finalize-qiling-ch045-ch054.yml'
+      - 'scripts/finalize_qiling_ch045_ch054.py'
+      - 'novels/七零听声鉴宝：她靠收破烂掀翻全厂/章节合同/CH045_CH054_CONTRACT_20260723.md'
+      - 'novels/七零听声鉴宝：她靠收破烂掀翻全厂/章节授权/CH045_CH054_PREWRITE_AUTHORIZATION.json'
+      - 'novels/七零听声鉴宝：她靠收破烂掀翻全厂/草稿/CH045_蓝印下面压着旧库编号.md'
+      - 'novels/七零听声鉴宝：她靠收破烂掀翻全厂/草稿/CH046_两只轴承套没有回到原编号.md'
+      - 'novels/七零听声鉴宝：她靠收破烂掀翻全厂/草稿/CH047_一张借用单写了两个归还人.md'
+      - 'novels/七零听声鉴宝：她靠收破烂掀翻全厂/草稿/CH048_她第一次把钢棒交给别人.md'
+      - 'novels/七零听声鉴宝：她靠收破烂掀翻全厂/草稿/CH049_三家单位都说那不是自己的字.md'
+      - 'novels/七零听声鉴宝：她靠收破烂掀翻全厂/草稿/CH050_她的协助牌重新挂回胸前.md'
+      - 'novels/七零听声鉴宝：她靠收破烂掀翻全厂/草稿/CH051_同一个合格证用了两次.md'
+      - 'novels/七零听声鉴宝：她靠收破烂掀翻全厂/草稿/CH052_红布条不是废料标记.md'
+      - 'novels/七零听声鉴宝：她靠收破烂掀翻全厂/草稿/CH053_县里要她只写一个名字.md'
+      - 'novels/七零听声鉴宝：她靠收破烂掀翻全厂/草稿/CH054_她把第一张材料身份卡钉上墙.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: finalize-qiling-ch045-ch054
+  cancel-in-progress: false
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout continuation branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: agent/qiling-ch045-ch054
+
+      - name: Validate, promote and bind exact blobs
+        shell: bash
+        run: python scripts/finalize_qiling_ch045_ch054.py
