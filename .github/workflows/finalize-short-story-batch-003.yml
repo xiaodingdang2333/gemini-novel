@@ -18,7 +18,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Merge final expansions and audit
-        shell: python
+        shell: python {0}
         run: |
           from pathlib import Path
           import json, re, hashlib
@@ -48,8 +48,7 @@ jobs:
               if line.startswith('作者：'): continue
               if line.startswith('<!-- FINAL_EXPANSION_'): continue
               filtered.append(line)
-            payload=''.join(filtered)
-            compact=re.sub(r'\s+','',payload)
+            compact=re.sub(r'\s+','',''.join(filtered))
             cjk=len(re.findall(r'[\u3400-\u4dbf\u4e00-\u9fff]',compact))
             count=len(compact)
             result.append({
