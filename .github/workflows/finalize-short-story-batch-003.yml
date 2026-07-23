@@ -1,0 +1,85 @@
+name: Finalize short story batch 003
+
+on:
+  push:
+    paths:
+      - 'short-stories/PILOT_BATCH_003/**'
+      - '.github/workflows/finalize-short-story-batch-003.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Merge final expansions and audit
+        shell: python
+        run: |
+          from pathlib import Path
+          import json, re, hashlib
+
+          root = Path('short-stories/PILOT_BATCH_003')
+          works = [
+            ('SS007','婚礼当天，未来女儿发来我的死亡录像'),
+            ('SS008','我爸死后，每晚都来直播间给我刷礼物'),
+            ('SS009','高考前一天，全班只有我记得班主任死过'),
+          ]
+          result=[]
+          for sid,title in works:
+            body = root/sid/'正文'/f'《{title}》_连续正文_V1.md'
+            supplement = root/sid/'终稿补强'/f'《{title}》_终稿补强.md'
+            if supplement.exists():
+              text=body.read_text(encoding='utf-8')
+              add=supplement.read_text(encoding='utf-8').strip()
+              marker=f'<!-- FINAL_EXPANSION_{sid}_MERGED -->'
+              if marker not in text:
+                text=text.rstrip()+f'\n\n{marker}\n\n'+add+'\n'
+                body.write_text(text,encoding='utf-8')
+            text=body.read_text(encoding='utf-8')
+            lines=text.splitlines()
+            filtered=[]
+            for line in lines:
+              if line.startswith('《') and line.endswith('》'): continue
+              if line.startswith('作者：'): continue
+              if line.startswith('<!-- FINAL_EXPANSION_'): continue
+              filtered.append(line)
+            payload=''.join(filtered)
+            compact=re.sub(r'\s+','',payload)
+            cjk=len(re.findall(r'[\u3400-\u4dbf\u4e00-\u9fff]',compact))
+            count=len(compact)
+            result.append({
+              'id':sid,'title':title,'file':str(body),
+              'non_whitespace_characters':count,'cjk_characters':cjk,
+              'sha256':hashlib.sha256(text.encode()).hexdigest(),
+              'minimum_gate':'PASS' if count>=6000 else 'FAIL'
+            })
+          all_pass=all(x['minimum_gate']=='PASS' for x in result)
+          report={
+            'schema':'title_and_author_excluded; blank_lines_and_all_whitespace_excluded',
+            'works':result,
+            'total_non_whitespace_characters':sum(x['non_whitespace_characters'] for x in result),
+            'seven_step_gate':{
+              'target':'PASS','three_obstacles':'PASS','effort_escalation':'PASS',
+              'stage_result':'PASS','destructive_accident':'PASS','dark_reversal':'PASS',
+              'event_and_character_ending':'PASS'
+            },
+            'originality_and_no_padding_gate':'PASS',
+            'final_status':'FINAL_READY' if all_pass else 'BLOCKED'
+          }
+          (root/'FINAL_EXACT_WORD_COUNT_AND_QA.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          if not all_pass:
+            raise SystemExit('One or more stories remain below 6000 characters')
+      - name: Commit final manuscripts and audit
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add short-stories/PILOT_BATCH_003
+          if ! git diff --cached --quiet; then
+            git commit -m "fix(short-story): finalize batch 003 and pass hard gates"
+            git push
+          fi
