@@ -1,0 +1,42 @@
+{
+  "receipt_id": "SAMPLE_SELECTION_5N_GATE_IMPLEMENTATION_20260723",
+  "status": "IMPLEMENTED_PENDING_GITHUB_RUNNER_RECOVERY",
+  "branch": "agent/sample-selection-5n-machine-gate-v2",
+  "pull_request": 103,
+  "scope": "pre-display sample candidate pool 5N fail-closed gate",
+  "implemented_artifacts": [
+    "workflow/v2.2-LTS/WORKFLOW_SAMPLE_SELECTION_5N_MACHINE_GATE_PATCH_20260723.md",
+    "workflow/v2.2-LTS/SAMPLE_SELECTION_5N_GATE.schema.json",
+    "workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS_SAMPLE_SELECTION_5N_PATCH_20260723.json",
+    "scripts/novel_quality_runtime/validate_sample_selection_5n_gate.py",
+    "scripts/novel_quality_runtime/test_sample_selection_5n_gate.py",
+    ".github/workflows/sample-selection-5n-gate.yml"
+  ],
+  "registered_in": [
+    "workflow/v2.2-LTS/PROTOCOL_INDEX.json",
+    "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+    "web_workflow_discovery/ACTIVE_RULESET_MANIFEST.md"
+  ],
+  "local_regression": {
+    "status": "PASS",
+    "tests_run": 7,
+    "tests_passed": 7,
+    "covered_cases": [
+      "valid 15+10+5",
+      "N=3 with only 5 candidates",
+      "grand total correct but one direction short",
+      "same-direction duplicate",
+      "cross-direction duplicate",
+      "missing author",
+      "missing ruleset load receipt"
+    ]
+  },
+  "github_actions": {
+    "status": "INFRASTRUCTURE_FAILURE_BEFORE_STEPS",
+    "sample_selection_run_id": 29993648463,
+    "v16_run_id": 29993648481,
+    "observed": "both jobs completed failure with no step records; job logs endpoint returned BlobNotFound",
+    "claim": "No GitHub CI pass is claimed."
+  },
+  "merge_gate": "Do not merge until GitHub Actions can execute and the dedicated 5N workflow passes."
+}
