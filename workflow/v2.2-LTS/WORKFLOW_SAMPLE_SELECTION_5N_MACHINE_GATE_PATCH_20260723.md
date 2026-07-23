@@ -43,7 +43,7 @@
 
 1. 每个方向唯一候选数不少于 required_candidate_count；
 2. 同一方向内书名+作者去重后仍满足5N；
-3. 跨方向重复样本不得被重复计入全局唯一候选数；
+3. 跨方向重复样本直接失败，不得重复计数；
 4. title、author、selection_reason 均非空；
 5. dedup_status 必须为 CHECKED 或 PASS；
 6. ruleset_load_receipt.status 必须为 PASS；
@@ -83,6 +83,23 @@
 
 未加载本协议、基础 `SAMPLE_SELECTION_REQUEST`、当前 `PROTOCOL_INDEX.json` 和 `EFFECTIVE_RULESET.json` 时，5N门禁直接失败。
 
+## 本地验证为权威执行方式
+
+本门禁不要求 GitHub Actions 才能授权合并。标准验证方式为：
+
+`python scripts/novel_quality_runtime/run_sample_selection_5n_local_gate.py --receipt <LOCAL_RECEIPT_PATH>`
+
+本地验证必须同时完成：
+
+1. 7组正反回归测试；
+2. Python 编译与导入检查；
+3. 协议索引、有效规则集、Schema、绑定Overlay的JSON解析；
+4. 校验器、测试和本地入口文件指纹记录；
+5. 若存在正式候选请求，则对该精确请求生成 SHA256 绑定回执；
+6. 保存 `SAMPLE_SELECTION_5N_LOCAL_VALIDATION_RECEIPT.json`。
+
+只有本地回执 `status=PASS` 且人工 diff 审查确认未覆盖或回退其他规则时，才允许合并。GitHub Actions 可作为额外独立复核，但不得因免费额度、付款、预算或运行器不可用而成为唯一授权来源。
+
 ## 与现有流程去重
 
 - `SAMPLE_COVERAGE_CHECK` 继续决定每个方向需要补多少本N；
@@ -95,7 +112,8 @@
 
 1. N=3，仅5个候选 → FAIL；
 2. 总数满足但某方向不足 → FAIL；
-3. 重复书导致唯一候选不足 → FAIL；
-4. 缺作者或入选理由 → FAIL；
-5. 缺规则加载回执 → FAIL；
-6. 15+10+5且字段完整 → PASS。
+3. 同方向重复导致唯一候选不足 → FAIL；
+4. 跨方向重复 → FAIL；
+5. 缺作者或入选理由 → FAIL；
+6. 缺规则加载回执 → FAIL；
+7. 15+10+5且字段完整 → PASS。
