@@ -37,7 +37,14 @@
     "duplicate_handling": "PASS",
     "ruleset_load_receipt_requirement": "PASS",
     "exact_input_sha256_binding": "PASS",
-    "manual_diff_review": "PENDING_FINAL_COMPARE"
+    "manual_diff_review": "PASS",
+    "unexpected_project_or_prose_changes": "NONE"
+  },
+  "diff_review": {
+    "base": "main",
+    "review_result": "EXPECTED_GATE_ONLY_FILES",
+    "branch_was_behind_main_by_commits": 2,
+    "merge_policy": "GITHUB_MERGE_ON_LATEST_MAIN_OR_FAIL_ON_CONFLICT"
   },
   "authorization_policy": {
     "local_pass_plus_manual_diff_review_authorizes_merge": true,
