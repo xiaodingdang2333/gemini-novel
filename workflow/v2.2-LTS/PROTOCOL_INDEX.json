@@ -76,14 +76,16 @@
     "WORKFLOW_TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_PATCH_20260715.md",
     "WORKFLOW_NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717.md",
     "WORKFLOW_ATOMIC_CHAPTER_PROMOTION_TRANSACTION_20260717.md",
-    "WORKFLOW_PREWRITE_CONTRACT_AND_LONG_RUN_CONTINUITY_GATE_20260718.md"
+    "WORKFLOW_PREWRITE_CONTRACT_AND_LONG_RUN_CONTINUITY_GATE_20260718.md",
+    "WORKFLOW_ARC_GOAL_EFFORT_PAYOFF_REVERSAL_PATCH_20260723.md"
   ],
   "protocol_overlays": {
     "MARKET_SAMPLE_HUMAN_NAVIGATION": "WORKFLOW_MARKET_SAMPLE_HUMAN_NAVIGATION_PATCH_20260714.md",
     "TOMATO_SYNOPSIS_GATE": "WORKFLOW_TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_GATE_PATCH_20260715.md",
     "NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE": "WORKFLOW_NEW_BOOK_HUMAN_CONFIRMED_MASTER_PLAN_GATE_20260717.md",
     "ATOMIC_CHAPTER_PROMOTION_TRANSACTION": "WORKFLOW_ATOMIC_CHAPTER_PROMOTION_TRANSACTION_20260717.md",
-    "PREWRITE_CONTRACT_AND_LONG_RUN_CONTINUITY_GATE": "WORKFLOW_PREWRITE_CONTRACT_AND_LONG_RUN_CONTINUITY_GATE_20260718.md"
+    "PREWRITE_CONTRACT_AND_LONG_RUN_CONTINUITY_GATE": "WORKFLOW_PREWRITE_CONTRACT_AND_LONG_RUN_CONTINUITY_GATE_20260718.md",
+    "ARC_GOAL_EFFORT_PAYOFF_REVERSAL": "WORKFLOW_ARC_GOAL_EFFORT_PAYOFF_REVERSAL_PATCH_20260723.md"
   },
   "executor_routing": {
     "selection_rule": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
@@ -115,5 +117,5 @@
     "regression_test": "../../scripts/novel_quality_runtime/test_prewrite_contract_gate_long_run.py",
     "ci": "../../.github/workflows/prewrite-contract-and-long-run-validation.yml"
   },
-  "entry_rule": "Read CURRENT.json, workflow.json, EFFECTIVE_RULESET.json, PROTOCOL_INDEX.json, PROTOCOL_GATE_BINDINGS.json and every active binding overlay before any production action. Load every rule listed by the effective ruleset. New books require multiple full-book options and HUMAN_CONFIRMED_LOCKED master-plan evidence before CH001. Every chapter contract must bind the locked volume plan and exact current continuity authorities. Candidate validation never authorizes prose; READY_TO_WRITE requires an exact machine receipt and unchanged content fingerprint. Due 5/10/volume/100/final long-run evidence fails closed. Formal promotion must update all state targets atomically. Missing, stale or hash-mismatched evidence fails closed."
+  "entry_rule": "Read CURRENT.json, workflow.json, EFFECTIVE_RULESET.json, PROTOCOL_INDEX.json, PROTOCOL_GATE_BINDINGS.json and every active binding overlay before any production action. Load every rule listed by the effective ruleset. New books require multiple full-book options and HUMAN_CONFIRMED_LOCKED master-plan evidence before CH001. Every core ARC must pass ARC_GOAL_EFFORT_PAYOFF_REVERSAL before PLOT_NOVELTY_REVIEW and chapter-contract generation. Every chapter contract must bind the locked volume plan and exact current continuity authorities. Candidate validation never authorizes prose; READY_TO_WRITE requires an exact machine receipt and unchanged content fingerprint. Due 5/10/volume/100/final long-run evidence fails closed. Formal promotion must update all state targets atomically. Missing, stale or hash-mismatched evidence fails closed."
 }
