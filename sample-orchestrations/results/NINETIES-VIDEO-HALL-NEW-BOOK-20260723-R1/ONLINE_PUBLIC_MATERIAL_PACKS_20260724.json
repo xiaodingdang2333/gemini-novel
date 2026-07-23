@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "project_id": "NINETIES-VIDEO-HALL-NEW-BOOK-20260723-R1",
+  "collection_mode": "LEGAL_PUBLIC_SOURCE_STRUCTURE_PACKS",
+  "policy": {
+    "paid_text_scraping": false,
+    "pirated_full_text": false,
+    "allowed_sources": [
+      "official work page",
+      "public chapter index",
+      "public trial chapter",
+      "author statement",
+      "platform editorial note",
+      "user-supplied lawful file"
+    ],
+    "analysis_scope": "structure, pacing, career nodes, era constraints, anti-imitation isolation"
+  },
+  "coverage": {
+    "D01_required": 3,
+    "D01_effective": 3,
+    "D02_required": 2,
+    "D02_effective": 2,
+    "D03_required": 1,
+    "D03_effective": 1,
+    "total_required": 6,
+    "total_effective": 6,
+    "status": "COVERAGE_REACHED_FOR_PUBLIC_MATERIAL_PACK_STAGE"
+  },
+  "packs": [
+    {
+      "pack_id": "D01-P01",
+      "direction": "D01",
+      "title": "创业从离婚开始[八零]",
+      "author": "湖涂",
+      "source_mode": ["user_supplied_full_text", "official_jjwxc_page", "official_public_chapter_index"],
+      "official_source": "https://www.jjwxc.net/onebook.php?novelid=5649421",
+      "effective_scope": "uploaded full text plus official metadata/index verification",
+      "structure_use": ["离婚决断作为事业线起爆点", "工作立足", "独立居住", "小本生意启动", "家庭关系与经济自主的交叉推进"],
+      "isolation": ["重生机制不得移植", "未来信息差不得移植", "具体桥段与表达不得模仿"],
+      "status": "EFFECTIVE"
+    },
+    {
+      "pack_id": "D01-P02",
+      "direction": "D01",
+      "title": "女主一心搞钱[八零]",
+      "author": "清澜皓月",
+      "source_mode": ["user_supplied_partial_clean_segment", "official_jjwxc_page", "official_public_chapter_index", "official_public_trial"],
+      "official_source": "https://www.jjwxc.net/onebook.php?novelid=5725823",
+      "effective_scope": "uploaded chapters 1-16 only; later contamination excluded; official page confirms completion, scale and early chapter identity",
+      "structure_use": ["弱势身份中的资源自保", "教育与经营能力并行", "长期事业成长", "时代制度与个人选择的结合"],
+      "isolation": ["寄养大院关系不得照搬", "人物关系与事件不得照搬", "污染段落禁止进入分析"],
+      "status": "EFFECTIVE_PARTIAL_PLUS_PUBLIC"
+    },
+    {
+      "pack_id": "D01-P03",
+      "direction": "D01",
+      "title": "九零之发家致富",
+      "author": "清澜皓月",
+      "source_mode": ["official_jjwxc_page", "official_public_chapter_index", "official_public_trial"],
+      "official_source": "https://www.jjwxc.net/onebook.php?novelid=4832859",
+      "effective_scope": "official synopsis, chapter index and publicly accessible early chapters",
+      "structure_use": ["九十年代女性脱困", "现金流起步", "家庭压力转化为经营目标", "小额交易到稳定生意的推进"],
+      "isolation": ["仅提取结构节点", "不得复用角色设定、情节链和文字表达"],
+      "status": "EFFECTIVE_PUBLIC"
+    },
+    {
+      "pack_id": "D02-P01",
+      "direction": "D02",
+      "title": "妻子是制片人",
+      "author": "王食欲",
+      "source_mode": ["official_douban_reading_page", "official_public_chapters", "author_creation_statement", "platform_adaptation_notice"],
+      "official_source": "https://read.douban.com/column/32324900/",
+      "effective_scope": "public chapters and author/platform materials",
+      "structure_use": ["制片与导演职责分工", "导演组岗位结构", "剧组资源协调", "分镜、选角、执行与炸组风险", "职业冲突如何转化为剧情冲突"],
+      "isolation": ["现代影视工业细节需转译为九十年代地方影像业", "人物与婚姻线不得照搬"],
+      "status": "EFFECTIVE_PUBLIC"
+    },
+    {
+      "pack_id": "D02-P02",
+      "direction": "D02",
+      "title": "嘘！我是网大制片人",
+      "author": "梨笑笑",
+      "source_mode": ["official_jjwxc_page", "official_public_chapter_index"],
+      "official_source": "https://www.jjwxc.net/onebook.php?novelid=4340276",
+      "effective_scope": "official synopsis, chapter titles, chapter summaries and public material",
+      "structure_use": ["制片人转型", "团队组建", "导演与演员选择", "项目卖点设计", "前六分钟等商业叙事指标"],
+      "isolation": ["网大平台逻辑不得直接移植到九十年代", "仅保留项目制生产与职业节点抽象"],
+      "status": "EFFECTIVE_PUBLIC"
+    },
+    {
+      "pack_id": "D03-P01",
+      "direction": "D03",
+      "title": "八零后创业记",
+      "author": "清澜皓月",
+      "source_mode": ["official_jjwxc_page", "official_public_chapter_index", "official_public_trial"],
+      "official_source": "https://www.jjwxc.net/onebook.php?novelid=5812677",
+      "effective_scope": "official synopsis, full public index metadata and early public chapter",
+      "structure_use": ["普通人长期创业", "就业压力转化为事业动力", "阶段性现金流与扩张", "长篇中事业线的周期化升级"],
+      "isolation": ["时代为2000年代，必须剥离具体科技、房价和平台条件", "只借鉴长周期结构"],
+      "status": "EFFECTIVE_PUBLIC"
+    }
+  ],
+  "next_gate": {
+    "name": "PUBLIC_MATERIAL_PACK_TEARDOWN",
+    "required_outputs": [
+      "per-pack structure ledger",
+      "cross-pack reusable pattern matrix",
+      "anti-copy isolation matrix",
+      "1990s video-hall factuality gap list"
+    ],
+    "prose_authorized": false
+  },
+  "created_at": "2026-07-24"
+}
