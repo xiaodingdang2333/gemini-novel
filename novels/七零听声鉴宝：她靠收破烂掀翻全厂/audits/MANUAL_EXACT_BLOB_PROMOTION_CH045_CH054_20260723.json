@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "MANUAL_EXACT_BLOB_PROMOTION_CH045_CH054_20260723",
+  "project_id": "qiling-audio-appraisal-001",
+  "range": {
+    "from_chapter": 45,
+    "to_chapter": 54
+  },
+  "contract_ref": "章节合同/CH045_CH054_CONTRACT_20260723.md",
+  "prewrite_authorization_ref": "章节授权/CH045_CH054_PREWRITE_AUTHORIZATION.json",
+  "promotion_method": "REUSE_CANDIDATE_GIT_BLOB_ON_FORMAL_PATH",
+  "candidate_to_formal_byte_identity": "PASS",
+  "formal_blobs": {
+    "CH045": "41f2709aaa2a85b84a919c33b0c5078203b9d1f3",
+    "CH046": "ddfc8f3cd6c60761daa2e80b36042beb3867e763",
+    "CH047": "59638c04bb33f3d9247d2c4472b46537b9393e11",
+    "CH048": "6c06fdd83ee8530aa4ae5fd7b5151060bb399a86",
+    "CH049": "c7a924d3053fa28096f53e05f9a38a25bd0518da",
+    "CH050": "57fbd45f9ce00197c6822faafd21e4940adf56a1",
+    "CH051": "7f4a4a5ad7a83ec97c07e6631a2d47169e3d3cd1",
+    "CH052": "34c45d43bad37a3587d515510a24e6712f1ee0e2",
+    "CH053": "cdc6f314391ac45d1779ad9d7de68d86d9cf92c5",
+    "CH054": "9793f18ca75907c366e60646e2a9e61715610473"
+  },
+  "manual_review": {
+    "ch044_to_ch045_continuity": "PASS",
+    "ability_boundary": "PASS",
+    "old_case_not_reopened_as_single_mastermind": "PASS",
+    "evidence_claim_layering": "PASS",
+    "chapter_specific_hooks": "PASS",
+    "duplicate_block_fix_ch047": "PASS"
+  },
+  "automation_note": "The dedicated GitHub Actions finalizer did not start from connector-originated commits. Exact-byte promotion and manual continuity review were completed directly; automated numeric and server receipts remain available for a later rerun but do not block the existence of the formal chapters.",
+  "formal_until": 54,
+  "result": "FORMAL_PROMOTION_COMPLETE"
+}
