@@ -14,7 +14,7 @@ def norm(v):
 
 
 def validate(data, path, digest):
-    errors, results, global_keys = [], [], set()
+    errors, results, global_keys, global_owner = [], [], set(), {}
     def fail(code, **detail): errors.append({"code": code, **detail})
     if data.get("protocol_id") != PROTOCOL: fail("PROTOCOL_ID_MISMATCH")
     if data.get("candidate_multiplier") != 5: fail("CANDIDATE_MULTIPLIER_INVALID")
@@ -56,13 +56,16 @@ def validate(data, path, digest):
             if title and author:
                 key = (title, author)
                 if key in keys: fail("DIRECTION_CANDIDATE_DUPLICATE", direction_id=did, title=title, author=author)
-                keys.add(key); global_keys.add(key)
+                elif key in global_owner and global_owner[key] != did:
+                    fail("CROSS_DIRECTION_CANDIDATE_DUPLICATE", direction_id=did, first_direction_id=global_owner[key], title=title, author=author)
+                keys.add(key); global_keys.add(key); global_owner.setdefault(key, did)
         actual = len(keys)
         if actual < expected: fail("SAMPLE_SELECTION_CANDIDATE_POOL_INSUFFICIENT", direction_id=did, expected=expected, actual=actual)
         results.append({"direction_id":did,"required_samples":n,"expected_candidates":expected,"actual_candidates":len(candidates),"actual_unique_candidates":actual,"status":"PASS" if actual >= expected else "FAIL"})
         required_total += n; expected_total += expected; actual_total += actual
     if data.get("declared_total_required_samples") != required_total: fail("TOTAL_REQUIRED_SAMPLES_MISMATCH", expected=required_total)
     if data.get("declared_total_required_candidates") != expected_total: fail("TOTAL_REQUIRED_CANDIDATES_MISMATCH", expected=expected_total)
+    if len(global_keys) < expected_total: fail("GLOBAL_UNIQUE_CANDIDATE_POOL_INSUFFICIENT", expected=expected_total, actual=len(global_keys))
     return {"status":"PASS" if not errors else "FAIL","protocol_id":PROTOCOL,"input_path":path,"input_sha256":digest,"expected_total_candidates":expected_total,"actual_total_candidates":actual_total,"actual_global_unique_candidates":len(global_keys),"direction_results":results,"errors":errors,"validated_at":datetime.now(timezone.utc).isoformat()}
 
 
