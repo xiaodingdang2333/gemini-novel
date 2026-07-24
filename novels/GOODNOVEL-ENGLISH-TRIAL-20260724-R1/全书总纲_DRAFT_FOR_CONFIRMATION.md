@@ -1,239 +1,234 @@
-# GoodNovel英文试水新书全书总纲（待人工确认）
+# GoodNovel English Trial Novel — Revised Master Plan
 
-## 一、项目定位
+## 1. Positioning
 
-- 目标平台：GoodNovel
-- 语言：英文
-- 频道：女性付费网文
-- 类型：Divorce Romance / Workplace Revenge / Powerful Woman / Slow-Burn Billionaire Romance
-- 预计规模：180—220章，约18万—22万英文词
-- 第一阶段测试包：15—20章，约1.5万—2万英文词
-- 核心体验：公开离婚羞辱、隐形劳动被窃取、专业能力翻盘、前夫追悔、事业成长、平等高张力爱情
+- Platform: GoodNovel
+- Language: original English, not translated or back-translated prose
+- Market: international female paid web fiction
+- Genre: Divorce Romance / Workplace Revenge / Powerful Woman / Slow-Burn Billionaire Romance
+- Setting: contemporary United States, centered on New York's luxury-brand and crisis-communications world
+- Planned length: 180–220 chapters, approximately 180,000–220,000 English words
+- Initial contract test package: 15–20 chapters, approximately 15,000–20,000 English words
+- Reader promise: public betrayal, stolen professional credit, a high-stakes comeback, an ex-husband who discovers too late what he erased, and a new romance built on respect rather than rescue
 
-## 二、核心主题
+## 2. Highest Writing Standard
 
-一个女人的价值不由婚姻身份、丈夫评价或家族认可决定。真正的独立不是换一个更有钱的男人依附，而是重新取得自己劳动成果、职业身份、选择权和情感边界。
+This project must read as if written by a native-English commercial web-fiction author with more than ten years of experience.
 
-## 三、核心故事
+Hard requirements:
 
-女主暂名 **Elena Hart**，三十二岁。婚后六年，她放弃公开职位，长期以董事长妻子和“非正式顾问”的身份，为丈夫 **Marcus Vale** 的高端消费品牌集团处理最棘手的客户关系、舆论危机和商业谈判。她没有正式头衔，大部分方案被登记在丈夫和高管名下。
+1. Scenes are conceived in English and written directly in English.
+2. Chinese syntax, translated idioms, explanatory dialogue and melodramatic corporate behavior are forbidden.
+3. Dialogue must use contractions, interruption, implication, register and character-specific rhythm.
+4. Slang is permitted only when it fits age, class, region and context.
+5. Internet language or memes may appear in social-media or informal dialogue scenes only after current-usage verification; trend-chasing in narration is forbidden.
+6. Corporate, legal, media and relationship behavior must be plausible within a contemporary U.S. setting.
+7. A chapter that is grammatically correct but does not sound native fails the style gate.
 
-集团周年晚宴上，Marcus公开宣布离婚，并让所有人相信Elena只是靠婚姻生活、无法独立生存的家庭主妇。当天，集团最重要的国际客户发生危机，Marcus依旧要求她像过去一样无偿收拾残局。
+## 3. Revised Core Premise
 
-Elena第一次拒绝。她带走的不是公司机密，而是能够证明自己原创工作、客户直接委托和被长期剥夺署名的合法证据。她与Marcus最危险的商业对手 **Adrian Cross** 达成有限合作：Adrian需要她处理一场可能毁掉旗下集团的声誉危机；Elena需要一个不受Vale家族控制的平台验证自己的市场价值。
+The heroine, provisionally named Elena Hart, is thirty-two. Before marrying Marcus Vale, she was a rising reputation strategist inside Vale House, a New York luxury-lifestyle group. After the marriage, the board forced her out of a visible executive track to avoid an apparent conflict of interest. Marcus kept using her judgment through a deliberately vague special-projects role, while client-facing credit went to him and his senior team.
 
-二人从互相试探、合同合作和利益交换开始，逐渐建立平等信任。与此同时，Marcus发现公司失去Elena后，不只是少了一个妻子，而是失去了真正维持集团声誉与关键客户的人。他试图夺回她、封杀她、抹去她的工作痕迹，并把她的新事业定义成婚内窃密。
+At Vale House's anniversary gala, Marcus unveils a new Chief Brand Officer—the woman the press already suspects he is sleeping with—and publicly reduces Elena to “my wife, not an executive.” Backstage, his attorney serves her with divorce papers and a separation agreement designed to erase her claim to six years of work.
 
-全书主线围绕Elena追回职业署名、建立独立危机管理公司、击败前夫的舆论与法律围剿、建立新的行业标准展开。感情线不是“被新男主拯救”，而是两个都习惯控制局面的人学习共享风险、承认脆弱并选择平等关系。
+Before Elena can leave, a flagship skincare line is hit by a viral safety scandal. Marcus expects her to step into the private war room, fix the crisis overnight and disappear from the official record as she always has.
 
-## 四、主要人物路线
+This time, she says no.
 
-### 1. Elena Hart（女主）
+Elena leaves with no company files and no stolen data. She has only her own notebooks, legally retained correspondence, her professional memory and a handful of clients who know who actually kept their brands alive.
 
-起点：被公开离婚、无正式职位、工作成果长期被丈夫和公司占用。
+The male lead, provisionally named Adrian Cross, runs a rival investment group with a luxury-hospitality portfolio. He has watched Vale House take credit for Elena's work for years. He offers her a tightly scoped seventy-two-hour consulting contract to handle a separate crisis threatening one of his hotels. He is not rescuing her; he is buying expertise under terms she negotiates herself.
 
-核心能力：危机判断、客户心理、谈判、品牌修复、证据意识、在混乱中识别真正风险。
+The story follows Elena as she rebuilds a public professional identity, forms an independent crisis firm, fights allegations of trade-secret theft, exposes the machinery that erased her credit and learns that partnership does not have to mean surrendering control.
 
-缺陷：习惯通过“解决所有人的问题”证明价值；不擅长公开索取署名、报酬与承诺；对亲密关系中的控制过度容忍。
+## 4. Theme
 
-成长路线：
+A woman's work does not become valueless because it was performed inside a marriage. Independence is not replacing one powerful man with another. It is recovering authorship, income, reputation, choice and the right to set terms.
 
-1. 拒绝继续无偿救火；
-2. 保护合法证据并完成第一单独立危机项目；
-3. 建立个人职业身份；
-4. 招募团队并建立事务所；
-5. 在前夫的行业封杀下拿下独立客户；
-6. 公开证明长期署名侵占；
-7. 建立保护隐形专业劳动的行业规则；
-8. 成为危机管理公司的控股合伙人，并在没有依附任何男人的前提下选择爱情。
+## 5. Principal Character Arcs
 
-终局：拥有独立公司、行业声誉和清晰的亲密关系边界；不回到前夫身边，也不把公司交给新男主。
+### Elena Hart — heroine, name provisional
 
-### 2. Adrian Cross（新男主）
+Starting point: publicly mischaracterized as a decorative spouse despite years of strategic work; formally sidelined, under-credited and financially exposed by the divorce.
 
-身份：跨行业投资集团负责人，Marcus长期商业对手。
+Core strengths: crisis triage, media instinct, client psychology, negotiation, message discipline and the ability to identify which fact will actually change public trust.
 
-表面特征：冷静、强控制、擅长资本和谈判，不轻易相信任何人的忠诚。
+Flaw: she has confused being indispensable with being valued. She solves problems before asking whether the people involved deserve her labor.
 
-真实需求：他正在处理一场与父亲旧案有关的集团声誉危机。若处理失败，他会失去董事会控制权，也会让无辜员工承担代价。
+Arc:
 
-与女主的互补：Adrian掌握资源、结构和执行力；Elena掌握公众信任、客户心理和危机真相。双方都无法单独完成核心目标。
+1. Refuses one last unpaid rescue.
+2. Completes a legally clean independent engagement.
+3. Rebuilds a public professional identity.
+4. Learns to charge, delegate and accept visible credit.
+5. Forms a boutique crisis firm.
+6. Survives litigation and industry blacklisting.
+7. Proves the pattern of systematic credit theft.
+8. Builds a firm that remains under her control.
+9. Chooses love without turning her company or future over to a partner.
 
-缺陷：把保护等同于控制，把感情风险当成合同风险管理。
+### Adrian Cross — male lead, name provisional
 
-成长路线：从雇佣Elena、测试她、保护她，到学会公开承认她的独立权、允许她拒绝自己，并在重大危机中把选择权交还给她。
+Role: head of a rival investment group with a luxury-hospitality portfolio.
 
-终局：与Elena建立公开、平等、无吞并条款的伴侣与商业合作关系；不持有她公司的控制权。
+Strengths: capital discipline, board politics, deal structure and decisive execution.
 
-### 3. Marcus Vale（前夫/主要对手）
+Flaw: he treats uncertainty as something to acquire, contain or contract around. His instinct to protect can become another form of control.
 
-起点：相信Elena离不开自己，也相信妻子的劳动天然属于婚姻和公司。
+Relationship function: he gives Elena access, not salvation. She gives him judgment he cannot buy from a spreadsheet. Both can walk away, and both repeatedly test whether the other respects that fact.
 
-真实能力：并非无能，擅长扩张、资本包装和权力组织；问题是把所有关系都视为资产。
+Arc: from hiring and testing her, to trusting her judgment publicly, to accepting that support does not entitle him to ownership or obedience.
 
-对抗升级：
+### Marcus Vale — ex-husband and primary antagonist
 
-1. 情感贬低与公开羞辱；
-2. 要求Elena继续救火；
-3. 抢占客户叙事；
-4. 行业封杀和竞业指控；
-5. 伪造“婚内共享成果”叙事；
-6. 利用媒体制造Elena靠Adrian上位的舆论；
-7. 试图以收购、和解和复婚重新控制她；
-8. 在最终危机中必须承认公司核心成功长期依赖她的无名劳动。
+Marcus is capable, socially polished and strategically dangerous. He is not a fool and does not collapse the moment Elena leaves. His fatal belief is that anything created within his company or marriage belongs to him.
 
-终局：失去对Elena的控制和部分董事会权力，但不写成彻底降智破产；他必须面对自己亲手制造的组织空心化。
+Escalation:
 
-### 4. Naomi Reed（女主核心伙伴）
+1. Minimizes Elena's role in public.
+2. Expects continued private labor after serving divorce papers.
+3. Reframes her departure as emotional instability.
+4. Pressures clients and industry contacts.
+5. Files trade-secret and non-disparagement claims.
+6. Uses media coverage to portray her as Adrian's new dependent.
+7. Offers money, title and reconciliation without real accountability.
+8. Faces proof that his organization's reputation was built on systematically hidden labor.
 
-身份：前集团法务合规经理，曾多次目睹Elena工作成果被改名。
+End state: he loses Elena permanently and loses part of his board power, but he is not reduced to a cartoon or instant bankruptcy.
 
-作用：不是万能证人，而是负责合法证据边界、合同与公司治理。她也有自己的职业风险和是否出庭的选择。
+### Naomi Reed — legal and compliance ally
 
-### 5. Celeste Vale（前夫母亲/家族权力代表）
+A former Vale House compliance manager who saw credit and authorship records altered. She is not a magical witness. Helping Elena threatens her license, career and financial security.
 
-她不只是恶婆婆，而是维护“家族资产优先”的制度型对手。她认为Elena的劳动属于婚姻共同体，并试图把离婚塑造成Elena忘恩负义。
+### Celeste Vale — family power center
 
-## 五、感情线强锁定
+Marcus's mother and a disciplined guardian of the family brand. She believes Elena's labor was part of the marital bargain and sees public authorship as a threat to the Vale name.
 
-- 不是闪婚；不是一见钟情；不是命定关系。
-- 前30章以专业合作、互相试探和边界冲突为主。
-- Adrian不能用财富直接解决Elena的核心问题。
-- Elena不能因Adrian施压而放弃独立公司控制权。
-- 第一次明确情感选择发生在双方已经至少一次拒绝利用对方之后。
-- 中期冲突来自真实利益和信任边界，不使用偷听半句话、失忆、假怀孕等误会。
-- 终局爱情必须建立在独立事业已经成立之后。
+## 6. Romance Lock
 
-## 六、全书事业升级路线
+- No instant marriage, insta-love or destiny bond.
+- Attraction is visible early through competence, friction, humor and attention.
+- Chapters 4–10 place Elena and Adrian in a seventy-two-hour crisis war room, creating natural proximity without forced cohabitation.
+- Adrian cannot solve Elena's legal or professional problem with money.
+- Elena cannot surrender control of her future firm in exchange for protection.
+- Their first meaningful emotional choice occurs only after each has refused to exploit the other at least once.
+- Conflicts arise from real differences in strategy, trust and control—not overheard fragments, amnesia, fake pregnancy or easily cleared misunderstandings.
+- Banter must emerge from character and pressure, not imported one-liners or meme dumping.
 
-1. **隐形劳动阶段**：Elena无正式头衔，专业能力被婚姻遮蔽。
-2. **个人验证阶段**：完成三个不同类型的独立危机项目，证明能力不是前夫平台赋予。
-3. **事务所成立阶段**：建立小团队、客户规则、收费和署名制度。
-4. **行业封杀阶段**：面对前夫集团的诉讼、舆论和客户施压。
-5. **规模化阶段**：从个人顾问升级为能同时处理多地区项目的公司。
-6. **标准建立阶段**：通过公开案件和行业听证推动顾问署名、利益披露和危机责任标准。
-7. **终局阶段**：公司保持女主控股并独立于Cross集团，成为长期事业而非爱情附属物。
+## 7. Career Progression
 
-## 七、卷级路线
+1. Hidden strategist inside Vale House.
+2. Independent seventy-two-hour consultant.
+3. Named adviser on three distinct crisis engagements.
+4. Founder of a boutique crisis firm.
+5. Target of litigation and industry pressure.
+6. Leader of a multi-client, multi-city team.
+7. Public expert on attribution, disclosure and crisis accountability.
+8. Controlling partner of an independent firm.
 
-### 第一卷：The Wife He Fired（CH001—CH30）
+## 8. Five-Volume Route
 
-目标：完成离婚断裂、第一单独立危机、男女主合作建立、前夫第一次意识到女主不可替代。
+### Volume I — Fired from Her Own Life (CH001–CH30)
 
-卷末结果：Elena以自己名字获得第一份正式长期客户合同，并拒绝Marcus提出的私下回归条件。
+Elena is publicly erased, refuses the final unpaid rescue, completes her first independent engagement and earns a long-term contract in her own name. The volume ends with Vale House filing a trade-secret claim.
 
-### 第二卷：Her Name on the Work（CH031—CH65）
+### Volume II — Put Her Name on It (CH031–CH65)
 
-目标：处理署名侵占和婚内成果归属；女主建立事务所雏形。
+Elena separates transferable skill from company property, begins building a firm and uncovers a pattern of altered authorship records. She wins only a partial legal victory, but a major client publicly credits her work.
 
-主要冲突：前夫发起竞业与商业秘密指控；女主必须区分自己的能力、合法证据和公司资产。
+### Volume III — The Firm They Tried to Bury (CH066–CH105)
 
-卷末结果：法院/仲裁只给出部分胜利，但关键客户公开承认Elena是核心方案作者。
+Her firm faces blacklisting, staff pressure, media attacks and a proposed acquisition by Adrian's group. Elena refuses to become another man's asset and wins independence through a high-risk public crisis.
 
-### 第三卷：The Firm They Tried to Kill（CH066—CH105）
+### Volume IV — The Empire She Held Together (CH106–CH150)
 
-目标：事务所正式成立并承受行业封杀。
+Vale House's structural dependence on invisible labor becomes undeniable. Marcus tries settlement, public reconciliation, acquisition and reputational warfare. Internal documents cost him part of his board control.
 
-主要冲突：客户流失、团队背叛诱惑、媒体攻击、Adrian集团利益与女主独立性的第一次重大冲突。
+### Volume V — Her Name Is Not for Sale (CH151–CH190/220)
 
-卷末结果：Elena拒绝被Cross集团收购，以一个高风险公共危机项目赢得独立行业地位。
+A historical transaction links Adrian's father to Vale House. Elena must decide whether to release information that damages both men. She publishes the truth, protects her firm's independence and chooses a relationship with Adrian only after he relinquishes every route to control her business.
 
-### 第四卷：The Empire Without Her（CH106—CH150）
+## 9. Volume I Chapter Lock
 
-目标：前夫集团组织空心化全面暴露；女主从个人胜负转向行业影响力。
+### Stage 1 — The Gala and the No (CH001–CH5)
 
-主要冲突：Marcus试图用和解、复婚、收购和舆论四条线重新控制她；Celeste推动家族级反击。
+- CH001: At the Vale House anniversary gala, Marcus introduces his rumored lover as Chief Brand Officer and publicly calls Elena “my wife, not an executive.” Backstage, Elena is served divorce papers. Before she leaves, a viral skincare-safety scandal hits the company.
+- CH002: Marcus orders Elena into the private war room. She asks for written authority, credit and payment. He laughs. She walks out.
+- CH003: Vale House uses an outdated version of Elena's crisis playbook. The response backfires, and the internet turns the company's apology into a punch line. Elena begins separating her lawful personal records from company property.
+- CH004: Adrian offers Elena a seventy-two-hour consulting contract for a crisis at one of his hotels. She rewrites the scope, doubles the kill fee and removes the exclusivity clause before signing.
+- CH005: Elena checks into a short-stay apartment rather than a fantasy penthouse provided by Adrian. Marcus realizes she has left the marital home and cannot be summoned back.
 
-卷末结果：集团内部文件证明Elena长期承担未署名核心工作，Marcus失去部分董事会控制权。
+### Stage 2 — Seventy-Two Hours (CH006–CH10)
 
-### 第五卷：No One Owns Her Name（CH151—CH190/220）
+- CH006: Elena enters Adrian's war room and meets a team convinced she is a scandal, not a strategist.
+- CH007: She discovers the hotel crisis is not primarily about the leaked video; it is about executives hiding a guest-safety complaint.
+- CH008: Adrian wants containment. Elena insists on a limited admission and restitution plan. Their first real clash reveals attraction as well as distrust.
+- CH009: The board releases a watered-down statement behind Elena's back. It becomes a second viral disaster.
+- CH010: Adrian publicly backs Elena's plan and accepts the financial hit. The crisis stabilizes, but Elena finds evidence that a Vale-connected media fixer amplified the scandal.
 
-目标：终局行业危机、公司治理和爱情选择。
+### Stage 3 — Clean Hands, Public Credit (CH011–CH15)
 
-主要冲突：Adrian父亲旧案与Vale集团历史交易发生交叉，女主必须决定是否公开会同时伤害两个阵营的真相。
+- CH011: Marcus accuses Elena of using marital access to aid a competitor.
+- CH012: Elena voluntarily discards every piece of information she cannot lawfully use and rebuilds her strategy from public facts, interviews and original analysis.
+- CH013: Naomi reveals that authorship records were altered, but refuses to become a witness yet.
+- CH014: Elena leads a client hearing under her own name and survives hostile questioning without Adrian taking over.
+- CH015: The client renews only if Elena remains lead adviser. She receives her first substantial payment under her own contract.
 
-终局结果：真相公开、行业规则改变、女主公司独立扩张；Marcus承担后果；Adrian放弃控制性保护；Elena在保持公司和姓名独立的前提下选择与Adrian共同生活。
+### Stage 4 — The Beginning of a Firm (CH016–CH20)
 
-## 八、第一卷逐章强锁定草案（CH001—CH30）
+- CH016: Elena declines an executive job at Cross Group and proposes an independent retainer instead.
+- CH017: Adrian calls the timing reckless; Elena tells him that hiring her did not buy the right to manage her life.
+- CH018: A second client appears, then proves to be a Vale-engineered trap involving undisclosed conflicts.
+- CH019: Elena withdraws publicly and explains the conflict before Marcus can weaponize it.
+- CH020: Adrian admits her exit protected both their reputations. Their attraction becomes explicit, but neither crosses the line.
 
-### 第一阶段：公开抛弃与第一次拒绝（CH001—CH5）
+### Stage 5 — The Price of Erasure (CH021–CH25)
 
-- CH001：集团周年晚宴上，Marcus宣布离婚，并把Elena描述成从未参与公司事务的妻子；宴会尚未结束，最大客户的产品安全危机爆发。
-- CH002：Marcus私下命令Elena像过去一样解决危机；她第一次要求正式授权、署名和费用，被嘲笑后拒绝。
-- CH003：公司高管使用Elena旧方案却因缺少关键判断导致危机恶化；Elena开始保全属于自己的工作记录。
-- CH004：Adrian在现场观察到真正理解客户的人是Elena，提出一份一次性危机咨询合同。
-- CH005：Elena签下限时、非独家、保留署名的合同，离开婚宅；Marcus第一次发现她没有回来。
+- CH021: Vale's separation agreement includes a sweeping confidentiality and work-product waiver.
+- CH022: Elena realizes the payment is designed to purchase the disappearance of her entire career history.
+- CH023: Marcus exploits a real financial pressure tied to Elena's family, but the exact pressure must fit U.S. legal and social reality and cannot function as melodramatic blackmail.
+- CH024: Elena solves the short-term problem through client retainers, a commercial credit line and negotiated payment terms—not Adrian's gift.
+- CH025: Naomi provides one legally usable record of an authorship change, enough to open the fight but not end it.
 
-### 第二阶段：第一单独立项目（CH006—CH10）
+### Stage 6 — Her Name on the Contract (CH026–CH30)
 
-- CH006：Elena进入Cross集团项目组，遭遇“靠离婚投奔敌人”的质疑。
-- CH007：她识别出危机并非单纯产品事故，而是高层隐瞒导致的信任崩塌。
-- CH008：Adrian要求快速压制消息，Elena拒绝并提出公开承认部分责任的高风险方案。
-- CH009：董事会试图跳过她执行阉割版方案，造成第二次舆论反弹。
-- CH010：Adrian第一次公开把决策权交给Elena；她完成第一轮止损，但发现泄密源与Vale集团有关。
+- CH026: A major Vale client reconsiders its relationship and privately asks Elena to return for ninety days.
+- CH027: Marcus offers money, title and reconciliation while refusing public correction.
+- CH028: Elena counters with named credit, corrected client records and a fully independent contract. Marcus refuses.
+- CH029: In a joint client meeting, Adrian must choose between Elena's risky truth-first plan and a safer capital alliance.
+- CH030: The client signs with Elena's new firm. That evening, Vale House serves her with a trade-secret complaint.
 
-### 第三阶段：前夫反扑与职业身份建立（CH011—CH15）
+## 10. First-Ten-Chapter Contract Promise
 
-- CH011：Marcus指控Elena利用婚内机密帮助竞争对手。
-- CH012：Elena必须删除无法合法使用的旧资料，只凭自己的方法重新搭建方案。
-- CH013：Naomi暗示存在能证明长期署名侵占的合规记录，但她尚不愿公开作证。
-- CH014：Elena用全新方案完成客户听证，获得客户直接感谢。
-- CH015：客户提出只与Elena本人续约；她取得第一笔真正属于自己的专业收入。
+By Chapter 10, the book must deliver:
 
-### 第四阶段：事务所种子与关系升温（CH016—CH20）
+1. betrayal and divorce papers in Chapter 1;
+2. Elena's first consequential refusal in Chapter 2;
+3. a credible professional failure at Vale House in Chapter 3;
+4. Adrian's entry through a negotiated contract in Chapter 4;
+5. Elena physically leaving the marriage in Chapter 5;
+6. sustained forced proximity through a seventy-two-hour crisis;
+7. a real methods conflict, not flirtation disguised as conflict;
+8. Elena's first visible win by Chapter 10;
+9. evidence of Marcus's counterattack;
+10. at least one emotional or relational shift at every chapter ending.
 
-- CH016：Elena拒绝成为Cross集团正式高管，提出独立顾问身份。
-- CH017：Adrian认为她在危机未结束前离开是不负责任；双方第一次因控制权正面冲突。
-- CH018：Elena独立拿到第二个小客户，却发现对方是Marcus故意放出的陷阱项目。
-- CH019：她选择退出陷阱并公开利益冲突，没有为了证明自己硬接项目。
-- CH020：Adrian承认她的判断救了双方声誉，提出平等合作协议；两人第一次产生明确但未越界的情感张力。
+## 11. Originality and Native-English Gates
 
-### 第五阶段：旧婚姻证据与新事业选择（CH021—CH25）
+Forbidden:
 
-- CH021：离婚谈判中，Vale家族要求Elena签署全面保密与成果放弃条款。
-- CH022：她发现条款会抹去六年职业经历，拒绝高额一次性补偿。
-- CH023：Marcus以她母亲的医疗债务/家庭现实压力为筹码，逼她接受和解。
-- CH024：Elena通过合法融资和预付客户费解决短期压力，不接受Adrian直接赠款。
-- CH025：Naomi交出第一份可合法使用的署名变更记录，但证据不足以一次击败Vale集团。
+- billionaire-heiress reveal;
+- instant remarriage to a more powerful man;
+- secret triplets;
+- revenge victories funded entirely by the male lead;
+- Chinese corporate, family or legal behavior transplanted under English names;
+- literal translation of Chinese idioms or emotional beats;
+- repetitive “cold eyes / thin lips / domineering aura” description;
+- meme-heavy narration;
+- copied titles, opening sequences, dialogue rhythms or retaliation scenes from reference works.
 
-### 第六阶段：第一卷高潮与卷末兑现（CH026—CH30）
+Every crisis case must be independently designed. Every victory must come from visible professional action, lawful evidence and an accepted cost.
 
-- CH026：Vale集团最大客户宣布重新评估合作，Marcus要求Elena私下回归三个月。
-- CH027：他提出恢复婚姻、给予虚职和高额报酬，但仍拒绝公开承认过去。
-- CH028：Elena将条件改为公开署名、更正客户记录和独立合同，Marcus拒绝。
-- CH029：她在客户危机会议上以独立顾问身份提出新方案，Adrian必须选择支持她还是维护更安全的资本关系。
-- CH030：客户正式与Elena签署长期合同；她成立事务所筹备账户并拒绝Marcus的回归邀请。卷末钩子：Vale集团向她发出商业秘密诉讼通知。
+## 12. Confirmation Status
 
-## 九、前10章签约测试承诺
-
-前10章必须完成以下事项：
-
-1. 第一章出现公开离婚和即时商业危机；
-2. 第二章女主第一次拒绝无偿救火；
-3. 第四章新男主以专业合作进入，而非直接恋爱或救济；
-4. 第五章女主真正离开婚宅并签署第一份有署名的合同；
-5. 第八章男女主发生第一次真实方法冲突；
-6. 第十章女主取得阶段性胜利，同时发现前夫反扑线索；
-7. 每章800—1200英文词只是初始建议，最终以场景完整和GoodNovel后台最新要求为准；
-8. 每章结尾必须产生新选择、新风险或关系变化，不用重复羞辱维持钩子。
-
-## 十、原创隔离硬门禁
-
-- 不使用“离婚当天发现自己是首富继承人”。
-- 不使用“新男主立即闪婚保护女主”。
-- 不使用隐藏三胞胎、替嫁、失忆、假死作为主引擎。
-- 不复制海外样本的标题句式、公开离婚场景顺序、角色职业组合和具体反击桥段。
-- 所有危机管理案件必须独立设计，不能改写真实企业事故的可识别细节。
-- 女主每次胜利必须来自可见行动、专业判断、合法证据和承担代价。
-
-## 十一、待人工确认事项
-
-请确认或修改：
-
-1. 是否接受全书180—220章、18万—22万英文词；
-2. 是否接受女主是危机管理顾问，而非设计师、医生或律师；
-3. 是否接受新男主为商业对手兼合作方，走慢热平等路线；
-4. 是否接受前夫最终失去部分权力但不降智破产；
-5. 是否接受第一卷30章后以商业秘密诉讼进入第二卷。
-
-本文件确认后，才可生成正式MASTER_PLAN_LOCK、最终英文书名、简介、标签和封面方向；确认前禁止写正文。
+The user confirmed Direction A and the overall master-plan route on 2026-07-24. This revision preserves the approved core direction while correcting native-English plausibility, U.S. workplace behavior, opening mechanics, character dynamics and dialogue expectations. It is ready to be converted into the formal master-plan lock.
