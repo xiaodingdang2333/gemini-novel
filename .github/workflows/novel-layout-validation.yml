@@ -3,17 +3,21 @@ name: Novel Project Layout Validation
 on:
   pull_request:
     paths:
-      - 'novels/**'
+      - 'VERSION.json'
       - 'CURRENT.json'
-      - 'workflow/v2.2-LTS/NOVEL_PROJECT_LAYOUT_STANDARD.*'
+      - 'novels/**'
+      - 'workflow/current/PROJECT_LAYOUT_STANDARD.json'
+      - 'workflow/PROJECT_REGISTRY.json'
       - 'scripts/validate_novel_project_layout.py'
       - '.github/workflows/novel-layout-validation.yml'
   push:
     branches: [main]
     paths:
-      - 'novels/**'
+      - 'VERSION.json'
       - 'CURRENT.json'
-      - 'workflow/v2.2-LTS/NOVEL_PROJECT_LAYOUT_STANDARD.*'
+      - 'novels/**'
+      - 'workflow/current/PROJECT_LAYOUT_STANDARD.json'
+      - 'workflow/PROJECT_REGISTRY.json'
       - 'scripts/validate_novel_project_layout.py'
       - '.github/workflows/novel-layout-validation.yml'
 
@@ -30,7 +34,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Resolve new, touched or active project scope
+      - name: Resolve touched or active project scope
         shell: bash
         run: |
           python - <<'PY' > /tmp/projects.txt
@@ -61,9 +65,11 @@ jobs:
                       projects.append(ref)
 
           control_changed = any(
-              item == 'CURRENT.json'
-              or item.startswith('workflow/v2.2-LTS/NOVEL_PROJECT_LAYOUT_STANDARD.')
-              or item in {'scripts/validate_novel_project_layout.py', '.github/workflows/novel-layout-validation.yml'}
+              item in {
+                  'VERSION.json', 'CURRENT.json', 'workflow/current/PROJECT_LAYOUT_STANDARD.json',
+                  'workflow/PROJECT_REGISTRY.json', 'scripts/validate_novel_project_layout.py',
+                  '.github/workflows/novel-layout-validation.yml'
+              }
               for item in changed
           )
           if control_changed or not projects:

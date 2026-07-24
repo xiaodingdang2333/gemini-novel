@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "server-integration/schemas/project-upload-fields.schema.json",
-  "title": "Novel Project Fanqie Upload Fields",
+  "title": "Novel Project Draft Upload Fields",
   "type": "object",
   "additionalProperties": true,
   "required": [
-    "book_id",
-    "book_title",
+    "project_id",
+    "title",
     "workflow_version",
     "fanqie_account",
     "expected_author_name",
@@ -16,9 +16,9 @@
     "upload_status"
   ],
   "properties": {
-    "book_id": { "type": "string", "minLength": 1 },
-    "book_title": { "type": "string", "minLength": 1 },
-    "workflow_version": { "type": "string", "minLength": 1 },
+    "project_id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "workflow_version": { "const": "3.0.1" },
     "fanqie_account": { "enum": ["account-a", "account-b", "account-c"] },
     "expected_author_name": { "enum": ["西大水怪", "桃枝醒醒", "泡芙软呼呼"] },
     "fanqie_book_id": { "type": "string", "minLength": 6 },
@@ -44,16 +44,42 @@
         "to_chapter": { "type": "integer", "minimum": 1 }
       }
     },
+    "upload_authorization_ref": { "type": "string", "minLength": 1 },
+    "formal_exact_blob_set_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "idempotent_target_key": { "type": "string", "minLength": 1 },
     "ready_evidence": {
       "type": "object",
       "additionalProperties": true,
+      "required": ["qa_passed", "current_blob_validated"],
       "properties": {
-        "qa_passed": { "type": "boolean" },
-        "current_blob_validated": { "type": "boolean" },
+        "qa_passed": { "const": true },
+        "current_blob_validated": { "const": true },
         "human_review_required": { "type": "boolean" },
         "human_review_status": { "enum": ["not_required", "pending", "approved", "rejected"] }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "auto_upload_to_drafts": { "const": true } },
+        "required": ["auto_upload_to_drafts"]
+      },
+      "then": {
+        "required": [
+          "upload_range",
+          "upload_authorization_ref",
+          "formal_exact_blob_set_sha256",
+          "idempotent_target_key"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": { "upload_status": { "const": "ready_for_draft_upload" } },
+        "required": ["upload_status"]
+      },
+      "then": { "required": ["ready_evidence"] }
+    }
+  ]
 }
-

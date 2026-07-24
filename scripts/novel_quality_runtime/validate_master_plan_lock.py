@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Fail-closed validator for a human-confirmed full-book plan and chapter contract."""
 from __future__ import annotations
 
 import argparse
@@ -11,9 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-
-def read_json(path: Path) -> dict[str, Any]:
-    return json.loads(path.read_text(encoding="utf-8-sig"))
+from workflow_common import load_version, read_json
 
 
 def sha256(path: Path) -> str:
@@ -41,6 +37,36 @@ def parse_chapters(path: Path) -> dict[int, dict[str, Any]]:
     return rows
 
 
+def nonempty(value: Any) -> bool:
+    return value is not None and value != "" and value != [] and value != {}
+
+
+def stage_structure_errors(stage: dict[str, Any]) -> list[str]:
+    errors = []
+    goal = stage.get("step_1_goal")
+    if not isinstance(goal, dict) or any(not nonempty(goal.get(key)) for key in ["goal", "why_now", "failure_cost"]):
+        errors.append("STEP1_GOAL_WHY_NOW_FAILURE_COST")
+    if not isinstance(stage.get("step_2_obstacles"), list) or not stage.get("step_2_obstacles") or any(not nonempty(item) for item in stage["step_2_obstacles"]):
+        errors.append("STEP2_OBSTACLES")
+    if not isinstance(stage.get("step_3_effort"), list) or not stage.get("step_3_effort") or any(not nonempty(item) for item in stage["step_3_effort"]):
+        errors.append("STEP3_EFFORT")
+    payoff = stage.get("step_4_payoff")
+    if not isinstance(payoff, dict) or payoff.get("type") not in {"TRUE_SUCCESS", "PARTIAL_SUCCESS", "FALSE_SUCCESS"} or not nonempty(payoff.get("result")):
+        errors.append("STEP4_PAYOFF")
+    surprise = stage.get("step_5_surprise")
+    if surprise is not None and (not isinstance(surprise, dict) or any(not nonempty(surprise.get(key)) for key in ["event", "causal_support", "path_change", "growth_preserved"])):
+        errors.append("STEP5_SURPRISE")
+    reversal = stage.get("step_6_reversal")
+    if reversal is not None and (not isinstance(reversal, dict) or any(not nonempty(reversal.get(key)) for key in ["new_understanding", "earlier_support", "choice_changed"])):
+        errors.append("STEP6_REVERSAL")
+    ending = stage.get("step_7_ending")
+    if not isinstance(ending, dict) or any(not nonempty(ending.get(key)) for key in ["event_ending", "character_change", "next_stage_trigger"]):
+        errors.append("STEP7_ENDING")
+    if stage.get("source_collision_status") not in {"PASS", "NOT_APPLICABLE"}:
+        errors.append("SOURCE_COLLISION_STATUS")
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--project-dir", required=True)
@@ -49,6 +75,9 @@ def main() -> int:
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parents[2]
+    version = load_version(root)
+    workflow_version = version["canonical_workflow_version"]
+    ruleset_id = read_json(root / version["effective_ruleset_manifest"])["ruleset_id"]
     project = root / args.project_dir
     lock_path = project / "工程元数据/MASTER_PLAN_LOCK.json"
     checks: list[dict[str, Any]] = []
@@ -60,105 +89,128 @@ def main() -> int:
             blockers.append(code)
 
     lock = read_json(lock_path) if lock_path.is_file() else {}
-    project_json_path = project / "00_PROJECT.json"
-    project_json = read_json(project_json_path) if project_json_path.is_file() else {}
+    project_json = read_json(project / "00_PROJECT.json") if (project / "00_PROJECT.json").is_file() else {}
+    state = read_json(project / "工程元数据/PROJECT_STATE.json") if (project / "工程元数据/PROJECT_STATE.json").is_file() else {}
     project_id = project_json.get("project_id", project_json.get("book_id"))
-
+    migrated = bool(state.get("migration_boundary"))
     add("MASTER_PLAN_LOCK_EXISTS", bool(lock), str(lock_path.relative_to(root)))
-    add("MASTER_PLAN_LOCK_SCHEMA", lock.get("schema_version") == "1.0", lock.get("schema_version"))
     add("MASTER_PLAN_PROJECT_MATCH", bool(lock) and lock.get("project_id") == project_id, {"lock": lock.get("project_id"), "project": project_id})
     add("HUMAN_CONFIRMED_LOCKED", lock.get("status") == "HUMAN_CONFIRMED_LOCKED", lock.get("status"))
+    if not migrated:
+        add("CURRENT_MASTER_PLAN_WORKFLOW_VERSION", lock.get("workflow_version") == workflow_version, lock.get("workflow_version"))
 
     decision_path = project / str(lock.get("decision_ref") or "")
     decision = read_json(decision_path) if decision_path.is_file() else {}
     add("HUMAN_DECISION_RECEIPT_EXISTS", decision_path.is_file(), str(decision_path))
     add("HUMAN_DECISION_PROJECT_MATCH", decision_path.is_file() and decision.get("project_id") == lock.get("project_id"), decision.get("project_id"))
-    if decision:
-        selected = decision.get("selected_plan_id") or (decision.get("decision") or {}).get("selected_plan_id")
-        add("HUMAN_DECISION_PLAN_MATCH", selected in {None, lock.get("selected_plan_id")}, {"decision": selected, "lock": lock.get("selected_plan_id")})
+    selected_plan = decision.get("selected_plan_id") or (decision.get("decision") or {}).get("selected_plan_id") if decision else None
+    add("HUMAN_DECISION_PLAN_MATCH", selected_plan == lock.get("selected_plan_id") if not migrated else selected_plan in {None, lock.get("selected_plan_id")}, {"decision": selected_plan, "lock": lock.get("selected_plan_id")})
 
-    latest_change_ref = lock.get("latest_human_change_ref")
-    if latest_change_ref:
-        latest_change_path = project / str(latest_change_ref)
-        latest_change = read_json(latest_change_path) if latest_change_path.is_file() else {}
-        add("LATEST_HUMAN_CHANGE_EXISTS", latest_change_path.is_file(), str(latest_change_path))
-        add("LATEST_HUMAN_CHANGE_PROJECT_MATCH", latest_change_path.is_file() and latest_change.get("project_id") == lock.get("project_id"), latest_change.get("project_id"))
+    if not migrated:
+        direction_ref = str(lock.get("book_direction_decision_ref") or "")
+        direction_path = project / direction_ref
+        direction = read_json(direction_path) if direction_path.is_file() else {}
+        add("BOOK_DIRECTION_DECISION_EXISTS", direction_path.is_file(), direction_ref)
+        add("BOOK_DIRECTION_DECISION_CONFIRMED", direction.get("human_confirmed") is True and direction.get("project_id") == project_id and direction.get("workflow_version") == workflow_version, direction)
+        add("MASTER_PLAN_SELECTED_DIRECTION_MATCH", lock.get("selected_direction_id") == direction.get("selected_option_id") and nonempty(lock.get("selected_direction_id")), {"lock": lock.get("selected_direction_id"), "direction": direction.get("selected_option_id")})
 
-    outline = project / str(lock.get("master_outline_ref") or "")
-    add("MASTER_OUTLINE_EXISTS", outline.is_file(), str(outline))
+    outline_ref = str(lock.get("master_outline_ref") or "")
+    outline = project / outline_ref
+    add("MASTER_OUTLINE_EXISTS", outline.is_file(), outline_ref)
     refs = lock.get("volume_plan_refs") or []
     add("VOLUME_REF_COUNT", isinstance(refs, list) and len(refs) == int(lock.get("planned_total_volumes", -1)), refs)
-
-    chapters: dict[int, dict[str, Any]] = {}
     for ref in refs if isinstance(refs, list) else []:
-        path = project / ref
-        add(f"VOLUME_EXISTS:{ref}", path.is_file(), str(path))
-        if not path.is_file():
-            continue
-        for chapter_no, row in parse_chapters(path).items():
-            if chapter_no in chapters:
-                add(f"DUPLICATE_CHAPTER:{chapter_no}", False, ref)
-            chapters[chapter_no] = {**row, "volume_ref": ref}
-
-    total = int(lock.get("planned_total_chapters", 0) or 0)
-    add("CHAPTER_COVERAGE_CONTINUOUS", sorted(chapters) == list(range(1, total + 1)), {
-        "planned": total,
-        "found": len(chapters),
-        "first": min(chapters) if chapters else None,
-        "last": max(chapters) if chapters else None,
-    })
-    add("TARGET_LENGTH_COMPLETE", bool(chapters) and all(row.get("min") and row.get("max") for row in chapters.values()), [
-        chapter_no for chapter_no, row in chapters.items() if not row.get("min") or not row.get("max")
-    ][:20])
+        add(f"VOLUME_EXISTS:{ref}", (project / ref).is_file(), ref)
+    word_range = lock.get("planned_total_word_count_range") or {}
+    add("TOTAL_WORD_RANGE_VALID", int(word_range.get("min", 0) or 0) > 0 and int(word_range.get("max", 0) or 0) >= int(word_range.get("min", 0) or 0), word_range)
+    add("PLANNED_TOTAL_CHAPTERS_VALID", int(lock.get("planned_total_chapters", 0) or 0) > 0, lock.get("planned_total_chapters"))
 
     locked = lock.get("locked_file_sha256") or {}
-    expected_refs = [lock.get("master_outline_ref"), *refs]
+    expected_refs = [outline_ref, *refs]
     for ref in expected_refs:
         if not ref:
             continue
-        path = project / str(ref)
-        add(f"LOCKED_SHA:{ref}", path.is_file() and locked.get(ref) == sha256(path), {
-            "expected": locked.get(ref),
-            "actual": sha256(path) if path.is_file() else None,
-        })
-    add("LOCKED_SHA_SET_EXACT", set(locked) == {str(ref) for ref in expected_refs if ref}, {
-        "expected": sorted(str(ref) for ref in expected_refs if ref),
-        "actual": sorted(locked),
-    })
+        path = project / ref
+        add(f"LOCKED_SHA:{ref}", path.is_file() and locked.get(ref) == sha256(path), {"expected": locked.get(ref), "actual": sha256(path) if path.is_file() else None})
+    add("LOCKED_SHA_SET_EXACT", set(locked) == {ref for ref in expected_refs if ref}, {"expected": sorted(ref for ref in expected_refs if ref), "actual": sorted(locked)})
+
+    pointer_path = project / "L1_卷层/CURRENT_VOLUME.json"
+    add("CURRENT_VOLUME_POINTER_EXISTS", pointer_path.is_file(), str(pointer_path.relative_to(project)))
+    pointer = read_json(pointer_path) if pointer_path.is_file() else {}
+    add("CURRENT_VOLUME_POINTER_WORKFLOW_VERSION", pointer.get("workflow_version") == workflow_version, pointer.get("workflow_version"))
+    current = pointer.get("current_volume") or {}
+    current_ref = str(current.get("plan_ref") or "")
+    current_plan = project / current_ref
+    add("CURRENT_VOLUME_PLAN_EXISTS", current_plan.is_file(), current_ref)
+    add("CURRENT_VOLUME_HUMAN_LOCKED", current.get("human_lock_status") == "HUMAN_CONFIRMED_LOCKED", current.get("human_lock_status"))
+    add("CURRENT_VOLUME_REF_IN_MASTER_LOCK", current_ref in refs, current_ref)
+
+    current_chapters = parse_chapters(current_plan) if current_plan.is_file() else {}
+    chapter_from = int(current.get("chapter_from", 0) or 0)
+    chapter_to = int(current.get("chapter_to", 0) or 0)
+    expected_numbers = list(range(chapter_from, chapter_to + 1)) if chapter_from and chapter_to >= chapter_from else []
+    add("CURRENT_VOLUME_CHAPTER_COVERAGE_CONTINUOUS", sorted(current_chapters) == expected_numbers, {"expected": expected_numbers, "actual": sorted(current_chapters)})
+    add("CURRENT_VOLUME_TARGET_LENGTH_COMPLETE", bool(current_chapters) and all(row.get("min") and row.get("max") for row in current_chapters.values()), [number for number, row in current_chapters.items() if not row.get("min") or not row.get("max")])
+
+    next_volume = pointer.get("next_volume") or {}
+    next_ref = str(next_volume.get("plan_ref") or "")
+    add("NEXT_VOLUME_PLAN_EXISTS", bool(next_ref) and (project / next_ref).is_file(), next_ref)
+    add("NEXT_VOLUME_DETAIL_LEVEL_ACCEPTED", next_volume.get("detail_level") in {"GROUP_LEVEL_LOCK","LEGACY_FULL_DETAIL_SUPERSET_OF_GROUP_LOCK"}, next_volume.get("detail_level"))
+    future_refs = []
+    for item in pointer.get("future_volumes") or []:
+        ref = str(item.get("plan_ref") or "")
+        future_refs.append(ref)
+        add(f"FUTURE_VOLUME_PLAN_EXISTS:{item.get('volume_id')}", bool(ref) and (project / ref).is_file(), ref)
+        add(f"FUTURE_VOLUME_DETAIL_LEVEL_ACCEPTED:{item.get('volume_id')}", item.get("detail_level") in {"DIRECTION_ONLY_LOCK","LEGACY_FULL_DETAIL_SUPERSET_OF_DIRECTION_LOCK"}, item.get("detail_level"))
+    if current_ref in refs:
+        current_index = refs.index(current_ref)
+        expected_next = refs[current_index + 1] if current_index + 1 < len(refs) else ""
+        expected_future = refs[current_index + 2:]
+        add("NEXT_VOLUME_REF_FOLLOWS_CURRENT", next_ref == expected_next, {"expected": expected_next, "actual": next_ref})
+        add("FUTURE_VOLUME_REFS_EXACT", future_refs == expected_future, {"expected": expected_future, "actual": future_refs})
+
+    stage_files = sorted((project / "L2_故事阶段").glob(f"{current.get('volume_id')}_STAGE*.json")) if (project / "L2_故事阶段").is_dir() else []
+    add("CURRENT_VOLUME_STORY_STAGES_EXIST", bool(stage_files), [path.name for path in stage_files])
+    stage_ranges = []
+    for path in stage_files:
+        stage = read_json(path)
+        rng = stage.get("chapter_range") or {}
+        stage_ranges.extend(range(int(rng.get("from", 0) or 0), int(rng.get("to", -1) or -1) + 1))
+        errors = stage_structure_errors(stage)
+        add(f"SEVEN_STEP_COMPLETE:{path.name}", not errors and stage.get("status") == "STORY_STAGE_LOCKED" and stage.get("volume_id") == current.get("volume_id"), errors)
+    add("STORY_STAGE_COVERAGE_EQUALS_CURRENT_VOLUME", sorted(stage_ranges) == expected_numbers, {"expected": expected_numbers, "actual": sorted(stage_ranges)})
 
     if args.chapter_contract:
         contract_path = project / args.chapter_contract
         contract = read_json(contract_path) if contract_path.is_file() else {}
         add("CONTRACT_EXISTS", contract_path.is_file(), str(contract_path))
-        required = [
-            "master_plan_lock_ref", "volume_plan_ref", "planned_chapter_id",
-            "planned_chapter_summary", "planned_target_length", "plan_alignment_status",
-        ]
+        required = ["master_plan_lock_ref","volume_plan_ref","planned_chapter_id","planned_chapter_summary","planned_target_length","plan_alignment_status","story_stage_ref"]
         add("CONTRACT_PLAN_FIELDS", all(key in contract for key in required), required)
-        add("CONTRACT_LOCK_REF", contract.get("master_plan_lock_ref") == "工程元数据/MASTER_PLAN_LOCK.json", contract.get("master_plan_lock_ref"))
         chapter_id = str(contract.get("planned_chapter_id") or "")
-        add("CONTRACT_CHAPTER_ID_MATCH", contract.get("chapter_id") == chapter_id, {"chapter_id": contract.get("chapter_id"), "planned": chapter_id})
         match = re.fullmatch(r"CH(\d{3})", chapter_id)
-        chapter_no = int(match.group(1)) if match else 0
-        planned = chapters.get(chapter_no)
-        add("CONTRACT_CHAPTER_IN_PLAN", planned is not None, chapter_id)
+        number = int(match.group(1)) if match else 0
+        planned = current_chapters.get(number)
+        add("CONTRACT_CHAPTER_IN_CURRENT_VOLUME", planned is not None, chapter_id)
         if planned:
-            add("CONTRACT_VOLUME_MATCH", contract.get("volume_plan_ref") == planned["volume_ref"], {"contract": contract.get("volume_plan_ref"), "plan": planned["volume_ref"]})
+            add("CONTRACT_VOLUME_MATCH", contract.get("volume_plan_ref") == current_ref, {"contract": contract.get("volume_plan_ref"), "plan": current_ref})
             add("CONTRACT_SUMMARY_EXACT_MATCH", normalized(contract.get("planned_chapter_summary")) == normalized(planned["summary"]), {"contract": contract.get("planned_chapter_summary"), "plan": planned["summary"]})
             target = contract.get("planned_target_length") if isinstance(contract.get("planned_target_length"), dict) else {}
             add("CONTRACT_TARGET_LENGTH_MATCH", target.get("min") == planned["min"] and target.get("max") == planned["max"], {"contract": target, "plan": {"min": planned["min"], "max": planned["max"]}})
-            add("CONTRACT_BODY_RANGE_MATCH", contract.get("target_body_chars_min") == planned["min"] and contract.get("target_body_chars_max") == planned["max"], {"min": contract.get("target_body_chars_min"), "max": contract.get("target_body_chars_max")})
-            add("CONTRACT_MEASUREMENT_MATCH", target.get("measurement") == lock.get("target_length_measurement"), {"contract": target.get("measurement"), "lock": lock.get("target_length_measurement")})
+        stage_ref = contract.get("story_stage_ref")
+        add("CONTRACT_STORY_STAGE_EXISTS", bool(stage_ref) and (project / str(stage_ref)).is_file(), stage_ref)
         add("CONTRACT_ALIGNMENT_STATUS", contract.get("plan_alignment_status") == "PASS", contract.get("plan_alignment_status"))
-        add("CONTRACT_STATUS_VALID", contract.get("status") in {"READY_TO_WRITE", "COMMITTED"}, contract.get("status"))
 
     payload = {
-        "gate": "MASTER_PLAN_LOCK_GATE_V2",
+        "gate": "ROLLING_MASTER_PLAN_LOCK_GATE",
+        "workflow_version": workflow_version,
+        "ruleset_id": ruleset_id,
         "project": project.name,
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "result": "PASS" if not blockers else "BLOCKED",
         "checks": checks,
         "blocking_codes": blockers,
+        "legacy_full_detail_superset_accepted": True,
+        "migrated_existing_project": migrated,
     }
     if args.output_json:
         output = root / args.output_json

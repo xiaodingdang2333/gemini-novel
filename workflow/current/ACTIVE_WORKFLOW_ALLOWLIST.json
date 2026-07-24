@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "3.0.1",
+  "policy": "ONLY_LONG_LIVED_INFRASTRUCTURE_MAY_REMAIN_IN_GITHUB_WORKFLOWS",
+  "allowed_workflow_files": [
+    "long-batch-execution-policy.yml",
+    "market-kb-clickable-navigation.yml",
+    "novel-layout-validation.yml",
+    "novel-workflow.yml",
+    "remote-branch-lifecycle.yml"
+  ],
+  "historical_task_policy": "Completed book-specific, chapter-range-specific, batch-specific, migration, export and hotfix workflows must be removed from .github/workflows; Git history is the archive.",
+  "new_infrastructure_rule": "A new long-lived workflow requires this allowlist and the exact effective ruleset closure to be updated in the same pull request."
+}

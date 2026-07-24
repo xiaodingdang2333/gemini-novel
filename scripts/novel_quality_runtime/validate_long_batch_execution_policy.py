@@ -5,12 +5,23 @@ import sys
 from pathlib import Path
 from typing import Any
 
-POLICY_REF = Path("workflow/v2.2-LTS/WEB_GITHUB_LONG_BATCH_POLICY.json")
+from workflow_common import active_project_record, load_version, read_json
+
+POLICY_REF = Path("workflow/current/LONG_BATCH_EXECUTION_POLICY.json")
 REQUIRED_FILES = (
-    Path("workflow/v2.2-LTS/WEB_GITHUB_LONG_BATCH_POLICY.md"),
     Path("scripts/maintenance/cleanup_remote_branches.py"),
     Path(".github/workflows/remote-branch-lifecycle.yml"),
+    Path(".github/workflows/long-batch-execution-policy.yml"),
 )
+PRODUCTION_PHASES = {
+    "P7_CHAPTER_PRODUCTION",
+    "CURRENT_VOLUME_READY",
+    "CHAPTER_PRODUCTION",
+    "READY_TO_WRITE",
+    "PUBLICATION_READY",
+    "P8_ROLLING_DETAIL",
+    "P9_UPLOAD_AND_FINISH",
+}
 
 
 class PolicyError(ValueError):
@@ -22,9 +33,11 @@ def require(condition: bool, code: str) -> None:
         raise PolicyError(code)
 
 
-def validate_config(data: dict[str, Any]) -> None:
+def validate_config(data: dict[str, Any], workflow_version: str = "3.0.1") -> None:
+    require(data.get("workflow_version") == workflow_version, "POLICY_WORKFLOW_VERSION_MISMATCH")
     require(data.get("status") == "CANONICAL_EXECUTION_POLICY", "POLICY_NOT_CANONICAL")
-    require(data.get("applies_to") == "ALL_EXISTING_AND_FUTURE_NOVEL_PROJECTS", "SCOPE_NOT_GLOBAL")
+    require(data.get("applies_to") == "ALL_CURRENT_AND_MIGRATED_NOVEL_PROJECTS", "SCOPE_NOT_CURRENT")
+    require(data.get("quality_ruleset_relationship") == "EXECUTION_TRANSPORT_ONLY_DOES_NOT_WEAKEN_CURRENT_QUALITY_GATES", "QUALITY_GATES_MAY_BE_WEAKENED")
 
     long_task = data.get("long_task", {})
     require(long_task.get("minimum_chapter_count") == 6, "LONG_TASK_THRESHOLD_MUST_BE_6")
@@ -36,6 +49,8 @@ def validate_config(data: dict[str, Any]) -> None:
         "full_ci_only_when_pull_request_ready",
         "auto_merge_after_required_ci_passes",
         "delete_task_branch_after_pull_request_closed",
+        "each_chapter_keeps_independent_task_authorization_evidence_and_transaction",
+        "batch_commit_does_not_merge_chapter_evidence",
     ):
         require(long_task.get(key) is True, f"LONG_TASK_FLAG_REQUIRED:{key}")
 
@@ -52,9 +67,18 @@ def validate_config(data: dict[str, Any]) -> None:
     context = data.get("context_window", {})
     require(context.get("recent_full_chapter_count") == 5, "RECENT_FULL_CHAPTER_COUNT_MUST_BE_5")
     require(context.get("hot_state_refresh_every_chapters") == 5, "HOT_STATE_REFRESH_MUST_BE_5")
-    require(context.get("window_audit_every_chapters") == 10, "WINDOW_AUDIT_MUST_BE_10")
-    require(context.get("full_book_audit_every_chapters") == 100, "FULL_BOOK_AUDIT_MUST_BE_100")
+    require(context.get("small_review_every_chapters") == 5, "SMALL_REVIEW_MUST_BE_5")
+    require(context.get("volume_deep_review_at_volume_end") is True, "VOLUME_DEEP_REVIEW_REQUIRED")
+    require(context.get("full_book_review_every_chapters") == 100, "FULL_BOOK_REVIEW_MUST_BE_100")
     require(context.get("reload_all_historical_prose_for_normal_continuation") is False, "FULL_HISTORY_RELOAD_MUST_BE_DISABLED")
+    required_context = set(context.get("required_current_context") or [])
+    expected_context = {
+        "VERSION_AND_CURRENT_RULESET", "PROJECT_STATE", "LOCKED_MASTER_PLAN",
+        "CURRENT_VOLUME_PLAN", "CURRENT_STORY_STAGE", "HOT_STATE",
+        "PREVIOUS_FORMAL_CHAPTER", "FACT_LEDGER", "OPEN_DEBTS",
+        "CHARACTER_KNOWLEDGE_BOUNDARIES", "FORESHADOWING_REGISTRY",
+    }
+    require(expected_context.issubset(required_context), "LONG_BATCH_CONTEXT_INCOMPLETE")
 
     lifecycle = data.get("branch_lifecycle", {})
     require(lifecycle.get("default_branch") == "main", "DEFAULT_BRANCH_MUST_BE_MAIN")
@@ -66,34 +90,58 @@ def validate_config(data: dict[str, Any]) -> None:
     require(publication.get("default_mode") == "MANUAL_USER_UPLOAD", "MANUAL_UPLOAD_MUST_BE_DEFAULT")
     require(publication.get("auto_upload_to_drafts") is False, "AUTO_UPLOAD_MUST_BE_FALSE")
     require(publication.get("publication_readiness_is_not_a_prose_quality_blocker") is True, "PUBLICATION_MUST_NOT_BLOCK_PROSE_READY")
+    require(publication.get("upload_source_must_be_formal_validated_exact_blob") is True, "UPLOAD_SOURCE_MUST_BE_VALIDATED_FORMAL")
 
     fallback = data.get("fallback", {})
     require(fallback.get("small_task_max_chapters") == 5, "SMALL_TASK_MAX_MUST_BE_5")
     require(fallback.get("server_codex_must_not_be_started_without_explicit_user_authorization") is True, "SERVER_CODEX_AUTHORIZATION_REQUIRED")
 
 
+def validate_project_upload_defaults(state: dict[str, Any]) -> None:
+    phase = str(state.get("phase") or "")
+    upload_status = state.get("publication_upload_status")
+    auto_upload = state.get("auto_upload_to_drafts")
+
+    if phase in PRODUCTION_PHASES:
+        require(upload_status == "MANUAL_UPLOAD_ONLY", "ACTIVE_PROJECT_NOT_MANUAL_UPLOAD_ONLY")
+        require(auto_upload is False, "ACTIVE_PROJECT_AUTO_UPLOAD_MUST_BE_FALSE")
+        return
+
+    if upload_status is not None:
+        require(upload_status == "MANUAL_UPLOAD_ONLY", "PREPRODUCTION_UPLOAD_STATUS_UNSAFE")
+    if auto_upload is not None:
+        require(auto_upload is False, "PREPRODUCTION_AUTO_UPLOAD_UNSAFE")
+
+
 def validate_repository(root: Path) -> dict[str, Any]:
+    version = load_version(root)
+    workflow_version = version["canonical_workflow_version"]
     policy_path = root / POLICY_REF
     require(policy_path.is_file(), "POLICY_FILE_MISSING")
-    data = json.loads(policy_path.read_text(encoding="utf-8"))
-    validate_config(data)
+    data = read_json(policy_path)
+    validate_config(data, workflow_version)
     missing = [path.as_posix() for path in REQUIRED_FILES if not (root / path).is_file()]
     require(not missing, f"REQUIRED_EXECUTION_FILES_MISSING:{','.join(missing)}")
 
-    current = json.loads((root / "CURRENT.json").read_text(encoding="utf-8"))
-    active_project_id = current["system"]["active_project_id"]
-    state_ref = current["system"]["project_state_ref"]
-    state = json.loads((root / state_ref).read_text(encoding="utf-8"))
+    current, _, active = active_project_record(root)
+    active_project_id = (current.get("system") or {}).get("active_project_id")
+    state = read_json(root / active["project_state_ref"])
     require(state.get("project_id") == active_project_id, "ACTIVE_PROJECT_STATE_MISMATCH")
-    require(state.get("publication_upload_status") == "MANUAL_UPLOAD_ONLY", "ACTIVE_PROJECT_NOT_MANUAL_UPLOAD_ONLY")
+    validate_project_upload_defaults(state)
+
+    ruleset = read_json(root / version["effective_ruleset_manifest"])
+    require(ruleset.get("workflow_version") == workflow_version, "RULESET_WORKFLOW_VERSION_MISMATCH")
+    require((ruleset.get("long_batch_execution_policy") or POLICY_REF.as_posix()) == POLICY_REF.as_posix(), "RULESET_LONG_BATCH_POLICY_REF_MISMATCH")
 
     return {
         "result": "PASS",
+        "workflow_version": workflow_version,
         "policy_id": data["policy_id"],
         "long_task_minimum_chapters": data["long_task"]["minimum_chapter_count"],
         "batch_size": data["long_task"]["default_batch_size"],
         "recent_full_chapters": data["context_window"]["recent_full_chapter_count"],
         "active_project_id": active_project_id,
+        "project_phase": state.get("phase"),
     }
 
 
@@ -101,7 +149,7 @@ def main() -> None:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     try:
         result = validate_repository(root)
-    except (PolicyError, KeyError, json.JSONDecodeError) as exc:
+    except (PolicyError, KeyError, json.JSONDecodeError, FileNotFoundError, ValueError) as exc:
         print(json.dumps({"result": "BLOCKED", "code": str(exc)}, ensure_ascii=False, indent=2))
         raise SystemExit(1)
     print(json.dumps(result, ensure_ascii=False, indent=2))

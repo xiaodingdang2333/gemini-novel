@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.1",
+  "gate_id": "TOMATO_SYNOPSIS_LENGTH_AND_QUALITY_20260724",
+  "workflow_version": "3.0.1",
+  "status": "CANONICAL_ACTIVE",
+  "target_platform": "番茄小说",
+  "platform_hard_limit_characters": 500,
+  "counting_method": {
+    "normalization": "Unicode NFC; CRLF and CR become LF; trim outer whitespace",
+    "primary_count": "all Unicode characters including punctuation, spaces and internal line breaks",
+    "secondary_count": "non-whitespace Unicode characters",
+    "safety_buffer": 20
+  },
+  "universal_gate": {
+    "hard_min_characters": 80,
+    "hard_max_characters": 480,
+    "outside_range_result": "BLOCK"
+  },
+  "profiles": {
+    "MALE_FAST_PLOT": {"recommended_min":160,"recommended_max":260,"allowed_min":100,"allowed_max":360},
+    "FEMALE_EMOTION_STORY": {"recommended_min":260,"recommended_max":420,"allowed_min":180,"allowed_max":460},
+    "SUSPENSE_HYBRID": {"recommended_min":220,"recommended_max":360,"allowed_min":160,"allowed_max":440},
+    "GENERAL_FALLBACK": {"recommended_min":180,"recommended_max":360,"allowed_min":120,"allowed_max":440}
+  },
+  "required_content_checks": [
+    "PROTAGONIST_OR_CORE_SUBJECT_PRESENT",
+    "CORE_CONFLICT_PRESENT",
+    "DIFFERENTIATED_MECHANISM_OR_STORY_ENGINE_PRESENT",
+    "READER_PROMISE_PRESENT",
+    "ENDING_HOOK_OR_UNRESOLVED_PRESSURE_PRESENT",
+    "NO_FALSE_PROMISE_OR_UNSUPPORTED_SPOILER",
+    "SOURCE_SAFE_ORIGINAL_WORDING_PASS",
+    "MATCHES_LOCKED_MASTER_PLAN"
+  ],
+  "binding": {
+    "canonical_source": "工程元数据/PUBLICATION_PROFILE.json",
+    "required_at": ["PUBLICATION_PACKAGE_CONFIRMATION","READY_PROMOTION_WHEN_PUBLICATION_FIELDS_CHANGE","SERVER_DRAFT_UPLOAD"],
+    "text_hash_required": true
+  }
+}

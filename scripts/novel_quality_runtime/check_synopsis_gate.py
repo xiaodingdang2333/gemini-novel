@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a project's canonical synopsis against the active gate."""
+"""Validate a project's canonical synopsis against the current gate."""
 from __future__ import annotations
 
 import argparse
@@ -10,11 +10,21 @@ import sys
 import unicodedata
 from pathlib import Path
 
-DEFAULT_CONFIG = Path(__file__).resolve().parents[2] / "workflow/v2.2-LTS/TOMATO_SYNOPSIS_GATE.json"
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def default_config() -> Path:
+    version = load_json(ROOT / "VERSION.json")
+    current = load_json(ROOT / version["machine_entry"])
+    ruleset = load_json(ROOT / version["effective_ruleset_manifest"])
+    configured = ruleset.get("synopsis_gate") or "workflow/current/SYNOPSIS_GATE.json"
+    if current.get("workflow_version") != version.get("canonical_workflow_version"):
+        raise SystemExit("Machine entry and VERSION.json disagree")
+    return ROOT / configured
 
 
 def normalize(text: str) -> str:
@@ -78,10 +88,11 @@ def evaluate(profile: dict, config: dict) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("publication_profile", type=Path)
-    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("--config", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    result = evaluate(load_json(args.publication_profile), load_json(args.config))
+    config_path = args.config or default_config()
+    result = evaluate(load_json(args.publication_profile), load_json(config_path))
     rendered = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

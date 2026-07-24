@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.4",
+  "pipeline_id": "SINGLE_STATE_IMMUTABLE_TASK_SINGLE_BUNDLE",
+  "workflow_version": "3.0.1",
+  "steps": [
+    "LOAD_PROJECT_STATE",
+    "LOAD_LOCKED_MASTER_PLAN_AND_CURRENT_VOLUME",
+    "LOAD_CURRENT_STORY_STAGE",
+    "CREATE_IMMUTABLE_CHAPTER_TASK",
+    "ISSUE_SEPARATE_WRITE_AUTHORIZATION",
+    "DRAFT_PROSE",
+    "RUN_CHAPTER_FAST_CHECK",
+    "BUILD_SINGLE_EVIDENCE_BUNDLE_AND_FACT_DELTA",
+    "ATOMIC_PROMOTION",
+    "DISPATCH_DUE_CYCLE_REVIEW",
+    "UPDATE_PLAIN_STATUS_CARD"
+  ],
+  "single_dynamic_state": "工程元数据/PROJECT_STATE.json",
+  "single_evidence_bundle_pattern": "evidence/CHxxx/CHAPTER_EVIDENCE_BUNDLE.json",
+  "historical_chapter_policy": "Chapters before the recorded migration boundary keep their immutable historical artifact formats and are validated by their own hashes and committed evidence.",
+  "current_chapter_task_required_fields": [
+    "workflow_version","effective_ruleset_id","project_id","chapter_id","title","chapter_jobs",
+    "master_plan_lock_ref","volume_plan_ref","story_stage_ref","planned_chapter_id",
+    "planned_chapter_summary","planned_target_length","plan_alignment_status",
+    "continuity_state_ref","previous_transaction_ref","inherited_open_debts",
+    "contract_state","contract_content_sha256"
+  ],
+  "current_write_authorization_required_fields": [
+    "workflow_version","effective_ruleset_id","project_id","chapter",
+    "immutable_contract_ref","authorized_contract_sha256","authorized_state_ref","authorized_state_fingerprint",
+    "volume_plan_ref","story_stage_ref","write_authorized","result","created_at"
+  ],
+  "current_evidence_bundle_required_fields": [
+    "workflow_version","ruleset_id","project_id","chapter","formal_path","formal_utf8_sha256",
+    "contract_ref","contract_content_sha256","authorization_ref","story_stage_ref",
+    "numeric","fast_check","semantic","creative_craft","source_contamination","continuity","final_decision"
+  ],
+  "current_transaction_required_fields": [
+    "workflow_version","ruleset_id","chapter","authorization_ref","evidence_bundle_ref",
+    "formal_utf8_sha256","state_before_ref","state_before_sha256","state_after_ref","state_after_sha256",
+    "due_cycle_reviews","status"
+  ],
+  "current_chapter_binding_rules": [
+    "task_workflow_and_ruleset_match_current",
+    "task_volume_plan_is_immutable_and_exists",
+    "task_story_stage_contains_chapter",
+    "authorization_binds_exact_task_and_immutable_prewrite_state_snapshot",
+    "evidence_binds_exact_formal_blob_and_current_task",
+    "fast_check_passes_before_promotion",
+    "transaction_binds_immutable_before_and_after_state_snapshots",
+    "due_five_volume_and_hundred_chapter_reviews_are_recorded",
+    "current_blob_change_invalidates_authorization_evidence_and_exception"
+  ],
+  "chapter_length_policy": {
+    "measurement": "body_non_whitespace_characters_excluding_markdown_heading",
+    "target_source": "immutable_chapter_task",
+    "quality_over_padding": true,
+    "severe_short_default_threshold": 2000,
+    "machine_may_issue_length_exception": false,
+    "human_exception_requires": ["exact_formal_sha256","semantic_review_pass","rejected_padding_options","quality_degradation_risk","approved_by_user_or_designated_human"],
+    "exception_invalidated_on_blob_change": true
+  },
+  "review_cycles": {
+    "chapter_fast_check": 1,
+    "small_review": 5,
+    "volume_deep_review": true,
+    "global_review": 100
+  },
+  "writing_upload_separation": true,
+  "candidate_validation_never_authorizes_prose": true
+}

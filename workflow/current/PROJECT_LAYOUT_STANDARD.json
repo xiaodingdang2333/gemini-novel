@@ -1,0 +1,52 @@
+{
+  "schema_version": "2.1",
+  "standard_id": "NOVEL_PROJECT_LAYOUT_CURRENT_20260724",
+  "workflow_version": "3.0.1",
+  "chapter_filename_standard": {
+    "directory": "正文",
+    "format": "CH{num:03d}_{title}.md",
+    "regex": "^CH(?P<num>\\d{3})_(?P<title>.+)\\.md$",
+    "number_range": [1, 999],
+    "allowed_non_chapter_files": ["README.md", ".gitkeep"]
+  },
+  "profiles": {
+    "CURRENT": {
+      "selection": "00_PROJECT.workflow_version equals VERSION.canonical_workflow_version or PROJECT_STATE.workflow_migration_version equals VERSION.canonical_workflow_version",
+      "required_root_files": ["00_PROJECT.json","00_作品总控.md"],
+      "required_root_directories": ["L1_卷层","L2_故事阶段","章节合同","章节授权","草稿","正文","章节事实账本","提交事务","evidence","audits","检查点","状态快照","状态卡","工程元数据"],
+      "required_files": [
+        "工程元数据/PROJECT_STATE.json",
+        "工程元数据/PROJECT_LAYOUT.json",
+        "状态卡/PROJECT_STATUS_CARD.json"
+      ],
+      "phase_dependent_files": {
+        "MASTER_PLAN_OR_LATER": ["全书总纲.md","工程元数据/MASTER_PLAN_LOCK.json","L1_卷层/CURRENT_VOLUME.json"],
+        "STORY_STAGE_OR_LATER": ["L2_故事阶段/*.json"],
+        "AFTER_FIRST_FORMAL_CHAPTER": ["工程元数据/EVIDENCE_INDEX.json","工程元数据/CONTINUITY_STATE.json"]
+      },
+      "required_story_stage_when_next_chapter": true
+    },
+    "LEGACY": {
+      "selection": "Any project not yet migrated to current active authority",
+      "required_root_files": ["00_PROJECT.json","00_作品总控.md"],
+      "required_root_directories": ["正文","工程元数据"],
+      "required_files": ["工程元数据/PROJECT_STATE.json","工程元数据/PROJECT_LAYOUT.json"],
+      "next_touch_requires_migration": true
+    }
+  },
+  "authority": {
+    "static_project": "00_PROJECT.json",
+    "human_overview": "00_作品总控.md",
+    "whole_book_plan": "全书总纲.md",
+    "dynamic_state": "工程元数据/PROJECT_STATE.json",
+    "plan_lock": "工程元数据/MASTER_PLAN_LOCK.json",
+    "current_volume": "L1_卷层/CURRENT_VOLUME.json",
+    "story_stages": "L2_故事阶段",
+    "plain_status": "状态卡/PROJECT_STATUS_CARD.json"
+  },
+  "historical_evidence": {
+    "rename_forbidden": true,
+    "delete_forbidden": true,
+    "current_authority": false
+  }
+}

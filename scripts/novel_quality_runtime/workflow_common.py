@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 import hashlib
 import json
 import re
@@ -8,6 +9,11 @@ from typing import Any
 
 def read_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def write_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def canonical_sha256(data: Any) -> str:
@@ -22,6 +28,42 @@ def sha256_file(path: Path) -> str:
 def git_blob_sha_file(path: Path) -> str:
     data = path.read_bytes()
     return hashlib.sha1(f"blob {len(data)}\0".encode("utf-8") + data).hexdigest()
+
+
+def load_version(root: Path) -> dict[str, Any]:
+    return read_json(root / "VERSION.json")
+
+
+def load_current(root: Path) -> dict[str, Any]:
+    return read_json(root / "CURRENT.json")
+
+
+def load_registry(root: Path, current: dict[str, Any] | None = None) -> dict[str, Any]:
+    current = current or load_current(root)
+    ref = (current.get("system") or {}).get("project_registry") or "workflow/PROJECT_REGISTRY.json"
+    return read_json(root / ref)
+
+
+def active_project_record(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    current = load_current(root)
+    project_id = (current.get("system") or {}).get("active_project_id")
+    task = current.get("current_task") or {}
+    if not project_id:
+        project_id = task.get("project_id")
+    registry = load_registry(root, current)
+    matches = [row for row in registry.get("projects", []) if row.get("project_id") == project_id]
+    if len(matches) != 1:
+        raise ValueError(f"ACTIVE_PROJECT_REGISTRY_COUNT:{project_id}:{len(matches)}")
+    return current, registry, matches[0]
+
+
+def resolve_repo_ref(root: Path, ref: str, *, project: Path | None = None) -> Path:
+    candidate = Path(str(ref))
+    if candidate.is_absolute():
+        return candidate
+    if project is not None and not str(candidate).startswith(("workflow/", "scripts/", "novels/", ".github/", "market-", "server-")):
+        return project / candidate
+    return root / candidate
 
 
 def body_text(path: Path) -> str:

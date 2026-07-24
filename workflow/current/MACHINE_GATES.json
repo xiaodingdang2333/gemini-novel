@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.2",
+  "workflow_version": "3.0.1",
+  "failure_mode": "FAIL_CLOSED_WITH_PLAIN_LANGUAGE_STATUS_CARD",
+  "gates": {
+    "ROUTING": {
+      "before": "ANY_WORK",
+      "requires": ["version_current_match","current_route_match","ruleset_closure_pass","active_project_pointer_valid"]
+    },
+    "PROJECT_BRIEF": {
+      "before": "RESEARCH",
+      "requires": ["genre","target_platform","minimum_word_count","main_line","romance_level","forbidden_elements","success_definition","human_confirmed"]
+    },
+    "RESEARCH": {
+      "before": "BOOK_DIRECTION_OPTIONS",
+      "requires": ["risk_receipt","research_coverage_receipt","legal_sources","verifiable_scope","effective_material_coverage","deduplication","structure_teardown","collision_review"],
+      "risk_policy_ref": "workflow/current/RESEARCH_RISK_POLICY.json",
+      "coverage_schema_ref": "workflow/current/RESEARCH_COVERAGE.schema.json",
+      "enhanced_research_requires_5n": true
+    },
+    "BOOK_DIRECTION": {
+      "before": "SELECTED_DIRECTION_MASTER_PLAN",
+      "requires": ["two_to_three_materially_distinct_complete_options","human_selection"],
+      "repeat_second_option_round": false
+    },
+    "MASTER_PLAN": {
+      "before": ["FINAL_PUBLICATION_PACKAGE","CH001_TASK","NEW_PROSE"],
+      "requires": ["selected_direction_binding","whole_book_core","current_volume_chapter_plan","next_volume_group_plan","future_volume_directions","human_confirmation"],
+      "planning_policy_ref": "workflow/current/ROLLING_PLAN_POLICY.json"
+    },
+    "STORY_STAGE": {
+      "before": "CHAPTER_TASKS_FOR_STAGE",
+      "requires": ["seven_group_structure","current_volume_match","chapter_range_valid","source_collision_status"],
+      "schema_ref": "workflow/current/STORY_STAGE_SEVEN_STEP.schema.json"
+    },
+    "PUBLICATION_PACKAGE": {
+      "before": "BOOK_CREATION_OR_UPLOAD",
+      "requires": ["master_plan_locked","title","synopsis","tags","lead_display","cover_direction","human_confirmation"],
+      "synopsis_gate_ref": "workflow/current/SYNOPSIS_GATE.json",
+      "cover_prompt_requires_human_approval": true,
+      "final_cover_requires_human_confirmation": true
+    },
+    "CHAPTER_WRITE": {
+      "before": "DRAFT_PROSE",
+      "requires": ["immutable_chapter_task","separate_write_authorization","immutable_prewrite_state_snapshot","volume_plan_ref","story_stage_ref"]
+    },
+    "CHAPTER_FAST_CHECK": {
+      "before": "FORMAL_PROMOTION",
+      "requires": ["task_completed","continuity_pass","character_pass","source_risk_pass","readability_pass"]
+    },
+    "FORMAL_PROMOTION": {
+      "requires": ["exact_current_blob","single_evidence_bundle","fact_delta","immutable_before_and_after_state_snapshots","atomic_state_update","committed_transaction","due_cycle_reviews_pass"]
+    },
+    "UPLOAD": {
+      "requires": ["formal_current_blob","upload_authorization","idempotent_target"],
+      "draft_upload_is_publication": false
+    },
+    "MAJOR_CHANGE": {
+      "requires_human_confirmation": true,
+      "triggers_ref": "workflow/current/ROLLING_PLAN_POLICY.json"
+    },
+    "LEGACY_PROJECT_MIGRATION": {
+      "before": "NEXT_NEW_CHAPTER_TASK",
+      "requires": ["migration_boundary","current_route_migrated","dynamic_state_migrated","current_volume_pointer","plain_status_card","story_stage_files"]
+    }
+  }
+}

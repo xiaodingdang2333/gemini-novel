@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "receipt_type": "ACTIVE_PROJECT_WORKFLOW_MIGRATION",
+  "project_id": "dead-county-revival-001",
+  "from_workflow": "2.2-LTS_WITH_LATER_PATCHES",
+  "to_workflow": "3.0.1",
+  "migration_boundary": {
+    "last_historical_chapter": "CH070",
+    "first_current_workflow_chapter": "CH071"
+  },
+  "updated_current_authorities": [
+    "00_PROJECT.json",
+    "工程元数据/PROJECT_STATE.json",
+    "工程元数据/PROJECT_LAYOUT.json",
+    "L1_卷层/CURRENT_VOLUME.json",
+    "L2_故事阶段/VOL03_STAGE01_CH071_CH082.json",
+    "L2_故事阶段/VOL03_STAGE02_CH083_CH095.json",
+    "L2_故事阶段/VOL03_STAGE03_CH096_CH105.json",
+    "L2_故事阶段/VOL03_STAGE04_CH106_CH108.json",
+    "状态卡/PROJECT_STATUS_CARD.json"
+  ],
+  "preserved_without_content_change": [
+    "正文/CH001-CH070",
+    "章节合同/CH001-CH070",
+    "章节授权/CH001-CH070",
+    "章节事实账本/CH001-CH070",
+    "evidence/CH001-CH070",
+    "提交事务/CH001-CH070",
+    "历史检查点、状态快照和人工决定",
+    "用户已锁定的全书总纲和八卷规划"
+  ],
+  "story_change": false,
+  "human_reconfirmation_required": false,
+  "reason": "This migration repairs workflow routing and adds current-volume story-stage structure without changing the user-confirmed story plan.",
+  "status": "MIGRATION_COMPLETE_PENDING_MACHINE_VALIDATION",
+  "migrated_at": "2026-07-24T00:00:00Z"
+}

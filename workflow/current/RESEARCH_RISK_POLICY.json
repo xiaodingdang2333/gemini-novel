@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.2",
+  "workflow_version": "3.0.1",
+  "levels": {
+    "LIGHT": {
+      "when": ["high_originality","few_close_comparables","low_collision_risk"],
+      "minimum_effective_material_packs_total": 2,
+      "requires_5n": false,
+      "requires_structural_collision_matrix": true
+    },
+    "STANDARD": {
+      "when": ["common_commercial_genre","moderate_collision_risk"],
+      "minimum_effective_material_packs_per_direction": 3,
+      "requires_5n": false,
+      "requires_structural_collision_matrix": true
+    },
+    "ENHANCED": {
+      "when": ["high_collision_risk","skin_swap_risk","copyright_concern","user_requests_maximum_review"],
+      "minimum_effective_material_packs_per_direction": 5,
+      "requires_5n": true,
+      "requires_structural_collision_matrix": true
+    }
+  },
+  "selection_receipt_requires": [
+    "project_id",
+    "selected_level",
+    "risk_reasons",
+    "close_comparable_count",
+    "source_access_limits",
+    "executor_decision",
+    "generated_at"
+  ],
+  "common_requirements": [
+    "legal_source",
+    "verifiable_scope",
+    "source_deduplication",
+    "structure_teardown",
+    "collision_review",
+    "explicit_keep_rebuild_or_discard_decisions",
+    "no_copying_of_characters_scenes_expression_or_whole_book_skeleton"
+  ],
+  "minimums_are_floors_not_caps": true,
+  "full_text_required": false,
+  "public_material_pack_allowed": true,
+  "selection_owner": "EXECUTOR",
+  "downgrade_rule": "A lower risk level requires explicit evidence; missing evidence selects the higher plausible level.",
+  "human_intervention_only_when": ["material_cannot_be_lawfully_accessed","risk_level_has_material_dispute","user_owned_source_is_essential"]
+}

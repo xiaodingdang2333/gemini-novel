@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "当前项目动态状态",
+  "type": "object",
+  "required": ["schema_version","state_model","project_id","title","project_path","phase","formal_until","ruleset_id","updated_at"],
+  "properties": {
+    "schema_version": {"type":"string","minLength":1},
+    "state_model": {"const":"SINGLE_DYNAMIC_SOURCE"},
+    "workflow_version": {"const":"3.0.1"},
+    "workflow_migration_version": {"const":"3.0.1"},
+    "project_id": {"type":"string","minLength":1},
+    "title": {"type":"string","minLength":1},
+    "project_path": {"type":"string","minLength":1},
+    "phase": {"enum":["P1_PROJECT_BRIEF","P2_RESEARCH","P3_BOOK_DIRECTION","P4_MASTER_PLAN","P5_STORY_STAGE","P6_PUBLICATION_PACKAGE","P7_CHAPTER_PRODUCTION","CURRENT_VOLUME_READY","CHAPTER_PRODUCTION","READY_TO_WRITE","PUBLICATION_READY","P8_ROLLING_DETAIL","P9_UPLOAD_AND_FINISH"]},
+    "formal_until": {"type":"integer","minimum":0},
+    "next_chapter": {"type":"string","pattern":"^CH\\d{3}$"},
+    "next_action": {"type":"string"},
+    "current_volume_id": {"type":"string"},
+    "current_volume_ref": {"type":"string"},
+    "current_story_stage_id": {"type":"string"},
+    "current_story_stage_ref": {"type":"string"},
+    "ruleset_id": {"const":"NOVEL_WORKFLOW_3_0_1_EFFECTIVE_RULESET_20260724"},
+    "migration_boundary": {"type":"object","required":["last_historical_chapter","first_current_workflow_chapter"],"properties":{"last_historical_chapter":{"type":"string","pattern":"^CH\\d{3}$"},"first_current_workflow_chapter":{"type":"string","pattern":"^CH\\d{3}$"}},"additionalProperties":false},
+    "workflow_migration_ref": {"type":"string"},
+    "current_origin_receipt_ref": {"type":"string"},
+    "updated_at": {"type":"string","minLength":1}
+  },
+  "anyOf": [
+    {"required":["workflow_version"]},
+    {"required":["workflow_migration_version"]}
+  ],
+  "additionalProperties": true
+}

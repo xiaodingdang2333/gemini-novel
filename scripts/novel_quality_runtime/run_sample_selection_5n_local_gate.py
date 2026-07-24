@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Run the complete local verification path for SAMPLE_SELECTION_5N_MACHINE_GATE."""
+"""Run the complete local verification path for the current enhanced 5N research gate."""
 from __future__ import annotations
+
 import argparse
 import hashlib
 import json
@@ -21,13 +22,7 @@ def sha256(path: Path) -> str:
 
 def run(command: list[str], cwd: Path) -> dict:
     completed = subprocess.run(command, cwd=cwd, text=True, capture_output=True)
-    return {
-        "command": command,
-        "cwd": str(cwd),
-        "exit_code": completed.returncode,
-        "stdout": completed.stdout,
-        "stderr": completed.stderr,
-    }
+    return {"command": command, "cwd": str(cwd), "exit_code": completed.returncode, "stdout": completed.stdout, "stderr": completed.stderr}
 
 
 def main() -> int:
@@ -37,20 +32,24 @@ def main() -> int:
     parser.add_argument("--request-receipt", type=Path)
     args = parser.parse_args()
 
-    checks = []
-    checks.append(run([sys.executable, "-m", "unittest", "-v", TEST.name], RUNTIME))
-    checks.append(run([sys.executable, "-m", "py_compile", VALIDATOR.name, TEST.name, Path(__file__).name], RUNTIME))
+    version = json.loads((ROOT / "VERSION.json").read_text(encoding="utf-8-sig"))
+    ruleset = ROOT / version["effective_ruleset_manifest"]
+    checks = [
+        run([sys.executable, "-m", "unittest", "-v", TEST.name], RUNTIME),
+        run([sys.executable, "-m", "py_compile", VALIDATOR.name, TEST.name, Path(__file__).name], RUNTIME),
+    ]
 
     json_paths = [
-        ROOT / "workflow/v2.2-LTS/PROTOCOL_INDEX.json",
-        ROOT / "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
-        ROOT / "workflow/v2.2-LTS/SAMPLE_SELECTION_5N_GATE.schema.json",
-        ROOT / "workflow/v2.2-LTS/PROTOCOL_GATE_BINDINGS_SAMPLE_SELECTION_5N_PATCH_20260723.json",
+        ROOT / "VERSION.json",
+        ROOT / version["machine_entry"],
+        ruleset,
+        ROOT / "workflow/current/RESEARCH_RISK_POLICY.json",
+        ROOT / "workflow/current/SAMPLE_SELECTION_5N_GATE.schema.json",
     ]
     json_results = []
     for path in json_paths:
         try:
-            json.loads(path.read_text(encoding="utf-8"))
+            json.loads(path.read_text(encoding="utf-8-sig"))
             json_results.append({"path": str(path.relative_to(ROOT)), "status": "PASS", "sha256": sha256(path)})
         except Exception as exc:
             json_results.append({"path": str(path.relative_to(ROOT)), "status": "FAIL", "error": str(exc)})
@@ -59,10 +58,7 @@ def main() -> int:
     if args.request:
         if not args.request_receipt:
             parser.error("--request-receipt is required when --request is supplied")
-        request_result = run(
-            [sys.executable, str(VALIDATOR), str(args.request), "--receipt", str(args.request_receipt)],
-            ROOT,
-        )
+        request_result = run([sys.executable, str(VALIDATOR), str(args.request), "--receipt", str(args.request_receipt)], ROOT)
 
     passed = all(item["exit_code"] == 0 for item in checks)
     passed = passed and all(item["status"] == "PASS" for item in json_results)
@@ -72,6 +68,7 @@ def main() -> int:
     receipt = {
         "receipt_type": "SAMPLE_SELECTION_5N_LOCAL_VALIDATION_RECEIPT",
         "status": "PASS" if passed else "FAIL",
+        "workflow_version": version["canonical_workflow_version"],
         "validation_mode": "LOCAL_MACHINE",
         "github_actions_required": False,
         "checks": checks,
@@ -81,6 +78,7 @@ def main() -> int:
             str(VALIDATOR.relative_to(ROOT)): sha256(VALIDATOR),
             str(TEST.relative_to(ROOT)): sha256(TEST),
             str(Path(__file__).resolve().relative_to(ROOT)): sha256(Path(__file__).resolve()),
+            str(ruleset.relative_to(ROOT)): sha256(ruleset),
         },
         "validated_at": datetime.now(timezone.utc).isoformat(),
     }

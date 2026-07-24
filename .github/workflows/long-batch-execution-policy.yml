@@ -5,24 +5,32 @@ on:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - 'workflow/v2.2-LTS/WEB_GITHUB_LONG_BATCH_POLICY.*'
+      - 'VERSION.json'
+      - 'CURRENT.json'
+      - 'workflow/current/LONG_BATCH_EXECUTION_POLICY.json'
+      - 'workflow/current/EFFECTIVE_RULESET.json'
+      - 'server-integration/schemas/server-write-request.schema.json'
+      - 'scripts/validate_server_integration_contracts.py'
       - 'scripts/novel_quality_runtime/validate_long_batch_execution_policy.py'
       - 'scripts/novel_quality_runtime/test_long_batch_execution_policy.py'
       - 'scripts/maintenance/cleanup_remote_branches.py'
       - '.github/workflows/remote-branch-lifecycle.yml'
       - '.github/workflows/long-batch-execution-policy.yml'
-      - 'CURRENT.json'
       - 'novels/**/工程元数据/PROJECT_STATE.json'
   push:
     branches: [main]
     paths:
-      - 'workflow/v2.2-LTS/WEB_GITHUB_LONG_BATCH_POLICY.*'
+      - 'VERSION.json'
+      - 'CURRENT.json'
+      - 'workflow/current/LONG_BATCH_EXECUTION_POLICY.json'
+      - 'workflow/current/EFFECTIVE_RULESET.json'
+      - 'server-integration/schemas/server-write-request.schema.json'
+      - 'scripts/validate_server_integration_contracts.py'
       - 'scripts/novel_quality_runtime/validate_long_batch_execution_policy.py'
       - 'scripts/novel_quality_runtime/test_long_batch_execution_policy.py'
       - 'scripts/maintenance/cleanup_remote_branches.py'
       - '.github/workflows/remote-branch-lifecycle.yml'
       - '.github/workflows/long-batch-execution-policy.yml'
-      - 'CURRENT.json'
       - 'novels/**/工程元数据/PROJECT_STATE.json'
 
 permissions:
@@ -34,7 +42,6 @@ concurrency:
 
 jobs:
   validate:
-    if: github.event_name == 'push' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,3 +52,5 @@ jobs:
         run: python scripts/novel_quality_runtime/test_long_batch_execution_policy.py
       - name: Validate repository execution defaults
         run: python scripts/novel_quality_runtime/validate_long_batch_execution_policy.py .
+      - name: Validate server handoff contracts
+        run: python scripts/validate_server_integration_contracts.py

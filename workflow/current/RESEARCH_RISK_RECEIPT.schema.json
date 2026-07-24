@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "研究风险等级记录",
+  "type": "object",
+  "required": ["project_id","workflow_version","selected_level","risk_reasons","close_comparable_count","source_access_limits","executor_decision","generated_at"],
+  "properties": {
+    "project_id": {"type":"string","minLength":1},
+    "workflow_version": {"const":"3.0.1"},
+    "selected_level": {"enum":["LIGHT","STANDARD","ENHANCED"]},
+    "risk_reasons": {"type":"array","minItems":1,"items":{"type":"string","minLength":1}},
+    "close_comparable_count": {"type":"integer","minimum":0},
+    "source_access_limits": {"type":"array","items":{"type":"string"}},
+    "executor_decision": {"type":"string","minLength":1},
+    "generated_at": {"type":"string","minLength":1}
+  },
+  "additionalProperties": false
+}

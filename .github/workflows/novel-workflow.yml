@@ -7,19 +7,35 @@ on:
     paths:
       - 'VERSION.json'
       - 'CURRENT.json'
+      - 'README.md'
       - 'workflow/**'
+      - 'server-integration/**'
+      - 'server-write-requests/**'
+      - 'sample-requests/**'
+      - 'sample-results/**'
       - 'scripts/novel_quality_runtime/**'
+      - 'scripts/maintenance/cleanup_remote_branches.py'
+      - 'scripts/validate_novel_project_layout.py'
+      - 'scripts/validate_server_integration_contracts.py'
       - 'novels/**'
-      - '.github/workflows/novel-workflow.yml'
+      - '.github/workflows/**'
   push:
     branches: [main]
     paths:
       - 'VERSION.json'
       - 'CURRENT.json'
+      - 'README.md'
       - 'workflow/**'
+      - 'server-integration/**'
+      - 'server-write-requests/**'
+      - 'sample-requests/**'
+      - 'sample-results/**'
       - 'scripts/novel_quality_runtime/**'
+      - 'scripts/maintenance/cleanup_remote_branches.py'
+      - 'scripts/validate_novel_project_layout.py'
+      - 'scripts/validate_server_integration_contracts.py'
       - 'novels/**'
-      - '.github/workflows/novel-workflow.yml'
+      - '.github/workflows/**'
 
 permissions:
   contents: read
@@ -30,14 +46,27 @@ concurrency:
 
 jobs:
   validate:
-    if: github.event_name == 'push' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Compile current runtimes
+        run: python -m compileall -q scripts/novel_quality_runtime scripts/validate_novel_project_layout.py scripts/validate_server_integration_contracts.py
+      - name: Validate active GitHub Actions allowlist
+        run: python scripts/novel_quality_runtime/validate_active_workflow_allowlist.py .
       - name: Run workflow regression tests
         run: python scripts/novel_quality_runtime/test_workflow_pipeline.py
-      - name: Validate workflow, project state and chapter evidence chain
+      - name: Run current workflow negative selftests
+        run: python scripts/novel_quality_runtime/selftest_canonical.py
+      - name: Run synopsis gate selftest
+        run: python scripts/novel_quality_runtime/selftest_synopsis_gate.py
+      - name: Run enhanced research gate tests
+        run: python scripts/novel_quality_runtime/test_sample_selection_5n_gate.py
+      - name: Run long-batch execution policy tests
+        run: python scripts/novel_quality_runtime/test_long_batch_execution_policy.py
+      - name: Validate workflow, server contracts, project state and chapter evidence chain
         run: python scripts/novel_quality_runtime/validate_workflow.py .

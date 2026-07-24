@@ -9,14 +9,16 @@ on:
       - 'market-kb/books/**/README.md'
       - 'scripts/market_kb_book_navigation.py'
       - '.github/workflows/market-kb-clickable-navigation.yml'
-      - 'workflow/v2.2-LTS/WORKFLOW_MARKET_SAMPLE_HUMAN_NAVIGATION_PATCH_20260714.md'
+      - 'workflow/current/RESEARCH_RISK_POLICY.json'
+      - 'workflow/current/RESEARCH_COVERAGE.schema.json'
   pull_request:
     paths:
       - 'market-kb/01_SAMPLE_REGISTRY.json'
       - 'market-kb/books/**/README.md'
       - 'scripts/market_kb_book_navigation.py'
       - '.github/workflows/market-kb-clickable-navigation.yml'
-      - 'workflow/v2.2-LTS/WORKFLOW_MARKET_SAMPLE_HUMAN_NAVIGATION_PATCH_20260714.md'
+      - 'workflow/current/RESEARCH_RISK_POLICY.json'
+      - 'workflow/current/RESEARCH_COVERAGE.schema.json'
 
 permissions:
   contents: write
@@ -31,7 +33,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
       - name: Refresh clickable book navigation
         if: github.event_name == 'push'

@@ -1,0 +1,136 @@
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+from workflow_common import active_project_record, git_blob_sha_file, load_version, read_json
+
+
+def fail(code: str, detail: object = None) -> None:
+    payload = {"result": "BLOCKED", "code": code}
+    if detail is not None:
+        payload["detail"] = detail
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    raise SystemExit(1)
+
+
+def main() -> None:
+    root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
+    version = load_version(root)
+    workflow_version = version.get("canonical_workflow_version")
+    if workflow_version != "3.0.1":
+        fail("WORKFLOW_VERSION_MISMATCH", workflow_version)
+
+    expected = {
+        "workflow_storage_path": "workflow/current",
+        "human_entry": "workflow/current/WORKFLOW_CURRENT.md",
+        "machine_entry": "workflow/current/WORKFLOW_CURRENT.json",
+        "effective_ruleset_manifest": "workflow/current/EFFECTIVE_RULESET.json",
+    }
+    mismatched = {key: {"expected": value, "actual": version.get(key)} for key, value in expected.items() if version.get(key) != value}
+    if mismatched:
+        fail("VERSION_ROUTING_MISMATCH", mismatched)
+
+    current, registry, active = active_project_record(root)
+    system = current.get("system") or {}
+    current_expected = {
+        "workflow_version": workflow_version,
+        "workflow_path": version["workflow_storage_path"],
+        "human_entry": version["human_entry"],
+        "machine_entry": version["machine_entry"],
+        "effective_ruleset_manifest": version["effective_ruleset_manifest"],
+    }
+    current_mismatch = {key: {"expected": value, "actual": system.get(key)} for key, value in current_expected.items() if system.get(key) != value}
+    if current_mismatch:
+        fail("CURRENT_ROUTING_MISMATCH", current_mismatch)
+    if (current.get("current_task") or {}).get("project_id") != system.get("active_project_id"):
+        fail("CURRENT_TASK_ACTIVE_PROJECT_MISMATCH")
+    if active.get("project_path") != system.get("active_project_path"):
+        fail("ACTIVE_PROJECT_PATH_MISMATCH", {"registry": active.get("project_path"), "current": system.get("active_project_path")})
+    if active.get("project_state_ref") != system.get("project_state_ref"):
+        fail("ACTIVE_PROJECT_STATE_REF_MISMATCH", {"registry": active.get("project_state_ref"), "current": system.get("project_state_ref")})
+
+    registry_expected = {
+        "workflow_version": workflow_version,
+        "layout_standard_ref": "workflow/current/PROJECT_LAYOUT_STANDARD.json",
+        "synopsis_gate_ref": "workflow/current/SYNOPSIS_GATE.json",
+        "effective_ruleset_ref": version["effective_ruleset_manifest"],
+    }
+    registry_mismatch = {key: {"expected": value, "actual": registry.get(key)} for key, value in registry_expected.items() if registry.get(key) != value}
+    if registry_mismatch:
+        fail("PROJECT_REGISTRY_ROUTING_MISMATCH", registry_mismatch)
+
+    machine = read_json(root / version["machine_entry"])
+    if machine.get("workflow_version") != workflow_version or machine.get("status") != "CANONICAL_ACTIVE":
+        fail("MACHINE_ENTRY_VERSION_OR_STATUS_MISMATCH")
+
+    manifest_path = root / version["effective_ruleset_manifest"]
+    ruleset = read_json(manifest_path)
+    if ruleset.get("workflow_version") != workflow_version or ruleset.get("status") != "CANONICAL_ACTIVE":
+        fail("RULESET_VERSION_OR_STATUS_MISMATCH")
+
+    required = ruleset.get("required_rule_files") or []
+    if ruleset.get("required_rule_file_count") != len(required) or not required:
+        fail("RULESET_FILE_COUNT_MISMATCH", {"declared": ruleset.get("required_rule_file_count"), "actual": len(required)})
+    missing = []
+    stale = []
+    for item in required:
+        path = root / str(item.get("path") or "")
+        if not path.is_file():
+            missing.append(item.get("path"))
+            continue
+        actual = git_blob_sha_file(path)
+        if item.get("git_blob_sha") != actual:
+            stale.append({"path": item.get("path"), "expected": item.get("git_blob_sha"), "actual": actual})
+    if missing:
+        fail("REQUIRED_RULE_FILE_MISSING", missing)
+    if stale:
+        fail("RULESET_BLOB_BINDING_STALE", stale)
+
+    active_project = root / active["project_path"]
+    authoritative_paths = [
+        root / "VERSION.json",
+        root / "CURRENT.json",
+        root / "README.md",
+        root / "workflow/PROJECT_REGISTRY.json",
+        root / ".github/workflows/novel-workflow.yml",
+        root / ".github/workflows/novel-layout-validation.yml",
+        root / "scripts/validate_novel_project_layout.py",
+        active_project / "00_PROJECT.json",
+        active_project / "00_作品总控.md",
+        active_project / "工程元数据/PROJECT_STATE.json",
+        active_project / "工程元数据/PROJECT_LAYOUT.json",
+        active_project / "工程元数据/PUBLICATION_PROFILE.json",
+        active_project / "状态卡/PROJECT_STATUS_CARD.json",
+    ]
+    authoritative_paths.extend(path for path in (root / "workflow/current").glob("*") if path.is_file())
+    authoritative_paths.extend(root / item["path"] for item in required if str(item.get("path", "")).startswith("scripts/novel_quality_runtime/"))
+    forbidden_patterns = [r"workflow/v2\.2-LTS", r"validate_v16", r"V2_2_LTS_EFFECTIVE_RULESET", r"V16_SINGLE_DYNAMIC_SOURCE"]
+    forbidden_hits = []
+    self_path = Path(__file__).resolve()
+    for path in dict.fromkeys(authoritative_paths):
+        if path.resolve() == self_path:
+            continue
+        if not path.is_file() or path.suffix.lower() not in {".json", ".md", ".py", ".yml", ".yaml"}:
+            continue
+        text = path.read_text(encoding="utf-8-sig")
+        for pattern in forbidden_patterns:
+            if re.search(pattern, text):
+                forbidden_hits.append({"path": path.relative_to(root).as_posix(), "pattern": pattern})
+    if forbidden_hits:
+        fail("ACTIVE_AUTHORITY_CONTAINS_LEGACY_ROUTE", forbidden_hits)
+
+    print(json.dumps({
+        "result": "PASS",
+        "workflow_version": workflow_version,
+        "ruleset_id": ruleset.get("ruleset_id"),
+        "required_rule_files_checked": len(required),
+        "active_project_id": system.get("active_project_id"),
+        "active_project_authorities_scanned": 6,
+    }, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,7 +1,8 @@
 {
-  "schema_version": "1.5",
-  "layout_id": "dead-county-revival-001-LAYOUT-20260717-V1",
-  "layout_standard_id": "NOVEL_PROJECT_LAYOUT_STANDARD_20260718_V3",
+  "schema_version": "2.0",
+  "layout_id": "dead-county-revival-001-CURRENT-20260724",
+  "layout_standard_id": "NOVEL_PROJECT_LAYOUT_CURRENT_20260724",
+  "layout_standard_ref": "workflow/current/PROJECT_LAYOUT_STANDARD.json",
   "project_root": "novels/全县等死，我把死县救活了",
   "workflow_router_path": "00_作品总控.md",
   "formal_dir": "正文",
@@ -12,36 +13,23 @@
   "chapter_ledger_dir": "章节事实账本",
   "state_snapshot_dir": "状态快照",
   "chapter_contract_dir": "章节合同",
-  "publication_dir": "发布资料",
-  "archive_dir": "归档",
-  "creative_craft_profile_path": "工程元数据/CREATIVE_CRAFT_PROFILE.json",
-  "source_contamination_baseline_path": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
-  "publication_profile_path": "工程元数据/PUBLICATION_PROFILE.json",
-  "chapter_filename_patterns": [
-    "^CH(?P<num>\\d{3})_(?P<title>.+)\\.md$"
-  ],
-  "chapter_title_detection": {
-    "remove_first_nonblank_line_when_matches": [
-      "^#\\s*第?\\s*\\d+\\s*章",
-      "^第\\s*\\d+\\s*章",
-      "^CH\\d{3}\\b"
-    ],
-    "must_record_extracted_title": true,
-    "must_record_title_removed": true
-  },
-  "status": "CANONICAL_LAYOUT_STANDARD_ACTIVE",
-  "chapter_filename_format": "CH{num:03d}_{title}.md",
-  "chapter_filename_example": "CH001_章节标题.md",
-  "p0_reference_policy": "PROJECT_REFERENCE_BAND",
-  "master_plan_lock_path": "工程元数据/MASTER_PLAN_LOCK.json",
-  "market_slice_path": "工程元数据/市场引用/PROJECT_MARKET_SLICE.json",
-  "volume_plan_dir": "L1_卷层",
-  "line_plan_dir": "L2_线路层",
-  "chapter_state_dir": "L3_章层",
-  "hot_state_dir": "L4_热状态",
   "chapter_authorization_dir": "章节授权",
   "evidence_dir": "evidence",
+  "status_card_dir": "状态卡",
+  "volume_plan_dir": "L1_卷层",
+  "story_stage_dir": "L2_故事阶段",
+  "legacy_line_plan_dir": "L2_线路层",
+  "legacy_chapter_state_dir": "L3_章层",
+  "hot_state_dir": "L4_热状态",
   "project_state_path": "工程元数据/PROJECT_STATE.json",
   "continuity_state_path": "工程元数据/CONTINUITY_STATE.json",
-  "evidence_index_path": "工程元数据/EVIDENCE_INDEX.json"
+  "evidence_index_path": "工程元数据/EVIDENCE_INDEX.json",
+  "master_plan_lock_path": "工程元数据/MASTER_PLAN_LOCK.json",
+  "publication_profile_path": "工程元数据/PUBLICATION_PROFILE.json",
+  "creative_craft_profile_path": "工程元数据/CREATIVE_CRAFT_PROFILE.json",
+  "source_contamination_baseline_path": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
+  "chapter_filename_format": "CH{num:03d}_{title}.md",
+  "chapter_filename_patterns": ["^CH(?P<num>\\d{3})_(?P<title>.+)\\.md$"],
+  "status": "CANONICAL_LAYOUT_ACTIVE",
+  "migration_boundary": {"last_historical_chapter":"CH070","first_current_workflow_chapter":"CH071"}
 }

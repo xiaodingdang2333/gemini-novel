@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "新书当前流程起源记录",
+  "type": "object",
+  "required": ["receipt_type","project_id","workflow_version","first_current_workflow_chapter","created_from_current_workflow","created_at"],
+  "properties": {
+    "receipt_type": {"const":"CURRENT_WORKFLOW_PROJECT_ORIGIN"},
+    "project_id": {"type":"string","minLength":1},
+    "workflow_version": {"const":"3.0.1"},
+    "first_current_workflow_chapter": {"const":"CH001"},
+    "created_from_current_workflow": {"const":true},
+    "created_at": {"type":"string","minLength":1}
+  },
+  "additionalProperties": false
+}

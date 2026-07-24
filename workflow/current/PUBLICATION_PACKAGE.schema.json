@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "最终发布资料确认包",
+  "type": "object",
+  "required": ["project_id","workflow_version","master_plan_lock_ref","title","synopsis","tags","lead_display","cover_direction","synopsis_gate_receipt_ref","human_confirmed","confirmed_at"],
+  "properties": {
+    "project_id": {"type":"string","minLength":1},
+    "workflow_version": {"const":"3.0.1"},
+    "master_plan_lock_ref": {"type":"string","minLength":1},
+    "title": {"type":"string","minLength":1},
+    "synopsis": {"type":"string","minLength":1},
+    "tags": {"type":"array","minItems":1,"items":{"type":"string","minLength":1}},
+    "lead_display": {"type":"string","minLength":1},
+    "cover_direction": {"type":"string","minLength":1},
+    "cover_prompt_ref": {"type":"string"},
+    "cover_file_ref": {"type":"string"},
+    "synopsis_gate_receipt_ref": {"type":"string","minLength":1},
+    "human_confirmed": {"const":true},
+    "confirmed_at": {"type":"string","minLength":1}
+  },
+  "additionalProperties": false
+}

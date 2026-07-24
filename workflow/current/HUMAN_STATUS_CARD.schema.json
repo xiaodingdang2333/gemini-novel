@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "通俗项目状态卡",
+  "type": "object",
+  "required": ["project_id","workflow_version","current_phase","completed","current_action","current_owner","why_stopped","user_action_required","next_automatic_step","updated_at"],
+  "properties": {
+    "project_id": {"type":"string","minLength":1},
+    "workflow_version": {"type":"string","minLength":1},
+    "current_phase": {"type":"string","minLength":1},
+    "completed": {"type":"array","items":{"type":"string","minLength":1}},
+    "current_action": {"type":"string","minLength":1},
+    "current_owner": {"enum":["USER","EXECUTOR","MACHINE","SERVER","NONE"]},
+    "why_stopped": {"type":"string"},
+    "user_action_required": {"type":"boolean"},
+    "user_action": {"type":"string"},
+    "next_automatic_step": {"type":"string","minLength":1},
+    "internal_details_ref": {"type":"string"},
+    "updated_at": {"type":"string","minLength":1}
+  },
+  "allOf": [
+    {"if":{"properties":{"user_action_required":{"const":true}}},"then":{"required":["user_action"],"properties":{"user_action":{"minLength":1}}}},
+    {"if":{"properties":{"user_action_required":{"const":false}}},"then":{"properties":{"user_action":{"maxLength":0}}}}
+  ],
+  "additionalProperties": false
+}

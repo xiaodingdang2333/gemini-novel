@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.1",
+  "workflow_version": "3.0.1",
+  "initial_phase": "P1_PROJECT_BRIEF",
+  "phases": {
+    "P1_PROJECT_BRIEF": {
+      "next":"P2_RESEARCH",
+      "required_artifacts":["工程元数据/PROJECT_BRIEF.json","状态卡/PROJECT_STATUS_CARD.json"],
+      "human_decision":"PROJECT_BRIEF_CONFIRMATION"
+    },
+    "P2_RESEARCH": {
+      "next":"P3_BOOK_DIRECTION",
+      "required_artifacts":["工程元数据/RESEARCH_RISK_RECEIPT.json","工程元数据/RESEARCH_COVERAGE.json","工程元数据/RESEARCH_REPORT.md","audits/STRUCTURAL_COLLISION_MATRIX.json"]
+    },
+    "P3_BOOK_DIRECTION": {
+      "next":"P4_MASTER_PLAN",
+      "required_artifacts":["工程元数据/BOOK_DIRECTION_OPTIONS.md","audits/BOOK_DIRECTION_DECISION.json"],
+      "human_decision":"BOOK_DIRECTION_CONFIRMATION"
+    },
+    "P4_MASTER_PLAN": {
+      "next":"P5_STORY_STAGE",
+      "required_artifacts":["全书总纲.md","工程元数据/MASTER_PLAN_LOCK.json","L1_卷层/CURRENT_VOLUME.json"],
+      "human_decision":"MASTER_PLAN_CONFIRMATION",
+      "note":"CURRENT_VOLUME.json carries current-volume, next-volume and future-volume lock levels; do not duplicate them into three parallel authority files."
+    },
+    "P5_STORY_STAGE": {
+      "next":"P6_PUBLICATION_PACKAGE_OR_P7_CHAPTER_PRODUCTION",
+      "required_artifacts":["PROJECT_STATE.current_story_stage_ref"]
+    },
+    "P6_PUBLICATION_PACKAGE": {
+      "next":"P7_CHAPTER_PRODUCTION",
+      "required_artifacts":["工程元数据/PUBLICATION_PACKAGE.json"],
+      "human_decision":"PUBLICATION_PACKAGE_CONFIRMATION"
+    },
+    "P7_CHAPTER_PRODUCTION": {
+      "next":"P8_ROLLING_DETAIL_OR_CONTINUE",
+      "required_artifacts":["章节合同/CHxxx_CONTRACT.json","章节授权/CHxxx_PREWRITE_AUTHORIZATION.json","evidence/CHxxx/CHAPTER_EVIDENCE_BUNDLE.json","提交事务/COMMIT_CHxxx_Rn.json"]
+    },
+    "P8_ROLLING_DETAIL": {
+      "next":"P5_STORY_STAGE",
+      "required_artifacts":["VOLUME_DEEP_REVIEW","UPDATED_L1_卷层/CURRENT_VOLUME.json","NEXT_VOLUME_STORY_STAGE_FILES"]
+    },
+    "P9_UPLOAD_AND_FINISH": {
+      "next":"COMPLETE",
+      "required_artifacts":["UPLOAD_AUTHORIZATION","FINAL_BOOK_REVIEW"]
+    }
+  },
+  "transition_rule": "The current phase may advance only when all required artifacts for that phase exist and the applicable human decision is confirmed.",
+  "major_change_transition": "Any major-change trigger returns the project to P4_MASTER_PLAN and requires a new human change receipt."
+}
