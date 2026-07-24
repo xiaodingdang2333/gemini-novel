@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "1.3",
   "workflow_version": "3.0.1",
   "failure_mode": "FAIL_CLOSED_WITH_PLAIN_LANGUAGE_STATUS_CARD",
   "gates": {
@@ -33,6 +33,12 @@
       "requires": ["seven_group_structure","current_volume_match","chapter_range_valid","source_collision_status"],
       "schema_ref": "workflow/current/STORY_STAGE_SEVEN_STEP.schema.json"
     },
+    "BOOK_OPENING_DESIGN": {
+      "before": ["CH001_TASK","CH001_WRITE_AUTHORIZATION"],
+      "applies_when": ["new_project","project_before_ch001_write_authorization"],
+      "requires": ["first_200_abnormal_fact","chapter_1_core_problem","chapter_1_protagonist_goal","chapter_1_core_selling_point","chapter_1_reader_question","first_3_chapters_first_material_change","mainline_causal_relevance"],
+      "policy_ref": "workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json"
+    },
     "PUBLICATION_PACKAGE": {
       "before": "BOOK_CREATION_OR_UPLOAD",
       "requires": ["master_plan_locked","title","synopsis","tags","lead_display","cover_direction","human_confirmation"],
@@ -48,6 +54,25 @@
       "before": "FORMAL_PROMOTION",
       "requires": ["task_completed","continuity_pass","character_pass","source_risk_pass","readability_pass"]
     },
+    "BOOK_OPENING_AUDIT": {
+      "before": "CH001_FORMAL_PROMOTION",
+      "applies_when": ["new_project","project_before_ch001_write_authorization","project_with_ch001_to_ch003_only"],
+      "requires": ["first_200_gate_pass","first_1000_gate_pass","chapter_1_end_gate_pass","score_at_least_80","mainline_causal_relevance","source_originality_pass"],
+      "policy_ref": "workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json"
+    },
+    "FIRST_THREE_CHAPTER_PAYOFF": {
+      "before": "CH004_WRITE_AUTHORIZATION",
+      "applies_when": ["new_project","project_with_ch001_to_ch003_only"],
+      "requires": ["core_selling_point_materially_demonstrated","real_cognition_or_situation_change","opening_promise_not_abandoned"],
+      "policy_ref": "workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json"
+    },
+    "VOLUME_OPENING_LIGHT_GATE": {
+      "before": "NEW_VOLUME_FIRST_CHAPTER_FORMAL_PROMOTION",
+      "applies_when": ["existing_project_after_ch003","new_volume_first_chapter"],
+      "requires_any_one": ["abnormality","contrast","crisis","goal_change","relationship_change","new_cost_or_opportunity"],
+      "hard_score_required": false,
+      "policy_ref": "workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json"
+    },
     "FORMAL_PROMOTION": {
       "requires": ["exact_current_blob","single_evidence_bundle","fact_delta","immutable_before_and_after_state_snapshots","atomic_state_update","committed_transaction","due_cycle_reviews_pass"]
     },
@@ -61,7 +86,8 @@
     },
     "LEGACY_PROJECT_MIGRATION": {
       "before": "NEXT_NEW_CHAPTER_TASK",
-      "requires": ["migration_boundary","current_route_migrated","dynamic_state_migrated","current_volume_pointer","plain_status_card","story_stage_files"]
+      "requires": ["migration_boundary","current_route_migrated","dynamic_state_migrated","current_volume_pointer","plain_status_card","story_stage_files"],
+      "opening_policy": "NO_RETROACTIVE_BLOCK_AFTER_CH003;NEXT_VOLUME_LIGHT_GATE"
     }
   }
 }
