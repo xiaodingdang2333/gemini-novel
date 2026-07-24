@@ -1,15 +1,18 @@
 {
-  "schema_version": "1.4",
+  "schema_version": "1.5",
   "pipeline_id": "SINGLE_STATE_IMMUTABLE_TASK_SINGLE_BUNDLE",
   "workflow_version": "3.0.1",
+  "integrity_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
   "steps": [
     "LOAD_PROJECT_STATE",
     "LOAD_LOCKED_MASTER_PLAN_AND_CURRENT_VOLUME",
     "LOAD_CURRENT_STORY_STAGE",
-    "CREATE_IMMUTABLE_CHAPTER_TASK",
+    "VERIFY_PUBLICATION_PACKAGE_COMPLETE",
+    "CREATE_IMMUTABLE_CHAPTER_TASK_WITH_LENGTH_CONTRACT",
     "ISSUE_SEPARATE_WRITE_AUTHORIZATION",
     "DRAFT_PROSE",
-    "RUN_CHAPTER_FAST_CHECK",
+    "MEASURE_EXACT_BODY_NON_WHITESPACE_CHARACTERS",
+    "RUN_CHAPTER_FAST_CHECK_AND_LENGTH_GATE",
     "BUILD_SINGLE_EVIDENCE_BUNDLE_AND_FACT_DELTA",
     "ATOMIC_PROMOTION",
     "DISPATCH_DUE_CYCLE_REVIEW",
@@ -17,7 +20,7 @@
   ],
   "single_dynamic_state": "工程元数据/PROJECT_STATE.json",
   "single_evidence_bundle_pattern": "evidence/CHxxx/CHAPTER_EVIDENCE_BUNDLE.json",
-  "historical_chapter_policy": "Chapters before the recorded migration boundary keep their immutable historical artifact formats and are validated by their own hashes and committed evidence.",
+  "historical_chapter_policy": "Historical formats remain immutable, but any new range quality claim or merge requires fresh explicit-project exact numeric and publication validation.",
   "current_chapter_task_required_fields": [
     "workflow_version","effective_ruleset_id","project_id","chapter_id","title","chapter_jobs",
     "master_plan_lock_ref","volume_plan_ref","story_stage_ref","planned_chapter_id",
@@ -25,6 +28,13 @@
     "continuity_state_ref","previous_transaction_ref","inherited_open_debts",
     "contract_state","contract_content_sha256"
   ],
+  "planned_target_length_shape": {
+    "type": "object",
+    "required": ["min","max"],
+    "min_must_be_integer": true,
+    "max_must_be_integer": true,
+    "min_lte_max": true
+  },
   "current_write_authorization_required_fields": [
     "workflow_version","effective_ruleset_id","project_id","chapter",
     "immutable_contract_ref","authorized_contract_sha256","authorized_state_ref","authorized_state_fingerprint",
@@ -35,6 +45,12 @@
     "contract_ref","contract_content_sha256","authorization_ref","story_stage_ref",
     "numeric","fast_check","semantic","creative_craft","source_contamination","continuity","final_decision"
   ],
+  "numeric_required_shape": {
+    "required": ["metrics","length_contract","measurement_source"],
+    "measurement_source_const": "MACHINE_EXACT_CURRENT_FORMAL_BLOB",
+    "metrics_required": ["body_chars_non_whitespace"],
+    "estimate_fields_forbidden": ["estimated","executor_estimate","approximate","looks_above_minimum"]
+  },
   "current_transaction_required_fields": [
     "workflow_version","ruleset_id","chapter","authorization_ref","evidence_bundle_ref",
     "formal_utf8_sha256","state_before_ref","state_before_sha256","state_after_ref","state_after_sha256",
@@ -44,8 +60,11 @@
     "task_workflow_and_ruleset_match_current",
     "task_volume_plan_is_immutable_and_exists",
     "task_story_stage_contains_chapter",
+    "task_contains_integer_min_max_length_contract",
     "authorization_binds_exact_task_and_immutable_prewrite_state_snapshot",
     "evidence_binds_exact_formal_blob_and_current_task",
+    "evidence_exact_metrics_equal_runtime_metrics",
+    "length_contract_passes_or_exact_blob_human_exception_passes",
     "fast_check_passes_before_promotion",
     "transaction_binds_immutable_before_and_after_state_snapshots",
     "due_five_volume_and_hundred_chapter_reviews_are_recorded",
@@ -56,15 +75,26 @@
     "target_source": "immutable_chapter_task",
     "quality_over_padding": true,
     "severe_short_default_threshold": 2000,
+    "recommended_default_range": {"min":2300,"max":2800},
     "machine_may_issue_length_exception": false,
+    "executor_review_may_override_numeric_failure": false,
+    "estimate_may_satisfy_gate": false,
     "human_exception_requires": ["exact_formal_sha256","semantic_review_pass","rejected_padding_options","quality_degradation_risk","approved_by_user_or_designated_human"],
     "exception_invalidated_on_blob_change": true
+  },
+  "retrospective_artifact_policy": {
+    "must_be_marked_retrospective": true,
+    "may_not_claim_prewrite_authorization": true,
+    "may_not_default_to_pass": true,
+    "fresh_exact_numeric_validation_required": true,
+    "range_quality_claim_without_fresh_validation": "BLOCKED"
   },
   "review_cycles": {
     "chapter_fast_check": 1,
     "small_review": 5,
     "volume_deep_review": true,
-    "global_review": 100
+    "global_review": 100,
+    "range_quality_claim_requires_explicit_project_integrity_receipt": true
   },
   "writing_upload_separation": true,
   "candidate_validation_never_authorizes_prose": true
