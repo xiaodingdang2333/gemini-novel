@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "LONGFORM_OPENING_TRACTION_1_0",
+  "workflow_version": "3.0.1",
+  "status": "CANONICAL_ACTIVE",
+  "purpose": "Adapt the short-story three-reversal craft principle to long-form openings without forcing every chapter or genre into repeated reversals.",
+  "applicability": {
+    "new_projects": "REQUIRED",
+    "projects_before_ch001_write_authorization": "REQUIRED",
+    "projects_with_ch001_to_ch003_only": "REVIEW_AND_REPAIR_BEFORE_NEXT_FORMAL_PROMOTION",
+    "projects_after_ch003": "NO_RETROACTIVE_BLOCK",
+    "existing_serialized_projects": "APPLY_LIGHT_GATE_AT_NEXT_VOLUME_OPENING",
+    "ordinary_chapters": "NOT_APPLICABLE"
+  },
+  "artifacts": {
+    "opening_design": "工程元数据/开局设计/LONGFORM_OPENING_DESIGN.json",
+    "opening_audit": "工程元数据/开局审计/LONGFORM_OPENING_AUDIT.json"
+  },
+  "design_gate": {
+    "before": ["CH001_TASK", "CH001_WRITE_AUTHORIZATION"],
+    "requires": [
+      "first_200_abnormal_fact",
+      "chapter_1_core_problem",
+      "chapter_1_protagonist_goal",
+      "chapter_1_core_selling_point",
+      "chapter_1_reader_question",
+      "first_3_chapters_first_material_change",
+      "mainline_causal_relevance"
+    ]
+  },
+  "text_gate": {
+    "before": "CH001_FORMAL_PROMOTION",
+    "first_200_non_whitespace_characters": {
+      "requires": [
+        "specific_person",
+        "specific_scene",
+        "observable_event_or_abnormal_fact",
+        "at_least_one_of_abnormality_contrast_reversal",
+        "mainline_or_first_stage_causal_relevance"
+      ],
+      "forbids": [
+        "weather_only_opening",
+        "appearance_only_opening",
+        "waking_routine_only_opening",
+        "background_exposition_without_event",
+        "dream_or_misunderstanding_clickbait_immediately_cancelled"
+      ]
+    },
+    "first_1000_non_whitespace_characters": {
+      "requires": [
+        "protagonist_current_situation",
+        "specific_problem_threat_loss_or_opportunity",
+        "at_least_one_core_selling_point",
+        "protagonist_goal_or_forced_action",
+        "at_least_one_reader_question"
+      ]
+    },
+    "chapter_1_end": {
+      "minimum_hits": 2,
+      "allowed_hits": [
+        "irreversible_or_costly_protagonist_action",
+        "material_situation_change",
+        "larger_problem_cost_or_opportunity_revealed"
+      ],
+      "requires_natural_next_chapter_pull": true
+    },
+    "first_3_chapters": {
+      "requires": [
+        "core_selling_point_materially_demonstrated",
+        "at_least_one_real_cognition_or_situation_change"
+      ],
+      "deadline": "BEFORE_CH004_WRITE_AUTHORIZATION"
+    }
+  },
+  "three_reversal_adaptation": {
+    "dimensions": ["反常", "反差", "反转"],
+    "first_200_minimum_distinct_hits": 1,
+    "first_1000_recommended_cumulative_hits": 2,
+    "chapter_1_all_three_required": false,
+    "ordinary_chapter_requirement": false,
+    "rule": "Reversal remains optional for long-form. Strong abnormality, contrast, crisis, goal or consequential action may provide traction without a forced twist."
+  },
+  "scoring": {
+    "total": 100,
+    "dimensions": {
+      "specificity": 15,
+      "situation_or_event_abnormality": 15,
+      "character_identity_or_situation_contrast": 10,
+      "cognition_or_situation_change": 10,
+      "core_problem_and_goal": 20,
+      "core_selling_point": 15,
+      "protagonist_agency": 10,
+      "mainline_causal_relevance": 5
+    },
+    "pass_score": 80,
+    "repair_score_min": 70,
+    "below_repair_score": "BLOCKED",
+    "zero_score_direct_block_dimensions": [
+      "specificity",
+      "core_problem_and_goal",
+      "mainline_causal_relevance"
+    ]
+  },
+  "direct_block_conditions": [
+    "no_event_in_first_200_non_whitespace_characters",
+    "opening_abnormality_unrelated_to_mainline",
+    "no_goal_or_action_in_chapter_1",
+    "fake_dream_fake_death_or_misunderstanding_immediately_cancels_all_suspense",
+    "copied_or_source-derived_opening_expression"
+  ],
+  "volume_opening_light_gate": {
+    "applies_to": "NEW_VOLUME_FIRST_CHAPTER",
+    "requires_any_one": [
+      "abnormality",
+      "contrast",
+      "crisis",
+      "goal_change",
+      "relationship_change",
+      "new_cost_or_opportunity"
+    ],
+    "hard_score_required": false
+  }
+}
