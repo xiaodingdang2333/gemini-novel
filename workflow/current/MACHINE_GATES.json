@@ -1,7 +1,8 @@
 {
-  "schema_version": "1.3",
+  "schema_version": "1.4",
   "workflow_version": "3.0.1",
   "failure_mode": "FAIL_CLOSED_WITH_PLAIN_LANGUAGE_STATUS_CARD",
+  "integrity_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
   "gates": {
     "ROUTING": {
       "before": "ANY_WORK",
@@ -40,19 +41,25 @@
       "policy_ref": "workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json"
     },
     "PUBLICATION_PACKAGE": {
-      "before": "BOOK_CREATION_OR_UPLOAD",
-      "requires": ["master_plan_locked","title","synopsis","tags","lead_display","cover_direction","human_confirmation"],
+      "before": ["BOOK_CREATION_OR_UPLOAD","CH001_TASK","CHAPTER_PRODUCTION"],
+      "requires": ["master_plan_locked","title","synopsis","tags","lead_display","cover_direction","human_confirmation","publication_directory_present","human_readable_publication_files_present","publication_package_lock_present","final_cover_blob_present"],
+      "required_directory": "发布资料",
+      "required_human_files": ["README.md","书名与作者.md","简介.md","标签.json","主角展示位.json","封面要求.md"],
+      "required_machine_files": ["工程元数据/PUBLICATION_PACKAGE.json","工程元数据/PUBLICATION_PACKAGE_LOCK.json"],
       "synopsis_gate_ref": "workflow/current/SYNOPSIS_GATE.json",
       "cover_prompt_requires_human_approval": true,
-      "final_cover_requires_human_confirmation": true
+      "final_cover_requires_human_confirmation": true,
+      "cover_pending_may_not_enter_chapter_production": true
     },
     "CHAPTER_WRITE": {
       "before": "DRAFT_PROSE",
-      "requires": ["immutable_chapter_task","separate_write_authorization","immutable_prewrite_state_snapshot","volume_plan_ref","story_stage_ref"]
+      "requires": ["immutable_chapter_task","separate_write_authorization","immutable_prewrite_state_snapshot","volume_plan_ref","story_stage_ref","target_length_min","target_length_max"]
     },
     "CHAPTER_FAST_CHECK": {
       "before": "FORMAL_PROMOTION",
-      "requires": ["task_completed","continuity_pass","character_pass","source_risk_pass","readability_pass"]
+      "requires": ["task_completed","continuity_pass","character_pass","source_risk_pass","readability_pass","exact_body_non_whitespace_metrics","exact_metrics_match_current_formal_blob","length_contract_pass"],
+      "estimates_forbidden": true,
+      "executor_review_cannot_override_numeric_failure": true
     },
     "BOOK_OPENING_AUDIT": {
       "before": "CH001_FORMAL_PROMOTION",
@@ -74,10 +81,21 @@
       "policy_ref": "workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json"
     },
     "FORMAL_PROMOTION": {
-      "requires": ["exact_current_blob","single_evidence_bundle","fact_delta","immutable_before_and_after_state_snapshots","atomic_state_update","committed_transaction","due_cycle_reviews_pass"]
+      "requires": ["exact_current_blob","single_evidence_bundle","exact_numeric_metrics","fact_delta","immutable_before_and_after_state_snapshots","atomic_state_update","committed_transaction","due_cycle_reviews_pass"]
+    },
+    "PROJECT_INTEGRITY_BEFORE_QUALITY_CLAIM_OR_MERGE": {
+      "before": ["RANGE_QUALITY_PASS","READY_FOR_REVIEW","MERGE_TO_MAIN"],
+      "requires": ["explicit_target_project_path","all_formal_chapters_checked","per_chapter_numeric_manifest","zero_blocked_chapters","publication_package_complete","receipt_bound_to_current_formal_blob_set","validator_bound_in_receipt"],
+      "active_project_pointer_is_not_sufficient": true,
+      "runtime": "scripts/novel_quality_runtime/validate_any_project_integrity.py",
+      "no_receipt_result": "BLOCKED"
+    },
+    "RETROSPECTIVE_ARTIFACTS": {
+      "requires": ["marked_retrospective","cannot_impersonate_prewrite_authorization","fresh_exact_numeric_revalidation","no_automatic_pass"],
+      "quality_claim_before_revalidation": "BLOCKED"
     },
     "UPLOAD": {
-      "requires": ["formal_current_blob","upload_authorization","idempotent_target"],
+      "requires": ["formal_current_blob","upload_authorization","idempotent_target","project_integrity_receipt_pass"],
       "draft_upload_is_publication": false
     },
     "MAJOR_CHANGE": {
@@ -86,7 +104,7 @@
     },
     "LEGACY_PROJECT_MIGRATION": {
       "before": "NEXT_NEW_CHAPTER_TASK",
-      "requires": ["migration_boundary","current_route_migrated","dynamic_state_migrated","current_volume_pointer","plain_status_card","story_stage_files"],
+      "requires": ["migration_boundary","current_route_migrated","dynamic_state_migrated","current_volume_pointer","plain_status_card","story_stage_files","explicit_project_integrity_scan"],
       "opening_policy": "NO_RETROACTIVE_BLOCK_AFTER_CH003;NEXT_VOLUME_LIGHT_GATE"
     }
   }
