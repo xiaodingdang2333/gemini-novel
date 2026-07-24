@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/short-story/current/RELEASE_INFO_SCHEMA.json",
+  "title": "Short Story Release Information",
+  "type": "object",
+  "required": [
+    "title",
+    "author_account",
+    "platform",
+    "channel_or_category",
+    "one_line_hook",
+    "synopsis",
+    "exact_count",
+    "count_method",
+    "paywall",
+    "cover_path",
+    "upload_manuscript_path",
+    "gate_status"
+  ],
+  "properties": {
+    "title": {"type": "string", "minLength": 1},
+    "author_account": {"type": "string", "minLength": 1},
+    "platform": {"type": "string", "minLength": 1},
+    "channel_or_category": {"type": "string", "minLength": 1},
+    "platform_tags": {"type": "object"},
+    "one_line_hook": {"type": "string", "minLength": 10},
+    "synopsis": {"type": "string", "minLength": 50},
+    "exact_count": {"type": "integer", "minimum": 6000},
+    "count_method": {"const": "title_and_author_excluded; all_whitespace_excluded; punctuation_digits_latin_included"},
+    "paywall": {
+      "type": "object",
+      "required": ["applicability"],
+      "properties": {
+        "applicability": {"enum": ["REQUIRED", "NOT_APPLICABLE", "PENDING_PLATFORM_RULES"]},
+        "ratio": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "before_last_sentence": {"type": ["string", "null"]},
+        "paid_first_sentence": {"type": ["string", "null"]},
+        "seven_step_node": {"type": ["string", "null"]},
+        "reason": {"type": ["string", "null"]}
+      }
+    },
+    "cover_path": {"type": "string", "minLength": 1},
+    "upload_manuscript_path": {"type": "string", "minLength": 1},
+    "gate_status": {"enum": ["PASS", "BLOCKED", "PENDING_PLATFORM_RULES"]}
+  }
+}

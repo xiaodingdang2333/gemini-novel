@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/short-story/current/OPENING_AUDIT.schema.json",
+  "title": "Short Story Opening Audit",
+  "type": "object",
+  "required": [
+    "opening_excerpt",
+    "first_50_specific_abnormal_fact",
+    "first_100_hits",
+    "first_200_core_question",
+    "three_reversal_hits",
+    "dimension_scores",
+    "score",
+    "mainline_causal_relevance",
+    "status"
+  ],
+  "properties": {
+    "opening_excerpt": {"type": "string", "minLength": 100},
+    "first_50_specific_abnormal_fact": {"type": "boolean", "const": true},
+    "first_100_hits": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {"enum": ["反常", "反差", "反转"]}
+    },
+    "first_200_core_question": {"type": "string", "minLength": 1},
+    "three_reversal_hits": {"type": "integer", "minimum": 2, "maximum": 3},
+    "dimension_scores": {
+      "type": "object",
+      "required": ["specificity", "abnormality", "contrast", "reversal", "core_question", "causal_relevance"],
+      "properties": {
+        "specificity": {"type": "integer", "minimum": 1, "maximum": 20},
+        "abnormality": {"type": "integer", "minimum": 1, "maximum": 15},
+        "contrast": {"type": "integer", "minimum": 1, "maximum": 15},
+        "reversal": {"type": "integer", "minimum": 1, "maximum": 15},
+        "core_question": {"type": "integer", "minimum": 1, "maximum": 20},
+        "causal_relevance": {"type": "integer", "minimum": 1, "maximum": 15}
+      }
+    },
+    "score": {"type": "integer", "minimum": 80, "maximum": 100},
+    "mainline_causal_relevance": {"type": "boolean", "const": true},
+    "status": {"const": "PASS"}
+  }
+}

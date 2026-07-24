@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "gates": [
+    {"id": "G00_ROUTE", "required": true, "pass_when": "user_intent is short_story or explicit workflow override"},
+    {"id": "G01_REQUIREMENTS", "required": true, "required_fields": ["platform", "author_account", "audience", "genre_scope", "tone", "target_length"]},
+    {"id": "G02_ORIGINALITY", "required": true, "required_fields": ["title_collision", "name_collision", "mechanism_collision", "plot_skeleton_collision", "source_isolation"], "pass_value": "PASS"},
+    {"id": "G03_PLOT_PRECISION", "required": true, "required_fields": ["concrete_events", "major_character_motives", "explicit_goal_conflict", "closed_loop"], "pass_value": "PASS"},
+    {"id": "G04_SEVEN_STEP", "required": true, "required_fields": ["extreme_target", "obstacle_external", "obstacle_relationship", "obstacle_internal", "effort_1", "effort_2", "effort_3", "stage_result", "destructive_accident", "dark_reversal", "event_ending", "character_ending"]},
+    {"id": "G05_OPENING", "required": true, "required_fields": ["first_50_specific_abnormal_fact", "first_100_two_hits", "first_200_core_question", "score"], "constraints": {"score_min": 80, "three_reversal_hits_min": 2, "zero_dimension_forbidden": true}},
+    {"id": "G06_DRAFT", "required": true, "constraints": {"minimum_non_whitespace_characters": 6000, "padding_forbidden": true}},
+    {"id": "G07_PAYWALL", "required_if": "platform_requires_paywall", "required_fields": ["ratio", "before_last_sentence", "paid_first_sentence", "seven_step_node", "reason"]},
+    {"id": "G08_QA", "required": true, "required_fields": ["count", "plot", "motivation", "seven_step", "opening", "causality", "continuity", "originality", "no_padding", "ending", "paywall"], "pass_value": "PASS"},
+    {"id": "G09_PLATFORM_TAGS", "required_if": "platform == fanqie", "required_groups": ["主分类", "情节", "角色", "情绪", "背景"], "min_each": 1},
+    {"id": "G10_PACKAGE", "required": true, "required_artifacts": ["upload_manuscript", "cover", "release_info", "project_state", "final_audit", "story_card", "motivation_ledger", "opening_audit"]},
+    {"id": "G11_READY", "required": true, "pass_when": "all applicable gates PASS", "result": "READY_TO_UPLOAD"}
+  ],
+  "failure_state": "BLOCKED",
+  "pending_platform_state": "PENDING_PLATFORM_RULES"
+}

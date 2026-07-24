@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/short-story/current/PROJECT_STATE.schema.json",
+  "title": "Short Story Project State",
+  "type": "object",
+  "required": ["schema_version", "story_id", "title", "platform", "author_account", "status", "next_action", "gates"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "story_id": {"type": "string", "pattern": "^SS\\d{3,}$"},
+    "title": {"type": "string", "minLength": 1},
+    "platform": {"type": "string", "minLength": 1},
+    "author_account": {"type": "string", "minLength": 1},
+    "status": {
+      "enum": [
+        "IDEA",
+        "REQUIREMENTS_LOCKED",
+        "ORIGINALITY_PASS",
+        "STORY_CARD_PASS",
+        "OPENING_PASS",
+        "DRAFTING",
+        "EXACT_COUNT_PASS",
+        "QA_PASS",
+        "PACKAGE_PASS",
+        "READY_TO_UPLOAD",
+        "BLOCKED",
+        "PENDING_PLATFORM_RULES"
+      ]
+    },
+    "next_action": {"type": "string", "minLength": 1},
+    "gates": {"type": "object"},
+    "platform_tags": {"type": "object"}
+  }
+}

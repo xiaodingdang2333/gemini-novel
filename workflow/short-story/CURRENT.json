@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "1.0",
+  "status": "CANONICAL_ACTIVE",
+  "human_entry": "workflow/short-story/current/WORKFLOW_CURRENT.md",
+  "machine_entry": "workflow/short-story/current/WORKFLOW_CURRENT.json",
+  "effective_ruleset": "workflow/short-story/current/EFFECTIVE_RULESET.json",
+  "machine_gates": "workflow/short-story/current/MACHINE_GATES.json",
+  "layout_standard": "workflow/short-story/current/PROJECT_LAYOUT_STANDARD.json",
+  "schemas": {
+    "release_info": "workflow/short-story/current/RELEASE_INFO_SCHEMA.json",
+    "project_state": "workflow/short-story/current/PROJECT_STATE.schema.json",
+    "story_card": "workflow/short-story/current/STORY_CARD.schema.json",
+    "motivation_ledger": "workflow/short-story/current/MOTIVATION_LEDGER.schema.json",
+    "opening_audit": "workflow/short-story/current/OPENING_AUDIT.schema.json",
+    "final_audit": "workflow/short-story/current/FINAL_AUDIT.schema.json"
+  },
+  "platform_taxonomies": {
+    "fanqie": "workflow/short-story/current/platforms/fanqie/TAG_TAXONOMY.md"
+  },
+  "validator": "scripts/short_story_quality_runtime/validate_short_story_project.py",
+  "self_audit": "workflow/short-story/current/SELF_AUDIT_REPORT.md",
+  "trigger_policy": "AUTO_ROUTE_WHEN_USER_INTENT_IS_SHORT_STORY",
+  "updated_at": "2026-07-24T00:00:00Z"
+}

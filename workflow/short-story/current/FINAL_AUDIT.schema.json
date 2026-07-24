@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/short-story/current/FINAL_AUDIT.schema.json",
+  "title": "Short Story Final Audit",
+  "type": "object",
+  "required": [
+    "exact_non_whitespace_count",
+    "plot_precision",
+    "motivation",
+    "goal_conflict",
+    "closed_loop",
+    "seven_step",
+    "opening",
+    "causality",
+    "continuity",
+    "originality",
+    "no_padding",
+    "ending",
+    "paywall",
+    "platform_tags",
+    "package",
+    "final_status"
+  ],
+  "properties": {
+    "exact_non_whitespace_count": {"type": "integer", "minimum": 6000},
+    "plot_precision": {"enum": ["PASS", "BLOCKED"]},
+    "motivation": {"enum": ["PASS", "BLOCKED"]},
+    "goal_conflict": {"enum": ["PASS", "BLOCKED"]},
+    "closed_loop": {"enum": ["PASS", "BLOCKED"]},
+    "seven_step": {"enum": ["PASS", "BLOCKED"]},
+    "opening": {"enum": ["PASS", "BLOCKED"]},
+    "causality": {"enum": ["PASS", "BLOCKED"]},
+    "continuity": {"enum": ["PASS", "BLOCKED"]},
+    "originality": {"enum": ["PASS", "BLOCKED"]},
+    "no_padding": {"enum": ["PASS", "BLOCKED"]},
+    "ending": {"enum": ["PASS", "BLOCKED"]},
+    "paywall": {"enum": ["PASS", "NOT_APPLICABLE", "PENDING_PLATFORM_RULES", "BLOCKED"]},
+    "platform_tags": {"enum": ["PASS", "PENDING_PLATFORM_RULES", "BLOCKED"]},
+    "package": {"enum": ["PASS", "BLOCKED"]},
+    "final_status": {"enum": ["READY_TO_UPLOAD", "BLOCKED", "PENDING_PLATFORM_RULES"]}
+  }
+}

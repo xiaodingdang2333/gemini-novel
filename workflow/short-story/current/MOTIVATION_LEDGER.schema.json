@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/short-story/current/MOTIVATION_LEDGER.schema.json",
+  "title": "Short Story Motivation Ledger",
+  "type": "object",
+  "required": ["characters"],
+  "properties": {
+    "characters": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "story_role",
+          "surface_want",
+          "deep_desire",
+          "greatest_fear",
+          "hidden_information",
+          "why_act_now",
+          "why_no_simpler_solution",
+          "motivation_before_reversal",
+          "motivation_after_reversal",
+          "key_actions_and_reasons"
+        ],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "story_role": {"type": "string", "minLength": 1},
+          "surface_want": {"type": "string", "minLength": 1},
+          "deep_desire": {"type": "string", "minLength": 1},
+          "greatest_fear": {"type": "string", "minLength": 1},
+          "hidden_information": {"type": "string", "minLength": 1},
+          "why_act_now": {"type": "string", "minLength": 1},
+          "why_no_simpler_solution": {"type": "string", "minLength": 1},
+          "motivation_before_reversal": {"type": "string", "minLength": 1},
+          "motivation_after_reversal": {"type": "string", "minLength": 1},
+          "key_actions_and_reasons": {"type": "array", "minItems": 1}
+        }
+      }
+    }
+  }
+}

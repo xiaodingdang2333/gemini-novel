@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/short-story/current/STORY_CARD.schema.json",
+  "title": "Short Story Card",
+  "type": "object",
+  "required": [
+    "title",
+    "one_line_hook",
+    "core_event_chain",
+    "goal_conflict",
+    "seven_step",
+    "closed_loop_plan"
+  ],
+  "properties": {
+    "title": {"type": "string", "minLength": 1},
+    "one_line_hook": {"type": "string", "minLength": 10},
+    "core_event_chain": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["cause", "actor", "action", "observable_result", "forced_next_change"],
+        "properties": {
+          "cause": {"type": "string", "minLength": 1},
+          "actor": {"type": "string", "minLength": 1},
+          "action": {"type": "string", "minLength": 1},
+          "observable_result": {"type": "string", "minLength": 1},
+          "forced_next_change": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "goal_conflict": {
+      "type": "object",
+      "required": ["protagonist_goal", "opposing_force", "failure_cost", "pressure", "goal_redefinition"],
+      "properties": {
+        "protagonist_goal": {"type": "string", "minLength": 1},
+        "opposing_force": {"type": "string", "minLength": 1},
+        "failure_cost": {"type": "string", "minLength": 1},
+        "pressure": {"type": "string", "minLength": 1},
+        "goal_redefinition": {"type": "string", "minLength": 1}
+      }
+    },
+    "seven_step": {
+      "type": "object",
+      "required": ["target", "obstacles", "efforts", "stage_result", "destructive_accident", "dark_reversal", "event_ending", "character_ending"]
+    },
+    "closed_loop_plan": {
+      "type": "object",
+      "required": ["opening_abnormality", "core_secret", "motives", "foreshadowing", "event_ending", "character_ending", "cost_and_consequence"]
+    }
+  }
+}

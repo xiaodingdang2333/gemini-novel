@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "workflow": "short-story-production-1.0",
+  "rules": [
+    {"id": "SS-REQ", "path": "workflow/short-story/current/WORKFLOW_CURRENT.md", "sections": ["0", "1"]},
+    {"id": "SS-ORIGINALITY", "path": "workflow/short-story/current/WORKFLOW_CURRENT.md", "sections": ["2"]},
+    {"id": "SS-PLOT", "path": "workflow/short-story/current/WORKFLOW_CURRENT.md", "sections": ["3"]},
+    {"id": "SS-SEVEN", "path": "workflow/short-story/current/WORKFLOW_CURRENT.md", "sections": ["4"]},
+    {"id": "SS-OPENING", "path": "workflow/short-story/current/WORKFLOW_CURRENT.md", "sections": ["5"]},
+    {"id": "SS-PLATFORM", "path": "workflow/short-story/current/WORKFLOW_CURRENT.md", "sections": ["6"]},
+    {"id": "SS-DRAFT", "path": "workflow/short-story/current/WORKFLOW_CURRENT.md", "sections": ["7"]},
+    {"id": "SS-PAYWALL", "path": "workflow/short-story/current/WORKFLOW_CURRENT.md", "sections": ["8"]},
+    {"id": "SS-QA", "path": "workflow/short-story/current/WORKFLOW_CURRENT.md", "sections": ["9"]},
+    {"id": "SS-PACKAGE", "path": "workflow/short-story/current/WORKFLOW_CURRENT.md", "sections": ["10", "11", "12"]},
+    {"id": "SS-FANQIE-TAGS", "path": "workflow/short-story/current/platforms/fanqie/TAG_TAXONOMY.md"}
+  ],
+  "machine_contracts": [
+    "workflow/short-story/current/WORKFLOW_CURRENT.json",
+    "workflow/short-story/current/MACHINE_GATES.json",
+    "workflow/short-story/current/PROJECT_LAYOUT_STANDARD.json",
+    "workflow/short-story/current/RELEASE_INFO_SCHEMA.json",
+    "workflow/short-story/current/PROJECT_STATE.schema.json",
+    "workflow/short-story/current/STORY_CARD.schema.json",
+    "workflow/short-story/current/MOTIVATION_LEDGER.schema.json",
+    "workflow/short-story/current/OPENING_AUDIT.schema.json",
+    "workflow/short-story/current/FINAL_AUDIT.schema.json",
+    "scripts/short_story_quality_runtime/validate_short_story_project.py"
+  ],
+  "legacy_rules": [
+    {
+      "path": "workflow/short-story-pilot/v0.1/SEVEN_STEP_STORY_METHOD_HARD_GATE_20260722.md",
+      "status": "SUPERSEDED_BY_1.0",
+      "migration": "substance incorporated into current workflow"
+    },
+    {
+      "path": "workflow/short-story-pilot/v0.1/FANQIE_SHORT_STORY_TAG_TAXONOMY_20260723.md",
+      "status": "SUPERSEDED_BY_1.0",
+      "migration": "taxonomy copied to current platform directory"
+    }
+  ],
+  "precedence": [
+    "explicit_user_request",
+    "VERSION.json intent_routing",
+    "workflow/short-story/CURRENT.json",
+    "workflow/short-story/current/WORKFLOW_CURRENT.json",
+    "workflow/short-story/current/MACHINE_GATES.json",
+    "workflow/short-story/current/WORKFLOW_CURRENT.md",
+    "legacy rules"
+  ]
+}

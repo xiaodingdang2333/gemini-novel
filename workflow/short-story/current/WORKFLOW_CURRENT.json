@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "short-story-production-1.0",
+  "status": "CANONICAL_ACTIVE",
+  "human_entry": "workflow/short-story/current/WORKFLOW_CURRENT.md",
+  "effective_ruleset": "workflow/short-story/current/EFFECTIVE_RULESET.json",
+  "machine_gates": "workflow/short-story/current/MACHINE_GATES.json",
+  "layout_standard": "workflow/short-story/current/PROJECT_LAYOUT_STANDARD.json",
+  "schemas": {
+    "release_info": "workflow/short-story/current/RELEASE_INFO_SCHEMA.json",
+    "project_state": "workflow/short-story/current/PROJECT_STATE.schema.json",
+    "story_card": "workflow/short-story/current/STORY_CARD.schema.json",
+    "motivation_ledger": "workflow/short-story/current/MOTIVATION_LEDGER.schema.json",
+    "opening_audit": "workflow/short-story/current/OPENING_AUDIT.schema.json",
+    "final_audit": "workflow/short-story/current/FINAL_AUDIT.schema.json"
+  },
+  "validator": "scripts/short_story_quality_runtime/validate_short_story_project.py",
+  "trigger": {
+    "mode": "AUTO_ROUTE_BY_USER_INTENT",
+    "positive_intents": ["写短故事", "写短篇故事", "写短篇小说", "番茄短故事", "短故事终稿", "短故事发布"],
+    "negative_intents": ["长篇小说", "连载长篇", "仅分析现有短故事"],
+    "explicit_user_override_wins": true
+  },
+  "minimum_non_whitespace_characters": 6000,
+  "opening_gate": {
+    "range_non_whitespace_characters": [100, 200],
+    "required_three_reversal_hits": 2,
+    "preferred_three_reversal_hits": 3,
+    "minimum_score": 80,
+    "dimensions": {
+      "specificity": 20,
+      "abnormality": 15,
+      "contrast": 15,
+      "reversal": 15,
+      "core_question": 20,
+      "causal_relevance": 15
+    },
+    "zero_dimension_blocks": true
+  },
+  "plot_precision_gate": {
+    "concrete_events": true,
+    "clear_major_character_motives": true,
+    "explicit_goal_or_conflict": true,
+    "closed_narrative_loop": true
+  },
+  "seven_step_gate": [
+    "extreme_target",
+    "three_distinct_obstacles",
+    "three_rounds_of_effort",
+    "limited_stage_result",
+    "destructive_accident",
+    "dark_reversal",
+    "event_ending",
+    "character_ending"
+  ],
+  "platform_rules": {
+    "fanqie": {
+      "taxonomy": "workflow/short-story/current/platforms/fanqie/TAG_TAXONOMY.md",
+      "required_label_groups": ["主分类", "情节", "角色", "情绪", "背景"],
+      "minimum_per_group": 1
+    },
+    "other_platforms": {
+      "default_status": "PENDING_PLATFORM_RULES",
+      "fanqie_taxonomy_forbidden": true
+    }
+  },
+  "required_artifacts": [
+    "正文/《书名》_上传终稿.md",
+    "封面/《书名》_封面.png",
+    "发布信息/发布信息.md",
+    "工程元数据/PROJECT_STATE.json",
+    "工程元数据/FINAL_AUDIT.json",
+    "工程元数据/STORY_CARD.json",
+    "工程元数据/MOTIVATION_LEDGER.json",
+    "工程元数据/OPENING_AUDIT.json"
+  ],
+  "ready_state": "READY_TO_UPLOAD",
+  "auto_publish_forbidden": true
+}

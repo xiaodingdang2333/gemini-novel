@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.2",
+  "schema_version": "2.3",
   "canonical_workflow_version": "3.0.1",
   "release_type": "PATCH",
   "released_at": "2026-07-24",
@@ -13,6 +13,22 @@
   "canonical_project_state_runtime": "scripts/novel_quality_runtime/validate_project_state.py",
   "previous_canonical_version": "3.0.0",
   "compatibility": "CORRECTIVE_PATCH",
+  "intent_routing": {
+    "long_novel": {
+      "workflow_version": "3.0.1",
+      "pointer": "CURRENT.json",
+      "status": "CANONICAL_ACTIVE"
+    },
+    "short_story": {
+      "workflow_version": "1.0",
+      "pointer": "workflow/short-story/CURRENT.json",
+      "human_entry": "workflow/short-story/current/WORKFLOW_CURRENT.md",
+      "machine_entry": "workflow/short-story/current/WORKFLOW_CURRENT.json",
+      "validator": "scripts/short_story_quality_runtime/validate_short_story_project.py",
+      "trigger_policy": "AUTO_ROUTE_WHEN_USER_INTENT_IS_SHORT_STORY",
+      "status": "CANONICAL_ACTIVE"
+    }
+  },
   "patch_fixes": [
     "replace version-numbered active workflow directory with stable workflow/current path",
     "migrate CURRENT.json and project registry away from deleted legacy routes",
@@ -23,9 +39,11 @@
     "migrate the active project at the CH071 boundary without rewriting historical evidence",
     "limit active GitHub Actions to a five-file infrastructure allowlist and remove completed task workflows",
     "align server sample, write and draft-upload contracts with lawful sources, current state pins, five-chapter small tasks and branch-based long tasks",
-    "keep writing, draft upload and publication as separate authorized states"
+    "keep writing, draft upload and publication as separate authorized states",
+    "register the independent short-story workflow 1.0 and route short-story production intents to it automatically"
   ],
   "historical_records_policy": "Existing project receipts, past audit filenames and committed chapter evidence are immutable historical records and are not renamed.",
   "completed_task_workflow_policy": "Completed project-specific, chapter-range, batch, migration, export and hotfix workflows are archived by Git history and do not remain active GitHub Actions.",
-  "forbidden_parallel_versioning": true
+  "forbidden_parallel_versioning": true,
+  "workflow_family_rule": "Only one active version is allowed inside each workflow family. Long-novel 3.0.1 and short-story 1.0 are separate intent-routed workflow families."
 }

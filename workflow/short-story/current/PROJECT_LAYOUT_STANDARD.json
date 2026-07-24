@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "root_pattern": "short-stories/<BATCH_ID>/<STORY_ID>",
+  "required_directories": ["正文", "封面", "发布信息", "工程元数据"],
+  "required_files": {
+    "正文": "《书名》_上传终稿.md",
+    "封面": "《书名》_封面.png",
+    "发布信息": "发布信息.md",
+    "工程元数据": [
+      "PROJECT_STATE.json",
+      "FINAL_AUDIT.json",
+      "STORY_CARD.json",
+      "MOTIVATION_LEDGER.json",
+      "OPENING_AUDIT.json"
+    ]
+  },
+  "optional_directories": ["素材", "历史版本"],
+  "forbidden_release_sources": ["连续正文_V1.md", "终稿补强.md", "草稿.md"],
+  "naming_rules": {
+    "story_id": "SS followed by at least 3 digits",
+    "batch_id": "stable batch identifier",
+    "single_upload_source": true
+  }
+}
