@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "canonical_workflow_version": "2.3.0",
+  "release_type": "MINOR",
+  "released_at": "2026-07-24",
+  "version_authority": "VERSION.json",
+  "versioning_policy": "workflow/VERSIONING_POLICY.md",
+  "effective_ruleset_manifest": "workflow/v2.2-LTS/EFFECTIVE_RULESET.json",
+  "storage_path_status": {
+    "path": "workflow/v2.2-LTS",
+    "role": "LEGACY_COMPATIBILITY_STORAGE_PATH",
+    "version_authority": false,
+    "note": "目录名暂不迁移，避免大规模路径破坏；当前正式版本只以本文件为准。"
+  },
+  "rules": {
+    "patch_change": "2.3.0 -> 2.3.1，仅限不改变流程语义的修复",
+    "minor_change": "2.3.x -> 2.4.0，新增或调整流程能力但保持兼容",
+    "major_change": "2.x -> 3.0.0，发生不兼容的流程、目录、状态机或门禁重构",
+    "forbidden_parallel_versioning": [
+      "V16",
+      "V19",
+      "内部递增代号被当成正式版本"
+    ]
+  },
+  "previous_canonical_version": "2.2-LTS"
+}
