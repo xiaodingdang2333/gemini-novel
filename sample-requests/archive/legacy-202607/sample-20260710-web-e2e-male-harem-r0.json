@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "request_id": "sample-20260710-web-e2e-male-harem-r0",
+  "status": "completed",
+  "created_at": "2026-07-10T10:14:24+08:00",
+  "requested_by": "web_chatgpt",
+  "requesting_book_branch": "main",
+  "target_platform": "番茄小说",
+  "genre": "男频后宫/多女主",
+  "research_purpose": "WEB_SERVER_E2E_MALE_HAREM_NOVEL_PRODUCTION_TEST: fill OPEN_KNOWLEDGE_GAP_MALE_HAREM_DISTINCT_HEROINES_READER_PROMISE_AND_RELATIONSHIP_ENGINE; source priority Qidian -> Faloo -> Qimao -> Fanqie; compare distinct heroine construction, early multi-heroine reader promise, relationship-mainline coupling, and scalable jealousy/conflict engines without copying plots or prose",
+  "priority": "high",
+  "min_effective_samples": 1,
+  "max_attempts": 5,
+  "fallback_round": 0,
+  "parent_request_id": "",
+  "analysis_engine": "server_scripts",
+  "allow_codex": false,
+  "codex_scope": "none",
+  "legal_access_basis": "automation_allowed",
+  "automation_allowed": true,
+  "books": [
+    {"title":"我真没想重生啊","author":"柳岸花又明","channel":"起点男频都市","identity_confidence":"medium","legal_access_basis":"automation_allowed","automation_allowed":true,"source_hint":"起点优先候选；worker must verify exact title/author/platform identity before acquisition","notes":"Candidate 1 for multi-heroine relationship-engine comparison. Do not infer current ranking or copy plot/prose. If identity/source/legal automation verification fails, skip."},
+    {"title":"重燃2003","author":"长卿还成都","channel":"起点男频都市","identity_confidence":"medium","legal_access_basis":"automation_allowed","automation_allowed":true,"source_hint":"起点优先候选；worker must verify exact title/author/platform identity before acquisition","notes":"Candidate 2 for distinct heroine roles and long-run relationship-state comparison. Do not infer current ranking."},
+    {"title":"逼我重生是吧","author":"幼儿园一把手","channel":"起点男频都市","identity_confidence":"medium","legal_access_basis":"automation_allowed","automation_allowed":true,"source_hint":"起点优先候选；worker must verify exact title/author/platform identity before acquisition","notes":"Candidate 3 for early reader-promise and mainline/relationship coupling comparison. Do not infer current ranking."},
+    {"title":"恋爱要在模拟后","author":"归来细雨中","channel":"起点男频轻小说/恋爱","identity_confidence":"medium","legal_access_basis":"automation_allowed","automation_allowed":true,"source_hint":"起点优先候选；worker must verify exact title/author/platform identity before acquisition","notes":"Candidate 4 for differentiated heroine construction and relationship mechanism comparison. Do not infer current ranking."},
+    {"title":"重生之我要冲浪","author":"睡觉会变白","channel":"起点男频都市","identity_confidence":"medium","legal_access_basis":"automation_allowed","automation_allowed":true,"source_hint":"起点优先候选；worker must verify exact title/author/platform identity before acquisition","notes":"Candidate 5 for male-protagonist agency and relationship/mainline allocation comparison. Do not infer current ranking."}
+  ],
+  "updated_at": "2026-07-10T10:24:11+08:00",
+  "retry_requested": true,
+  "revalidation_reason": "SOURCE_QUALITY_AUDIT added after the initial run rejected candidate 1: selected mirror chapters include multiple non-story notices, tiny fragments, and duplicate chapter numbers. Reprocess the same five-candidate pool from the beginning; stop at the first quality-cleared effective packet."
+}
