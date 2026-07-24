@@ -77,6 +77,8 @@ def main() -> None:
     validated.append("phase_gates")
     run([sys.executable, str(runtime_dir / "validate_project_state.py"), str(root)], root)
     validated.append("project_state")
+    run([sys.executable, str(runtime_dir / "validate_longform_opening_traction.py"), str(root)], root)
+    validated.append("longform_opening_traction")
 
     migration = bool(state.get("migration_boundary"))
     if rank >= 5 or migration or (project / "工程元数据/MASTER_PLAN_LOCK.json").is_file():
