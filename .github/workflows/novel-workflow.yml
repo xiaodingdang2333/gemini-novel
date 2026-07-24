@@ -1,0 +1,43 @@
+name: Novel Workflow Pipeline
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'VERSION.json'
+      - 'CURRENT.json'
+      - 'workflow/**'
+      - 'scripts/novel_quality_runtime/**'
+      - 'novels/**'
+      - '.github/workflows/novel-workflow.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'VERSION.json'
+      - 'CURRENT.json'
+      - 'workflow/**'
+      - 'scripts/novel_quality_runtime/**'
+      - 'novels/**'
+      - '.github/workflows/novel-workflow.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: novel-workflow-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run workflow regression tests
+        run: python scripts/novel_quality_runtime/test_workflow_pipeline.py
+      - name: Validate workflow, project state and chapter evidence chain
+        run: python scripts/novel_quality_runtime/validate_workflow.py .

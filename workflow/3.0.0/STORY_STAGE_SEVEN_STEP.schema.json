@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "当前卷故事阶段七步结构",
+  "type": "object",
+  "required": ["stage_id","goal","why_now","failure_cost","obstacles","effort_progression","payoff","event_ending","character_change","next_stage_trigger"],
+  "properties": {
+    "stage_id": {"type":"string"},
+    "goal": {"type":"string"},
+    "why_now": {"type":"string"},
+    "failure_cost": {"type":"string"},
+    "obstacles": {"type":"array","minItems":1,"items":{"type":"string"}},
+    "effort_progression": {"type":"array","minItems":1,"items":{"type":"string"}},
+    "payoff": {"type":"object","required":["type","result"],"properties":{"type":{"enum":["TRUE_SUCCESS","PARTIAL_SUCCESS","FALSE_SUCCESS"]},"result":{"type":"string"}},"additionalProperties":false},
+    "disruptive_surprise": {"type":["string","null"]},
+    "understanding_reversal": {"type":["string","null"]},
+    "event_ending": {"type":"string"},
+    "character_change": {"type":"string"},
+    "next_stage_trigger": {"type":"string"},
+    "chapter_range": {"type":"string"}
+  },
+  "additionalProperties": false,
+  "notes": [
+    "surprise and reversal are optional",
+    "do not repeat the full structure per chapter",
+    "the stage must preserve earned growth even when the result is damaged"
+  ]
+}
