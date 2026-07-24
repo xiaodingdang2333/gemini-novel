@@ -1,12 +1,32 @@
 # Chapter 1: The Woman Who Wasn't an Executive
 
+The divorce papers were still warm from the printer when Marcus Vale asked his wife to save his company.
+
+Elena looked from the leather portfolio in her hands to the crisis alert lighting up his phone.
+
+Two million views. A woman in a hospital bathroom. Blistered skin. A jar of Vale House cream held beside her face like evidence.
+
+Behind the ballroom doors, eight hundred guests were still applauding the woman Marcus had just named Chief Brand Officer.
+
+Marcus looked past that woman, past his executives, and straight at Elena.
+
+“We need the first response in fifteen minutes.”
+
+Six years of marriage, reduced to paperwork between the main course and dessert—and he still expected her to handle the emergency.
+
+Elena closed the portfolio.
+
+“We?”
+
+Forty-one minutes earlier, she had been saving the same company from a much smaller disaster.
+
 By nine forty-five, Elena Hart had prevented three donors from cornering the CEO, redirected a beauty editor away from a drunk board member, and quietly stopped the event producer from projecting last quarter's confidential sales deck onto a forty-foot screen.
 
 No one thanked her.
 
 That was normal.
 
-Vale House's anniversary gala had been designed to look effortless: champagne under museum lighting, white orchids suspended over the ballroom, a string quartet playing expensive covers of songs everyone pretended not to recognize. Effortless took six months, seventy-two vendor calls, and one woman standing just outside every photograph.
+Vale House's anniversary gala had been designed to look effortless: champagne under museum lighting, white orchids suspended above the ballroom, a string quartet playing expensive covers of songs everyone pretended not to recognize. Effortless took six months, seventy-two vendor calls, and one woman standing just outside every photograph.
 
 Elena was good at standing outside photographs.
 
@@ -28,7 +48,7 @@ Just close enough that everyone with a phone would notice.
 
 Elena watched a photographer pivot toward them. Marcus adjusted his stance by half an inch. Sloane tilted her chin. They had practiced this, whether they admitted it or not.
 
-Elena's phone buzzed.
+Her phone buzzed.
 
 NAOMI: Your husband's comms team just changed the run of show.
 
@@ -158,15 +178,19 @@ The ballroom doors opened. A vice president hurried into the corridor, breathles
 
 “Marcus, we have a situation.”
 
-“I can see that.” Marcus took Naomi's phone and watched the video once without sound. Then he looked at Elena.
+“I can see that.” Marcus took Naomi's phone and watched the video once without sound.
 
-Not at his Chief Brand Officer.
+Then he looked at Elena.
+
+Not at his new Chief Brand Officer.
 
 Not at his communications team.
 
-At Elena.
+At the wife who wasn't an executive.
 
 “We need the first response in fifteen minutes,” he said.
+
+The moment caught up with the one Elena had already lived in her head.
 
 She closed the divorce portfolio.
 
