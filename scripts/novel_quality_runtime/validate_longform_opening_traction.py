@@ -32,6 +32,23 @@ def fail(code: str, detail: object = None) -> None:
     raise SystemExit(1)
 
 
+def manuscript_body(text: str) -> str:
+    lines = text.splitlines()
+    while lines:
+        stripped = lines[0].strip()
+        if not stripped:
+            lines.pop(0)
+            continue
+        if re.match(r"^#{1,6}\s*(第.{1,20}章|CH\d{3}|《.*》)", stripped, flags=re.IGNORECASE):
+            lines.pop(0)
+            continue
+        if stripped.startswith("作者：") or stripped.startswith("作者:"):
+            lines.pop(0)
+            continue
+        break
+    return "\n".join(lines)
+
+
 def compact(text: str) -> str:
     return re.sub(r"\s+", "", text)
 
@@ -98,7 +115,7 @@ def main() -> None:
     prose_matches = sorted((project / "正文").glob("CH001_*.md"))
     if len(prose_matches) != 1:
         fail("CH001_FORMAL_PROSE_UNIQUE_FAIL", [path.name for path in prose_matches])
-    body = compact(prose_matches[0].read_text(encoding="utf-8-sig"))
+    body = compact(manuscript_body(prose_matches[0].read_text(encoding="utf-8-sig")))
     excerpt = compact(str(audit.get("opening_excerpt") or ""))
     if not excerpt or len(excerpt) > 200 or not body.startswith(excerpt):
         fail("LONGFORM_OPENING_EXCERPT_MISMATCH")
