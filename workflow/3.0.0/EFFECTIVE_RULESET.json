@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "ruleset_id": "NOVEL_WORKFLOW_3_0_0_EFFECTIVE_RULESET_20260724",
+  "workflow_version": "3.0.0",
+  "status": "CANONICAL_ACTIVE",
+  "version_authority": "VERSION.json",
+  "required_entries": [
+    "workflow/3.0.0/WORKFLOW_CURRENT.md",
+    "workflow/3.0.0/WORKFLOW_CURRENT.json",
+    "workflow/3.0.0/HUMAN_STATUS_CARD.schema.json",
+    "workflow/3.0.0/PROJECT_BRIEF.schema.json",
+    "workflow/3.0.0/RESEARCH_RISK_POLICY.json",
+    "workflow/3.0.0/ROLLING_PLAN_POLICY.json",
+    "workflow/3.0.0/STORY_STAGE_SEVEN_STEP.schema.json",
+    "workflow/3.0.0/QUALITY_CYCLE_POLICY.json"
+  ],
+  "required_invariants": [
+    "ONE_VERSION_AUTHORITY",
+    "ONE_HUMAN_WORKFLOW_ENTRY",
+    "ONE_MACHINE_WORKFLOW_ENTRY",
+    "NO_PARALLEL_INTERNAL_VERSION_NUMBERS",
+    "MASTER_PLAN_BEFORE_FINAL_PUBLICATION_PACKAGE",
+    "TWO_TO_THREE_COMPLETE_BOOK_OPTIONS",
+    "RESEARCH_DEPTH_MATCHES_COLLISION_RISK",
+    "LEGAL_AND_VERIFIABLE_RESEARCH_MATERIALS_ONLY",
+    "STRUCTURAL_COLLISION_REVIEW_BEFORE_MASTER_PLAN_LOCK",
+    "WHOLE_BOOK_CORE_STRONG_LOCK",
+    "CURRENT_VOLUME_CHAPTER_STRONG_LOCK",
+    "NEXT_VOLUME_GROUP_LEVEL_LOCK",
+    "FUTURE_VOLUME_DIRECTION_ONLY_LOCK",
+    "SEVEN_STEP_EXECUTES_AT_STORY_STAGE_NOT_PER_CHAPTER",
+    "FOUR_CONSOLIDATED_HUMAN_DECISIONS",
+    "FAST_CHAPTER_CHECK",
+    "FIVE_CHAPTER_SMALL_REVIEW",
+    "VOLUME_DEEP_REVIEW_AND_NEXT_VOLUME_DETAILING",
+    "GLOBAL_HUNDRED_CHAPTER_REVIEW",
+    "MAJOR_CHANGE_REQUIRES_HUMAN_APPROVAL",
+    "WRITING_AND_UPLOAD_ARE_SEPARATE",
+    "HISTORICAL_PROJECT_RECEIPTS_ARE_IMMUTABLE_EVIDENCE"
+  ],
+  "canonical_runtimes": {
+    "all": "scripts/novel_quality_runtime/validate_workflow.py",
+    "chapter": "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
+    "project_state": "scripts/novel_quality_runtime/validate_project_state.py"
+  },
+  "supersedes": "NOVEL_WORKFLOW_2_3_0_EFFECTIVE_RULESET_20260724",
+  "legacy_patch_stack_active": false
+}
