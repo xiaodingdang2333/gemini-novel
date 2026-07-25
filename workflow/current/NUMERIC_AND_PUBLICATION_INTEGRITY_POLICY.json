@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "3.0.1",
+  "status": "CANONICAL_ACTIVE",
+  "purpose": "Close the gap between human workflow requirements and executable project validation.",
+  "project_scope": {
+    "active_project_only_forbidden": true,
+    "validator_must_accept_explicit_project_path": true,
+    "merge_or_formal_quality_claim_requires_target_project_receipt": true,
+    "receipt_must_bind": ["project_path", "formal_chapter_range", "formal_blob_set", "publication_package_blob_set", "validator_blob"]
+  },
+  "chapter_length": {
+    "measurement": "BODY_NON_WHITESPACE_CHARACTERS_EXCLUDING_MARKDOWN_TITLE",
+    "contract_required": true,
+    "contract_fields": ["planned_target_length.min", "planned_target_length.max"],
+    "evidence_requires_exact_metrics": true,
+    "estimates_forbidden": true,
+    "default_when_legacy_contract_missing": {"min": 2000, "recommended_min": 2300, "recommended_max": 2800},
+    "below_minimum_result": "BLOCKED",
+    "exception": {
+      "allowed": true,
+      "human_only": true,
+      "exact_formal_blob_binding_required": true,
+      "semantic_review_required": true,
+      "rejected_padding_options_required": true,
+      "machine_may_not_issue": true
+    }
+  },
+  "retrospective_artifacts": {
+    "may_record_history": true,
+    "may_impersonate_prewrite_contract_or_authorization": false,
+    "automatic_pass_forbidden": true,
+    "fresh_exact_numeric_revalidation_required": true,
+    "quality_claim_without_fresh_revalidation": "BLOCKED"
+  },
+  "publication_package": {
+    "required_from_phase": "P6_PUBLICATION_PACKAGE",
+    "required_root_directory": "发布资料",
+    "required_human_files": ["README.md", "书名与作者.md", "简介.md", "标签.json", "主角展示位.json", "封面要求.md"],
+    "required_machine_files": ["工程元数据/PUBLICATION_PACKAGE.json", "工程元数据/PUBLICATION_PACKAGE_LOCK.json"],
+    "final_cover_required_before_chapter_production": true,
+    "final_cover_extensions": [".png", ".jpg", ".jpeg", ".webp"],
+    "cover_pending_may_not_be_locked": true,
+    "human_confirmation_required": true
+  },
+  "quality_claims": {
+    "range_pass_requires_per_chapter_numeric_manifest": true,
+    "range_pass_requires_zero_blocked_chapters": true,
+    "executor_review_cannot_override_numeric_failure": true,
+    "no_machine_receipt_status": "PENDING_MACHINE_VALIDATION",
+    "forbidden_claims_without_receipt": ["QUALITY_PASS", "ALL_CHAPTERS_PASS", "READY_TO_MERGE_AS_VALIDATED"]
+  }
+}

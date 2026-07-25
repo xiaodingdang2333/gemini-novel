@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.3",
+  "schema_version": "1.4",
   "workflow_version": "3.0.1",
   "status": "CANONICAL_ACTIVE",
   "version_authority": "VERSION.json",
@@ -7,6 +7,7 @@
   "effective_ruleset": "workflow/current/EFFECTIVE_RULESET.json",
   "state_machine": "workflow/current/WORKFLOW_STATE_MACHINE.json",
   "machine_gates": "workflow/current/MACHINE_GATES.json",
+  "numeric_and_publication_integrity_policy": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
   "longform_opening_traction_policy": "workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json",
   "active_workflow_allowlist": "workflow/current/ACTIVE_WORKFLOW_ALLOWLIST.json",
   "long_batch_execution_policy": "workflow/current/LONG_BATCH_EXECUTION_POLICY.json",
@@ -23,8 +24,8 @@
     {"id":"P3","name":"整书方向选择","owner":"EXECUTOR_THEN_USER","option_count":{"min":2,"max":3},"human_decision":"BOOK_DIRECTION_CONFIRMATION"},
     {"id":"P4","name":"全书与滚动卷规划","owner":"EXECUTOR_THEN_USER","human_decision":"MASTER_PLAN_CONFIRMATION"},
     {"id":"P5","name":"当前卷故事阶段与开局设计","owner":"EXECUTOR","method":"STORY_STAGE_SEVEN_STEP_PLUS_LONGFORM_OPENING_TRACTION"},
-    {"id":"P6","name":"最终发布资料","owner":"EXECUTOR_THEN_USER","human_decision":"PUBLICATION_PACKAGE_CONFIRMATION"},
-    {"id":"P7","name":"章节生产","owner":"EXECUTOR_WITH_MACHINE_CHECKS"},
+    {"id":"P6","name":"最终发布资料","owner":"EXECUTOR_THEN_USER","human_decision":"PUBLICATION_PACKAGE_CONFIRMATION","requires_human_directory":true,"requires_final_cover_blob":true,"blocks_chapter_production_when_incomplete":true},
+    {"id":"P7","name":"章节生产","owner":"EXECUTOR_WITH_MACHINE_CHECKS","requires_explicit_project_integrity_receipt_before_quality_claim_or_merge":true},
     {"id":"P8","name":"滚动细化与变更","owner":"EXECUTOR_UNLESS_MAJOR_CHANGE"},
     {"id":"P9","name":"上传与完结","owner":"AUTHORIZED_UPLOAD_WORKER"}
   ],
@@ -53,11 +54,21 @@
     "existing_projects_after_ch003_retroactive_block": false,
     "next_volume_light_gate": true
   },
+  "chapter_numeric_integrity": {
+    "contract_min_max_required": true,
+    "measurement": "BODY_NON_WHITESPACE_CHARACTERS_EXCLUDING_MARKDOWN_TITLE",
+    "evidence_exact_metrics_required": true,
+    "estimates_forbidden": true,
+    "below_minimum_blocks_formal_promotion": true,
+    "executor_review_may_not_override": true,
+    "retrospective_artifacts_require_fresh_revalidation": true
+  },
   "quality_cycles": {
-    "per_chapter": "FAST_CHECK",
+    "per_chapter": "FAST_CHECK_PLUS_EXACT_NUMERIC_GATE",
     "every_5_chapters": "SMALL_REVIEW",
     "volume_end": "DEEP_REVIEW_AND_NEXT_VOLUME_DETAILING",
-    "every_100_chapters": "GLOBAL_REVIEW"
+    "every_100_chapters": "GLOBAL_REVIEW",
+    "range_quality_claim": "EXPLICIT_PROJECT_PATH_FULL_RANGE_INTEGRITY_RECEIPT"
   },
   "execution_scale": {
     "small_task_chapters": {"min":1,"max":5,"mode":"small_task"},
@@ -72,8 +83,12 @@
     "authorization_required": true,
     "exact_formal_blob_set_required": true,
     "idempotent_target_required": true,
-    "draft_upload_is_publication": false
+    "draft_upload_is_publication": false,
+    "project_integrity_receipt_required": true
   },
-  "publication_order": "MASTER_PLAN_LOCK_BEFORE_FINAL_TITLE_SYNOPSIS_TAGS_AND_COVER",
-  "legacy_project_policy": "MIGRATE_ACTIVE_AUTHORITY_ON_NEXT_TOUCH;PRESERVE_COMMITTED_HISTORICAL_EVIDENCE;NO_RETROACTIVE_OPENING_BLOCK_AFTER_CH003"
+  "canonical_runtimes": {
+    "explicit_project_integrity": "scripts/novel_quality_runtime/validate_any_project_integrity.py"
+  },
+  "publication_order": "MASTER_PLAN_LOCK_BEFORE_FINAL_TITLE_SYNOPSIS_TAGS_AND_COVER;FINAL_PUBLICATION_DIRECTORY_AND_COVER_BEFORE_CHAPTER_PRODUCTION",
+  "legacy_project_policy": "MIGRATE_ACTIVE_AUTHORITY_ON_NEXT_TOUCH;PRESERVE_COMMITTED_HISTORICAL_EVIDENCE;NO_RETROACTIVE_OPENING_BLOCK_AFTER_CH003;FRESH_EXACT_NUMERIC_VALIDATION_REQUIRED_BEFORE_QUALITY_CLAIM"
 }
