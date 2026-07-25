@@ -1,12 +1,12 @@
 # Chapter 8: Control Is Not a Strategy
 
-Adrian wanted Grant Bell served with an injunction before lunch.
+Adrian wanted an emergency injunction against Grant Bell before lunch.
 
 Elena wanted Grant Bell to keep thinking no one had found him.
 
 They disagreed in Adrian's office with the door closed, Priya seated between them like a diplomat who had already read both countries' nuclear codes.
 
-“He accessed guest records through stolen credentials,” Adrian said. “We shut down Northline's access, notify regulators, and put him under preservation order.”
+“He accessed guest records through stolen credentials,” Adrian said. “We shut down Northline's access, notify regulators, and seek a preservation order covering his accounts and devices.”
 
 “And the second he knows we're watching, every device disappears.”
 
@@ -56,7 +56,7 @@ Adrian looked at Elena. “Define it.”
 
 She did not hesitate.
 
-“Twenty-four hours of monitored silence on Bell. During that time, outside counsel seeks a preservation order for his Northline accounts and devices. Cross Group notifies its cyber insurer and prepares regulator notice without filing unless we confirm guest data beyond the Brooks record was accessed. If Bell touches another guest file or attempts deletion, we shut everything down and serve immediately.”
+“Twenty-four hours of monitored silence on Bell. During that time, outside counsel seeks a preservation order for his Northline accounts and devices. Cross Group notifies its cyber insurer and prepares the required regulatory notices without filing them unless we confirm that guest data beyond the Brooks record was accessed. If Bell touches another guest file or attempts deletion, we shut everything down and serve immediately.”
 
 “And publicly?”
 
@@ -104,7 +104,7 @@ His gaze held hers for half a second too long.
 
 Then Priya closed the contract with unnecessary force.
 
-“Great. Sexual tension later. Cyber notice now.”
+“Whatever this is, schedule it for later. We have a cyber notice to draft.”
 
 Elena blinked.
 
