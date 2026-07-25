@@ -82,7 +82,7 @@ He looked back at the screen.
 
 The manager did.
 
-The account had entered the complaint twice. Once five weeks ago. Once again at 1:36 a.m. last night—forty-two minutes after the viral video began trending.
+The account had accessed the complaint twice: once five weeks ago and again at 1:36 a.m. last night—forty-two minutes after the viral video began trending.
 
 The second visit had not changed the text. It had changed the case code from SECURITY CONCERN to SERVICE EXPERIENCE.
 
