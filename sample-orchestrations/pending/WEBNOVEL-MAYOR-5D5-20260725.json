@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "task_id": "WEBNOVEL-MAYOR-5D5-20260725",
+  "status": "pending",
+  "created_at": "2026-07-25T10:45:00+08:00",
+  "requested_by": "web_chatgpt",
+  "target_platform": "Webnovel English",
+  "research_purpose": "WEBNOVEL-LAST-WITNESS-20260725-R1加强研究补做。围绕暂选方向The Dead City Elects a Mayor Every Night，按五个独立研究职责各配置5个候选样本。服务器依次尝试合法公开材料或用户已授权可获取材料；每个方向取得1个身份核验、质量核验、关键章节包和独立拆解均通过的有效样本后才算完成。不得复制人物、场景顺序、能力表达或整书骨架。",
+  "execution_policy": {
+    "direction_order": "sequential",
+    "candidate_policy": "try_in_order_until_first_effective_or_exhausted",
+    "direction_concurrency": 1
+  },
+  "success_policy": {
+    "mode": "all_directions_must_pass",
+    "required_direction_count": 5,
+    "effective_results_per_direction": 1,
+    "packet_upload_required": true
+  },
+  "directions": [
+    {
+      "direction_id": "D1",
+      "name": "末日首章与前三章商业启动",
+      "functional_duty": "研究欧美男性向末日LitRPG如何在首章建立灾难、能力、不可撤回目标，并在前三章兑现第一次真实后果。",
+      "material_scope": "key_chapter_packet",
+      "full_text_required": false,
+      "material_scope_reason": "重点是首屏、前三章和早期闭环，前6章加中尾段对照足以判断。",
+      "packet_plan": {"front_chapters":6,"middle_chapters":2,"tail_chapters":2,"chapter_concurrency":4},
+      "candidates": [
+        {"title":"Doomsday: An Apocalyptic Prepper/Survival LitRPG","author":"DJ Jacobson","channel":"Royal Road","identity_confidence":"exact","notes":"家庭目标、末日起跑和基地建设承诺。"},
+        {"title":"The RPG Apocalypse","author":"Bombchuu","channel":"Royal Road","identity_confidence":"exact","notes":"系统降临、逃生目标和系列启动。"},
+        {"title":"The Metier Apocalypse","author":"Falbelo","channel":"Royal Road","identity_confidence":"exact","notes":"地堡身份、末日职业和早期行动。"},
+        {"title":"Nobody's Hero","author":"noct","channel":"Royal Road","identity_confidence":"exact","notes":"城市压迫、能力异常和强钩子包装。"},
+        {"title":"When Doomsday Comes, I Can Upgrade My Refuge Infinitely","author":"Xuanting_Official","channel":"Webnovel","identity_confidence":"exact","notes":"Webnovel避难所升级型开篇对照与拥挤元素识别。"}
+      ]
+    },
+    {
+      "direction_id": "D2",
+      "name": "权力命令与隐藏代价机制",
+      "functional_duty": "研究制度、合同、规则或现实改写型能力如何形成可理解的限制、代价、反制和章节钩子。",
+      "material_scope": "key_chapter_packet",
+      "full_text_required": false,
+      "material_scope_reason": "需要观察规则首次展示、第一次反噬和后续一次升级，关键章节包即可。",
+      "packet_plan": {"front_chapters":6,"middle_chapters":2,"tail_chapters":2,"chapter_concurrency":4},
+      "candidates": [
+        {"title":"Demonic City Builder","author":"Cattacomb","channel":"Royal Road","identity_confidence":"exact","notes":"契约、条款漏洞、城市权力和系统反制。"},
+        {"title":"Editor Authority","author":"Unknown / verify on source","channel":"Royal Road","identity_confidence":"medium","notes":"有限资源改写现实，重点核验规则边界和反噬。"},
+        {"title":"The Apocalypse Is Not Up to Code","author":"RealKaiden","channel":"Royal Road","identity_confidence":"exact","notes":"职业规则对抗系统，观察制度能力如何保持节奏。"},
+        {"title":"The Sovereign System","author":"LeeroyCGNA","channel":"Royal Road","identity_confidence":"exact","notes":"统治权限、军事晋升和权力系统反馈。"},
+        {"title":"I Built This City","author":"ThePudding","channel":"Royal Road","identity_confidence":"exact","notes":"系统、政府审计和城市管理的轻喜剧对照。"}
+      ]
+    },
+    {
+      "direction_id": "D3",
+      "name": "城市基础设施与永久资产成长",
+      "functional_duty": "研究个人战斗如何外溢为供电、供水、医疗、防线、人口与城区等永久资产，避免建设线变成清单。",
+      "material_scope": "key_chapter_packet",
+      "full_text_required": false,
+      "material_scope_reason": "抽取开篇、首次设施收益、中段扩张和卷末资产变化即可完成结构判断。",
+      "packet_plan": {"front_chapters":5,"middle_chapters":3,"tail_chapters":2,"chapter_concurrency":4},
+      "candidates": [
+        {"title":"The Protectorate","author":"SKBwrites","channel":"Royal Road","identity_confidence":"exact","notes":"末日社区、城市扩张、地下城与人口责任。"},
+        {"title":"After Surviving the Apocalypse, I Built a City in Another World","author":"NispedanaSan","channel":"Webnovel","identity_confidence":"exact","notes":"领主令牌、基础设施和长篇城市成长。"},
+        {"title":"I Have a Mansion in the Post-apocalyptic World","author":"Morning Star LL","channel":"Webnovel","identity_confidence":"exact","notes":"末世资源、组织招募和帝国扩张。"},
+        {"title":"Empirebound","author":"James Thorn","channel":"Royal Road","identity_confidence":"exact","notes":"市长职责、资源管理和城市到帝国路线。"},
+        {"title":"From Ashes to Empire","author":"MayaKrut","channel":"Royal Road","identity_confidence":"exact","notes":"城市复兴、经济、派系和阶段成果。"}
+      ]
+    },
+    {
+      "direction_id": "D4",
+      "name": "派系竞争与治理冲突",
+      "functional_duty": "研究竞争领导者如何拥有真实支持基础，治理选择如何影响民众、机构、联盟和背叛，而不是反派单纯使坏。",
+      "material_scope": "key_chapter_packet",
+      "full_text_required": false,
+      "material_scope_reason": "需要多个关键政治节点和派系结果对照，不要求整本复制式阅读。",
+      "packet_plan": {"front_chapters":4,"middle_chapters":4,"tail_chapters":2,"chapter_concurrency":4},
+      "candidates": [
+        {"title":"The Sovereign System","author":"LeeroyCGNA","channel":"Royal Road","identity_confidence":"exact","notes":"继承危机、军事组织和政治联盟。"},
+        {"title":"From Ashes to Empire","author":"MayaKrut","channel":"Royal Road","identity_confidence":"exact","notes":"城市派系、背叛、经济和战争。"},
+        {"title":"The Architecture of Continuance","author":"cRoMaToR","channel":"Royal Road","identity_confidence":"exact","notes":"理性主角、长期规划和政治操盘。"},
+        {"title":"Apocalypse: Reborn As A Monster","author":"DreamTickler","channel":"Royal Road","identity_confidence":"exact","notes":"族群领导、王国建设和敌对阵营。"},
+        {"title":"City of Desire","author":"A WAN","channel":"Royal Road","identity_confidence":"exact","notes":"边境城市、商业势力和政治风险，仅作结构反例/对照。"}
+      ]
+    },
+    {
+      "direction_id": "D5",
+      "name": "长线升级与完结收束",
+      "functional_duty": "研究末日升级作品如何从个人求生扩张到基地、城市、区域和世界层级，并在完结时兑现早期承诺。",
+      "material_scope": "key_chapter_packet",
+      "full_text_required": false,
+      "material_scope_reason": "使用开篇、中段转级和尾段收束关键章节包，重点验证升级层级与结局可达性。",
+      "packet_plan": {"front_chapters":4,"middle_chapters":3,"tail_chapters":3,"chapter_concurrency":4},
+      "candidates": [
+        {"title":"The Protectorate","author":"SKBwrites","channel":"Royal Road","identity_confidence":"exact","notes":"三卷完成，社区到城市的层级扩张。"},
+        {"title":"Doomsday: An Apocalyptic Prepper/Survival LitRPG","author":"DJ Jacobson","channel":"Royal Road","identity_confidence":"exact","notes":"已完成第一部，观察生存与基地阶段收束。"},
+        {"title":"Nobody's Hero","author":"noct","channel":"Royal Road","identity_confidence":"exact","notes":"完结城市型系统故事，观察终局兑现。"},
+        {"title":"I Have a Mansion in the Post-apocalyptic World","author":"Morning Star LL","channel":"Webnovel","identity_confidence":"exact","notes":"1608章完结，观察超长线扩张与拖沓风险。"},
+        {"title":"Apocalypse: God-Level Zombie Synthesis System","author":"Hundred Battle Green Armor","channel":"Webnovel","identity_confidence":"exact","notes":"2061章完结，作为重复升级与极长连载反例样本。"}
+      ]
+    }
+  ]
+}
