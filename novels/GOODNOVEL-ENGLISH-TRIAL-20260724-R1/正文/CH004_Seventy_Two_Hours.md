@@ -82,7 +82,7 @@ The same guest had reported that a hotel employee used a master key to enter her
 
 “The hotel's managing director,” Adrian said.
 
-“Who reported to?”
+“Who did he report to?”
 
 “Regional operations.”
 
@@ -172,7 +172,7 @@ Elena continued.
 
 His eyes held hers.
 
-There was no softness in the look. No instant spark conveniently arriving on schedule. Just recognition—sharp, unwilling, and more interesting than charm.
+There was no softness in the look, no easy charm—only recognition, sharp and unwilling.
 
 He reached for the contract.
 
