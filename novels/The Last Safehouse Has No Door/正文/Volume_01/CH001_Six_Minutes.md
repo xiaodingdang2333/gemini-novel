@@ -190,9 +190,7 @@ Marcus lifted it.
 
 A voice spoke into his ear.
 
-Not male. Not female. Not mechanical.
-
-Just near.
+Not male or female. Not mechanical. Just close—close enough to feel like breath.
 
 “East Line service will resume.”
 
@@ -314,7 +312,7 @@ The clock showed 01:41.
 
 A crash sounded through the hospital line.
 
-Someone called for a bag valve mask.
+Someone called for a bag-valve mask.
 
 Evelyn spoke away from the phone, giving three rapid instructions, then returned.
 
