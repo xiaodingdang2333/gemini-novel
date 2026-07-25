@@ -21,7 +21,7 @@ Across the table, someone coughed into a fist.
 
 Adrian entered with Priya and took the seat at the head of the table. He did not introduce Elena as a favor, a special adviser, or an old connection. He simply said, “Ms. Hart is leading crisis strategy for the next seventy-two hours. She has access to all relevant incident materials. If you withhold something because you think it makes your department look bad, assume it will look worse when we find it without you.”
 
-Tom glanced at Adrian. “Leading strategy reports through communications?”
+Tom glanced at Adrian. “So crisis strategy reports to communications?”
 
 “No,” Elena said.
 
