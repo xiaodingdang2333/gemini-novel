@@ -88,6 +88,8 @@ def main() -> None:
     if int(state.get("formal_until", 0) or 0) > 0:
         run([sys.executable, str(runtime_dir / "validate_chapter_pipeline.py"), str(root)], root)
         validated.append("chapter_evidence_chain")
+        run([sys.executable, str(runtime_dir / "validate_english_native_review.py"), str(root)], root)
+        validated.append("english_native_review_gate")
 
     ruleset = read_json(root / version["effective_ruleset_manifest"])
     print(json.dumps({
