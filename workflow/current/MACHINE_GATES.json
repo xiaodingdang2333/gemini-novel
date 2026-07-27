@@ -1,8 +1,9 @@
 {
-  "schema_version": "1.4",
+  "schema_version": "1.5",
   "workflow_version": "3.0.1",
   "failure_mode": "FAIL_CLOSED_WITH_PLAIN_LANGUAGE_STATUS_CARD",
   "integrity_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
+  "english_native_review_policy_ref": "workflow/current/ENGLISH_NATIVE_REVIEW_POLICY.json",
   "gates": {
     "ROUTING": {
       "before": "ANY_WORK",
@@ -61,6 +62,15 @@
       "estimates_forbidden": true,
       "executor_review_cannot_override_numeric_failure": true
     },
+    "ENGLISH_NATIVE_REVIEW": {
+      "before": "FORMAL_PROMOTION",
+      "applies_when_any": ["00_PROJECT.language_is_English","00_PROJECT.primary_language_is_English","PROJECT_STATE.native_english_style_gate_is_active"],
+      "requires": ["direct_english_conception","independent_native_review_artifact","grammar_and_punctuation_pass","idiomatic_collocation_pass","natural_dialogue_pass","native_narrative_rhythm_pass","no_chinese_syntax_transfer","no_sentence_by_sentence_translation_trace","pov_and_tense_consistency_pass","genre_register_fit_pass","mobile_serial_readability_pass","character_voice_consistency_pass"],
+      "required_artifact_pattern": "audits/NATIVE_ENGLISH_REVIEW_CH{num:03d}.json",
+      "required_result": "PASS",
+      "missing_or_failed_result": "BLOCK_FORMAL_PROMOTION",
+      "policy_ref": "workflow/current/ENGLISH_NATIVE_REVIEW_POLICY.json"
+    },
     "BOOK_OPENING_AUDIT": {
       "before": "CH001_FORMAL_PROMOTION",
       "applies_when": ["new_project","project_before_ch001_write_authorization","project_with_ch001_to_ch003_only"],
@@ -81,11 +91,11 @@
       "policy_ref": "workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json"
     },
     "FORMAL_PROMOTION": {
-      "requires": ["exact_current_blob","single_evidence_bundle","exact_numeric_metrics","fact_delta","immutable_before_and_after_state_snapshots","atomic_state_update","committed_transaction","due_cycle_reviews_pass"]
+      "requires": ["exact_current_blob","single_evidence_bundle","exact_numeric_metrics","fact_delta","immutable_before_and_after_state_snapshots","atomic_state_update","committed_transaction","due_cycle_reviews_pass","conditional_language_gates_pass"]
     },
     "PROJECT_INTEGRITY_BEFORE_QUALITY_CLAIM_OR_MERGE": {
       "before": ["RANGE_QUALITY_PASS","READY_FOR_REVIEW","MERGE_TO_MAIN"],
-      "requires": ["explicit_target_project_path","all_formal_chapters_checked","per_chapter_numeric_manifest","zero_blocked_chapters","publication_package_complete","receipt_bound_to_current_formal_blob_set","validator_bound_in_receipt"],
+      "requires": ["explicit_target_project_path","all_formal_chapters_checked","per_chapter_numeric_manifest","zero_blocked_chapters","publication_package_complete","receipt_bound_to_current_formal_blob_set","validator_bound_in_receipt","required_language_review_artifacts_present"],
       "active_project_pointer_is_not_sufficient": true,
       "runtime": "scripts/novel_quality_runtime/validate_any_project_integrity.py",
       "no_receipt_result": "BLOCKED"
@@ -105,7 +115,8 @@
     "LEGACY_PROJECT_MIGRATION": {
       "before": "NEXT_NEW_CHAPTER_TASK",
       "requires": ["migration_boundary","current_route_migrated","dynamic_state_migrated","current_volume_pointer","plain_status_card","story_stage_files","explicit_project_integrity_scan"],
-      "opening_policy": "NO_RETROACTIVE_BLOCK_AFTER_CH003;NEXT_VOLUME_LIGHT_GATE"
+      "opening_policy": "NO_RETROACTIVE_BLOCK_AFTER_CH003;NEXT_VOLUME_LIGHT_GATE",
+      "english_native_review_policy": "APPLY_ON_NEXT_TOUCHED_CHAPTER;REQUIRE_BEFORE_NEW_RANGE_QUALITY_CLAIM"
     }
   }
 }
