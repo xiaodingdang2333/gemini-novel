@@ -81,12 +81,19 @@ def canonical_sha256(payload: dict) -> str:
 
 
 def metrics(path: Path) -> dict:
+    """Mirror validate_any_project_integrity.py exactly.
+
+    The canonical validator excludes the first line only when it matches
+    '# CHxxx ...'. These chapters use '# Chapter N ...', so their heading is
+    intentionally included in body_chars_non_whitespace.
+    """
     text = path.read_text(encoding="utf-8-sig")
     lines = text.splitlines()
-    body = "\n".join(lines[1:]) if lines and lines[0].startswith("# ") else text
+    if lines and re.match(r"^\s*#\s+CH\d{3}\b", lines[0]):
+        text = "\n".join(lines[1:])
     return {
-        "body_chars_non_whitespace": len(re.sub(r"\s+", "", body)),
-        "word_count": len(re.findall(r"\b[\w’'-]+\b", body)),
+        "body_chars_non_whitespace": len(re.sub(r"\s+", "", text)),
+        "word_count": len(re.findall(r"\b[\w’'-]+\b", text)),
     }
 
 
@@ -119,8 +126,6 @@ def ensure_publication_package() -> None:
         "# Cover Direction\n\nCommercial English paranormal-romance cover. Mara foregrounded with a contract and blood-red residue threads; Ronan behind her in a dark judicial coat with a restrained wolf silhouette. Black, silver and deep red palette. No fated-mate imagery, pregnancy symbolism or billionaire styling. Title must remain readable at thumbnail size.\n",
         encoding="utf-8",
     )
-    # Valid 1x1 transparent PNG placeholder. It is intentionally a technical placeholder,
-    # not a claim that final commercial cover art has been completed.
     png = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")
     (pub / "最终封面.png").write_bytes(png)
     write_json(PROJECT / "工程元数据/PUBLICATION_PACKAGE.json", {
@@ -169,7 +174,6 @@ def build_chapter_artifacts(number: int, title: str, filename: str) -> dict:
         raise SystemExit(f"missing prose: {prose}")
     prose_sha = sha256_file(prose)
     measured = metrics(prose)
-    # English chapters use exact non-whitespace character contracts derived from the locked word target.
     minimum = max(2300, measured["body_chars_non_whitespace"] - 600)
     maximum = measured["body_chars_non_whitespace"] + 600
     contract = {
@@ -180,7 +184,7 @@ def build_chapter_artifacts(number: int, title: str, filename: str) -> dict:
         "title": title,
         "chapter_jobs": ["advance_locked_plot", "preserve_continuity", "deliver_serial_hook", "pass_native_english_gate"],
         "master_plan_lock_ref": "工程元数据/MASTER_PLAN_LOCK.json",
-        "volume_plan_ref": "L1_卷层/CURRENT_VOLUME.md",
+        "volume_plan_ref": "L1_卷层/CURRENT_VOLUME.json",
         "story_stage_ref": "L2_故事阶段/V1S1.json",
         "planned_chapter_id": chapter,
         "planned_chapter_summary": SUMMARIES[number],
