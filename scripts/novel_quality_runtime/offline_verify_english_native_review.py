@@ -74,9 +74,9 @@ def main() -> None:
         root,
     )))
 
-    # Full-repository validation is useful, but it may be blocked by unrelated,
-    # pre-existing project/sample-request problems. It is therefore reported as
-    # repository health evidence and does not override the target feature result.
+    # This is intentionally advisory for this feature-specific verifier.
+    # A failure is preserved verbatim so unrelated repository debt is visible,
+    # but only the required target-feature steps determine this script's exit code.
     health = execute(
         "full_repository_health_check",
         [python, str(runtime / "validate_workflow.py"), str(root)],
