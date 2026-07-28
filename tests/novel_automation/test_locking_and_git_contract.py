@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from scripts.novel_automation.git_backend import GitBackendError, assert_safe_branch_name
 from scripts.novel_automation.locking import LockBusyError, exclusive_lock, safe_project_lock_name
+from scripts.novel_automation.server_git_backend import SubprocessGitBackend
 
 
 class GitContractTests(unittest.TestCase):
@@ -21,6 +24,16 @@ class GitContractTests(unittest.TestCase):
             with self.subTest(branch=branch):
                 with self.assertRaises(GitBackendError):
                     assert_safe_branch_name(branch)
+
+    def test_server_git_commands_disable_path_quoting(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            backend = SubprocessGitBackend(source_repo=root, runner_root=root / "runner")
+            completed = subprocess.CompletedProcess(args=[], returncode=0, stdout="", stderr="")
+            with patch("scripts.novel_automation.server_git_backend.subprocess.run", return_value=completed) as run:
+                backend._git("ls-tree", "-r", "--name-only", "origin/novel/example")
+            command = run.call_args.args[0]
+            self.assertEqual(command[:3], ["git", "-c", "core.quotePath=false"])
 
 
 class LockingTests(unittest.TestCase):
