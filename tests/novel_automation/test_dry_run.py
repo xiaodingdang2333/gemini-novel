@@ -1,0 +1,31 @@
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.novel_automation.dry_run import dry_run_checked_out_repository
+
+
+class DryRunTests(unittest.TestCase):
+    def test_dry_run_returns_mode_and_does_not_create_receipts(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            project = root / "novels" / "Book"; (project / "工程元数据").mkdir(parents=True)
+            (project / "草稿").mkdir(); (project / "章节任务").mkdir(); (project / "写作授权").mkdir(); (project / "章节合同").mkdir(); (project / "audits").mkdir()
+            manifest = {
+                "project_id": "book-1", "project_path": "novels/Book", "production_branch": "novel/book",
+                "branch_role": "PRODUCTION", "workflow_version": "3.0.1", "validation_profile": "english-commercial-fiction",
+                "language": "en", "enabled": True, "draft_directory": "草稿", "formal_directory": "正文", "receipt_directory": "audits",
+            }
+            (project / "工程元数据" / "AUTOMATION_MANIFEST.json").write_text(json.dumps(manifest), encoding="utf-8")
+            (project / "工程元数据" / "PROJECT_STATE.json").write_text(json.dumps({"project_id": "book-1", "formal_until": 0, "branch": "novel/book"}), encoding="utf-8")
+            (root / "workflow").mkdir(); (root / "workflow" / "PROJECT_REGISTRY.json").write_text(json.dumps({"projects": [manifest]}), encoding="utf-8")
+            before = sorted(p.relative_to(root).as_posix() for p in root.rglob("*"))
+            result = dry_run_checked_out_repository(repo_root=root, branch="novel/book", input_commit="abc")
+            after = sorted(p.relative_to(root).as_posix() for p in root.rglob("*"))
+            self.assertEqual(before, after)
+            self.assertEqual(result[0]["mode"], "DRY_RUN")
+            self.assertTrue(result[0]["would_write_receipt"])
+            self.assertFalse((project / "audits" / "AUTOMATION_STATUS.json").exists())

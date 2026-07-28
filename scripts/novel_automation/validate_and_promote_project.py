@@ -64,9 +64,10 @@ def validate_project(
     for plan in plans:
         reasons = validate_prerequisites(plan)
         text = plan.draft_path.read_text(encoding="utf-8-sig")
-        contract_path = project_root / "章节合同" / f"{plan.chapter}_LENGTH_CONTRACT.json"
+        contract_path = plan.length_contract_path
         try:
-            contract = load_length_contract(contract_path)
+            length_layout = (manifest.get("artifact_layout") or {}).get("length_contract") or {}
+            contract = load_length_contract(contract_path, provenance=length_layout.get("provenance"))
             length_result = validate_length(text, contract)
             reasons.extend(length_result.reasons)
         except (OSError, ValueError) as exc:
@@ -92,6 +93,7 @@ def validate_project(
             "draft_path": plan.draft_path.relative_to(project_root).as_posix(),
             "task_path": plan.task_path.relative_to(project_root).as_posix(),
             "authorization_path": plan.authorization_path.relative_to(project_root).as_posix(),
+            "length_contract_path": plan.length_contract_path.relative_to(project_root).as_posix(),
             "length": asdict(length_result) if length_result is not None else None,
             "semantic_review": asdict(semantic),
             "result": result,

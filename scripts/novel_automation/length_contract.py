@@ -48,11 +48,25 @@ def count_english_words(text: str) -> int:
     return len(re.findall(r"\b[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\b", body))
 
 
-def load_length_contract(path: Path) -> LengthContract:
+def load_length_contract(path: Path, *, provenance: dict[str, Any] | None = None) -> LengthContract:
     if not path.is_file():
         raise LengthContractError(f"LENGTH_CONTRACT_MISSING:{path}")
+    raw = path.read_text(encoding="utf-8-sig")
+    if path.suffix.lower() == ".md":
+        if not isinstance(provenance, dict) or provenance.get("declared_before_draft") is not True:
+            raise LengthContractError(f"LENGTH_CONTRACT_PROVENANCE_UNVERIFIED:{path}")
+        match = re.search(r"Target length:\s*([\d,]+)\s*[–-]\s*([\d,]+)\s*English words", raw)
+        if not match:
+            raise LengthContractError(f"LENGTH_CONTRACT_PROVENANCE_UNVERIFIED:{path}")
+        return LengthContract(
+            measurement="WORD_COUNT",
+            minimum=int(match.group(1).replace(",", "")),
+            maximum=int(match.group(2).replace(",", "")),
+            source_ref=str(path),
+            version="legacy-markdown-target-length",
+        )
     try:
-        payload: Any = json.loads(path.read_text(encoding="utf-8-sig"))
+        payload: Any = json.loads(raw)
     except json.JSONDecodeError as exc:
         raise LengthContractError(f"LENGTH_CONTRACT_INVALID_JSON:{path}:{exc.msg}") from exc
     if not isinstance(payload, dict):
@@ -62,6 +76,12 @@ def load_length_contract(path: Path) -> LengthContract:
     minimum = payload.get("minimum")
     maximum = payload.get("maximum")
     version = payload.get("version")
+    planned = payload.get("planned_target_length")
+    if measurement is None and isinstance(planned, dict):
+        measurement = payload.get("legacy_measurement", "BODY_NON_WHITESPACE_CHARACTERS")
+        minimum = planned.get("min")
+        maximum = planned.get("max")
+        version = payload.get("legacy_version", "legacy-planned-target-length")
     if measurement not in {"BODY_NON_WHITESPACE_CHARACTERS", "WORD_COUNT"}:
         raise LengthContractError(f"LENGTH_CONTRACT_MEASUREMENT_INVALID:{measurement}")
     if not isinstance(minimum, int) or minimum < 1:
