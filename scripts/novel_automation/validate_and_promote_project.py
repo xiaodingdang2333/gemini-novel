@@ -49,6 +49,12 @@ def _retrospective_length_contract(manifest: dict[str, Any]) -> LengthContract:
     )
 
 
+def _chapter_result_range(rows: list[dict[str, Any]]) -> str | None:
+    if not rows:
+        return None
+    return f"{rows[0]['chapter']}-{rows[-1]['chapter']}"
+
+
 def validate_project(
     *,
     project_root: Path,
@@ -162,14 +168,43 @@ def validate_project(
             first_blocked = plan.chapter
             blocking_reasons = list(reasons)
 
-    status = "PASS" if first_blocked is None else "BLOCKED"
-    formal_after = chapters[-1].number if status == "PASS" else formal_until
+    passing_prefix: list[dict[str, Any]] = []
+    for row in chapter_results:
+        if row["result"] != "PASS":
+            break
+        passing_prefix.append(row)
+
+    if first_blocked is None:
+        status = "PASS"
+        promoted_rows = chapter_results
+        formal_after = chapters[-1].number
+        processed_range = discovered_range
+        output_first_blocked = None
+        output_blocking_reasons: list[str] = []
+    elif passing_prefix:
+        # Promote the longest contiguous PASS prefix and leave the first blocked
+        # chapter for the next dispatcher cycle. Promotion receives only PASS
+        # rows so its atomic range invariants remain unchanged.
+        status = "PASS"
+        promoted_rows = passing_prefix
+        formal_after = int(str(passing_prefix[-1]["chapter"])[2:])
+        processed_range = _chapter_result_range(passing_prefix)
+        output_first_blocked = None
+        output_blocking_reasons = []
+    else:
+        status = "BLOCKED"
+        promoted_rows = chapter_results
+        formal_after = formal_until
+        processed_range = discovered_range
+        output_first_blocked = first_blocked
+        output_blocking_reasons = blocking_reasons
+
     return build_status(
         project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
         input_commit=input_commit, workflow_version=manifest["workflow_version"],
         validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
         formal_until_after=formal_after, discovered_range=discovered_range,
-        processed_range=discovered_range, status=status,
-        first_blocked_chapter=first_blocked, blocking_reasons=blocking_reasons,
-        chapter_results=chapter_results, needs_owner_action=False, retryable=True,
+        processed_range=processed_range, status=status,
+        first_blocked_chapter=output_first_blocked, blocking_reasons=output_blocking_reasons,
+        chapter_results=promoted_rows, needs_owner_action=False, retryable=True,
     )
