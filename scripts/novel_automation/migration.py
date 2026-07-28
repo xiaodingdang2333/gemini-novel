@@ -84,6 +84,30 @@ def standard_status_for_drafts(*, formal_until: int, draft_chapters: Iterable[in
     return "WAITING", ()
 
 
+def resolve_owner_selected_content(
+    *,
+    branch_files: dict[str, dict[str, bytes]],
+    owner_selected_sources: dict[str, str],
+) -> dict[str, bytes]:
+    """Merge files, requiring an explicit owner choice for differing copies."""
+    all_paths = sorted({path for files in branch_files.values() for path in files})
+    resolved: dict[str, bytes] = {}
+    for path in all_paths:
+        candidates = [(branch, files[path]) for branch, files in branch_files.items() if path in files]
+        unique = {content for _, content in candidates}
+        if len(unique) == 1:
+            resolved[path] = candidates[0][1]
+            continue
+        selected_branch = owner_selected_sources.get(path)
+        if selected_branch is None:
+            raise ProjectIdentityError(f"CONTENT_CONFLICT_OWNER_DECISION_REQUIRED:{path}")
+        selected = dict(candidates).get(selected_branch)
+        if selected is None:
+            raise ProjectIdentityError(f"OWNER_SELECTED_SOURCE_MISSING:{path}:{selected_branch}")
+        resolved[path] = selected
+    return resolved
+
+
 def merge_registry_projects(
     *,
     existing_registry: dict[str, Any],

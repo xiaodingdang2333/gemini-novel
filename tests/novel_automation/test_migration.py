@@ -7,6 +7,7 @@ from pathlib import Path
 from scripts.novel_automation.migration import (
     build_project_migration_plan,
     merge_registry_projects,
+    resolve_owner_selected_content,
     standard_status_for_drafts,
     write_migration_plan,
 )
@@ -54,6 +55,20 @@ class MigrationTests(unittest.TestCase):
         )
         self.assertEqual(plan.status, "READY")
         self.assertIn("ARCHIVE_BRANCH:novel/book-ch001-ch001", plan.actions)
+
+    def test_owner_selected_later_copy_edit_resolves_conflict(self) -> None:
+        merged = resolve_owner_selected_content(
+            branch_files={"base": {"正文/CH004.md": b"old"}, "batch": {"正文/CH004.md": b"later"}},
+            owner_selected_sources={"正文/CH004.md": "batch"},
+        )
+        self.assertEqual(merged["正文/CH004.md"], b"later")
+
+    def test_conflict_without_owner_selection_stays_blocked(self) -> None:
+        with self.assertRaisesRegex(ValueError, "CONTENT_CONFLICT_OWNER_DECISION_REQUIRED"):
+            resolve_owner_selected_content(
+                branch_files={"base": {"正文/CH004.md": b"old"}, "batch": {"正文/CH004.md": b"later"}},
+                owner_selected_sources={},
+            )
 
     def test_registry_upgrade_preserves_legacy_rows(self) -> None:
         registry = {"schema_version": "2.0", "projects": [{"project_id": "legacy", "project_path": "novels/Legacy"}]}
