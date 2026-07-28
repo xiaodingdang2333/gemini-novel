@@ -37,9 +37,31 @@
     "chapter_naming_pattern": {"type": "string", "minLength": 1},
     "branch_role": {"enum": ["PRODUCTION", "NON_PRODUCTION", "ARCHIVED_NON_PRODUCTION"], "default": "PRODUCTION"},
     "length_contract_ref": {"type": "string", "minLength": 1},
-    "semantic_review_profile_ref": {"type": "string", "minLength": 1}
-    ,"semantic_review_mode": {"enum": ["GIT_REVIEW_RECEIPT"]}
-    ,"artifact_layout": {
+    "semantic_review_profile_ref": {"type": "string", "minLength": 1},
+    "semantic_review_mode": {"enum": ["GIT_REVIEW_RECEIPT"]},
+    "retrospective_import": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "through_chapter",
+        "prewrite_authorization_claimed",
+        "owner_approved_for_import",
+        "measurement",
+        "minimum",
+        "maximum"
+      ],
+      "properties": {
+        "enabled": {"const": true},
+        "through_chapter": {"type": "integer", "minimum": 1},
+        "prewrite_authorization_claimed": {"const": false},
+        "owner_approved_for_import": {"const": true},
+        "measurement": {"enum": ["BODY_NON_WHITESPACE_CHARACTERS", "WORD_COUNT"]},
+        "minimum": {"type": "integer", "minimum": 1},
+        "maximum": {"type": "integer", "minimum": 1}
+      }
+    },
+    "artifact_layout": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
