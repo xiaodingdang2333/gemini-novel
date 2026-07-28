@@ -1,0 +1,116 @@
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import dataclass, asdict
+from pathlib import Path
+from typing import Any, Iterable
+
+from .project_identity import ProjectIdentity, ProjectIdentityError, is_batch_style_branch, validate_unique_bindings
+
+
+@dataclass(frozen=True)
+class MigrationSource:
+    branch: str
+    role: str
+    content_sha256: dict[str, str]
+
+
+@dataclass(frozen=True)
+class ProjectMigrationPlan:
+    project_id: str
+    project_path: str
+    production_branch: str
+    sources: tuple[MigrationSource, ...]
+    actions: tuple[str, ...]
+    status: str
+
+
+def sha256_bytes(content: bytes) -> str:
+    return hashlib.sha256(content).hexdigest()
+
+
+def build_project_migration_plan(
+    *,
+    project_id: str,
+    project_path: str,
+    production_branch: str,
+    branch_files: dict[str, dict[str, bytes]],
+) -> ProjectMigrationPlan:
+    if is_batch_style_branch(production_branch):
+        raise ProjectIdentityError(f"BATCH_STYLE_PRODUCTION_BRANCH_FORBIDDEN:{production_branch}")
+    sources: list[MigrationSource] = []
+    actions: list[str] = []
+    seen_paths: dict[str, tuple[str, str]] = {}
+    conflicts: list[str] = []
+    for branch, files in sorted(branch_files.items()):
+        role = "PRODUCTION" if branch == production_branch else "ARCHIVED_NON_PRODUCTION"
+        hashes = {path: sha256_bytes(content) for path, content in sorted(files.items())}
+        sources.append(MigrationSource(branch=branch, role=role, content_sha256=hashes))
+        for path, digest in hashes.items():
+            previous = seen_paths.get(path)
+            if previous and previous[1] != digest:
+                conflicts.append(f"CONTENT_CONFLICT:{path}:{previous[0]}:{branch}")
+            else:
+                seen_paths[path] = (branch, digest)
+        if branch != production_branch:
+            actions.append(f"MIGRATE_UNIQUE_CONTENT:{branch}->{production_branch}")
+            actions.append(f"ARCHIVE_BRANCH:{branch}")
+    if conflicts:
+        actions.extend(conflicts)
+        status = "NEEDS_OWNER"
+    else:
+        status = "READY"
+    return ProjectMigrationPlan(
+        project_id=project_id,
+        project_path=project_path.rstrip("/"),
+        production_branch=production_branch,
+        sources=tuple(sources),
+        actions=tuple(actions),
+        status=status,
+    )
+
+
+def merge_registry_projects(
+    *,
+    existing_registry: dict[str, Any],
+    manifests: Iterable[dict[str, Any]],
+) -> dict[str, Any]:
+    existing_rows = existing_registry.get("projects", [])
+    if not isinstance(existing_rows, list):
+        raise ProjectIdentityError("REGISTRY_PROJECTS_LIST_REQUIRED")
+    by_id: dict[str, dict[str, Any]] = {}
+    for row in existing_rows:
+        if not isinstance(row, dict) or not isinstance(row.get("project_id"), str):
+            raise ProjectIdentityError("REGISTRY_PROJECT_OBJECT_REQUIRED")
+        by_id[row["project_id"]] = dict(row)
+    identities: list[ProjectIdentity] = []
+    for manifest in manifests:
+        identity = ProjectIdentity(
+            project_id=str(manifest["project_id"]),
+            project_path=str(manifest["project_path"]).rstrip("/"),
+            production_branch=str(manifest["production_branch"]),
+            branch_role=str(manifest.get("branch_role", "PRODUCTION")),
+        )
+        identities.append(identity)
+        row = by_id.get(identity.project_id, {})
+        row.update({
+            "project_id": identity.project_id,
+            "project_path": identity.project_path,
+            "production_branch": identity.production_branch,
+            "branch_role": identity.branch_role,
+            "automation_manifest_ref": f"{identity.project_path}/工程元数据/AUTOMATION_MANIFEST.json",
+            "automation_enabled": bool(manifest.get("enabled")),
+        })
+        by_id[identity.project_id] = row
+    validate_unique_bindings(identities)
+    result = dict(existing_registry)
+    result["schema_version"] = "3.0"
+    result["semantics"] = "UNIQUE_PROJECT_TO_PRODUCTION_BRANCH_REGISTRY"
+    result["projects"] = [by_id[key] for key in sorted(by_id)]
+    return result
+
+
+def write_migration_plan(path: Path, plan: ProjectMigrationPlan) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(asdict(plan), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
