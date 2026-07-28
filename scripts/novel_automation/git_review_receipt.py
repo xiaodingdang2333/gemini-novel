@@ -59,8 +59,11 @@ def _findings_valid(value: Any) -> bool:
             continue
         if not isinstance(finding, dict):
             return False
+<<<<<<< HEAD
         if set(finding) - {"code", "severity", "message"}:
             return False
+=======
+>>>>>>> origin/feat/unified-novel-production-dispatcher
         if not all(isinstance(finding.get(key), str) for key in ("code", "severity", "message")):
             return False
     return True
