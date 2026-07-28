@@ -18,6 +18,7 @@ class ChapterPlan:
     length_contract_path: Path
     required_gates: tuple[str, ...]
     artifact_errors: tuple[str, ...] = ()
+    retrospective_import: bool = False
 
 
 def required_gates_for_profile(profile: str) -> tuple[str, ...]:
@@ -110,6 +111,18 @@ def resolve_chapter_artifact(
     return existing[0]
 
 
+def _is_retrospective_chapter(manifest: dict[str, Any], chapter: str) -> bool:
+    config = manifest.get("retrospective_import")
+    if not isinstance(config, dict) or config.get("enabled") is not True:
+        return False
+    through = config.get("through_chapter")
+    if not isinstance(through, int) or through < 1:
+        raise ValidationPlanError("RETROSPECTIVE_IMPORT_THROUGH_CHAPTER_INVALID")
+    if config.get("prewrite_authorization_claimed") is not False:
+        raise ValidationPlanError("RETROSPECTIVE_IMPORT_PREWRITE_CLAIM_FORBIDDEN")
+    return int(chapter[2:]) <= through
+
+
 def build_validation_plan(project_root: Path, manifest: dict[str, Any], chapters: list[Path]) -> list[ChapterPlan]:
     profile = str(manifest["validation_profile"])
     gates = required_gates_for_profile(profile)
@@ -117,6 +130,7 @@ def build_validation_plan(project_root: Path, manifest: dict[str, Any], chapters
     plans: list[ChapterPlan] = []
     for draft_path in chapters:
         chapter = draft_path.name[:5]
+        retrospective = _is_retrospective_chapter(manifest, chapter)
         errors: list[str] = []
         paths: list[Path] = []
         for artifact_type in ("task", "authorization", "length_contract"):
@@ -125,12 +139,16 @@ def build_validation_plan(project_root: Path, manifest: dict[str, Any], chapters
             except ValidationPlanError as exc:
                 errors.append(str(exc))
                 paths.append(project_root / "__missing__" / chapter)
-        plans.append(ChapterPlan(chapter, draft_path, paths[0], paths[1], paths[2], gates, tuple(errors)))
+        plans.append(ChapterPlan(
+            chapter, draft_path, paths[0], paths[1], paths[2], gates, tuple(errors), retrospective
+        ))
     return plans
 
 
 def validate_prerequisites(plan: ChapterPlan) -> list[str]:
     reasons: list[str] = list(plan.artifact_errors)
+    if plan.retrospective_import:
+        return reasons
     if not plan.task_path.is_file():
         reasons.append("CHAPTER_TASK_MISSING")
     if not plan.authorization_path.is_file():
