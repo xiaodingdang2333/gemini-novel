@@ -40,7 +40,7 @@ def build_project_migration_plan(
     if is_batch_style_branch(production_branch):
         raise ProjectIdentityError(f"BATCH_STYLE_PRODUCTION_BRANCH_FORBIDDEN:{production_branch}")
     sources: list[MigrationSource] = []
-    actions: list[str] = []
+    pending_actions: list[str] = []
     seen_paths: dict[str, tuple[str, str]] = {}
     conflicts: list[str] = []
     for branch, files in sorted(branch_files.items()):
@@ -54,12 +54,13 @@ def build_project_migration_plan(
             else:
                 seen_paths[path] = (branch, digest)
         if branch != production_branch:
-            actions.append(f"MIGRATE_UNIQUE_CONTENT:{branch}->{production_branch}")
-            actions.append(f"ARCHIVE_BRANCH:{branch}")
+            pending_actions.append(f"MIGRATE_UNIQUE_CONTENT:{branch}->{production_branch}")
+            pending_actions.append(f"ARCHIVE_BRANCH:{branch}")
     if conflicts:
-        actions.extend(conflicts)
+        actions = conflicts
         status = "NEEDS_OWNER"
     else:
+        actions = pending_actions
         status = "READY"
     return ProjectMigrationPlan(
         project_id=project_id,
@@ -69,6 +70,18 @@ def build_project_migration_plan(
         actions=tuple(actions),
         status=status,
     )
+
+
+def standard_status_for_drafts(*, formal_until: int, draft_chapters: Iterable[int]) -> tuple[str, tuple[str, ...]]:
+    numbers = sorted(set(int(number) for number in draft_chapters))
+    next_chapter = formal_until + 1
+    future = [number for number in numbers if number >= next_chapter]
+    if not future:
+        return "IDLE", ()
+    expected = list(range(next_chapter, max(future) + 1))
+    if future != expected:
+        return "BLOCKED", ("MISSING_CONTIGUOUS_CHAPTER",)
+    return "WAITING", ()
 
 
 def merge_registry_projects(
