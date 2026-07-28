@@ -1,0 +1,111 @@
+from __future__ import annotations
+
+import json
+from dataclasses import asdict
+from pathlib import Path
+from typing import Any
+
+from .discovery import discover_contiguous_chapters
+from .length_contract import load_length_contract, validate_length
+from .semantic_review import SemanticReviewer, UnavailableSemanticReviewer, validate_semantic_result
+from .status import build_status
+from .validation_plan import build_validation_plan, validate_prerequisites
+
+
+class ProjectValidationError(ValueError):
+    pass
+
+
+def _load_json(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def validate_project(
+    *,
+    project_root: Path,
+    manifest: dict[str, Any],
+    project_state: dict[str, Any],
+    branch: str,
+    input_commit: str | None,
+    reviewer: SemanticReviewer | None = None,
+) -> dict[str, Any]:
+    reviewer = reviewer or UnavailableSemanticReviewer()
+    formal_until = int(project_state.get("formal_until", 0))
+    drafts_root = project_root / manifest["draft_directory"]
+    discovery = discover_contiguous_chapters(
+        drafts_root,
+        formal_until=formal_until,
+        chapter_pattern=manifest["chapter_naming_pattern"],
+    )
+    if discovery.missing_chapter is not None:
+        chapter = f"CH{discovery.missing_chapter:03d}"
+        return build_status(
+            project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
+            input_commit=input_commit, workflow_version=manifest["workflow_version"],
+            validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
+            formal_until_after=formal_until, discovered_range=discovery.discovered_range,
+            processed_range=None, status="BLOCKED", first_blocked_chapter=chapter,
+            blocking_reasons=("MISSING_CONTIGUOUS_CHAPTER",), chapter_results=(), retryable=True,
+        )
+    if not discovery.chapters:
+        return build_status(
+            project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
+            input_commit=input_commit, workflow_version=manifest["workflow_version"],
+            validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
+            formal_until_after=formal_until, status="IDLE", chapter_results=(), retryable=True,
+        )
+
+    plans = build_validation_plan(project_root, manifest, discovery.chapters)
+    chapter_results: list[dict[str, Any]] = []
+    first_blocked: str | None = None
+    blocking_reasons: list[str] = []
+    for plan in plans:
+        reasons = validate_prerequisites(plan)
+        text = plan.draft_path.read_text(encoding="utf-8-sig")
+        contract_path = project_root / "章节合同" / f"{plan.chapter}_LENGTH_CONTRACT.json"
+        try:
+            contract = load_length_contract(contract_path)
+            length_result = validate_length(text, contract)
+            reasons.extend(length_result.reasons)
+        except (OSError, ValueError) as exc:
+            reasons.append(str(exc) if str(exc) else "LENGTH_CONTRACT_MISSING")
+            length_result = None
+
+        semantic_gates = tuple(g for g in plan.required_gates if g not in {
+            "chapter_task", "write_authorization", "length_contract"
+        })
+        semantic = reviewer.review(
+            text=text, language=manifest["language"], profile=manifest["validation_profile"],
+            dimensions=semantic_gates,
+        )
+        reasons.extend(validate_semantic_result(semantic, semantic_gates))
+        if semantic.status != "PASS":
+            reasons.extend(x for x in semantic.required_revisions if x not in reasons)
+
+        result = "PASS" if not reasons else "BLOCKED"
+        row = {
+            "chapter": plan.chapter,
+            "draft_path": plan.draft_path.relative_to(project_root).as_posix(),
+            "task_path": plan.task_path.relative_to(project_root).as_posix(),
+            "authorization_path": plan.authorization_path.relative_to(project_root).as_posix(),
+            "length": asdict(length_result) if length_result is not None else None,
+            "semantic_review": asdict(semantic),
+            "result": result,
+            "reasons": reasons,
+        }
+        chapter_results.append(row)
+        if reasons and first_blocked is None:
+            first_blocked = plan.chapter
+            blocking_reasons = reasons
+
+    status = "PASS" if first_blocked is None else "BLOCKED"
+    formal_after = formal_until + len(chapter_results) if status == "PASS" else formal_until
+    return build_status(
+        project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
+        input_commit=input_commit, workflow_version=manifest["workflow_version"],
+        validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
+        formal_until_after=formal_after, discovered_range=discovery.discovered_range,
+        processed_range=discovery.discovered_range, status=status,
+        first_blocked_chapter=first_blocked, blocking_reasons=blocking_reasons,
+        chapter_results=chapter_results, needs_owner_action=False, retryable=True,
+    )
