@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "3.0.1",
+  "status": "CANONICAL_ACTIVE",
+  "policy_id": "ONE_NOVEL_ONE_PRODUCTION_BRANCH_20260728",
+  "rule": "ONE_PROJECT_ID_AND_ONE_PROJECT_PATH_MUST_BIND_TO_EXACTLY_ONE_LONG_LIVED_PRODUCTION_BRANCH",
+  "production_branch_prefix": "novel/",
+  "required_identity_sources": [
+    "workflow/PROJECT_REGISTRY.json",
+    "novels/<project>/工程元数据/AUTOMATION_MANIFEST.json",
+    "novels/<project>/工程元数据/PROJECT_STATE.json"
+  ],
+  "required_equal_fields": ["project_id", "project_path", "production_branch"],
+  "forbidden_production_branch_patterns": [
+    "*-chNNN-chNNN",
+    "*-batch-*",
+    "*-volume-*",
+    "*-fix-*",
+    "*-rewrite-*",
+    "*-finalize-*",
+    "*-review-*",
+    "*-qa-*"
+  ],
+  "allowed_non_production_roles": ["NON_PRODUCTION", "ARCHIVED_NON_PRODUCTION"],
+  "conflict_status": "NEEDS_OWNER",
+  "conflict_reason": "MULTIPLE_PRODUCTION_BRANCHES_FOR_PROJECT",
+  "promotion_precondition": "CURRENT_BRANCH_EQUALS_REGISTRY_EQUALS_MANIFEST_EQUALS_PROJECT_STATE",
+  "web_chatgpt_rules": {
+    "new_project": "CREATE_ONE_LONG_LIVED_BRANCH_AND_REGISTER_IT",
+    "existing_project": "REUSE_REGISTERED_PRODUCTION_BRANCH",
+    "batch_branch_creation": "FORBIDDEN",
+    "chapter_range_in_branch_name": "FORBIDDEN"
+  },
+  "server_rules": {
+    "scan_non_production": false,
+    "choose_between_conflicting_branches": false,
+    "promote_when_identity_conflicts": false,
+    "archive_legacy_batch_branches_after_sha_verified_migration": true
+  }
+}
