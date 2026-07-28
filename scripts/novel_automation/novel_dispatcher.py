@@ -32,6 +32,35 @@ class DispatchResult:
     detail: str | None = None
 
 
+ALLOWED_DISPATCH_MODES = {"DRY_RUN", "BLOCKED_ONLY", "FULL"}
+
+
+def _blocked_only_status(status: dict[str, Any]) -> dict[str, Any]:
+    """Convert a would-be PASS into a deterministic non-promoting result."""
+    if status.get("status") != "PASS":
+        return status
+    reasons = list(status.get("blocking_reasons", []))
+    reasons.append("PROMOTION_DISABLED_BY_MODE")
+    return build_status(
+        project_id=status["project_id"],
+        project_path=status["project_path"],
+        branch=status["branch"],
+        workflow_version=status["workflow_version"],
+        validation_profile=status.get("validation_profile"),
+        formal_until_before=int(status["formal_until_before"]),
+        formal_until_after=int(status["formal_until_before"]),
+        status="BLOCKED",
+        input_commit=status.get("input_commit"),
+        discovered_range=status.get("discovered_range"),
+        processed_range=status.get("processed_range"),
+        first_blocked_chapter=status.get("first_blocked_chapter"),
+        blocking_reasons=reasons,
+        chapter_results=status.get("chapter_results", []),
+        needs_owner_action=False,
+        retryable=False,
+    )
+
+
 def _load_registry(repo_root: Path) -> dict[str, Any]:
     path = repo_root / "automation" / "PROJECT_REGISTRY.json"
     if not path.is_file():
@@ -54,6 +83,7 @@ def dispatch_checked_out_repository(
     branch: str,
     input_commit: str,
     reviewer: Any = None,
+    allow_promotion: bool = True,
 ) -> list[dict[str, Any]]:
     """Process the single project canonically bound to this production branch."""
     assert_safe_branch_name(branch)
@@ -81,6 +111,8 @@ def dispatch_checked_out_repository(
                 input_commit=input_commit,
                 reviewer=reviewer,
             )
+            if not allow_promotion:
+                status = _blocked_only_status(status)
         except ProjectIdentityError as exc:
             mapped = status_for_identity_error(exc)
             status = build_status(
@@ -134,8 +166,13 @@ def run_dispatch_cycle(
     backend: GitBackend,
     runner_root: Path,
     reviewer: Any = None,
+    mode: str = "DRY_RUN",
 ) -> list[DispatchResult]:
     """Fetch and process candidate branches independently."""
+    if mode not in ALLOWED_DISPATCH_MODES:
+        raise ValueError(f"INVALID_DISPATCH_MODE:{mode}")
+    if mode == "DRY_RUN":
+        raise ValueError("DRY_RUN_REQUIRES_READ_ONLY_ENTRYPOINT")
     output: list[DispatchResult] = []
     lock_root = runner_root / "locks"
     with exclusive_lock(lock_root / "dispatcher.lock"):
@@ -159,6 +196,7 @@ def run_dispatch_cycle(
                             branch=branch,
                             input_commit=backend.business_source_commit(snapshot=snapshot),
                             reviewer=reviewer,
+                            allow_promotion=mode == "FULL",
                         )
                         material = [row for row in rows if row["status"] not in {"UNCHANGED", "IDLE"}]
                         output_commit = None

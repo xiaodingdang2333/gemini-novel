@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from scripts.novel_automation.semantic_review import SemanticReviewResult
+from scripts.novel_automation.novel_dispatcher import _blocked_only_status
 from scripts.novel_automation.validate_and_promote_project import validate_project
 
 
@@ -20,6 +21,19 @@ class PassingReviewer:
 
 
 class ProjectEngineTests(unittest.TestCase):
+    def test_blocked_only_converts_pass_without_advancing_state(self) -> None:
+        status = {
+            "project_id": "book-001", "project_path": "novels/Book", "branch": "novel/book",
+            "workflow_version": "3.0.1", "validation_profile": "english-commercial-fiction",
+            "formal_until_before": 0, "formal_until_after": 1, "status": "PASS", "input_commit": "abc",
+            "discovered_range": "CH001-CH001", "processed_range": "CH001-CH001",
+            "chapter_results": [{"chapter": "CH001", "result": "PASS"}], "blocking_reasons": [],
+        }
+        blocked = _blocked_only_status(status)
+        self.assertEqual(blocked["status"], "BLOCKED")
+        self.assertEqual(blocked["formal_until_before"], 0)
+        self.assertEqual(blocked["formal_until_after"], 0)
+        self.assertIn("PROMOTION_DISABLED_BY_MODE", blocked["blocking_reasons"])
     def _project(self, root: Path, *, language: str = "zh-CN") -> tuple[Path, dict, dict]:
         project = root / "novels" / "Book"
         for name in ("草稿", "章节任务", "写作授权", "章节合同"):
