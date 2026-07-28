@@ -8,14 +8,18 @@ from .discovery import discover_projects
 from .git_backend import GitBackend, assert_safe_branch_name
 from .locking import LockBusyError, exclusive_lock, safe_project_lock_name
 from .project_identity import (
+    ProjectIdentityError,
     identity_from_manifest,
     load_json,
     registry_identities,
+    status_for_identity_error,
     validate_three_way_binding,
     validate_unique_bindings,
 )
+from .promotion import apply_successful_promotion
 from .receipts import same_fingerprint, write_receipts
 from .static_policy import assert_no_forbidden_validation_scripts
+from .status import build_status
 from .validate_and_promote_project import validate_project
 
 
@@ -35,12 +39,12 @@ def _load_registry(repo_root: Path) -> dict[str, Any]:
     return load_json(path)
 
 
-def _registry_identity_for_project(registry: dict[str, Any], project_id: str):
+def _registry_identity_for(registry: dict[str, Any], project_id: str):
     identities = registry_identities(registry)
     validate_unique_bindings(identities)
-    matches = [item for item in identities if item.project_id == project_id]
+    matches = [row for row in identities if row.project_id == project_id and row.branch_role == "PRODUCTION"]
     if len(matches) != 1:
-        raise ValueError(f"REGISTRY_PRODUCTION_BINDING_REQUIRED:{project_id}:{len(matches)}")
+        raise ProjectIdentityError(f"REGISTRY_PRODUCTION_BINDING_REQUIRED:{project_id}:{len(matches)}")
     return matches[0]
 
 
@@ -51,42 +55,67 @@ def dispatch_checked_out_repository(
     input_commit: str,
     reviewer: Any = None,
 ) -> list[dict[str, Any]]:
-    """Process the single automation-enabled project bound to this production branch."""
+    """Process the single project canonically bound to this production branch."""
     assert_safe_branch_name(branch)
     assert_no_forbidden_validation_scripts(repo_root)
     registry = _load_registry(repo_root)
-    projects = [project for project in discover_projects(repo_root) if project.identity.production_branch == branch]
-    if len(projects) > 1:
-        raise ValueError(f"PRODUCTION_BRANCH_BOUND_TO_MULTIPLE_PROJECTS:{branch}")
-    if not projects:
-        return []
-
-    project = projects[0]
-    state_path = project.root / "工程元数据" / "PROJECT_STATE.json"
-    state = load_json(state_path)
-    registry_identity = _registry_identity_for_project(registry, project.identity.project_id)
-    validate_three_way_binding(
-        registry_identity=registry_identity,
-        manifest_identity=identity_from_manifest(project.manifest),
-        project_state=state,
-        current_branch=branch,
-    )
-    status = validate_project(
-        project_root=project.root,
-        manifest=project.manifest,
-        project_state=state,
-        branch=branch,
-        input_commit=input_commit,
-        reviewer=reviewer,
-    )
-    receipt_dir = project.root / project.manifest["receipt_directory"]
-    status_path = receipt_dir / "AUTOMATION_STATUS.json"
-    if same_fingerprint(status_path, status["fingerprint"]):
-        return [{"project_id": project.identity.project_id, "status": "UNCHANGED", "payload": status}]
-    failure = status if status["status"] in {"BLOCKED", "NEEDS_OWNER", "INTERNAL_ERROR"} else None
-    run = status if status["status"] == "PASS" else None
-    write_receipts(receipt_dir=receipt_dir, status_payload=status, run_payload=run, failure_payload=failure)
-    return [{"project_id": project.identity.project_id, "status": status["status"], "payload": status}]
+    results: list[dict[str, Any]] = []
+    for project in discover_projects(repo_root):
+        if project.identity.production_branch != branch:
+            continue
+        state_path = project.root / "工程元数据" / "PROJECT_STATE.json"
+        state = load_json(state_path)
+        try:
+            registry_identity = _registry_identity_for(registry, project.identity.project_id)
+            validate_three_way_binding(
+                registry_identity=registry_identity,
+                manifest_identity=identity_from_manifest(project.manifest),
+                project_state=state,
+                current_branch=branch,
+            )
+            status = validate_project(
+                project_root=project.root,
+                manifest=project.manifest,
+                project_state=state,
+                branch=branch,
+                input_commit=input_commit,
+                reviewer=reviewer,
+            )
+        except ProjectIdentityError as exc:
+            mapped = status_for_identity_error(exc)
+            status = build_status(
+                project_id=project.identity.project_id,
+                project_path=project.identity.project_path,
+                branch=branch,
+                input_commit=input_commit,
+                workflow_version=project.manifest["workflow_version"],
+                validation_profile=project.manifest.get("validation_profile"),
+                formal_until_before=int(state.get("formal_until", 0)),
+                formal_until_after=int(state.get("formal_until", 0)),
+                status=mapped["status"],
+                blocking_reasons=mapped["blocking_reasons"],
+                needs_owner_action=mapped["needs_owner_action"],
+                retryable=False,
+            )
+        receipt_dir = project.root / project.manifest["receipt_directory"]
+        status_path = receipt_dir / "AUTOMATION_STATUS.json"
+        if same_fingerprint(status_path, status["fingerprint"]):
+            results.append({"project_id": project.identity.project_id, "status": "UNCHANGED", "payload": status})
+            continue
+        if status["status"] == "PASS":
+            apply_successful_promotion(
+                project_root=project.root,
+                manifest=project.manifest,
+                project_state_path=state_path,
+                status_payload=status,
+            )
+        failure = status if status["status"] in {"BLOCKED", "NEEDS_OWNER", "INTERNAL_ERROR"} else None
+        run = status if status["status"] == "PASS" else None
+        write_receipts(receipt_dir=receipt_dir, status_payload=status, run_payload=run, failure_payload=failure)
+        results.append({"project_id": project.identity.project_id, "status": status["status"], "payload": status})
+    if len(results) > 1:
+        raise ProjectIdentityError(f"MULTIPLE_PROJECTS_BOUND_TO_BRANCH:{branch}")
+    return results
 
 
 def run_dispatch_cycle(
@@ -104,14 +133,12 @@ def run_dispatch_cycle(
             try:
                 assert_safe_branch_name(branch)
                 snapshot = backend.prepare_worktree(branch=branch, project_id=branch)
-                projects = [
-                    project for project in discover_projects(snapshot.worktree)
-                    if project.identity.production_branch == branch
-                ]
-                if len(projects) > 1:
-                    raise ValueError(f"PRODUCTION_BRANCH_BOUND_TO_MULTIPLE_PROJECTS:{branch}")
+                projects = [p for p in discover_projects(snapshot.worktree) if p.identity.production_branch == branch]
                 if not projects:
+                    output.append(DispatchResult("UNKNOWN", branch, "IDLE", None, "NO_BOUND_PROJECT"))
                     continue
+                if len(projects) != 1:
+                    raise ProjectIdentityError(f"MULTIPLE_PROJECTS_BOUND_TO_BRANCH:{branch}")
                 project = projects[0]
                 lock_path = lock_root / safe_project_lock_name(project.identity.project_id)
                 try:
@@ -128,7 +155,7 @@ def run_dispatch_cycle(
                             expected = backend.current_remote_commit(branch)
                             output_commit = backend.commit_and_push(
                                 snapshot=snapshot,
-                                message=f"automation({project.identity.project_id}): update novel receipts",
+                                message=f"automation({project.identity.project_id}): validate and promote chapters",
                                 expected_remote_commit=expected,
                             )
                         status = rows[0]["status"] if rows else "IDLE"
