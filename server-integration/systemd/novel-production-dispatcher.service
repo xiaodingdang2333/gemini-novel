@@ -9,7 +9,9 @@ User=admin
 Group=admin
 WorkingDirectory=/home/admin/chatgpt-novel-production-system
 Environment=PYTHONUNBUFFERED=1
+Environment=NOVEL_SOURCE_REPO=/home/admin/chatgpt-novel-production-system
 Environment=NOVEL_RUNNER_ROOT=/home/admin/chatgpt-novel-production-system-runner
+EnvironmentFile=-/home/admin/chatgpt-novel-production-system-runner/dispatcher.env
 ExecStart=/usr/bin/python3 -m scripts.novel_automation.server_entrypoint
 NoNewPrivileges=true
 PrivateTmp=true
