@@ -28,10 +28,14 @@ def main() -> int:
     runner_root = Path(os.environ.get("NOVEL_RUNNER_ROOT", "/home/admin/chatgpt-novel-production-system-runner"))
     backend = SubprocessGitBackend(source_repo=source_repo, runner_root=runner_root)
     reviewer = _reviewer_from_environment()
+    allowed_raw = os.environ.get("NOVEL_ALLOWED_BRANCHES", "").strip()
+    allowed_branches = {item.strip() for item in allowed_raw.split(",") if item.strip()} if allowed_raw else None
     if mode == "DRY_RUN":
         backend.fetch()
         results = []
         for branch in backend.list_candidate_branches():
+            if allowed_branches is not None and branch not in allowed_branches:
+                continue
             snapshot = backend.prepare_worktree(branch=branch, project_id=branch)
             results.extend(dry_run_checked_out_repository(
                 repo_root=snapshot.worktree,
@@ -41,6 +45,9 @@ def main() -> int:
         payload = {"mode": "DRY_RUN", "results": results}
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return 1 if any(row.get("status", {}).get("status") == "INTERNAL_ERROR" for row in results) else 0
+    if allowed_branches is not None:
+        original = backend.list_candidate_branches
+        backend.list_candidate_branches = lambda: [b for b in original() if b in allowed_branches]  # type: ignore[method-assign]
     results = run_dispatch_cycle(backend=backend, runner_root=runner_root, reviewer=reviewer, mode=mode)
     print(json.dumps({"mode": mode, "results": [result.__dict__ for result in results]}, ensure_ascii=False, indent=2))
     return 1 if any(result.status == "INTERNAL_ERROR" for result in results) else 0
