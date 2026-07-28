@@ -10,7 +10,13 @@ from .discovery import (
     discover_chapter_files,
     format_range,
 )
-from .length_contract import count_english_words, count_non_whitespace_characters, load_length_contract, validate_length
+from .length_contract import (
+    LengthContract,
+    count_english_words,
+    count_non_whitespace_characters,
+    load_length_contract,
+    validate_length,
+)
 from .git_review_receipt import GIT_REVIEW_RECEIPT, REQUIRED_DIMENSIONS, load_and_validate_receipt
 from .semantic_review import SemanticReviewer, UnavailableSemanticReviewer, validate_semantic_result
 from .status import build_status
@@ -19,6 +25,28 @@ from .validation_plan import build_validation_plan, validate_prerequisites
 
 class ProjectValidationError(ValueError):
     pass
+
+
+def _retrospective_length_contract(manifest: dict[str, Any]) -> LengthContract:
+    config = manifest.get("retrospective_import")
+    if not isinstance(config, dict):
+        raise ProjectValidationError("RETROSPECTIVE_IMPORT_CONFIG_MISSING")
+    minimum = config.get("minimum")
+    maximum = config.get("maximum")
+    measurement = config.get("measurement")
+    if measurement not in {"BODY_NON_WHITESPACE_CHARACTERS", "WORD_COUNT"}:
+        raise ProjectValidationError("RETROSPECTIVE_IMPORT_MEASUREMENT_INVALID")
+    if not isinstance(minimum, int) or minimum < 1:
+        raise ProjectValidationError("RETROSPECTIVE_IMPORT_MINIMUM_INVALID")
+    if not isinstance(maximum, int) or maximum < minimum:
+        raise ProjectValidationError("RETROSPECTIVE_IMPORT_MAXIMUM_INVALID")
+    return LengthContract(
+        measurement=measurement,
+        minimum=minimum,
+        maximum=maximum,
+        source_ref="AUTOMATION_MANIFEST.retrospective_import",
+        version="retrospective-import-v1",
+    )
 
 
 def validate_project(
@@ -72,8 +100,15 @@ def validate_project(
         }
         contract_path = plan.length_contract_path
         try:
-            length_layout = (manifest.get("artifact_layout") or {}).get("length_contract") or {}
-            contract = load_length_contract(contract_path, provenance=length_layout.get("provenance"))
+            if plan.retrospective_import:
+                contract = _retrospective_length_contract(manifest)
+                observed_length["contract_bound"] = True
+                observed_length["contract_source"] = "RETROSPECTIVE_IMPORT_POLICY"
+            else:
+                length_layout = (manifest.get("artifact_layout") or {}).get("length_contract") or {}
+                contract = load_length_contract(contract_path, provenance=length_layout.get("provenance"))
+                observed_length["contract_bound"] = True
+                observed_length["contract_source"] = "IMMUTABLE_CHAPTER_CONTRACT"
             length_result = validate_length(text, contract)
             reasons.extend(length_result.reasons)
         except (OSError, ValueError) as exc:
@@ -115,6 +150,8 @@ def validate_project(
             "task_path": plan.task_path.relative_to(project_root).as_posix(),
             "authorization_path": plan.authorization_path.relative_to(project_root).as_posix(),
             "length_contract_path": plan.length_contract_path.relative_to(project_root).as_posix(),
+            "retrospective_import": plan.retrospective_import,
+            "prewrite_authorization_claimed": False if plan.retrospective_import else True,
             "length": asdict(length_result) if length_result is not None else None,
             "observed_length": observed_length,
             "semantic_review": asdict(semantic),
