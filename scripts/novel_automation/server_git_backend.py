@@ -65,14 +65,17 @@ class SubprocessGitBackend:
         if (worktree / ".git").exists():
             self._git("fetch", self.remote, cwd=worktree)
             current_branch = self._git("branch", "--show-current", cwd=worktree).stdout.strip()
-            if current_branch != branch:
+            if current_branch not in {"", branch}:
                 raise GitBackendError(f"WORKTREE_BRANCH_MISMATCH:{worktree}:{current_branch}:{branch}")
             self._git("merge", "--ff-only", remote_ref, cwd=worktree)
         elif worktree.exists() and any(worktree.iterdir()):
             raise GitBackendError(f"WORKTREE_PATH_NOT_EMPTY:{worktree}")
         else:
             worktree.parent.mkdir(parents=True, exist_ok=True)
-            self._git("worktree", "add", "--track", "-b", branch, str(worktree), remote_ref)
+            # Detached worktrees avoid colliding with an already checked-out
+            # local branch (for example a migration/audit worktree). Pushes
+            # still target the exact branch explicitly in commit_and_push.
+            self._git("worktree", "add", "--detach", str(worktree), remote_ref)
         actual = self._git("rev-parse", "HEAD", cwd=worktree).stdout.strip()
         return BranchSnapshot(branch=branch, commit=actual, worktree=worktree)
 
