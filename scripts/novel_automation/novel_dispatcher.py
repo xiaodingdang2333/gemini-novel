@@ -30,6 +30,10 @@ class DispatchResult:
     status: str
     output_commit: str | None
     detail: str | None = None
+    source_commit: str | None = None
+    fingerprint: str | None = None
+    first_blocked_chapter: str | None = None
+    blocking_reasons: tuple[str, ...] = ()
 
 
 ALLOWED_DISPATCH_MODES = {"DRY_RUN", "BLOCKED_ONLY", "FULL"}
@@ -208,7 +212,17 @@ def run_dispatch_cycle(
                                 expected_remote_commit=expected,
                             )
                         status = rows[0]["status"] if rows else "IDLE"
-                        output.append(DispatchResult(project.identity.project_id, branch, status, output_commit))
+                        payload = rows[0].get("payload", {}) if rows else {}
+                        output.append(DispatchResult(
+                            project.identity.project_id,
+                            branch,
+                            status,
+                            output_commit,
+                            source_commit=payload.get("source_commit"),
+                            fingerprint=payload.get("fingerprint"),
+                            first_blocked_chapter=payload.get("first_blocked_chapter"),
+                            blocking_reasons=tuple(payload.get("blocking_reasons", [])),
+                        ))
                 except LockBusyError as exc:
                     output.append(DispatchResult(project.identity.project_id, branch, "WAITING", None, str(exc)))
             except Exception as exc:
