@@ -1,0 +1,12 @@
+[Unit]
+Description=Run unified novel production dispatcher every minute
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+AccuracySec=10s
+Persistent=true
+Unit=novel-production-dispatcher.service
+
+[Install]
+WantedBy=timers.target
