@@ -16,6 +16,41 @@ def _write_json(path: Path, payload: dict[str, Any]) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _validate_status_payload(payload: dict[str, Any]) -> None:
+    required = (
+        "project_id", "project_path", "branch", "workflow_version",
+        "validation_profile", "formal_until_before", "formal_until_after",
+        "status", "chapter_results", "blocking_reasons",
+        "needs_owner_action", "retryable",
+    )
+    missing = [key for key in required if key not in payload]
+    if missing:
+        raise ReceiptError("AUTOMATION_STATUS_FIELDS_MISSING:" + ",".join(missing))
+    rebuilt = build_status(
+        project_id=payload["project_id"],
+        project_path=payload["project_path"],
+        branch=payload["branch"],
+        workflow_version=payload["workflow_version"],
+        validation_profile=payload["validation_profile"],
+        formal_until_before=payload["formal_until_before"],
+        formal_until_after=payload["formal_until_after"],
+        status=payload["status"],
+        input_commit=payload.get("input_commit"),
+        output_commit=payload.get("output_commit"),
+        discovered_range=payload.get("discovered_range"),
+        processed_range=payload.get("processed_range"),
+        first_blocked_chapter=payload.get("first_blocked_chapter"),
+        blocking_reasons=payload["blocking_reasons"],
+        chapter_results=payload["chapter_results"],
+        needs_owner_action=payload["needs_owner_action"],
+        retryable=payload["retryable"],
+        started_at=payload.get("started_at"),
+        finished_at=payload.get("finished_at"),
+    )
+    if payload.get("fingerprint") != rebuilt["fingerprint"]:
+        raise ReceiptError("AUTOMATION_STATUS_FINGERPRINT_MISMATCH")
+
+
 def write_receipts(
     *,
     receipt_dir: Path,
@@ -23,14 +58,8 @@ def write_receipts(
     run_payload: dict[str, Any] | None = None,
     failure_payload: dict[str, Any] | None = None,
 ) -> None:
-    status = str(status_payload.get("status"))
-    build_status(**{key: status_payload[key] for key in (
-        "project_id", "project_path", "branch", "input_commit", "workflow_version",
-        "validation_profile", "formal_until_before", "formal_until_after",
-        "discovered_range", "processed_range", "status", "chapter_results",
-        "blocking_reasons", "first_blocked_chapter", "needs_owner_action",
-        "retryable", "runner_version", "started_at", "finished_at"
-    )}, output_commit=status_payload.get("output_commit"))
+    _validate_status_payload(status_payload)
+    status = str(status_payload["status"])
     _write_json(receipt_dir / "AUTOMATION_STATUS.json", status_payload)
     if status == "PASS":
         if run_payload is None:
