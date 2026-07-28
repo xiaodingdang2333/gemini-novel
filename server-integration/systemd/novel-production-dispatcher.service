@@ -7,18 +7,19 @@ Wants=network-online.target
 Type=oneshot
 User=admin
 Group=admin
-WorkingDirectory=/home/admin/chatgpt-novel-production-system
+WorkingDirectory=/home/admin/chatgpt-novel-production-system-runner/production-dispatcher
 Environment=PYTHONUNBUFFERED=1
 Environment=NOVEL_SOURCE_REPO=/home/admin/chatgpt-novel-production-system
 Environment=NOVEL_RUNNER_ROOT=/home/admin/chatgpt-novel-production-system-runner
-EnvironmentFile=-/home/admin/chatgpt-novel-production-system-runner/dispatcher.env
+EnvironmentFile=/home/admin/.config/unified-novel-dispatcher/environment
 ExecStart=/usr/bin/python3 -m scripts.novel_automation.server_entrypoint
+Nice=10
 NoNewPrivileges=true
 PrivateTmp=true
-ProtectSystem=full
+ProtectSystem=strict
 ProtectHome=read-only
-ReadWritePaths=/home/admin/chatgpt-novel-production-system /home/admin/chatgpt-novel-production-system-runner
-TimeoutStartSec=0
+ReadWritePaths=/home/admin/chatgpt-novel-production-system/.git /home/admin/chatgpt-novel-production-system-runner /tmp /home/admin/.cache
+TimeoutStartSec=1800
 
 [Install]
 WantedBy=multi-user.target
