@@ -10,7 +10,7 @@ from .discovery import (
     discover_chapter_files,
     format_range,
 )
-from .length_contract import load_length_contract, validate_length
+from .length_contract import count_english_words, count_non_whitespace_characters, load_length_contract, validate_length
 from .semantic_review import SemanticReviewer, UnavailableSemanticReviewer, validate_semantic_result
 from .status import build_status
 from .validation_plan import build_validation_plan, validate_prerequisites
@@ -64,6 +64,11 @@ def validate_project(
     for plan in plans:
         reasons = validate_prerequisites(plan)
         text = plan.draft_path.read_text(encoding="utf-8-sig")
+        observed_length = {
+            "measurement": "WORD_COUNT" if manifest.get("language") == "en" else "BODY_NON_WHITESPACE_CHARACTERS",
+            "measured": count_english_words(text) if manifest.get("language") == "en" else count_non_whitespace_characters(text),
+            "contract_bound": False,
+        }
         contract_path = plan.length_contract_path
         try:
             length_layout = (manifest.get("artifact_layout") or {}).get("length_contract") or {}
@@ -95,6 +100,7 @@ def validate_project(
             "authorization_path": plan.authorization_path.relative_to(project_root).as_posix(),
             "length_contract_path": plan.length_contract_path.relative_to(project_root).as_posix(),
             "length": asdict(length_result) if length_result is not None else None,
+            "observed_length": observed_length,
             "semantic_review": asdict(semantic),
             "result": result,
             "reasons": reasons,
