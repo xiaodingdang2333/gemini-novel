@@ -146,7 +146,7 @@ def run_dispatch_cycle(
                         rows = dispatch_checked_out_repository(
                             repo_root=snapshot.worktree,
                             branch=branch,
-                            input_commit=snapshot.commit,
+                            input_commit=backend.business_source_commit(snapshot=snapshot),
                             reviewer=reviewer,
                         )
                         material = [row for row in rows if row["status"] != "UNCHANGED"]

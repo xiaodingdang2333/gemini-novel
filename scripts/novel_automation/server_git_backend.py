@@ -9,6 +9,11 @@ from .project_identity import is_batch_style_branch
 
 
 class SubprocessGitBackend:
+    RECEIPT_ONLY_PATHS = {
+        "audits/AUTOMATION_STATUS.json",
+        "audits/LAST_FAILURE.json",
+        "audits/LAST_RUN.json",
+    }
     def __init__(self, *, source_repo: Path, runner_root: Path, remote: str = "origin") -> None:
         self.source_repo = source_repo.resolve()
         self.runner_root = runner_root.resolve()
@@ -75,6 +80,18 @@ class SubprocessGitBackend:
         assert_safe_branch_name(branch)
         self.fetch()
         return self._git("rev-parse", f"{self.remote}/{branch}").stdout.strip()
+
+    def business_source_commit(self, *, snapshot) -> str:
+        """Walk past commits that only contain automation receipt files."""
+        commit = snapshot.commit
+        while True:
+            parent = self._git("rev-parse", f"{commit}^", check=False)
+            if parent.returncode != 0:
+                return commit
+            changed = self._git("diff-tree", "--no-commit-id", "--name-only", "-r", commit).stdout.splitlines()
+            if not changed or any(path not in self.RECEIPT_ONLY_PATHS for path in changed):
+                return commit
+            commit = parent.stdout.strip()
 
     def commit_and_push(self, *, snapshot: BranchSnapshot, message: str, expected_remote_commit: str) -> str | None:
         worktree = snapshot.worktree

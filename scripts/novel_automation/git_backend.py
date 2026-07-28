@@ -38,6 +38,10 @@ class GitBackend(Protocol):
         """
         ...
 
+    def business_source_commit(self, *, snapshot: BranchSnapshot) -> str:
+        """Return the latest commit containing business input changes."""
+        ...
+
 
 def assert_safe_branch_name(branch: str) -> None:
     if not branch or branch == "main" or branch.startswith("refs/"):

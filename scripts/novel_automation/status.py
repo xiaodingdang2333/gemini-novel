@@ -57,6 +57,7 @@ def build_status(
         "blocking_reasons": reasons,
         "chapter_results": chapters,
         "runner_version": RUNNER_VERSION,
+        "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
     }
     return {
         "schema_version": "1.0",
@@ -64,7 +65,9 @@ def build_status(
         "project_path": project_path,
         "branch": branch,
         "input_commit": input_commit,
+        "source_commit": input_commit,
         "output_commit": output_commit,
+        "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
         "workflow_version": workflow_version,
         "validation_profile": validation_profile,
         "formal_until_before": formal_until_before,

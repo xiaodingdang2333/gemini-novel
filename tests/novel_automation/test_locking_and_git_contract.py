@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.novel_automation.git_backend import GitBackendError, assert_safe_branch_name
+from scripts.novel_automation.git_backend import BranchSnapshot, GitBackendError, assert_safe_branch_name
 from scripts.novel_automation.locking import LockBusyError, exclusive_lock, safe_project_lock_name
 from scripts.novel_automation.server_git_backend import SubprocessGitBackend
 
@@ -34,6 +34,23 @@ class GitContractTests(unittest.TestCase):
                 backend._git("ls-tree", "-r", "--name-only", "origin/novel/example")
             command = run.call_args.args[0]
             self.assertEqual(command[:3], ["git", "-c", "core.quotePath=false"])
+
+    def test_business_source_commit_skips_receipt_only_commit(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args: str) -> str:
+                return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
+            git("init", "-q")
+            git("config", "user.email", "fixture@example.test")
+            git("config", "user.name", "Fixture")
+            (root / "草稿.md").write_text("business", encoding="utf-8")
+            git("add", "草稿.md"); git("commit", "-qm", "business input")
+            source = git("rev-parse", "HEAD")
+            (root / "audits").mkdir(); (root / "audits" / "LAST_FAILURE.json").write_text("{}", encoding="utf-8")
+            git("add", "audits/LAST_FAILURE.json"); git("commit", "-qm", "automation receipt")
+            head = git("rev-parse", "HEAD")
+            backend = SubprocessGitBackend(source_repo=root, runner_root=root / "runner")
+            self.assertEqual(backend.business_source_commit(snapshot=BranchSnapshot("novel/book", head, root)), source)
 
 
 class LockingTests(unittest.TestCase):
