@@ -46,8 +46,9 @@ class GitContractTests(unittest.TestCase):
             (root / "草稿.md").write_text("business", encoding="utf-8")
             git("add", "草稿.md"); git("commit", "-qm", "business input")
             source = git("rev-parse", "HEAD")
-            (root / "audits").mkdir(); (root / "audits" / "LAST_FAILURE.json").write_text("{}", encoding="utf-8")
-            git("add", "audits/LAST_FAILURE.json"); git("commit", "-qm", "automation receipt")
+            receipt = root / "novels" / "Fixture" / "audits" / "LAST_FAILURE.json"
+            receipt.parent.mkdir(parents=True); receipt.write_text("{}", encoding="utf-8")
+            git("add", "novels/Fixture/audits/LAST_FAILURE.json"); git("commit", "-qm", "automation receipt")
             head = git("rev-parse", "HEAD")
             backend = SubprocessGitBackend(source_repo=root, runner_root=root / "runner")
             self.assertEqual(backend.business_source_commit(snapshot=BranchSnapshot("novel/book", head, root)), source)

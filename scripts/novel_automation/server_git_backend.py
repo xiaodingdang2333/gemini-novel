@@ -9,10 +9,10 @@ from .project_identity import is_batch_style_branch
 
 
 class SubprocessGitBackend:
-    RECEIPT_ONLY_PATHS = {
-        "audits/AUTOMATION_STATUS.json",
-        "audits/LAST_FAILURE.json",
-        "audits/LAST_RUN.json",
+    RECEIPT_ONLY_NAMES = {
+        "AUTOMATION_STATUS.json",
+        "LAST_FAILURE.json",
+        "LAST_RUN.json",
     }
     def __init__(self, *, source_repo: Path, runner_root: Path, remote: str = "origin") -> None:
         self.source_repo = source_repo.resolve()
@@ -89,7 +89,7 @@ class SubprocessGitBackend:
             if parent.returncode != 0:
                 return commit
             changed = self._git("diff-tree", "--no-commit-id", "--name-only", "-r", commit).stdout.splitlines()
-            if not changed or any(path not in self.RECEIPT_ONLY_PATHS for path in changed):
+            if not changed or any(Path(path).name not in self.RECEIPT_ONLY_NAMES for path in changed):
                 return commit
             commit = parent.stdout.strip()
 
