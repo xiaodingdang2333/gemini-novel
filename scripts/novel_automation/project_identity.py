@@ -1,0 +1,170 @@
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Iterable
+
+BATCH_BRANCH_PATTERNS = (
+    re.compile(r"-ch\d{3}(?:-ch\d{3})?$", re.IGNORECASE),
+    re.compile(r"-(?:batch|volume|fix|rewrite|finalize|review|qa)(?:-|$)", re.IGNORECASE),
+)
+
+ALLOWED_BRANCH_ROLES = {"PRODUCTION", "NON_PRODUCTION", "ARCHIVED_NON_PRODUCTION"}
+
+
+@dataclass(frozen=True)
+class ProjectIdentity:
+    project_id: str
+    project_path: str
+    production_branch: str
+    branch_role: str = "PRODUCTION"
+
+
+class ProjectIdentityError(ValueError):
+    """Raised when project identity or branch ownership is ambiguous."""
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8-sig"))
+    except FileNotFoundError as exc:
+        raise ProjectIdentityError(f"MISSING_FILE:{path}") from exc
+    except json.JSONDecodeError as exc:
+        raise ProjectIdentityError(f"INVALID_JSON:{path}:{exc.msg}") from exc
+    if not isinstance(value, dict):
+        raise ProjectIdentityError(f"JSON_OBJECT_REQUIRED:{path}")
+    return value
+
+
+def is_batch_style_branch(branch: str) -> bool:
+    return any(pattern.search(branch) for pattern in BATCH_BRANCH_PATTERNS)
+
+
+def identity_from_manifest(manifest: dict[str, Any]) -> ProjectIdentity:
+    missing = [
+        key
+        for key in ("project_id", "project_path", "production_branch")
+        if not isinstance(manifest.get(key), str) or not manifest[key].strip()
+    ]
+    if missing:
+        raise ProjectIdentityError("MANIFEST_IDENTITY_FIELDS_MISSING:" + ",".join(missing))
+
+    role = manifest.get("branch_role", "PRODUCTION")
+    if role not in ALLOWED_BRANCH_ROLES:
+        raise ProjectIdentityError(f"INVALID_BRANCH_ROLE:{role}")
+
+    branch = manifest["production_branch"]
+    if role == "PRODUCTION" and is_batch_style_branch(branch):
+        raise ProjectIdentityError(f"BATCH_STYLE_PRODUCTION_BRANCH_FORBIDDEN:{branch}")
+
+    return ProjectIdentity(
+        project_id=manifest["project_id"],
+        project_path=manifest["project_path"].rstrip("/"),
+        production_branch=branch,
+        branch_role=role,
+    )
+
+
+def registry_identities(registry: dict[str, Any]) -> list[ProjectIdentity]:
+    projects = registry.get("projects")
+    if not isinstance(projects, list):
+        raise ProjectIdentityError("REGISTRY_PROJECTS_LIST_REQUIRED")
+
+    identities: list[ProjectIdentity] = []
+    for item in projects:
+        if not isinstance(item, dict):
+            raise ProjectIdentityError("REGISTRY_PROJECT_OBJECT_REQUIRED")
+        if "production_branch" not in item:
+            # Legacy entries remain discoverable but are not automation-enabled.
+            continue
+        identities.append(identity_from_manifest(item))
+    return identities
+
+
+def validate_unique_bindings(identities: Iterable[ProjectIdentity]) -> None:
+    by_id: dict[str, ProjectIdentity] = {}
+    by_path: dict[str, ProjectIdentity] = {}
+    by_branch: dict[str, ProjectIdentity] = {}
+
+    for identity in identities:
+        if identity.branch_role != "PRODUCTION":
+            continue
+
+        previous = by_id.get(identity.project_id)
+        if previous and previous != identity:
+            raise ProjectIdentityError(
+                f"MULTIPLE_PRODUCTION_BRANCHES_FOR_PROJECT:{identity.project_id}:"
+                f"{previous.production_branch}:{identity.production_branch}"
+            )
+        by_id[identity.project_id] = identity
+
+        previous = by_path.get(identity.project_path)
+        if previous and previous.project_id != identity.project_id:
+            raise ProjectIdentityError(
+                f"MULTIPLE_PROJECTS_FOR_PATH:{identity.project_path}:"
+                f"{previous.project_id}:{identity.project_id}"
+            )
+        if previous and previous.production_branch != identity.production_branch:
+            raise ProjectIdentityError(
+                f"MULTIPLE_PRODUCTION_BRANCHES_FOR_PATH:{identity.project_path}:"
+                f"{previous.production_branch}:{identity.production_branch}"
+            )
+        by_path[identity.project_path] = identity
+
+        previous = by_branch.get(identity.production_branch)
+        if previous and previous.project_id != identity.project_id:
+            raise ProjectIdentityError(
+                f"PRODUCTION_BRANCH_BOUND_TO_MULTIPLE_PROJECTS:{identity.production_branch}:"
+                f"{previous.project_id}:{identity.project_id}"
+            )
+        by_branch[identity.production_branch] = identity
+
+
+def validate_three_way_binding(
+    *,
+    registry_identity: ProjectIdentity,
+    manifest_identity: ProjectIdentity,
+    project_state: dict[str, Any],
+    current_branch: str,
+) -> None:
+    state_branch = project_state.get("branch")
+    if not isinstance(state_branch, str) or not state_branch:
+        raise ProjectIdentityError("PROJECT_STATE_BRANCH_MISSING")
+
+    expected = registry_identity
+    candidates = {
+        "registry": expected,
+        "manifest": manifest_identity,
+    }
+    for source, identity in candidates.items():
+        if identity.project_id != expected.project_id:
+            raise ProjectIdentityError(f"PROJECT_ID_MISMATCH:{source}")
+        if identity.project_path != expected.project_path:
+            raise ProjectIdentityError(f"PROJECT_PATH_MISMATCH:{source}")
+        if identity.production_branch != expected.production_branch:
+            raise ProjectIdentityError(f"PRODUCTION_BRANCH_MISMATCH:{source}")
+
+    for source, branch in (("state", state_branch), ("current", current_branch)):
+        if branch != expected.production_branch:
+            raise ProjectIdentityError(
+                f"PRODUCTION_BRANCH_MISMATCH:{source}:{expected.production_branch}:{branch}"
+            )
+
+
+def status_for_identity_error(error: ProjectIdentityError) -> dict[str, Any]:
+    reason = str(error).split(":", 1)[0]
+    needs_owner = reason in {
+        "MULTIPLE_PRODUCTION_BRANCHES_FOR_PROJECT",
+        "MULTIPLE_PRODUCTION_BRANCHES_FOR_PATH",
+        "PRODUCTION_BRANCH_BOUND_TO_MULTIPLE_PROJECTS",
+        "PROJECT_ID_MISMATCH",
+        "PROJECT_PATH_MISMATCH",
+        "PRODUCTION_BRANCH_MISMATCH",
+    }
+    return {
+        "status": "NEEDS_OWNER" if needs_owner else "BLOCKED",
+        "blocking_reasons": [str(error)],
+        "needs_owner_action": needs_owner,
+    }
