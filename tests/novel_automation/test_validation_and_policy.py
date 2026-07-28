@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -142,6 +143,22 @@ class StaticPolicyTests(unittest.TestCase):
             target.parent.mkdir(parents=True)
             target.write_text("print('pass')", encoding="utf-8")
             self.assertEqual(find_forbidden_validation_scripts(root), [target.relative_to(root).as_posix()])
+
+    def test_legacy_script_ref_catalog_is_accepted(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "scripts" / "novel_quality_runtime" / "finalize_book_ch009_ch011.py"
+            target.parent.mkdir(parents=True)
+            target.write_text("print('pass')", encoding="utf-8")
+            catalog = root / "automation" / "DEPRECATED_PROJECT_SCRIPTS.json"
+            catalog.parent.mkdir()
+            catalog.write_text(json.dumps({"entries": [{
+                "script_ref": "scripts/novel_quality_runtime/finalize_book_ch009_ch011.py",
+                "replacement_ref": "scripts/novel_automation/validate_and_promote_project.py",
+                "status": "DEPRECATED",
+                "disposition": "REMOVED_FROM_CANONICAL_PRODUCTION_BRANCH",
+            }]}), encoding="utf-8")
+            self.assertEqual(find_forbidden_validation_scripts(root), [])
 
 
 if __name__ == "__main__":

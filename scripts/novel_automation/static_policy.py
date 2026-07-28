@@ -26,14 +26,21 @@ def _load_deprecated(root: Path) -> set[str]:
     for entry in entries:
         if not isinstance(entry, dict):
             raise ValueError("DEPRECATED_SCRIPT_REGISTRY_ENTRY_OBJECT_REQUIRED")
-        script = entry.get("script")
+        # Migration 3.0.1 used script_ref/status names; accept that
+        # explicitly versioned legacy shape without weakening the registry
+        # requirements.
+        script = entry.get("script") or entry.get("script_ref")
         replacement = entry.get("replacement_ref")
         disposition = entry.get("disposition")
         if not isinstance(script, str) or not script:
             raise ValueError("DEPRECATED_SCRIPT_PATH_REQUIRED")
         if not isinstance(replacement, str) or not replacement:
             raise ValueError(f"DEPRECATED_SCRIPT_REPLACEMENT_REQUIRED:{script}")
-        if disposition not in {"DELETE_AFTER_MIGRATION", "ARCHIVE_NON_EXECUTABLE"}:
+        if disposition not in {
+            "DELETE_AFTER_MIGRATION",
+            "ARCHIVE_NON_EXECUTABLE",
+            "REMOVED_FROM_CANONICAL_PRODUCTION_BRANCH",
+        }:
             raise ValueError(f"DEPRECATED_SCRIPT_DISPOSITION_INVALID:{script}")
         deprecated.add(script)
     return deprecated
