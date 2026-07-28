@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "PROJECT_REGISTRY.schema.json",
+  "title": "Unified Novel Project Registry",
+  "type": "object",
+  "required": ["schema_version", "projects"],
+  "properties": {
+    "schema_version": {"const": "3.0"},
+    "semantics": {"const": "UNIQUE_PROJECT_TO_PRODUCTION_BRANCH_REGISTRY"},
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["project_id", "project_path"],
+        "properties": {
+          "project_id": {"type": "string", "minLength": 1},
+          "project_path": {"type": "string", "pattern": "^novels/"},
+          "production_branch": {"type": "string", "pattern": "^novel/"},
+          "branch_role": {"enum": ["PRODUCTION", "NON_PRODUCTION", "ARCHIVED_NON_PRODUCTION"]},
+          "automation_manifest_ref": {"type": "string"},
+          "automation_enabled": {"type": "boolean"}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"automation_enabled": {"const": true}}},
+            "then": {"required": ["production_branch", "branch_role", "automation_manifest_ref"]}
+          }
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
