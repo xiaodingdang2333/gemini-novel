@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/current/AUTOMATION_MANIFEST.schema.json",
+  "title": "Novel Automation Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "project_path",
+    "production_branch",
+    "workflow_version",
+    "language",
+    "platform",
+    "enabled",
+    "validation_profile",
+    "formal_until_source",
+    "draft_directory",
+    "formal_directory",
+    "receipt_directory",
+    "chapter_naming_pattern"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 3, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "project_path": {"type": "string", "pattern": "^novels/.+"},
+    "production_branch": {"type": "string", "pattern": "^novel/[A-Za-z0-9._/-]+$"},
+    "workflow_version": {"const": "3.0.1"},
+    "language": {"enum": ["zh-CN", "en"]},
+    "platform": {"type": "string", "minLength": 1},
+    "enabled": {"type": "boolean"},
+    "validation_profile": {"enum": ["chinese-commercial-fiction", "english-commercial-fiction"]},
+    "formal_until_source": {"type": "string", "minLength": 1},
+    "draft_directory": {"type": "string", "minLength": 1},
+    "formal_directory": {"type": "string", "minLength": 1},
+    "receipt_directory": {"type": "string", "minLength": 1},
+    "chapter_naming_pattern": {"type": "string", "minLength": 1},
+    "branch_role": {"enum": ["PRODUCTION", "NON_PRODUCTION", "ARCHIVED_NON_PRODUCTION"], "default": "PRODUCTION"},
+    "length_contract_ref": {"type": "string", "minLength": 1},
+    "semantic_review_profile_ref": {"type": "string", "minLength": 1},
+    "semantic_review_mode": {"enum": ["GIT_REVIEW_RECEIPT"]},
+    "retrospective_import": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "through_chapter",
+        "prewrite_authorization_claimed",
+        "owner_approved_for_import",
+        "measurement",
+        "minimum",
+        "maximum"
+      ],
+      "properties": {
+        "enabled": {"const": true},
+        "through_chapter": {"type": "integer", "minimum": 1},
+        "prewrite_authorization_claimed": {"const": false},
+        "owner_approved_for_import": {"const": true},
+        "measurement": {"enum": ["BODY_NON_WHITESPACE_CHARACTERS", "WORD_COUNT"]},
+        "minimum": {"type": "integer", "minimum": 1},
+        "maximum": {"type": "integer", "minimum": 1}
+      }
+    },
+    "artifact_layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "task": {"$ref": "#/$defs/artifactLayout"},
+        "authorization": {"$ref": "#/$defs/artifactLayout"},
+        "length_contract": {"$ref": "#/$defs/artifactLayout"},
+        "review_receipt": {"$ref": "#/$defs/artifactLayout"}
+      }
+    }
+  },
+  "$defs": {
+    "artifactLayout": {
+      "type": "object",
+      "required": ["directories", "patterns"],
+      "additionalProperties": false,
+      "properties": {
+        "directories": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "patterns": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "provenance": {"type": "object"}
+      }
+    }
+  }
+}

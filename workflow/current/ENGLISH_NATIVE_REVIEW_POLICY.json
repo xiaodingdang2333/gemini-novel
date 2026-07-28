@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "3.0.1",
+  "policy_id": "ENGLISH_NATIVE_REVIEW_HARD_GATE_20260727",
+  "status": "CANONICAL_ACTIVE",
+  "activation": {
+    "when_any": [
+      "00_PROJECT.language == English",
+      "00_PROJECT.primary_language == English",
+      "PROJECT_STATE.draft_language_policy == CONCEIVE_AND_DRAFT_IN_ENGLISH_NO_SENTENCE_BY_SENTENCE_TRANSLATION"
+    ],
+    "default_for_english_projects": true
+  },
+  "drafting_rule": "CONCEIVE_AND_DRAFT_IN_ENGLISH_NO_SENTENCE_BY_SENTENCE_TRANSLATION",
+  "scope": [
+    "title",
+    "synopsis",
+    "tags_and_hook_copy",
+    "master_plan",
+    "chapter_prose"
+  ],
+  "chapter_gate": {
+    "before": "FORMAL_PROMOTION",
+    "required_artifact": "audits/NATIVE_ENGLISH_REVIEW_CH{num:03d}.json",
+    "required_result": "PASS",
+    "blocking_result": "BLOCK_FORMAL_PROMOTION",
+    "checks": [
+      "grammar_and_punctuation",
+      "idiomatic_collocation",
+      "natural_dialogue",
+      "native_narrative_rhythm",
+      "no_chinese_syntax_transfer",
+      "no_sentence_by_sentence_translation_trace",
+      "consistent_pov_and_tense",
+      "genre_register_fit",
+      "mobile_serial_readability",
+      "character_voice_consistency"
+    ]
+  },
+  "every_5_chapters": {
+    "required": true,
+    "checks": [
+      "cross_chapter_voice_consistency",
+      "terminology_consistency",
+      "register_drift",
+      "repeated_non_native_patterns"
+    ],
+    "missing_result": "BLOCK_NEXT_FORMAL_PROMOTION"
+  },
+  "human_editor_disclosure": "Model-based native-style review is not a certificate from a hired human native-English editor and must not be represented as one.",
+  "legacy_policy": "Apply on the next touched chapter; do not retroactively invalidate already published chapters, but require review before any new quality claim covering them."
+}

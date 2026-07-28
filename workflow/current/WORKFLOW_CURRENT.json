@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.5",
+  "schema_version": "1.6",
   "workflow_version": "3.0.1",
   "status": "CANONICAL_ACTIVE",
   "version_authority": "VERSION.json",
@@ -13,6 +13,9 @@
   "english_native_review_human_policy": "workflow/current/ENGLISH_NATIVE_REVIEW_POLICY.md",
   "active_workflow_allowlist": "workflow/current/ACTIVE_WORKFLOW_ALLOWLIST.json",
   "long_batch_execution_policy": "workflow/current/LONG_BATCH_EXECUTION_POLICY.json",
+  "automation_manifest_schema": "workflow/current/AUTOMATION_MANIFEST.schema.json",
+  "automation_status_schema": "workflow/current/AUTOMATION_STATUS.schema.json",
+  "unique_production_branch_policy": "workflow/current/UNIQUE_PRODUCTION_BRANCH_POLICY.json",
   "server_contracts": {
     "sample_request": "server-integration/schemas/sample-request.schema.json",
     "sample_status": "server-integration/schemas/sample-status.schema.json",
@@ -70,12 +73,13 @@
   },
   "chapter_numeric_integrity": {
     "contract_min_max_required": true,
-    "measurement": "BODY_NON_WHITESPACE_CHARACTERS_EXCLUDING_MARKDOWN_TITLE",
+    "measurement": "PROJECT_LANGUAGE_PROFILE",
     "evidence_exact_metrics_required": true,
     "estimates_forbidden": true,
     "below_minimum_blocks_formal_promotion": true,
     "executor_review_may_not_override": true,
-    "retrospective_artifacts_require_fresh_revalidation": true
+    "retrospective_artifacts_require_fresh_revalidation": true,
+    "derive_contract_from_current_body_forbidden": true
   },
   "quality_cycles": {
     "per_chapter": "FAST_CHECK_PLUS_EXACT_NUMERIC_GATE_PLUS_CONDITIONAL_LANGUAGE_GATE",
@@ -86,12 +90,26 @@
   },
   "execution_scale": {
     "small_task_chapters": {"min":1,"max":5,"mode":"small_task"},
-    "long_task_chapters": {"min":6,"mode":"long_task","one_task_one_branch":true,"one_task_one_pull_request":true,"default_batch_size":5}
+    "long_task_chapters": {
+      "min":6,
+      "mode":"long_task",
+      "one_novel_one_production_branch":true,
+      "new_batch_production_branch_forbidden":true,
+      "default_commit_batch_size":5,
+      "batch_scope_recorded_in_commit_and_receipt":true
+    }
+  },
+  "production_branch_policy": {
+    "registry_manifest_state_must_match": true,
+    "batch_branch_patterns_forbidden": true,
+    "non_production_branches_ignored_by_dispatcher": true,
+    "multiple_production_branches_status": "NEEDS_OWNER"
   },
   "server_write_policy": {
     "current_state_pins_required": true,
     "auto_upload_to_drafts_after_write": false,
-    "long_task_target_branch_must_not_be_main": true
+    "production_branch_must_not_be_main": true,
+    "reuse_registered_production_branch_required": true
   },
   "draft_upload_policy": {
     "authorization_required": true,
@@ -101,7 +119,8 @@
     "project_integrity_receipt_required": true
   },
   "canonical_runtimes": {
-    "explicit_project_integrity": "scripts/novel_quality_runtime/validate_any_project_integrity.py"
+    "explicit_project_integrity": "scripts/novel_quality_runtime/validate_any_project_integrity.py",
+    "unified_project_validation": "scripts/novel_automation/validate_and_promote_project.py"
   },
   "publication_order": "MASTER_PLAN_LOCK_BEFORE_FINAL_TITLE_SYNOPSIS_TAGS_AND_COVER;FINAL_PUBLICATION_DIRECTORY_AND_COVER_BEFORE_CHAPTER_PRODUCTION",
   "legacy_project_policy": "MIGRATE_ACTIVE_AUTHORITY_ON_NEXT_TOUCH;PRESERVE_COMMITTED_HISTORICAL_EVIDENCE;NO_RETROACTIVE_OPENING_BLOCK_AFTER_CH003;FRESH_EXACT_NUMERIC_VALIDATION_REQUIRED_BEFORE_QUALITY_CLAIM;ENGLISH_NATIVE_REVIEW_APPLIES_ON_NEXT_TOUCHED_CHAPTER"

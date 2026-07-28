@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "status": "PLANNED_REQUIRES_SERVER_BRANCH_AND_WORKTREE_VERIFICATION",
+  "targets": [
+    {
+      "project_id": "enterprise-echoes-001",
+      "project_path": "novels/企业回声",
+      "canonical_production_branch": "novel/urban-repair-empire-20260727-r1",
+      "known_source_branches": ["novel/urban-repair-empire-20260727-r1"],
+      "language": "zh-CN",
+      "validation_profile": "chinese-commercial-fiction",
+      "action": "ADD_MANIFEST_AND_STANDARD_RECEIPTS_WITHOUT_CHANGING_CANONICAL_BRANCH"
+    },
+    {
+      "project_id": "goodnovel-english-trial-20260724-r1",
+      "project_path": "novels/GOODNOVEL-ENGLISH-TRIAL-20260724-R1",
+      "canonical_production_branch": "novel/goodnovel-credit-clients",
+      "known_source_branches": [
+        "project/goodnovel-english-trial-20260724",
+        "novel/goodnovel-credit-clients-ch009-ch011"
+      ],
+      "language": "en",
+      "validation_profile": "english-commercial-fiction",
+      "action": "CREATE_CANONICAL_BRANCH_MIGRATE_UNIQUE_CONTENT_ARCHIVE_BATCH_BRANCH_AND_REVALIDATE_FROM_TRUE_FORMAL_UNTIL",
+      "forbidden_legacy_script": "scripts/novel_quality_runtime/finalize_goodnovel_credit_clients_ch009_ch011.py"
+    }
+  ],
+  "safety": {
+    "content_conflict_status": "NEEDS_OWNER",
+    "sha256_required_before_archive": true,
+    "force_push_forbidden": true,
+    "formal_until_must_not_advance_during_migration": true
+  }
+}

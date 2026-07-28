@@ -1,0 +1,25 @@
+[Unit]
+Description=Unified Novel Production Dispatcher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=admin
+Group=admin
+WorkingDirectory=/home/admin/chatgpt-novel-production-system-runner/production-dispatcher
+Environment=PYTHONUNBUFFERED=1
+Environment=NOVEL_SOURCE_REPO=/home/admin/chatgpt-novel-production-system
+Environment=NOVEL_RUNNER_ROOT=/home/admin/chatgpt-novel-production-system-runner
+EnvironmentFile=/home/admin/.config/unified-novel-dispatcher/environment
+ExecStart=/usr/bin/python3 -m scripts.novel_automation.server_entrypoint
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/admin/chatgpt-novel-production-system/.git /home/admin/chatgpt-novel-production-system-runner /tmp /home/admin/.cache
+TimeoutStartSec=1800
+
+[Install]
+WantedBy=multi-user.target

@@ -42,7 +42,9 @@ def test_machine_entry_has_two_to_three_options_and_four_decisions() -> None:
     phase = next(item for item in machine["phases"] if item["id"] == "P3")
     assert phase["option_count"] == {"min": 2, "max": 3}
     assert len(machine["human_decisions"]) == 4
-    assert machine["publication_order"] == "MASTER_PLAN_LOCK_BEFORE_FINAL_TITLE_SYNOPSIS_TAGS_AND_COVER"
+    publication_order = set(machine["publication_order"].split(";"))
+    assert "MASTER_PLAN_LOCK_BEFORE_FINAL_TITLE_SYNOPSIS_TAGS_AND_COVER" in publication_order
+    assert "FINAL_PUBLICATION_DIRECTORY_AND_COVER_BEFORE_CHAPTER_PRODUCTION" in publication_order
 
 
 def test_machine_entry_exposes_current_execution_policies() -> None:

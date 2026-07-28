@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "chinese-commercial-fiction",
+  "language": "zh-CN",
+  "length_measurement": "BODY_NON_WHITESPACE_CHARACTERS_EXCLUDING_FIRST_MARKDOWN_HEADING",
+  "semantic_review_required": true,
+  "required_gates": [
+    "chapter_task",
+    "write_authorization",
+    "length_contract",
+    "continuity",
+    "character_consistency",
+    "creative_craft",
+    "source_contamination",
+    "originality_risk",
+    "chinese_readability",
+    "platform_readability"
+  ],
+  "semantic_failure_policy": "BLOCK",
+  "review_capability_unavailable_policy": "BLOCK_WITH_REVIEW_CAPABILITY_UNAVAILABLE",
+  "fixed_pass_forbidden": true
+}
