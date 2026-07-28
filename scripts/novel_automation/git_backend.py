@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
@@ -42,4 +43,13 @@ def assert_safe_branch_name(branch: str) -> None:
     if not branch or branch == "main" or branch.startswith("refs/"):
         raise GitBackendError(f"UNSAFE_PRODUCTION_BRANCH:{branch}")
     if ".." in branch or branch.endswith("/") or branch.startswith("/"):
+        raise GitBackendError(f"INVALID_BRANCH_NAME:{branch}")
+    checked = subprocess.run(
+        ["git", "check-ref-format", "--branch", branch],
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=False,
+    )
+    if checked.returncode != 0:
         raise GitBackendError(f"INVALID_BRANCH_NAME:{branch}")

@@ -16,6 +16,12 @@ class GitContractTests(unittest.TestCase):
     def test_valid_production_branch(self) -> None:
         assert_safe_branch_name("novel/example-book")
 
+    def test_invalid_production_branch_names_are_rejected(self) -> None:
+        for branch in ("refs/heads/novel/book", "../novel/book", "novel/book:", "novel/book lock"):
+            with self.subTest(branch=branch):
+                with self.assertRaises(GitBackendError):
+                    assert_safe_branch_name(branch)
+
 
 class LockingTests(unittest.TestCase):
     def test_second_nonblocking_lock_is_rejected(self) -> None:

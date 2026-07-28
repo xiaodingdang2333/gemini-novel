@@ -45,7 +45,7 @@ def count_non_whitespace_characters(text: str) -> int:
 
 def count_english_words(text: str) -> int:
     body = chapter_body(text)
-    return len(re.findall(r"\b[A-Za-z0-9]+(?:[’'-][A-Za-z0-9]+)*\b", body))
+    return len(re.findall(r"\b[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\b", body))
 
 
 def load_length_contract(path: Path) -> LengthContract:

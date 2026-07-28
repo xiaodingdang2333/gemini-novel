@@ -69,6 +69,9 @@ def apply_successful_promotion(
     actual_numbers = [int(str(row["chapter"])[2:]) for row in rows]
     if actual_numbers != expected_numbers:
         raise PromotionError("PROMOTION_CHAPTERS_NOT_CONTIGUOUS")
+    blocked_rows = [str(row.get("chapter")) for row in rows if row.get("result") != "PASS"]
+    if blocked_rows:
+        raise PromotionError("PROMOTION_CHAPTER_RESULT_NOT_PASS:" + ",".join(blocked_rows))
 
     formal_root = project_root / manifest["formal_directory"]
     evidence_root = project_root / "evidence"

@@ -27,7 +27,7 @@ class PromotionTests(unittest.TestCase):
             "status": "PASS", "formal_until_before": 5, "formal_until_after": 6,
             "fingerprint": "abc", "processed_range": "CH006-CH006",
             "chapter_results": [{
-                "chapter": "CH006", "draft_path": "草稿/CH006_Test.md",
+                "chapter": "CH006", "result": "PASS", "draft_path": "草稿/CH006_Test.md",
                 "task_path": "tasks/CH006_TASK.json",
                 "authorization_path": "authorizations/CH006_WRITE_AUTHORIZATION.json",
                 "length": {"result": "PASS"},
@@ -54,6 +54,17 @@ class PromotionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             project, manifest, state_path, status = self._fixture(Path(td))
             status["status"] = "BLOCKED"
+            with self.assertRaises(PromotionError):
+                apply_successful_promotion(
+                    project_root=project, manifest=manifest,
+                    project_state_path=state_path, status_payload=status,
+                )
+            self.assertFalse((project / "正文" / "CH006_Test.md").exists())
+
+    def test_blocked_chapter_result_cannot_promote_even_with_pass_status(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            project, manifest, state_path, status = self._fixture(Path(td))
+            status["chapter_results"][0]["result"] = "BLOCKED"
             with self.assertRaises(PromotionError):
                 apply_successful_promotion(
                     project_root=project, manifest=manifest,

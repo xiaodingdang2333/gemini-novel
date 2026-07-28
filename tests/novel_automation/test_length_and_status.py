@@ -24,6 +24,8 @@ class LengthAndStatusTests(unittest.TestCase):
     def test_english_word_count_handles_hyphens_and_apostrophes(self) -> None:
         text = "# CH001 Chapter One\nShe didn't accept the six-figure, board-approved offer."
         self.assertEqual(count_english_words(text), 8)
+        curly_text = "# CH001 Chapter One\nShe didn’t accept the six-figure offer."
+        self.assertEqual(count_english_words(curly_text), 7)
 
     def test_missing_contract_blocks(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
