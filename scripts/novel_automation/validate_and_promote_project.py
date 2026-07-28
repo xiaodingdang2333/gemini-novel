@@ -11,6 +11,7 @@ from .discovery import (
     format_range,
 )
 from .length_contract import count_english_words, count_non_whitespace_characters, load_length_contract, validate_length
+from .git_review_receipt import GIT_REVIEW_RECEIPT, REQUIRED_DIMENSIONS, load_and_validate_receipt
 from .semantic_review import SemanticReviewer, UnavailableSemanticReviewer, validate_semantic_result
 from .status import build_status
 from .validation_plan import build_validation_plan, validate_prerequisites
@@ -82,12 +83,27 @@ def validate_project(
         semantic_gates = tuple(g for g in plan.required_gates if g not in {
             "chapter_task", "write_authorization", "length_contract"
         })
-        semantic = reviewer.review(
-            text=text,
-            language=manifest["language"],
-            profile=manifest["validation_profile"],
-            dimensions=semantic_gates,
-        )
+        review_mode = manifest.get("semantic_review_mode")
+        if review_mode == GIT_REVIEW_RECEIPT:
+            receipt_dimensions = tuple(dict.fromkeys((*REQUIRED_DIMENSIONS, *semantic_gates)))
+            semantic = load_and_validate_receipt(
+                project_root=project_root, manifest=manifest, chapter=plan.chapter,
+                draft_path=plan.draft_path, required_dimensions=receipt_dimensions,
+            )
+            semantic_gates = receipt_dimensions
+        elif review_mode is not None:
+            from .semantic_review import SemanticReviewResult
+            semantic = SemanticReviewResult(
+                status="BLOCKED", review_mode=str(review_mode), executor=None, dimensions={},
+                required_revisions=("SEMANTIC_REVIEW_MODE_INVALID",),
+            )
+        else:
+            semantic = reviewer.review(
+                text=text,
+                language=manifest["language"],
+                profile=manifest["validation_profile"],
+                dimensions=semantic_gates,
+            )
         reasons.extend(validate_semantic_result(semantic, semantic_gates))
         if semantic.status != "PASS":
             reasons.extend(x for x in semantic.required_revisions if x not in reasons)

@@ -38,5 +38,28 @@
     "branch_role": {"enum": ["PRODUCTION", "NON_PRODUCTION", "ARCHIVED_NON_PRODUCTION"], "default": "PRODUCTION"},
     "length_contract_ref": {"type": "string", "minLength": 1},
     "semantic_review_profile_ref": {"type": "string", "minLength": 1}
+    ,"semantic_review_mode": {"enum": ["GIT_REVIEW_RECEIPT"]}
+    ,"artifact_layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "task": {"$ref": "#/$defs/artifactLayout"},
+        "authorization": {"$ref": "#/$defs/artifactLayout"},
+        "length_contract": {"$ref": "#/$defs/artifactLayout"},
+        "review_receipt": {"$ref": "#/$defs/artifactLayout"}
+      }
+    }
+  },
+  "$defs": {
+    "artifactLayout": {
+      "type": "object",
+      "required": ["directories", "patterns"],
+      "additionalProperties": false,
+      "properties": {
+        "directories": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "patterns": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "provenance": {"type": "object"}
+      }
+    }
   }
 }
