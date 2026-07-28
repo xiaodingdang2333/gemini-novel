@@ -19,7 +19,7 @@ class SubprocessGitBackend:
         env = os.environ.copy()
         env.setdefault("GIT_TERMINAL_PROMPT", "0")
         result = subprocess.run(
-            ["git", *args], cwd=str(cwd or self.source_repo), env=env,
+            ["git", "-c", "core.quotePath=false", *args], cwd=str(cwd or self.source_repo), env=env,
             text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
         )
         if check and result.returncode != 0:
