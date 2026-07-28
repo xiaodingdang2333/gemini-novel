@@ -57,6 +57,10 @@ DEFAULT_ARTIFACT_LAYOUT: dict[str, dict[str, list[str]]] = {
         "directories": ["章节合同"],
         "patterns": ["{chapter}_LENGTH_CONTRACT.json"],
     },
+    "review_receipt": {
+        "directories": ["章节审查"],
+        "patterns": ["{chapter}_SEMANTIC_REVIEW.json"],
+    },
 }
 
 
@@ -82,6 +86,8 @@ def resolve_chapter_artifact(
     chapter: str,
     layout: dict[str, Any] | None,
     artifact_type: str,
+    *,
+    strict_unique: bool = False,
 ) -> Path:
     """Resolve one explicitly configured chapter artifact without fuzzy search."""
     config = (layout or {}).get(artifact_type) or DEFAULT_ARTIFACT_LAYOUT[artifact_type]
@@ -95,6 +101,9 @@ def resolve_chapter_artifact(
     if not existing:
         return candidates[0]
     contents = {path.read_bytes() for path in existing}
+    if strict_unique and len(existing) > 1:
+        refs = ",".join(str(path.relative_to(project_root)) for path in existing)
+        raise ValidationPlanError(f"AMBIGUOUS_ARTIFACT:{artifact_type}:{chapter}:{refs}")
     if len(contents) > 1:
         refs = ",".join(str(path.relative_to(project_root)) for path in existing)
         raise ValidationPlanError(f"AMBIGUOUS_ARTIFACT:{artifact_type}:{chapter}:{refs}")

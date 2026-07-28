@@ -18,6 +18,9 @@ class SemanticReviewResult:
     dimensions: dict[str, dict[str, Any]]
     required_revisions: tuple[str, ...] = ()
     limitation: str | None = None
+    receipt_path: str | None = None
+    receipt_sha256: str | None = None
+    draft_sha256: str | None = None
 
 
 class SemanticReviewer(Protocol):
@@ -124,6 +127,7 @@ def validate_semantic_result(result: SemanticReviewResult, required_dimensions: 
         if not result.executor or result.review_mode in {"UNAVAILABLE", "FIXED_PASS", "STATIC_PASS"}:
             reasons.append("SEMANTIC_PASS_WITHOUT_REAL_EXECUTOR")
         for name in required_dimensions:
-            if result.dimensions.get(name, {}).get("status") != "PASS":
+            dimension = result.dimensions.get(name, {})
+            if dimension.get("status", dimension.get("result")) != "PASS":
                 reasons.append(f"SEMANTIC_DIMENSION_NOT_PASS:{name}")
     return reasons

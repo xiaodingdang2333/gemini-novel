@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/current/GIT_REVIEW_RECEIPT.schema.json",
+  "title": "Owner-supervised Git semantic review receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "chapter", "draft_sha256", "reviewer_type", "review_result", "reviewed_at", "dimensions", "findings", "owner_approved"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "chapter": {"type": "string", "pattern": "^CH[0-9]{3}$"},
+    "draft_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reviewer_type": {"const": "WEB_CHATGPT_OWNER_SUPERVISED"},
+    "review_result": {"enum": ["PASS", "BLOCKED"]},
+    "reviewed_at": {"type": "string", "format": "date-time"},
+    "dimensions": {"type": "object", "minProperties": 5, "additionalProperties": {"$ref": "#/$defs/dimension"}},
+    "findings": {"$ref": "#/$defs/findings"},
+    "owner_approved": {"const": true}
+  },
+  "$defs": {
+    "findings": {"type": "array", "items": {"oneOf": [{"type": "string"}, {"type": "object", "required": ["code", "severity", "message"], "additionalProperties": false, "properties": {"code": {"type": "string"}, "severity": {"type": "string"}, "message": {"type": "string"}}}]}},
+    "dimension": {"type": "object", "required": ["result", "findings"], "additionalProperties": false, "properties": {"result": {"enum": ["PASS", "BLOCKED"]}, "findings": {"$ref": "#/$defs/findings"}}}
+  }
+}
