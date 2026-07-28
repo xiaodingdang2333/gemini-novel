@@ -102,6 +102,17 @@ def dispatch_checked_out_repository(
         if same_fingerprint(status_path, status["fingerprint"]):
             results.append({"project_id": project.identity.project_id, "status": "UNCHANGED", "payload": status})
             continue
+        # IDLE is a read-only observation: there is no validation result or
+        # receipt to persist, and committing it would create a self-induced
+        # input change on every dispatcher cycle.
+        if status["status"] == "IDLE":
+            results.append({
+                "project_id": project.identity.project_id,
+                "status": "IDLE",
+                "payload": status,
+                "detail": "NO_MATERIAL_CHANGE",
+            })
+            continue
         if status["status"] == "PASS":
             apply_successful_promotion(
                 project_root=project.root,
@@ -149,7 +160,7 @@ def run_dispatch_cycle(
                             input_commit=backend.business_source_commit(snapshot=snapshot),
                             reviewer=reviewer,
                         )
-                        material = [row for row in rows if row["status"] != "UNCHANGED"]
+                        material = [row for row in rows if row["status"] not in {"UNCHANGED", "IDLE"}]
                         output_commit = None
                         if material:
                             expected = backend.current_remote_commit(branch)
