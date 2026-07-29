@@ -38,12 +38,23 @@ class SubprocessGitBackend:
         self._git("fetch", "--prune", self.remote)
 
     def list_candidate_branches(self) -> list[str]:
-        registry_path = self.source_repo / "workflow" / "PROJECT_REGISTRY.json"
+        """Read the dispatcher control plane from the fetched origin/main tree.
+
+        The systemd service intentionally cannot rewrite the source working tree, so
+        reading workflow/PROJECT_REGISTRY.json from that checkout can leave the
+        dispatcher permanently stale after a remote main update.  The fetched
+        remote-tracking ref is the authoritative current control plane.
+        """
+        import json
+
+        registry_ref = f"{self.remote}/main:workflow/PROJECT_REGISTRY.json"
+        shown = self._git("show", registry_ref, check=False)
+        if shown.returncode != 0:
+            raise GitBackendError(f"REGISTRY_READ_FAILED:{registry_ref}:{shown.stderr.strip()}")
         try:
-            import json
-            registry = json.loads(registry_path.read_text(encoding="utf-8"))
-        except (OSError, ValueError) as exc:
-            raise GitBackendError(f"REGISTRY_READ_FAILED:{registry_path}:{exc}") from exc
+            registry = json.loads(shown.stdout)
+        except ValueError as exc:
+            raise GitBackendError(f"REGISTRY_READ_FAILED:{registry_ref}:{exc}") from exc
         branches: list[str] = []
         for project in registry.get("projects", []):
             if not isinstance(project, dict) or project.get("project_status") != "ACTIVE_PRODUCTION":
