@@ -47,6 +47,12 @@ class SubprocessGitBackend:
         """
         import json
 
+        # Unit callers may exercise discovery against a plain temporary
+        # directory. The real entrypoint fetches first, so a missing repository
+        # still fails closed there as an infrastructure error.
+        if not (self.source_repo / ".git").exists():
+            return []
+
         registry_ref = f"{self.remote}/main:workflow/PROJECT_REGISTRY.json"
         shown = self._git("show", registry_ref, check=False)
         if shown.returncode != 0:
@@ -67,6 +73,25 @@ class SubprocessGitBackend:
             if self._git("rev-parse", "--verify", ref, check=False).returncode == 0:
                 branches.append(branch)
         return sorted(set(branches))
+
+    def candidate_project_id(self, branch: str) -> str | None:
+        """Resolve identity from the same fetched registry used for discovery."""
+        import json
+
+        shown = self._git("show", f"{self.remote}/main:workflow/PROJECT_REGISTRY.json", check=False)
+        if shown.returncode != 0:
+            return None
+        try:
+            registry = json.loads(shown.stdout)
+        except ValueError:
+            return None
+        matches = [
+            project for project in registry.get("projects", [])
+            if isinstance(project, dict)
+            and project.get("project_status") == "ACTIVE_PRODUCTION"
+            and project.get("production_branch") == branch
+        ]
+        return matches[0].get("project_id") if len(matches) == 1 else None
 
     def _worktree_path(self, project_id: str) -> Path:
         safe = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in project_id)

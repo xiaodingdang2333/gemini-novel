@@ -62,27 +62,34 @@ def is_forbidden_production_branch(branch: str) -> bool:
 
 
 def _safe_title_slug(title: str) -> str:
-    """Produce a stable Git-safe title slug without changing non-Latin letters."""
-    normalized = unicodedata.normalize("NFKC", title).strip()
+    """Return the confirmed title unchanged, subject only to Git ref safety.
+
+    The production policy names the branch from the confirmed book title. In
+    particular, punctuation such as a full-width question mark is part of that
+    identity and must not be silently slugified away.
+    """
+    normalized = unicodedata.normalize("NFC", title).strip()
     if not normalized:
         raise ProjectIdentityError("CONFIRMED_BOOK_TITLE_MISSING")
     if "/" in normalized or normalized in {".", ".."}:
         raise ProjectIdentityError(f"INVALID_CONFIRMED_BOOK_TITLE_FOR_BRANCH:{title}")
-
-    parts: list[str] = []
-    separator_pending = False
-    for char in normalized:
-        if char.isalnum() or char == "_":
-            if separator_pending and parts:
-                parts.append("-")
-            parts.append(char)
-            separator_pending = False
-        else:
-            separator_pending = True
-    slug = "".join(parts).strip("-")
-    if not slug:
+    if normalized.isascii():
+        parts: list[str] = []
+        separator_pending = False
+        for char in normalized:
+            if char.isalnum() or char == "_":
+                if separator_pending and parts:
+                    parts.append("-")
+                parts.append(char)
+                separator_pending = False
+            else:
+                separator_pending = True
+        normalized = "".join(parts).strip("-")
+    if any(char in normalized for char in "~^:*?[\\") or any(ord(char) < 32 for char in normalized):
         raise ProjectIdentityError(f"INVALID_CONFIRMED_BOOK_TITLE_FOR_BRANCH:{title}")
-    return slug
+    if normalized.endswith(".") or normalized.endswith(".lock"):
+        raise ProjectIdentityError(f"INVALID_CONFIRMED_BOOK_TITLE_FOR_BRANCH:{title}")
+    return normalized
 
 
 def expected_production_branch(title: str) -> str:

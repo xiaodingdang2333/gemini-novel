@@ -111,7 +111,13 @@ def materially_equal_status(left: dict[str, Any], right: dict[str, Any]) -> bool
 
 
 def validate_formal_state_consistency(*, project_root: Path, manifest: dict[str, Any], project_state: dict[str, Any]) -> tuple[str, ...]:
-    """Recompute the trustworthy formal boundary from formal prose and evidence."""
+    """Recompute the formal boundary without inventing legacy evidence.
+
+    A declared retrospective import explicitly preserves historical formal
+    prose without requiring the current workflow's per-chapter evidence bundle
+    to be fabricated retroactively. Current-workflow chapters remain subject to
+    the normal exact evidence gates.
+    """
     try:
         boundary = int(project_state.get("formal_until", -1))
     except (TypeError, ValueError):
@@ -127,6 +133,9 @@ def validate_formal_state_consistency(*, project_root: Path, manifest: dict[str,
             errors.append(f"FORMAL_CHAPTER_FILE_INVALID:{chapter}")
             continue
         prose = matches[0]
+        retrospective = manifest.get("retrospective_import") or {}
+        if retrospective.get("enabled") is True and number <= int(retrospective.get("through_chapter", 0)):
+            continue
         evidence_path = project_root / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json"
         if not evidence_path.is_file():
             errors.append(f"FORMAL_EVIDENCE_MISSING:{chapter}")

@@ -51,7 +51,28 @@ def main() -> int:
     if allowed_branches is not None:
         original = backend.list_candidate_branches
         backend.list_candidate_branches = lambda: [b for b in original() if b in allowed_branches]  # type: ignore[method-assign]
-    results = run_dispatch_cycle(backend=backend, runner_root=runner_root, reviewer=reviewer, mode=mode)
+    try:
+        results = run_dispatch_cycle(backend=backend, runner_root=runner_root, reviewer=reviewer, mode=mode)
+    except Exception as exc:
+        # Fetch, registry, lock, and dispatcher bootstrap failures are real
+        # infrastructure failures. Keep the JSON contract useful to systemd
+        # operators while retaining the non-zero exit code.
+        message = str(exc)
+        print(json.dumps({
+            "mode": mode,
+            "results": [{
+                "project_id": "DISPATCHER",
+                "branch": None,
+                "status": "INTERNAL_ERROR",
+                "output_commit": None,
+                "detail": message,
+                "error_type": type(exc).__name__,
+                "error_message": message,
+                "stage": "dispatcher_bootstrap",
+                "retryable": True,
+            }],
+        }, ensure_ascii=False, indent=2))
+        return 1
     print(json.dumps({"mode": mode, "results": [result.__dict__ for result in results]}, ensure_ascii=False, indent=2))
     return 1 if any(result.status == "INTERNAL_ERROR" for result in results) else 0
 

@@ -1,0 +1,47 @@
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+from scripts.novel_automation.git_backend import BranchSnapshot, GitBackendError
+from scripts.novel_automation.novel_dispatcher import run_dispatch_cycle
+from scripts.novel_automation.project_identity import expected_production_branch
+
+
+class StaleBranchBackend:
+    def fetch(self) -> None:
+        return None
+
+    def list_candidate_branches(self) -> list[str]:
+        return ["novel/example"]
+
+    def candidate_project_id(self, branch: str) -> str | None:
+        return "example-001"
+
+    def prepare_worktree(self, *, branch: str, project_id: str) -> BranchSnapshot:
+        return BranchSnapshot(branch, "branch-sha", Path("/tmp/example"))
+
+    def assert_branch_contains_latest_main(self, *, snapshot: BranchSnapshot) -> str:
+        raise GitBackendError("PRODUCTION_BRANCH_NOT_SYNCED_WITH_MAIN:novel/example:main:branch")
+
+
+class DispatcherErrorContractTests(unittest.TestCase):
+    def test_confirmed_title_branch_keeps_full_width_punctuation(self) -> None:
+        title = "首辅绝嗣？我一胎三宝堵他满门"
+        self.assertEqual(expected_production_branch(title), "novel/" + title)
+
+    def test_stale_project_branch_is_structured_blocked_not_unknown_failure(self) -> None:
+        results = run_dispatch_cycle(
+            backend=StaleBranchBackend(), runner_root=Path("/tmp/dispatcher-test"), mode="FULL"
+        )
+        self.assertEqual(len(results), 1)
+        result = results[0]
+        self.assertEqual(result.project_id, "example-001")
+        self.assertEqual(result.status, "BLOCKED")
+        self.assertEqual(result.stage, "git")
+        self.assertTrue(result.error_message)
+        self.assertTrue(result.retryable)
+
+
+if __name__ == "__main__":
+    unittest.main()
