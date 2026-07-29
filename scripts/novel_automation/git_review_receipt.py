@@ -23,6 +23,10 @@ REQUIRED_DIMENSIONS = (
     "chinese_readability",
     "platform_readability",
 )
+BORDERLINE_APPROVABLE_DIMENSIONS = {
+    "originality_risk": "ORIGINALITY_BORDERLINE",
+    "source_contamination": "SOURCE_CONTAMINATION_BORDERLINE",
+}
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _SESSION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{15,127}$")
 _PLACEHOLDER_RE = re.compile(r"(todo|tbd|placeholder|待补|无问题|全部通过|同上|模板)", re.IGNORECASE)
@@ -120,6 +124,39 @@ def _validate_review_execution(payload: Any, draft_bytes: bytes) -> list[str]:
     return reasons
 
 
+def _validate_owner_approval(payload: Any) -> tuple[list[str], set[str]]:
+    reasons: list[str] = []
+    scopes: set[str] = set()
+    if not isinstance(payload, dict):
+        return ["SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID"], scopes
+    allowed = {"status", "approved_by", "approved_at", "evidence_ref", "approval_scope"}
+    if set(payload) - allowed:
+        reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID")
+        return reasons, scopes
+    status = payload.get("status")
+    if status == "NOT_REQUIRED":
+        if set(payload) != {"status"}:
+            reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID")
+        return reasons, scopes
+    if status != "APPROVED":
+        reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_STATUS_INVALID")
+        return reasons, scopes
+    if not all(isinstance(payload.get(key), str) and payload[key].strip()
+               for key in ("approved_by", "approved_at", "evidence_ref")):
+        reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_EVIDENCE_MISSING")
+    elif _parse_timestamp(payload.get("approved_at")) is None:
+        reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_TIME_INVALID")
+    raw_scopes = payload.get("approval_scope")
+    allowed_scopes = set(BORDERLINE_APPROVABLE_DIMENSIONS.values())
+    if not isinstance(raw_scopes, list) or not raw_scopes or any(
+        not isinstance(scope, str) or scope not in allowed_scopes for scope in raw_scopes
+    ) or len(set(raw_scopes)) != len(raw_scopes):
+        reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_SCOPE_INVALID")
+    else:
+        scopes = set(raw_scopes)
+    return reasons, scopes
+
+
 def load_and_validate_receipt(
     *,
     project_root: Path,
@@ -197,17 +234,8 @@ def load_and_validate_receipt(
     if reviewed_at is not None and completed_at is not None and reviewed_at != completed_at:
         reasons.append("SEMANTIC_REVIEW_REVIEWED_AT_MISMATCH")
 
-    owner_approval = payload.get("owner_approval")
-    if not isinstance(owner_approval, dict) or set(owner_approval) - {"status", "approved_by", "approved_at", "evidence_ref"}:
-        reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID")
-    elif owner_approval.get("status") == "APPROVED":
-        if not all(isinstance(owner_approval.get(key), str) and owner_approval[key].strip()
-                   for key in ("approved_by", "approved_at", "evidence_ref")):
-            reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_EVIDENCE_MISSING")
-        elif _parse_timestamp(owner_approval.get("approved_at")) is None:
-            reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_TIME_INVALID")
-    elif owner_approval.get("status") != "NOT_REQUIRED":
-        reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_STATUS_INVALID")
+    approval_reasons, approval_scopes = _validate_owner_approval(payload.get("owner_approval"))
+    reasons.extend(approval_reasons)
 
     if _finding_messages(payload.get("findings")) is None:
         reasons.append("SEMANTIC_REVIEW_TOP_FINDINGS_REQUIRED")
@@ -217,15 +245,22 @@ def load_and_validate_receipt(
         reasons.append("SEMANTIC_REVIEW_RECEIPT_SCHEMA_INVALID")
         dimensions = {}
     all_dimension_messages: list[str] = []
+    borderline_dimensions: list[str] = []
     for name in required_dimensions:
         entry = dimensions.get(name)
         if not isinstance(entry, dict):
             reasons.append(f"SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:{name}")
             continue
         messages = _finding_messages(entry.get("findings"))
-        if set(entry) - {"result", "findings"} or entry.get("result") not in {"PASS", "BLOCKED"} or messages is None:
+        result = entry.get("result")
+        if set(entry) - {"result", "findings"} or result not in {"PASS", "BORDERLINE", "BLOCKED"} or messages is None:
             reasons.append(f"SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:{name}")
             continue
+        if result == "BORDERLINE":
+            if name not in BORDERLINE_APPROVABLE_DIMENSIONS:
+                reasons.append(f"SEMANTIC_REVIEW_BORDERLINE_NOT_APPROVABLE:{name}")
+            else:
+                borderline_dimensions.append(name)
         all_dimension_messages.extend(messages)
 
     normalized = [message.casefold() for message in all_dimension_messages]
@@ -233,16 +268,25 @@ def load_and_validate_receipt(
         reasons.append("SEMANTIC_REVIEW_FINDINGS_SUSPICIOUSLY_REPETITIVE")
 
     top_result = payload.get("review_result")
-    if top_result not in {"PASS", "BLOCKED"}:
+    if top_result not in {"PASS", "PASS_WITH_OWNER_APPROVAL", "BLOCKED"}:
         reasons.append("SEMANTIC_REVIEW_RECEIPT_SCHEMA_INVALID")
     dim_results = [dimensions.get(name, {}).get("result") for name in required_dimensions]
     if any(result == "BLOCKED" for result in dim_results):
         if top_result != "BLOCKED":
             reasons.append("SEMANTIC_REVIEW_RESULT_INCONSISTENT")
         reasons.append("SEMANTIC_REVIEW_DIMENSION_BLOCKED")
-    elif all(result == "PASS" for result in dim_results) and top_result != "PASS":
-        reasons.append("SEMANTIC_REVIEW_RESULT_INCONSISTENT")
-    elif not all(result == "PASS" for result in dim_results):
+    elif borderline_dimensions:
+        expected_scopes = {BORDERLINE_APPROVABLE_DIMENSIONS[name] for name in borderline_dimensions}
+        if top_result != "PASS_WITH_OWNER_APPROVAL":
+            reasons.append("SEMANTIC_REVIEW_BORDERLINE_RESULT_INCONSISTENT")
+        if payload.get("owner_approval", {}).get("status") != "APPROVED":
+            reasons.append("SEMANTIC_REVIEW_BORDERLINE_OWNER_APPROVAL_REQUIRED")
+        if approval_scopes != expected_scopes:
+            reasons.append("SEMANTIC_REVIEW_BORDERLINE_APPROVAL_SCOPE_MISMATCH")
+    elif all(result == "PASS" for result in dim_results):
+        if top_result != "PASS":
+            reasons.append("SEMANTIC_REVIEW_RESULT_INCONSISTENT")
+    else:
         reasons.append("SEMANTIC_REVIEW_REQUIRED_DIMENSION_NOT_PASS")
 
     if reasons:
