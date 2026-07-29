@@ -79,7 +79,16 @@
               "type": "array",
               "minItems": 1,
               "uniqueItems": true,
-              "items": {"enum": ["ORIGINALITY_BORDERLINE", "SOURCE_CONTAMINATION_BORDERLINE"]}
+              "items": {
+                "enum": [
+                  "LENGTH_EXCEPTION",
+                  "RETROSPECTIVE_IMPORT",
+                  "ORIGINALITY_BORDERLINE",
+                  "SOURCE_CONTAMINATION_BORDERLINE",
+                  "PUBLISHED_FORMAL_EDIT",
+                  "GATE_WAIVER"
+                ]
+              }
             }
           }
         }
