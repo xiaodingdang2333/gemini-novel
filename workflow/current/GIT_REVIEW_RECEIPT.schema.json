@@ -12,7 +12,7 @@
     "draft_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "draft_byte_count": {"type": "integer", "minimum": 1},
     "reviewer_type": {"const": "WEB_CHATGPT_CHAPTER_REVIEW"},
-    "review_result": {"enum": ["PASS", "BLOCKED"]},
+    "review_result": {"enum": ["PASS", "PASS_WITH_OWNER_APPROVAL", "BLOCKED"]},
     "reviewed_at": {"type": "string", "format": "date-time"},
     "review_execution": {"$ref": "#/$defs/review_execution"},
     "dimensions": {"type": "object", "minProperties": 9, "additionalProperties": {"$ref": "#/$defs/dimension"}},
@@ -41,7 +41,7 @@
       "required": ["result", "findings"],
       "additionalProperties": false,
       "properties": {
-        "result": {"enum": ["PASS", "BLOCKED"]},
+        "result": {"enum": ["PASS", "BORDERLINE", "BLOCKED"]},
         "findings": {"$ref": "#/$defs/nonempty_findings"}
       }
     },
@@ -69,12 +69,18 @@
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["status", "approved_by", "approved_at", "evidence_ref"],
+          "required": ["status", "approved_by", "approved_at", "evidence_ref", "approval_scope"],
           "properties": {
             "status": {"const": "APPROVED"},
             "approved_by": {"type": "string", "minLength": 1},
             "approved_at": {"type": "string", "format": "date-time"},
-            "evidence_ref": {"type": "string", "minLength": 1}
+            "evidence_ref": {"type": "string", "minLength": 1},
+            "approval_scope": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {"enum": ["ORIGINALITY_BORDERLINE", "SOURCE_CONTAMINATION_BORDERLINE"]}
+            }
           }
         }
       ]
