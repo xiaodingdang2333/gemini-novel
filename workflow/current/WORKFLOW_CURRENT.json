@@ -112,13 +112,18 @@
     "formal_promotion_auto_fast_forward_to_main": true,
     "main_integration_method": "FAST_FORWARD_ONLY",
     "force_push_forbidden": true,
-    "reuse_same_book_branch_after_main_integration": true
+    "reuse_same_book_branch_after_main_integration": false,
+    "inactive_project_may_have_no_production_branch": true,
+    "create_active_branch_from_latest_main": true,
+    "active_branch_name_equals_confirmed_book_title": true,
+    "deleted_branch_must_not_be_recreated_by_dispatcher": true
   },
   "server_write_policy": {
     "current_state_pins_required": true,
     "auto_upload_to_drafts_after_write": false,
     "production_branch_must_not_be_main": true,
-    "reuse_registered_production_branch_required": true,
+    "reuse_registered_production_branch_required": false,
+    "inactive_project_ignored": true,
     "origin_main_must_be_ancestor_before_write": true,
     "origin_main_must_be_ancestor_before_promotion": true,
     "auto_integrate_promoted_commit_to_main": true

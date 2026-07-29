@@ -25,7 +25,10 @@ def main() -> int:
         print(json.dumps({"mode": mode, "error": "INVALID_DISPATCH_MODE"}, ensure_ascii=False))
         return 2
     source_repo = Path(os.environ.get("NOVEL_SOURCE_REPO", "/home/admin/chatgpt-novel-production-system"))
-    runner_root = Path(os.environ.get("NOVEL_RUNNER_ROOT", "/home/admin/chatgpt-novel-production-system-runner"))
+    runner_root = Path(os.environ.get(
+        "NOVEL_RUNNER_ROOT",
+        "/home/admin/.local/state/novel-production-dispatcher",
+    ))
     backend = SubprocessGitBackend(source_repo=source_repo, runner_root=runner_root)
     reviewer = _reviewer_from_environment()
     allowed_raw = os.environ.get("NOVEL_ALLOWED_BRANCHES", "").strip()

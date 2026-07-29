@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "project_id": "enterprise-echoes-001",
+  "title": "我能听见企业死亡前的声音",
+  "original_branch": "novel/urban-repair-empire-20260727-r1",
+  "original_sha": "606917339a27c6c2a877ee89a871a0434127a603",
+  "historical_known_sha": "515b1902155c0c63dd4ca53b54c52c1566e8f4af",
+  "backup_tag": "backup-before-branch-cleanup-20260729-enterprise-echoes",
+  "main_archive_commit": null,
+  "project_status": "INACTIVE_ARCHIVED_IN_MAIN",
+  "production_branch": null,
+  "formal_range": "CH001-CH007",
+  "draft_range": "CH001-CH050",
+  "formal_until": 7,
+  "draft_until": 50,
+  "review_receipts": "章节审查/CH006_GIT_REVIEW_RECEIPT.json, 章节审查/CH007_GIT_REVIEW_RECEIPT.json",
+  "migrated_files": [
+    "正文/CH001-CH007", "草稿/CH001-CH050", "章节任务、写作授权、长度合同、证据包、审查回执",
+    "发布资料、番茄书籍绑定、总纲、卷规划、故事阶段规划、PROJECT_STATE、AUTOMATION_MANIFEST",
+    "audits/BATCH_VALIDATION_RESULT.json", "audits/WEB_REVIEW_QUEUE.json", "audits/AUTOMATION_STATUS.json",
+    "研究资料和原创门禁资料"
+  ],
+  "excluded_files": [
+    ".github/workflows/enterprise-echoes-promote.yml", "scripts/promote_enterprise_echoes_ch001_ch005.py",
+    "scripts/novel_runner.py", "server-integration/novel-runner/", "scripts/promote_incremental_chapters.py",
+    "历史 workflow/current、历史 Registry、已被 main 替代的批量流程和校验脚本"
+  ],
+  "excluded_reasons": ["单书旧自动化入口会重新激活已删除分支；统一工程能力以 main 当前实现为准"],
+  "unfinished_tasks": [],
+  "validation": {"json": "PASS", "chapter_continuity": "PASS", "archive_completeness": "PASS", "status_binding": "PASS"}
+}

@@ -12,15 +12,17 @@ BATCH_BRANCH_PATTERNS = (
 )
 
 ALLOWED_BRANCH_ROLES = {"PRODUCTION", "NON_PRODUCTION", "ARCHIVED_NON_PRODUCTION"}
+PROJECT_STATUSES = {"ACTIVE_PRODUCTION", "INACTIVE_ARCHIVED_IN_MAIN"}
 
 
 @dataclass(frozen=True)
 class ProjectIdentity:
     project_id: str
     project_path: str
-    production_branch: str
+    production_branch: str | None
     branch_role: str = "PRODUCTION"
     title: str | None = None
+    project_status: str = "ACTIVE_PRODUCTION"
 
 
 class ProjectIdentityError(ValueError):
@@ -55,7 +57,7 @@ def expected_production_branch(title: str) -> str:
 def identity_from_manifest(manifest: dict[str, Any]) -> ProjectIdentity:
     missing = [
         key
-        for key in ("project_id", "project_path", "production_branch")
+        for key in ("project_id", "project_path")
         if not isinstance(manifest.get(key), str) or not manifest[key].strip()
     ]
     if missing:
@@ -65,8 +67,18 @@ def identity_from_manifest(manifest: dict[str, Any]) -> ProjectIdentity:
     if role not in ALLOWED_BRANCH_ROLES:
         raise ProjectIdentityError(f"INVALID_BRANCH_ROLE:{role}")
 
-    branch = manifest["production_branch"]
-    if role == "PRODUCTION" and is_batch_style_branch(branch):
+    project_status = manifest.get("project_status", "ACTIVE_PRODUCTION")
+    if project_status not in PROJECT_STATUSES:
+        raise ProjectIdentityError(f"INVALID_PROJECT_STATUS:{project_status}")
+
+    branch = manifest.get("production_branch")
+    if project_status == "ACTIVE_PRODUCTION" and (
+        not isinstance(branch, str) or not branch.strip()
+    ):
+        raise ProjectIdentityError("ACTIVE_PROJECT_PRODUCTION_BRANCH_REQUIRED")
+    if project_status == "INACTIVE_ARCHIVED_IN_MAIN" and branch not in (None, ""):
+        raise ProjectIdentityError("INACTIVE_PROJECT_MUST_NOT_HAVE_PRODUCTION_BRANCH")
+    if role == "PRODUCTION" and isinstance(branch, str) and is_batch_style_branch(branch):
         raise ProjectIdentityError(f"BATCH_STYLE_PRODUCTION_BRANCH_FORBIDDEN:{branch}")
 
     title = manifest.get("title")
@@ -76,9 +88,10 @@ def identity_from_manifest(manifest: dict[str, Any]) -> ProjectIdentity:
     return ProjectIdentity(
         project_id=manifest["project_id"],
         project_path=manifest["project_path"].rstrip("/"),
-        production_branch=branch,
+        production_branch=branch or None,
         branch_role=role,
         title=title.strip() if isinstance(title, str) else None,
+        project_status=project_status,
     )
 
 
@@ -91,7 +104,7 @@ def registry_identities(registry: dict[str, Any]) -> list[ProjectIdentity]:
     for item in projects:
         if not isinstance(item, dict):
             raise ProjectIdentityError("REGISTRY_PROJECT_OBJECT_REQUIRED")
-        if "production_branch" not in item:
+        if "production_branch" not in item and item.get("project_status") != "INACTIVE_ARCHIVED_IN_MAIN":
             continue
         identities.append(identity_from_manifest(item))
     return identities
@@ -144,18 +157,25 @@ def validate_three_way_binding(
     current_branch: str,
 ) -> None:
     state_branch = project_state.get("branch")
+    if registry_identity.project_status == "INACTIVE_ARCHIVED_IN_MAIN":
+        if state_branch not in (None, ""):
+            raise ProjectIdentityError("INACTIVE_PROJECT_STATE_MUST_NOT_HAVE_BRANCH")
+        if manifest_identity.project_status != registry_identity.project_status:
+            raise ProjectIdentityError("PROJECT_STATUS_MISMATCH:manifest")
+        if manifest_identity.production_branch is not None:
+            raise ProjectIdentityError("INACTIVE_MANIFEST_MUST_NOT_HAVE_PRODUCTION_BRANCH")
+        return
     if not isinstance(state_branch, str) or not state_branch:
         raise ProjectIdentityError("PROJECT_STATE_BRANCH_MISSING")
 
     expected = registry_identity
-    if not expected.title:
-        raise ProjectIdentityError(f"REGISTRY_CONFIRMED_BOOK_TITLE_REQUIRED:{expected.project_id}")
-    expected_title_branch = expected_production_branch(expected.title)
-    if expected.production_branch != expected_title_branch:
-        raise ProjectIdentityError(
-            f"BOOK_TITLE_PRODUCTION_BRANCH_REQUIRED:{expected.project_id}:"
-            f"{expected_title_branch}:{expected.production_branch}"
-        )
+    if expected.title:
+        expected_title_branch = expected_production_branch(expected.title)
+        if expected.production_branch != expected_title_branch:
+            raise ProjectIdentityError(
+                f"BOOK_TITLE_PRODUCTION_BRANCH_REQUIRED:{expected.project_id}:"
+                f"{expected_title_branch}:{expected.production_branch}"
+            )
 
     candidates = {
         "registry": expected,

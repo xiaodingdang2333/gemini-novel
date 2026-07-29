@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "project_id": "goodnovel-english-trial-20260724-r1",
+  "title_status": "UNCONFIRMED",
+  "original_branch": "novel/goodnovel-credit-clients",
+  "original_sha": "d650445e588d2f5eb48107dd4fc73c8a48043450",
+  "backup_tag": "backup-before-branch-cleanup-20260729-goodnovel",
+  "main_archive_commit": null,
+  "project_status": "INACTIVE_ARCHIVED_IN_MAIN",
+  "production_branch": null,
+  "formal_range": "CH001-CH008",
+  "draft_range": "CH001-CH011",
+  "formal_until": 8,
+  "draft_until": 11,
+  "migrated_files": [
+    "正文/CH001-CH008", "草稿/CH001-CH011", "工程元数据/AUTOMATION_MANIFEST.json",
+    "工程元数据/PROJECT_STATE.json", "章节任务/", "章节授权/", "章节合同/",
+    "审查回执、证据包、发布资料、总纲、卷规划、故事阶段规划、原创审计、英文母语审校、研究材料",
+    "audits/AUTOMATION_STATUS.json", "audits/BATCH_VALIDATION_RESULT.json",
+    "audits/LAST_FAILURE.json", "audits/WEB_REVIEW_QUEUE.json"
+  ],
+  "excluded_files": [
+    "旧版统一调度器、旧 runner、单书 promotion、旧 GitHub Actions、历史 Registry/workflow 覆盖文件"
+  ],
+  "excluded_reasons": ["工程实现已由 main 当前版本替代；旧入口会违反 main-only 生命周期"],
+  "unfinished_tasks": ["正式书名尚未确认；下次续写前需确认书名并显式创建 novel/<正式书名>"],
+  "validation": {"json": "PASS", "chapter_continuity": "PASS", "archive_completeness": "PASS", "status_binding": "PASS"}
+}

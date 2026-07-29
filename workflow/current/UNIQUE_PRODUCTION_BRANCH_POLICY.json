@@ -3,7 +3,7 @@
   "workflow_version": "3.0.1",
   "status": "CANONICAL_ACTIVE",
   "policy_id": "ONE_NOVEL_ONE_BOOK_TITLE_BRANCH_WITH_MAIN_SYNC_20260729",
-  "rule": "ONE_BOOK_MUST_BIND_TO_EXACTLY_ONE_LONG_LIVED_PRODUCTION_BRANCH_NAMED_FROM_THE_CONFIRMED_BOOK_TITLE",
+  "rule": "ONE_NOVEL_AT_MOST_ONE_ACTIVE_PRODUCTION_BRANCH",
   "production_branch_prefix": "novel/",
   "production_branch_name_formula": "novel/<confirmed_book_title>",
   "branch_name_source": "PROJECT_REGISTRY.title",
@@ -18,7 +18,7 @@
     "before_any_new_writing": "PRODUCTION_BRANCH_MUST_CONTAIN_CURRENT_ORIGIN_MAIN",
     "before_formal_promotion": "PRODUCTION_BRANCH_MUST_STILL_CONTAIN_CURRENT_ORIGIN_MAIN",
     "after_formal_promotion": "SERVER_MUST_FAST_FORWARD_ORIGIN_MAIN_TO_THE_PROMOTED_PRODUCTION_BRANCH_COMMIT",
-    "after_main_integration": "KEEP_THE_SAME_BOOK_BRANCH_FOR_FUTURE_WRITING",
+    "after_main_integration": "DELETE_BRANCH_WHEN_IDLE_AND_FULLY_ARCHIVED",
     "before_next_writing_session": "FAST_FORWARD_THE_BOOK_BRANCH_FROM_LATEST_ORIGIN_MAIN",
     "non_fast_forward_or_conflict": "BLOCK_AND_REPORT_REAL_REPOSITORY_CONFLICT",
     "force_push": "FORBIDDEN"
@@ -45,8 +45,8 @@
     "ORIGIN_MAIN_IS_ANCESTOR_OF_CURRENT_PRODUCTION_BRANCH"
   ],
   "web_chatgpt_rules": {
-    "new_project": "CREATE_NOVEL_SLASH_CONFIRMED_BOOK_TITLE_ONCE_AND_REGISTER_IT",
-    "existing_project": "REUSE_THE_ONLY_REGISTERED_BOOK_TITLE_BRANCH",
+    "new_project": "CREATE_NOVEL_SLASH_CONFIRMED_BOOK_TITLE_FROM_LATEST_ORIGIN_MAIN",
+    "existing_project": "CREATE_EXPLICITLY_FROM_LATEST_ORIGIN_MAIN_ONLY_WHEN_ACTIVE_WRITING_IS_REQUIRED",
     "before_writing": "SYNC_LATEST_MAIN_INTO_THE_BOOK_BRANCH_WITH_FF_ONLY_OR_EXPLICIT_CONFLICT_RESOLUTION",
     "batch_branch_creation": "FORBIDDEN",
     "chapter_range_in_branch_name": "FORBIDDEN"
@@ -58,6 +58,8 @@
     "promote_when_main_not_ancestor": false,
     "auto_integrate_promoted_commit_to_main": true,
     "main_integration_method": "FAST_FORWARD_ONLY",
-    "archive_legacy_batch_branches_after_sha_verified_migration": true
+    "archive_legacy_batch_branches_after_sha_verified_migration": true,
+    "inactive_project_without_branch_allowed": true,
+    "deleted_branch_must_not_be_recreated_by_dispatcher": true
   }
 }

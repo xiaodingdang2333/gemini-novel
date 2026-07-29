@@ -37,6 +37,8 @@ def discover_projects(repo_root: Path) -> list[DiscoveredProject]:
         identity = identity_from_manifest(manifest)
         if manifest.get("enabled") is not True:
             continue
+        if identity.project_status != "ACTIVE_PRODUCTION":
+            continue
         if identity.branch_role != "PRODUCTION":
             continue
         project_root = repo_root / identity.project_path

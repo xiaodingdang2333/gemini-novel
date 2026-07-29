@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "project_id": "goodnovel-english-trial-20260724-r1",
+  "project_path": "novels/GOODNOVEL-ENGLISH-TRIAL-20260724-R1",
+  "production_branch": null,
+  "branch_role": "ARCHIVED_NON_PRODUCTION",
+  "project_status": "INACTIVE_ARCHIVED_IN_MAIN",
+  "workflow_version": "3.0.1",
+  "language": "en",
+  "platform": "GoodNovel",
+  "enabled": false,
+  "validation_profile": "english-commercial-fiction",
+  "formal_until_source": "工程元数据/PROJECT_STATE.json",
+  "draft_directory": "草稿",
+  "formal_directory": "正文",
+  "receipt_directory": "audits",
+  "chapter_naming_pattern": "CH{number:03d}_*.md",
+  "artifact_layout": {
+    "task": {
+      "directories": ["章节任务", "工程元数据/章节任务"],
+      "patterns": ["{chapter}_TASK.json"]
+    },
+    "authorization": {
+      "directories": ["写作授权", "章节授权", "工程元数据/写作许可"],
+      "patterns": ["{chapter}_WRITE_AUTHORIZATION.json", "AUTH_{chapter}.json"]
+    },
+    "length_contract": {
+      "directories": ["章节合同"],
+      "patterns": ["{chapter}_LENGTH_CONTRACT.json", "{chapter}_CONTRACT.json", "CONTRACT_{chapter}.md"],
+      "provenance": {
+        "declared_before_draft": true,
+        "source_commits": {
+          "CONTRACT_CH006.md": "1b0e644702226058d1ad5c65cadbaf0cf18c88eb",
+          "CONTRACT_CH007.md": "c1cd206b21e682bae0202481942ed02f23a944df",
+          "CONTRACT_CH008.md": "eeda2db1b649233139a27824b9d89df7fe82c928",
+          "CONTRACT_CH009.md": "6c99d9cbc8a1b4ca7d1eb28ccdfc1c47548b96b1",
+          "CONTRACT_CH010.md": "654586fe6f7fcba4d5a24e559dde4ddd8c07ce82"
+        }
+      }
+    }
+  }
+}

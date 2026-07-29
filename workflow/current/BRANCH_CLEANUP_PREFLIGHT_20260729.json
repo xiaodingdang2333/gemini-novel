@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "operation_id": "main-only-repository-cleanup-20260729",
+  "started_at": "2026-07-29T15:00:00+08:00",
+  "starting_main_sha": "4b14174f7adb5b37a5780c78837481180fa7740a",
+  "starting_remote_branches": {
+    "main": "4b14174f7adb5b37a5780c78837481180fa7740a",
+    "feat/book-title-production-branch-lifecycle": "f999d9450ba1f0d311bfa7fda36b8b509876014f",
+    "novel/goodnovel-credit-clients": "d650445e588d2f5eb48107dd4fc73c8a48043450",
+    "novel/urban-repair-empire-20260727-r1": "606917339a27c6c2a877ee89a871a0434127a603"
+  },
+  "starting_local_branches": {
+    "main": "4b14174f7adb5b37a5780c78837481180fa7740a",
+    "feat/unified-novel-production-dispatcher": "73bb96443cd349595deebaeb6fbe66c27625de36",
+    "feat/unified-novel-production-dispatcher-production": "3f063b747c6061226fc446e223ef3720b8ea00eb",
+    "fix/promote-contiguous-pass-prefix": "6fc028dfc5a88ffbf1cdc2144c4ab6fbed3fee61",
+    "novel/dispatcher-controlled-write-fixture": "d3ba8020a89195bb25ba75d0f048b9814a4e21ca",
+    "novel/goodnovel-credit-clients": "4708688dc56bcee094fa24bf1be8490eefd8c09e",
+    "novel/urban-repair-empire-20260727-r1": "606917339a27c6c2a877ee89a871a0434127a603",
+    "rescue/enterprise-prefix-fix-449c8814": "449c8814b4e17085e8f237d850dd18817ff01e7f",
+    "server-runtime-main": "db65ed69e531352a190a2b8407c7a14801ed3c1d",
+    "sync/enterprise-prefix-fix": "6dc07619c5c79ef8fde080be6d7535629df5ab85"
+  },
+  "starting_remote_tracking_branches": ["origin/main", "origin/feat/book-title-production-branch-lifecycle", "origin/novel/goodnovel-credit-clients", "origin/novel/urban-repair-empire-20260727-r1"],
+  "starting_tags": [],
+  "starting_worktrees": "Recorded by git worktree list --porcelain; main plus runner, runtime, nested fixture/migration/validation/dry-run/metadata and detached worktrees.",
+  "old_branch_divergence": {
+    "novel/goodnovel-credit-clients": {"origin_sha": "d650445e588d2f5eb48107dd4fc73c8a48043450", "relative_to_main": "business/archive content and receipts; no whole-branch merge"},
+    "novel/urban-repair-empire-20260727-r1": {"origin_sha": "606917339a27c6c2a877ee89a871a0434127a603", "known_archive_sha": "515b1902155c0c63dd4ca53b54c52c1566e8f4af", "relative_to_main": "enterprise project business content plus deprecated automation; path-selective archive"}
+  },
+  "open_prs": [],
+  "dispatcher_freeze": {"timer": "inactive", "service": "failed/not-running", "verified_before_migration": true},
+  "systemd_before": {"working_directory": "/home/admin/chatgpt-novel-production-system", "user": "admin", "runner_root": "/home/admin/chatgpt-novel-production-system-runner", "timer_period": "30s"},
+  "backup_policy": "All non-main branch tips tagged locally; remote branch tips tagged; worktree uncommitted and untracked snapshots stored under /home/admin/branch-cleanup-backups-20260729."
+}

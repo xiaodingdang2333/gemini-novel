@@ -38,20 +38,22 @@ class SubprocessGitBackend:
         self._git("fetch", "--prune", self.remote)
 
     def list_candidate_branches(self) -> list[str]:
-        result = self._git(
-            "for-each-ref", "--format=%(refname:strip=3)", f"refs/remotes/{self.remote}/novel/"
-        )
+        registry_path = self.source_repo / "workflow" / "PROJECT_REGISTRY.json"
+        try:
+            import json
+            registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise GitBackendError(f"REGISTRY_READ_FAILED:{registry_path}:{exc}") from exc
         branches: list[str] = []
-        for branch in result.stdout.splitlines():
-            branch = branch.strip()
-            if not branch or is_batch_style_branch(branch):
+        for project in registry.get("projects", []):
+            if not isinstance(project, dict) or project.get("project_status") != "ACTIVE_PRODUCTION":
+                continue
+            branch = project.get("production_branch")
+            if not isinstance(branch, str) or not branch.strip() or is_batch_style_branch(branch):
                 continue
             assert_safe_branch_name(branch)
-            tree = self._git("ls-tree", "-r", "--name-only", f"{self.remote}/{branch}")
-            if any(
-                line.startswith("novels/") and line.endswith("/工程元数据/AUTOMATION_MANIFEST.json")
-                for line in tree.stdout.splitlines()
-            ):
+            ref = f"{self.remote}/{branch}"
+            if self._git("rev-parse", "--verify", ref, check=False).returncode == 0:
                 branches.append(branch)
         return sorted(set(branches))
 
