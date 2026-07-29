@@ -21,6 +21,9 @@ class SemanticReviewResult:
     receipt_path: str | None = None
     receipt_sha256: str | None = None
     draft_sha256: str | None = None
+    owner_approval_status: str | None = None
+    owner_approval_scopes: tuple[str, ...] = ()
+    approved_borderline_dimensions: tuple[str, ...] = ()
 
 
 class SemanticReviewer(Protocol):
@@ -75,14 +78,18 @@ class CommandSemanticReviewer:
             )
         except (OSError, subprocess.TimeoutExpired) as exc:
             return SemanticReviewResult(
-                status="BLOCKED", review_mode="COMMAND_ERROR", executor=" ".join(self.argv),
+                status="BLOCKED",
+                review_mode="COMMAND_ERROR",
+                executor=" ".join(self.argv),
                 dimensions={name: {"status": "NOT_RUN"} for name in dimensions},
                 required_revisions=(f"REVIEW_EXECUTOR_ERROR:{type(exc).__name__}",),
                 limitation=str(exc),
             )
         if completed.returncode != 0:
             return SemanticReviewResult(
-                status="BLOCKED", review_mode="COMMAND_ERROR", executor=" ".join(self.argv),
+                status="BLOCKED",
+                review_mode="COMMAND_ERROR",
+                executor=" ".join(self.argv),
                 dimensions={name: {"status": "NOT_RUN"} for name in dimensions},
                 required_revisions=(f"REVIEW_EXECUTOR_EXIT:{completed.returncode}",),
                 limitation=completed.stderr[-1000:] or "External reviewer exited nonzero.",
@@ -101,14 +108,19 @@ class CommandSemanticReviewer:
             )
         except (json.JSONDecodeError, TypeError, ValueError) as exc:
             return SemanticReviewResult(
-                status="BLOCKED", review_mode="INVALID_COMMAND_OUTPUT", executor=" ".join(self.argv),
+                status="BLOCKED",
+                review_mode="INVALID_COMMAND_OUTPUT",
+                executor=" ".join(self.argv),
                 dimensions={name: {"status": "NOT_RUN"} for name in dimensions},
-                required_revisions=("REVIEW_EXECUTOR_INVALID_JSON",), limitation=str(exc),
+                required_revisions=("REVIEW_EXECUTOR_INVALID_JSON",),
+                limitation=str(exc),
             )
         validation_errors = validate_semantic_result(result, dimensions)
         if validation_errors:
             return SemanticReviewResult(
-                status="BLOCKED", review_mode=result.review_mode, executor=result.executor,
+                status="BLOCKED",
+                review_mode=result.review_mode,
+                executor=result.executor,
                 dimensions=result.dimensions,
                 required_revisions=tuple(dict.fromkeys((*result.required_revisions, *validation_errors))),
                 limitation=result.limitation,
@@ -126,8 +138,13 @@ def validate_semantic_result(result: SemanticReviewResult, required_dimensions: 
     if result.status == "PASS":
         if not result.executor or result.review_mode in {"UNAVAILABLE", "FIXED_PASS", "STATIC_PASS"}:
             reasons.append("SEMANTIC_PASS_WITHOUT_REAL_EXECUTOR")
+        approved_borderline = set(result.approved_borderline_dimensions)
         for name in required_dimensions:
             dimension = result.dimensions.get(name, {})
-            if dimension.get("status", dimension.get("result")) != "PASS":
-                reasons.append(f"SEMANTIC_DIMENSION_NOT_PASS:{name}")
+            dimension_status = dimension.get("status", dimension.get("result"))
+            if dimension_status == "PASS":
+                continue
+            if dimension_status == "BORDERLINE" and name in approved_borderline:
+                continue
+            reasons.append(f"SEMANTIC_DIMENSION_NOT_PASS:{name}")
     return reasons
