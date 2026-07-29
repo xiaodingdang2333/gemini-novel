@@ -182,9 +182,6 @@ def validate_project(
         output_first_blocked = None
         output_blocking_reasons: list[str] = []
     elif passing_prefix:
-        # Promote the longest contiguous PASS prefix and leave the first blocked
-        # chapter for the next dispatcher cycle. Promotion receives only PASS
-        # rows so its atomic range invariants remain unchanged.
         status = "PASS"
         promoted_rows = passing_prefix
         formal_after = int(str(passing_prefix[-1]["chapter"])[2:])
@@ -206,5 +203,8 @@ def validate_project(
         formal_until_after=formal_after, discovered_range=discovered_range,
         processed_range=processed_range, status=status,
         first_blocked_chapter=output_first_blocked, blocking_reasons=output_blocking_reasons,
-        chapter_results=promoted_rows, needs_owner_action=False, retryable=True,
+        chapter_results=promoted_rows, validation_results=chapter_results,
+        batch_first_blocked_chapter=first_blocked,
+        batch_blocking_reasons=blocking_reasons,
+        needs_owner_action=False, retryable=True,
     )
