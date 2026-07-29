@@ -61,7 +61,12 @@ jobs:
       - name: Compile current runtimes
         run: python -m compileall -q scripts/novel_quality_runtime scripts/novel_automation scripts/validate_novel_project_layout.py scripts/validate_server_integration_contracts.py
       - name: Run fail-closed promotion regression tests
-        run: python -m unittest tests.novel_automation.test_git_review_receipt tests.novel_automation.test_retrospective_import tests.novel_automation.test_contiguous_pass_prefix tests.novel_automation.test_promotion tests.novel_automation.test_formal_change_gate
+        run: |
+          python tests/novel_automation/test_git_review_receipt.py
+          python tests/novel_automation/test_retrospective_import.py
+          python tests/novel_automation/test_contiguous_pass_prefix.py
+          python tests/novel_automation/test_promotion.py
+          python tests/novel_automation/test_formal_change_gate.py
       - name: Enforce formal text change integrity
         env:
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
