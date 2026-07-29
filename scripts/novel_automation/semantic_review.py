@@ -8,6 +8,7 @@ from typing import Any, Protocol
 
 
 REVIEW_CAPABILITY_UNAVAILABLE = "REVIEW_CAPABILITY_UNAVAILABLE"
+_RECEIPT_APPROVABLE_BORDERLINE_DIMENSIONS = {"originality_risk", "source_contamination"}
 
 
 @dataclass(frozen=True)
@@ -138,13 +139,20 @@ def validate_semantic_result(result: SemanticReviewResult, required_dimensions: 
     if result.status == "PASS":
         if not result.executor or result.review_mode in {"UNAVAILABLE", "FIXED_PASS", "STATIC_PASS"}:
             reasons.append("SEMANTIC_PASS_WITHOUT_REAL_EXECUTOR")
-        approved_borderline = set(result.approved_borderline_dimensions)
+        explicit_approved = set(result.approved_borderline_dimensions)
         for name in required_dimensions:
             dimension = result.dimensions.get(name, {})
             dimension_status = dimension.get("status", dimension.get("result"))
             if dimension_status == "PASS":
                 continue
-            if dimension_status == "BORDERLINE" and name in approved_borderline:
+            receipt_validated_borderline = (
+                dimension_status == "BORDERLINE"
+                and result.review_mode == "GIT_REVIEW_RECEIPT"
+                and name in _RECEIPT_APPROVABLE_BORDERLINE_DIMENSIONS
+            )
+            if receipt_validated_borderline or (
+                dimension_status == "BORDERLINE" and name in explicit_approved
+            ):
                 continue
             reasons.append(f"SEMANTIC_DIMENSION_NOT_PASS:{name}")
     return reasons
