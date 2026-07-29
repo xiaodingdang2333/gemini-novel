@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .batch_artifacts import write_batch_artifacts
 from .status import build_status
 
 
@@ -42,6 +43,9 @@ def _validate_status_payload(payload: dict[str, Any]) -> None:
         first_blocked_chapter=payload.get("first_blocked_chapter"),
         blocking_reasons=payload["blocking_reasons"],
         chapter_results=payload["chapter_results"],
+        validation_results=payload.get("validation_results"),
+        batch_first_blocked_chapter=payload.get("batch_first_blocked_chapter"),
+        batch_blocking_reasons=payload.get("batch_blocking_reasons", ()),
         needs_owner_action=payload["needs_owner_action"],
         retryable=payload["retryable"],
         started_at=payload.get("started_at"),
@@ -61,6 +65,7 @@ def write_receipts(
     _validate_status_payload(status_payload)
     status = str(status_payload["status"])
     _write_json(receipt_dir / "AUTOMATION_STATUS.json", status_payload)
+    write_batch_artifacts(receipt_dir=receipt_dir, status_payload=status_payload, batch_size=10)
     if status == "PASS":
         if run_payload is None:
             raise ReceiptError("PASS requires LAST_RUN payload")
