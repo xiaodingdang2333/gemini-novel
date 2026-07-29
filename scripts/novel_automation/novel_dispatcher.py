@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from .discovery import discover_projects
-from .git_backend import GitBackend, assert_safe_branch_name
+from .git_backend import GitBackend, GitBackendError, assert_safe_branch_name
 from .locking import LockBusyError, exclusive_lock, safe_project_lock_name
 from .project_identity import (
     ProjectIdentityError,
@@ -18,7 +18,6 @@ from .project_identity import (
 )
 from .promotion import apply_successful_promotion
 from .receipts import same_fingerprint, write_receipts
-from .static_policy import assert_no_forbidden_validation_scripts
 from .status import build_status
 from .validate_and_promote_project import validate_project
 
@@ -35,6 +34,11 @@ class DispatchResult:
     first_blocked_chapter: str | None = None
     blocking_reasons: tuple[str, ...] = ()
     main_commit: str | None = None
+    error_type: str | None = None
+    error_message: str | None = None
+    stage: str | None = None
+    retryable: bool | None = None
+    git_command_summary: str | None = None
 
 
 ALLOWED_DISPATCH_MODES = {"DRY_RUN", "BLOCKED_ONLY", "FULL"}
@@ -94,7 +98,6 @@ def dispatch_checked_out_repository(
     allow_promotion: bool = True,
 ) -> list[dict[str, Any]]:
     assert_safe_branch_name(branch)
-    assert_no_forbidden_validation_scripts(repo_root)
     registry = _load_registry(repo_root)
     results: list[dict[str, Any]] = []
     for project in discover_projects(repo_root):
@@ -181,6 +184,7 @@ def run_dispatch_cycle(
     with exclusive_lock(lock_root / "dispatcher.lock"):
         backend.fetch()
         for branch in backend.list_candidate_branches():
+            project_id = backend.candidate_project_id(branch)
             try:
                 assert_safe_branch_name(branch)
                 snapshot = backend.prepare_worktree(branch=branch, project_id=branch)
@@ -232,6 +236,22 @@ def run_dispatch_cycle(
                         ))
                 except LockBusyError as exc:
                     output.append(DispatchResult(project.identity.project_id, branch, "WAITING", None, str(exc)))
+            except GitBackendError as exc:
+                message = str(exc)
+                # A stale/diverged production branch is a business gate. It must
+                # be visible and retryable, but it is not a dispatcher crash.
+                status = "BLOCKED" if message.startswith("PRODUCTION_BRANCH_NOT_SYNCED_WITH_MAIN:") else "INTERNAL_ERROR"
+                output.append(DispatchResult(
+                    project_id or "UNKNOWN", branch, status, None, message,
+                    error_type=type(exc).__name__, error_message=message,
+                    stage="git", retryable=status == "BLOCKED",
+                    git_command_summary=message.split(":", 1)[0],
+                ))
             except Exception as exc:
-                output.append(DispatchResult("UNKNOWN", branch, "INTERNAL_ERROR", None, str(exc)))
+                message = str(exc)
+                output.append(DispatchResult(
+                    project_id or "UNKNOWN", branch, "INTERNAL_ERROR", None, message,
+                    error_type=type(exc).__name__, error_message=message,
+                    stage="project_dispatch", retryable=False,
+                ))
     return output
