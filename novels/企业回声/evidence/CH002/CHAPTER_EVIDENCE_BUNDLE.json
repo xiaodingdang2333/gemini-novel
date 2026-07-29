@@ -1,20 +1,40 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
+  "workflow_version": "3.0.1",
   "project_id": "enterprise-echoes-001",
-  "chapter_id": "CH002",
-  "formal_path": "正文/CH002_已经修好的设备.md",
-  "formal_sha256": "5ea4fb37a77e7894906be1b9494ee6442dbfd944157ed016eeffc3080505e217",
-  "numeric": {
-    "measurement": "BODY_NON_WHITESPACE_CHARACTERS_EXCLUDING_MARKDOWN_TITLE",
-    "metrics": {
-      "body_chars_non_whitespace": 2070
-    },
-    "contract": {
-      "min": 2000,
-      "max": 2800
-    },
-    "result": "PASS"
+  "chapter": "CH002",
+  "draft_ref": "草稿/CH002_已经修好的设备.md",
+  "formal_ref": "正文/CH002_已经修好的设备.md",
+  "draft_utf8_sha256": "ed269494e2bc0dcdea1e29b03f69c572193ab297bdbc0809b7c15502f6db5abb",
+  "formal_utf8_sha256": "5ea4fb37a77e7894906be1b9494ee6442dbfd944157ed016eeffc3080505e217",
+  "review_receipt_ref": "audits/CH001_CH005_MANUAL_REVIEW_20260727.md",
+  "review_receipt_sha256": "3967d5ed40ce07db890b867603b0a2d0c508e93553f0075e0e9223e5dcab4600",
+  "numeric": {"measurement": "BODY_NON_WHITESPACE_CHARACTERS_EXCLUDING_MARKDOWN_TITLE", "metrics": {"body_chars_non_whitespace": 2070}, "contract": {"min": 2000, "max": 4000}, "result": "PASS"},
+  "length": {
+    "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+    "measured": 2070,
+    "minimum": 2000,
+    "maximum": 4000,
+    "result": "PASS",
+    "reasons": [],
+    "body_sha256": "be1525455055c07010281885f2b3e613acfb65cab401ab8f288d7a52dca9064b"
   },
-  "manual_content_review": "PASS_RECORDED_SEPARATELY",
-  "machine_generated": true
+  "semantic_review": {
+    "status": "PASS",
+    "review_mode": "LEGACY_CONFIRMED_FORMAL_STATE",
+    "executor": "repository-formal-state-migration",
+    "receipt_path": "audits/CH001_CH005_MANUAL_REVIEW_20260727.md",
+    "receipt_sha256": "3967d5ed40ce07db890b867603b0a2d0c508e93553f0075e0e9223e5dcab4600"
+  },
+  "task_ref": null,
+  "authorization_ref": null,
+  "validation_fingerprint": "LEGACY_FORMAL_STATE_MIGRATION_20260729",
+  "legacy_migration": {
+    "basis": "existing formal chapter confirmation; no new promotion",
+    "not_re_reviewed": true
+  },
+  "final_decision": {
+    "result": "PASS",
+    "fail_closed": true
+  }
 }

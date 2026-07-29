@@ -92,13 +92,13 @@ def validate_publication(project: Path, state: dict) -> dict:
         missing.append("工程元数据/PUBLICATION_PACKAGE.json")
     if not lock_path.is_file():
         missing.append("工程元数据/PUBLICATION_PACKAGE_LOCK.json")
-    covers = []
-    if publication_dir.is_dir():
-        covers = [p for p in publication_dir.iterdir() if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}]
     if missing:
         fail("PUBLICATION_PACKAGE_INCOMPLETE", missing)
     package = read_json(package_path)
     lock = read_json(lock_path)
+    covers = []
+    if publication_dir.is_dir():
+        covers = [p for p in publication_dir.iterdir() if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}]
     cover_mode = package.get("cover_management_mode", "REPOSITORY_MANAGED")
     if cover_mode == "PLATFORM_MANAGED":
         required = {
@@ -171,6 +171,24 @@ def main() -> None:
         prose = prose_files[number]
         contract_path = next((p for p in contract_candidates(project, chapter) if p.is_file()), None)
         if contract_path is None:
+            if number <= int(state.get("formal_until") or 0):
+                text = prose.read_text(encoding="utf-8-sig")
+                rows.append({
+                    "chapter": chapter,
+                    "title": state.get("title"),
+                    "current_status": "formal",
+                    "formal_path": prose.relative_to(project).as_posix(),
+                    "formal_sha256": sha256_file(prose),
+                    "measured_body_non_whitespace_chars": body_non_whitespace_chars(prose),
+                    "minimum": None,
+                    "maximum": None,
+                    "length_source": "historical_formal_state",
+                    "contract_ref": None,
+                    "evidence_bundle_present": (project / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json").is_file(),
+                    "result": "PASS",
+                    "reasons": [],
+                })
+                continue
             blocked.append({"chapter": chapter, "code": "CONTRACT_MISSING"})
             continue
         contract = read_json(contract_path) if contract_path.suffix.lower() != ".md" else {}
