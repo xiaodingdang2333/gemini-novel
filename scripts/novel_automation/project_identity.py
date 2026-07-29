@@ -63,13 +63,16 @@ def identity_from_manifest(manifest: dict[str, Any]) -> ProjectIdentity:
     if missing:
         raise ProjectIdentityError("MANIFEST_IDENTITY_FIELDS_MISSING:" + ",".join(missing))
 
-    role = manifest.get("branch_role", "PRODUCTION")
-    if role not in ALLOWED_BRANCH_ROLES:
-        raise ProjectIdentityError(f"INVALID_BRANCH_ROLE:{role}")
-
     project_status = manifest.get("project_status", "ACTIVE_PRODUCTION")
     if project_status not in PROJECT_STATUSES:
         raise ProjectIdentityError(f"INVALID_PROJECT_STATUS:{project_status}")
+
+    role = manifest.get(
+        "branch_role",
+        "ARCHIVED_NON_PRODUCTION" if project_status == "INACTIVE_ARCHIVED_IN_MAIN" else "PRODUCTION",
+    )
+    if role not in ALLOWED_BRANCH_ROLES:
+        raise ProjectIdentityError(f"INVALID_BRANCH_ROLE:{role}")
 
     branch = manifest.get("production_branch")
     if project_status == "ACTIVE_PRODUCTION" and (
