@@ -48,7 +48,7 @@
         "enabled",
         "through_chapter",
         "prewrite_authorization_claimed",
-        "owner_approved_for_import",
+        "approval_source",
         "measurement",
         "minimum",
         "maximum"
@@ -57,11 +57,11 @@
         "enabled": {"const": true},
         "through_chapter": {"type": "integer", "minimum": 1},
         "prewrite_authorization_claimed": {"const": false},
-        "owner_approved_for_import": {"const": true},
+        "approval_source": {"const": "CHAPTER_REVIEW_RECEIPT"},
         "measurement": {"enum": ["BODY_NON_WHITESPACE_CHARACTERS", "WORD_COUNT"]},
         "minimum": {"type": "integer", "minimum": 1},
-        "maximum": {"type": "integer", "minimum": 1}
-        ,"length_exception_refs": {
+        "maximum": {"type": "integer", "minimum": 1},
+        "length_exception_refs": {
           "type": "object",
           "additionalProperties": {"type": "string", "minLength": 1}
         }
