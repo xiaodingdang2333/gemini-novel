@@ -24,6 +24,10 @@ class GitBackend(Protocol):
     def list_candidate_branches(self) -> list[str]:
         ...
 
+    def candidate_project_id(self, branch: str) -> str | None:
+        """Return the registry project bound to a candidate branch, when known."""
+        ...
+
     def prepare_worktree(self, *, branch: str, project_id: str) -> BranchSnapshot:
         ...
 
