@@ -5,6 +5,7 @@ import unittest
 from scripts.novel_automation.project_identity import (
     ProjectIdentity,
     ProjectIdentityError,
+    expected_production_branch,
     identity_from_manifest,
     is_batch_style_branch,
     validate_three_way_binding,
@@ -27,7 +28,13 @@ class ProjectIdentityTests(unittest.TestCase):
         for branch in forbidden:
             with self.subTest(branch=branch):
                 self.assertTrue(is_batch_style_branch(branch))
-        self.assertFalse(is_batch_style_branch("novel/goodnovel-credit-clients"))
+        self.assertFalse(is_batch_style_branch("novel/我能听见企业死亡前的声音"))
+
+    def test_expected_branch_uses_confirmed_book_title(self) -> None:
+        self.assertEqual(
+            expected_production_branch("我能听见企业死亡前的声音"),
+            "novel/我能听见企业死亡前的声音",
+        )
 
     def test_batch_style_branch_cannot_be_production(self) -> None:
         with self.assertRaisesRegex(ProjectIdentityError, "BATCH_STYLE_PRODUCTION_BRANCH_FORBIDDEN"):
@@ -52,43 +59,64 @@ class ProjectIdentityTests(unittest.TestCase):
 
     def test_same_project_cannot_bind_two_production_branches(self) -> None:
         identities = [
-            ProjectIdentity("book-001", "novels/Book", "novel/book"),
-            ProjectIdentity("book-001", "novels/Book", "novel/book-v2"),
+            ProjectIdentity("book-001", "novels/Book", "novel/Book", title="Book"),
+            ProjectIdentity("book-001", "novels/Book", "novel/Book-v2", title="Book"),
         ]
         with self.assertRaisesRegex(ProjectIdentityError, "MULTIPLE_PRODUCTION_BRANCHES_FOR_PROJECT"):
             validate_unique_bindings(identities)
 
     def test_same_path_cannot_bind_two_projects(self) -> None:
         identities = [
-            ProjectIdentity("book-001", "novels/Book", "novel/book"),
-            ProjectIdentity("book-002", "novels/Book", "novel/other"),
+            ProjectIdentity("book-001", "novels/Book", "novel/Book", title="Book"),
+            ProjectIdentity("book-002", "novels/Book", "novel/Other", title="Other"),
         ]
         with self.assertRaisesRegex(ProjectIdentityError, "MULTIPLE_PROJECTS_FOR_PATH"):
             validate_unique_bindings(identities)
 
     def test_same_branch_cannot_bind_two_projects(self) -> None:
         identities = [
-            ProjectIdentity("book-001", "novels/Book", "novel/book"),
-            ProjectIdentity("book-002", "novels/Other", "novel/book"),
+            ProjectIdentity("book-001", "novels/Book", "novel/Book", title="Book"),
+            ProjectIdentity("book-002", "novels/Other", "novel/Book", title="Book"),
         ]
         with self.assertRaisesRegex(ProjectIdentityError, "PRODUCTION_BRANCH_BOUND_TO_MULTIPLE_PROJECTS"):
             validate_unique_bindings(identities)
 
     def test_registry_manifest_state_and_current_branch_must_match(self) -> None:
-        identity = ProjectIdentity("book-001", "novels/Book", "novel/book")
+        registry = ProjectIdentity("book-001", "novels/Book", "novel/Book", title="Book")
+        manifest = ProjectIdentity("book-001", "novels/Book", "novel/Book")
         validate_three_way_binding(
-            registry_identity=identity,
-            manifest_identity=identity,
-            project_state={"branch": "novel/book"},
-            current_branch="novel/book",
+            registry_identity=registry,
+            manifest_identity=manifest,
+            project_state={"branch": "novel/Book"},
+            current_branch="novel/Book",
         )
 
         with self.assertRaisesRegex(ProjectIdentityError, "PRODUCTION_BRANCH_MISMATCH:current"):
             validate_three_way_binding(
-                registry_identity=identity,
-                manifest_identity=identity,
-                project_state={"branch": "novel/book"},
-                current_branch="novel/book-fix",
+                registry_identity=registry,
+                manifest_identity=manifest,
+                project_state={"branch": "novel/Book"},
+                current_branch="novel/Book-fix",
+            )
+
+    def test_registry_branch_must_equal_confirmed_title_branch(self) -> None:
+        registry = ProjectIdentity(
+            "book-001",
+            "novels/企业回声",
+            "novel/urban-repair-empire-20260727-r1",
+            title="我能听见企业死亡前的声音",
+        )
+        manifest = ProjectIdentity(
+            "book-001",
+            "novels/企业回声",
+            "novel/urban-repair-empire-20260727-r1",
+        )
+        with self.assertRaisesRegex(ProjectIdentityError, "BOOK_TITLE_PRODUCTION_BRANCH_REQUIRED"):
+            validate_three_way_binding(
+                registry_identity=registry,
+                manifest_identity=manifest,
+                project_state={"branch": "novel/urban-repair-empire-20260727-r1"},
+                current_branch="novel/urban-repair-empire-20260727-r1",
             )
 
 
