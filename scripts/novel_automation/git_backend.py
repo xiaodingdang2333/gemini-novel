@@ -30,11 +30,36 @@ class GitBackend(Protocol):
     def current_remote_commit(self, branch: str) -> str:
         ...
 
+    def current_main_commit(self) -> str:
+        ...
+
+    def assert_branch_contains_latest_main(self, *, snapshot: BranchSnapshot) -> str:
+        """Return current origin/main SHA or raise when it is not an ancestor.
+
+        This is a fail-closed write/promotion precondition. The production branch
+        must be synchronized from the latest main before any new formal work can
+        be promoted.
+        """
+        ...
+
     def commit_and_push(self, *, snapshot: BranchSnapshot, message: str, expected_remote_commit: str) -> str | None:
         """Return output commit, or None when there is no material change.
 
         Implementations must use ff-only synchronization, must never force-push, and
         must fail when the remote branch advanced beyond expected_remote_commit.
+        """
+        ...
+
+    def fast_forward_main_from_snapshot(
+        self,
+        *,
+        snapshot: BranchSnapshot,
+        expected_main_commit: str,
+    ) -> str:
+        """Fast-forward origin/main to snapshot HEAD after successful promotion.
+
+        Implementations must reject conflicts, non-fast-forward updates, stale main
+        expectations, and every form of force-push.
         """
         ...
 
