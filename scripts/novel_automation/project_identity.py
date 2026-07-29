@@ -20,6 +20,7 @@ class ProjectIdentity:
     project_path: str
     production_branch: str
     branch_role: str = "PRODUCTION"
+    title: str | None = None
 
 
 class ProjectIdentityError(ValueError):
@@ -42,6 +43,15 @@ def is_batch_style_branch(branch: str) -> bool:
     return any(pattern.search(branch) for pattern in BATCH_BRANCH_PATTERNS)
 
 
+def expected_production_branch(title: str) -> str:
+    normalized = title.strip()
+    if not normalized:
+        raise ProjectIdentityError("CONFIRMED_BOOK_TITLE_MISSING")
+    if "/" in normalized or normalized in {".", ".."}:
+        raise ProjectIdentityError(f"INVALID_CONFIRMED_BOOK_TITLE_FOR_BRANCH:{title}")
+    return f"novel/{normalized}"
+
+
 def identity_from_manifest(manifest: dict[str, Any]) -> ProjectIdentity:
     missing = [
         key
@@ -59,11 +69,16 @@ def identity_from_manifest(manifest: dict[str, Any]) -> ProjectIdentity:
     if role == "PRODUCTION" and is_batch_style_branch(branch):
         raise ProjectIdentityError(f"BATCH_STYLE_PRODUCTION_BRANCH_FORBIDDEN:{branch}")
 
+    title = manifest.get("title")
+    if title is not None and (not isinstance(title, str) or not title.strip()):
+        raise ProjectIdentityError("INVALID_BOOK_TITLE")
+
     return ProjectIdentity(
         project_id=manifest["project_id"],
         project_path=manifest["project_path"].rstrip("/"),
         production_branch=branch,
         branch_role=role,
+        title=title.strip() if isinstance(title, str) else None,
     )
 
 
@@ -77,7 +92,6 @@ def registry_identities(registry: dict[str, Any]) -> list[ProjectIdentity]:
         if not isinstance(item, dict):
             raise ProjectIdentityError("REGISTRY_PROJECT_OBJECT_REQUIRED")
         if "production_branch" not in item:
-            # Legacy entries remain discoverable but are not automation-enabled.
             continue
         identities.append(identity_from_manifest(item))
     return identities
@@ -134,6 +148,15 @@ def validate_three_way_binding(
         raise ProjectIdentityError("PROJECT_STATE_BRANCH_MISSING")
 
     expected = registry_identity
+    if not expected.title:
+        raise ProjectIdentityError(f"REGISTRY_CONFIRMED_BOOK_TITLE_REQUIRED:{expected.project_id}")
+    expected_title_branch = expected_production_branch(expected.title)
+    if expected.production_branch != expected_title_branch:
+        raise ProjectIdentityError(
+            f"BOOK_TITLE_PRODUCTION_BRANCH_REQUIRED:{expected.project_id}:"
+            f"{expected_title_branch}:{expected.production_branch}"
+        )
+
     candidates = {
         "registry": expected,
         "manifest": manifest_identity,
@@ -145,6 +168,8 @@ def validate_three_way_binding(
             raise ProjectIdentityError(f"PROJECT_PATH_MISMATCH:{source}")
         if identity.production_branch != expected.production_branch:
             raise ProjectIdentityError(f"PRODUCTION_BRANCH_MISMATCH:{source}")
+        if source == "manifest" and identity.title and identity.title != expected.title:
+            raise ProjectIdentityError(f"BOOK_TITLE_MISMATCH:{source}:{expected.title}:{identity.title}")
 
     for source, branch in (("state", state_branch), ("current", current_branch)):
         if branch != expected.production_branch:
@@ -162,6 +187,9 @@ def status_for_identity_error(error: ProjectIdentityError) -> dict[str, Any]:
         "PROJECT_ID_MISMATCH",
         "PROJECT_PATH_MISMATCH",
         "PRODUCTION_BRANCH_MISMATCH",
+        "BOOK_TITLE_PRODUCTION_BRANCH_REQUIRED",
+        "BOOK_TITLE_MISMATCH",
+        "REGISTRY_CONFIRMED_BOOK_TITLE_REQUIRED",
     }
     return {
         "status": "NEEDS_OWNER" if needs_owner else "BLOCKED",
