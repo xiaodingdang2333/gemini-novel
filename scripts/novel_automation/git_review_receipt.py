@@ -27,6 +27,14 @@ BORDERLINE_APPROVABLE_DIMENSIONS = {
     "originality_risk": "ORIGINALITY_BORDERLINE",
     "source_contamination": "SOURCE_CONTAMINATION_BORDERLINE",
 }
+SPECIAL_OWNER_APPROVAL_SCOPES = {
+    "LENGTH_EXCEPTION",
+    "RETROSPECTIVE_IMPORT",
+    "ORIGINALITY_BORDERLINE",
+    "SOURCE_CONTAMINATION_BORDERLINE",
+    "PUBLISHED_FORMAL_EDIT",
+    "GATE_WAIVER",
+}
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _SESSION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{15,127}$")
 _PLACEHOLDER_RE = re.compile(r"(todo|tbd|placeholder|待补|无问题|全部通过|同上|模板)", re.IGNORECASE)
@@ -43,6 +51,8 @@ def _invalid_result(
     receipt_sha256: str | None = None,
     draft_sha256: str | None = None,
     dimensions: dict[str, dict[str, Any]] | None = None,
+    owner_approval_status: str | None = None,
+    owner_approval_scopes: tuple[str, ...] = (),
 ) -> SemanticReviewResult:
     return SemanticReviewResult(
         status="BLOCKED",
@@ -53,6 +63,8 @@ def _invalid_result(
         receipt_path=str(receipt_path) if receipt_path else None,
         receipt_sha256=receipt_sha256,
         draft_sha256=draft_sha256,
+        owner_approval_status=owner_approval_status,
+        owner_approval_scopes=owner_approval_scopes,
     )
 
 
@@ -124,37 +136,35 @@ def _validate_review_execution(payload: Any, draft_bytes: bytes) -> list[str]:
     return reasons
 
 
-def _validate_owner_approval(payload: Any) -> tuple[list[str], set[str]]:
+def _validate_owner_approval(payload: Any) -> tuple[list[str], str | None, set[str]]:
     reasons: list[str] = []
     scopes: set[str] = set()
     if not isinstance(payload, dict):
-        return ["SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID"], scopes
+        return ["SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID"], None, scopes
     allowed = {"status", "approved_by", "approved_at", "evidence_ref", "approval_scope"}
     if set(payload) - allowed:
-        reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID")
-        return reasons, scopes
+        return ["SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID"], None, scopes
     status = payload.get("status")
     if status == "NOT_REQUIRED":
         if set(payload) != {"status"}:
             reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID")
-        return reasons, scopes
+        return reasons, status, scopes
     if status != "APPROVED":
         reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_STATUS_INVALID")
-        return reasons, scopes
+        return reasons, str(status) if status is not None else None, scopes
     if not all(isinstance(payload.get(key), str) and payload[key].strip()
                for key in ("approved_by", "approved_at", "evidence_ref")):
         reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_EVIDENCE_MISSING")
     elif _parse_timestamp(payload.get("approved_at")) is None:
         reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_TIME_INVALID")
     raw_scopes = payload.get("approval_scope")
-    allowed_scopes = set(BORDERLINE_APPROVABLE_DIMENSIONS.values())
     if not isinstance(raw_scopes, list) or not raw_scopes or any(
-        not isinstance(scope, str) or scope not in allowed_scopes for scope in raw_scopes
+        not isinstance(scope, str) or scope not in SPECIAL_OWNER_APPROVAL_SCOPES for scope in raw_scopes
     ) or len(set(raw_scopes)) != len(raw_scopes):
         reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_SCOPE_INVALID")
     else:
         scopes = set(raw_scopes)
-    return reasons, scopes
+    return reasons, status, scopes
 
 
 def load_and_validate_receipt(
@@ -234,7 +244,7 @@ def load_and_validate_receipt(
     if reviewed_at is not None and completed_at is not None and reviewed_at != completed_at:
         reasons.append("SEMANTIC_REVIEW_REVIEWED_AT_MISMATCH")
 
-    approval_reasons, approval_scopes = _validate_owner_approval(payload.get("owner_approval"))
+    approval_reasons, approval_status, approval_scopes = _validate_owner_approval(payload.get("owner_approval"))
     reasons.extend(approval_reasons)
 
     if _finding_messages(payload.get("findings")) is None:
@@ -279,9 +289,9 @@ def load_and_validate_receipt(
         expected_scopes = {BORDERLINE_APPROVABLE_DIMENSIONS[name] for name in borderline_dimensions}
         if top_result != "PASS_WITH_OWNER_APPROVAL":
             reasons.append("SEMANTIC_REVIEW_BORDERLINE_RESULT_INCONSISTENT")
-        if payload.get("owner_approval", {}).get("status") != "APPROVED":
+        if approval_status != "APPROVED":
             reasons.append("SEMANTIC_REVIEW_BORDERLINE_OWNER_APPROVAL_REQUIRED")
-        if approval_scopes != expected_scopes:
+        if not expected_scopes.issubset(approval_scopes):
             reasons.append("SEMANTIC_REVIEW_BORDERLINE_APPROVAL_SCOPE_MISMATCH")
     elif all(result == "PASS" for result in dim_results):
         if top_result != "PASS":
@@ -289,6 +299,7 @@ def load_and_validate_receipt(
     else:
         reasons.append("SEMANTIC_REVIEW_REQUIRED_DIMENSION_NOT_PASS")
 
+    approval_scopes_tuple = tuple(sorted(approval_scopes))
     if reasons:
         return _invalid_result(
             reasons=reasons,
@@ -296,6 +307,8 @@ def load_and_validate_receipt(
             receipt_sha256=receipt_sha,
             draft_sha256=current_draft_sha,
             dimensions=dimensions,
+            owner_approval_status=approval_status,
+            owner_approval_scopes=approval_scopes_tuple,
         )
     return SemanticReviewResult(
         status="PASS",
@@ -305,4 +318,7 @@ def load_and_validate_receipt(
         receipt_path=str(path.relative_to(project_root).as_posix()),
         receipt_sha256=receipt_sha,
         draft_sha256=current_draft_sha,
+        owner_approval_status=approval_status,
+        owner_approval_scopes=approval_scopes_tuple,
+        approved_borderline_dimensions=tuple(sorted(borderline_dimensions)),
     )
