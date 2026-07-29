@@ -34,13 +34,13 @@ class DispatchResult:
     fingerprint: str | None = None
     first_blocked_chapter: str | None = None
     blocking_reasons: tuple[str, ...] = ()
+    main_commit: str | None = None
 
 
 ALLOWED_DISPATCH_MODES = {"DRY_RUN", "BLOCKED_ONLY", "FULL"}
 
 
 def _blocked_only_status(status: dict[str, Any]) -> dict[str, Any]:
-    """Convert a would-be PASS into a deterministic non-promoting result."""
     if status.get("status") != "PASS":
         return status
     reasons = list(status.get("blocking_reasons", []))
@@ -60,6 +60,9 @@ def _blocked_only_status(status: dict[str, Any]) -> dict[str, Any]:
         first_blocked_chapter=status.get("first_blocked_chapter"),
         blocking_reasons=reasons,
         chapter_results=status.get("chapter_results", []),
+        validation_results=status.get("validation_results"),
+        batch_first_blocked_chapter=status.get("batch_first_blocked_chapter"),
+        batch_blocking_reasons=status.get("batch_blocking_reasons", []),
         needs_owner_action=False,
         retryable=False,
     )
@@ -89,7 +92,6 @@ def dispatch_checked_out_repository(
     reviewer: Any = None,
     allow_promotion: bool = True,
 ) -> list[dict[str, Any]]:
-    """Process the single project canonically bound to this production branch."""
     assert_safe_branch_name(branch)
     assert_no_forbidden_validation_scripts(repo_root)
     registry = _load_registry(repo_root)
@@ -138,9 +140,6 @@ def dispatch_checked_out_repository(
         if same_fingerprint(status_path, status["fingerprint"]):
             results.append({"project_id": project.identity.project_id, "status": "UNCHANGED", "payload": status})
             continue
-        # IDLE is a read-only observation: there is no validation result or
-        # receipt to persist, and committing it would create a self-induced
-        # input change on every dispatcher cycle.
         if status["status"] == "IDLE":
             results.append({
                 "project_id": project.identity.project_id,
@@ -172,7 +171,6 @@ def run_dispatch_cycle(
     reviewer: Any = None,
     mode: str = "DRY_RUN",
 ) -> list[DispatchResult]:
-    """Fetch and process candidate branches independently."""
     if mode not in ALLOWED_DISPATCH_MODES:
         raise ValueError(f"INVALID_DISPATCH_MODE:{mode}")
     if mode == "DRY_RUN":
@@ -185,6 +183,7 @@ def run_dispatch_cycle(
             try:
                 assert_safe_branch_name(branch)
                 snapshot = backend.prepare_worktree(branch=branch, project_id=branch)
+                expected_main_commit = backend.assert_branch_contains_latest_main(snapshot=snapshot)
                 projects = [p for p in discover_projects(snapshot.worktree) if p.identity.production_branch == branch]
                 if not projects:
                     output.append(DispatchResult("UNKNOWN", branch, "IDLE", None, "NO_BOUND_PROJECT"))
@@ -204,6 +203,7 @@ def run_dispatch_cycle(
                         )
                         material = [row for row in rows if row["status"] not in {"UNCHANGED", "IDLE"}]
                         output_commit = None
+                        main_commit = None
                         if material:
                             expected = backend.current_remote_commit(branch)
                             output_commit = backend.commit_and_push(
@@ -213,6 +213,11 @@ def run_dispatch_cycle(
                             )
                         status = rows[0]["status"] if rows else "IDLE"
                         payload = rows[0].get("payload", {}) if rows else {}
+                        if status == "PASS" and output_commit:
+                            main_commit = backend.fast_forward_main_from_snapshot(
+                                snapshot=snapshot,
+                                expected_main_commit=expected_main_commit,
+                            )
                         output.append(DispatchResult(
                             project.identity.project_id,
                             branch,
@@ -222,6 +227,7 @@ def run_dispatch_cycle(
                             fingerprint=payload.get("fingerprint"),
                             first_blocked_chapter=payload.get("first_blocked_chapter"),
                             blocking_reasons=tuple(payload.get("blocking_reasons", [])),
+                            main_commit=main_commit,
                         ))
                 except LockBusyError as exc:
                     output.append(DispatchResult(project.identity.project_id, branch, "WAITING", None, str(exc)))
