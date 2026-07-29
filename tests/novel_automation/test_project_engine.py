@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -38,6 +39,18 @@ class ProjectEngineTests(unittest.TestCase):
         project = root / "novels" / "Book"
         for name in ("草稿", "章节任务", "写作授权", "章节合同"):
             (project / name).mkdir(parents=True, exist_ok=True)
+        (project / "正文").mkdir(parents=True, exist_ok=True)
+        for number in range(1, 6):
+            chapter = f"CH{number:03d}"
+            formal = project / "正文" / f"{chapter}_Legacy.md"
+            formal.write_text(f"# {chapter}\nlegacy formal prose", encoding="utf-8")
+            (project / "evidence" / chapter).mkdir(parents=True, exist_ok=True)
+            (project / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json").write_text(json.dumps({
+                "chapter": chapter,
+                "formal_ref": f"正文/{chapter}_Legacy.md",
+                "formal_utf8_sha256": hashlib.sha256(formal.read_bytes()).hexdigest(),
+                "final_decision": {"result": "PASS"},
+            }), encoding="utf-8")
         profile = "chinese-commercial-fiction" if language == "zh-CN" else "english-commercial-fiction"
         manifest = {
             "project_id": "book-001",

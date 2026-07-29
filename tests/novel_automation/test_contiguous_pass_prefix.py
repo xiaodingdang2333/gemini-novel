@@ -4,15 +4,15 @@ import hashlib
 import json
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from scripts.novel_automation.git_review_receipt import REQUIRED_DIMENSIONS
-from scripts.novel_automation.promotion import apply_successful_promotion
+from scripts.novel_automation.promotion import PromotionError, apply_successful_promotion
 from scripts.novel_automation.validate_and_promote_project import validate_project
 
 
-class ContiguousPassPrefixTests(unittest.TestCase):
+class ContiguousBatchFailClosedTests(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
         self.project = Path(self.tmp.name) / "novels" / "Fixture"
@@ -39,7 +39,7 @@ class ContiguousPassPrefixTests(unittest.TestCase):
                 "enabled": True,
                 "through_chapter": 2,
                 "prewrite_authorization_claimed": False,
-                "owner_approved_for_import": True,
+                "approval_source": "CHAPTER_REVIEW_RECEIPT",
                 "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
                 "minimum": 2000,
                 "maximum": 4000,
@@ -51,12 +51,7 @@ class ContiguousPassPrefixTests(unittest.TestCase):
                 }
             },
         }
-        self.dimensions = tuple(dict.fromkeys(REQUIRED_DIMENSIONS + (
-            "creative_craft",
-            "source_contamination",
-            "chinese_readability",
-            "platform_readability",
-        )))
+        self.dimensions = REQUIRED_DIMENSIONS
 
     def tearDown(self) -> None:
         self.tmp.cleanup()
@@ -68,17 +63,42 @@ class ContiguousPassPrefixTests(unittest.TestCase):
 
     def _write_receipt(self, number: int, draft: Path) -> None:
         chapter = f"CH{number:03d}"
+        now = datetime.now(timezone.utc).replace(microsecond=0)
+        started = now - timedelta(minutes=5)
+        raw = draft.read_bytes()
         receipt = {
-            "schema_version": "1.0",
+            "schema_version": "2.0",
             "project_id": self.manifest["project_id"],
             "chapter": chapter,
-            "draft_sha256": hashlib.sha256(draft.read_bytes()).hexdigest(),
-            "reviewer_type": "WEB_CHATGPT_OWNER_SUPERVISED",
+            "draft_sha256": hashlib.sha256(raw).hexdigest(),
+            "draft_byte_count": len(raw),
+            "reviewer_type": "WEB_CHATGPT_CHAPTER_REVIEW",
             "review_result": "PASS",
-            "reviewed_at": datetime.now(timezone.utc).isoformat(),
-            "dimensions": {name: {"result": "PASS", "findings": []} for name in self.dimensions},
-            "findings": [],
-            "owner_approved": True,
+            "reviewed_at": now.isoformat(),
+            "review_execution": {
+                "full_text_read": True,
+                "started_at": started.isoformat(),
+                "completed_at": now.isoformat(),
+                "source_byte_count": len(raw),
+                "source_line_count": len(raw.decode("utf-8-sig").splitlines()),
+                "review_session_id": f"fixture-prefix-review-{number:04d}",
+            },
+            "dimensions": {
+                name: {
+                    "result": "PASS",
+                    "findings": [f"{chapter} has specific evidence for {name} and the reviewed text supports this decision."],
+                }
+                for name in self.dimensions
+            },
+            "findings": [f"{chapter} was fully read and contains chapter-specific review evidence."],
+            "owner_approval": {
+                "status": "APPROVED",
+                "approved_by": "zheng Zhang",
+                "approved_at": now.isoformat(),
+                "evidence_ref": f"approvals/{chapter}_RETROSPECTIVE_IMPORT.json",
+                "approval_scope": ["RETROSPECTIVE_IMPORT"],
+                "content_sha256": hashlib.sha256(raw).hexdigest(),
+            },
         }
         (self.project / "章节审查" / f"{chapter}_GIT_REVIEW_RECEIPT.json").write_text(
             json.dumps(receipt, ensure_ascii=False), encoding="utf-8"
@@ -93,29 +113,28 @@ class ContiguousPassPrefixTests(unittest.TestCase):
             input_commit="abc",
         )
 
-    def test_promotes_only_passing_prefix_when_next_receipt_is_missing(self) -> None:
+    def test_missing_later_receipt_blocks_entire_batch(self) -> None:
         first = self._write_draft(1)
         self._write_draft(2)
         self._write_receipt(1, first)
 
         result = self._validate()
 
-        self.assertEqual(result["status"], "PASS")
-        self.assertEqual(result["formal_until_after"], 1)
-        self.assertEqual(result["processed_range"], "CH001-CH001")
-        self.assertEqual([row["chapter"] for row in result["chapter_results"]], ["CH001"])
-        self.assertTrue(all(row["result"] == "PASS" for row in result["chapter_results"]))
-
-        apply_successful_promotion(
-            project_root=self.project,
-            manifest=self.manifest,
-            project_state_path=self.state_path,
-            status_payload=result,
-        )
-        state = json.loads(self.state_path.read_text(encoding="utf-8"))
-        self.assertEqual(state["formal_until"], 1)
-        self.assertTrue((self.project / "正文" / first.name).is_file())
-        self.assertFalse(any((self.project / "正文").glob("CH002_*.md")))
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertEqual(result["formal_until_after"], 0)
+        self.assertIsNone(result["processed_range"])
+        self.assertEqual(result["chapter_results"], [])
+        self.assertEqual(result["first_blocked_chapter"], "CH002")
+        self.assertEqual([row["chapter"] for row in result["validation_results"]], ["CH001", "CH002"])
+        with self.assertRaises(PromotionError):
+            apply_successful_promotion(
+                project_root=self.project,
+                manifest=self.manifest,
+                project_state_path=self.state_path,
+                status_payload=result,
+            )
+        self.assertEqual(json.loads(self.state_path.read_text(encoding="utf-8"))["formal_until"], 0)
+        self.assertFalse((self.project / "正文" / first.name).exists())
 
     def test_first_missing_receipt_remains_blocked(self) -> None:
         self._write_draft(1)
@@ -137,10 +156,16 @@ class ContiguousPassPrefixTests(unittest.TestCase):
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(result["formal_until_after"], 2)
         self.assertEqual(result["processed_range"], "CH001-CH002")
-        self.assertEqual(
-            [row["chapter"] for row in result["chapter_results"]],
-            ["CH001", "CH002"],
+        self.assertEqual([row["chapter"] for row in result["chapter_results"]], ["CH001", "CH002"])
+        apply_successful_promotion(
+            project_root=self.project,
+            manifest=self.manifest,
+            project_state_path=self.state_path,
+            status_payload=result,
         )
+        self.assertTrue((self.project / "正文" / first.name).is_file())
+        self.assertTrue((self.project / "正文" / second.name).is_file())
+        self.assertEqual(json.loads(self.state_path.read_text(encoding="utf-8"))["formal_until"], 2)
 
 
 if __name__ == "__main__":

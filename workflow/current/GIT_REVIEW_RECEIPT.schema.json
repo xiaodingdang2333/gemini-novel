@@ -1,24 +1,110 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "workflow/current/GIT_REVIEW_RECEIPT.schema.json",
-  "title": "Owner-supervised Git semantic review receipt",
+  "title": "Evidence-backed chapter semantic review receipt",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "project_id", "chapter", "draft_sha256", "reviewer_type", "review_result", "reviewed_at", "dimensions", "findings", "owner_approved"],
+  "required": ["schema_version", "project_id", "chapter", "draft_sha256", "draft_byte_count", "reviewer_type", "review_result", "reviewed_at", "review_execution", "dimensions", "findings", "owner_approval"],
   "properties": {
-    "schema_version": {"const": "1.0"},
+    "schema_version": {"const": "2.0"},
     "project_id": {"type": "string", "minLength": 1},
     "chapter": {"type": "string", "pattern": "^CH[0-9]{3}$"},
     "draft_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-    "reviewer_type": {"const": "WEB_CHATGPT_OWNER_SUPERVISED"},
-    "review_result": {"enum": ["PASS", "BLOCKED"]},
+    "draft_byte_count": {"type": "integer", "minimum": 1},
+    "reviewer_type": {"const": "WEB_CHATGPT_CHAPTER_REVIEW"},
+    "review_result": {"enum": ["PASS", "PASS_WITH_OWNER_APPROVAL", "BLOCKED"]},
     "reviewed_at": {"type": "string", "format": "date-time"},
-    "dimensions": {"type": "object", "minProperties": 5, "additionalProperties": {"$ref": "#/$defs/dimension"}},
-    "findings": {"$ref": "#/$defs/findings"},
-    "owner_approved": {"const": true}
+    "review_execution": {"$ref": "#/$defs/review_execution"},
+    "dimensions": {"type": "object", "minProperties": 9, "additionalProperties": {"$ref": "#/$defs/dimension"}},
+    "findings": {"$ref": "#/$defs/nonempty_findings"},
+    "owner_approval": {"$ref": "#/$defs/owner_approval"}
   },
+  "allOf": [
+    {
+      "if": {"properties": {"owner_approval": {"properties": {"status": {"const": "APPROVED"}}}}},
+      "then": {"properties": {"owner_approval": {"required": ["content_sha256"]}}}
+    },
+    {
+      "if": {"properties": {"owner_approval": {"properties": {"approval_scope": {"contains": {"const": "GATE_OVERRIDE"}}}}}},
+      "then": {"properties": {"owner_approval": {"required": ["overridden_gates"]}}}
+    }
+  ],
   "$defs": {
-    "findings": {"type": "array", "items": {"oneOf": [{"type": "string"}, {"type": "object", "required": ["code", "severity", "message"], "additionalProperties": false, "properties": {"code": {"type": "string"}, "severity": {"type": "string"}, "message": {"type": "string"}}}]}},
-    "dimension": {"type": "object", "required": ["result", "findings"], "additionalProperties": false, "properties": {"result": {"enum": ["PASS", "BLOCKED"]}, "findings": {"$ref": "#/$defs/findings"}}}
+    "finding": {
+      "oneOf": [
+        {"type": "string", "minLength": 8},
+        {
+          "type": "object",
+          "required": ["code", "severity", "message"],
+          "additionalProperties": false,
+          "properties": {
+            "code": {"type": "string", "minLength": 1},
+            "severity": {"type": "string", "minLength": 1},
+            "message": {"type": "string", "minLength": 8}
+          }
+        }
+      ]
+    },
+    "nonempty_findings": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/finding"}},
+    "dimension": {
+      "type": "object",
+      "required": ["result", "findings"],
+      "additionalProperties": false,
+      "properties": {
+        "result": {"enum": ["PASS", "BORDERLINE", "BLOCKED"]},
+        "findings": {"$ref": "#/$defs/nonempty_findings"}
+      }
+    },
+    "review_execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["full_text_read", "started_at", "completed_at", "source_byte_count", "source_line_count", "review_session_id"],
+      "properties": {
+        "full_text_read": {"const": true},
+        "started_at": {"type": "string", "format": "date-time"},
+        "completed_at": {"type": "string", "format": "date-time"},
+        "source_byte_count": {"type": "integer", "minimum": 1},
+        "source_line_count": {"type": "integer", "minimum": 1},
+        "review_session_id": {"type": "string", "minLength": 16, "maxLength": 128}
+      }
+    },
+    "owner_approval": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status"],
+          "properties": {"status": {"const": "NOT_REQUIRED"}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "approved_by", "approved_at", "evidence_ref", "approval_scope"],
+          "properties": {
+            "status": {"const": "APPROVED"},
+            "approved_by": {"type": "string", "minLength": 1},
+            "approved_at": {"type": "string", "format": "date-time"},
+            "evidence_ref": {"type": "string", "minLength": 1},
+            "approval_scope": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "LENGTH_EXCEPTION",
+                  "RETROSPECTIVE_IMPORT",
+                  "ORIGINALITY_BORDERLINE",
+                  "SOURCE_CONTAMINATION_BORDERLINE",
+                  "PUBLISHED_FORMAL_EDIT",
+                  "GATE_OVERRIDE"
+                ]
+            },
+            "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "overridden_gates": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+          }
+          }
+        }
+      ]
+    }
   }
 }
