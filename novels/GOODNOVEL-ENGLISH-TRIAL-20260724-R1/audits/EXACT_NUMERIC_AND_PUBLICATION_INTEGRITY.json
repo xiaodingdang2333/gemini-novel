@@ -9,7 +9,7 @@
   "formal_until": 8,
   "draft_until": 11,
   "audit_generator": "scripts/novel_quality_runtime/validate_any_project_integrity.py",
-  "generated_at": "2026-07-29T09:52:04.955666+00:00",
+  "generated_at": "2026-07-29T09:57:23.913956+00:00",
   "formal_range": "CH001-CH008",
   "chapters": [
     {
@@ -31,10 +31,8 @@
       "evidence_bundle_present": true,
       "evidence_exact_metrics_match": true,
       "historical_above_maximum_review": "audits/CH001_RETROSPECTIVE_ABOVE_MAXIMUM_REVIEW.json",
-      "result": "BLOCKED",
-      "reasons": [
-        "OWNER_APPROVAL_REQUIRED_FOR_HISTORICAL_ABOVE_MAXIMUM"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH002",
@@ -367,17 +365,7 @@
       "result": "CANDIDATE"
     }
   ],
-  "blocked_chapters": [
-    {
-      "chapter": "CH001",
-      "measured": 1409,
-      "minimum": 1000,
-      "maximum": 1300,
-      "reasons": [
-        "OWNER_APPROVAL_REQUIRED_FOR_HISTORICAL_ABOVE_MAXIMUM"
-      ]
-    }
-  ],
+  "blocked_chapters": [],
   "publication": {
     "title": "He Took the Credit. She Took the Clients.",
     "cover_files": [],
@@ -385,5 +373,5 @@
     "package_sha256": "a8fcafcae33c5ea4fecfe63fec4d4f3a83d5fccfd37b69007cedd34509e3228b",
     "lock_sha256": "eeee45cbf1a59e6708a916e0432f1095ae61018b3845060d3ee225e9679f996f"
   },
-  "result": "BLOCKED"
+  "result": "PASS"
 }
