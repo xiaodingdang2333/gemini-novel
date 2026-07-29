@@ -4,9 +4,11 @@ import hashlib
 import json
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.novel_automation.length_contract import count_english_words, load_length_contract
+from scripts.novel_quality_runtime.retrospective_above_maximum_review import validate_review
 
 
 def fail(code: str, detail: object = None) -> None:
@@ -193,7 +195,27 @@ def main() -> None:
         if measured < minimum:
             reasons.append("BELOW_MINIMUM")
         if measured > maximum:
-            reasons.append("ABOVE_MAXIMUM_REVIEW_REQUIRED")
+            review_path = project / "audits" / f"{chapter}_RETROSPECTIVE_ABOVE_MAXIMUM_REVIEW.json"
+            review_ok = False
+            review_owner_required = False
+            if review_path.is_file():
+                try:
+                    review = read_json(review_path)
+                    review_state = validate_review(
+                        review, project=project, repo_root=root, prose=prose,
+                        contract_path=contract_path, expected_chapter=chapter,
+                    )
+                    review_ok = True
+                    review_owner_required = bool(review_state["owner_approval_required"])
+                except (ValueError, OSError) as exc:
+                    reasons.append("ABOVE_MAXIMUM_REVIEW_INVALID")
+                    reasons.append(str(exc))
+            else:
+                reasons.append("ABOVE_MAXIMUM_REVIEW_REQUIRED")
+            if review_ok and review_owner_required:
+                reasons.append("OWNER_APPROVAL_REQUIRED_FOR_HISTORICAL_ABOVE_MAXIMUM")
+            elif review_ok:
+                result = "PASS" if bundle_numeric_ok else "BLOCKED"
         if not bundle_path.is_file():
             reasons.append("EVIDENCE_BUNDLE_MISSING")
         elif not bundle_numeric_ok:
@@ -202,16 +224,57 @@ def main() -> None:
             blocked.append({"chapter": chapter, "measured": measured, "minimum": minimum, "maximum": maximum, "reasons": reasons})
         rows.append({
             "chapter": chapter,
+            "title": state.get("title"),
+            "current_status": "formal",
             "formal_path": prose.relative_to(project).as_posix(),
             "formal_sha256": sha256_file(prose),
             "measured_body_non_whitespace_chars": measured,
             "minimum": minimum,
             "maximum": maximum,
+            "actual_words": measured,
             "length_source": source,
+            "contract_ref": contract_path.relative_to(project).as_posix(),
+            "authorization_ref": (f"章节授权/AUTH_{chapter}.json" if (project / "章节授权" / f"AUTH_{chapter}.json").is_file() else None),
+            "task_ref": (f"章节任务/{chapter}_RETROSPECTIVE_IMPORT.json" if (project / "章节任务" / f"{chapter}_RETROSPECTIVE_IMPORT.json").is_file() else None),
+            "review_receipt_ref": (f"章节审查/{chapter}_SEMANTIC_REVIEW.json" if (project / "章节审查" / f"{chapter}_SEMANTIC_REVIEW.json").is_file() else None),
+            "length_exception_ref": (f"audits/{chapter}_CANDIDATE_LENGTH_EXCEPTION_20260729.json" if (project / "audits" / f"{chapter}_CANDIDATE_LENGTH_EXCEPTION_20260729.json").is_file() else None),
             "evidence_bundle_present": bundle_path.is_file(),
             "evidence_exact_metrics_match": bundle_numeric_ok,
+            "historical_above_maximum_review": (
+                (project / "audits" / f"{chapter}_RETROSPECTIVE_ABOVE_MAXIMUM_REVIEW.json").relative_to(project).as_posix()
+                if (project / "audits" / f"{chapter}_RETROSPECTIVE_ABOVE_MAXIMUM_REVIEW.json").is_file() else None
+            ),
             "result": result,
             "reasons": reasons,
+        })
+
+    draft_rows = []
+    for prose in sorted((project / "草稿").glob("CH*.md")):
+        match = re.match(r"CH(\d{3})_", prose.name)
+        if not match:
+            continue
+        chapter = f"CH{int(match.group(1)):03d}"
+        contract_path = next((p for p in contract_candidates(project, chapter) if p.is_file()), None)
+        measured = count_english_words(prose.read_text(encoding="utf-8-sig"))
+        minimum = maximum = None
+        if contract_path and contract_path.suffix.lower() == ".md":
+            contract_obj = load_length_contract(contract_path, provenance={"declared_before_draft": True})
+            minimum, maximum = contract_obj.minimum, contract_obj.maximum
+        draft_rows.append({
+            "chapter": chapter,
+            "title": state.get("title"),
+            "current_status": "historical_candidate" if int(match.group(1)) <= int(state.get("formal_until") or 0) else "candidate",
+            "draft_path": prose.relative_to(project).as_posix(),
+            "draft_sha256": sha256_file(prose),
+            "actual_words": measured,
+            "contract_minimum": minimum,
+            "contract_maximum": maximum,
+            "contract_ref": contract_path.relative_to(project).as_posix() if contract_path else None,
+            "authorization_ref": f"章节授权/AUTH_{chapter}.json" if (project / "章节授权" / f"AUTH_{chapter}.json").is_file() else None,
+            "task_ref": f"章节任务/{chapter}_RETROSPECTIVE_IMPORT.json" if (project / "章节任务" / f"{chapter}_RETROSPECTIVE_IMPORT.json").is_file() else None,
+            "review_receipt_ref": f"章节审查/{chapter}_SEMANTIC_REVIEW.json" if (project / "章节审查" / f"{chapter}_SEMANTIC_REVIEW.json").is_file() else None,
+            "length_exception_ref": f"audits/{chapter}_CANDIDATE_LENGTH_EXCEPTION_20260729.json" if (project / "audits" / f"{chapter}_CANDIDATE_LENGTH_EXCEPTION_20260729.json").is_file() else None,
+            "result": "CANDIDATE",
         })
 
     publication = None
@@ -223,9 +286,15 @@ def main() -> None:
         "validator": "scripts/novel_quality_runtime/validate_any_project_integrity.py",
         "validator_sha256": sha256_file(Path(__file__)),
         "project_id": project_id,
+        "title": state.get("title"),
         "project_path": project.relative_to(root).as_posix(),
+        "branch": state.get("branch"),
+        "formal_until": state.get("formal_until"),
+        "draft_until": state.get("draft_until"),
+        "audit_generator": "scripts/novel_quality_runtime/validate_any_project_integrity.py",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
         "formal_range": f"CH001-CH{max(prose_files):03d}",
-        "chapters": rows,
+        "chapters": rows + draft_rows,
         "blocked_chapters": blocked,
         "publication": publication,
         "result": "PASS" if not blocked else "BLOCKED",

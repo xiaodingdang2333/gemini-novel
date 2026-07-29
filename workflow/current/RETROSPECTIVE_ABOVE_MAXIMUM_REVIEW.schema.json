@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "project_id", "chapter", "chapter_status", "review_type", "actual_words", "original_maximum", "variance_words", "variance_percent", "contract_ref", "prose_ref", "prose_sha256", "prewrite_exception_claimed", "prose_modified", "production_recovery_rewrites_prior_formal_prose", "review_result", "owner_approval", "git_provenance", "generator", "generated_at"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "chapter": {"type": "string", "pattern": "^CH[0-9]{3}$"},
+    "chapter_status": {"const": "FORMAL"},
+    "review_type": {"const": "RETROSPECTIVE_EXISTING_FORMAL_CHAPTER"},
+    "actual_words": {"type": "integer", "minimum": 0},
+    "original_minimum": {"type": "integer", "minimum": 0},
+    "original_maximum": {"type": "integer", "minimum": 1},
+    "variance_words": {"type": "integer"},
+    "variance_percent": {"type": "number"},
+    "contract_ref": {"type": "string", "minLength": 1},
+    "prose_ref": {"type": "string", "minLength": 1},
+    "prose_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "prewrite_exception_claimed": {"const": false},
+    "prose_modified": {"const": false},
+    "production_recovery_rewrites_prior_formal_prose": {"const": false},
+    "review_result": {"enum": ["OWNER_APPROVAL_REQUIRED", "OWNER_APPROVED_TO_RETAIN"]},
+    "owner_approval": {"type": "boolean"},
+    "git_provenance": {"type": "object", "required": ["commit", "prose_blob_sha256"], "properties": {"commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}, "prose_blob_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}, "additionalProperties": true},
+    "generator": {"type": "string", "minLength": 1},
+    "generated_at": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": true
+}

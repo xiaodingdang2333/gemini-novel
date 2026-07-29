@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "project_id", "title", "project_path", "branch", "formal_until", "draft_until", "chapters", "blocked_chapters", "publication", "result"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string"},
+    "title": {"type": "string"},
+    "project_path": {"type": "string"},
+    "branch": {"type": "string"},
+    "formal_until": {"type": "integer", "minimum": 0},
+    "draft_until": {"type": "integer", "minimum": 0},
+    "chapters": {"type": "array", "items": {"type": "object", "required": ["chapter", "current_status", "actual_words", "result"], "properties": {"chapter": {"type": "string"}, "current_status": {"enum": ["formal", "candidate", "historical_candidate"]}, "actual_words": {"type": "integer"}, "result": {"type": "string"}}, "additionalProperties": true}},
+    "blocked_chapters": {"type": "array"},
+    "publication": {"type": "object", "required": ["cover_management_mode"], "additionalProperties": true},
+    "result": {"enum": ["PASS", "BLOCKED"]}
+  },
+  "additionalProperties": true
+}
