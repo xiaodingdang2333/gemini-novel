@@ -83,6 +83,7 @@ class RetrospectiveImportTests(unittest.TestCase):
                 "approved_at": now.isoformat(),
                 "evidence_ref": "approvals/CH001_RETROSPECTIVE_IMPORT.json",
                 "approval_scope": scopes,
+                "content_sha256": hashlib.sha256(raw).hexdigest(),
             },
         }
 

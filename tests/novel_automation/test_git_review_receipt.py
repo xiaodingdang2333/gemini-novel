@@ -164,6 +164,7 @@ class GitReviewReceiptTests(unittest.TestCase):
             "approved_at": payload["reviewed_at"],
             "evidence_ref": "approvals/CH001_ORIGINALITY_BORDERLINE_APPROVAL.json",
             "approval_scope": ["ORIGINALITY_BORDERLINE"],
+            "content_sha256": hashlib.sha256(self.draft.read_bytes()).hexdigest(),
         }
         self._write_receipt(payload)
         self.assertEqual(self._validate().status, "PASS")

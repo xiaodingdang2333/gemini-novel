@@ -23,7 +23,7 @@ from .length_contract import (
     validate_length,
 )
 from .semantic_review import SemanticReviewer, UnavailableSemanticReviewer, validate_semantic_result
-from .status import build_status
+from .status import build_status, validate_formal_state_consistency
 from .validation_plan import build_validation_plan, validate_prerequisites
 
 
@@ -59,7 +59,7 @@ def _retrospective_length_exception(
     chapter: str,
     text: str,
 ) -> bool:
-    refs = ((manifest.get("retrospective_import") or {}).get("length_exception_refs") or {})
+    refs = manifest.get("length_exception_refs") or ((manifest.get("retrospective_import") or {}).get("length_exception_refs") or {})
     ref = refs.get(chapter)
     if not isinstance(ref, str):
         return False
@@ -75,7 +75,7 @@ def _retrospective_length_exception(
         payload.get("chapter") == chapter
         and payload.get("scope") == "CANDIDATE_ONLY"
         and payload.get("result") == "HUMAN_APPROVED_LENGTH_EXCEPTION"
-        and payload.get("retrospective") is True
+        and isinstance(payload.get("retrospective"), bool)
         and payload.get("created_after_draft") is True
         and payload.get("preserve_current_prose") is True
         and payload.get("prewrite_authorization_claimed") is False
@@ -117,7 +117,6 @@ def _validate_one_plan(
         length_result = validate_length(text, contract)
         exception_applied = (
             length_result.result == "BLOCKED"
-            and plan.retrospective_import
             and _retrospective_length_exception(project_root, manifest, plan.chapter, text)
         )
         if exception_applied:
@@ -212,6 +211,22 @@ def validate_project(
     """
     reviewer = reviewer or UnavailableSemanticReviewer()
     formal_until = int(project_state.get("formal_until", 0))
+    project_state_sha256 = hashlib.sha256(
+        json.dumps(project_state, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    formal_errors = validate_formal_state_consistency(
+        project_root=project_root, manifest=manifest, project_state=project_state
+    )
+    if formal_errors:
+        return build_status(
+            project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
+            input_commit=input_commit, workflow_version=manifest["workflow_version"],
+            project_state_sha256=project_state_sha256,
+            validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
+            formal_until_after=formal_until, status="BLOCKED", chapter_results=(), validation_results=(),
+            blocking_reasons=formal_errors, batch_blocking_reasons=formal_errors,
+            first_blocked_chapter=None, batch_first_blocked_chapter=None, retryable=False,
+        )
     draft_chapters = discover_chapter_files(project_root / manifest["draft_directory"])
     gap = detect_gap_after_start(formal_until=formal_until, draft_chapters=draft_chapters)
     chapters = continuous_draft_range(formal_until=formal_until, draft_chapters=draft_chapters)
@@ -223,6 +238,7 @@ def validate_project(
         return build_status(
             project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
             input_commit=input_commit, workflow_version=manifest["workflow_version"],
+            project_state_sha256=project_state_sha256,
             validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
             formal_until_after=formal_until, discovered_range=discovered_range, processed_range=None,
             status="BLOCKED", first_blocked_chapter=blocked_chapter,
@@ -235,6 +251,7 @@ def validate_project(
         return build_status(
             project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
             input_commit=input_commit, workflow_version=manifest["workflow_version"],
+            project_state_sha256=project_state_sha256,
             validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
             formal_until_after=formal_until, status="IDLE", chapter_results=(), validation_results=(),
             retryable=True,
@@ -256,6 +273,7 @@ def validate_project(
         return build_status(
             project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
             input_commit=input_commit, workflow_version=manifest["workflow_version"],
+            project_state_sha256=project_state_sha256,
             validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
             formal_until_after=formal_until, discovered_range=discovered_range, processed_range=None,
             status="BLOCKED", first_blocked_chapter=first_blocked_row["chapter"],

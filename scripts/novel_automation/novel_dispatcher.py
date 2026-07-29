@@ -65,6 +65,7 @@ def _blocked_only_status(status: dict[str, Any]) -> dict[str, Any]:
         batch_blocking_reasons=status.get("batch_blocking_reasons", []),
         needs_owner_action=False,
         retryable=False,
+        project_state_sha256=status.get("project_state_sha256"),
     )
 
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -33,7 +34,7 @@ SPECIAL_OWNER_APPROVAL_SCOPES = {
     "ORIGINALITY_BORDERLINE",
     "SOURCE_CONTAMINATION_BORDERLINE",
     "PUBLISHED_FORMAL_EDIT",
-    "GATE_WAIVER",
+    "GATE_OVERRIDE",
 }
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _SESSION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{15,127}$")
@@ -136,12 +137,20 @@ def _validate_review_execution(payload: Any, draft_bytes: bytes) -> list[str]:
     return reasons
 
 
-def _validate_owner_approval(payload: Any) -> tuple[list[str], str | None, set[str]]:
+def _validate_owner_approval(
+    payload: Any,
+    *,
+    current_draft_sha256: str | None = None,
+    required_scope: str | None = None,
+) -> tuple[list[str], str | None, set[str]]:
     reasons: list[str] = []
     scopes: set[str] = set()
     if not isinstance(payload, dict):
         return ["SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID"], None, scopes
-    allowed = {"status", "approved_by", "approved_at", "evidence_ref", "approval_scope"}
+    allowed = {
+        "status", "approved_by", "approved_at", "evidence_ref", "approval_scope",
+        "content_sha256", "overridden_gates",
+    }
     if set(payload) - allowed:
         return ["SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID"], None, scopes
     status = payload.get("status")
@@ -164,6 +173,25 @@ def _validate_owner_approval(payload: Any) -> tuple[list[str], str | None, set[s
         reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_SCOPE_INVALID")
     else:
         scopes = set(raw_scopes)
+    content_sha = payload.get("content_sha256")
+    if not isinstance(content_sha, str) or not _SHA256_RE.fullmatch(content_sha):
+        reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_CONTENT_SHA_INVALID")
+    elif current_draft_sha256 is not None and content_sha != current_draft_sha256:
+        reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_CONTENT_SHA_MISMATCH")
+    if "GATE_OVERRIDE" in scopes:
+        gates = payload.get("overridden_gates")
+        if (
+            not isinstance(gates, list) or not gates or len(set(gates)) != len(gates)
+            or any(not isinstance(gate, str) or not gate.strip() for gate in gates)
+        ):
+            reasons.append("SEMANTIC_REVIEW_GATE_OVERRIDE_TARGETS_REQUIRED")
+        if any(gate in {"continuity", "character_consistency", "native_language_quality", "creative_craft"}
+               for gate in (gates if isinstance(gates, list) else ())):
+            reasons.append("SEMANTIC_REVIEW_GATE_OVERRIDE_TARGET_FORBIDDEN")
+    elif "overridden_gates" in payload:
+        reasons.append("SEMANTIC_REVIEW_GATE_OVERRIDE_SCOPE_MISSING")
+    if required_scope is not None and required_scope not in scopes:
+        reasons.append(f"SEMANTIC_REVIEW_APPROVAL_SCOPE_REQUIRED:{required_scope}")
     return reasons, status, scopes
 
 
@@ -244,7 +272,9 @@ def load_and_validate_receipt(
     if reviewed_at is not None and completed_at is not None and reviewed_at != completed_at:
         reasons.append("SEMANTIC_REVIEW_REVIEWED_AT_MISMATCH")
 
-    approval_reasons, approval_status, approval_scopes = _validate_owner_approval(payload.get("owner_approval"))
+    approval_reasons, approval_status, approval_scopes = _validate_owner_approval(
+        payload.get("owner_approval"), current_draft_sha256=current_draft_sha
+    )
     reasons.extend(approval_reasons)
 
     if _finding_messages(payload.get("findings")) is None:
@@ -274,7 +304,8 @@ def load_and_validate_receipt(
         all_dimension_messages.extend(messages)
 
     normalized = [message.casefold() for message in all_dimension_messages]
-    if len(set(normalized)) < min(3, len(required_dimensions)):
+    duplicate_count = Counter(normalized).most_common(1)[0][1] if normalized else 0
+    if len(set(normalized)) < min(3, len(required_dimensions)) or duplicate_count > max(2, len(normalized) // 2):
         reasons.append("SEMANTIC_REVIEW_FINDINGS_SUSPICIOUSLY_REPETITIVE")
 
     top_result = payload.get("review_result")

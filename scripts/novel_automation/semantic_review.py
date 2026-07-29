@@ -137,7 +137,7 @@ def validate_semantic_result(result: SemanticReviewResult, required_dimensions: 
     if missing:
         reasons.append("SEMANTIC_REVIEW_DIMENSIONS_MISSING")
     if result.status == "PASS":
-        if not result.executor or result.review_mode in {"UNAVAILABLE", "FIXED_PASS", "STATIC_PASS"}:
+        if not result.executor or result.review_mode in {"UNAVAILABLE", "COMMAND_ERROR", "INVALID_COMMAND_OUTPUT"}:
             reasons.append("SEMANTIC_PASS_WITHOUT_REAL_EXECUTOR")
         explicit_approved = set(result.approved_borderline_dimensions)
         for name in required_dimensions:

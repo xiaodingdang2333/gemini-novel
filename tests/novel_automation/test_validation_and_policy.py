@@ -127,7 +127,7 @@ class SemanticReviewTests(unittest.TestCase):
     def test_fake_pass_without_executor_is_rejected(self) -> None:
         fake = SemanticReviewResult(
             status="PASS",
-            review_mode="STATIC_PASS",
+            review_mode="UNAVAILABLE",
             executor=None,
             dimensions={"voice_consistency": {"status": "PASS"}},
         )

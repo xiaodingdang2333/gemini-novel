@@ -6,6 +6,7 @@
   "additionalProperties": false,
   "required": [
     "schema_version",
+    "project_id",
     "chapter",
     "scope",
     "approved_by",
@@ -16,6 +17,7 @@
   ],
   "properties": {
     "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 3, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
     "chapter": {"type": "string", "pattern": "^CH[0-9]{3}$"},
     "scope": {"const": "PUBLISHED_FORMAL_EDIT"},
     "approved_by": {"type": "string", "minLength": 1},

@@ -29,14 +29,14 @@ Normal chapters use:
 ```
 
 The following special cases require an explicit `APPROVED` object with
-`approved_by`, `approved_at`, `evidence_ref`, and matching `approval_scopes`:
+`approved_by`, `approved_at`, `evidence_ref`, `content_sha256`, and matching `approval_scope`:
 
 - `LENGTH_EXCEPTION`
 - `RETROSPECTIVE_IMPORT`
 - `ORIGINALITY_BORDERLINE`
 - `SOURCE_CONTAMINATION_BORDERLINE`
 - `PUBLISHED_FORMAL_EDIT`
-- `GATE_WAIVER`
+- `GATE_OVERRIDE` (must also list concrete `overridden_gates`; it cannot override prohibited quality failures)
 
 `BORDERLINE` may be approved only for `originality_risk` or
 `source_contamination`. Approval cannot override continuity, character,

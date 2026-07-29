@@ -4,6 +4,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from scripts.novel_automation.promotion import PromotionError, apply_successful_promotion
@@ -171,6 +172,30 @@ class PromotionTests(unittest.TestCase):
                     project_state_path=state_path,
                     status_payload=status,
                 )
+
+    def test_mid_transaction_failure_rolls_back_formal_and_evidence(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            project, manifest, state_path, status = self._fixture(Path(td))
+            original_replace = __import__("os").replace
+            calls = {"count": 0}
+
+            def fail_on_second_target(source, target):
+                calls["count"] += 1
+                if calls["count"] == 2:
+                    raise OSError("injected commit failure")
+                return original_replace(source, target)
+
+            with patch("scripts.novel_automation.promotion.os.replace", side_effect=fail_on_second_target):
+                with self.assertRaisesRegex(PromotionError, "PROMOTION_TRANSACTION_ROLLED_BACK"):
+                    apply_successful_promotion(
+                        project_root=project,
+                        manifest=manifest,
+                        project_state_path=state_path,
+                        status_payload=status,
+                    )
+            self.assertFalse((project / "正文" / "CH006_Test.md").exists())
+            self.assertFalse((project / "evidence" / "CH006" / "CHAPTER_EVIDENCE_BUNDLE.json").exists())
+            self.assertEqual(json.loads(state_path.read_text(encoding="utf-8"))["formal_until"], 5)
 
 
 if __name__ == "__main__":

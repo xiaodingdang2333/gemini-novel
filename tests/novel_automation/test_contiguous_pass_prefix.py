@@ -97,6 +97,7 @@ class ContiguousBatchFailClosedTests(unittest.TestCase):
                 "approved_at": now.isoformat(),
                 "evidence_ref": f"approvals/{chapter}_RETROSPECTIVE_IMPORT.json",
                 "approval_scope": ["RETROSPECTIVE_IMPORT"],
+                "content_sha256": hashlib.sha256(raw).hexdigest(),
             },
         }
         (self.project / "章节审查" / f"{chapter}_GIT_REVIEW_RECEIPT.json").write_text(

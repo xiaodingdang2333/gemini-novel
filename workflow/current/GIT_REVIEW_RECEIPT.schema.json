@@ -19,6 +19,16 @@
     "findings": {"$ref": "#/$defs/nonempty_findings"},
     "owner_approval": {"$ref": "#/$defs/owner_approval"}
   },
+  "allOf": [
+    {
+      "if": {"properties": {"owner_approval": {"properties": {"status": {"const": "APPROVED"}}}}},
+      "then": {"properties": {"owner_approval": {"required": ["content_sha256"]}}}
+    },
+    {
+      "if": {"properties": {"owner_approval": {"properties": {"approval_scope": {"contains": {"const": "GATE_OVERRIDE"}}}}}},
+      "then": {"properties": {"owner_approval": {"required": ["overridden_gates"]}}}
+    }
+  ],
   "$defs": {
     "finding": {
       "oneOf": [
@@ -86,10 +96,12 @@
                   "ORIGINALITY_BORDERLINE",
                   "SOURCE_CONTAMINATION_BORDERLINE",
                   "PUBLISHED_FORMAL_EDIT",
-                  "GATE_WAIVER"
+                  "GATE_OVERRIDE"
                 ]
-              }
-            }
+            },
+            "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "overridden_gates": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+          }
           }
         }
       ]

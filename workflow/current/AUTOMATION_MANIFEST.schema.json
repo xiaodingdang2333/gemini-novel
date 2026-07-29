@@ -1,6 +1,5 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "workflow/current/AUTOMATION_MANIFEST.schema.json",
   "title": "Novel Automation Manifest",
   "type": "object",
   "additionalProperties": false,
@@ -41,6 +40,10 @@
     "length_contract_ref": {"type": "string", "minLength": 1},
     "semantic_review_profile_ref": {"type": "string", "minLength": 1},
     "semantic_review_mode": {"enum": ["GIT_REVIEW_RECEIPT"]},
+    "length_exception_refs": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
     "retrospective_import": {
       "type": "object",
       "additionalProperties": false,

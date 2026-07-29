@@ -50,6 +50,7 @@ def _validate_status_payload(payload: dict[str, Any]) -> None:
         retryable=payload["retryable"],
         started_at=payload.get("started_at"),
         finished_at=payload.get("finished_at"),
+        project_state_sha256=payload.get("project_state_sha256"),
     )
     if payload.get("fingerprint") != rebuilt["fingerprint"]:
         raise ReceiptError("AUTOMATION_STATUS_FINGERPRINT_MISMATCH")

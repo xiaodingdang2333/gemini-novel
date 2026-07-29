@@ -34,9 +34,9 @@ class CommandSemanticReviewerTests(unittest.TestCase):
         self.assertEqual(result.status, "BLOCKED")
         self.assertIn("SEMANTIC_REVIEW_DIMENSIONS_MISSING", result.required_revisions)
 
-    def test_fixed_pass_mode_is_rejected(self) -> None:
+    def test_unavailable_mode_is_rejected(self) -> None:
         payload = {
-            "status": "PASS", "review_mode": "FIXED_PASS", "executor": "fake",
+            "status": "PASS", "review_mode": "UNAVAILABLE", "executor": "fake",
             "dimensions": {"continuity": {"status": "PASS"}},
         }
         reviewer = CommandSemanticReviewer(self._command(payload))

@@ -18,9 +18,18 @@ class FormalChangeGateTests(unittest.TestCase):
         formal = b"chapter body"
         evidence_path = "novels/Book/evidence/CH001/CHAPTER_EVIDENCE_BUNDLE.json"
         evidence = {
+            "workflow_version": "3.0.1",
+            "project_id": "book-1",
             "chapter": "CH001",
             "formal_ref": path,
             "formal_utf8_sha256": hashlib.sha256(formal).hexdigest(),
+            "draft_ref": "novels/Book/草稿/CH001_Test.md",
+            "draft_utf8_sha256": hashlib.sha256(formal).hexdigest(),
+            "review_receipt_ref": "novels/Book/章节审查/CH001_SEMANTIC_REVIEW.json",
+            "review_receipt_sha256": hashlib.sha256(b"receipt").hexdigest(),
+            "length": {"result": "PASS", "body_sha256": hashlib.sha256(b"body").hexdigest()},
+            "semantic_review": {"status": "PASS"},
+            "task_ref": "task", "authorization_ref": "auth", "validation_fingerprint": "fingerprint",
             "final_decision": {"result": "PASS"},
         }
 
@@ -29,6 +38,8 @@ class FormalChangeGateTests(unittest.TestCase):
                 return formal
             if requested == evidence_path:
                 return json.dumps(evidence).encode()
+            if requested == "novels/Book/章节审查/CH001_SEMANTIC_REVIEW.json":
+                return b"receipt"
             return None
 
         with patch("scripts.novel_automation.formal_change_gate._git_bytes", side_effect=fake_git_bytes):
@@ -61,6 +72,7 @@ class FormalChangeGateTests(unittest.TestCase):
         after = b"after"
         approval = {
             "schema_version": "1.0",
+            "project_id": "book-1",
             "chapter": "CH001",
             "scope": "PUBLISHED_FORMAL_EDIT",
             "approved_by": "owner",
@@ -86,6 +98,7 @@ class FormalChangeGateTests(unittest.TestCase):
         before = b"before"
         approval = {
             "schema_version": "1.0",
+            "project_id": "book-1",
             "chapter": "CH001",
             "scope": "PUBLISHED_FORMAL_EDIT",
             "approved_by": "owner",

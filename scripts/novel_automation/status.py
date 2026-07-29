@@ -4,6 +4,7 @@ import hashlib
 import json
 from datetime import datetime, timezone
 from typing import Any, Iterable
+from pathlib import Path
 
 RUNNER_VERSION = "unified-novel-dispatcher-0.2.0"
 ALLOWED_STATUSES = {"IDLE", "WAITING", "PASS", "BLOCKED", "NEEDS_OWNER", "INTERNAL_ERROR"}
@@ -38,6 +39,7 @@ def build_status(
     retryable: bool = True,
     started_at: str | None = None,
     finished_at: str | None = None,
+    project_state_sha256: str | None = None,
 ) -> dict[str, Any]:
     if status not in ALLOWED_STATUSES:
         raise ValueError(f"INVALID_AUTOMATION_STATUS:{status}")
@@ -66,6 +68,7 @@ def build_status(
         "batch_blocking_reasons": batch_reasons,
         "runner_version": RUNNER_VERSION,
         "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
+        "project_state_sha256": project_state_sha256,
     }
     return {
         "schema_version": "1.1",
@@ -97,6 +100,7 @@ def build_status(
         "checked_at": checked_at,
         "needs_owner_action": needs_owner_action,
         "retryable": retryable,
+        "project_state_sha256": project_state_sha256,
         "runner_version": RUNNER_VERSION,
     }
 
@@ -104,3 +108,39 @@ def build_status(
 def materially_equal_status(left: dict[str, Any], right: dict[str, Any]) -> bool:
     """Return True when writing another receipt commit would be redundant."""
     return bool(left.get("fingerprint")) and left.get("fingerprint") == right.get("fingerprint")
+
+
+def validate_formal_state_consistency(*, project_root: Path, manifest: dict[str, Any], project_state: dict[str, Any]) -> tuple[str, ...]:
+    """Recompute the trustworthy formal boundary from formal prose and evidence."""
+    try:
+        boundary = int(project_state.get("formal_until", -1))
+    except (TypeError, ValueError):
+        return ("FORMAL_UNTIL_INVALID",)
+    if boundary < 0:
+        return ("FORMAL_UNTIL_INVALID",)
+    formal_root = project_root / str(manifest.get("formal_directory", "正文"))
+    errors: list[str] = []
+    for number in range(1, boundary + 1):
+        chapter = f"CH{number:03d}"
+        matches = sorted(formal_root.glob(f"{chapter}_*.md"))
+        if len(matches) != 1:
+            errors.append(f"FORMAL_CHAPTER_FILE_INVALID:{chapter}")
+            continue
+        prose = matches[0]
+        evidence_path = project_root / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json"
+        if not evidence_path.is_file():
+            errors.append(f"FORMAL_EVIDENCE_MISSING:{chapter}")
+            continue
+        try:
+            evidence = json.loads(evidence_path.read_text(encoding="utf-8-sig"))
+        except (OSError, json.JSONDecodeError):
+            errors.append(f"FORMAL_EVIDENCE_INVALID:{chapter}")
+            continue
+        actual = hashlib.sha256(prose.read_bytes()).hexdigest()
+        if evidence.get("chapter") != chapter or evidence.get("formal_utf8_sha256") != actual:
+            errors.append(f"FORMAL_EVIDENCE_SHA_MISMATCH:{chapter}")
+        if evidence.get("formal_ref") != prose.relative_to(project_root).as_posix():
+            errors.append(f"FORMAL_EVIDENCE_REF_MISMATCH:{chapter}")
+        if (evidence.get("final_decision") or {}).get("result") != "PASS":
+            errors.append(f"FORMAL_EVIDENCE_NOT_PASS:{chapter}")
+    return tuple(errors)
