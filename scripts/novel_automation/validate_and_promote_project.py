@@ -79,7 +79,6 @@ def _retrospective_length_exception(
         and payload.get("created_after_draft") is True
         and payload.get("preserve_current_prose") is True
         and payload.get("prewrite_authorization_claimed") is False
-        and payload.get("owner_approved_for_import") is True
         and payload.get("exact_candidate_body_sha256") == exact
     )
 
@@ -104,6 +103,7 @@ def _validate_one_plan(
         "contract_bound": False,
     }
     length_result: LengthResult | None = None
+    exception_applied = False
     try:
         if plan.retrospective_import:
             contract = _retrospective_length_contract(manifest)
@@ -169,6 +169,13 @@ def _validate_one_plan(
     reasons.extend(validate_semantic_result(semantic, semantic_gates))
     if semantic.status != "PASS":
         reasons.extend(item for item in semantic.required_revisions if item not in reasons)
+
+    approval_scopes = set(semantic.owner_approval_scopes)
+    if plan.retrospective_import and "RETROSPECTIVE_IMPORT" not in approval_scopes:
+        reasons.append("RETROSPECTIVE_IMPORT_OWNER_APPROVAL_REQUIRED")
+    if exception_applied and "LENGTH_EXCEPTION" not in approval_scopes:
+        reasons.append("LENGTH_EXCEPTION_OWNER_APPROVAL_REQUIRED")
+
     reasons = list(dict.fromkeys(reasons))
 
     return {
@@ -179,6 +186,7 @@ def _validate_one_plan(
         "length_contract_path": plan.length_contract_path.relative_to(project_root).as_posix(),
         "retrospective_import": plan.retrospective_import,
         "prewrite_authorization_claimed": False if plan.retrospective_import else True,
+        "length_exception_applied": exception_applied,
         "length": asdict(length_result) if length_result is not None else None,
         "observed_length": observed_length,
         "semantic_review": asdict(semantic),
@@ -240,6 +248,11 @@ def validate_project(
     first_blocked_row = next((row for row in chapter_results if row["result"] != "PASS"), None)
 
     if first_blocked_row is not None:
+        needs_owner_action = any(
+            reason.endswith("OWNER_APPROVAL_REQUIRED")
+            for row in chapter_results
+            for reason in row["reasons"]
+        )
         return build_status(
             project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
             input_commit=input_commit, workflow_version=manifest["workflow_version"],
@@ -248,7 +261,7 @@ def validate_project(
             status="BLOCKED", first_blocked_chapter=first_blocked_row["chapter"],
             blocking_reasons=first_blocked_row["reasons"], chapter_results=(),
             validation_results=chapter_results, batch_first_blocked_chapter=first_blocked_row["chapter"],
-            batch_blocking_reasons=first_blocked_row["reasons"], needs_owner_action=False,
+            batch_blocking_reasons=first_blocked_row["reasons"], needs_owner_action=needs_owner_action,
             retryable=True,
         )
 
