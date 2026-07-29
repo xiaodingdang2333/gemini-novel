@@ -1,20 +1,40 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
+  "workflow_version": "3.0.1",
   "project_id": "enterprise-echoes-001",
-  "chapter_id": "CH004",
-  "formal_path": "正文/CH004_别开门.md",
-  "formal_sha256": "fda233768ed286f71c3a6541decc3d34b441114e1c08d77bcd746405d579b743",
-  "numeric": {
-    "measurement": "BODY_NON_WHITESPACE_CHARACTERS_EXCLUDING_MARKDOWN_TITLE",
-    "metrics": {
-      "body_chars_non_whitespace": 2130
-    },
-    "contract": {
-      "min": 2000,
-      "max": 2800
-    },
-    "result": "PASS"
+  "chapter": "CH004",
+  "draft_ref": "草稿/CH004_别开门.md",
+  "formal_ref": "正文/CH004_别开门.md",
+  "draft_utf8_sha256": "459787463686f1d1e6453cc4ca2fe2ca78720bc39b6d408e29a56edb5ea76b89",
+  "formal_utf8_sha256": "fda233768ed286f71c3a6541decc3d34b441114e1c08d77bcd746405d579b743",
+  "review_receipt_ref": "audits/CH001_CH005_MANUAL_REVIEW_20260727.md",
+  "review_receipt_sha256": "3967d5ed40ce07db890b867603b0a2d0c508e93553f0075e0e9223e5dcab4600",
+  "numeric": {"measurement": "BODY_NON_WHITESPACE_CHARACTERS_EXCLUDING_MARKDOWN_TITLE", "metrics": {"body_chars_non_whitespace": 2130}, "contract": {"min": 2000, "max": 4000}, "result": "PASS"},
+  "length": {
+    "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+    "measured": 2130,
+    "minimum": 2000,
+    "maximum": 4000,
+    "result": "PASS",
+    "reasons": [],
+    "body_sha256": "fc1671ba5ad59f68bd86f98d090cae54d8b1cd6776368e1542f835b1dc6d5336"
   },
-  "manual_content_review": "PASS_RECORDED_SEPARATELY",
-  "machine_generated": true
+  "semantic_review": {
+    "status": "PASS",
+    "review_mode": "LEGACY_CONFIRMED_FORMAL_STATE",
+    "executor": "repository-formal-state-migration",
+    "receipt_path": "audits/CH001_CH005_MANUAL_REVIEW_20260727.md",
+    "receipt_sha256": "3967d5ed40ce07db890b867603b0a2d0c508e93553f0075e0e9223e5dcab4600"
+  },
+  "task_ref": null,
+  "authorization_ref": null,
+  "validation_fingerprint": "LEGACY_FORMAL_STATE_MIGRATION_20260729",
+  "legacy_migration": {
+    "basis": "existing formal chapter confirmation; no new promotion",
+    "not_re_reviewed": true
+  },
+  "final_decision": {
+    "result": "PASS",
+    "fail_closed": true
+  }
 }
