@@ -36,7 +36,7 @@ The following special cases require an explicit `APPROVED` object with
 - `ORIGINALITY_BORDERLINE`
 - `SOURCE_CONTAMINATION_BORDERLINE`
 - `PUBLISHED_FORMAL_EDIT`
-- `GATE_OVERRIDE`
+- `GATE_WAIVER`
 
 `BORDERLINE` may be approved only for `originality_risk` or
 `source_contamination`. Approval cannot override continuity, character,
