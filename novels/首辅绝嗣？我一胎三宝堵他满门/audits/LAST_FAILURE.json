@@ -3,8 +3,8 @@
   "project_id": "shoufu-triplets-001",
   "project_path": "novels/首辅绝嗣？我一胎三宝堵他满门",
   "branch": "novel/首辅绝嗣？我一胎三宝堵他满门",
-  "input_commit": "3a31a7d78a10f66b744bac237c27a804672add3f",
-  "source_commit": "3a31a7d78a10f66b744bac237c27a804672add3f",
+  "input_commit": "cd80309615ade488348947c291a34ccc0502679a",
+  "source_commit": "cd80309615ade488348947c291a34ccc0502679a",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.0.1",
@@ -18,13 +18,11 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH173",
   "blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    "SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID"
   ],
   "batch_first_blocked_chapter": "CH173",
   "batch_blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    "SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -56,29 +54,83 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "叙述保持克制清晰，官署流程、人物对话与古代生活细节能够自然融入情节，没有说明书式堆砌。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH172五年后明棠居、三个孩子与谢玄辞退位后的生活状态，并延续本人陈述优先与反代答的核心主题。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "江明棠仍坚持先听本人陈述、区分风险与选择；谢玄辞主动回避以旧官位替值守者下令，符合终章后的角色变化。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "木匣与婚约快速建立事件，弟弟被锁和父亲夜间完整陈述逐层加压，章末‘别让小满签’形成明确后续调查钩子。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "通过被拆信件、代答式点头和隔门本人陈述，把抽象的意思自治转化为可见证据与现场冲突。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文未出现提示词、工作流术语、审查说明或外部材料残句，叙事语言与本项目世界保持一致。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "强迫婚约、病中点头与截信组合围绕‘能表达却被代答’展开，未复刻前案的证据结构或解决路径。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "段落短、动作主体明确，对话推进顺畅；涉及监护、意思表达与风险核实的内容仍保持易读。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "开篇迅速出现求助者与秘密木匣，中段有家族追人对峙，结尾追加父亲真实意愿，具备连续阅读驱动力。"
+            ]
+          }
+        },
         "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+          "SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID"
         ],
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH173_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
+        "receipt_sha256": "fb4bd7072d4f9573d32aa57e64190858ce65ad76155d0da8296203ae77488c77",
+        "draft_sha256": "b8a5256f5806208d118ac72cfb79be6054eca2d1c6470dfb84e5ae7bff594132",
         "owner_approval_status": null,
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        "SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID"
       ]
     }
   ],
-  "fingerprint": "eaa785136057249cbc5c9ba72d6b1af0c46a3b75c94686f86bff828b9b85f83a",
+  "fingerprint": "24a044e6e80f23ce8ffaef62b86a23c5319464734924557376f2c69b952da43d",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-07-29T15:37:29.184613+00:00",
+  "checked_at": "2026-07-29T15:38:00.179955+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "092dc3a72cc1015a5723e80c8e76b18220359958ec27ece57e246cd3db6ba73b",
