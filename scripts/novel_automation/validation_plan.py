@@ -96,8 +96,11 @@ def resolve_chapter_artifact(
     patterns = config.get("patterns")
     if not isinstance(directories, list) or not isinstance(patterns, list):
         raise ValidationPlanError(f"ARTIFACT_LAYOUT_INVALID:{artifact_type}")
-    candidates = [_safe_artifact_candidate(project_root, str(directory), str(pattern), chapter)
-                  for directory in directories for pattern in patterns]
+    candidates = [
+        _safe_artifact_candidate(project_root, str(directory), str(pattern), chapter)
+        for directory in directories
+        for pattern in patterns
+    ]
     existing = [path for path in candidates if path.is_file()]
     if not existing:
         return candidates[0]
@@ -120,8 +123,8 @@ def _is_retrospective_chapter(manifest: dict[str, Any], chapter: str) -> bool:
         raise ValidationPlanError("RETROSPECTIVE_IMPORT_THROUGH_CHAPTER_INVALID")
     if config.get("prewrite_authorization_claimed") is not False:
         raise ValidationPlanError("RETROSPECTIVE_IMPORT_PREWRITE_CLAIM_FORBIDDEN")
-    if config.get("owner_approved_for_import") is not True:
-        raise ValidationPlanError("RETROSPECTIVE_IMPORT_OWNER_APPROVAL_REQUIRED")
+    if config.get("approval_source") != "CHAPTER_REVIEW_RECEIPT":
+        raise ValidationPlanError("RETROSPECTIVE_IMPORT_APPROVAL_SOURCE_INVALID")
     return int(chapter[2:]) <= through
 
 
@@ -142,7 +145,14 @@ def build_validation_plan(project_root: Path, manifest: dict[str, Any], chapters
                 errors.append(str(exc))
                 paths.append(project_root / "__missing__" / chapter)
         plans.append(ChapterPlan(
-            chapter, draft_path, paths[0], paths[1], paths[2], gates, tuple(errors), retrospective
+            chapter,
+            draft_path,
+            paths[0],
+            paths[1],
+            paths[2],
+            gates,
+            tuple(errors),
+            retrospective,
         ))
     return plans
 
