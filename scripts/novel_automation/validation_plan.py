@@ -120,6 +120,8 @@ def _is_retrospective_chapter(manifest: dict[str, Any], chapter: str) -> bool:
         raise ValidationPlanError("RETROSPECTIVE_IMPORT_THROUGH_CHAPTER_INVALID")
     if config.get("prewrite_authorization_claimed") is not False:
         raise ValidationPlanError("RETROSPECTIVE_IMPORT_PREWRITE_CLAIM_FORBIDDEN")
+    if config.get("owner_approved_for_import") is not True:
+        raise ValidationPlanError("RETROSPECTIVE_IMPORT_OWNER_APPROVAL_REQUIRED")
     return int(chapter[2:]) <= through
 
 

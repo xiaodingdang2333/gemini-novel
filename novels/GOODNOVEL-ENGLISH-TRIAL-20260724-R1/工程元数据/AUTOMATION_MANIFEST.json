@@ -11,6 +11,19 @@
   "platform": "GoodNovel",
   "enabled": true,
   "validation_profile": "english-commercial-fiction",
+  "semantic_review_mode": "GIT_REVIEW_RECEIPT",
+  "retrospective_import": {
+    "enabled": true,
+    "through_chapter": 11,
+    "prewrite_authorization_claimed": false,
+    "owner_approved_for_import": true,
+    "measurement": "WORD_COUNT",
+    "minimum": 1000,
+    "maximum": 1300,
+    "length_exception_refs": {
+      "CH011": "audits/CH011_CANDIDATE_LENGTH_EXCEPTION_20260729.json"
+    }
+  },
   "formal_until_source": "工程元数据/PROJECT_STATE.json",
   "draft_directory": "草稿",
   "formal_directory": "正文",
@@ -38,6 +51,10 @@
           "CONTRACT_CH010.md": "654586fe6f7fcba4d5a24e559dde4ddd8c07ce82"
         }
       }
+    },
+    "review_receipt": {
+      "directories": ["章节审查"],
+      "patterns": ["{chapter}_SEMANTIC_REVIEW.json"]
     }
   }
 }

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
@@ -10,6 +11,8 @@ BATCH_BRANCH_PATTERNS = (
     re.compile(r"-ch\d{3}(?:-ch\d{3})?$", re.IGNORECASE),
     re.compile(r"-(?:batch|volume|fix|rewrite|finalize|review|qa)(?:-|$)", re.IGNORECASE),
 )
+DATE_ONLY_BRANCH_PATTERN = re.compile(r"^novel/\d{4}(?:-?\d{2}){1,2}$")
+RESERVED_PRODUCTION_SEGMENTS = {"agent", "feat", "feature", "fix", "release", "hotfix"}
 
 ALLOWED_BRANCH_ROLES = {"PRODUCTION", "NON_PRODUCTION", "ARCHIVED_NON_PRODUCTION"}
 PROJECT_STATUSES = {"ACTIVE_PRODUCTION", "INACTIVE_ARCHIVED_IN_MAIN"}
@@ -45,13 +48,48 @@ def is_batch_style_branch(branch: str) -> bool:
     return any(pattern.search(branch) for pattern in BATCH_BRANCH_PATTERNS)
 
 
-def expected_production_branch(title: str) -> str:
-    normalized = title.strip()
+def is_forbidden_production_branch(branch: str) -> bool:
+    """Reject temporary, batch, and date-only names from production routing."""
+    if not branch.startswith("novel/"):
+        return True
+    suffix = branch.removeprefix("novel/")
+    return (
+        not suffix
+        or suffix.split("/", 1)[0].casefold() in RESERVED_PRODUCTION_SEGMENTS
+        or DATE_ONLY_BRANCH_PATTERN.fullmatch(branch) is not None
+        or is_batch_style_branch(branch)
+    )
+
+
+def _safe_title_slug(title: str) -> str:
+    """Produce a stable Git-safe title slug without changing non-Latin letters."""
+    normalized = unicodedata.normalize("NFKC", title).strip()
     if not normalized:
         raise ProjectIdentityError("CONFIRMED_BOOK_TITLE_MISSING")
     if "/" in normalized or normalized in {".", ".."}:
         raise ProjectIdentityError(f"INVALID_CONFIRMED_BOOK_TITLE_FOR_BRANCH:{title}")
-    return f"novel/{normalized}"
+
+    parts: list[str] = []
+    separator_pending = False
+    for char in normalized:
+        if char.isalnum() or char == "_":
+            if separator_pending and parts:
+                parts.append("-")
+            parts.append(char)
+            separator_pending = False
+        else:
+            separator_pending = True
+    slug = "".join(parts).strip("-")
+    if not slug:
+        raise ProjectIdentityError(f"INVALID_CONFIRMED_BOOK_TITLE_FOR_BRANCH:{title}")
+    return slug
+
+
+def expected_production_branch(title: str) -> str:
+    branch = f"novel/{_safe_title_slug(title)}"
+    if is_forbidden_production_branch(branch):
+        raise ProjectIdentityError(f"FORBIDDEN_PRODUCTION_BRANCH_NAME:{branch}")
+    return branch
 
 
 def identity_from_manifest(manifest: dict[str, Any]) -> ProjectIdentity:
@@ -81,8 +119,8 @@ def identity_from_manifest(manifest: dict[str, Any]) -> ProjectIdentity:
         raise ProjectIdentityError("ACTIVE_PROJECT_PRODUCTION_BRANCH_REQUIRED")
     if project_status == "INACTIVE_ARCHIVED_IN_MAIN" and branch not in (None, ""):
         raise ProjectIdentityError("INACTIVE_PROJECT_MUST_NOT_HAVE_PRODUCTION_BRANCH")
-    if role == "PRODUCTION" and isinstance(branch, str) and is_batch_style_branch(branch):
-        raise ProjectIdentityError(f"BATCH_STYLE_PRODUCTION_BRANCH_FORBIDDEN:{branch}")
+    if role == "PRODUCTION" and isinstance(branch, str) and is_forbidden_production_branch(branch):
+        raise ProjectIdentityError(f"FORBIDDEN_PRODUCTION_BRANCH_NAME:{branch}")
 
     title = manifest.get("title")
     if title is not None and (not isinstance(title, str) or not title.strip()):

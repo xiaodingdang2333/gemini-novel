@@ -22,6 +22,7 @@ from .validate_and_promote_project import validate_project
 
 def dry_run_checked_out_repository(*, repo_root: Path, branch: str, input_commit: str | None) -> list[dict[str, Any]]:
     """Validate checked-out projects without receipts, promotion, or Git writes."""
+    repo_root = repo_root.resolve()
     registry = _load_registry(repo_root)
     results: list[dict[str, Any]] = []
     for project in discover_projects(repo_root):

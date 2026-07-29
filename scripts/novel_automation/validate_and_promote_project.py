@@ -17,6 +17,10 @@ from .length_contract import (
     load_length_contract,
     validate_length,
 )
+from .length_contract import chapter_body
+from .length_contract import LengthResult
+import hashlib
+import json
 from .git_review_receipt import GIT_REVIEW_RECEIPT, REQUIRED_DIMENSIONS, load_and_validate_receipt
 from .semantic_review import SemanticReviewer, UnavailableSemanticReviewer, validate_semantic_result
 from .status import build_status
@@ -46,6 +50,32 @@ def _retrospective_length_contract(manifest: dict[str, Any]) -> LengthContract:
         maximum=maximum,
         source_ref="AUTOMATION_MANIFEST.retrospective_import",
         version="retrospective-import-v1",
+    )
+
+
+def _retrospective_length_exception(project_root: Path, manifest: dict[str, Any], chapter: str, text: str) -> bool:
+    refs = ((manifest.get("retrospective_import") or {}).get("length_exception_refs") or {})
+    ref = refs.get(chapter)
+    if not isinstance(ref, str):
+        return False
+    path = (project_root / ref).resolve()
+    if project_root.resolve() not in path.parents or not path.is_file():
+        return False
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return False
+    exact = hashlib.sha256(chapter_body(text).encode("utf-8")).hexdigest()
+    return (
+        payload.get("chapter") == chapter
+        and payload.get("scope") == "CANDIDATE_ONLY"
+        and payload.get("result") == "HUMAN_APPROVED_LENGTH_EXCEPTION"
+        and payload.get("retrospective") is True
+        and payload.get("created_after_draft") is True
+        and payload.get("preserve_current_prose") is True
+        and payload.get("prewrite_authorization_claimed") is False
+        and payload.get("owner_approved_for_import") is True
+        and payload.get("exact_candidate_body_sha256") == exact
     )
 
 
@@ -116,7 +146,19 @@ def validate_project(
                 observed_length["contract_bound"] = True
                 observed_length["contract_source"] = "IMMUTABLE_CHAPTER_CONTRACT"
             length_result = validate_length(text, contract)
-            reasons.extend(length_result.reasons)
+            exception_applied = length_result.result == "BLOCKED" and plan.retrospective_import and _retrospective_length_exception(project_root, manifest, plan.chapter, text)
+            if exception_applied:
+                length_result = LengthResult(
+                    measured=length_result.measured,
+                    minimum=length_result.minimum,
+                    maximum=length_result.maximum,
+                    measurement=length_result.measurement,
+                    result="PASS",
+                    reasons=(),
+                    body_sha256=length_result.body_sha256,
+                )
+            if not exception_applied:
+                reasons.extend(length_result.reasons)
         except (OSError, ValueError) as exc:
             reasons.append(str(exc) if str(exc) else "LENGTH_CONTRACT_MISSING")
             length_result = None

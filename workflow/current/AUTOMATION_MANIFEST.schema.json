@@ -24,7 +24,8 @@
     "schema_version": {"const": "1.0"},
     "project_id": {"type": "string", "minLength": 3, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
     "project_path": {"type": "string", "pattern": "^novels/.+"},
-    "production_branch": {"type": ["string", "null"], "pattern": "^novel/[A-Za-z0-9._/-]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "production_branch": {"type": ["string", "null"], "pattern": "^novel/[^\\s~^:?*\\[\\\\]+$"},
     "project_status": {"enum": ["ACTIVE_PRODUCTION", "INACTIVE_ARCHIVED_IN_MAIN"]},
     "workflow_version": {"const": "3.0.1"},
     "language": {"enum": ["zh-CN", "en"]},
@@ -60,6 +61,10 @@
         "measurement": {"enum": ["BODY_NON_WHITESPACE_CHARACTERS", "WORD_COUNT"]},
         "minimum": {"type": "integer", "minimum": 1},
         "maximum": {"type": "integer", "minimum": 1}
+        ,"length_exception_refs": {
+          "type": "object",
+          "additionalProperties": {"type": "string", "minLength": 1}
+        }
       }
     },
     "artifact_layout": {

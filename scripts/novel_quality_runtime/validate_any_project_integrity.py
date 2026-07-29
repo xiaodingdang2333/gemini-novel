@@ -5,6 +5,8 @@ import json
 import re
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.novel_automation.length_contract import count_english_words, load_length_contract
 
 
 def fail(code: str, detail: object = None) -> None:
@@ -54,6 +56,7 @@ def contract_candidates(project: Path, chapter: str) -> list[Path]:
     return [
         project / "章节合同" / f"{chapter}_CONTRACT.json",
         project / "章节合同" / f"{chapter}_TASK.json",
+        project / "章节合同" / f"CONTRACT_{chapter}.md",
     ]
 
 
@@ -90,12 +93,23 @@ def validate_publication(project: Path, state: dict) -> dict:
     covers = []
     if publication_dir.is_dir():
         covers = [p for p in publication_dir.iterdir() if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}]
-    if not covers:
-        missing.append("发布资料/最终封面.(png|jpg|jpeg|webp)")
     if missing:
         fail("PUBLICATION_PACKAGE_INCOMPLETE", missing)
     package = read_json(package_path)
     lock = read_json(lock_path)
+    cover_mode = package.get("cover_management_mode", "REPOSITORY_MANAGED")
+    if cover_mode == "PLATFORM_MANAGED":
+        required = {
+            "cover_storage": "EXTERNAL_PLATFORM",
+            "cover_upload_status": "COMPLETED_BY_OWNER",
+            "platform": package.get("platform"),
+            "local_cover_required": False,
+            "owner_confirmation_date": package.get("owner_confirmation_date"),
+        }
+        if required["cover_storage"] != package.get("cover_storage") or required["cover_upload_status"] != package.get("cover_upload_status") or not required["platform"] or required["local_cover_required"] is not False or not required["owner_confirmation_date"]:
+            fail("PLATFORM_MANAGED_COVER_CONFIRMATION_INVALID", required)
+    elif not covers:
+        fail("PUBLICATION_PACKAGE_INCOMPLETE", ["发布资料/最终封面.(png|jpg|jpeg|webp)"])
     status = str(package.get("status") or "")
     if "PENDING" in status or "CONFIRMED" not in status and "LOCKED" not in status:
         fail("PUBLICATION_PACKAGE_STATUS_NOT_FINAL", status)
@@ -107,6 +121,7 @@ def validate_publication(project: Path, state: dict) -> dict:
     return {
         "title": title,
         "cover_files": [p.relative_to(project).as_posix() for p in covers],
+        "cover_management_mode": cover_mode,
         "package_sha256": sha256_file(package_path),
         "lock_sha256": sha256_file(lock_path),
     }
@@ -156,9 +171,14 @@ def main() -> None:
         if contract_path is None:
             blocked.append({"chapter": chapter, "code": "CONTRACT_MISSING"})
             continue
-        contract = read_json(contract_path)
-        minimum, maximum, source = get_length_contract(contract)
-        measured = body_non_whitespace_chars(prose)
+        contract = read_json(contract_path) if contract_path.suffix.lower() != ".md" else {}
+        if contract_path.suffix.lower() == ".md":
+            contract_obj = load_length_contract(contract_path, provenance={"declared_before_draft": True})
+            minimum, maximum, source = contract_obj.minimum, contract_obj.maximum, "contract"
+            measured = count_english_words(prose.read_text(encoding="utf-8-sig"))
+        else:
+            minimum, maximum, source = get_length_contract(contract)
+            measured = body_non_whitespace_chars(prose)
         bundle_path = evidence_path(project, chapter)
         bundle_numeric_ok = False
         bundle_measured = None

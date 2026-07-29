@@ -4,7 +4,7 @@
   "type": "object",
   "required": [
     "project_id","workflow_version","master_plan_lock_ref","status","title","synopsis","tags",
-    "lead_display","cover_direction","publication_directory_ref","human_files","cover_file_ref",
+    "lead_display","cover_direction","publication_directory_ref","human_files",
     "synopsis_gate_receipt_ref","human_confirmed","confirmed_at"
   ],
   "properties": {
@@ -37,6 +37,12 @@
     "cover_prompt_ref": {"type":"string"},
     "cover_file_ref": {"type":"string","pattern":"^发布资料/.+\\.(png|jpg|jpeg|webp)$"},
     "cover_sha256": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "cover_management_mode": {"enum":["REPOSITORY_MANAGED","PLATFORM_MANAGED"]},
+    "cover_storage": {"enum":["REPOSITORY","EXTERNAL_PLATFORM"]},
+    "cover_upload_status": {"enum":["COMPLETED_BY_OWNER","PENDING","NOT_STARTED"]},
+    "platform": {"type":"string","minLength":1},
+    "local_cover_required": {"type":"boolean"},
+    "owner_confirmation_date": {"type":"string","minLength":1},
     "synopsis_gate_receipt_ref": {"type":"string","minLength":1},
     "human_confirmed": {"const":true},
     "confirmed_at": {"type":"string","minLength":1}

@@ -8,6 +8,7 @@ from scripts.novel_automation.project_identity import (
     expected_production_branch,
     identity_from_manifest,
     is_batch_style_branch,
+    is_forbidden_production_branch,
     validate_three_way_binding,
     validate_unique_bindings,
 )
@@ -36,8 +37,30 @@ class ProjectIdentityTests(unittest.TestCase):
             "novel/我能听见企业死亡前的声音",
         )
 
+    def test_english_title_is_normalized_to_a_stable_safe_slug(self) -> None:
+        title = "He Took the Credit. She Took the Clients."
+        self.assertEqual(
+            expected_production_branch(title),
+            "novel/He-Took-the-Credit-She-Took-the-Clients",
+        )
+        self.assertEqual(
+            expected_production_branch("  He   Took!!! the   Credit... She Took the Clients.  "),
+            "novel/He-Took-the-Credit-She-Took-the-Clients",
+        )
+        self.assertEqual(expected_production_branch(title), expected_production_branch(title))
+
+    def test_temporary_and_date_production_branches_are_rejected(self) -> None:
+        for branch in (
+            "agent/book", "feat/book", "novel/agent/book", "novel/feat/book",
+            "novel/2026-07-29", "novel/book-ch009-ch011",
+        ):
+            with self.subTest(branch=branch):
+                self.assertTrue(is_forbidden_production_branch(branch))
+        with self.assertRaisesRegex(ProjectIdentityError, "FORBIDDEN_PRODUCTION_BRANCH_NAME"):
+            expected_production_branch("2026-07-29")
+
     def test_batch_style_branch_cannot_be_production(self) -> None:
-        with self.assertRaisesRegex(ProjectIdentityError, "BATCH_STYLE_PRODUCTION_BRANCH_FORBIDDEN"):
+        with self.assertRaisesRegex(ProjectIdentityError, "FORBIDDEN_PRODUCTION_BRANCH_NAME"):
             identity_from_manifest(
                 {
                     "project_id": "book-001",
