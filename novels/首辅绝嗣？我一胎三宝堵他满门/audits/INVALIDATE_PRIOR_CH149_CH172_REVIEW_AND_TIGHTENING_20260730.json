@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "project_id": "shoufu-triplets-001",
+  "range": "CH149-CH172",
+  "status": "INVALIDATED",
+  "invalidated_artifacts": [
+    "audits/CH149_CH172_PUBLICATION_GRADE_FULL_REVIEW_20260729.json",
+    "audits/OWNER_APPROVAL_PUBLISHED_FORMAL_EDIT_CH164_CH170_20260729.json",
+    "audits/CH164_CH170_PUBLICATION_TIGHTENING_REVIEW_20260729.json",
+    "正式正文修订候选/CH164_CH170_20260729"
+  ],
+  "reasons": [
+    "EXACT_LENGTH_GATE_WAS_NOT_EXECUTED_BEFORE_QUALITY_JUDGMENT",
+    "SOURCE_CH149_CH172_ARE_MATERIALLY_BELOW_CURRENT_2000_TO_4000_NONSPACE_CONTRACT",
+    "TIGHTENING_SHORT_TEXT_WOULD_WORSEN_THE_PRIMARY_DEFECT",
+    "USER_EXPLICITLY_ORDERED_FULL_REWRITE_CH149_CH172_WITH_CH172_AS_FINAL_ENDING"
+  ],
+  "replacement_candidate_root": "重写候选/CH149_CH172_20260730",
+  "required_contract": {
+    "measurement": "non_whitespace_characters",
+    "minimum": 2000,
+    "maximum": 4000,
+    "estimates_forbidden": true
+  },
+  "ending_boundary": {
+    "final_chapter": "CH172",
+    "full_text_end_required": true,
+    "CH173_excluded": true
+  },
+  "approved_by": "user",
+  "approved_at": "2026-07-30T00:12:00+08:00"
+}
