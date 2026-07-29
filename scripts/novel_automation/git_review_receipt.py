@@ -11,69 +11,132 @@ from .semantic_review import SemanticReviewResult
 from .validation_plan import ValidationPlanError, resolve_chapter_artifact
 
 GIT_REVIEW_RECEIPT = "GIT_REVIEW_RECEIPT"
-REVIEWER_TYPE = "WEB_CHATGPT_OWNER_SUPERVISED"
+REVIEWER_TYPE = "WEB_CHATGPT_CHAPTER_REVIEW"
 REQUIRED_DIMENSIONS = (
     "native_language_quality",
     "continuity",
     "character_consistency",
     "pacing_and_paid_hook",
+    "creative_craft",
+    "source_contamination",
     "originality_risk",
+    "chinese_readability",
+    "platform_readability",
 )
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
-_CHAPTER_RE = re.compile(r"^CH[0-9]{3}$")
+_SESSION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{15,127}$")
+_PLACEHOLDER_RE = re.compile(r"(todo|tbd|placeholder|待补|无问题|全部通过|同上|模板)", re.IGNORECASE)
 
 
 def raw_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _invalid_result(*, reasons: list[str], receipt_path: Path | None = None,
-                    receipt_sha256: str | None = None, draft_sha256: str | None = None,
-                    dimensions: dict[str, dict[str, Any]] | None = None) -> SemanticReviewResult:
+def _invalid_result(
+    *,
+    reasons: list[str],
+    receipt_path: Path | None = None,
+    receipt_sha256: str | None = None,
+    draft_sha256: str | None = None,
+    dimensions: dict[str, dict[str, Any]] | None = None,
+) -> SemanticReviewResult:
     return SemanticReviewResult(
-        status="BLOCKED", review_mode=GIT_REVIEW_RECEIPT,
-        executor=REVIEWER_TYPE, dimensions=dimensions or {},
+        status="BLOCKED",
+        review_mode=GIT_REVIEW_RECEIPT,
+        executor=REVIEWER_TYPE,
+        dimensions=dimensions or {},
         required_revisions=tuple(dict.fromkeys(reasons)),
         receipt_path=str(receipt_path) if receipt_path else None,
-        receipt_sha256=receipt_sha256, draft_sha256=draft_sha256,
+        receipt_sha256=receipt_sha256,
+        draft_sha256=draft_sha256,
     )
 
 
-def _timestamp_valid(value: Any) -> bool:
+def _parse_timestamp(value: Any) -> datetime | None:
     if not isinstance(value, str) or not value:
-        return False
+        return None
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
-        return False
+        return None
     if parsed.tzinfo is None:
-        return False
-    return parsed.astimezone(timezone.utc) <= datetime.now(timezone.utc)
+        return None
+    parsed = parsed.astimezone(timezone.utc)
+    if parsed > datetime.now(timezone.utc):
+        return None
+    return parsed
 
 
-def _findings_valid(value: Any) -> bool:
-    if not isinstance(value, list):
-        return False
+def _finding_messages(value: Any, *, require_nonempty: bool = True) -> list[str] | None:
+    if not isinstance(value, list) or (require_nonempty and not value):
+        return None
+    messages: list[str] = []
     for finding in value:
         if isinstance(finding, str):
-            continue
-        if not isinstance(finding, dict):
-            return False
-        if set(finding) - {"code", "severity", "message"}:
-            return False
-        if not all(isinstance(finding.get(key), str) for key in ("code", "severity", "message")):
-            return False
-    return True
+            message = finding.strip()
+        elif isinstance(finding, dict):
+            if set(finding) - {"code", "severity", "message"}:
+                return None
+            if not all(isinstance(finding.get(key), str) for key in ("code", "severity", "message")):
+                return None
+            if not finding["code"].strip() or not finding["severity"].strip():
+                return None
+            message = finding["message"].strip()
+        else:
+            return None
+        if len(message) < 8 or _PLACEHOLDER_RE.search(message):
+            return None
+        messages.append(message)
+    return messages
+
+
+def _validate_review_execution(payload: Any, draft_bytes: bytes) -> list[str]:
+    reasons: list[str] = []
+    if not isinstance(payload, dict):
+        return ["SEMANTIC_REVIEW_EXECUTION_MISSING"]
+    allowed = {
+        "full_text_read", "started_at", "completed_at", "source_byte_count",
+        "source_line_count", "review_session_id",
+    }
+    if set(payload) - allowed:
+        reasons.append("SEMANTIC_REVIEW_EXECUTION_SCHEMA_INVALID")
+    if payload.get("full_text_read") is not True:
+        reasons.append("SEMANTIC_REVIEW_FULL_TEXT_NOT_ATTESTED")
+    if payload.get("source_byte_count") != len(draft_bytes):
+        reasons.append("SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH")
+    try:
+        line_count = len(draft_bytes.decode("utf-8-sig").splitlines())
+    except UnicodeDecodeError:
+        return ["SEMANTIC_REVIEW_DRAFT_NOT_UTF8"]
+    if payload.get("source_line_count") != line_count:
+        reasons.append("SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH")
+    session_id = payload.get("review_session_id")
+    if not isinstance(session_id, str) or not _SESSION_RE.fullmatch(session_id):
+        reasons.append("SEMANTIC_REVIEW_SESSION_ID_INVALID")
+    started = _parse_timestamp(payload.get("started_at"))
+    completed = _parse_timestamp(payload.get("completed_at"))
+    if started is None or completed is None or completed <= started:
+        reasons.append("SEMANTIC_REVIEW_EXECUTION_TIME_INVALID")
+    return reasons
 
 
 def load_and_validate_receipt(
-    *, project_root: Path, manifest: dict[str, Any], chapter: str, draft_path: Path,
-    required_dimensions: tuple[str, ...], receipt_path: Path | None = None,
+    *,
+    project_root: Path,
+    manifest: dict[str, Any],
+    chapter: str,
+    draft_path: Path,
+    required_dimensions: tuple[str, ...],
+    receipt_path: Path | None = None,
 ) -> SemanticReviewResult:
-    """Validate an owner-supervised Git receipt against the current draft bytes."""
+    """Fail-closed validation of a chapter-specific semantic review receipt."""
     try:
         path = receipt_path or resolve_chapter_artifact(
-            project_root, chapter, manifest.get("artifact_layout"), "review_receipt", strict_unique=True,
+            project_root,
+            chapter,
+            manifest.get("artifact_layout"),
+            "review_receipt",
+            strict_unique=True,
         )
     except ValidationPlanError as exc:
         reason = "SEMANTIC_REVIEW_RECEIPT_PATH_UNSAFE" if "PATH" in str(exc) or "ESCAPES" in str(exc) else str(exc)
@@ -84,24 +147,32 @@ def load_and_validate_receipt(
         receipt_bytes = path.read_bytes()
         receipt_sha = hashlib.sha256(receipt_bytes).hexdigest()
         payload = json.loads(receipt_bytes.decode("utf-8-sig"))
-    except (OSError, UnicodeDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return _invalid_result(reasons=["SEMANTIC_REVIEW_RECEIPT_INVALID_JSON"], receipt_path=path)
-    except json.JSONDecodeError:
-        return _invalid_result(reasons=["SEMANTIC_REVIEW_RECEIPT_INVALID_JSON"], receipt_path=path, receipt_sha256=receipt_sha)
     try:
-        current_draft_sha = raw_sha256(draft_path)
+        draft_bytes = draft_path.read_bytes()
+        current_draft_sha = hashlib.sha256(draft_bytes).hexdigest()
     except OSError:
-        return _invalid_result(reasons=["SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH"], receipt_path=path, receipt_sha256=receipt_sha)
+        return _invalid_result(
+            reasons=["SEMANTIC_REVIEW_DRAFT_UNREADABLE"],
+            receipt_path=path,
+            receipt_sha256=receipt_sha,
+        )
     if not isinstance(payload, dict):
-        return _invalid_result(reasons=["SEMANTIC_REVIEW_RECEIPT_SCHEMA_INVALID"], receipt_path=path, receipt_sha256=receipt_sha, draft_sha256=current_draft_sha)
+        return _invalid_result(
+            reasons=["SEMANTIC_REVIEW_RECEIPT_SCHEMA_INVALID"],
+            receipt_path=path,
+            receipt_sha256=receipt_sha,
+            draft_sha256=current_draft_sha,
+        )
+
     reasons: list[str] = []
     allowed_fields = {
-        "schema_version", "project_id", "chapter", "draft_sha256", "reviewer_type",
-        "review_result", "reviewed_at", "dimensions", "findings", "owner_approved",
+        "schema_version", "project_id", "chapter", "draft_sha256",
+        "draft_byte_count", "reviewer_type", "review_result", "reviewed_at",
+        "review_execution", "dimensions", "findings", "owner_approval",
     }
-    if set(payload) - allowed_fields:
-        reasons.append("SEMANTIC_REVIEW_RECEIPT_SCHEMA_INVALID")
-    if payload.get("schema_version") != "1.0":
+    if set(payload) - allowed_fields or payload.get("schema_version") != "2.0":
         reasons.append("SEMANTIC_REVIEW_RECEIPT_SCHEMA_INVALID")
     if payload.get("project_id") != manifest.get("project_id"):
         reasons.append("SEMANTIC_REVIEW_PROJECT_MISMATCH")
@@ -112,25 +183,55 @@ def load_and_validate_receipt(
         reasons.append("SEMANTIC_REVIEW_DRAFT_SHA_INVALID")
     elif declared_sha != current_draft_sha:
         reasons.append("SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH")
+    if payload.get("draft_byte_count") != len(draft_bytes):
+        reasons.append("SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH")
     if payload.get("reviewer_type") != REVIEWER_TYPE:
         reasons.append("SEMANTIC_REVIEW_REVIEWER_TYPE_INVALID")
-    if not _timestamp_valid(payload.get("reviewed_at")):
+
+    reviewed_at = _parse_timestamp(payload.get("reviewed_at"))
+    if reviewed_at is None:
         reasons.append("SEMANTIC_REVIEW_REVIEWED_AT_INVALID")
-    if payload.get("owner_approved") is not True:
-        reasons.append("SEMANTIC_REVIEW_OWNER_NOT_APPROVED")
-    if not _findings_valid(payload.get("findings")):
-        reasons.append("SEMANTIC_REVIEW_RECEIPT_SCHEMA_INVALID")
+    reasons.extend(_validate_review_execution(payload.get("review_execution"), draft_bytes))
+    execution = payload.get("review_execution") if isinstance(payload.get("review_execution"), dict) else {}
+    completed_at = _parse_timestamp(execution.get("completed_at"))
+    if reviewed_at is not None and completed_at is not None and reviewed_at != completed_at:
+        reasons.append("SEMANTIC_REVIEW_REVIEWED_AT_MISMATCH")
+
+    owner_approval = payload.get("owner_approval")
+    if not isinstance(owner_approval, dict) or set(owner_approval) - {"status", "approved_by", "approved_at", "evidence_ref"}:
+        reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID")
+    elif owner_approval.get("status") == "APPROVED":
+        if not all(isinstance(owner_approval.get(key), str) and owner_approval[key].strip()
+                   for key in ("approved_by", "approved_at", "evidence_ref")):
+            reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_EVIDENCE_MISSING")
+        elif _parse_timestamp(owner_approval.get("approved_at")) is None:
+            reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_TIME_INVALID")
+    elif owner_approval.get("status") != "NOT_REQUIRED":
+        reasons.append("SEMANTIC_REVIEW_OWNER_APPROVAL_STATUS_INVALID")
+
+    if _finding_messages(payload.get("findings")) is None:
+        reasons.append("SEMANTIC_REVIEW_TOP_FINDINGS_REQUIRED")
+
     dimensions = payload.get("dimensions")
     if not isinstance(dimensions, dict):
         reasons.append("SEMANTIC_REVIEW_RECEIPT_SCHEMA_INVALID")
         dimensions = {}
+    all_dimension_messages: list[str] = []
     for name in required_dimensions:
         entry = dimensions.get(name)
         if not isinstance(entry, dict):
-            reasons.append("SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING")
+            reasons.append(f"SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:{name}")
             continue
-        if set(entry) - {"result", "findings"} or entry.get("result") not in {"PASS", "BLOCKED"} or not _findings_valid(entry.get("findings")):
-            reasons.append("SEMANTIC_REVIEW_RECEIPT_SCHEMA_INVALID")
+        messages = _finding_messages(entry.get("findings"))
+        if set(entry) - {"result", "findings"} or entry.get("result") not in {"PASS", "BLOCKED"} or messages is None:
+            reasons.append(f"SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:{name}")
+            continue
+        all_dimension_messages.extend(messages)
+
+    normalized = [message.casefold() for message in all_dimension_messages]
+    if len(set(normalized)) < min(3, len(required_dimensions)):
+        reasons.append("SEMANTIC_REVIEW_FINDINGS_SUSPICIOUSLY_REPETITIVE")
+
     top_result = payload.get("review_result")
     if top_result not in {"PASS", "BLOCKED"}:
         reasons.append("SEMANTIC_REVIEW_RECEIPT_SCHEMA_INVALID")
@@ -141,10 +242,23 @@ def load_and_validate_receipt(
         reasons.append("SEMANTIC_REVIEW_DIMENSION_BLOCKED")
     elif all(result == "PASS" for result in dim_results) and top_result != "PASS":
         reasons.append("SEMANTIC_REVIEW_RESULT_INCONSISTENT")
+    elif not all(result == "PASS" for result in dim_results):
+        reasons.append("SEMANTIC_REVIEW_REQUIRED_DIMENSION_NOT_PASS")
+
     if reasons:
-        return _invalid_result(reasons=reasons, receipt_path=path, receipt_sha256=receipt_sha, draft_sha256=current_draft_sha, dimensions=dimensions)
+        return _invalid_result(
+            reasons=reasons,
+            receipt_path=path,
+            receipt_sha256=receipt_sha,
+            draft_sha256=current_draft_sha,
+            dimensions=dimensions,
+        )
     return SemanticReviewResult(
-        status="PASS", review_mode=GIT_REVIEW_RECEIPT, executor=REVIEWER_TYPE,
-        dimensions=dimensions, receipt_path=str(path.relative_to(project_root).as_posix()),
-        receipt_sha256=receipt_sha, draft_sha256=current_draft_sha,
+        status="PASS",
+        review_mode=GIT_REVIEW_RECEIPT,
+        executor=REVIEWER_TYPE,
+        dimensions=dimensions,
+        receipt_path=str(path.relative_to(project_root).as_posix()),
+        receipt_sha256=receipt_sha,
+        draft_sha256=current_draft_sha,
     )
