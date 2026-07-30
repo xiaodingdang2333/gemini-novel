@@ -1,6 +1,7 @@
 {
-  "schema_version": "2.1",
+  "schema_version": "2.2",
   "state_model": "SINGLE_DYNAMIC_SOURCE",
+  "workflow_version": "3.0.1",
   "workflow_migration_version": "3.0.1",
   "project_id": "shoufu-triplets-001",
   "title": "首辅绝嗣？我一胎三宝堵他满门",
@@ -8,12 +9,14 @@
   "production_branch": "novel/首辅绝嗣？我一胎三宝堵他满门",
   "branch": "novel/首辅绝嗣？我一胎三宝堵他满门",
   "project_status": "COMPLETED",
-  "phase": "P8_PUBLICATION_FINALIZATION",
-  "phase_status": "CONTENT_REWRITE_COMPLETE",
+  "phase": "P9_UPLOAD_AND_FINISH",
+  "phase_status": "FORMAL_CHANGE_VALIDATION_PENDING",
   "formal_until": 172,
   "draft_until": 172,
   "next_chapter": null,
-  "next_action": "RUN_FORMAL_CHANGE_GATE_THEN_MANUAL_UPLOAD_CH149_CH172_AND_MARK_PLATFORM_COMPLETE",
+  "current_volume_ref": "L1_卷层/CURRENT_VOLUME.json",
+  "current_story_stage_ref": "L2_故事阶段/FINAL_STAGE_CH149_CH172.json",
+  "next_action": "GENERATE_HASH_BOUND_FORMAL_EDIT_APPROVALS_AND_RUN_ALL_MACHINE_GATES",
   "quality_state": "CH149_CH172_FULL_REWRITE_EXACT_LENGTH_AND_FULL_SEMANTIC_REVIEW_PASS",
   "ruleset_id": "NOVEL_WORKFLOW_3_0_1_EFFECTIVE_RULESET_20260724",
   "ending": {
@@ -28,6 +31,8 @@
   "CH173_status": "WITHDRAWN_ERRONEOUS_CONTINUATION_NOT_FOR_UPLOAD",
   "execution_origin": "web_chatgpt",
   "execution_owner": "web_chatgpt",
-  "updated_at": "2026-07-30T01:10:00+08:00",
+  "ownership_started_at": "2026-07-30T09:40:00+08:00",
+  "entry_command": "用户授权网页端自行校验、修复、晋级正文、合并main并删除临时分支",
+  "updated_at": "2026-07-30T09:52:00+08:00",
   "last_automation_range": "CH149-CH172"
 }
