@@ -1,10 +1,10 @@
 {
-  "schema_version": "1.5-dispatcher-reactivation",
+  "schema_version": "1.6-finalized",
   "project_id": "shoufu-triplets-001",
   "book_id": "shoufu-triplets-001",
   "book_title": "首辅绝嗣？我一胎三宝堵他满门",
   "workflow_version": "3.0.1",
-  "project_status": "ACTIVE_PRODUCTION",
+  "project_status": "INACTIVE_ARCHIVED_IN_MAIN",
   "channel": "女频",
   "target_platform": "番茄小说",
   "fanqie_account": "account-a",
@@ -12,17 +12,17 @@
   "fanqie_book_id": "7652965171274468376",
   "ai_use": "no_legacy_metadata_claim_preserved",
   "auto_upload_to_drafts": false,
-  "upload_status": "BLOCKED_PENDING_SERVER_VALIDATION",
+  "upload_status": "MANUAL_UPLOAD_PENDING_CH149_CH172",
   "workflow_router_ref": "00_作品总控.md",
   "quality_gate_registry_ref": "工程元数据/QUALITY_GATE_REGISTRY.json",
-  "ready_receipt_ref": null,
+  "ready_receipt_ref": "audits/LAST_RUN.json",
   "effective_ruleset_id": "NOVEL_WORKFLOW_3_0_1_EFFECTIVE_RULESET_20260724",
   "effective_ruleset_manifest_ref": "workflow/current/EFFECTIVE_RULESET.json",
   "project_layout_ref": "工程元数据/PROJECT_LAYOUT.json",
   "layout_standard_id": "NOVEL_PROJECT_LAYOUT_CURRENT_20260724",
-  "canonical_formal_until": 148,
+  "canonical_formal_until": 172,
   "draft_until": 172,
-  "next_chapter": "CH149",
+  "next_chapter": null,
   "legacy_imported_until": 88,
   "historical_baseline_until": 148,
   "source_repository": "xiaodingdang2333/ai",
@@ -34,14 +34,15 @@
     "legacy_range": "CH001-CH088",
     "quality_claim": "FROZEN_BASELINE_ACCEPTED_WITHOUT_CURRENT_PASS_CLAIM"
   },
-  "candidate_range": "CH149-CH172",
-  "candidate_root": "草稿",
-  "candidate_review_status": "PENDING_SERVER_UNIFIED_DISPATCHER",
-  "target_ending": {
+  "latest_validated_range": "CH149-CH172",
+  "latest_formal_decision_ref": "audits/LAST_RUN.json",
+  "candidate_review_status": "SERVER_PASS_PROMOTED_TO_FORMAL",
+  "ending": {
+    "status": "FULL_TEXT_COMPLETED",
     "main_ending_chapter": 171,
     "final_chapter": 172,
     "final_chapter_title": "尾声·他们自己写名字",
-    "formal_completion_claimed": false
+    "formal_completion_claimed": true
   },
   "excluded_from_candidate_and_publication": ["CH173"]
 }
