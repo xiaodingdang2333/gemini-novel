@@ -3,136 +3,1004 @@
   "project_id": "shoufu-triplets-001",
   "project_path": "novels/首辅绝嗣？我一胎三宝堵他满门",
   "branch": "novel/首辅绝嗣？我一胎三宝堵他满门",
-  "input_commit": "cd80309615ade488348947c291a34ccc0502679a",
-  "source_commit": "cd80309615ade488348947c291a34ccc0502679a",
+  "input_commit": "59fd0512dfbadd64f428f93b59e80264955a400c",
+  "source_commit": "59fd0512dfbadd64f428f93b59e80264955a400c",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.0.1",
   "validation_profile": "chinese-commercial-fiction",
-  "formal_until_before": 172,
-  "formal_until_after": 172,
-  "discovered_range": "CH173-CH173",
-  "requested_range": "CH173-CH173",
+  "formal_until_before": 148,
+  "formal_until_after": 148,
+  "discovered_range": "CH149-CH172",
+  "requested_range": "CH149-CH172",
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH173",
+  "first_blocked_chapter": "CH149",
   "blocking_reasons": [
-    "SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID"
+    "CHAPTER_TASK_MISSING",
+    "WRITE_AUTHORIZATION_MISSING",
+    "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH149_LENGTH_CONTRACT.json",
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_RECEIPT_MISSING"
   ],
-  "batch_first_blocked_chapter": "CH173",
+  "batch_first_blocked_chapter": "CH149",
   "batch_blocking_reasons": [
-    "SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID"
+    "CHAPTER_TASK_MISSING",
+    "WRITE_AUTHORIZATION_MISSING",
+    "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH149_LENGTH_CONTRACT.json",
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_RECEIPT_MISSING"
   ],
   "chapter_results": [],
   "validation_results": [
     {
-      "chapter": "CH173",
-      "draft_path": "草稿/CH173_门外来的第一封信.md",
-      "task_path": "章节任务/CH173_TASK.json",
-      "authorization_path": "章节授权/CH173_WRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH173_LENGTH_CONTRACT.json",
+      "chapter": "CH149",
+      "draft_path": "草稿/CH149_信上有八道折痕.md",
+      "task_path": "章节任务/CH149_TASK.json",
+      "authorization_path": "写作授权/CH149_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH149_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
-      "length": {
-        "measured": 2202,
-        "minimum": 2000,
-        "maximum": 4000,
-        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "result": "PASS",
-        "reasons": [],
-        "body_sha256": "b8a5256f5806208d118ac72cfb79be6054eca2d1c6470dfb84e5ae7bff594132"
-      },
+      "length": null,
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2202,
-        "contract_bound": true,
-        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+        "measured": 2679,
+        "contract_bound": false
       },
       "semantic_review": {
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "叙述保持克制清晰，官署流程、人物对话与古代生活细节能够自然融入情节，没有说明书式堆砌。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "承接CH172五年后明棠居、三个孩子与谢玄辞退位后的生活状态，并延续本人陈述优先与反代答的核心主题。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "江明棠仍坚持先听本人陈述、区分风险与选择；谢玄辞主动回避以旧官位替值守者下令，符合终章后的角色变化。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "木匣与婚约快速建立事件，弟弟被锁和父亲夜间完整陈述逐层加压，章末‘别让小满签’形成明确后续调查钩子。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "通过被拆信件、代答式点头和隔门本人陈述，把抽象的意思自治转化为可见证据与现场冲突。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "全文未出现提示词、工作流术语、审查说明或外部材料残句，叙事语言与本项目世界保持一致。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "强迫婚约、病中点头与截信组合围绕‘能表达却被代答’展开，未复刻前案的证据结构或解决路径。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "段落短、动作主体明确，对话推进顺畅；涉及监护、意思表达与风险核实的内容仍保持易读。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "开篇迅速出现求助者与秘密木匣，中段有家族追人对峙，结尾追加父亲真实意愿，具备连续阅读驱动力。"
-            ]
-          }
-        },
+        "dimensions": {},
         "required_revisions": [
-          "SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID"
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
         ],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH173_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "fb4bd7072d4f9573d32aa57e64190858ce65ad76155d0da8296203ae77488c77",
-        "draft_sha256": "b8a5256f5806208d118ac72cfb79be6054eca2d1c6470dfb84e5ae7bff594132",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH149_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
         "owner_approval_status": null,
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID"
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH149_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH150",
+      "draft_path": "草稿/CH150_谁都不能替她们答.md",
+      "task_path": "章节任务/CH150_TASK.json",
+      "authorization_path": "写作授权/CH150_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH150_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2088,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH150_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH150_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH151",
+      "draft_path": "草稿/CH151_私印离开谢家的那一年.md",
+      "task_path": "章节任务/CH151_TASK.json",
+      "authorization_path": "写作授权/CH151_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH151_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2232,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH151_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH151_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH152",
+      "draft_path": "草稿/CH152_空棺里没有骨头.md",
+      "task_path": "章节任务/CH152_TASK.json",
+      "authorization_path": "写作授权/CH152_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH152_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2148,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH152_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH152_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH153",
+      "draft_path": "草稿/CH153_她不叫失踪者.md",
+      "task_path": "章节任务/CH153_TASK.json",
+      "authorization_path": "写作授权/CH153_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH153_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2267,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH153_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH153_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH154",
+      "draft_path": "草稿/CH154_火没有烧完.md",
+      "task_path": "章节任务/CH154_TASK.json",
+      "authorization_path": "写作授权/CH154_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH154_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2053,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH154_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH154_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH155",
+      "draft_path": "草稿/CH155_两个谢柏.md",
+      "task_path": "章节任务/CH155_TASK.json",
+      "authorization_path": "写作授权/CH155_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH155_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2036,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH155_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH155_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH156",
+      "draft_path": "草稿/CH156_父亲亲笔写了什么.md",
+      "task_path": "章节任务/CH156_TASK.json",
+      "authorization_path": "写作授权/CH156_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH156_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2039,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH156_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH156_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH157",
+      "draft_path": "草稿/CH157_不是替父偿债.md",
+      "task_path": "章节任务/CH157_TASK.json",
+      "authorization_path": "写作授权/CH157_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH157_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2076,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH157_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH157_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH158",
+      "draft_path": "草稿/CH158_七封没有寄出的信.md",
+      "task_path": "章节任务/CH158_TASK.json",
+      "authorization_path": "写作授权/CH158_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH158_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2083,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH158_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH158_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH159",
+      "draft_path": "草稿/CH159_白鹤封泥.md",
+      "task_path": "章节任务/CH159_TASK.json",
+      "authorization_path": "写作授权/CH159_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH159_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2080,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH159_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH159_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH160",
+      "draft_path": "草稿/CH160_谁来审首辅的父亲.md",
+      "task_path": "章节任务/CH160_TASK.json",
+      "authorization_path": "写作授权/CH160_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH160_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2037,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH160_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH160_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH161",
+      "draft_path": "草稿/CH161_她们各自站在哪里.md",
+      "task_path": "章节任务/CH161_TASK.json",
+      "authorization_path": "写作授权/CH161_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH161_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2057,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH161_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH161_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH162",
+      "draft_path": "草稿/CH162_谢崇年的判词.md",
+      "task_path": "章节任务/CH162_TASK.json",
+      "authorization_path": "写作授权/CH162_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH162_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2071,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH162_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH162_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH163",
+      "draft_path": "草稿/CH163_谢仲临最后一次替人作主.md",
+      "task_path": "章节任务/CH163_TASK.json",
+      "authorization_path": "写作授权/CH163_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH163_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2027,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH163_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH163_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH164",
+      "draft_path": "草稿/CH164_名字更正处.md",
+      "task_path": "章节任务/CH164_TASK.json",
+      "authorization_path": "写作授权/CH164_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH164_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2108,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH164_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH164_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH165",
+      "draft_path": "草稿/CH165_女医救济署不是恩典.md",
+      "task_path": "章节任务/CH165_TASK.json",
+      "authorization_path": "写作授权/CH165_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH165_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2103,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH165_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH165_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH166",
+      "draft_path": "草稿/CH166_许兰门口的第四句话.md",
+      "task_path": "章节任务/CH166_TASK.json",
+      "authorization_path": "写作授权/CH166_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH166_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2017,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH166_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH166_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH167",
+      "draft_path": "草稿/CH167_老夫人最后一本家账.md",
+      "task_path": "章节任务/CH167_TASK.json",
+      "authorization_path": "写作授权/CH167_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH167_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2022,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH167_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH167_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH168",
+      "draft_path": "草稿/CH168_首辅不再替人签字.md",
+      "task_path": "章节任务/CH168_TASK.json",
+      "authorization_path": "写作授权/CH168_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH168_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2026,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH168_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH168_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH169",
+      "draft_path": "草稿/CH169_不是谁家的三个孩子.md",
+      "task_path": "章节任务/CH169_TASK.json",
+      "authorization_path": "写作授权/CH169_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH169_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2045,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH169_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH169_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH170",
+      "draft_path": "草稿/CH170_明棠居的家宴.md",
+      "task_path": "章节任务/CH170_TASK.json",
+      "authorization_path": "写作授权/CH170_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH170_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2012,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH170_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH170_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH171",
+      "draft_path": "草稿/CH171_门里门外都是路.md",
+      "task_path": "章节任务/CH171_TASK.json",
+      "authorization_path": "写作授权/CH171_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH171_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2363,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH171_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH171_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH172",
+      "draft_path": "草稿/CH172_尾声_他们自己写名字.md",
+      "task_path": "章节任务/CH172_TASK.json",
+      "authorization_path": "写作授权/CH172_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH172_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": null,
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2354,
+        "contract_bound": false
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH172_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节合同/CH172_LENGTH_CONTRACT.json",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
       ]
     }
   ],
-  "fingerprint": "24a044e6e80f23ce8ffaef62b86a23c5319464734924557376f2c69b952da43d",
+  "fingerprint": "9356c605a075a99058848f322853fa183be7d790a554a6a69cc81c3bf96ef6d2",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-07-29T15:38:00.179955+00:00",
+  "checked_at": "2026-07-30T03:04:18.062787+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "092dc3a72cc1015a5723e80c8e76b18220359958ec27ece57e246cd3db6ba73b",
+  "project_state_sha256": "6d9a3e9aa9407320429edc4b768e9d48859a8810da16cb3e5593dbbc281ce779",
   "runner_version": "unified-novel-dispatcher-0.2.0"
 }
