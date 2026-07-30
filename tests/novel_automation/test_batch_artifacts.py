@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -66,6 +68,26 @@ class BatchArtifactsTests(unittest.TestCase):
                 "WEB_REVIEW_QUEUE.json",
             })
             self.assertTrue(all(path.is_file() for path in paths))
+
+    def test_write_batch_result_binds_exact_draft_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            project_root = Path(temporary)
+            receipt_dir = project_root / "audits"
+            draft = project_root / "草稿" / "CH008_示例.md"
+            draft.parent.mkdir(parents=True)
+            raw = "# 第8章 示例\n\n第一行。\n第二行。\n".encode("utf-8")
+            draft.write_bytes(raw)
+            status = self._status()
+            status["validation_results"][0]["draft_path"] = "草稿/CH008_示例.md"
+
+            write_batch_artifacts(receipt_dir=receipt_dir, status_payload=status)
+
+            payload = json.loads((receipt_dir / "BATCH_VALIDATION_RESULT.json").read_text(encoding="utf-8"))
+            binding = payload["chapter_results"][0]["draft_binding"]
+            self.assertEqual(binding["status"], "BOUND")
+            self.assertEqual(binding["raw_sha256"], hashlib.sha256(raw).hexdigest())
+            self.assertEqual(binding["byte_count"], len(raw))
+            self.assertEqual(binding["line_count"], 4)
 
 
 if __name__ == "__main__":

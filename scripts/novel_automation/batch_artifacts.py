@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import tempfile
@@ -25,10 +26,62 @@ def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
         raise
 
 
-def build_batch_validation_result(status_payload: dict[str, Any]) -> dict[str, Any]:
-    rows = list(status_payload.get("validation_results") or status_payload.get("chapter_results") or [])
+def _draft_binding(project_root: Path, row: dict[str, Any]) -> dict[str, Any] | None:
+    draft_ref = row.get("draft_path")
+    if not isinstance(draft_ref, str) or not draft_ref.strip():
+        return None
+    root = project_root.resolve()
+    draft = (root / draft_ref).resolve()
+    if draft != root and root not in draft.parents:
+        return {
+            "draft_ref": draft_ref,
+            "status": "UNSAFE_PATH",
+        }
+    if not draft.is_file():
+        return {
+            "draft_ref": draft_ref,
+            "status": "MISSING",
+        }
+    try:
+        raw = draft.read_bytes()
+        text = raw.decode("utf-8-sig")
+    except OSError:
+        return {
+            "draft_ref": draft_ref,
+            "status": "UNREADABLE",
+        }
+    except UnicodeDecodeError:
+        return {
+            "draft_ref": draft_ref,
+            "status": "NOT_UTF8",
+            "raw_sha256": hashlib.sha256(raw).hexdigest(),
+            "byte_count": len(raw),
+        }
     return {
-        "schema_version": "1.0",
+        "draft_ref": draft_ref,
+        "status": "BOUND",
+        "raw_sha256": hashlib.sha256(raw).hexdigest(),
+        "byte_count": len(raw),
+        "line_count": len(text.splitlines()),
+    }
+
+
+def build_batch_validation_result(
+    status_payload: dict[str, Any],
+    *,
+    project_root: Path | None = None,
+) -> dict[str, Any]:
+    source_rows = list(status_payload.get("validation_results") or status_payload.get("chapter_results") or [])
+    rows: list[dict[str, Any]] = []
+    for source in source_rows:
+        row = dict(source)
+        if project_root is not None:
+            binding = _draft_binding(project_root, row)
+            if binding is not None:
+                row["draft_binding"] = binding
+        rows.append(row)
+    return {
+        "schema_version": "1.1",
         "project_id": status_payload["project_id"],
         "branch": status_payload["branch"],
         "source_commit": status_payload.get("source_commit"),
@@ -99,6 +152,9 @@ def write_batch_artifacts(
 ) -> list[Path]:
     batch_result_path = receipt_dir / "BATCH_VALIDATION_RESULT.json"
     queue_path = receipt_dir / "WEB_REVIEW_QUEUE.json"
-    _atomic_write_json(batch_result_path, build_batch_validation_result(status_payload))
+    _atomic_write_json(
+        batch_result_path,
+        build_batch_validation_result(status_payload, project_root=receipt_dir.parent),
+    )
     _atomic_write_json(queue_path, build_web_review_queue(status_payload, batch_size=batch_size))
     return [batch_result_path, queue_path]
