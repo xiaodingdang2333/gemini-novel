@@ -1,21 +1,19 @@
 {
-  "schema_version": "1.0",
   "project_id": "shoufu-triplets-001",
-  "current_phase": "完结机器校验与合并",
+  "workflow_version": "3.0.1",
+  "current_phase": "CH149—CH172服务器统一校验前",
   "completed": [
-    "CH001-CH148历史正式正文保留",
-    "CH149-CH172发布级重写完成",
-    "24章精确非空白字符数全部达到2000-4000",
-    "24章全文语义审查与五个连读窗口通过",
-    "CH172明确全文完",
-    "错误CH173已撤回并禁止上传",
-    "3.0.1卷层与终卷故事阶段补齐"
+    "CH001—CH148作为历史正式基线保留",
+    "CH149—CH172新稿已放入连续草稿批次",
+    "CH173草稿和正式续章均排除",
+    "Registry、Manifest、Project State与正式生产分支名称已统一"
   ],
-  "current_owner": "web_chatgpt",
-  "current_action": "生成逐章正式编辑授权并运行全部机器门禁",
-  "pause_reason": null,
-  "user_operation_required": false,
-  "last_formal_chapter": "CH172",
-  "next_chapter": null,
-  "temporary_branch_cleanup_after_main_merge": true
+  "current_action": "等待服务器统一调度器发现生产分支并生成新的AUTOMATION_STATUS、BATCH_VALIDATION_RESULT或LAST_FAILURE",
+  "current_owner": "SERVER_UNIFIED_DISPATCHER",
+  "why_stopped": "必须由服务器执行任务发现、三方身份检查、最新main祖先检查、机器门禁和连续晋级",
+  "user_action_required": false,
+  "user_action": "",
+  "next_automatic_step": "服务器下一轮从origin/main读取Registry并处理novel/首辅绝嗣？我一胎三宝堵他满门",
+  "internal_details_ref": "audits/WORKFLOW_MIGRATION_3_0_1_CH149_20260730.json",
+  "updated_at": "2026-07-30T10:20:00+08:00"
 }

@@ -1,16 +1,20 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.0",
+  "workflow_version": "3.0.1",
   "project_id": "shoufu-triplets-001",
   "current_volume": {
     "volume_id": "VOL_FINAL",
-    "title": "旧案终审与各自新生",
-    "chapter_range": "CH149-CH172",
     "plan_ref": "L1_卷层/VOL_FINAL_PLAN.json",
-    "story_stage_refs": [
-      "L2_故事阶段/FINAL_STAGE_CH149_CH172.json"
-    ],
-    "status": "COMPLETED"
+    "chapter_from": 149,
+    "chapter_to": 172,
+    "detail_level": "CHAPTER_LOCKED",
+    "human_lock_status": "HUMAN_CONFIRMED_LOCKED"
   },
   "next_volume": null,
-  "final_chapter": "CH172"
+  "future_volumes": [],
+  "migration_boundary": {
+    "last_historical_chapter": "CH148",
+    "first_current_workflow_chapter": "CH149"
+  },
+  "updated_at": "2026-07-30T10:20:00+08:00"
 }

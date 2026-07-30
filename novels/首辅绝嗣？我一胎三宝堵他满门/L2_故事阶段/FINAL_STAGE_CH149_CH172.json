@@ -1,17 +1,44 @@
 {
   "schema_version": "1.0",
+  "workflow_version": "3.0.1",
   "project_id": "shoufu-triplets-001",
   "stage_id": "FINAL_STAGE_CH149_CH172",
   "volume_id": "VOL_FINAL",
-  "chapter_range": "CH149-CH172",
-  "status": "COMPLETED",
-  "stage_goal": "揭开谢家旧案完整责任链，完成审判、制度修复、家庭关系与三胞胎未来收束",
-  "required_payoffs": [
-    "谢崇年与谢仲临责任分别裁定",
-    "当事人姓名、隐私与选择权得到落实",
-    "谢玄辞与江明棠关系完成边界式和解",
-    "CH172明确全文完且不留续章钩子"
+  "chapter_range": {"from": 149, "to": 172},
+  "step_1_goal": {
+    "goal": "完成谢家旧案的证据闭环、责任裁判、制度修复与主要人物人生收束",
+    "why_now": "CH148后旧印与西北线索已经进入终局，必须在不牺牲当事人选择权的前提下完成案件和人物结局",
+    "failure_cost": "旧案责任链悬空、人物成长无兑现、结局拖尾或错误延伸至CH173以后"
+  },
+  "step_2_obstacles": [
+    "谢家旧印与多人冒名造成责任混淆",
+    "已故与在世责任人、官署失职和个人选择必须分开裁定",
+    "当事人的姓名、隐私、出庭和拒绝权不能被结案需要覆盖",
+    "结局阶段容易重复说理或新增长线"
   ],
-  "final_result": "PASS_REVIEWED_CH149_CH172",
-  "ending_chapter": "CH172"
+  "step_3_effort": [
+    "通过旧档、账册、证词和物证独立核验形成证据链",
+    "建立回避、独立审席和公开裁判程序",
+    "将制度落地写入姓名更正、医疗、求助和家庭事务场景",
+    "以CH171主结局和CH172五年后尾声完成收束"
+  ],
+  "step_4_payoff": {
+    "type": "FULL_ENDING_TARGET",
+    "result": "谢家旧案责任完成裁定，主要人物获得各自结局，三胞胎的未来选择得到兑现，CH172明确全文完"
+  },
+  "step_5_surprise": {
+    "event": "两个谢柏与谢崇年亲笔短令使案件从印章冒用升级为制度创设和后续牟利的分层责任"
+  },
+  "step_6_reversal": {
+    "new_understanding": "真正需要停止的不是某个单一恶人，而是以保护和家族利益为名替他人作答的权力方式",
+    "earlier_support": "前文围绕姓名、婚书、户籍、求助与本人意愿持续铺垫",
+    "choice_changed": "谢玄辞从替人安排转为承担公共职责但不越过本人决定，江明棠将原则落实为可执行制度"
+  },
+  "step_7_ending": {
+    "event_ending": "CH171完成主结局，CH172五年后尾声明确全文完",
+    "character_change": "江明棠、谢玄辞、老夫人、许兰与三个孩子均获得不被统一答案覆盖的结局",
+    "next_stage_trigger": null
+  },
+  "status": "STORY_STAGE_LOCKED",
+  "source_collision_status": "PENDING_SERVER_VALIDATION"
 }

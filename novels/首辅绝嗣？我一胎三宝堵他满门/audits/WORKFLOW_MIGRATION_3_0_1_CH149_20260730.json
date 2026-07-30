@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "receipt_type": "ACTIVE_PROJECT_WORKFLOW_MIGRATION",
+  "project_id": "shoufu-triplets-001",
+  "from_workflow": "LEGACY_FORMAL_BASELINE_WITH_PRIOR_DISPATCHER_ACTIVITY",
+  "to_workflow": "3.0.1",
+  "migration_boundary": {
+    "last_historical_chapter": "CH148",
+    "first_current_workflow_chapter": "CH149"
+  },
+  "updated_current_authorities": [
+    "00_PROJECT.json",
+    "00_作品总控.md",
+    "工程元数据/AUTOMATION_MANIFEST.json",
+    "工程元数据/PROJECT_STATE.json",
+    "L1_卷层/CURRENT_VOLUME.json",
+    "L2_故事阶段/FINAL_STAGE_CH149_CH172.json",
+    "状态卡/PROJECT_STATUS_CARD.json",
+    "workflow/PROJECT_REGISTRY.json"
+  ],
+  "preserved_without_content_change": [
+    "正文/CH001-CH148",
+    "历史检查点、事实账本、状态快照和用户决定",
+    "用户确认的全书方向与CH172最终边界"
+  ],
+  "candidate_batch": {
+    "range": "CH149-CH172",
+    "directory": "草稿",
+    "server_validation_required": true,
+    "formal_promotion_claimed": false
+  },
+  "excluded": [
+    "CH173草稿",
+    "CH173正式正文",
+    "任何CH173以后续章"
+  ],
+  "story_change": false,
+  "human_reconfirmation_required": false,
+  "reason": "Repair the active-project discovery and promotion chain so the unified server dispatcher, rather than web or local substitutes, validates and promotes the reviewed CH149-CH172 batch.",
+  "status": "ACTIVATION_REPAIR_COMPLETE_PENDING_SERVER_VALIDATION",
+  "migrated_at": "2026-07-30T10:20:00+08:00"
+}

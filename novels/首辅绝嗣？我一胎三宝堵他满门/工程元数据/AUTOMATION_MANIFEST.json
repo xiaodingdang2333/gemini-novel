@@ -5,7 +5,7 @@
   "title": "首辅绝嗣？我一胎三宝堵他满门",
   "production_branch": "novel/首辅绝嗣？我一胎三宝堵他满门",
   "branch_role": "PRODUCTION",
-  "project_status": "FINAL_VALIDATION_ACTIVE",
+  "project_status": "ACTIVE_PRODUCTION",
   "workflow_version": "3.0.1",
   "language": "zh-CN",
   "platform": "番茄小说",
@@ -17,11 +17,9 @@
   "formal_directory": "正文",
   "receipt_directory": "audits",
   "chapter_naming_pattern": "CH{number:03d}_*.md",
-  "validation_only": true,
-  "continuation_forbidden_after": 172,
   "retrospective_import": {
     "enabled": true,
-    "through_chapter": 172,
+    "through_chapter": 148,
     "prewrite_authorization_claimed": false,
     "approval_source": "CHAPTER_REVIEW_RECEIPT",
     "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
@@ -29,9 +27,21 @@
     "maximum": 4000
   },
   "artifact_layout": {
-    "task": {"directories": ["章节任务", "工程元数据/章节任务"], "patterns": ["{chapter}_TASK.json"]},
-    "authorization": {"directories": ["写作授权", "章节授权", "工程元数据/写作许可"], "patterns": ["{chapter}_WRITE_AUTHORIZATION.json", "AUTH_{chapter}.json"]},
-    "length_contract": {"directories": ["章节合同"], "patterns": ["{chapter}_LENGTH_CONTRACT.json", "{chapter}_CONTRACT.json"]},
-    "review_receipt": {"directories": ["章节审查"], "patterns": ["{chapter}_GIT_REVIEW_RECEIPT.json"]}
+    "task": {
+      "directories": ["章节任务", "工程元数据/章节任务"],
+      "patterns": ["{chapter}_TASK.json"]
+    },
+    "authorization": {
+      "directories": ["写作授权", "章节授权", "工程元数据/写作许可"],
+      "patterns": ["{chapter}_WRITE_AUTHORIZATION.json", "AUTH_{chapter}.json"]
+    },
+    "length_contract": {
+      "directories": ["章节合同"],
+      "patterns": ["{chapter}_LENGTH_CONTRACT.json", "{chapter}_CONTRACT.json"]
+    },
+    "review_receipt": {
+      "directories": ["章节审查"],
+      "patterns": ["{chapter}_GIT_REVIEW_RECEIPT.json", "{chapter}_SEMANTIC_REVIEW.json"]
+    }
   }
 }
