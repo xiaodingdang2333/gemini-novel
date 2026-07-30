@@ -2,17 +2,16 @@
   "schema_version": "1.1",
   "project_id": "shoufu-triplets-001",
   "branch": "novel/首辅绝嗣？我一胎三宝堵他满门",
-  "source_commit": "7643fa19201483ac3975e1bd68ef9be943e6fbfc",
-  "fingerprint": "491ed9abe0ac83ad5624773d6cd3d4d8d46fefa5589ef955d4e69991190b5245",
+  "source_commit": "2e01d91aa1fdf526e4e45efdf712bf4db823666c",
+  "fingerprint": "4b7bc8947231ff709c43c2bb06ecc5ffdb3b889b4ef6c95707c1a8313c7e9982",
   "requested_range": "CH149-CH172",
   "promoted_range": null,
   "formal_until_before": 148,
   "formal_until_after": 148,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH149",
+  "first_blocked_chapter": "CH156",
   "blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
   ],
   "chapter_results": [
     {
@@ -40,26 +39,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《信上有八道折痕》叙述语言克制清晰，官署程序与人物对话自然融入场景。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH148旧印线索，以急信、送信人失踪和庄账药钱启动第五号与谢柏调查。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "江明棠坚持本人陈述与风险分离，谢玄辞主动回避但继续承担材料提供责任。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "急信开场后连续加入折痕、药钱与驿卒失踪，章末形成明确调查推进。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "八道折痕、旧印和空白记录把身份抹除主题转化为可见物证。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文未出现提示词、审查术语或外部材料残句，语域与本书世界一致。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "送信链、旧印与匿名药钱的组合服务于本书终卷证据结构，未复刻外部表达。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "段落与对话穿插清楚，复杂证据说明没有造成句法拥堵。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "开篇迅速进入异常急信，中段多次增量揭示，结尾具备连续阅读动力。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH149_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH149_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "1e3badeaf686ab198ba5c2b03a87be6f48abd5b75f20eec5a7743703c29066ec",
+        "draft_sha256": "255fbe657d329118015560ec3673a9542c282ae86ac494ee7996c176c812f058",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH149_信上有八道折痕.md",
         "status": "BOUND",
@@ -93,26 +142,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《谁都不能替她们答》叙述直接，登记流程和冲突对话表达自然。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接七名当事人发现结果，通过分开接触、撤榜和冒领事件推进本人选择。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "江明棠不替当事人选择称谓或认亲，谢玄辞继续遵守回避边界。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "撤下迎接牌后迅速出现假家属冒领，冲突持续升级并导向铜盒线索。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "榜牌、编号和冒领手续把代答风险转化为现场行动。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文未混入提示词、流程说明或外部残句，古言叙事语域稳定。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "分开接触与假家属冒领围绕本书本人陈述主题展开，解决路径具有项目特异性。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "人物指代清楚，短段落和对话适合中文移动端阅读。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "开篇立即处理登记争议，中段发生冒领对峙，结尾留下具体调查线索。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH150_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH150_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "f3c7d45b3d9e48f6089295b2d079ffa6a81ad69e857d3e8b993a58eedd056b60",
+        "draft_sha256": "134fe2bfd44a0d905152f535e2fe9d335412718a75935e89531ee6d5940a3356",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH150_谁都不能替她们答.md",
         "status": "BOUND",
@@ -146,26 +245,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《私印离开谢家的那一年》档案叙述清楚，物证信息与人物反应衔接自然。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接铜盒与旧印线索，旧库开封后核对双重谢柏名册、薄棺车票与空印匣。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "老夫人承认印章管理失责而未被突然洗白，江明棠继续坚持多源核验。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "旧库开封迅速给出多项相互矛盾物证，章末将责任指向私印离府时间。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "空印匣、车票和同名名册共同构成可视化证据链。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "文本没有提示词、工作流语言或外部材料拼接痕迹。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "家族档案与双重身份的组合围绕谢家旧案展开，未套用外部作品桥段。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "档案信息分层呈现，长短句和段落控制保持清晰。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "开库即有发现，连续物证制造认知差，结尾自然推动下一章开棺核验。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH151_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH151_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "23cb2fee23de516d3c1c5ff795c8857c248da349e61e37179482bb6767ed25e3",
+        "draft_sha256": "4906be3362b71ef99ce9e050b6294e3f0303174777afd69503e1a26790310ad9",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH151_私印离开谢家的那一年.md",
         "status": "BOUND",
@@ -199,26 +348,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《空棺里没有骨头》现场描写简洁，仵作复核和证人询问表达准确。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接薄棺车票与空印匣，通过开棺、茶棚欠账和驿卒记录确认空棺事实。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "江明棠区分已证事实与第五号生死推断，未让角色为追求反转越过证据边界。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开棺结果迅速兑现悬念，随后以多层核验持续增加信息。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "空棺、欠账和驿卒记录将缺席者的存在转化为多源痕迹。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文保持项目语域，没有提示词、审查说明或外部残句。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "空棺核验并非单靠反转，而由多项生活记录共同支撑，处理路径具有独立性。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "现场、证词和判断分段清楚，读者容易区分事实与推测。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "强事件开篇后不断补充证据，结尾继续追查第五号去向。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH152_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH152_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "c4df3f116ad23d7576cd75ca1c09c35957ebdd3ce506ec8237226c1a4b65d3b5",
+        "draft_sha256": "90195296326159d3c1dc498004fd99a00bce6216774fba4ed58dcf3891f094fb",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH152_空棺里没有骨头.md",
         "status": "BOUND",
@@ -252,26 +451,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《她不叫失踪者》书面取证与人物叙述自然，语言克制且情绪有效。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接第五号调查，以沈知遥陈述区分救人、运送和她现在的生活选择。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "江明棠拒绝官署以结案需要接管当事人生活，延续本人意愿优先原则。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "书面陈述逐步改变案件理解，结尾账房起火形成直接事件推动。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "以称谓和书面权限表现身份标签对现实生活的二次控制。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "文本未出现模型提示、流程术语或外部内容残留。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "救助与控制的边界通过具体书面取证展开，未依赖常见失踪认亲套路。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "信息密度较高但段落清楚，关键判断均有明确主体。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "人物选择带来情感兑现，章末火情立即切入下一阶段冲突。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH153_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH153_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "e62ab3991553349518b1c8a589e7b4dc0b432ed368e25b61ef0a68906ae8ec38",
+        "draft_sha256": "349aec5773910ada440e04bed72c3880006acb287693644e15fa5428e16c6487",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH153_她不叫失踪者.md",
         "status": "BOUND",
@@ -305,26 +554,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《火没有烧完》火场动作和物证描述准确，叙事紧凑而不混乱。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接账房起火，提取黑漆短刀、焦页压痕、七封信与赵七线索。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "调查者坚持分区勘验和证据降级，没有用残页直接定罪。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "火场危机、物证发现和毁证追查连续推进，章节事件完整。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "焦页压痕和短刀等细节让毁证行为留下可核查痕迹。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文语域统一，没有提示词、审查说明或来源污染残句。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "火场证据并非万能线索，而与既有赵七和信件链交叉核验。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "动作顺序、空间位置和证据归属表达清楚。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "火场强冲突开篇后持续给出发现，结尾自然导向身份拆分。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH154_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH154_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "41584b9aa3e7cdf9ef55b862a4d7f4c5f0eb5b1ffb17ce037e902efa6b3a3b33",
+        "draft_sha256": "62464691dca7d8bc65aa4914a78447b6cf961e4c0bb5c0985074924d73e66885",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH154_火没有烧完.md",
         "status": "BOUND",
@@ -358,26 +657,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《两个谢柏》身份核验叙述简明，证人语言和物证说明自然。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接火场与旧名册，以鞋、药方、伤病特征和证词拆分两个谢柏。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "江明棠和周砚均坚持多项特征互证，没有因同名而提前合并身份。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "身份疑点逐项排除，关键物证回京为下一章亲笔短令审查蓄力。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "鞋底磨损、药方和旧伤把同名身份差异转化为可观察细节。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "文本没有提示语、工作流词汇或外部作品残句。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "同名误导通过生活痕迹与医疗记录拆解，证据路径具有独立设计。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "核验步骤分段明确，读者能够跟随身份判断变化。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "核心悬念在本章兑现，同时以新物证自然连接下一章。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH155_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH155_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "bc16fbe40616fff8337603686d7948f26a2307a61f7d67ecb9e823f0b22cf524",
+        "draft_sha256": "4a3b246116784b131e97205437e613163d68ebd61325875999d6082429b1f59e",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH155_两个谢柏.md",
         "status": "BOUND",
@@ -414,22 +763,76 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《父亲亲笔写了什么》文书审查语言准确，责任分析没有说明书式堆砌。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接送回盛京的物证，十三张短令揭示谢崇年从保护初衷走向越权执行。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "谢玄辞面对父亲亲笔材料保持克制，未替父辩解或抢夺审理权。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "短令按时间与权限层层展开，责任认知持续升级。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "不同措辞、印记和保存链差异让权力扩张过程可被逐项观察。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文未出现提示词、审查模板或外部文本拼接。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "亲笔短令的证据等级与保存链处理服务于本书案件结构，未套用简单遗书反转。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "文书内容与人物反应交替出现，阅读节奏清楚。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "父辈责任得到关键揭示，同时为谢玄辞如何承担自身职责留下推进空间。"
+            ]
+          }
+        },
         "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
         ],
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH156_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_sha256": "64a28a49390e72e8e3b277ab0e46eda32a0d8db7361f6d0ec628409445f6ea56",
+        "draft_sha256": "6917dde1b72cafc0a70facfa4245568802d082a309a8dbdeed530d89e14556ed",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH156_父亲亲笔写了什么.md",
@@ -464,26 +867,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《不是替父偿债》朝堂与家庭场景语言自然，责任讨论保持叙事性。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接谢崇年亲笔材料，处理谢玄辞辞官争议并区分父辈责任与自身职责。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "谢玄辞不以自毁换取道德清白，江明棠也不允许其借案清算政敌。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "朝堂压力与家庭照护交替推进，外部争议和内心选择形成张力。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "辞官奏疏、照护动作和回避边界共同呈现承担责任而非代偿的主题。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文没有提示词、流程术语或外部文本残留。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "以拒绝自我牺牲处理父债议题，避免常见替父认罪或辞官赎罪套路。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "朝堂信息与家庭细节分段清楚，句式自然。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "责任争议具备情绪强度，并自然导向七封信的公开权限问题。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH157_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH157_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "abcc544e36f2a1fe179fdba07af2a252f2da382ed1c5d31cb45027b173f0aa46",
+        "draft_sha256": "b3edc24580bfc7f16ac17d9b0a8280f85b549517b3366c4ba5e374ac8813e122",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH157_不是替父偿债.md",
         "status": "BOUND",
@@ -520,22 +973,76 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《七封没有寄出的信》书信内容与审查对话衔接自然，语言克制。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接谢家责任争议，逐封确认公开权限并以行程、财产和木箱补强白鹤线索。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "江明棠区分调查需要与隐私公开，未把七封信统一处理。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "每封信带来不同信息或权限判断，线索逐步集中到白鹤封泥。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "书信封口、公开范围和木箱痕迹把隐私与证据冲突具体化。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "文本未混入提示语、审查模板或外部作品残句。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "书信并非统一揭密工具，而按当事人权限分别处理，具有项目独立性。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "七封信的内容和处理结果分层清楚，阅读负担可控。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "连续揭示与权限冲突保持推进感，结尾明确进入白鹤线索核验。"
+            ]
+          }
+        },
         "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
         ],
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH158_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_sha256": "9680403114cb05fa6413a6b818abd6594d0fce5fa393c3a15799906132438617",
+        "draft_sha256": "2e505dbc2338a9bcf02e1164569e92d8e961b35f9fa18b6f7273fde84b0f6850",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH158_七封没有寄出的信.md",
@@ -570,26 +1077,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《白鹤封泥》对质与银路核验语言准确，人物话语有区分度。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接白鹤线索，完成顾惟章对质、撤诉文书、商号银路和亲笔批示核验。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "调查方审查顾家材料时仍保留程序边界，没有借机扩大清算。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "对质、文书和银路逐层收紧责任链，章末自然进入独立审席。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "封泥、商号账路和撤诉文书共同把官场责任转化为可追踪链条。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文未出现提示词、工作流说明或外部材料拼接。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "官场责任由多类文件与资金流交叉确认，未依赖单一口供反转。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "对质与文书核验交替推进，信息主体明确。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "核心责任链在本章成形，同时留下谁来审理的制度冲突。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH159_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH159_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "023ade1d001ad683dddf1f225fce26b3d0be838d7dabc9b85beb7afd8b1cfe58",
+        "draft_sha256": "25001b6a81e417a9855b933747db6451713cd85bba1f7aa2c4ee265e9102b81b",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH159_白鹤封泥.md",
         "status": "BOUND",
@@ -626,22 +1183,76 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《谁来审首辅的父亲》制度说明融入争议现场，语言清晰不僵硬。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接已形成的责任链，建立独立审席、辩证官和证据降级规则。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "谢玄辞不代父受审也不操控主审，继续遵守回避和材料提供边界。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "审席资格争议迅速展开，规则确定后立即指向不同证人的出庭选择。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "席位、回避声明和证据附录将抽象程序正义转化为具体场景。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "文本没有提示词、模型用语或外部法律材料残句。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "审理范围与辩证官职责围绕本书旧案定制，未照搬现代法庭模板。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "制度信息按争议点展开，读者容易理解各方权限。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "谁来审理形成明确冲突，规则落定后自然转向证人选择。"
+            ]
+          }
+        },
         "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:originality_risk"
         ],
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH160_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_sha256": "819400069577c0ad4abc822b232530fc3f0e8613b89764b955788eccc97a0425",
+        "draft_sha256": "aecf19516c1d42896d9fc623a39611551889e797725bab9ca18a1e9a3fa3b785",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:originality_risk"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH160_谁来审首辅的父亲.md",
@@ -676,26 +1287,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《她们各自站在哪里》多名证人表达有差异，叙述清楚且不混声。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接独立审席规则，七名当事人以不同方式出庭、书面陈述或拒绝参与。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "江明棠尊重撤回同意和不出庭选择，没有为结案统一证词。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "不同证人选择与报道围堵形成连续摩擦，推动判词所需事实边界。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "屏风、书面陈述和空席位让不同参与方式具象化。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文未出现提示语、流程备注或外部文本残留。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "证人不是同一声音，每种出庭方式对应独立选择，避免群体工具化。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "人物切换有清晰标记，证词与现场反应分段明确。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "多人物选择带来情绪张力，并为下一章判词形成充分期待。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH161_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH161_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "a4989878605db80e4809db9b721c63b5828dca9d70bf9115ecb4c3f6eb539a6d",
+        "draft_sha256": "c5bd805024f97487f7f7ae12bbee9cae02aff13ff3fa4e8685817550794108f0",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH161_她们各自站在哪里.md",
         "status": "BOUND",
@@ -732,22 +1393,76 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《谢崇年的判词》裁判语言庄重清晰，责任层次表达准确。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接证词边界，区分制度创设、明知拒绝、过度授权与后续牟利。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "判词既不抹杀谢崇年全部经历，也不以善行抵消具体伤害。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "判词逐层公布责任与后果，情绪和信息均有递进。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "不同责任层级与证据等级对应具体裁判结果，避免概念空转。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "文本未混入提示词、审查模板或现代法律原文残句。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "身后责任的处理基于本书证据链和人物关系，未套用简单翻案结构。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "判词内容分层呈现，长句控制得当，读者易于跟随。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "主责任得到兑现，同时为谢仲临最后辩解保留直接冲突。"
+            ]
+          }
+        },
         "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
         ],
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH162_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_sha256": "99195fa46c2eef0ac3187e2f765dfd2d36fb0598957e42ec974860c52942f701",
+        "draft_sha256": "6d209a0380cf1880e65cd4f3fb8c3d72cdb2d2e9d46a37c529d20b06078404ab",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH162_谢崇年的判词.md",
@@ -782,26 +1497,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《谢仲临最后一次替人作主》对质语言有力度，证据说明保持清楚。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接谢崇年判词，以女舍替代方案、账册和多源证据击破谢仲临辩解。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "江明棠要求道歉和名单处理尊重当事人同意，未因主案闭合越过边界。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "辩解与反证连续交锋，主案在本章形成明确闭合。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "替代方案和账册让自利辩解失去支撑，责任兑现具有可见依据。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文没有提示语、流程术语或外部文本残句。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "反证来自本案内部制度与账目，不依赖突然出现的万能证人。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "对质双方立场清楚，证据与结论对应明确。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "主案闭合带来强兑现，并自然过渡到制度执行阶段。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH163_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH163_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "9411805045d7d1ed25d95702c2e1657db18a49e37e339fe7066b34b9e984b351",
+        "draft_sha256": "f96d3df2fccbae13e64427bd3e5df479a2a1c015d161c8f906e0cc3d52f1a3cb",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH163_谢仲临最后一次替人作主.md",
         "status": "BOUND",
@@ -835,26 +1600,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《名字更正处》办事场景语言自然，申请流程和人物反应表达清晰。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接主案闭合，通过四类申请、编号冒领和月报复盘检验姓名制度落地。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "江明棠不把新规当恩典，允许申请人保留、恢复或暂不确定姓名。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "多类申请后出现编号冒领冲突，制度缺口得到具体暴露。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "申请表、编号和月报让制度执行问题具有可见操作层面。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "文本未出现提示词、工作流说明或外部材料残留。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "姓名更正通过多种不同答案展开，避免单一恢复原名的套路。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "案例切换有清晰节点，制度信息不影响叙事流畅。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "主案之后迅速出现执行冲突，保持结局阶段的事件密度。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH164_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH164_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "62d58835919e48fb275d0da746bbe5243e243af58eeccff37202b4ac53efde46",
+        "draft_sha256": "d3dd2cd036cacb65cec0460eba6cfaad63c86be5cc7fd4556617018e3fab2d25",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH164_名字更正处.md",
         "status": "BOUND",
@@ -891,22 +1706,76 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《女医救济署不是恩典》医疗场景语言自然，风险说明与人物对话清楚易懂。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接姓名制度落地，以转诊、危险偏方、撤回手术和告知不足检验新的选择边界。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "江明棠保护当事人撤回选择，同时保留医者风险告知和专业处置责任。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "四类医疗冲突连续出现，每次选择均带来新的执行难题和处理结果。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "复述风险、转诊单和撤回手术把知情与同意转化为可见动作。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文未出现提示词、流程模板或外部医学材料残句。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "医疗选择并非简单拒绝治疗，而与告知不足、危险偏方和专业责任分别处理。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "病例切换有明确节点，医学风险用日常语言表达，不影响阅读流畅。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "每个病例都有现场冲突和结果，制度章节仍保持事件驱动力。"
+            ]
+          }
+        },
         "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
         ],
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH165_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_sha256": "a31f80779543798bdf4eac155b03fec9c7f47788c9f866b9319710c314b06c0b",
+        "draft_sha256": "6641185aade37f0ca65b7c996234e1726dc23e15c6fc354c81a8f6dc22233417",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH165_女医救济署不是恩典.md",
@@ -941,26 +1810,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《许兰门口的第四句话》求助对话简洁有层次，人物语气与场景氛围自然。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接救济署制度实践，将安全核查、财物争议和经历说明分开处理，并推进许兰族谱线。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "许兰坚持求助者无需先解释全部经历，江明棠也未将安全核查扩大为身份审问。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "门口四句话迅速建立求助规则，随后以财物争议和族谱来信推进个人选择。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "门口固定问句和可拒绝说明将求助制度边界转化为重复可执行的动作。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "文本没有提示语、审查说明或外部材料拼接痕迹。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "求助流程围绕安全、财物和叙述权拆分，未套用单一收容或认亲解决模式。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "对话主体明确，规则说明短而具体，移动端阅读顺畅。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "求助现场与许兰个人抉择并行，制度落地同时具备人物情感推进。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH166_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH166_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "36424519d7a74df5a15581af368ccba91ae112eea449cec8887e405666005cbc",
+        "draft_sha256": "cb5a27e8d969498fd93d007b8256a98ecfe86c111d9c3d689346242d84139718",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH166_许兰门口的第四句话.md",
         "status": "BOUND",
@@ -994,26 +1913,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《老夫人最后一本家账》家常叙述温和准确，账目与人物情绪衔接自然。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接许兰族谱选择，通过婚约、陪嫁和族谱三类家账继续检验本人决定。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "老夫人从替全家安排转向询问每个人答案，并最终为自己选择居所。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "三类家账各自形成小冲突，最后一本账落到老夫人自身选择，情绪逐步收束。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "账页、钥匙和居所选择把掌家权的变化转化为具体物件与动作。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文未混入提示词、流程术语或外部作品残句。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "老夫人的转变通过长期掌家习惯和最后一笔自我选择完成，不是突然悔悟。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "家账案例分段清楚，情绪表达克制且易于理解。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "制度主题落入家庭关系，并提供老夫人角色成长的明确情感回报。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH167_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH167_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "05a1f8bef5bb905884573e6651daa331ccb7bc9e0eb9fc9efc6b4324cd08eb4a",
+        "draft_sha256": "7d04eeb9149acce3e81233f9cf26f8282d3f35fd296b06a720349bd8ce7837d8",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH167_老夫人最后一本家账.md",
         "status": "BOUND",
@@ -1047,26 +2016,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《首辅不再替人签字》公共事务场景表达清楚，制度信息融入人物行动。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接家账选择，以迁置紧急代理、抓周、任期制和户籍表检验权力边界。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "谢玄辞没有逃避公共职责，但区分紧急代理与永久替人决定，符合角色变化。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "多组公共与家庭事务逐步扩大适用范围，持续检验同一原则的不同边界。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "签字栏、任期表和紧急迁置令让权力边界成为可修改的制度细节。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "文本未出现提示语、工作流词汇或外部政策材料残句。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "角色不是简单拒绝签字，而是按紧急性、期限和本人能力区分职责。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "案例数量较多但过渡明确，关键判断都有具体场景支撑。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "公共职责和家庭仪式交替出现，结局阶段仍保持人物参与感。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH168_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH168_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "bdf8339cd1e26838dcc1130fa100b41c661ca5eb143bbc9ae6c0bd27d5017701",
+        "draft_sha256": "4c981f83bf3db97f7c0a8d7b0182e79e37064fa1a8fbe5c424a9adc3746a5cdf",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH168_首辅不再替人签字.md",
         "status": "BOUND",
@@ -1100,26 +2119,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《不是谁家的三个孩子》家庭对话鲜活，宗谱和旧档说明没有压过人物互动。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接户籍与家庭仪式，通过宗谱、童养媳旧档、金锁和玩具争执兑现孩子身份主题。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "江明棠和谢玄辞都拒绝把三个孩子登记为宗族资产，同时允许孩子保留自己的喜恶。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "宗谱争议与孩子日常冲突交替，严肃制度问题获得生活化节奏。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "金锁礼物和争玩具场景把抽象归属争议转化为家庭可见细节。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文未出现提示词、流程说明或外部作品残句。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "三胞胎并非统一符号，各自行为和选择推动主题兑现，避免工具人处理。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "孩子动作、成人对话和旧档信息分层清楚，阅读轻快。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "家庭互动提供轻松回报，同时稳固结局前的核心身份主题。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH169_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH169_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "7b22d3149820d441a9a8dceed85900e557a5a404239c9003421c7d557a805620",
+        "draft_sha256": "e69569cb3b11c6381d090f4c8e406cba226c7e26d93a0e55d999c24e2fc62042",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH169_不是谁家的三个孩子.md",
         "status": "BOUND",
@@ -1153,26 +2222,76 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《明棠居的家宴》群像对话自然，家宴氛围和人物情绪表达温暖克制。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接孩子身份选择，以座次、春祭邀请、老夫人收入和许兰返乡完成群像回报。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "人物可以相聚但不被强迫大团圆，许兰与老夫人的选择仍保持独立。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "家宴多个小事件依次兑现人物变化，并为主结局提供情绪蓄力。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "座次、账本收入和是否赴春祭用日常细节呈现关系重建。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "文本没有提示词、流程术语或外部内容残留。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "群像收束保留各自边界，没有用统一和解抹平此前冲突。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "人物较多但出场和对话标记清楚，场景阅读顺畅。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "家宴提供集中情绪回报，并自然将阅读期待推向CH171主结局。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH170_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH170_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "6331b783bba9e228ddc412d9d698635bebc864c0b87a3416f1cad543a66b08da",
+        "draft_sha256": "626f05fdc13b178175dd1bcb73d96be1b3d127d1ad72750afc71950888b1c47a",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH170_明棠居的家宴.md",
         "status": "BOUND",
@@ -1206,26 +2325,82 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《门里门外都是路》结局语言沉稳有画面感，情绪表达克制而完整。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接家宴群像，完成更正文书、求助所常态运行、男女主关系与门槛意象收束。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "江明棠与谢玄辞的关系建立在选择和协作上，没有回到替对方决定的旧模式。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "主案后果、制度日常和家庭关系依次收束，结尾停在完成感而非新悬念。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "门槛、文书和明棠居灯火将人物道路与制度变化统一在具体意象中。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文未出现提示语、工作流说明或外部结局文本残句。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "主结局以制度常态和关系变化兑现长期主题，没有依赖婚礼或权位恢复的常见收束。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "多条收束线索排列清楚，段落节奏适合移动端连续阅读。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "核心冲突和人物关系均获得兑现，未开启新的长线案件。"
+            ]
+          },
+          "ending_integrity": {
+            "result": "PASS",
+            "findings": [
+              "本章作为主结局完成案件、制度与情感收束，仅为五年后尾声保留时间跳转。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH171_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH171_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "368be3be56774b7aed7e801b031a1e25932ed23b60431dde66cd8f2b141b5a86",
+        "draft_sha256": "923910b9c536915556bbdcbcc15352192ed105f4a3f2233ac658adf388e537bf",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH171_门里门外都是路.md",
         "status": "BOUND",
@@ -1262,22 +2437,82 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "《尾声·他们自己写名字》五年后叙述自然温暖，结尾语言简洁有余韵。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH171主结局，兑现三个孩子各自道路、长女改名及求助所与宗祠持续复查。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "孩子们拥有不同选择，江明棠和谢玄辞继续尊重本人意愿而不替他们规划人生。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "五年后多个兑现点依次展开，末段明确收束而不制造续章悬念。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "孩子亲自写名字的动作回应全书身份与代答主题，形成首尾统一。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文未出现提示词、流程术语或外部尾声文本残句。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "尾声以各自书写名字和制度复查兑现主题，未采用突然加封或统一人生安排的模板结局。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "时间跳转和人物近况标识清楚，段落简洁，阅读顺畅。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "主要人物与制度均获得终局回报，末尾明确全文完，没有续写诱导。"
+            ]
+          },
+          "ending_integrity": {
+            "result": "PASS",
+            "findings": [
+              "本章末尾明确写出全文完，CH173不属于正文边界，结局没有未解决主线。"
+            ]
+          }
+        },
         "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:originality_risk"
         ],
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_首辅绝嗣_我一胎三宝堵他满门/novels/首辅绝嗣？我一胎三宝堵他满门/章节审查/CH172_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_sha256": "ef47662772559fcf3c323f24a4450038412f9ce7188db5227fd4dfa6b2503c5e",
+        "draft_sha256": "99901d5335f41f68c8729d4fca640d35ebdf922beefc482948e29a6d105d6a4c",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:originality_risk"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH172_尾声_他们自己写名字.md",
@@ -1288,5 +2523,5 @@
       }
     }
   ],
-  "checked_at": "2026-07-30T03:38:52.393216+00:00"
+  "checked_at": "2026-07-30T03:51:15.128504+00:00"
 }
