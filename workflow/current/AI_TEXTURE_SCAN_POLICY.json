@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "3.1.0",
+  "policy_id": "AI_TEXTURE_SCAN",
+  "purpose": "Use deterministic, non-model checks to find prompt leakage, long paragraph reuse, repeated chapter-end structures and configurable AI-texture warnings before formal promotion.",
+  "execution": {
+    "server_side": true,
+    "model_tokens_required": false,
+    "runs_for_every_candidate_batch": true,
+    "recent_formal_window_default": 20,
+    "receipt_pattern": "audits/AI_TEXTURE_SCAN_CHxxx[_CHyyy].json"
+  },
+  "hard_blocks": [
+    "prompt_or_workflow_metadata_leakage",
+    "exact_long_paragraph_reuse",
+    "high_confidence_near_long_paragraph_reuse",
+    "project_escalated_warning_code"
+  ],
+  "warnings": [
+    "overexplained_emotion",
+    "generic_emotion_label",
+    "mechanical_chapter_hook",
+    "repeated_chapter_end_skeleton"
+  ],
+  "claims_forbidden": [
+    "this scanner proves text was written by AI",
+    "this scanner guarantees a human editor cannot detect AI assistance"
+  ],
+  "binding": {
+    "exact_candidate_sha256_required": true,
+    "recent_formal_sha256_recorded": true,
+    "receipt_change_invalidates_promotion": true
+  }
+}
