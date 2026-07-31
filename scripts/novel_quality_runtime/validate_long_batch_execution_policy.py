@@ -14,146 +14,86 @@ REQUIRED_FILES = (
     Path(".github/workflows/long-batch-execution-policy.yml"),
 )
 PRODUCTION_PHASES = {
-    "P7_CHAPTER_PRODUCTION",
-    "CURRENT_VOLUME_READY",
-    "CHAPTER_PRODUCTION",
-    "READY_TO_WRITE",
-    "PUBLICATION_READY",
-    "P8_ROLLING_DETAIL",
-    "P9_UPLOAD_AND_FINISH",
+    "P6_CHAPTER_PRODUCTION", "P7_CHAPTER_PRODUCTION", "CURRENT_VOLUME_READY",
+    "CHAPTER_PRODUCTION", "READY_TO_WRITE", "PUBLICATION_READY",
+    "P8_ROLLING_DETAIL", "P9_UPLOAD_AND_FINISH",
 }
 
-
-class PolicyError(ValueError):
-    pass
-
+class PolicyError(ValueError): pass
 
 def require(condition: bool, code: str) -> None:
-    if not condition:
-        raise PolicyError(code)
+    if not condition: raise PolicyError(code)
 
-
-def validate_config(data: dict[str, Any], workflow_version: str = "3.0.1") -> None:
+def validate_config(data: dict[str, Any], workflow_version: str) -> None:
     require(data.get("workflow_version") == workflow_version, "POLICY_WORKFLOW_VERSION_MISMATCH")
     require(data.get("status") == "CANONICAL_EXECUTION_POLICY", "POLICY_NOT_CANONICAL")
     require(data.get("applies_to") == "ALL_CURRENT_AND_MIGRATED_NOVEL_PROJECTS", "SCOPE_NOT_CURRENT")
     require(data.get("quality_ruleset_relationship") == "EXECUTION_TRANSPORT_ONLY_DOES_NOT_WEAKEN_CURRENT_QUALITY_GATES", "QUALITY_GATES_MAY_BE_WEAKENED")
-
     long_task = data.get("long_task", {})
     require(long_task.get("minimum_chapter_count") == 6, "LONG_TASK_THRESHOLD_MUST_BE_6")
     require(long_task.get("default_batch_size") == 5, "BATCH_SIZE_MUST_BE_5")
-    for key in (
-        "one_task_one_branch",
-        "one_task_one_pull_request",
-        "open_draft_pull_request_immediately",
-        "full_ci_only_when_pull_request_ready",
-        "auto_merge_after_required_ci_passes",
-        "delete_task_branch_after_pull_request_closed",
-        "each_chapter_keeps_independent_task_authorization_evidence_and_transaction",
-        "batch_commit_does_not_merge_chapter_evidence",
-    ):
+    for key in ("one_task_one_branch","one_task_one_pull_request","open_draft_pull_request_immediately","full_ci_only_when_pull_request_ready","auto_merge_after_required_ci_passes","delete_task_branch_after_pull_request_closed","each_chapter_keeps_independent_task_authorization_evidence_and_transaction","batch_commit_does_not_merge_chapter_evidence"):
         require(long_task.get(key) is True, f"LONG_TASK_FLAG_REQUIRED:{key}")
-
     transport = data.get("git_transport", {})
     require(transport.get("mode") == "GITHUB_GIT_DATA_API", "GIT_DATA_API_REQUIRED")
     require(transport.get("forbid_per_file_commits_for_long_tasks") is True, "PER_FILE_LONG_TASK_COMMITS_NOT_FORBIDDEN")
-    require(transport.get("per_batch_sequence") == [
-        "CREATE_BLOBS",
-        "CREATE_TREE_FROM_CURRENT_TASK_TREE",
-        "CREATE_ONE_COMMIT_FOR_BATCH",
-        "MOVE_TASK_BRANCH_REF",
-    ], "INVALID_BATCH_GIT_SEQUENCE")
-
+    require(transport.get("per_batch_sequence") == ["CREATE_BLOBS","CREATE_TREE_FROM_CURRENT_TASK_TREE","CREATE_ONE_COMMIT_FOR_BATCH","MOVE_TASK_BRANCH_REF"], "INVALID_BATCH_GIT_SEQUENCE")
     context = data.get("context_window", {})
     require(context.get("recent_full_chapter_count") == 5, "RECENT_FULL_CHAPTER_COUNT_MUST_BE_5")
     require(context.get("hot_state_refresh_every_chapters") == 5, "HOT_STATE_REFRESH_MUST_BE_5")
     require(context.get("small_review_every_chapters") == 5, "SMALL_REVIEW_MUST_BE_5")
+    require(context.get("web_session_handoff_every_chapters_for_new_projects") == 10, "WEB_SESSION_HANDOFF_MUST_BE_10")
     require(context.get("volume_deep_review_at_volume_end") is True, "VOLUME_DEEP_REVIEW_REQUIRED")
     require(context.get("full_book_review_every_chapters") == 100, "FULL_BOOK_REVIEW_MUST_BE_100")
     require(context.get("reload_all_historical_prose_for_normal_continuation") is False, "FULL_HISTORY_RELOAD_MUST_BE_DISABLED")
-    required_context = set(context.get("required_current_context") or [])
-    expected_context = {
-        "VERSION_AND_CURRENT_RULESET", "PROJECT_STATE", "LOCKED_MASTER_PLAN",
-        "CURRENT_VOLUME_PLAN", "CURRENT_STORY_STAGE", "HOT_STATE",
-        "PREVIOUS_FORMAL_CHAPTER", "FACT_LEDGER", "OPEN_DEBTS",
-        "CHARACTER_KNOWLEDGE_BOUNDARIES", "FORESHADOWING_REGISTRY",
-    }
-    require(expected_context.issubset(required_context), "LONG_BATCH_CONTEXT_INCOMPLETE")
-
+    expected_context = {"VERSION_AND_CURRENT_RULESET","PROJECT_STATE","LOCKED_MASTER_PLAN","CURRENT_VOLUME_PLAN","CURRENT_STORY_STAGE","PROJECT_REQUIREMENTS_WHEN_ENABLED","BOOK_VOICE_CARD_WHEN_AVAILABLE","HOT_STATE","PREVIOUS_FORMAL_CHAPTER","FACT_LEDGER","OPEN_DEBTS","CHARACTER_KNOWLEDGE_BOUNDARIES","FORESHADOWING_REGISTRY"}
+    require(expected_context.issubset(set(context.get("required_current_context") or [])), "LONG_BATCH_CONTEXT_INCOMPLETE")
     lifecycle = data.get("branch_lifecycle", {})
     require(lifecycle.get("default_branch") == "main", "DEFAULT_BRANCH_MUST_BE_MAIN")
     require(lifecycle.get("active_task_definition") == "HEAD_BRANCH_OF_AN_OPEN_PULL_REQUEST", "ACTIVE_TASK_MUST_BE_OPEN_PR_HEAD")
     require(lifecycle.get("allowed_non_default_branches_when_idle") == 0, "IDLE_BRANCH_COUNT_MUST_BE_ZERO")
     require(lifecycle.get("closed_or_merged_pull_request_branch_action") == "DELETE", "CLOSED_BRANCH_ACTION_MUST_DELETE")
-
     publication = data.get("publication", {})
     require(publication.get("default_mode") == "MANUAL_USER_UPLOAD", "MANUAL_UPLOAD_MUST_BE_DEFAULT")
     require(publication.get("auto_upload_to_drafts") is False, "AUTO_UPLOAD_MUST_BE_FALSE")
     require(publication.get("publication_readiness_is_not_a_prose_quality_blocker") is True, "PUBLICATION_MUST_NOT_BLOCK_PROSE_READY")
     require(publication.get("upload_source_must_be_formal_validated_exact_blob") is True, "UPLOAD_SOURCE_MUST_BE_VALIDATED_FORMAL")
-
-    fallback = data.get("fallback", {})
-    require(fallback.get("small_task_max_chapters") == 5, "SMALL_TASK_MAX_MUST_BE_5")
-    require(fallback.get("server_codex_must_not_be_started_without_explicit_user_authorization") is True, "SERVER_CODEX_AUTHORIZATION_REQUIRED")
-
+    require(publication.get("public_publish_requires_separate_user_authorization") is True, "PUBLIC_PUBLISH_AUTHORIZATION_REQUIRED")
+    codex = data.get("server_codex", {})
+    require(codex.get("server_writing_requires_explicit_user_authorization") is True, "SERVER_WRITING_CODEX_AUTHORIZATION_REQUIRED")
+    require(codex.get("isolated_quality_review_authorized_by_workflow_and_project_manifest") is True, "ISOLATED_REVIEW_NOT_AUTHORIZED")
+    require(codex.get("isolated_quality_review_may_modify_prose") is False, "ISOLATED_REVIEW_PROSE_EDIT_FORBIDDEN")
+    require(codex.get("isolated_quality_review_requires_calibration") is True, "ISOLATED_REVIEW_CALIBRATION_REQUIRED")
+    require(codex.get("isolated_quality_review_uses_whitelist_packet_only") is True, "ISOLATED_REVIEW_WHITELIST_REQUIRED")
+    require(data.get("fallback", {}).get("small_task_max_chapters") == 5, "SMALL_TASK_MAX_MUST_BE_5")
 
 def validate_project_upload_defaults(state: dict[str, Any]) -> None:
-    phase = str(state.get("phase") or "")
-    upload_status = state.get("publication_upload_status")
-    auto_upload = state.get("auto_upload_to_drafts")
-
+    phase = str(state.get("phase") or ""); upload_status = state.get("publication_upload_status"); auto_upload = state.get("auto_upload_to_drafts")
     if phase in PRODUCTION_PHASES:
-        require(upload_status == "MANUAL_UPLOAD_ONLY", "ACTIVE_PROJECT_NOT_MANUAL_UPLOAD_ONLY")
-        require(auto_upload is False, "ACTIVE_PROJECT_AUTO_UPLOAD_MUST_BE_FALSE")
-        return
-
-    if upload_status is not None:
-        require(upload_status == "MANUAL_UPLOAD_ONLY", "PREPRODUCTION_UPLOAD_STATUS_UNSAFE")
-    if auto_upload is not None:
-        require(auto_upload is False, "PREPRODUCTION_AUTO_UPLOAD_UNSAFE")
-
+        require(str(upload_status or "").startswith("MANUAL_UPLOAD_ONLY"), "ACTIVE_PROJECT_NOT_MANUAL_UPLOAD_ONLY")
+        require(auto_upload is False, "ACTIVE_PROJECT_AUTO_UPLOAD_MUST_BE_FALSE"); return
+    if upload_status is not None: require(str(upload_status).startswith("MANUAL_UPLOAD_ONLY"), "PREPRODUCTION_UPLOAD_STATUS_UNSAFE")
+    if auto_upload is not None: require(auto_upload is False, "PREPRODUCTION_AUTO_UPLOAD_UNSAFE")
 
 def validate_repository(root: Path) -> dict[str, Any]:
-    version = load_version(root)
-    workflow_version = version["canonical_workflow_version"]
-    policy_path = root / POLICY_REF
-    require(policy_path.is_file(), "POLICY_FILE_MISSING")
-    data = read_json(policy_path)
-    validate_config(data, workflow_version)
+    version = load_version(root); workflow_version = version["canonical_workflow_version"]
+    policy_path = root / POLICY_REF; require(policy_path.is_file(), "POLICY_FILE_MISSING")
+    data = read_json(policy_path); validate_config(data, workflow_version)
     missing = [path.as_posix() for path in REQUIRED_FILES if not (root / path).is_file()]
     require(not missing, f"REQUIRED_EXECUTION_FILES_MISSING:{','.join(missing)}")
-
-    current, _, active = active_project_record(root)
-    active_project_id = (current.get("system") or {}).get("active_project_id")
-    state = read_json(root / active["project_state_ref"])
-    require(state.get("project_id") == active_project_id, "ACTIVE_PROJECT_STATE_MISMATCH")
+    current, _, active = active_project_record(root); active_project_id = (current.get("system") or {}).get("active_project_id")
+    state = read_json(root / active["project_state_ref"]); require(state.get("project_id") == active_project_id, "ACTIVE_PROJECT_STATE_MISMATCH")
     validate_project_upload_defaults(state)
-
     ruleset = read_json(root / version["effective_ruleset_manifest"])
     require(ruleset.get("workflow_version") == workflow_version, "RULESET_WORKFLOW_VERSION_MISMATCH")
     require((ruleset.get("long_batch_execution_policy") or POLICY_REF.as_posix()) == POLICY_REF.as_posix(), "RULESET_LONG_BATCH_POLICY_REF_MISMATCH")
-
-    return {
-        "result": "PASS",
-        "workflow_version": workflow_version,
-        "policy_id": data["policy_id"],
-        "long_task_minimum_chapters": data["long_task"]["minimum_chapter_count"],
-        "batch_size": data["long_task"]["default_batch_size"],
-        "recent_full_chapters": data["context_window"]["recent_full_chapter_count"],
-        "active_project_id": active_project_id,
-        "project_phase": state.get("phase"),
-    }
-
+    return {"result":"PASS","workflow_version":workflow_version,"policy_id":data["policy_id"],"long_task_minimum_chapters":6,"batch_size":5,"recent_full_chapters":5,"active_project_id":active_project_id,"project_phase":state.get("phase")}
 
 def main() -> None:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
-    try:
-        result = validate_repository(root)
+    try: result = validate_repository(root)
     except (PolicyError, KeyError, json.JSONDecodeError, FileNotFoundError, ValueError) as exc:
-        print(json.dumps({"result": "BLOCKED", "code": str(exc)}, ensure_ascii=False, indent=2))
-        raise SystemExit(1)
+        print(json.dumps({"result":"BLOCKED","code":str(exc)}, ensure_ascii=False, indent=2)); raise SystemExit(1)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
-
-if __name__ == "__main__":
-    main()
+if __name__ == "__main__": main()
