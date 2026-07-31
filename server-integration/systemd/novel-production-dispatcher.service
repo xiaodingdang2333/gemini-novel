@@ -15,6 +15,9 @@ Environment=NOVEL_DISPATCH_MODE=FULL
 Environment=NOVEL_SOURCE_REPO=/home/admin/chatgpt-novel-production-system
 Environment=NOVEL_RUNNER_ROOT=/home/admin/.local/state/novel-production-dispatcher
 Environment=NOVEL_ALLOWED_BRANCHES=
+Environment=NOVEL_ISOLATED_REVIEW_COMMAND=/home/admin/.local/bin/novel-isolated-codex-review
+Environment=NOVEL_ISOLATED_REVIEW_TIMEOUT_SECONDS=900
+Environment=NOVEL_ISOLATED_REVIEW_CALIBRATION_RECEIPT=/home/admin/.local/state/novel-production-dispatcher/isolated-review-calibration.json
 ExecStart=/usr/bin/python3 -m scripts.novel_automation.server_entrypoint
 NoNewPrivileges=true
 PrivateTmp=true
