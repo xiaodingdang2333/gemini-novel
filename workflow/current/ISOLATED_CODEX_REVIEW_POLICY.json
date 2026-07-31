@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "3.1.0",
+  "policy_id": "ISOLATED_CODEX_REVIEW",
+  "purpose": "Run sparse evidence-bound review in a fresh whitelist-only context, never as six fictional human reviewers.",
+  "review_dimensions": [
+    "promise_delivery",
+    "causality_and_progression",
+    "character_agency",
+    "subtext_and_scene_reality",
+    "ai_texture",
+    "non_replaceability"
+  ],
+  "schedule": {
+    "new_project_opening_exact_range": "CH001_CH003",
+    "initial_boundaries": [10, 20, 30],
+    "stable_interval_after": 20,
+    "story_stage_end": true,
+    "major_rewrite": true,
+    "legacy_opening_retroactive_block": false
+  },
+  "context_whitelist": [
+    "anonymous_review_text",
+    "book_title_and_synopsis",
+    "platform_and_channel",
+    "book_promise",
+    "book_voice_card",
+    "effective_project_requirements"
+  ],
+  "context_forbidden": [
+    "master_plan",
+    "chapter_tasks",
+    "write_authorizations",
+    "web_review_receipts",
+    "sample_prose",
+    "git_history",
+    "other_books",
+    "author_explanations"
+  ],
+  "allowed_results": ["PASS", "TARGETED_REVISION_REQUIRED", "BLOCKED"],
+  "review_may_edit_prose": false,
+  "calibration_required": true,
+  "claims_forbidden": [
+    "six human reviewers approved",
+    "review predicts hit probability",
+    "review guarantees AI assistance is undetectable"
+  ]
+}
