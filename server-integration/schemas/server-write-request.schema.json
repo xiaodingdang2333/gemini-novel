@@ -1,142 +1,34 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Server Write Request",
-  "type": "object",
-  "required": [
-    "schema_version",
-    "request_id",
-    "status",
-    "created_at",
-    "requested_by",
-    "project_path",
-    "target_mode",
-    "chapter_count",
-    "execution_mode",
-    "quality_profile",
-    "workflow_version",
-    "allow_server_codex",
-    "execution_origin",
-    "session_owner",
-    "ownership_started_at",
-    "base_branch",
-    "target_branch",
-    "base_commit_sha",
-    "workflow_router_blob_sha",
-    "project_state_blob_sha",
-    "expected_formal_until",
-    "latest_commit_id",
-    "effective_ruleset_id",
-    "effective_ruleset_manifest_sha",
-    "quality_gate_registry_blob_sha",
-    "project_layout_blob_sha",
-    "current_volume_blob_sha",
-    "story_stage_blob_sha",
-    "auto_upload_to_drafts_after_write"
-  ],
-  "properties": {
-    "schema_version": { "const": "1.4" },
-    "request_id": { "type": "string", "minLength": 1 },
-    "status": {
-      "type": "string",
-      "enum": ["pending", "claimed", "running", "completed", "failed", "cancelled"]
-    },
-    "created_at": { "type": "string", "minLength": 1 },
-    "updated_at": { "type": "string" },
-    "requested_by": { "type": "string", "minLength": 1 },
-    "project_path": { "type": "string", "minLength": 1 },
-    "target_mode": { "const": "continue_formal" },
-    "start_after_chapter": { "type": "integer", "minimum": 0 },
-    "chapter_count": { "type": "integer", "minimum": 1, "maximum": 100 },
-    "execution_mode": { "enum": ["small_task", "long_task"] },
-    "quality_profile": { "const": "workflow-3.0.1-current" },
-    "workflow_version": { "const": "3.0.1" },
-    "allow_server_codex": { "const": true },
-    "execution_origin": { "enum": ["web_chatgpt", "server_codex"] },
-    "session_owner": { "enum": ["web_chatgpt", "server_codex"] },
-    "ownership_started_at": { "type": "string", "minLength": 1 },
-    "user_explicit_server_authorization": { "type": "boolean" },
-    "authorization_source": { "type": "string" },
-    "authorized_scope": { "type": "string", "minLength": 1 },
-    "authorization_timestamp": { "type": "string", "minLength": 1 },
-    "server_session_user_command_recorded": { "type": "boolean" },
-    "server_session_entry_command": { "type": "string", "minLength": 1 },
-    "base_branch": { "const": "main" },
-    "target_branch": { "type": "string", "minLength": 1 },
-    "long_batch_policy_ref": { "const": "workflow/current/LONG_BATCH_EXECUTION_POLICY.json" },
-    "one_task_one_pull_request": { "type": "boolean" },
-    "base_commit_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
-    "workflow_router_blob_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
-    "project_state_blob_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
-    "expected_formal_until": { "type": "integer", "minimum": 0 },
-    "latest_commit_id": { "type": "string", "minLength": 1 },
-    "effective_ruleset_id": { "type": "string", "minLength": 1 },
-    "effective_ruleset_manifest_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
-    "quality_gate_registry_blob_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
-    "project_layout_blob_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
-    "current_volume_blob_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
-    "story_stage_blob_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
-    "auto_upload_to_drafts_after_write": { "const": false },
-    "notes": { "type": "string" }
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Server Write Request",
+  "type":"object",
+  "required":["schema_version","request_id","status","created_at","requested_by","project_path","target_mode","chapter_count","execution_mode","quality_profile","workflow_version","allow_server_codex","execution_origin","session_owner","ownership_started_at","base_branch","target_branch","base_commit_sha","workflow_router_blob_sha","project_state_blob_sha","expected_formal_until","latest_commit_id","effective_ruleset_id","effective_ruleset_manifest_sha","quality_gate_registry_blob_sha","project_layout_blob_sha","current_volume_blob_sha","story_stage_blob_sha","auto_upload_to_drafts_after_write"],
+  "properties":{
+    "schema_version":{"const":"1.5"},"request_id":{"type":"string","minLength":1},
+    "status":{"type":"string","enum":["pending","claimed","running","completed","failed","cancelled"]},
+    "created_at":{"type":"string","minLength":1},"updated_at":{"type":"string"},"requested_by":{"type":"string","minLength":1},
+    "project_path":{"type":"string","minLength":1},"target_mode":{"const":"continue_formal"},
+    "start_after_chapter":{"type":"integer","minimum":0},"chapter_count":{"type":"integer","minimum":1,"maximum":100},
+    "execution_mode":{"enum":["small_task","long_task"]},"quality_profile":{"const":"workflow-3.1.0-current"},
+    "workflow_version":{"const":"3.1.0"},"allow_server_codex":{"const":true},
+    "execution_origin":{"enum":["web_chatgpt","server_codex"]},"session_owner":{"enum":["web_chatgpt","server_codex"]},
+    "ownership_started_at":{"type":"string","minLength":1},"user_explicit_server_authorization":{"type":"boolean"},
+    "authorization_source":{"type":"string"},"authorized_scope":{"type":"string","minLength":1},"authorization_timestamp":{"type":"string","minLength":1},
+    "server_session_user_command_recorded":{"type":"boolean"},"server_session_entry_command":{"type":"string","minLength":1},
+    "base_branch":{"const":"main"},"target_branch":{"type":"string","minLength":1},
+    "long_batch_policy_ref":{"const":"workflow/current/LONG_BATCH_EXECUTION_POLICY.json"},"one_task_one_pull_request":{"type":"boolean"},
+    "base_commit_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},"workflow_router_blob_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "project_state_blob_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},"expected_formal_until":{"type":"integer","minimum":0},
+    "latest_commit_id":{"type":"string","minLength":1},"effective_ruleset_id":{"type":"string","minLength":1},
+    "effective_ruleset_manifest_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},"quality_gate_registry_blob_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "project_layout_blob_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},"current_volume_blob_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "story_stage_blob_sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},"auto_upload_to_drafts_after_write":{"const":false},"notes":{"type":"string"}
   },
-  "allOf": [
-    {
-      "if": {
-        "properties": { "execution_origin": { "const": "web_chatgpt" } },
-        "required": ["execution_origin"]
-      },
-      "then": {
-        "properties": {
-          "session_owner": { "const": "web_chatgpt" },
-          "user_explicit_server_authorization": { "const": true },
-          "authorization_source": { "const": "current_conversation" }
-        },
-        "required": [
-          "user_explicit_server_authorization",
-          "authorization_source",
-          "authorized_scope",
-          "authorization_timestamp"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": { "execution_origin": { "const": "server_codex" } },
-        "required": ["execution_origin"]
-      },
-      "then": {
-        "properties": {
-          "session_owner": { "const": "server_codex" },
-          "server_session_user_command_recorded": { "const": true }
-        },
-        "required": [
-          "server_session_user_command_recorded",
-          "server_session_entry_command"
-        ]
-      }
-    },
-    {
-      "if": {
-        "properties": { "chapter_count": { "maximum": 5 } },
-        "required": ["chapter_count"]
-      },
-      "then": {
-        "properties": { "execution_mode": { "const": "small_task" } }
-      }
-    },
-    {
-      "if": {
-        "properties": { "chapter_count": { "minimum": 6 } },
-        "required": ["chapter_count"]
-      },
-      "then": {
-        "properties": {
-          "execution_mode": { "const": "long_task" },
-          "target_branch": { "not": { "const": "main" } },
-          "one_task_one_pull_request": { "const": true }
-        },
-        "required": ["long_batch_policy_ref", "one_task_one_pull_request"]
-      }
-    }
+  "allOf":[
+    {"if":{"properties":{"execution_origin":{"const":"web_chatgpt"}},"required":["execution_origin"]},"then":{"properties":{"session_owner":{"const":"web_chatgpt"},"user_explicit_server_authorization":{"const":true},"authorization_source":{"const":"current_conversation"}},"required":["user_explicit_server_authorization","authorization_source","authorized_scope","authorization_timestamp"]}},
+    {"if":{"properties":{"execution_origin":{"const":"server_codex"}},"required":["execution_origin"]},"then":{"properties":{"session_owner":{"const":"server_codex"},"server_session_user_command_recorded":{"const":true}},"required":["server_session_user_command_recorded","server_session_entry_command"]}},
+    {"if":{"properties":{"chapter_count":{"maximum":5}},"required":["chapter_count"]},"then":{"properties":{"execution_mode":{"const":"small_task"}}}},
+    {"if":{"properties":{"chapter_count":{"minimum":6}},"required":["chapter_count"]},"then":{"properties":{"execution_mode":{"const":"long_task"},"target_branch":{"not":{"const":"main"}},"one_task_one_pull_request":{"const":true}},"required":["long_batch_policy_ref","one_task_one_pull_request"]}}
   ],
-  "additionalProperties": true
+  "additionalProperties":true
 }
