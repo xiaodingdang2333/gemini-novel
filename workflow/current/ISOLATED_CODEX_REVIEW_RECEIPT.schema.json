@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/current/ISOLATED_CODEX_REVIEW_RECEIPT.schema.json",
+  "title": "Context-isolated server Codex review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "reviewer_type", "executor", "context_isolation", "repository_access", "review_reason", "range", "batch_sha256", "chapter_sha256", "requirements_sha256", "result", "dimensions", "findings", "completed_at"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "reviewer_type": {"const": "SERVER_CODEX_CONTEXT_ISOLATED"},
+    "executor": {"type": "string", "minLength": 1},
+    "context_isolation": {"const": true},
+    "repository_access": {"const": false},
+    "review_reason": {"type": "string", "minLength": 1},
+    "range": {"type": "string", "pattern": "^CH[0-9]{3}(?:_CH[0-9]{3})?$"},
+    "batch_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "chapter_sha256": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}},
+    "requirements_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "result": {"enum": ["PASS", "TARGETED_REVISION_REQUIRED", "BLOCKED"]},
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["promise_delivery", "causality_progression", "character_agency", "subtext_and_reality", "ai_texture", "non_replaceability"],
+      "properties": {
+        "promise_delivery": {"$ref": "#/$defs/dimension"},
+        "causality_progression": {"$ref": "#/$defs/dimension"},
+        "character_agency": {"$ref": "#/$defs/dimension"},
+        "subtext_and_reality": {"$ref": "#/$defs/dimension"},
+        "ai_texture": {"$ref": "#/$defs/dimension"},
+        "non_replaceability": {"$ref": "#/$defs/dimension"}
+      }
+    },
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "completed_at": {"type": "string", "format": "date-time"}
+  },
+  "$defs": {
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result", "findings"],
+      "properties": {
+        "result": {"enum": ["PASS", "WARNING", "BLOCKED"]},
+        "findings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severity", "chapter", "location", "evidence", "reason", "minimal_revision", "preserve"],
+      "properties": {
+        "severity": {"enum": ["WARNING", "HIGH", "HARD"]},
+        "chapter": {"type": "string", "pattern": "^CH[0-9]{3}$"},
+        "location": {"type": "string", "minLength": 1},
+        "evidence": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1},
+        "minimal_revision": {"type": "string", "minLength": 1},
+        "preserve": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}
