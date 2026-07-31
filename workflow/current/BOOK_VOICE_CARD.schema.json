@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/current/BOOK_VOICE_CARD.schema.json",
+  "title": "Novel-specific voice card derived from the approved opening",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "status", "source_range", "narrative_distance", "explanation_boundary", "character_observation_differences", "dialogue_boundaries", "forbidden_generic_patterns", "locked_at"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "status": {"const": "LOCKED"},
+    "source_range": {"const": "CH001_CH003"},
+    "narrative_distance": {"type": "string", "minLength": 8},
+    "explanation_boundary": {"type": "string", "minLength": 8},
+    "character_observation_differences": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "minLength": 6}},
+    "dialogue_boundaries": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object"}},
+    "forbidden_generic_patterns": {"type": "array", "minItems": 3, "items": {"type": "string", "minLength": 4}},
+    "locked_at": {"type": "string", "format": "date-time"}
+  }
+}
