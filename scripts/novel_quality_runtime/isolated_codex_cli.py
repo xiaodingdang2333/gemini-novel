@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+PRODUCTION_DIMENSIONS = (
+    "promise_delivery",
+    "causality_progression",
+    "character_agency",
+    "subtext_and_reality",
+    "ai_texture",
+    "non_replaceability",
+)
+
+
+def fail(code: str, detail: object | None = None, exit_code: int = 2) -> "NoReturn":
+    payload: dict[str, object] = {"error": code}
+    if detail is not None:
+        payload["detail"] = detail
+    print(json.dumps(payload, ensure_ascii=False), file=sys.stderr)
+    raise SystemExit(exit_code)
+
+
+def read_json(path: Path) -> dict[str, Any]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        fail("PACKET_JSON_INVALID", {"path": path.name, "error": str(exc)})
+    if not isinstance(data, dict):
+        fail("PACKET_JSON_NOT_OBJECT", path.name)
+    return data
+
+
+def codex_binary() -> str:
+    configured = os.environ.get("NOVEL_CODEX_BIN", "").strip()
+    if configured:
+        path = Path(configured)
+        if not path.is_file():
+            fail("CODEX_BINARY_MISSING", configured)
+        return str(path)
+    found = shutil.which("codex")
+    if not found:
+        fail("CODEX_BINARY_NOT_FOUND")
+    return found
+
+
+def codex_version(binary: str) -> str:
+    completed = subprocess.run([binary, "--version"], text=True, capture_output=True, check=False, timeout=20)
+    if completed.returncode != 0:
+        fail("CODEX_VERSION_FAILED", completed.stderr.strip())
+    value = completed.stdout.strip()
+    if not value:
+        fail("CODEX_VERSION_EMPTY")
+    return value
+
+
+def executor_name(binary: str) -> str:
+    override = os.environ.get("NOVEL_ISOLATED_EXECUTOR_NAME", "").strip()
+    if override:
+        return override
+    version = re.sub(r"\s+", "-", codex_version(binary))
+    model = os.environ.get("NOVEL_ISOLATED_REVIEW_MODEL", "").strip() or "configured-default-model"
+    return f"{version}:{model}"
+
+
+def packet_root() -> Path:
+    root = Path(os.environ.get("NOVEL_ISOLATED_PACKET_DIR", os.getcwd())).resolve()
+    if root != Path.cwd().resolve():
+        fail("PACKET_DIRECTORY_CWD_MISMATCH", {"env": str(root), "cwd": str(Path.cwd().resolve())})
+    if not root.is_dir():
+        fail("PACKET_DIRECTORY_MISSING", str(root))
+    for child in root.iterdir():
+        if child.is_symlink():
+            fail("PACKET_SYMLINK_FORBIDDEN", child.name)
+    return root
+
+
+def judgment_schema() -> dict[str, Any]:
+    dimension = {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["result", "findings"],
+        "properties": {
+            "result": {"enum": ["PASS", "WARNING", "BLOCKED"]},
+            "findings": {"type": "array", "items": {"type": "string"}},
+        },
+    }
+    finding = {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["severity", "chapter", "location", "evidence", "reason", "minimal_revision", "preserve"],
+        "properties": {
+            "severity": {"enum": ["WARNING", "HIGH", "HARD"]},
+            "chapter": {"type": "string", "pattern": "^CH[0-9]{3}$"},
+            "location": {"type": "string", "minLength": 1},
+            "evidence": {"type": "string", "minLength": 1},
+            "reason": {"type": "string", "minLength": 1},
+            "minimal_revision": {"type": "string", "minLength": 1},
+            "preserve": {"type": "string", "minLength": 1},
+        },
+    }
+    return {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["result", "dimensions", "findings"],
+        "properties": {
+            "result": {"enum": ["PASS", "TARGETED_REVISION_REQUIRED", "BLOCKED"]},
+            "dimensions": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": list(PRODUCTION_DIMENSIONS),
+                "properties": {name: dimension for name in PRODUCTION_DIMENSIONS},
+            },
+            "findings": {"type": "array", "items": finding},
+        },
+    }
+
+
+def calibration_schema() -> dict[str, Any]:
+    return {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["choice", "reason"],
+        "properties": {
+            "choice": {"enum": ["A", "B"]},
+            "reason": {"type": "string", "minLength": 8},
+        },
+    }
+
+
+def build_env() -> dict[str, str]:
+    # Keep only values Codex/auth/network commonly need. In particular, do not
+    # expose repository-specific environment variables to the reviewer process.
+    allowed_exact = {
+        "HOME", "CODEX_HOME", "PATH", "LANG", "LC_ALL", "LC_CTYPE",
+        "SSL_CERT_FILE", "SSL_CERT_DIR", "OPENAI_API_KEY",
+        "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY",
+        "http_proxy", "https_proxy", "all_proxy", "no_proxy",
+    }
+    env = {key: value for key, value in os.environ.items() if key in allowed_exact}
+    env.setdefault("PATH", os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"))
+    env["NOVEL_REVIEW_CONTEXT_ISOLATED"] = "1"
+    return env
+
+
+def invoke_codex(*, root: Path, schema: dict[str, Any], prompt: str) -> dict[str, Any]:
+    binary = codex_binary()
+    timeout = int(os.environ.get("NOVEL_ISOLATED_REVIEW_TIMEOUT_SECONDS", "900"))
+    with tempfile.TemporaryDirectory(prefix="codex-output-contract-", dir=root) as tmp:
+        temp = Path(tmp)
+        schema_path = temp / "OUTPUT_SCHEMA.json"
+        output_path = temp / "LAST_MESSAGE.json"
+        schema_path.write_text(json.dumps(schema, ensure_ascii=False, indent=2), encoding="utf-8")
+        command = [binary, "-a", "never", "exec"]
+        command.extend([
+            "--ephemeral",
+            "--ignore-user-config",
+            "--ignore-rules",
+            "--skip-git-repo-check",
+            "-s", "read-only",
+            "-C", str(root),
+            "--output-schema", str(schema_path),
+            "-o", str(output_path),
+            "--color", "never",
+        ])
+        model = os.environ.get("NOVEL_ISOLATED_REVIEW_MODEL", "").strip()
+        if model:
+            command.extend(["-m", model])
+        command.append("-")
+        try:
+            completed = subprocess.run(
+                command,
+                input=prompt,
+                text=True,
+                capture_output=True,
+                timeout=timeout,
+                check=False,
+                env=build_env(),
+            )
+        except subprocess.TimeoutExpired:
+            fail("CODEX_REVIEW_TIMEOUT", timeout)
+        except OSError as exc:
+            fail("CODEX_REVIEW_EXEC_FAILED", str(exc))
+        if completed.returncode != 0:
+            fail(
+                "CODEX_REVIEW_NONZERO_EXIT",
+                {"returncode": completed.returncode, "stderr_tail": completed.stderr[-4000:]},
+            )
+        if not output_path.is_file():
+            fail("CODEX_REVIEW_OUTPUT_MISSING")
+        try:
+            payload = json.loads(output_path.read_text(encoding="utf-8-sig"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            fail("CODEX_REVIEW_OUTPUT_INVALID_JSON", str(exc))
+        if not isinstance(payload, dict):
+            fail("CODEX_REVIEW_OUTPUT_NOT_OBJECT")
+        return payload
+
+
+def calibration(root: Path, request: dict[str, Any]) -> dict[str, Any]:
+    case_file = request.get("case_file")
+    if case_file != "CALIBRATION_CASE.json":
+        fail("CALIBRATION_CASE_REF_INVALID", case_file)
+    case = read_json(root / case_file)
+    if set(case) != {"schema_version", "case_id", "text_a", "text_b", "instruction"}:
+        fail("CALIBRATION_CASE_SCHEMA_INVALID")
+    prompt = (
+        "你正在执行隔离审稿器校准，而不是创作。只比较下面A/B两段，选择更自然、具体、"
+        "由人物行动和因果推动、较少模板化解释的版本。不得访问父目录、Git仓库、历史会话或网络搜索。\n\n"
+        f"案例：{case['case_id']}\nA：{case['text_a']}\nB：{case['text_b']}\n\n"
+        "只按输出Schema返回选择和简短理由。"
+    )
+    payload = invoke_codex(root=root, schema=calibration_schema(), prompt=prompt)
+    return {
+        "choice": payload.get("choice"),
+        "executor": executor_name(codex_binary()),
+        "reason": payload.get("reason"),
+    }
+
+
+def production(root: Path, request: dict[str, Any]) -> dict[str, Any]:
+    packet_files = request.get("packet_files")
+    if not isinstance(packet_files, list) or any(not isinstance(name, str) for name in packet_files):
+        fail("PACKET_FILE_LIST_INVALID")
+    actual = sorted(path.name for path in root.iterdir() if path.is_file())
+    if sorted(packet_files) != actual:
+        fail("PACKET_FILE_LIST_MISMATCH", {"declared": sorted(packet_files), "actual": actual})
+    metadata = read_json(root / "PACKET_METADATA.json")
+    instruction = (root / "REVIEW_INSTRUCTION.md").read_text(encoding="utf-8-sig")
+    prompt = (
+        instruction
+        + "\n\n你当前工作目录就是唯一允许使用的审稿资料包。只能读取当前目录中PACKET_METADATA.json列出的资料，"
+          "禁止执行git、禁止查看父目录、禁止访问其他仓库、禁止网络搜索、禁止修改任何文件。"
+          "不要根据作者可能的意图替正文补充解释。先完整阅读ANONYMIZED_TEXT.md，再按六个维度判断。"
+          "模型输出只包含result、dimensions、findings三个判断字段；哈希、时间、执行器和隔离事实由外层程序写入。"
+    )
+    judgment = invoke_codex(root=root, schema=judgment_schema(), prompt=prompt)
+    return {
+        "schema_version": "1.0",
+        "reviewer_type": "SERVER_CODEX_CONTEXT_ISOLATED",
+        "executor": executor_name(codex_binary()),
+        "context_isolation": True,
+        "repository_access": False,
+        "review_reason": metadata.get("review_reason"),
+        "range": metadata.get("range"),
+        "batch_sha256": metadata.get("batch_sha256"),
+        "chapter_sha256": metadata.get("chapter_sha256"),
+        "requirements_sha256": metadata.get("requirements_sha256"),
+        "result": judgment.get("result"),
+        "dimensions": judgment.get("dimensions"),
+        "findings": judgment.get("findings"),
+        "completed_at": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+def main() -> int:
+    root = packet_root()
+    try:
+        request = json.load(sys.stdin)
+    except json.JSONDecodeError as exc:
+        fail("REQUEST_JSON_INVALID", str(exc))
+    if not isinstance(request, dict):
+        fail("REQUEST_NOT_OBJECT")
+    mode = request.get("mode")
+    if mode == "CALIBRATION":
+        payload = calibration(root, request)
+    elif request.get("output_contract") == "STRICT_JSON_STDOUT":
+        payload = production(root, request)
+    else:
+        fail("REQUEST_MODE_INVALID", mode)
+    print(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
