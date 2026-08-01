@@ -31,6 +31,7 @@ ADDITIONS = {
     "scripts/novel_quality_runtime/rebuild_effective_ruleset.py": "runtime",
     "scripts/novel_quality_runtime/run_editorial_readiness_review.py": "runtime",
     "scripts/novel_quality_runtime/validate_editorial_readiness_for_upload.py": "runtime",
+    "server-integration/bin/novel-isolated-codex-review": "runtime_launcher",
     "tests/novel_automation/test_quality_extensions.py": "test",
     "tests/novel_automation/test_quality_backend_paths.py": "test",
     "tests/novel_automation/test_quality_promotion.py": "test",
