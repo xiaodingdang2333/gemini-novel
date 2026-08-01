@@ -4,10 +4,11 @@ import hashlib
 import json
 import tempfile
 import unittest
-from unittest.mock import patch
 from pathlib import Path
+from unittest.mock import patch
 
 from scripts.novel_automation.promotion import PromotionError, apply_successful_promotion
+from scripts.novel_automation.quality_extensions import run_quality_extensions
 
 
 class PromotionTests(unittest.TestCase):
@@ -30,7 +31,15 @@ class PromotionTests(unittest.TestCase):
             "production_branch": "novel/book",
             "workflow_version": "3.0.1",
             "formal_directory": "正文",
+            "draft_directory": "草稿",
+            "receipt_directory": "audits",
         }
+        quality = run_quality_extensions(
+            project_root=project,
+            manifest=manifest,
+            project_state={"formal_until": 5},
+            candidate_paths=[draft],
+        ).payload
         row = {
             "chapter": "CH006",
             "result": "PASS",
@@ -57,6 +66,7 @@ class PromotionTests(unittest.TestCase):
             "validation_results": [row],
             "batch_first_blocked_chapter": None,
             "batch_blocking_reasons": [],
+            "quality_extension_results": quality,
         }
         return project, manifest, state_path, status
 
@@ -75,6 +85,7 @@ class PromotionTests(unittest.TestCase):
             )
             self.assertEqual(evidence["final_decision"], {"result": "PASS", "fail_closed": True})
             self.assertEqual(evidence["draft_utf8_sha256"], evidence["formal_utf8_sha256"])
+            self.assertEqual(evidence["quality_extension_evidence"]["range"], "CH006")
             state = json.loads(state_path.read_text(encoding="utf-8"))
             self.assertEqual(state["formal_until"], 6)
             self.assertIn("正文/CH006_Test.md", changed)
