@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+REPO_ROOT="${NOVEL_SOURCE_REPO:-/home/admin/chatgpt-novel-production-system}"
+exec /usr/bin/python3 "$REPO_ROOT/scripts/novel_quality_runtime/isolated_codex_cli.py"
