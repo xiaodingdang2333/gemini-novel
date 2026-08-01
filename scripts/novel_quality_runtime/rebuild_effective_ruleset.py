@@ -26,6 +26,7 @@ ADDITIONS = {
     "scripts/novel_automation/isolated_review.py": "runtime",
     "scripts/novel_automation/quality_extensions.py": "runtime",
     "scripts/novel_quality_runtime/scan_ai_texture.py": "runtime",
+    "scripts/novel_quality_runtime/isolated_codex_cli.py": "runtime",
     "scripts/novel_quality_runtime/calibrate_isolated_reviewer.py": "runtime",
     "scripts/novel_quality_runtime/rebuild_effective_ruleset.py": "runtime",
     "scripts/novel_quality_runtime/run_editorial_readiness_review.py": "runtime",
@@ -33,7 +34,8 @@ ADDITIONS = {
     "tests/novel_automation/test_quality_extensions.py": "test",
     "tests/novel_automation/test_quality_backend_paths.py": "test",
     "tests/novel_automation/test_quality_promotion.py": "test",
-    "tests/novel_automation/test_editorial_readiness.py": "test"
+    "tests/novel_automation/test_editorial_readiness.py": "test",
+    "tests/novel_automation/test_isolated_codex_cli.py": "test"
 }
 
 
