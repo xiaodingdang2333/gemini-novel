@@ -35,23 +35,60 @@ class GitContractTests(unittest.TestCase):
             command = run.call_args.args[0]
             self.assertEqual(command[:3], ["git", "-c", "core.quotePath=false"])
 
-    def test_business_source_commit_skips_receipt_only_commit(self) -> None:
+    def test_business_source_commit_skips_dispatcher_receipt_only_commit(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
+
             def git(*args: str) -> str:
                 return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
+
             git("init", "-q")
             git("config", "user.email", "fixture@example.test")
             git("config", "user.name", "Fixture")
             (root / "草稿.md").write_text("business", encoding="utf-8")
-            git("add", "草稿.md"); git("commit", "-qm", "business input")
+            git("add", "草稿.md")
+            git("commit", "-qm", "business input")
             source = git("rev-parse", "HEAD")
+
             receipt = root / "novels" / "Fixture" / "audits" / "LAST_FAILURE.json"
-            receipt.parent.mkdir(parents=True); receipt.write_text("{}", encoding="utf-8")
-            git("add", "novels/Fixture/audits/LAST_FAILURE.json"); git("commit", "-qm", "automation receipt")
+            receipt.parent.mkdir(parents=True)
+            receipt.write_text("{}", encoding="utf-8")
+            git("add", "novels/Fixture/audits/LAST_FAILURE.json")
+            git("commit", "-qm", "automation(book-1): validate and promote chapters")
             head = git("rev-parse", "HEAD")
+
             backend = SubprocessGitBackend(source_repo=root, runner_root=root / "runner")
-            self.assertEqual(backend.business_source_commit(snapshot=BranchSnapshot("novel/book", head, root)), source)
+            self.assertEqual(
+                backend.business_source_commit(snapshot=BranchSnapshot("novel/book", head, root)),
+                source,
+            )
+
+    def test_business_source_commit_does_not_skip_user_receipt_edit(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+
+            def git(*args: str) -> str:
+                return subprocess.check_output(["git", *args], cwd=root, text=True).strip()
+
+            git("init", "-q")
+            git("config", "user.email", "fixture@example.test")
+            git("config", "user.name", "Fixture")
+            (root / "草稿.md").write_text("business", encoding="utf-8")
+            git("add", "草稿.md")
+            git("commit", "-qm", "business input")
+
+            receipt = root / "novels" / "Fixture" / "audits" / "LAST_FAILURE.json"
+            receipt.parent.mkdir(parents=True)
+            receipt.write_text("{}", encoding="utf-8")
+            git("add", "novels/Fixture/audits/LAST_FAILURE.json")
+            git("commit", "-qm", "manual receipt edit")
+            head = git("rev-parse", "HEAD")
+
+            backend = SubprocessGitBackend(source_repo=root, runner_root=root / "runner")
+            self.assertEqual(
+                backend.business_source_commit(snapshot=BranchSnapshot("novel/book", head, root)),
+                head,
+            )
 
 
 class LockingTests(unittest.TestCase):
