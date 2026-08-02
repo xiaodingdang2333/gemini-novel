@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/current/EDITORIAL_READINESS_REVIEW.schema.json",
+  "title": "Pre-submission editorial readiness review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "selected_chapters",
+    "formal_sha256",
+    "requirements_sha256",
+    "isolated_review_ref",
+    "isolated_review_sha256",
+    "result",
+    "limitations",
+    "completed_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "selected_chapters": {"type": "array", "minItems": 3, "maxItems": 9, "items": {"type": "string", "pattern": "^CH[0-9]{3}$"}},
+    "formal_sha256": {"type": "object", "minProperties": 3, "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}},
+    "requirements_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "isolated_review_ref": {"type": "string", "minLength": 1},
+    "isolated_review_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "result": {"enum": ["PASS", "BLOCKED"]},
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "completed_at": {"type": "string", "format": "date-time"},
+    "blocking_reasons": {"type": "array", "items": {"type": "string"}}
+  }
+}

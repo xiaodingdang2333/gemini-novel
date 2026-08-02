@@ -13,14 +13,21 @@ assert spec and spec.loader
 spec.loader.exec_module(module)
 
 
+def root_dir() -> Path:
+    return Path(__file__).resolve().parents[2]
+
+
+def canonical_version() -> str:
+    return json.loads((root_dir() / "VERSION.json").read_text(encoding="utf-8"))["canonical_workflow_version"]
+
+
 def load_policy() -> dict:
-    root = Path(__file__).resolve().parents[2]
-    return json.loads((root / module.POLICY_REF).read_text(encoding="utf-8"))
+    return json.loads((root_dir() / module.POLICY_REF).read_text(encoding="utf-8"))
 
 
 def expect_blocked(data: dict, expected: str) -> None:
     try:
-        module.validate_config(data, "3.0.1")
+        module.validate_config(data, canonical_version())
     except module.PolicyError as exc:
         assert expected in str(exc), (expected, exc)
     else:
@@ -38,10 +45,11 @@ def expect_state_blocked(state: dict, expected: str) -> None:
 
 def main() -> None:
     policy = load_policy()
-    module.validate_config(policy, "3.0.1")
+    version = canonical_version()
+    module.validate_config(policy, version)
 
     changed = copy.deepcopy(policy)
-    changed["workflow_version"] = "3.0.0"
+    changed["workflow_version"] = "0.0.0"
     expect_blocked(changed, "POLICY_WORKFLOW_VERSION_MISMATCH")
 
     changed = copy.deepcopy(policy)

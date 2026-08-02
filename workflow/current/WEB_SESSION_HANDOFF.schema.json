@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/current/WEB_SESSION_HANDOFF.schema.json",
+  "title": "Compact handoff for rotating long webpage ChatGPT sessions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "through_chapter", "status", "candidate_batch_sha256", "requirements_sha256", "book_voice_card_ref", "current_volume_ref", "current_story_stage_ref", "next_action", "recent_chapter_refs", "open_debts", "character_state_summary", "created_at"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "through_chapter": {"type": "string", "pattern": "^CH[0-9]{3}$"},
+    "status": {"const": "READY_FOR_NEW_WEB_SESSION"},
+    "candidate_batch_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "requirements_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "book_voice_card_ref": {"type": "string", "minLength": 1},
+    "current_volume_ref": {"type": "string", "minLength": 1},
+    "current_story_stage_ref": {"type": "string", "minLength": 1},
+    "next_action": {"type": "string", "minLength": 1},
+    "recent_chapter_refs": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "string", "minLength": 1}},
+    "open_debts": {"type": "array", "items": {"type": "string"}},
+    "character_state_summary": {"type": "object"},
+    "created_at": {"type": "string", "format": "date-time"}
+  }
+}

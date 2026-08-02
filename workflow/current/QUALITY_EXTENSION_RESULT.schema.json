@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/current/QUALITY_EXTENSION_RESULT.schema.json",
+  "title": "Server quality extension result",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema_version", "quality_extension_version", "status", "range", "chapter_sha256", "ai_texture_scan", "isolated_review", "blocking_reasons", "warnings"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "quality_extension_version": {"type": "string", "minLength": 1},
+    "status": {"enum": ["PASS", "BLOCKED", "DISABLED", "NOT_APPLICABLE"]},
+    "range": {"type": ["string", "null"]},
+    "chapter_sha256": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}},
+    "blocking_reasons": {"type": "array", "items": {"type": "string"}},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  }
+}

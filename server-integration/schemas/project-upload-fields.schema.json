@@ -4,82 +4,45 @@
   "title": "Novel Project Draft Upload Fields",
   "type": "object",
   "additionalProperties": true,
-  "required": [
-    "project_id",
-    "title",
-    "workflow_version",
-    "fanqie_account",
-    "expected_author_name",
-    "fanqie_book_id",
-    "ai_use",
-    "auto_upload_to_drafts",
-    "upload_status"
-  ],
+  "required": ["project_id","title","workflow_version","fanqie_account","expected_author_name","fanqie_book_id","ai_use","auto_upload_to_drafts","upload_status"],
   "properties": {
-    "project_id": { "type": "string", "minLength": 1 },
-    "title": { "type": "string", "minLength": 1 },
-    "workflow_version": { "const": "3.0.1" },
-    "fanqie_account": { "enum": ["account-a", "account-b", "account-c"] },
-    "expected_author_name": { "enum": ["西大水怪", "桃枝醒醒", "泡芙软呼呼"] },
-    "fanqie_book_id": { "type": "string", "minLength": 6 },
-    "ai_use": { "enum": ["yes", "no"] },
-    "auto_upload_to_drafts": { "type": "boolean" },
-    "upload_status": {
-      "enum": [
-        "not_ready",
-        "qa_pending",
-        "ready_for_draft_upload",
-        "upload_claimed",
-        "upload_running",
-        "uploaded_to_drafts",
-        "upload_failed"
-      ]
-    },
-    "upload_range": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["from_chapter", "to_chapter"],
-      "properties": {
-        "from_chapter": { "type": "integer", "minimum": 1 },
-        "to_chapter": { "type": "integer", "minimum": 1 }
-      }
-    },
-    "upload_authorization_ref": { "type": "string", "minLength": 1 },
-    "formal_exact_blob_set_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-    "idempotent_target_key": { "type": "string", "minLength": 1 },
+    "project_id": {"type":"string","minLength":1},
+    "title": {"type":"string","minLength":1},
+    "workflow_version": {"enum":["3.0.1","3.1.0"]},
+    "fanqie_account": {"enum":["account-a","account-b","account-c"]},
+    "expected_author_name": {"enum":["西大水怪","我看不然","桃枝醒醒","泡芙软乎乎","泡芙软呼呼"]},
+    "fanqie_book_id": {"type":"string","minLength":6},
+    "ai_use": {"enum":["yes","no"]},
+    "auto_upload_to_drafts": {"type":"boolean"},
+    "upload_status": {"enum":["not_ready","qa_pending","ready_for_draft_upload","upload_claimed","upload_running","uploaded_to_drafts","upload_failed"]},
+    "upload_range": {"type":"object","additionalProperties":false,"required":["from_chapter","to_chapter"],"properties":{"from_chapter":{"type":"integer","minimum":1},"to_chapter":{"type":"integer","minimum":1}}},
+    "upload_authorization_ref": {"type":"string","minLength":1},
+    "formal_exact_blob_set_sha256": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "idempotent_target_key": {"type":"string","minLength":1},
     "ready_evidence": {
-      "type": "object",
-      "additionalProperties": true,
-      "required": ["qa_passed", "current_blob_validated"],
+      "type":"object","additionalProperties":true,"required":["qa_passed","current_blob_validated"],
       "properties": {
-        "qa_passed": { "const": true },
-        "current_blob_validated": { "const": true },
-        "human_review_required": { "type": "boolean" },
-        "human_review_status": { "enum": ["not_required", "pending", "approved", "rejected"] }
+        "qa_passed":{"const":true},"current_blob_validated":{"const":true},
+        "human_review_required":{"type":"boolean"},
+        "human_review_status":{"enum":["not_required","pending","approved","rejected"]},
+        "editorial_readiness_ref":{"type":"string","minLength":1},
+        "editorial_readiness_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+        "editorial_readiness_pass":{"const":true}
       }
     }
   },
   "allOf": [
     {
-      "if": {
-        "properties": { "auto_upload_to_drafts": { "const": true } },
-        "required": ["auto_upload_to_drafts"]
-      },
-      "then": {
-        "required": [
-          "upload_range",
-          "upload_authorization_ref",
-          "formal_exact_blob_set_sha256",
-          "idempotent_target_key"
-        ]
-      }
+      "if":{"properties":{"auto_upload_to_drafts":{"const":true}},"required":["auto_upload_to_drafts"]},
+      "then":{"required":["upload_range","upload_authorization_ref","formal_exact_blob_set_sha256","idempotent_target_key"]}
     },
     {
-      "if": {
-        "properties": { "upload_status": { "const": "ready_for_draft_upload" } },
-        "required": ["upload_status"]
-      },
-      "then": { "required": ["ready_evidence"] }
+      "if":{"properties":{"upload_status":{"const":"ready_for_draft_upload"}},"required":["upload_status"]},
+      "then":{"required":["ready_evidence"]}
+    },
+    {
+      "if":{"properties":{"workflow_version":{"const":"3.1.0"},"upload_status":{"const":"ready_for_draft_upload"}},"required":["workflow_version","upload_status"]},
+      "then":{"required":["ready_evidence"],"properties":{"ready_evidence":{"required":["qa_passed","current_blob_validated","editorial_readiness_ref","editorial_readiness_sha256","editorial_readiness_pass"]}}}
     }
   ]
 }

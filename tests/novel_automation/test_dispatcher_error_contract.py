@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -31,9 +32,12 @@ class DispatcherErrorContractTests(unittest.TestCase):
         self.assertEqual(expected_production_branch(title), "novel/" + title)
 
     def test_stale_project_branch_is_structured_blocked_not_unknown_failure(self) -> None:
-        results = run_dispatch_cycle(
-            backend=StaleBranchBackend(), runner_root=Path("/tmp/dispatcher-test"), mode="FULL"
-        )
+        # Never reuse a fixed /tmp path: a prior run by another Unix user can leave
+        # ownership behind and turn a pure error-contract test into a permissions test.
+        with tempfile.TemporaryDirectory(prefix="dispatcher-error-contract-") as tmp:
+            results = run_dispatch_cycle(
+                backend=StaleBranchBackend(), runner_root=Path(tmp), mode="FULL"
+            )
         self.assertEqual(len(results), 1)
         result = results[0]
         self.assertEqual(result.project_id, "example-001")

@@ -4,19 +4,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from .discovery import discover_projects
+from .discovery import continuous_draft_range, discover_chapter_files, discover_projects
 from .git_backend import GitBackend, GitBackendError, assert_safe_branch_name
 from .locking import LockBusyError, exclusive_lock, safe_project_lock_name
 from .project_identity import (
-    ProjectIdentityError,
-    identity_from_manifest,
-    load_json,
-    registry_identities,
-    status_for_identity_error,
-    validate_three_way_binding,
-    validate_unique_bindings,
+    ProjectIdentityError, identity_from_manifest, load_json, registry_identities,
+    status_for_identity_error, validate_three_way_binding, validate_unique_bindings,
 )
 from .promotion import apply_successful_promotion
+from .quality_extensions import attach_quality_extension_to_status, run_quality_extensions
 from .receipts import same_fingerprint, write_receipts
 from .status import build_status
 from .validate_and_promote_project import validate_project
@@ -44,39 +40,47 @@ class DispatchResult:
 ALLOWED_DISPATCH_MODES = {"DRY_RUN", "BLOCKED_ONLY", "FULL"}
 
 
+def _with_quality_block(status: dict[str, Any], quality: Any) -> dict[str, Any]:
+    if status.get("status") == "IDLE":
+        return attach_quality_extension_to_status(status, quality.payload)
+    first = quality.payload.get("range")
+    first_chapter = first.split("_", 1)[0] if isinstance(first, str) and first.startswith("CH") else status.get("first_blocked_chapter")
+    blocked = build_status(
+        project_id=status["project_id"], project_path=status["project_path"], branch=status["branch"],
+        workflow_version=status["workflow_version"], validation_profile=status.get("validation_profile"),
+        formal_until_before=int(status["formal_until_before"]), formal_until_after=int(status["formal_until_before"]),
+        status="BLOCKED", input_commit=status.get("input_commit"), discovered_range=status.get("discovered_range"),
+        processed_range=None, first_blocked_chapter=first_chapter, blocking_reasons=quality.blocking_reasons,
+        chapter_results=(), validation_results=status.get("validation_results", ()),
+        batch_first_blocked_chapter=first_chapter, batch_blocking_reasons=quality.blocking_reasons,
+        needs_owner_action=False, retryable=True, project_state_sha256=status.get("project_state_sha256"),
+    )
+    return attach_quality_extension_to_status(blocked, quality.payload)
+
+
 def _blocked_only_status(status: dict[str, Any]) -> dict[str, Any]:
     if status.get("status") != "PASS":
         return status
-    reasons = list(status.get("blocking_reasons", []))
-    reasons.append("PROMOTION_DISABLED_BY_MODE")
-    return build_status(
-        project_id=status["project_id"],
-        project_path=status["project_path"],
-        branch=status["branch"],
-        workflow_version=status["workflow_version"],
-        validation_profile=status.get("validation_profile"),
-        formal_until_before=int(status["formal_until_before"]),
-        formal_until_after=int(status["formal_until_before"]),
-        status="BLOCKED",
-        input_commit=status.get("input_commit"),
-        discovered_range=status.get("discovered_range"),
-        processed_range=status.get("processed_range"),
-        first_blocked_chapter=status.get("first_blocked_chapter"),
-        blocking_reasons=reasons,
-        chapter_results=status.get("chapter_results", []),
-        validation_results=status.get("validation_results"),
-        batch_first_blocked_chapter=status.get("batch_first_blocked_chapter"),
-        batch_blocking_reasons=status.get("batch_blocking_reasons", []),
-        needs_owner_action=False,
-        retryable=False,
+    reasons = [*status.get("blocking_reasons", []), "PROMOTION_DISABLED_BY_MODE"]
+    blocked = build_status(
+        project_id=status["project_id"], project_path=status["project_path"], branch=status["branch"],
+        workflow_version=status["workflow_version"], validation_profile=status.get("validation_profile"),
+        formal_until_before=int(status["formal_until_before"]), formal_until_after=int(status["formal_until_before"]),
+        status="BLOCKED", input_commit=status.get("input_commit"), discovered_range=status.get("discovered_range"),
+        processed_range=status.get("processed_range"), first_blocked_chapter=status.get("first_blocked_chapter"),
+        blocking_reasons=reasons, chapter_results=status.get("chapter_results", []),
+        validation_results=status.get("validation_results"), batch_first_blocked_chapter=status.get("batch_first_blocked_chapter"),
+        batch_blocking_reasons=status.get("batch_blocking_reasons", []), needs_owner_action=False, retryable=False,
         project_state_sha256=status.get("project_state_sha256"),
     )
+    quality = status.get("quality_extension_results")
+    return attach_quality_extension_to_status(blocked, quality) if isinstance(quality, dict) else blocked
 
 
 def _load_registry(repo_root: Path) -> dict[str, Any]:
-    path = repo_root / "automation" / "PROJECT_REGISTRY.json"
+    path = repo_root / "automation/PROJECT_REGISTRY.json"
     if not path.is_file():
-        path = repo_root / "workflow" / "PROJECT_REGISTRY.json"
+        path = repo_root / "workflow/PROJECT_REGISTRY.json"
     return load_json(path)
 
 
@@ -89,55 +93,45 @@ def _registry_identity_for(registry: dict[str, Any], project_id: str):
     return matches[0]
 
 
-def dispatch_checked_out_repository(
-    *,
-    repo_root: Path,
-    branch: str,
-    input_commit: str,
-    reviewer: Any = None,
-    allow_promotion: bool = True,
-) -> list[dict[str, Any]]:
+def dispatch_checked_out_repository(*, repo_root: Path, branch: str, input_commit: str, reviewer: Any = None, allow_promotion: bool = True) -> list[dict[str, Any]]:
     assert_safe_branch_name(branch)
     registry = _load_registry(repo_root)
     results: list[dict[str, Any]] = []
     for project in discover_projects(repo_root):
         if project.identity.production_branch != branch:
             continue
-        state_path = project.root / "工程元数据" / "PROJECT_STATE.json"
+        state_path = project.root / "工程元数据/PROJECT_STATE.json"
         state = load_json(state_path)
         try:
             registry_identity = _registry_identity_for(registry, project.identity.project_id)
             validate_three_way_binding(
-                registry_identity=registry_identity,
-                manifest_identity=identity_from_manifest(project.manifest),
-                project_state=state,
-                current_branch=branch,
+                registry_identity=registry_identity, manifest_identity=identity_from_manifest(project.manifest),
+                project_state=state, current_branch=branch,
             )
+            formal_until = int(state.get("formal_until", 0))
+            discovered = discover_chapter_files(project.root / project.manifest["draft_directory"])
+            candidate_rows = continuous_draft_range(formal_until=formal_until, draft_chapters=discovered)
             status = validate_project(
-                project_root=project.root,
-                manifest=project.manifest,
-                project_state=state,
-                branch=branch,
-                input_commit=input_commit,
-                reviewer=reviewer,
+                project_root=project.root, manifest=project.manifest, project_state=state,
+                branch=branch, input_commit=input_commit, reviewer=reviewer,
             )
+            quality = run_quality_extensions(
+                project_root=project.root, manifest=project.manifest, project_state=state,
+                candidate_paths=[row.path for row in candidate_rows],
+                execute_isolated_review=status.get("status") == "PASS",
+            )
+            status = _with_quality_block(status, quality) if quality.status != "PASS" else attach_quality_extension_to_status(status, quality.payload)
             if not allow_promotion:
                 status = _blocked_only_status(status)
         except ProjectIdentityError as exc:
             mapped = status_for_identity_error(exc)
             status = build_status(
-                project_id=project.identity.project_id,
-                project_path=project.identity.project_path,
-                branch=branch,
-                input_commit=input_commit,
-                workflow_version=project.manifest["workflow_version"],
+                project_id=project.identity.project_id, project_path=project.identity.project_path, branch=branch,
+                input_commit=input_commit, workflow_version=project.manifest["workflow_version"],
                 validation_profile=project.manifest.get("validation_profile"),
-                formal_until_before=int(state.get("formal_until", 0)),
-                formal_until_after=int(state.get("formal_until", 0)),
-                status=mapped["status"],
-                blocking_reasons=mapped["blocking_reasons"],
-                needs_owner_action=mapped["needs_owner_action"],
-                retryable=False,
+                formal_until_before=int(state.get("formal_until", 0)), formal_until_after=int(state.get("formal_until", 0)),
+                status=mapped["status"], blocking_reasons=mapped["blocking_reasons"],
+                needs_owner_action=mapped["needs_owner_action"], retryable=False,
             )
         receipt_dir = project.root / project.manifest["receipt_directory"]
         status_path = receipt_dir / "AUTOMATION_STATUS.json"
@@ -145,20 +139,10 @@ def dispatch_checked_out_repository(
             results.append({"project_id": project.identity.project_id, "status": "UNCHANGED", "payload": status})
             continue
         if status["status"] == "IDLE":
-            results.append({
-                "project_id": project.identity.project_id,
-                "status": "IDLE",
-                "payload": status,
-                "detail": "NO_MATERIAL_CHANGE",
-            })
+            results.append({"project_id": project.identity.project_id, "status": "IDLE", "payload": status, "detail": "NO_MATERIAL_CHANGE"})
             continue
         if status["status"] == "PASS":
-            apply_successful_promotion(
-                project_root=project.root,
-                manifest=project.manifest,
-                project_state_path=state_path,
-                status_payload=status,
-            )
+            apply_successful_promotion(project_root=project.root, manifest=project.manifest, project_state_path=state_path, status_payload=status)
         failure = status if status["status"] in {"BLOCKED", "NEEDS_OWNER", "INTERNAL_ERROR"} else None
         run = status if status["status"] == "PASS" else None
         write_receipts(receipt_dir=receipt_dir, status_payload=status, run_payload=run, failure_payload=failure)
@@ -168,13 +152,7 @@ def dispatch_checked_out_repository(
     return results
 
 
-def run_dispatch_cycle(
-    *,
-    backend: GitBackend,
-    runner_root: Path,
-    reviewer: Any = None,
-    mode: str = "DRY_RUN",
-) -> list[DispatchResult]:
+def run_dispatch_cycle(*, backend: GitBackend, runner_root: Path, reviewer: Any = None, mode: str = "DRY_RUN") -> list[DispatchResult]:
     if mode not in ALLOWED_DISPATCH_MODES:
         raise ValueError(f"INVALID_DISPATCH_MODE:{mode}")
     if mode == "DRY_RUN":
@@ -191,8 +169,7 @@ def run_dispatch_cycle(
                 expected_main_commit = backend.assert_branch_contains_latest_main(snapshot=snapshot)
                 projects = [p for p in discover_projects(snapshot.worktree) if p.identity.production_branch == branch]
                 if not projects:
-                    output.append(DispatchResult("UNKNOWN", branch, "IDLE", None, "NO_BOUND_PROJECT"))
-                    continue
+                    output.append(DispatchResult("UNKNOWN", branch, "IDLE", None, "NO_BOUND_PROJECT")); continue
                 if len(projects) != 1:
                     raise ProjectIdentityError(f"MULTIPLE_PROJECTS_BOUND_TO_BRANCH:{branch}")
                 project = projects[0]
@@ -200,58 +177,42 @@ def run_dispatch_cycle(
                 try:
                     with exclusive_lock(lock_path):
                         rows = dispatch_checked_out_repository(
-                            repo_root=snapshot.worktree,
-                            branch=branch,
-                            input_commit=backend.business_source_commit(snapshot=snapshot),
-                            reviewer=reviewer,
+                            repo_root=snapshot.worktree, branch=branch,
+                            input_commit=backend.business_source_commit(snapshot=snapshot), reviewer=reviewer,
                             allow_promotion=mode == "FULL",
                         )
                         material = [row for row in rows if row["status"] not in {"UNCHANGED", "IDLE"}]
-                        output_commit = None
-                        main_commit = None
+                        output_commit = main_commit = None
                         if material:
                             expected = backend.current_remote_commit(branch)
                             output_commit = backend.commit_and_push(
-                                snapshot=snapshot,
-                                message=f"automation({project.identity.project_id}): validate and promote chapters",
+                                snapshot=snapshot, message=f"automation({project.identity.project_id}): validate and promote chapters",
                                 expected_remote_commit=expected,
                             )
                         status = rows[0]["status"] if rows else "IDLE"
                         payload = rows[0].get("payload", {}) if rows else {}
                         if status == "PASS" and output_commit:
-                            main_commit = backend.fast_forward_main_from_snapshot(
-                                snapshot=snapshot,
-                                expected_main_commit=expected_main_commit,
-                            )
+                            main_commit = backend.fast_forward_main_from_snapshot(snapshot=snapshot, expected_main_commit=expected_main_commit)
                         output.append(DispatchResult(
-                            project.identity.project_id,
-                            branch,
-                            status,
-                            output_commit,
-                            source_commit=payload.get("source_commit"),
-                            fingerprint=payload.get("fingerprint"),
+                            project.identity.project_id, branch, status, output_commit,
+                            source_commit=payload.get("source_commit"), fingerprint=payload.get("fingerprint"),
                             first_blocked_chapter=payload.get("first_blocked_chapter"),
-                            blocking_reasons=tuple(payload.get("blocking_reasons", [])),
-                            main_commit=main_commit,
+                            blocking_reasons=tuple(payload.get("blocking_reasons", [])), main_commit=main_commit,
                         ))
                 except LockBusyError as exc:
                     output.append(DispatchResult(project.identity.project_id, branch, "WAITING", None, str(exc)))
             except GitBackendError as exc:
                 message = str(exc)
-                # A stale/diverged production branch is a business gate. It must
-                # be visible and retryable, but it is not a dispatcher crash.
                 status = "BLOCKED" if message.startswith("PRODUCTION_BRANCH_NOT_SYNCED_WITH_MAIN:") else "INTERNAL_ERROR"
                 output.append(DispatchResult(
                     project_id or "UNKNOWN", branch, status, None, message,
-                    error_type=type(exc).__name__, error_message=message,
-                    stage="git", retryable=status == "BLOCKED",
+                    error_type=type(exc).__name__, error_message=message, stage="git", retryable=status == "BLOCKED",
                     git_command_summary=message.split(":", 1)[0],
                 ))
             except Exception as exc:
                 message = str(exc)
                 output.append(DispatchResult(
                     project_id or "UNKNOWN", branch, "INTERNAL_ERROR", None, message,
-                    error_type=type(exc).__name__, error_message=message,
-                    stage="project_dispatch", retryable=False,
+                    error_type=type(exc).__name__, error_message=message, stage="project_dispatch", retryable=False,
                 ))
     return output

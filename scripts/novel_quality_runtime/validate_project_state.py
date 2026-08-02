@@ -5,179 +5,132 @@ import re
 import sys
 from pathlib import Path
 
-from workflow_common import active_project_record, load_version, read_json
+from workflow_common import (
+    active_project_record, compatible_project_workflow_versions, load_version,
+    project_is_created_under_current, project_ruleset_is_compatible,
+    project_workflow_version, read_json,
+)
 
 PHASE_RANK = {
-    "P1_PROJECT_BRIEF": 1,
-    "PROJECT_BRIEF": 1,
-    "P2_RESEARCH": 2,
-    "RESEARCH": 2,
-    "P3_BOOK_DIRECTION": 3,
-    "BOOK_DIRECTION": 3,
-    "P4_MASTER_PLAN": 4,
-    "MASTER_PLAN": 4,
-    "P5_STORY_STAGE": 5,
-    "STORY_STAGE": 5,
-    "P6_PUBLICATION_PACKAGE": 6,
-    "PUBLICATION_PACKAGE": 6,
-    "P7_CHAPTER_PRODUCTION": 7,
-    "CURRENT_VOLUME_READY": 7,
-    "CHAPTER_PRODUCTION": 7,
-    "READY_TO_WRITE": 7,
-    "PUBLICATION_READY": 7,
-    "P8_ROLLING_DETAIL": 8,
-    "P9_UPLOAD_AND_FINISH": 9,
+    "P1_PROJECT_BRIEF": 1, "PROJECT_BRIEF": 1,
+    "P2_RESEARCH": 2, "RESEARCH": 2,
+    "P3_BOOK_DIRECTION": 3, "BOOK_DIRECTION": 3,
+    "P4_MASTER_PLAN": 4, "MASTER_PLAN": 4,
+    "P5_STORY_STAGE": 5, "STORY_STAGE": 5,
+    "P6_PUBLICATION_PACKAGE": 6, "PUBLICATION_PACKAGE": 6,
+    "P6_CHAPTER_PRODUCTION": 7, "P7_CHAPTER_PRODUCTION": 7,
+    "CURRENT_VOLUME_READY": 7, "CHAPTER_PRODUCTION": 7,
+    "READY_TO_WRITE": 7, "PUBLICATION_READY": 7,
+    "P8_ROLLING_DETAIL": 8, "P9_UPLOAD_AND_FINISH": 9,
 }
 
 
 def fail(code: str, detail: object = None) -> None:
     payload = {"result": "BLOCKED", "code": code}
-    if detail is not None:
-        payload["detail"] = detail
-    print(json.dumps(payload, ensure_ascii=False, indent=2))
-    raise SystemExit(1)
+    if detail is not None: payload["detail"] = detail
+    print(json.dumps(payload, ensure_ascii=False, indent=2)); raise SystemExit(1)
 
 
 def main() -> None:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
-    version = load_version(root)
-    workflow_version = version["canonical_workflow_version"]
-    current, _, active = active_project_record(root)
-    system = current["system"]
-
+    version = load_version(root); workflow_version = version["canonical_workflow_version"]
+    compatible_versions = compatible_project_workflow_versions(version)
+    current, _, active = active_project_record(root); system = current["system"]
     state_ref = active.get("project_state_ref")
     if not state_ref or state_ref != system.get("project_state_ref"):
         fail("ACTIVE_PROJECT_STATE_REF_MISMATCH", {"registry": state_ref, "current": system.get("project_state_ref")})
     state = read_json(root / state_ref)
-    if state.get("project_id") != active.get("project_id"):
-        fail("PROJECT_STATE_ID_MISMATCH")
-    if state.get("state_model") != "SINGLE_DYNAMIC_SOURCE":
-        fail("PROJECT_STATE_MODEL_NOT_CURRENT", state.get("state_model"))
-    state_version = state.get("workflow_version") or state.get("workflow_migration_version")
-    if state_version != workflow_version:
-        fail("PROJECT_STATE_WORKFLOW_VERSION_MISMATCH", state_version)
+    if state.get("project_id") != active.get("project_id"): fail("PROJECT_STATE_ID_MISMATCH")
+    if state.get("state_model") != "SINGLE_DYNAMIC_SOURCE": fail("PROJECT_STATE_MODEL_NOT_CURRENT", state.get("state_model"))
 
-    phase = str(state.get("phase") or "")
-    rank = PHASE_RANK.get(phase)
-    if rank is None:
-        fail("UNKNOWN_PROJECT_PHASE", phase)
+    project = root / active["project_path"]; static = read_json(project / "00_PROJECT.json")
+    state_version = project_workflow_version(static=static, state=state)
+    if state_version not in compatible_versions:
+        fail("PROJECT_STATE_WORKFLOW_VERSION_INCOMPATIBLE", {"project": state_version, "compatible": sorted(compatible_versions)})
+    if static.get("project_id") != state.get("project_id"): fail("STATIC_PROJECT_ID_MISMATCH")
+    if static.get("workflow_version") not in compatible_versions: fail("STATIC_PROJECT_WORKFLOW_VERSION_INCOMPATIBLE", static.get("workflow_version"))
 
-    project = root / active["project_path"]
-    static = read_json(project / "00_PROJECT.json")
-    if static.get("project_id") != state.get("project_id"):
-        fail("STATIC_PROJECT_ID_MISMATCH")
-    if static.get("workflow_version") != workflow_version:
-        fail("STATIC_PROJECT_WORKFLOW_VERSION_MISMATCH", static.get("workflow_version"))
-    ruleset = read_json(root / version["effective_ruleset_manifest"])
-    if static.get("effective_ruleset_id") != ruleset.get("ruleset_id") or state.get("ruleset_id") != ruleset.get("ruleset_id"):
-        fail("PROJECT_RULESET_ID_MISMATCH", {"static": static.get("effective_ruleset_id"), "state": state.get("ruleset_id"), "current": ruleset.get("ruleset_id")})
+    current_ruleset = read_json(root / version["effective_ruleset_manifest"])["ruleset_id"]
+    created_current = project_is_created_under_current(version=version, static=static)
+    static_ruleset = static.get("effective_ruleset_id"); state_ruleset = state.get("ruleset_id")
+    if created_current:
+        if static_ruleset not in {None, current_ruleset} or state_ruleset != current_ruleset:
+            fail("NEW_PROJECT_RULESET_ID_MISMATCH", {"static": static_ruleset, "state": state_ruleset, "current": current_ruleset})
+    elif not project_ruleset_is_compatible(version=version, ruleset_id=state_ruleset):
+        fail("PROJECT_RULESET_ID_INCOMPATIBLE", state_ruleset)
 
-    formal_until = int(state.get("formal_until", 0) or 0)
-    next_chapter = str(state.get("next_chapter") or "")
+    phase = str(state.get("phase") or ""); rank = PHASE_RANK.get(phase)
+    if rank is None: fail("UNKNOWN_PROJECT_PHASE", phase)
+    formal_until = int(state.get("formal_until", 0) or 0); next_chapter = str(state.get("next_chapter") or "")
     expected_next = f"CH{formal_until + 1:03d}"
-    if rank >= 7 and next_chapter != expected_next:
-        fail("NEXT_CHAPTER_NOT_CONTIGUOUS", {"expected": expected_next, "actual": next_chapter})
-    if rank < 7 and next_chapter not in {"", expected_next}:
-        fail("PREPRODUCTION_NEXT_CHAPTER_INVALID", {"allowed": ["", expected_next], "actual": next_chapter})
+    if rank >= 7 and next_chapter != expected_next: fail("NEXT_CHAPTER_NOT_CONTIGUOUS", {"expected": expected_next, "actual": next_chapter})
+    if rank < 7 and next_chapter not in {"", expected_next}: fail("PREPRODUCTION_NEXT_CHAPTER_INVALID", {"allowed": ["", expected_next], "actual": next_chapter})
 
-    prose = {}
-    formal_dir = project / "正文"
+    prose: dict[int, Path] = {}; formal_dir = project / "正文"
     for path in formal_dir.glob("CH*.md") if formal_dir.is_dir() else []:
         match = re.match(r"CH(\d{3})_", path.name)
-        if not match:
-            fail("ILLEGAL_FORMAL_FILENAME", path.as_posix())
+        if not match: fail("ILLEGAL_FORMAL_FILENAME", path.as_posix())
         number = int(match.group(1))
-        if number in prose:
-            fail("DUPLICATE_FORMAL_CHAPTER", number)
+        if number in prose: fail("DUPLICATE_FORMAL_CHAPTER", number)
         prose[number] = path
     expected = set(range(1, formal_until + 1))
-    if set(prose) != expected:
-        fail("FORMAL_RANGE_MISMATCH", {"expected_first": 1 if expected else None, "expected_last": formal_until, "actual_count": len(prose)})
+    if set(prose) != expected: fail("FORMAL_RANGE_MISMATCH", {"expected_first": 1 if expected else None, "expected_last": formal_until, "actual_count": len(prose)})
 
     status_path = project / "状态卡/PROJECT_STATUS_CARD.json"
-    if not status_path.is_file():
-        fail("PLAIN_STATUS_CARD_MISSING")
+    if not status_path.is_file(): fail("PLAIN_STATUS_CARD_MISSING")
     status = read_json(status_path)
-    if status.get("project_id") != state.get("project_id") or status.get("workflow_version") != workflow_version:
-        fail("PLAIN_STATUS_CARD_ID_OR_VERSION_MISMATCH")
-    if status.get("user_action_required") is False and status.get("user_action") not in {"", None}:
-        fail("PLAIN_STATUS_CARD_FALSE_USER_ACTION_HAS_TEXT")
-    if status.get("user_action_required") is True and not str(status.get("user_action") or "").strip():
-        fail("PLAIN_STATUS_CARD_REQUIRED_USER_ACTION_MISSING")
+    if status.get("project_id") != state.get("project_id") or status.get("workflow_version") not in compatible_versions: fail("PLAIN_STATUS_CARD_ID_OR_VERSION_MISMATCH")
+    if status.get("user_action_required") is False and status.get("user_action") not in {"", None}: fail("PLAIN_STATUS_CARD_FALSE_USER_ACTION_HAS_TEXT")
+    if status.get("user_action_required") is True and not str(status.get("user_action") or "").strip(): fail("PLAIN_STATUS_CARD_REQUIRED_USER_ACTION_MISSING")
 
-    current_volume_id = None
-    current_story_stage_id = None
+    current_volume_id = current_story_stage_id = None
     if rank >= 5:
         current_volume_ref = state.get("current_volume_ref")
-        if not current_volume_ref or not (project / current_volume_ref).is_file():
-            fail("CURRENT_VOLUME_POINTER_MISSING", current_volume_ref)
-        volume_pointer = read_json(project / current_volume_ref)
-        current_volume = volume_pointer.get("current_volume") or {}
+        if not current_volume_ref or not (project / current_volume_ref).is_file(): fail("CURRENT_VOLUME_POINTER_MISSING", current_volume_ref)
+        volume_pointer = read_json(project / current_volume_ref); current_volume = volume_pointer.get("current_volume") or {}
         current_volume_id = current_volume.get("volume_id")
-        if current_volume_id != state.get("current_volume_id"):
-            fail("CURRENT_VOLUME_ID_MISMATCH", {"state": state.get("current_volume_id"), "pointer": current_volume_id})
+        if current_volume_id != state.get("current_volume_id"): fail("CURRENT_VOLUME_ID_MISMATCH", {"state": state.get("current_volume_id"), "pointer": current_volume_id})
         plan_ref = current_volume.get("plan_ref")
-        if not plan_ref or not (project / plan_ref).is_file():
-            fail("CURRENT_VOLUME_PLAN_MISSING", plan_ref)
+        if not plan_ref or not (project / plan_ref).is_file(): fail("CURRENT_VOLUME_PLAN_MISSING", plan_ref)
         if rank >= 7 and not int(current_volume.get("chapter_from", 0)) <= formal_until + 1 <= int(current_volume.get("chapter_to", 0)):
             fail("NEXT_CHAPTER_OUTSIDE_CURRENT_VOLUME", {"next": formal_until + 1, "volume": current_volume})
 
     if rank >= 6:
         stage_ref = state.get("current_story_stage_ref")
-        if not stage_ref or not (project / stage_ref).is_file():
-            fail("CURRENT_STORY_STAGE_MISSING", stage_ref)
-        stage = read_json(project / stage_ref)
-        current_story_stage_id = stage.get("stage_id")
-        if current_story_stage_id != state.get("current_story_stage_id") or stage.get("volume_id") != state.get("current_volume_id"):
-            fail("CURRENT_STORY_STAGE_ID_OR_VOLUME_MISMATCH")
+        if not stage_ref or not (project / stage_ref).is_file(): fail("CURRENT_STORY_STAGE_MISSING", stage_ref)
+        stage = read_json(project / stage_ref); current_story_stage_id = stage.get("stage_id")
+        if current_story_stage_id != state.get("current_story_stage_id") or stage.get("volume_id") != state.get("current_volume_id"): fail("CURRENT_STORY_STAGE_ID_OR_VOLUME_MISMATCH")
         chapter_range = stage.get("chapter_range") or {}
         if rank >= 7 and not int(chapter_range.get("from", 0)) <= formal_until + 1 <= int(chapter_range.get("to", 0)):
             fail("NEXT_CHAPTER_OUTSIDE_CURRENT_STORY_STAGE", {"next": formal_until + 1, "range": chapter_range})
         seven_keys = [f"step_{i}_{name}" for i, name in [(1,"goal"),(2,"obstacles"),(3,"effort"),(4,"payoff"),(5,"surprise"),(6,"reversal"),(7,"ending")]]
-        if any(key not in stage for key in seven_keys) or stage.get("status") != "STORY_STAGE_LOCKED":
-            fail("STORY_STAGE_SEVEN_STEP_INCOMPLETE", seven_keys)
+        if any(key not in stage for key in seven_keys) or stage.get("status") != "STORY_STAGE_LOCKED": fail("STORY_STAGE_SEVEN_STEP_INCOMPLETE", seven_keys)
 
-    boundary = state.get("migration_boundary")
-    origin_ref = state.get("current_origin_receipt_ref")
-    origin = None
+    boundary = state.get("migration_boundary"); origin_ref = state.get("current_origin_receipt_ref"); origin = None
     if boundary:
-        last_match = re.fullmatch(r"CH(\d{3})", str(boundary.get("last_historical_chapter") or ""))
-        first_match = re.fullmatch(r"CH(\d{3})", str(boundary.get("first_current_workflow_chapter") or ""))
-        if not last_match or not first_match:
-            fail("WORKFLOW_MIGRATION_BOUNDARY_FORMAT_INVALID", boundary)
-        last_historical = int(last_match.group(1))
-        first_current = int(first_match.group(1))
-        if first_current != last_historical + 1 or last_historical > formal_until:
-            fail("WORKFLOW_MIGRATION_BOUNDARY_MISMATCH", boundary)
+        last_match = re.fullmatch(r"CH(\d{3})", str(boundary.get("last_historical_chapter") or "")); first_match = re.fullmatch(r"CH(\d{3})", str(boundary.get("first_current_workflow_chapter") or ""))
+        if not last_match or not first_match: fail("WORKFLOW_MIGRATION_BOUNDARY_FORMAT_INVALID", boundary)
+        last_historical = int(last_match.group(1)); first_current = int(first_match.group(1))
+        if first_current != last_historical + 1 or last_historical > formal_until: fail("WORKFLOW_MIGRATION_BOUNDARY_MISMATCH", boundary)
         migration_ref = state.get("workflow_migration_ref")
-        if not migration_ref or not (project / migration_ref).is_file():
-            fail("WORKFLOW_MIGRATION_RECEIPT_MISSING", migration_ref)
-        if origin_ref:
-            fail("PROJECT_CANNOT_HAVE_BOTH_MIGRATION_AND_CURRENT_ORIGIN")
+        if not migration_ref or not (project / migration_ref).is_file(): fail("WORKFLOW_MIGRATION_RECEIPT_MISSING", migration_ref)
+        receipt = read_json(project / migration_ref)
+        if receipt.get("project_id") != state.get("project_id") or receipt.get("to_workflow") != state_version: fail("WORKFLOW_MIGRATION_RECEIPT_VERSION_MISMATCH")
+        if origin_ref: fail("PROJECT_CANNOT_HAVE_BOTH_MIGRATION_AND_CURRENT_ORIGIN")
     elif origin_ref:
         origin_path = project / str(origin_ref)
-        if not origin_path.is_file():
-            fail("CURRENT_ORIGIN_RECEIPT_MISSING", origin_ref)
+        if not origin_path.is_file(): fail("CURRENT_ORIGIN_RECEIPT_MISSING", origin_ref)
         origin = read_json(origin_path)
-        if origin.get("receipt_type") != "CURRENT_WORKFLOW_PROJECT_ORIGIN" or origin.get("project_id") != state.get("project_id") or origin.get("workflow_version") != workflow_version or origin.get("first_current_workflow_chapter") != "CH001" or origin.get("created_from_current_workflow") is not True:
-            fail("CURRENT_ORIGIN_RECEIPT_INVALID")
+        if origin.get("receipt_type") != "CURRENT_WORKFLOW_PROJECT_ORIGIN" or origin.get("project_id") != state.get("project_id") or origin.get("workflow_version") != state_version or origin.get("first_current_workflow_chapter") != "CH001" or origin.get("created_from_current_workflow") is not True: fail("CURRENT_ORIGIN_RECEIPT_INVALID")
     elif formal_until > 0 or rank >= 7:
         fail("PROJECT_WITHOUT_MIGRATION_OR_CURRENT_ORIGIN_RECEIPT")
 
     print(json.dumps({
-        "result": "PASS",
-        "workflow_version": workflow_version,
-        "project_id": state.get("project_id"),
-        "phase": phase,
-        "phase_rank": rank,
-        "formal_until": formal_until,
-        "next_chapter": next_chapter or None,
-        "current_volume_id": current_volume_id,
-        "current_story_stage_id": current_story_stage_id,
-        "migration_boundary": boundary,
-        "current_origin": origin.get("receipt_type") if origin else None,
+        "result": "PASS", "workflow_version": workflow_version, "project_workflow_version": state_version,
+        "project_id": state.get("project_id"), "phase": phase, "phase_rank": rank, "formal_until": formal_until,
+        "next_chapter": next_chapter or None, "current_volume_id": current_volume_id,
+        "current_story_stage_id": current_story_stage_id, "migration_boundary": boundary,
+        "current_origin": origin.get("receipt_type") if origin else None, "new_project_3_1_artifacts_required": created_current,
     }, ensure_ascii=False, indent=2))
 
-
-if __name__ == "__main__":
-    main()
+if __name__ == "__main__": main()

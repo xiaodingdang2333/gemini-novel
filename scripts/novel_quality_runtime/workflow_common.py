@@ -34,6 +34,40 @@ def load_version(root: Path) -> dict[str, Any]:
     return read_json(root / "VERSION.json")
 
 
+def compatible_project_workflow_versions(version: dict[str, Any]) -> set[str]:
+    values = version.get("compatible_project_workflow_versions")
+    if isinstance(values, list) and values and all(isinstance(item, str) and item for item in values):
+        return set(values)
+    canonical = str(version.get("canonical_workflow_version") or "")
+    return {canonical} if canonical else set()
+
+
+def project_workflow_version(*, static: dict[str, Any] | None = None, state: dict[str, Any] | None = None) -> str | None:
+    static = static or {}
+    state = state or {}
+    value = state.get("workflow_version") or state.get("workflow_migration_version") or static.get("workflow_version")
+    return str(value) if value else None
+
+
+def project_is_created_under_current(*, version: dict[str, Any], static: dict[str, Any]) -> bool:
+    return static.get("workflow_version") == version.get("canonical_workflow_version")
+
+
+def project_version_is_compatible(*, version: dict[str, Any], static: dict[str, Any] | None = None, state: dict[str, Any] | None = None) -> bool:
+    return project_workflow_version(static=static, state=state) in compatible_project_workflow_versions(version)
+
+
+def project_ruleset_is_compatible(*, version: dict[str, Any], ruleset_id: str | None) -> bool:
+    current = str(version.get("effective_ruleset_id") or "")
+    allowed = set(str(item) for item in (version.get("compatible_project_ruleset_ids") or []) if item)
+    if current:
+        allowed.add(current)
+    if version.get("canonical_workflow_version") == "3.1.0":
+        allowed.add("NOVEL_WORKFLOW_3_0_1_EFFECTIVE_RULESET_20260724")
+        allowed.add("NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260731")
+    return bool(ruleset_id) and str(ruleset_id) in allowed
+
+
 def load_current(root: Path) -> dict[str, Any]:
     return read_json(root / "CURRENT.json")
 
@@ -80,10 +114,7 @@ def compute_metrics(path: Path) -> dict[str, Any]:
         paragraphs = [line.strip() for line in body.splitlines() if line.strip()]
     compact = lambda value: re.sub(r"\s+", "", value)
     long_paragraphs = [compact(p) for p in paragraphs if len(compact(p)) >= 80]
-    prompt_patterns = [
-        r"system prompt", r"assistant message", r"用户要求", r"作为(?:一个)?AI",
-        r"ChatGPT", r"提示词", r"下面是生成的",
-    ]
+    prompt_patterns = [r"system prompt", r"assistant message", r"用户要求", r"作为(?:一个)?AI", r"ChatGPT", r"提示词", r"下面是生成的"]
     return {
         "body_chars_non_whitespace": len(compact(body)),
         "paragraph_count": len(paragraphs),

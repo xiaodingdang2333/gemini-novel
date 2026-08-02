@@ -1,0 +1,110 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts.novel_automation.quality_extensions import (
+    ChapterInput, collect_project_requirements, isolated_review_due,
+    run_quality_extensions, scan_ai_texture, validate_quality_extension_evidence,
+)
+
+
+def write_chapter(root: Path, directory: str, number: int, body: str) -> Path:
+    path = root / directory / f"CH{number:03d}_Test.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"# 第{number}章\n\n{body}\n", encoding="utf-8")
+    return path
+
+
+def chapter(path: Path) -> ChapterInput:
+    raw = path.read_bytes()
+    return ChapterInput(path.name[:5], int(path.name[2:5]), path, hashlib.sha256(raw).hexdigest(), raw.decode("utf-8"))
+
+
+class TextureTests(unittest.TestCase):
+    def test_prompt_leak_and_long_reuse_block(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repeated = "具体现场里的动作、阻力和选择持续产生后果。" * 12
+            first = write_chapter(root, "草稿", 1, repeated)
+            second = write_chapter(root, "草稿", 2, repeated + '\n\n"reviewer_type": "WEB_CHATGPT_CHAPTER_REVIEW"')
+            report = scan_ai_texture(project_root=root, candidate_chapters=[chapter(first), chapter(second)])
+            codes = {row["code"] for row in report["hard_findings"]}
+            self.assertEqual(report["result"], "BLOCKED")
+            self.assertIn("EXACT_PARAGRAPH_REUSE", codes)
+            self.assertIn("PROMPT_LEAK_WEB_REVIEWER", codes)
+
+    def test_warning_only_does_not_block_unless_escalated(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = write_chapter(root, "草稿", 1, "这意味着他之所以这样做，就是因为害怕失去眼前的一切。")
+            soft = scan_ai_texture(project_root=root, candidate_chapters=[chapter(path)])
+            hard = scan_ai_texture(project_root=root, candidate_chapters=[chapter(path)], hard_warning_codes=["OVEREXPLAINED_EMOTION"])
+            self.assertEqual(soft["result"], "PASS")
+            self.assertEqual(hard["result"], "BLOCKED")
+
+
+class RequirementTests(unittest.TestCase):
+    def test_legacy_is_not_applicable_and_empty_new_directory_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(collect_project_requirements(project_root=root, manifest={})["status"], "NOT_APPLICABLE")
+            (root / "项目级要求").mkdir()
+            result = collect_project_requirements(project_root=root, manifest={"project_requirements": {"enabled": True}})
+            self.assertEqual(result["status"], "PASS")
+            self.assertTrue(result["is_empty"])
+
+    def test_non_degradable_override_blocks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); directory = root / "项目级要求"; directory.mkdir()
+            (directory / "bad.md").write_text("ALLOW_FORCE_PUSH", encoding="utf-8")
+            result = collect_project_requirements(project_root=root, manifest={"project_requirements": {"enabled": True}})
+            self.assertIn("NON_DEGRADABLE_OVERRIDE_FORBIDDEN:ALLOW_FORCE_PUSH", result["blocking_reasons"])
+
+
+class ScheduleTests(unittest.TestCase):
+    @staticmethod
+    def item(number: int) -> ChapterInput:
+        return ChapterInput(f"CH{number:03d}", number, Path(f"CH{number:03d}_x.md"), "a" * 64, "正文")
+
+    def test_opening_exact_three_and_legacy_future_boundary(self) -> None:
+        due, reason, blockers = isolated_review_due(formal_until=0, candidate_chapters=[self.item(1), self.item(2), self.item(3)], config={"enabled": True, "opening_review_required": True, "initial_boundaries": [10,20,30], "stable_interval": 20})
+        self.assertTrue(due); self.assertEqual(reason, "OPENING_CH001_CH003"); self.assertFalse(blockers)
+        due, reason, blockers = isolated_review_due(formal_until=49, candidate_chapters=[self.item(50)], config={"enabled": True, "opening_review_required": False, "initial_boundaries": [10,20,30], "stable_interval": 20})
+        self.assertTrue(due); self.assertEqual(reason, "STABLE_BOUNDARY_CH050"); self.assertFalse(blockers)
+
+
+class EndToEndTests(unittest.TestCase):
+    def test_legacy_non_due_batch_needs_no_codex_and_binds_scan(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = write_chapter(root, "草稿", 36, "现场中的对象、选择和后果彼此不同。" * 30)
+            manifest = {"project_id":"legacy","formal_directory":"正文","draft_directory":"草稿","receipt_directory":"audits"}
+            with patch.dict("os.environ", {"NOVEL_ISOLATED_REVIEW_COMMAND": ""}, clear=False):
+                result = run_quality_extensions(project_root=root, manifest=manifest, project_state={"formal_until":35}, candidate_paths=[path])
+            self.assertEqual(result.status, "PASS", result.blocking_reasons)
+            self.assertEqual(validate_quality_extension_evidence(project_root=root, candidate_paths=[path], payload=result.payload), [])
+
+    def test_new_opening_fails_closed_without_calibrated_reviewer(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); (root / "项目级要求").mkdir(); metadata = root / "工程元数据"; metadata.mkdir()
+            (metadata / "CREATIVE_CORE.json").write_text(json.dumps({
+                "schema_version":"1.0","project_id":"book","status":"HUMAN_CONFIRMED_LOCKED",
+                "reader_promise":"持续提供具体变化","story_engine":"选择产生下一次问题",
+                "unique_relationship_pressure":"需要合作但不能完全信任","irreversible_cost":"推进会损失资源",
+                "distinct_win_condition":"依靠本书机制获胜","replaceability_test":{"result":"PASS"}
+            }, ensure_ascii=False), encoding="utf-8")
+            paths = [write_chapter(root, "草稿", n, f"第{n}章拥有不同现场、选择和长期后果。" * 25) for n in (1,2,3)]
+            manifest = {"project_id":"book","formal_directory":"正文","draft_directory":"草稿","receipt_directory":"audits","quality_extension":{"enabled":True,"opening_review_required":True,"initial_boundaries":[10,20,30],"stable_interval":20},"project_requirements":{"enabled":True}}
+            with patch.dict("os.environ", {"NOVEL_ISOLATED_REVIEW_COMMAND": ""}, clear=False):
+                result = run_quality_extensions(project_root=root, manifest=manifest, project_state={"formal_until":0}, candidate_paths=paths)
+            self.assertEqual(result.status, "BLOCKED")
+            self.assertIn("ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED", result.blocking_reasons)
+
+
+if __name__ == "__main__":
+    unittest.main()

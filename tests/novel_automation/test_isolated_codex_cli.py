@@ -1,0 +1,137 @@
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import textwrap
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+WRAPPER = ROOT / "scripts/novel_quality_runtime/isolated_codex_cli.py"
+POLICY = ROOT / "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json"
+RECEIPT_SCHEMA = ROOT / "workflow/current/ISOLATED_CODEX_REVIEW_RECEIPT.schema.json"
+
+
+class IsolatedCodexCliTests(unittest.TestCase):
+    def make_fake_codex(self, root: Path) -> Path:
+        path = root / "fake-codex"
+        path.write_text(textwrap.dedent("""\
+            #!/usr/bin/env python3
+            import json, os, sys
+            if '--version' in sys.argv:
+                print('codex-cli 0.146.0-test')
+                raise SystemExit(0)
+            if os.environ.get('NOVEL_SECRET_SENTINEL'):
+                print('secret leaked', file=sys.stderr)
+                raise SystemExit(17)
+            try:
+                out = sys.argv[sys.argv.index('-o') + 1]
+                schema = sys.argv[sys.argv.index('--output-schema') + 1]
+            except (ValueError, IndexError):
+                raise SystemExit(18)
+            prompt = sys.stdin.read()
+            contract = json.load(open(schema, encoding='utf-8'))
+            props = contract.get('properties', {})
+            if 'choice' in props:
+                payload = {'choice': 'A', 'reason': 'A段更具体，动作和因果关系更清楚。'}
+            else:
+                dims = {
+                    key: {'result': 'PASS', 'findings': ['该维度未发现需要阻断的具体问题。']}
+                    for key in props['dimensions']['properties']
+                }
+                payload = {'result': 'PASS', 'dimensions': dims, 'findings': []}
+            with open(out, 'w', encoding='utf-8') as handle:
+                json.dump(payload, handle, ensure_ascii=False)
+            print('event stream ignored')
+        """), encoding="utf-8")
+        path.chmod(0o755)
+        return path
+
+    def run_wrapper(self, packet: Path, request: dict, fake: Path) -> subprocess.CompletedProcess[str]:
+        env = os.environ.copy()
+        env['NOVEL_CODEX_BIN'] = str(fake)
+        env['NOVEL_ISOLATED_PACKET_DIR'] = str(packet)
+        env['NOVEL_SECRET_SENTINEL'] = 'must-not-reach-codex'
+        return subprocess.run(
+            [sys.executable, str(WRAPPER)], cwd=packet, input=json.dumps(request, ensure_ascii=False),
+            text=True, capture_output=True, env=env, check=False,
+        )
+
+    def test_calibration_mode_injects_executor_and_filters_env(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fake = self.make_fake_codex(root)
+            packet = root / 'packet'; packet.mkdir()
+            (packet / 'CALIBRATION_CASE.json').write_text(json.dumps({
+                'schema_version': '1.0', 'case_id': 'x', 'text_a': '具体动作版本',
+                'text_b': '泛化解释版本', 'instruction': 'choose',
+            }, ensure_ascii=False), encoding='utf-8')
+            completed = self.run_wrapper(packet, {'mode': 'CALIBRATION', 'case_file': 'CALIBRATION_CASE.json'}, fake)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            payload = json.loads(completed.stdout)
+            self.assertEqual(payload['choice'], 'A')
+            self.assertEqual(payload['executor'], 'codex-cli-0.146.0-test:configured-default-model')
+            self.assertGreaterEqual(len(payload['reason']), 8)
+
+    def test_production_mode_injects_attestation_from_packet(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fake = self.make_fake_codex(root)
+            packet = root / 'packet'; packet.mkdir()
+            metadata = {
+                'schema_version': '1.0', 'review_reason': 'BOUNDARY_CH010', 'range': 'CH006_CH010',
+                'batch_sha256': 'a' * 64, 'chapter_sha256': {'CH006': 'b' * 64},
+                'requirements_sha256': 'c' * 64,
+            }
+            (packet / 'PACKET_METADATA.json').write_text(json.dumps(metadata), encoding='utf-8')
+            (packet / 'REVIEW_INSTRUCTION.md').write_text('只审正文。', encoding='utf-8')
+            (packet / 'ANONYMIZED_TEXT.md').write_text('正文。', encoding='utf-8')
+            (packet / 'PROJECT_REQUIREMENTS.md').write_text('', encoding='utf-8')
+            request = {
+                'schema_version': '1.0',
+                'packet_files': sorted(path.name for path in packet.iterdir() if path.is_file()),
+                'output_contract': 'STRICT_JSON_STDOUT',
+            }
+            completed = self.run_wrapper(packet, request, fake)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            payload = json.loads(completed.stdout)
+            self.assertEqual(payload['result'], 'PASS')
+            self.assertEqual(payload['review_reason'], metadata['review_reason'])
+            self.assertEqual(payload['batch_sha256'], metadata['batch_sha256'])
+            self.assertTrue(payload['context_isolation'])
+            self.assertFalse(payload['repository_access'])
+            self.assertEqual(set(payload['dimensions']), {
+                'promise_delivery', 'causality_progression', 'character_agency',
+                'subtext_and_reality', 'ai_texture', 'non_replaceability',
+            })
+
+    def test_isolation_attestation_does_not_claim_os_read_confinement(self) -> None:
+        policy = json.loads(POLICY.read_text(encoding='utf-8'))
+        boundary = policy['isolation_boundary']
+        self.assertEqual(boundary['type'], 'WRAPPER_CONTROLLED_INPUT_CONTEXT')
+        self.assertIn('operating-system filesystem read confinement', boundary['does_not_guarantee'])
+        self.assertIn('codex-cli 0.146.0', boundary['verified_limitation'])
+
+        schema = json.loads(RECEIPT_SCHEMA.read_text(encoding='utf-8'))
+        self.assertIn('not an OS-level filesystem-read guarantee', schema['properties']['context_isolation']['description'])
+        self.assertIn('does not assert', schema['properties']['repository_access']['description'])
+
+    def test_packet_symlink_is_rejected(self) -> None:
+        if not hasattr(os, 'symlink'):
+            self.skipTest('symlink unavailable')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fake = self.make_fake_codex(root)
+            packet = root / 'packet'; packet.mkdir()
+            outside = root / 'outside.txt'; outside.write_text('secret', encoding='utf-8')
+            (packet / 'leak.txt').symlink_to(outside)
+            completed = self.run_wrapper(packet, {'mode': 'CALIBRATION', 'case_file': 'CALIBRATION_CASE.json'}, fake)
+            self.assertNotEqual(completed.returncode, 0)
+            self.assertIn('PACKET_SYMLINK_FORBIDDEN', completed.stderr)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/current/CREATIVE_CORE.schema.json",
+  "title": "Selected novel creative core",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "selected_direction_id", "status", "reader_promise", "story_engine", "unique_relationship_pressure", "irreversible_cost", "distinct_win_condition", "replaceability_test", "confirmed_at"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "selected_direction_id": {"type": "string", "minLength": 1},
+    "status": {"const": "HUMAN_CONFIRMED_LOCKED"},
+    "reader_promise": {"type": "string", "minLength": 12},
+    "story_engine": {"type": "string", "minLength": 12},
+    "unique_relationship_pressure": {"type": "string", "minLength": 12},
+    "irreversible_cost": {"type": "string", "minLength": 12},
+    "distinct_win_condition": {"type": "string", "minLength": 12},
+    "replaceability_test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result", "tested_replacements", "non_replaceable_reasons"],
+      "properties": {
+        "result": {"const": "PASS"},
+        "tested_replacements": {"type": "array", "minItems": 3, "items": {"type": "string", "minLength": 1}},
+        "non_replaceable_reasons": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 8}}
+      }
+    },
+    "confirmed_at": {"type": "string", "format": "date-time"}
+  }
+}

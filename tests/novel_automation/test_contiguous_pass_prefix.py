@@ -9,6 +9,7 @@ from pathlib import Path
 
 from scripts.novel_automation.git_review_receipt import REQUIRED_DIMENSIONS
 from scripts.novel_automation.promotion import PromotionError, apply_successful_promotion
+from scripts.novel_automation.quality_extensions import attach_quality_extension_to_status, run_quality_extensions
 from scripts.novel_automation.validate_and_promote_project import validate_project
 
 
@@ -58,7 +59,15 @@ class ContiguousBatchFailClosedTests(unittest.TestCase):
 
     def _write_draft(self, number: int) -> Path:
         path = self.project / "草稿" / f"CH{number:03d}_Fixture.md"
-        path.write_text(f"# CH{number:03d}\n" + "测试正文" * 600, encoding="utf-8")
+        # Keep fixture chapters long enough for the historical length contract while
+        # deliberately using different lexical material so the 3.1 duplicate-text
+        # scanner does not confuse test fixture reuse with a production defect.
+        body_by_number = {
+            1: "雨棚下的旧售票窗被风吹得发响，值班人逐张核对车票和登记簿，直到末班车进站才发现编号断了一页。",
+            2: "仓库门口的磅秤一直偏着半格，保管员重新拆开麻袋核对封条，等叉车停稳后才发现入库单少了一联。",
+        }
+        body = body_by_number.get(number, f"第{number}章测试现场包含独立人物行动、具体物件和连续因果。")
+        path.write_text(f"# CH{number:03d}\n" + body * 55, encoding="utf-8")
         return path
 
     def _write_receipt(self, number: int, draft: Path) -> None:
@@ -113,6 +122,17 @@ class ContiguousBatchFailClosedTests(unittest.TestCase):
             input_commit="abc",
         )
 
+    def _attach_quality(self, result: dict, drafts: list[Path]) -> dict:
+        quality = run_quality_extensions(
+            project_root=self.project,
+            manifest=self.manifest,
+            project_state={"formal_until": 0},
+            candidate_paths=drafts,
+            execute_isolated_review=False,
+        )
+        self.assertEqual(quality.status, "PASS", quality.blocking_reasons)
+        return attach_quality_extension_to_status(result, quality.payload)
+
     def test_missing_later_receipt_blocks_entire_batch(self) -> None:
         first = self._write_draft(1)
         self._write_draft(2)
@@ -157,6 +177,7 @@ class ContiguousBatchFailClosedTests(unittest.TestCase):
         self.assertEqual(result["formal_until_after"], 2)
         self.assertEqual(result["processed_range"], "CH001-CH002")
         self.assertEqual([row["chapter"] for row in result["chapter_results"]], ["CH001", "CH002"])
+        result = self._attach_quality(result, [first, second])
         apply_successful_promotion(
             project_root=self.project,
             manifest=self.manifest,

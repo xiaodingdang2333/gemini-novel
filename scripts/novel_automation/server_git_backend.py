@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -16,6 +17,15 @@ class SubprocessGitBackend:
         "LAST_RUN.json",
         "WEB_REVIEW_QUEUE.json",
     }
+    AUTOMATION_AUDIT_PREFIXES = (
+        "AI_TEXTURE_SCAN_",
+        "ISOLATED_CODEX_REVIEW_",
+    )
+    AUTOMATION_METADATA_NAMES = {
+        "QUALITY_REVIEW_STATE.json",
+        "PROJECT_REQUIREMENTS_EFFECTIVE.json",
+    }
+    _FORMAL_CHAPTER_RE = re.compile(r"^CH\d{3}_.+\.md$")
 
     def __init__(self, *, source_repo: Path, runner_root: Path, remote: str = "origin") -> None:
         self.source_repo = source_repo.resolve()
@@ -38,21 +48,11 @@ class SubprocessGitBackend:
         self._git("fetch", "--prune", self.remote)
 
     def list_candidate_branches(self) -> list[str]:
-        """Read the dispatcher control plane from the fetched origin/main tree.
-
-        The systemd service intentionally cannot rewrite the source working tree, so
-        reading workflow/PROJECT_REGISTRY.json from that checkout can leave the
-        dispatcher permanently stale after a remote main update.  The fetched
-        remote-tracking ref is the authoritative current control plane.
-        """
+        """Read the dispatcher control plane from the fetched origin/main tree."""
         import json
 
-        # Unit callers may exercise discovery against a plain temporary
-        # directory. The real entrypoint fetches first, so a missing repository
-        # still fails closed there as an infrastructure error.
         if not (self.source_repo / ".git").exists():
             return []
-
         registry_ref = f"{self.remote}/main:workflow/PROJECT_REGISTRY.json"
         shown = self._git("show", registry_ref, check=False)
         if shown.returncode != 0:
@@ -75,7 +75,6 @@ class SubprocessGitBackend:
         return sorted(set(branches))
 
     def candidate_project_id(self, branch: str) -> str | None:
-        """Resolve identity from the same fetched registry used for discovery."""
         import json
 
         shown = self._git("show", f"{self.remote}/main:workflow/PROJECT_REGISTRY.json", check=False)
@@ -102,7 +101,7 @@ class SubprocessGitBackend:
         self.worktrees_root.mkdir(parents=True, exist_ok=True)
         worktree = self._worktree_path(project_id)
         remote_ref = f"{self.remote}/{branch}"
-        commit = self._git("rev-parse", remote_ref).stdout.strip()
+        self._git("rev-parse", remote_ref)
         if (worktree / ".git").exists():
             self._git("fetch", self.remote, cwd=worktree)
             current_branch = self._git("branch", "--show-current", cwd=worktree).stdout.strip()
@@ -128,27 +127,54 @@ class SubprocessGitBackend:
 
     def assert_branch_contains_latest_main(self, *, snapshot: BranchSnapshot) -> str:
         main_commit = self.current_main_commit()
-        result = self._git(
-            "merge-base", "--is-ancestor", main_commit, snapshot.commit,
-            cwd=snapshot.worktree, check=False,
-        )
+        result = self._git("merge-base", "--is-ancestor", main_commit, snapshot.commit, cwd=snapshot.worktree, check=False)
         if result.returncode == 1:
-            raise GitBackendError(
-                f"PRODUCTION_BRANCH_NOT_SYNCED_WITH_MAIN:{snapshot.branch}:{main_commit}:{snapshot.commit}"
-            )
+            raise GitBackendError(f"PRODUCTION_BRANCH_NOT_SYNCED_WITH_MAIN:{snapshot.branch}:{main_commit}:{snapshot.commit}")
         if result.returncode != 0:
             raise GitBackendError(f"MAIN_ANCESTRY_CHECK_FAILED:{result.stderr.strip()}")
         return main_commit
 
+    @classmethod
+    def is_automation_output_path(cls, raw_path: str) -> bool:
+        """Classify paths written by the dispatcher, without hiding web-authored evidence."""
+        path = Path(raw_path)
+        name = path.name
+        parts = path.parts
+        if name in cls.RECEIPT_ONLY_NAMES:
+            return True
+        if "audits" in parts and any(name.startswith(prefix) for prefix in cls.AUTOMATION_AUDIT_PREFIXES):
+            return True
+        if name in cls.AUTOMATION_METADATA_NAMES and "工程元数据" in parts:
+            return True
+        if name == "PROJECT_STATE.json" and "工程元数据" in parts:
+            return True
+        if name == "CHAPTER_EVIDENCE_BUNDLE.json" and "evidence" in parts:
+            return True
+        if "正文" in parts and cls._FORMAL_CHAPTER_RE.fullmatch(name):
+            return True
+        return False
+
+    @classmethod
+    def is_automation_only_commit(cls, *, subject: str, changed_paths: list[str]) -> bool:
+        # Formal prose and project state are only skipped when the dispatcher itself
+        # authored the commit. A user commit touching the same paths remains a
+        # business input and cannot silently bypass validation.
+        return (
+            subject.startswith("automation(")
+            and bool(changed_paths)
+            and all(cls.is_automation_output_path(path) for path in changed_paths)
+        )
+
     def business_source_commit(self, *, snapshot: BranchSnapshot) -> str:
-        """Walk past commits that only contain automation receipt files."""
+        """Walk past exact dispatcher output commits to the last web/business commit."""
         commit = snapshot.commit
         while True:
             parent = self._git("rev-parse", f"{commit}^", check=False)
             if parent.returncode != 0:
                 return commit
             changed = self._git("diff-tree", "--no-commit-id", "--name-only", "-r", commit).stdout.splitlines()
-            if not changed or any(Path(path).name not in self.RECEIPT_ONLY_NAMES for path in changed):
+            subject = self._git("show", "-s", "--format=%s", commit).stdout.strip()
+            if not self.is_automation_only_commit(subject=subject, changed_paths=changed):
                 return commit
             commit = parent.stdout.strip()
 
@@ -159,9 +185,7 @@ class SubprocessGitBackend:
             return None
         remote_now = self.current_remote_commit(snapshot.branch)
         if remote_now != expected_remote_commit or remote_now != snapshot.commit:
-            raise GitBackendError(
-                f"REMOTE_ADVANCED_RETRY_REQUIRED:{snapshot.branch}:{snapshot.commit}:{remote_now}"
-            )
+            raise GitBackendError(f"REMOTE_ADVANCED_RETRY_REQUIRED:{snapshot.branch}:{snapshot.commit}:{remote_now}")
         self._git("add", "--", "novels", "automation", "workflow/PROJECT_REGISTRY.json", cwd=worktree)
         staged = self._git("diff", "--cached", "--quiet", cwd=worktree, check=False)
         if staged.returncode == 0:
@@ -173,27 +197,15 @@ class SubprocessGitBackend:
         self._git("push", self.remote, f"HEAD:{snapshot.branch}", cwd=worktree)
         return output_commit
 
-    def fast_forward_main_from_snapshot(
-        self,
-        *,
-        snapshot: BranchSnapshot,
-        expected_main_commit: str,
-    ) -> str:
+    def fast_forward_main_from_snapshot(self, *, snapshot: BranchSnapshot, expected_main_commit: str) -> str:
         self.fetch()
         main_now = self._git("rev-parse", f"{self.remote}/main").stdout.strip()
         if main_now != expected_main_commit:
-            raise GitBackendError(
-                f"MAIN_ADVANCED_RETRY_REQUIRED:{expected_main_commit}:{main_now}:{snapshot.branch}"
-            )
+            raise GitBackendError(f"MAIN_ADVANCED_RETRY_REQUIRED:{expected_main_commit}:{main_now}:{snapshot.branch}")
         head = self._git("rev-parse", "HEAD", cwd=snapshot.worktree).stdout.strip()
-        ancestor = self._git(
-            "merge-base", "--is-ancestor", main_now, head,
-            cwd=snapshot.worktree, check=False,
-        )
+        ancestor = self._git("merge-base", "--is-ancestor", main_now, head, cwd=snapshot.worktree, check=False)
         if ancestor.returncode == 1:
-            raise GitBackendError(
-                f"MAIN_FAST_FORWARD_REQUIRED_BUT_DIVERGED:{snapshot.branch}:{main_now}:{head}"
-            )
+            raise GitBackendError(f"MAIN_FAST_FORWARD_REQUIRED_BUT_DIVERGED:{snapshot.branch}:{main_now}:{head}")
         if ancestor.returncode != 0:
             raise GitBackendError(f"MAIN_FAST_FORWARD_CHECK_FAILED:{ancestor.stderr.strip()}")
         self._git("push", self.remote, "HEAD:main", cwd=snapshot.worktree)

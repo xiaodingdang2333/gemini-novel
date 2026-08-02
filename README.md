@@ -4,82 +4,63 @@
 
 ## 当前正式版本
 
-当前唯一正式工作流版本：`3.0.1`。
+当前唯一正式长篇工作流版本：`3.1.0`。
 
-版本只读取根目录 `VERSION.json`。当前活动流程使用稳定路径 `workflow/current/`，目录名不再跟随每次修订版本变化。旧目录名、旧脚本名、历史回执名和内部代号都不能代表当前版本。
+版本只读取根目录 `VERSION.json`。当前活动流程固定存放在 `workflow/current/`；历史目录、旧脚本、旧回执和内部代号不具有当前解释权。3.0.1项目证据保持有效，3.1.0新增质量能力只从旧项目的下一批候选正文开始附加；只有3.1.0新建项目强制项目级要求目录、创意核心、声纹卡和网页会话交接。
 
 ## 最短启动口令
 
 `启动当前小说生产任务`
 
-收到后必须按以下顺序读取：
+收到后按以下顺序读取：
 
 1. `VERSION.json`
 2. `workflow/current/WORKFLOW_CURRENT.md`
 3. `workflow/current/WORKFLOW_CURRENT.json`
 4. `workflow/current/EFFECTIVE_RULESET.json`
 5. `CURRENT.json`
-6. 当前小说的 `工程元数据/PROJECT_STATE.json` 和通俗状态卡
+6. 当前小说的静态项目文件、`PROJECT_STATE.json` 和状态卡
+7. 新项目或明确启用项目的 `项目级要求/`
 
-如果当前任务可以继续，必须实际执行到下一个明确终点。只有登录、用户专属授权、平台硬错误、仓库冲突或重大故事路线决定才允许暂停。
+能继续时必须实际执行到下一个明确终点。只有登录、用户专属授权、平台硬错误、仓库冲突、重大故事路线决定或必须进行服务器实机操作时才暂停。
 
 ## 主要目录
 
-- `workflow/current/`：当前唯一活动流程
+- `workflow/current/`：当前唯一长篇流程
 - `workflow/PROJECT_REGISTRY.json`：小说项目静态登记表
 - `market-kb/`：共享市场与拆书知识库
 - `novels/`：各小说独立工程
-- `server-integration/`：样本处理和草稿上传交接
-- `scripts/novel_quality_runtime/`：当前机器检查程序
-- `.github/workflows/`：只允许长期基础设施工作流；活动文件集合由 `workflow/current/ACTIVE_WORKFLOW_ALLOWLIST.json` 精确限制
+- `server-integration/`：服务器监听、样本和上传交接
+- `scripts/novel_automation/`：统一调度、校验、质量扩展和原子晋升
+- `scripts/novel_quality_runtime/`：当前规则与项目检查程序
+- `.github/workflows/`：仅长期基础设施工作流
 
-## 当前主流程
+## 3.1.0主流程
 
 立项确认
-→ 按风险研究
-→ 提供2—3个完整方向
+→ 合法研究；必要时抽取新闻创意种子
+→ 2—3个方向与创意核心
 → 用户选方向
-→ 全书路线和滚动卷规划
+→ 总纲和滚动卷规划
 → 用户锁定总纲
-→ 当前卷故事阶段七步设计
-→ 从总纲生成最终发布资料
-→ 用户一次确认发布资料
-→ 章节生产
-→ 每章快检
-→ 每5章小复查
-→ 每卷深检并自动细化下一卷
-→ 每100章全书检查
+→ 故事阶段与前三章试播
+→ 发布资料确认
+→ 网页ChatGPT写候选批次
+→ 服务器每批确定性AI纹理扫描
+→ 指定边界执行校准过的隔离Codex审稿
+→ 原有字数、连续性、人物、原创、来源污染和网页审稿回执校验
+→ 原子晋升并快进main
+→ 每10章生成网页会话交接
 → 上传草稿箱
 → 循环直到完结
 
-最终书名、简介、标签和封面必须在总纲锁定后生成。
-
-## 短故事七步在长篇中的位置
-
-七步只在“当前卷主要故事阶段设计”中完整执行一次：
-
-1. 目标：包括为什么现在必须做和失败代价；
-2. 阻碍；
-3. 努力与办法调整；
-4. 阶段结果；
-5. 破坏性意外，可为空；
-6. 认识变化或反转，可为空；
-7. 结局：包括事情收尾、人物变化和下一阶段触发。
-
-单章只继承本章承担的任务，不重新制造一套七步。
-
-## 跨会话和历史项目
-
-- 不从模型记忆恢复流程。
-- 不拼装历史补丁决定当前顺序。
-- 历史项目中的旧回执和旧文件名是不可改写证据，可以保留旧代号，但不再拥有当前流程解释权。
-- 旧项目成为活动项目时，只迁移当前路由、动态状态、当前卷指针、状态卡和后续故事阶段，不改写已提交正文和证据。
-- 已完成的单书修复、章节批次、迁移、导出和热修复工作流不保留为GitHub Actions按钮；Git历史即归档。
+项目级要求可以覆盖通用创作和质量规则，但不能削弱禁止抄袭、证据真实性、当前正文哈希绑定、Git并发与原子晋升、禁止强推、公开发布授权和禁止倒签要求这七项底线。
 
 ## 当前检查入口
 
 ```bash
-python -m compileall -q scripts/novel_quality_runtime scripts/validate_novel_project_layout.py scripts/validate_server_integration_contracts.py
+python -m compileall -q scripts/novel_automation scripts/novel_quality_runtime scripts/validate_novel_project_layout.py scripts/validate_server_integration_contracts.py
+python -m unittest discover -s tests/novel_automation -p 'test_*.py'
 python scripts/novel_quality_runtime/validate_active_workflow_allowlist.py .
 python scripts/novel_quality_runtime/test_workflow_pipeline.py
 python scripts/novel_quality_runtime/selftest_canonical.py
@@ -90,6 +71,10 @@ python scripts/validate_server_integration_contracts.py
 python scripts/novel_quality_runtime/validate_workflow.py .
 ```
 
-`validate_workflow.py`会再次执行活动工作流白名单、精确规则集闭合、长批次规则、服务器交接合同、项目目录、阶段门禁、项目状态、滚动规划和正文证据链检查。
+隔离审稿命令首次部署或变更后，还必须运行：
 
-上述命令必须在本地机器或可用的自动检查环境实际运行后，才可以声明机器验证通过。仅完成远端文件审查不等于运行通过。
+```bash
+python scripts/novel_quality_runtime/calibrate_isolated_reviewer.py
+```
+
+只有实际机器运行通过，才能声明服务器验证完成。远端文件审查或手写回执不能代替实机结果。

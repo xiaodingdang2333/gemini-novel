@@ -3,22 +3,7 @@
   "title": "Novel Automation Manifest",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "schema_version",
-    "project_id",
-    "project_path",
-    "production_branch",
-    "workflow_version",
-    "language",
-    "platform",
-    "enabled",
-    "validation_profile",
-    "formal_until_source",
-    "draft_directory",
-    "formal_directory",
-    "receipt_directory",
-    "chapter_naming_pattern"
-  ],
+  "required": ["schema_version", "project_id", "project_path", "production_branch", "workflow_version", "language", "platform", "enabled", "validation_profile", "formal_until_source", "draft_directory", "formal_directory", "receipt_directory", "chapter_naming_pattern"],
   "properties": {
     "schema_version": {"const": "1.0"},
     "project_id": {"type": "string", "minLength": 3, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
@@ -26,7 +11,7 @@
     "title": {"type": "string", "minLength": 1},
     "production_branch": {"type": ["string", "null"], "pattern": "^novel/[^\\s~^:?*\\[\\\\]+$"},
     "project_status": {"enum": ["ACTIVE_PRODUCTION", "INACTIVE_ARCHIVED_IN_MAIN"]},
-    "workflow_version": {"const": "3.0.1"},
+    "workflow_version": {"enum": ["3.0.1", "3.1.0"]},
     "language": {"enum": ["zh-CN", "en"]},
     "platform": {"type": "string", "minLength": 1},
     "enabled": {"type": "boolean"},
@@ -40,22 +25,36 @@
     "length_contract_ref": {"type": "string", "minLength": 1},
     "semantic_review_profile_ref": {"type": "string", "minLength": 1},
     "semantic_review_mode": {"enum": ["GIT_REVIEW_RECEIPT"]},
-    "length_exception_refs": {
+    "quality_extension": {
       "type": "object",
-      "additionalProperties": {"type": "string", "minLength": 1}
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "opening_review_required": {"type": "boolean", "default": true},
+        "initial_boundaries": {"type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 1}, "default": [10, 20, 30]},
+        "stable_interval": {"type": "integer", "minimum": 1, "default": 20},
+        "recent_formal_window": {"type": "integer", "minimum": 0, "default": 20},
+        "hard_warning_codes": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "web_session_handoff_interval": {"type": "integer", "minimum": 0, "default": 10}
+      }
     },
+    "project_requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "directory": {"type": "string", "minLength": 1, "default": "项目级要求"},
+        "applies_from_chapter": {"type": "integer", "minimum": 1, "default": 1},
+        "legacy_exempt": {"type": "boolean", "default": false}
+      }
+    },
+    "length_exception_refs": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
     "retrospective_import": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "enabled",
-        "through_chapter",
-        "prewrite_authorization_claimed",
-        "approval_source",
-        "measurement",
-        "minimum",
-        "maximum"
-      ],
+      "required": ["enabled", "through_chapter", "prewrite_authorization_claimed", "approval_source", "measurement", "minimum", "maximum"],
       "properties": {
         "enabled": {"const": true},
         "through_chapter": {"type": "integer", "minimum": 1},
@@ -64,10 +63,7 @@
         "measurement": {"enum": ["BODY_NON_WHITESPACE_CHARACTERS", "WORD_COUNT"]},
         "minimum": {"type": "integer", "minimum": 1},
         "maximum": {"type": "integer", "minimum": 1},
-        "length_exception_refs": {
-          "type": "object",
-          "additionalProperties": {"type": "string", "minLength": 1}
-        }
+        "length_exception_refs": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}}
       }
     },
     "artifact_layout": {

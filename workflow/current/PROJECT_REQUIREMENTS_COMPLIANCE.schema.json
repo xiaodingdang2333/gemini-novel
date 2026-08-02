@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/current/PROJECT_REQUIREMENTS_COMPLIANCE.schema.json",
+  "title": "Batch compliance with project-specific requirements",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "range", "requirements_sha256", "chapter_sha256", "reviewed_by", "reviewed_at", "result", "findings"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "range": {"type": "string", "pattern": "^CH[0-9]{3}(?:_CH[0-9]{3})?$"},
+    "requirements_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "chapter_sha256": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}},
+    "reviewed_by": {"const": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW"},
+    "reviewed_at": {"type": "string", "format": "date-time"},
+    "result": {"const": "PASS"},
+    "findings": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 8}}
+  }
+}

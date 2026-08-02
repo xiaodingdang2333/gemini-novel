@@ -20,7 +20,7 @@ def main() -> None:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     version = load_version(root)
     workflow_version = version.get("canonical_workflow_version")
-    if workflow_version != "3.0.1":
+    if workflow_version != "3.1.0":
         fail("WORKFLOW_VERSION_MISMATCH", workflow_version)
 
     expected = {
@@ -65,6 +65,15 @@ def main() -> None:
     machine = read_json(root / version["machine_entry"])
     if machine.get("workflow_version") != workflow_version or machine.get("status") != "CANONICAL_ACTIVE":
         fail("MACHINE_ENTRY_VERSION_OR_STATUS_MISMATCH")
+    required_31_refs = {
+        "ai_texture_scan_policy": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
+        "isolated_codex_review_policy": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
+        "project_requirements_policy": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
+        "quality_extension_result_schema": "workflow/current/QUALITY_EXTENSION_RESULT.schema.json",
+    }
+    missing_31_refs = {key: value for key, value in required_31_refs.items() if machine.get(key) != value}
+    if missing_31_refs:
+        fail("WORKFLOW_3_1_POLICY_REFS_MISSING", missing_31_refs)
 
     manifest_path = root / version["effective_ruleset_manifest"]
     ruleset = read_json(manifest_path)
@@ -91,18 +100,11 @@ def main() -> None:
 
     active_project = root / active["project_path"]
     authoritative_paths = [
-        root / "VERSION.json",
-        root / "CURRENT.json",
-        root / "README.md",
-        root / "workflow/PROJECT_REGISTRY.json",
-        root / ".github/workflows/novel-workflow.yml",
-        root / ".github/workflows/novel-layout-validation.yml",
-        root / "scripts/validate_novel_project_layout.py",
-        active_project / "00_PROJECT.json",
-        active_project / "00_作品总控.md",
-        active_project / "工程元数据/PROJECT_STATE.json",
-        active_project / "工程元数据/PROJECT_LAYOUT.json",
-        active_project / "工程元数据/PUBLICATION_PROFILE.json",
+        root / "VERSION.json", root / "CURRENT.json", root / "README.md", root / "workflow/PROJECT_REGISTRY.json",
+        root / ".github/workflows/novel-workflow.yml", root / ".github/workflows/novel-layout-validation.yml",
+        root / "scripts/validate_novel_project_layout.py", active_project / "00_PROJECT.json",
+        active_project / "00_作品总控.md", active_project / "工程元数据/PROJECT_STATE.json",
+        active_project / "工程元数据/PROJECT_LAYOUT.json", active_project / "工程元数据/PUBLICATION_PROFILE.json",
         active_project / "状态卡/PROJECT_STATUS_CARD.json",
     ]
     authoritative_paths.extend(path for path in (root / "workflow/current").glob("*") if path.is_file())
@@ -123,12 +125,9 @@ def main() -> None:
         fail("ACTIVE_AUTHORITY_CONTAINS_LEGACY_ROUTE", forbidden_hits)
 
     print(json.dumps({
-        "result": "PASS",
-        "workflow_version": workflow_version,
-        "ruleset_id": ruleset.get("ruleset_id"),
-        "required_rule_files_checked": len(required),
-        "active_project_id": system.get("active_project_id"),
-        "active_project_authorities_scanned": 6,
+        "result": "PASS", "workflow_version": workflow_version, "ruleset_id": ruleset.get("ruleset_id"),
+        "required_rule_files_checked": len(required), "active_project_id": system.get("active_project_id"),
+        "active_project_authorities_scanned": 6, "quality_extension": "BOUND_AND_ACTIVE",
     }, ensure_ascii=False, indent=2))
 
 

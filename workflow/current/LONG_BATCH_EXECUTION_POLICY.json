@@ -1,7 +1,7 @@
 {
-  "schema_version": "2.0",
-  "policy_id": "LONG_BATCH_EXECUTION_CURRENT_20260724",
-  "workflow_version": "3.0.1",
+  "schema_version": "2.1",
+  "policy_id": "LONG_BATCH_EXECUTION_CURRENT_20260731",
+  "workflow_version": "3.1.0",
   "status": "CANONICAL_EXECUTION_POLICY",
   "applies_to": "ALL_CURRENT_AND_MIGRATED_NOVEL_PROJECTS",
   "quality_ruleset_relationship": "EXECUTION_TRANSPORT_ONLY_DOES_NOT_WEAKEN_CURRENT_QUALITY_GATES",
@@ -19,12 +19,7 @@
   },
   "git_transport": {
     "mode": "GITHUB_GIT_DATA_API",
-    "per_batch_sequence": [
-      "CREATE_BLOBS",
-      "CREATE_TREE_FROM_CURRENT_TASK_TREE",
-      "CREATE_ONE_COMMIT_FOR_BATCH",
-      "MOVE_TASK_BRANCH_REF"
-    ],
+    "per_batch_sequence": ["CREATE_BLOBS","CREATE_TREE_FROM_CURRENT_TASK_TREE","CREATE_ONE_COMMIT_FOR_BATCH","MOVE_TASK_BRANCH_REF"],
     "forbid_per_file_commits_for_long_tasks": true,
     "forbid_unrelated_third_party_file_transfer": true,
     "batch_commit_message_pattern": "<project-id>: CHxxx-CHyyy batch"
@@ -33,22 +28,11 @@
     "recent_full_chapter_count": 5,
     "hot_state_refresh_every_chapters": 5,
     "small_review_every_chapters": 5,
+    "web_session_handoff_every_chapters_for_new_projects": 10,
     "volume_deep_review_at_volume_end": true,
     "full_book_review_every_chapters": 100,
     "reload_all_historical_prose_for_normal_continuation": false,
-    "required_current_context": [
-      "VERSION_AND_CURRENT_RULESET",
-      "PROJECT_STATE",
-      "LOCKED_MASTER_PLAN",
-      "CURRENT_VOLUME_PLAN",
-      "CURRENT_STORY_STAGE",
-      "HOT_STATE",
-      "PREVIOUS_FORMAL_CHAPTER",
-      "FACT_LEDGER",
-      "OPEN_DEBTS",
-      "CHARACTER_KNOWLEDGE_BOUNDARIES",
-      "FORESHADOWING_REGISTRY"
-    ]
+    "required_current_context": ["VERSION_AND_CURRENT_RULESET","PROJECT_STATE","LOCKED_MASTER_PLAN","CURRENT_VOLUME_PLAN","CURRENT_STORY_STAGE","PROJECT_REQUIREMENTS_WHEN_ENABLED","BOOK_VOICE_CARD_WHEN_AVAILABLE","HOT_STATE","PREVIOUS_FORMAL_CHAPTER","FACT_LEDGER","OPEN_DEBTS","CHARACTER_KNOWLEDGE_BOUNDARIES","FORESHADOWING_REGISTRY"]
   },
   "branch_lifecycle": {
     "default_branch": "main",
@@ -63,11 +47,15 @@
     "default_mode": "MANUAL_USER_UPLOAD",
     "auto_upload_to_drafts": false,
     "publication_readiness_is_not_a_prose_quality_blocker": true,
-    "upload_source_must_be_formal_validated_exact_blob": true
+    "upload_source_must_be_formal_validated_exact_blob": true,
+    "public_publish_requires_separate_user_authorization": true
   },
-  "fallback": {
-    "small_task_max_chapters": 5,
-    "small_task_may_use_contents_api": true,
-    "server_codex_must_not_be_started_without_explicit_user_authorization": true
-  }
+  "server_codex": {
+    "server_writing_requires_explicit_user_authorization": true,
+    "isolated_quality_review_authorized_by_workflow_and_project_manifest": true,
+    "isolated_quality_review_may_modify_prose": false,
+    "isolated_quality_review_requires_calibration": true,
+    "isolated_quality_review_uses_whitelist_packet_only": true
+  },
+  "fallback": {"small_task_max_chapters": 5,"small_task_may_use_contents_api": true}
 }
