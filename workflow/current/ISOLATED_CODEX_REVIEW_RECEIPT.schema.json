@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "workflow/current/ISOLATED_CODEX_REVIEW_RECEIPT.schema.json",
   "title": "Context-isolated server Codex review",
+  "description": "Attests wrapper-controlled input isolation. It does not claim an operating-system filesystem read sandbox.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "reviewer_type", "executor", "context_isolation", "repository_access", "review_reason", "range", "batch_sha256", "chapter_sha256", "requirements_sha256", "result", "dimensions", "findings", "completed_at"],
@@ -9,8 +10,14 @@
     "schema_version": {"const": "1.0"},
     "reviewer_type": {"const": "SERVER_CODEX_CONTEXT_ISOLATED"},
     "executor": {"type": "string", "minLength": 1},
-    "context_isolation": {"const": true},
-    "repository_access": {"const": false},
+    "context_isolation": {
+      "const": true,
+      "description": "The wrapper supplied only the declared whitelist packet and filtered repository-specific environment variables. This is input-context isolation, not an OS-level filesystem-read guarantee."
+    },
+    "repository_access": {
+      "const": false,
+      "description": "The wrapper did not provide repository paths, Git context, repository history, or non-whitelisted repository material to the reviewer. False does not assert that the operating system made every other readable path inaccessible."
+    },
     "review_reason": {"type": "string", "minLength": 1},
     "range": {"type": "string", "pattern": "^CH[0-9]{3}(?:_CH[0-9]{3})?$"},
     "batch_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
