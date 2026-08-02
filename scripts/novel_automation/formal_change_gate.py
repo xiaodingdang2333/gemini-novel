@@ -14,13 +14,15 @@ try:
         from jsonschema import Draft202012Validator
     except ImportError:  # jsonschema 3.x
         Draft202012Validator = Draft7Validator
-except ImportError:  # pragma: no cover - production images install jsonschema
+except ImportError:  # optional; deterministic fallback below enforces the current schema
     Draft202012Validator = None
     FormatChecker = None
 
 FORMAL_RE = re.compile(r"^(novels/.+?)/正文/(CH[0-9]{3})_[^/]+\.md$")
 APPROVAL_SCOPE = "PUBLISHED_FORMAL_EDIT"
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
+PROJECT_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+CHAPTER_RE = re.compile(r"^CH[0-9]{3}$")
 
 
 class FormalChangeGateError(RuntimeError):
@@ -80,10 +82,48 @@ def _valid_past_timestamp(value: object) -> bool:
     return parsed.tzinfo is not None and parsed.astimezone(timezone.utc) <= datetime.now(timezone.utc)
 
 
+def _validate_approval_schema_fallback(approval: dict) -> None:
+    """Enforce the checked-in FORMAL_EDIT_APPROVAL schema without third-party packages.
+
+    This is intentionally specific rather than a partial generic JSON-Schema engine: if the
+    checked-in schema changes, the jsonschema-backed path or the duplicated contract below
+    must be updated in the same change, so CI never silently skips validation.
+    """
+    required = {
+        "schema_version", "project_id", "chapter", "scope", "approved_by",
+        "approved_at", "evidence_ref", "prior_sha256", "proposed_sha256",
+    }
+    if set(approval) != required:
+        raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
+    if approval.get("schema_version") != "1.0" or approval.get("scope") != APPROVAL_SCOPE:
+        raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
+    project_id = approval.get("project_id")
+    if not isinstance(project_id, str) or len(project_id) < 3 or not PROJECT_ID_RE.fullmatch(project_id):
+        raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
+    chapter = approval.get("chapter")
+    if not isinstance(chapter, str) or not CHAPTER_RE.fullmatch(chapter):
+        raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
+    for key in ("approved_by", "evidence_ref"):
+        value = approval.get(key)
+        if not isinstance(value, str) or not value:
+            raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
+    if not _valid_past_timestamp(approval.get("approved_at")):
+        raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
+    prior = approval.get("prior_sha256")
+    proposed = approval.get("proposed_sha256")
+    if not isinstance(prior, str) or not SHA_RE.fullmatch(prior):
+        raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
+    if proposed != "DELETED" and (not isinstance(proposed, str) or not SHA_RE.fullmatch(proposed)):
+        raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
+
+
 def _validate_approval_schema(approval: dict) -> None:
     schema_path = Path(__file__).resolve().parents[2] / "workflow/current/FORMAL_EDIT_APPROVAL.schema.json"
-    if Draft202012Validator is None or not schema_path.is_file():
+    if not schema_path.is_file():
         raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_VALIDATOR_UNAVAILABLE")
+    if Draft202012Validator is None:
+        _validate_approval_schema_fallback(approval)
+        return
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     errors = sorted(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(approval), key=lambda error: list(error.path))
     if errors:
