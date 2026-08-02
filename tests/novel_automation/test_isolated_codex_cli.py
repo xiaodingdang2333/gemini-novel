@@ -11,6 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WRAPPER = ROOT / "scripts/novel_quality_runtime/isolated_codex_cli.py"
+POLICY = ROOT / "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json"
+RECEIPT_SCHEMA = ROOT / "workflow/current/ISOLATED_CODEX_REVIEW_RECEIPT.schema.json"
 
 
 class IsolatedCodexCliTests(unittest.TestCase):
@@ -105,6 +107,17 @@ class IsolatedCodexCliTests(unittest.TestCase):
                 'promise_delivery', 'causality_progression', 'character_agency',
                 'subtext_and_reality', 'ai_texture', 'non_replaceability',
             })
+
+    def test_isolation_attestation_does_not_claim_os_read_confinement(self) -> None:
+        policy = json.loads(POLICY.read_text(encoding='utf-8'))
+        boundary = policy['isolation_boundary']
+        self.assertEqual(boundary['type'], 'WRAPPER_CONTROLLED_INPUT_CONTEXT')
+        self.assertIn('operating-system filesystem read confinement', boundary['does_not_guarantee'])
+        self.assertIn('codex-cli 0.146.0', boundary['verified_limitation'])
+
+        schema = json.loads(RECEIPT_SCHEMA.read_text(encoding='utf-8'))
+        self.assertIn('not an OS-level filesystem-read guarantee', schema['properties']['context_isolation']['description'])
+        self.assertIn('does not assert', schema['properties']['repository_access']['description'])
 
     def test_packet_symlink_is_rejected(self) -> None:
         if not hasattr(os, 'symlink'):
