@@ -31,7 +31,6 @@ ADDITIONS = {
     "scripts/novel_quality_runtime/rebuild_effective_ruleset.py": "runtime",
     "scripts/novel_quality_runtime/run_editorial_readiness_review.py": "runtime",
     "scripts/novel_quality_runtime/validate_editorial_readiness_for_upload.py": "runtime",
-    "server-integration/bin/novel-isolated-codex-review": "runtime_launcher",
     "tests/novel_automation/test_quality_extensions.py": "test",
     "tests/novel_automation/test_quality_backend_paths.py": "test",
     "tests/novel_automation/test_quality_promotion.py": "test",
@@ -61,7 +60,7 @@ def main() -> int:
         row = dict(existing[path]); row["git_blob_sha"] = git_blob_sha(target); rows.append(row)
     if missing: raise SystemExit("Missing ruleset files: " + ", ".join(missing))
     payload["schema_version"] = "5.5"
-    payload["ruleset_id"] = "NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260731"
+    payload["ruleset_id"] = "NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260802"
     payload["workflow_version"] = "3.1.0"
     payload["required_rule_files"] = rows; payload["required_rule_file_count"] = len(rows)
     manifest_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
