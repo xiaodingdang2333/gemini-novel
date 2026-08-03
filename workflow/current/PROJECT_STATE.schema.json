@@ -19,7 +19,7 @@
     "current_volume_ref": {"type":"string"},
     "current_story_stage_id": {"type":"string"},
     "current_story_stage_ref": {"type":"string"},
-    "ruleset_id": {"enum":["NOVEL_WORKFLOW_3_0_1_EFFECTIVE_RULESET_20260724","NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260731"]},
+    "ruleset_id": {"enum":["NOVEL_WORKFLOW_3_0_1_EFFECTIVE_RULESET_20260724","NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260731","NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260803"]},
     "last_quality_extension_range": {"type":"string","pattern":"^CH\\d{3}(?:-CH\\d{3})?$"},
     "last_quality_extension_version": {"type":"string","minLength":1},
     "migration_boundary": {"type":"object","required":["last_historical_chapter","first_current_workflow_chapter"],"properties":{"last_historical_chapter":{"type":"string","pattern":"^CH\\d{3}$"},"first_current_workflow_chapter":{"type":"string","pattern":"^CH\\d{3}$"},"historical_body_mutation_forbidden":{"const":true}},"additionalProperties":false},
