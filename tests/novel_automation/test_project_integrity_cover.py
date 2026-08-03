@@ -8,7 +8,7 @@ from pathlib import Path
 from scripts.novel_quality_runtime.validate_any_project_integrity import validate_publication
 
 
-class PlatformManagedCoverTests(unittest.TestCase):
+class OptionalCoverTests(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
         self.project = Path(self.tmp.name) / "Project"
@@ -27,28 +27,23 @@ class PlatformManagedCoverTests(unittest.TestCase):
         data = {"status": "HUMAN_CONFIRMED_LOCKED", "title": "Book", **extra}
         (self.project / "工程元数据" / "PUBLICATION_PACKAGE.json").write_text(json.dumps(data), encoding="utf-8")
 
-    def test_platform_managed_confirmed_cover_does_not_need_local_blob(self) -> None:
-        self._package(
-            cover_management_mode="PLATFORM_MANAGED", cover_storage="EXTERNAL_PLATFORM",
-            cover_upload_status="COMPLETED_BY_OWNER", platform="GoodNovel",
-            local_cover_required=False, owner_confirmation_date="2026-07-29",
-        )
+    def test_repository_managed_cover_without_blob_is_allowed(self) -> None:
+        self._package(cover_management_mode="REPOSITORY_MANAGED")
         result = validate_publication(self.project, {})
-        self.assertEqual(result["cover_management_mode"], "PLATFORM_MANAGED")
+        self.assertFalse(result["cover_binary_required_for_prose"])
+        self.assertEqual(result["cover_files"], [])
 
-    def test_repository_managed_cover_without_blob_is_blocked(self) -> None:
+    def test_platform_managed_cover_without_owner_confirmation_is_allowed_for_prose(self) -> None:
+        self._package(cover_management_mode="PLATFORM_MANAGED", platform="GoodNovel")
+        result = validate_publication(self.project, {})
+        self.assertFalse(result["cover_binary_required_for_prose"])
+
+    def test_existing_cover_is_reported_but_not_required(self) -> None:
         self._package()
-        with self.assertRaises(SystemExit):
-            validate_publication(self.project, {})
-
-    def test_platform_managed_without_owner_confirmation_is_blocked(self) -> None:
-        self._package(
-            cover_management_mode="PLATFORM_MANAGED", cover_storage="EXTERNAL_PLATFORM",
-            cover_upload_status="COMPLETED_BY_OWNER", platform="GoodNovel",
-            local_cover_required=False,
-        )
-        with self.assertRaises(SystemExit):
-            validate_publication(self.project, {})
+        cover = self.project / "发布资料" / "最终封面.png"
+        cover.write_bytes(b"png-placeholder")
+        result = validate_publication(self.project, {})
+        self.assertEqual(result["cover_files"], ["发布资料/最终封面.png"])
 
 
 if __name__ == "__main__":
