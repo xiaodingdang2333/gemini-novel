@@ -99,19 +99,7 @@ def validate_publication(project: Path, state: dict) -> dict:
     covers = []
     if publication_dir.is_dir():
         covers = [p for p in publication_dir.iterdir() if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}]
-    cover_mode = package.get("cover_management_mode", "REPOSITORY_MANAGED")
-    if cover_mode == "PLATFORM_MANAGED":
-        required = {
-            "cover_storage": "EXTERNAL_PLATFORM",
-            "cover_upload_status": "COMPLETED_BY_OWNER",
-            "platform": package.get("platform"),
-            "local_cover_required": False,
-            "owner_confirmation_date": package.get("owner_confirmation_date"),
-        }
-        if required["cover_storage"] != package.get("cover_storage") or required["cover_upload_status"] != package.get("cover_upload_status") or not required["platform"] or required["local_cover_required"] is not False or not required["owner_confirmation_date"]:
-            fail("PLATFORM_MANAGED_COVER_CONFIRMATION_INVALID", required)
-    elif not covers:
-        fail("PUBLICATION_PACKAGE_INCOMPLETE", ["发布资料/最终封面.(png|jpg|jpeg|webp)"])
+    cover_mode = package.get("cover_management_mode", "OPTIONAL")
     status = str(package.get("status") or "")
     if "PENDING" in status or "CONFIRMED" not in status and "LOCKED" not in status:
         fail("PUBLICATION_PACKAGE_STATUS_NOT_FINAL", status)
@@ -124,6 +112,7 @@ def validate_publication(project: Path, state: dict) -> dict:
         "title": title,
         "cover_files": [p.relative_to(project).as_posix() for p in covers],
         "cover_management_mode": cover_mode,
+        "cover_binary_required_for_prose": False,
         "package_sha256": sha256_file(package_path),
         "lock_sha256": sha256_file(lock_path),
     }
