@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "workflow_version": "3.0.1",
   "status": "CANONICAL_ACTIVE",
   "purpose": "Close the gap between human workflow requirements and executable project validation.",
@@ -38,9 +38,12 @@
     "required_root_directory": "发布资料",
     "required_human_files": ["README.md", "书名与作者.md", "简介.md", "标签.json", "主角展示位.json", "封面要求.md"],
     "required_machine_files": ["工程元数据/PUBLICATION_PACKAGE.json", "工程元数据/PUBLICATION_PACKAGE_LOCK.json"],
-    "final_cover_required_before_chapter_production": true,
+    "final_cover_required_before_chapter_production": false,
+    "final_cover_optional_before_chapter_production": true,
     "final_cover_extensions": [".png", ".jpg", ".jpeg", ".webp"],
-    "cover_pending_may_not_be_locked": true,
+    "cover_pending_may_not_be_locked": false,
+    "cover_binary_and_sha256_are_not_prose_gates": true,
+    "final_cover_required_before_actual_upload_or_publication_when_platform_requires_cover": true,
     "human_confirmation_required": true
   },
   "quality_claims": {
