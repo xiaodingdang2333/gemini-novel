@@ -13,6 +13,8 @@ from scripts.novel_automation.length_contract import (
     load_length_contract,
     validate_length,
 )
+from scripts.novel_automation.quality_extensions import attach_quality_extension_to_status
+from scripts.novel_automation.receipts import ReceiptError, _validate_status_payload
 from scripts.novel_automation.status import build_status, materially_equal_status
 
 
@@ -83,6 +85,38 @@ class LengthAndStatusTests(unittest.TestCase):
         self.assertTrue(materially_equal_status(left, right))
         changed = build_status(**{**kwargs, "input_commit": "def"})
         self.assertFalse(materially_equal_status(left, changed))
+
+    def test_quality_extension_bound_fingerprint_validates_and_detects_tampering(self) -> None:
+        base = build_status(
+            project_id="book-001",
+            project_path="novels/Book",
+            branch="novel/book",
+            workflow_version="3.1.0",
+            validation_profile="workflow-3.1.0-current",
+            formal_until_before=0,
+            formal_until_after=3,
+            status="PASS",
+            input_commit="abc",
+            discovered_range="CH001_CH003",
+            processed_range="CH001_CH003",
+            blocking_reasons=[],
+            chapter_results=[{"chapter": "CH001", "result": "PASS"}],
+            needs_owner_action=False,
+            retryable=True,
+        )
+        quality = {
+            "schema_version": "1.0",
+            "status": "PASS",
+            "range": "CH001_CH003",
+            "chapter_sha256": {"CH001": "deadbeef"},
+        }
+        bound = attach_quality_extension_to_status(base, quality)
+        _validate_status_payload(bound)
+
+        tampered = dict(bound)
+        tampered["quality_extension_results"] = {**quality, "status": "BLOCKED"}
+        with self.assertRaisesRegex(ReceiptError, "AUTOMATION_STATUS_FINGERPRINT_MISMATCH"):
+            _validate_status_payload(tampered)
 
 
 if __name__ == "__main__":
