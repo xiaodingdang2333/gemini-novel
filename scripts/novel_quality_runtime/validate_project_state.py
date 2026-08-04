@@ -53,10 +53,9 @@ def main() -> None:
     current_ruleset = read_json(root / version["effective_ruleset_manifest"])["ruleset_id"]
     created_current = project_is_created_under_current(version=version, static=static)
     static_ruleset = static.get("effective_ruleset_id"); state_ruleset = state.get("ruleset_id")
-    if created_current:
-        if static_ruleset not in {None, current_ruleset} or state_ruleset != current_ruleset:
-            fail("NEW_PROJECT_RULESET_ID_MISMATCH", {"static": static_ruleset, "state": state_ruleset, "current": current_ruleset})
-    elif not project_ruleset_is_compatible(version=version, ruleset_id=state_ruleset):
+    if static_ruleset is not None and not project_ruleset_is_compatible(version=version, ruleset_id=static_ruleset):
+        fail("STATIC_PROJECT_RULESET_ID_INCOMPATIBLE", static_ruleset)
+    if not project_ruleset_is_compatible(version=version, ruleset_id=state_ruleset):
         fail("PROJECT_RULESET_ID_INCOMPATIBLE", state_ruleset)
 
     phase = str(state.get("phase") or ""); rank = PHASE_RANK.get(phase)
@@ -127,6 +126,7 @@ def main() -> None:
 
     print(json.dumps({
         "result": "PASS", "workflow_version": workflow_version, "project_workflow_version": state_version,
+        "project_ruleset_id": state_ruleset, "current_runtime_ruleset_id": current_ruleset,
         "project_id": state.get("project_id"), "phase": phase, "phase_rank": rank, "formal_until": formal_until,
         "next_chapter": next_chapter or None, "current_volume_id": current_volume_id,
         "current_story_stage_id": current_story_stage_id, "migration_boundary": boundary,
