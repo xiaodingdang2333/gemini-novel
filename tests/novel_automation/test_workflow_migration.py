@@ -9,7 +9,7 @@ from scripts.novel_quality_runtime.workflow_migration_check import assess_record
 
 
 class WorkflowMigrationTests(unittest.TestCase):
-    def _fixture(self, root: Path, *, project_version: str, current_layout: bool, integrity: bool, receipt: bool):
+    def _fixture(self, root: Path, *, project_version: str, current_layout: bool, integrity: bool, receipt: bool, receipt_result: str = "PASS"):
         project = root / "novels/demo"
         (project / "工程元数据").mkdir(parents=True)
         (project / "audits").mkdir(parents=True)
@@ -35,7 +35,7 @@ class WorkflowMigrationTests(unittest.TestCase):
                 "to_workflow_version": "3.1.1",
                 "project_workflow_version_preserved": True,
                 "layout_standard_id_after": "NOVEL_PROJECT_LAYOUT_CURRENT_20260804",
-                "result": "PASS",
+                "result": receipt_result,
             }
             (project / "audits/WORKFLOW_MIGRATION_3_1_0_TO_3_1_1.json").write_text(json.dumps(migration), encoding="utf-8")
         return {
@@ -90,6 +90,21 @@ class WorkflowMigrationTests(unittest.TestCase):
             self.assertEqual(result["mode"], "COMPATIBLE_PATCH_MIGRATED")
             self.assertEqual(result["project_workflow_version"], "3.1.0")
             self.assertTrue(result["project_workflow_version_preserved"])
+
+    def test_failed_migration_receipt_never_counts_as_completed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            record = self._fixture(
+                root,
+                project_version="3.1.0",
+                current_layout=True,
+                integrity=True,
+                receipt=True,
+                receipt_result="FAIL",
+            )
+            result = self._assess(root, record)
+            self.assertEqual(result["result"], "MIGRATION_REQUIRED")
+            self.assertEqual(result["required_actions"], ["WRITE_WORKFLOW_MIGRATION_RECEIPT"])
 
 
 if __name__ == "__main__":
