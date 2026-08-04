@@ -1,21 +1,63 @@
 {
-  "schema_version": "1.0",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
-  "coverage_type": "CHINESE_PUBLIC_METADATA_COLLISION_SCAN",
-  "dimensions": [
-    {"dimension": "个人预知梦", "coverage": "检索中文平台常见样本", "result": "COMMON_MOTIF"},
-    {"dimension": "全民每天预知次日", "coverage": "中文小说与平台关键词组合检索", "result": "NO_CLEAR_COMPLETE_MATCH_FOUND"},
-    {"dimension": "女主为唯一无梦者", "coverage": "中文平台角色差异组合检索", "result": "NO_CLEAR_COMPLETE_MATCH_FOUND"},
-    {"dimension": "全城从不同视角预见女主犯罪", "coverage": "中文平台开篇冲突组合检索", "result": "NO_CLEAR_COMPLETE_MATCH_FOUND"},
-    {"dimension": "社会制度依赖明日梦", "coverage": "医疗、治安、就业、婚恋与预测社会组合检索", "result": "NO_CLEAR_COMPLETE_MATCH_FOUND"},
-    {"dimension": "书名与男女主组合", "coverage": "全城都梦见我明天会杀人、程闻秋、韩峥精确检索", "result": "NO_RELEVANT_EXACT_MATCH_FOUND_IN_CURRENT_SCAN"}
+  "workflow_version": "3.1.0",
+  "selected_level": "ENHANCED",
+  "risk_receipt_ref": "工程元数据/RESEARCH_RISK_RECEIPT.json",
+  "directions": [
+    {
+      "direction_id": "D1_CHINESE_PREDICTION_NEIGHBORS",
+      "direction_name": "中文预知未来、预知犯罪与大范围预警近邻",
+      "effective_material_packs": [
+        {
+          "material_id": "D1-M1",
+          "material_ref": "研究/CHINESE_PREDICTION_COMPARABLES_20260804.md",
+          "teardown_ref": "研究/TEARDOWN_D1_中文预知未来近邻.md",
+          "legal_access_basis": "晋江文学城官方公开作品页元数据",
+          "coverage_scope": "《我的微博能算命》：个人媒介型未来/死亡信息与破案结构",
+          "dedup_key": "jjwxc-3157137-my-weibo-can-tell-fortune",
+          "status": "EFFECTIVE"
+        },
+        {
+          "material_id": "D1-M2",
+          "material_ref": "研究/CHINESE_PREDICTION_COMPARABLES_20260804.md",
+          "teardown_ref": "研究/TEARDOWN_D1_中文预知未来近邻.md",
+          "legal_access_basis": "晋江文学城官方公开作品页元数据",
+          "coverage_scope": "《御兽：从天灾降临开始》：预知梦与较大范围人群提前获知灾难",
+          "dedup_key": "jjwxc-7611648-disaster-beast-taming",
+          "status": "EFFECTIVE"
+        },
+        {
+          "material_id": "D1-M3",
+          "material_ref": "研究/CHINESE_PREDICTION_COMPARABLES_20260804.md",
+          "teardown_ref": "研究/TEARDOWN_D1_中文预知未来近邻.md",
+          "legal_access_basis": "番茄小说官方公开作品页元数据",
+          "coverage_scope": "《全民：预言师的我，带国家超神！》：个人预言能力驱动国家提前行动",
+          "dedup_key": "fanqie-7374560046837073956-prophet-country",
+          "status": "EFFECTIVE"
+        },
+        {
+          "material_id": "D1-M4",
+          "material_ref": "研究/CHINESE_PREDICTION_COMPARABLES_20260804.md",
+          "teardown_ref": "研究/TEARDOWN_D1_中文预知未来近邻.md",
+          "legal_access_basis": "晋江文学城官方公开作品页元数据",
+          "coverage_scope": "《预见凶案之后》：预见未来凶案并提前调查阻止",
+          "dedup_key": "jjwxc-2618608-foresee-crime",
+          "status": "EFFECTIVE"
+        },
+        {
+          "material_id": "D1-M5",
+          "material_ref": "研究/CHINESE_PREDICTION_COMPARABLES_20260804.md",
+          "teardown_ref": "研究/TEARDOWN_D1_中文预知未来近邻.md",
+          "legal_access_basis": "晋江文学城官方公开作品页元数据",
+          "coverage_scope": "《每天都在预言未来》：个体预言、危险成真与救人结构",
+          "dedup_key": "jjwxc-2372415-predict-future-daily",
+          "status": "EFFECTIVE"
+        }
+      ]
+    }
   ],
-  "representative_watchlist": [
-    "《早说》：个人梦见次日事件，非全民社会基础设施",
-    "《我的微博能算命》：通过工具显示他人未来或死亡，非全民明日梦",
-    "《御兽：从天灾降临开始》：部分全民提前获知灾难，核心为末世与御兽",
-    "《全民：预言师的我，带国家超神！》：个人预言能力服务国家，非全民日常预知"
-  ],
-  "coverage_limit": "公开检索不能证明全网不存在相似作品；仅证明本轮未发现明确完整同核对象。",
-  "completed_at": "2026-08-03T20:36:00+08:00"
+  "sample_selection_5n_receipt_ref": "audits/SAMPLE_SELECTION_5N_RECEIPT.json",
+  "structural_collision_matrix_ref": "audits/STRUCTURAL_COLLISION_MATRIX.json",
+  "status": "PASS",
+  "generated_at": "2026-08-04T10:24:00+08:00"
 }
