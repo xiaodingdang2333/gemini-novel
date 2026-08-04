@@ -1,24 +1,14 @@
 {
   "schema_version": "1.0",
   "request_id": "WEBNOVEL-MAYOR-5D5-20260725-D1",
-  "status": "running",
-  "updated_at": "2026-08-04T14:19:46+08:00",
+  "status": "manual_material_required",
+  "updated_at": "2026-08-04T14:19:49+08:00",
   "effective_sample_count": 0,
+  "target_effective_sample_count": 1,
+  "attempted_count": 5,
+  "total_candidate_count": 5,
+  "max_attempts": 5,
   "packet_dir": "sample-results/WEBNOVEL-MAYOR-5D5-20260725-D1/packets",
-  "progress": {
-    "stage": "candidate_finished",
-    "message": "Finished candidate 5/5.",
-    "current_index": 5,
-    "total_candidates": 5,
-    "effective_sample_count": 0,
-    "target_effective_sample_count": 1,
-    "max_attempts": 5,
-    "current_book": {
-      "title": "When Doomsday Comes, I Can Upgrade My Refuge Infinitely",
-      "author": "Xuanting_Official",
-      "channel": "Webnovel"
-    }
-  },
   "books": [
     {
       "title": "Doomsday: An Apocalyptic Prepper/Survival LitRPG",
@@ -76,5 +66,10 @@
       "failure_reason": "MANUAL_MATERIAL_REQUIRED: no explicit allowed automated acquisition basis"
     }
   ],
-  "dry_run": false
+  "dry_run": false,
+  "server_codex_deep_teardown": {
+    "requested": true,
+    "status": "blocked_no_effective_packet",
+    "scope": "packet_deep_teardown"
+  }
 }
