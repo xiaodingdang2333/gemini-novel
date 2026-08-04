@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "3c8c581193e6e8adb3b3fc6a1a45efbd9d44eb13",
-  "source_commit": "3c8c581193e6e8adb3b3fc6a1a45efbd9d44eb13",
+  "input_commit": "ee47ee1e605783b3ca9e4a1fbea086a0efa46502",
+  "source_commit": "ee47ee1e605783b3ca9e4a1fbea086a0efa46502",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -16,15 +16,13 @@
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH004",
+  "first_blocked_chapter": "CH010",
   "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH010",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+    "ABOVE_MAXIMUM"
   ],
-  "batch_first_blocked_chapter": "CH004",
+  "batch_first_blocked_chapter": "CH010",
   "batch_blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH010",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+    "ABOVE_MAXIMUM"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -623,7 +621,7 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -700,27 +698,17 @@
             ]
           }
         },
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH009_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "3cd4761fbe0f6b3195425402113aff10c155948f57c3aff0763226808f0277ca",
+        "receipt_path": "章节审查/CH009_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "1a06bb6cfe130f7d9c4aaaa97c1fed6a3e4470d3d52f00573f02d889851b6e1c",
         "draft_sha256": "a8e16353b0168c4c36d1a4ac69fa6fcbe60dc18c257e247ba961cc2383b8cd15",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH010",
@@ -732,7 +720,7 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2628,
+        "measured": 2604,
         "minimum": 2200,
         "maximum": 2600,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
@@ -740,16 +728,16 @@
         "reasons": [
           "ABOVE_MAXIMUM"
         ],
-        "body_sha256": "16db68ff93284af7af6227af1ea5754eb6ff300c28e00d9dc57bd52786c4d2f5"
+        "body_sha256": "a7513d1b098dcb0596b954b92f31d11fd2e91266c170a5939f84f47710cac6db"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2628,
+        "measured": 2604,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -826,34 +814,25 @@
             ]
           }
         },
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH010_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "bb048ffabc61f82f2fc2973c64565433b96002fa3d8693026d49ddcee66b6380",
-        "draft_sha256": "29a9176a9151ff80faae878c70a6b9c097e2fb03ad1deb25c1b0d22392a6d80a",
+        "receipt_path": "章节审查/CH010_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "d1c2c2114b6d4cbabcea85da41e9a61abae3e34edbb44085bf9a9076c4d96a67",
+        "draft_sha256": "35e6a13ef006a5ea1694c19364ef438f938915865af49aba2dad2a1e6ff305a6",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "ABOVE_MAXIMUM",
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+        "ABOVE_MAXIMUM"
       ]
     }
   ],
-  "fingerprint": "bdc373d90e2c06590d6e339eb38ee3b956b8150671197c86c69c8577a0bb3a54",
+  "fingerprint": "20fa85ac1ab8fe7fc301c3ba4d81c8d5af40a2b11cea3c048bfb053093b82860",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-04T16:51:22.345366+00:00",
+  "checked_at": "2026-08-04T16:51:53.336748+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "b8b482eae4f252b71873c91077fdb92c53e6ea274591b8a1234f9056d9441816",
@@ -861,9 +840,9 @@
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
-    "status": "BLOCKED",
+    "status": "PASS",
     "range": "CH004_CH010",
-    "generated_at": "2026-08-04T16:51:22.344083+00:00",
+    "generated_at": "2026-08-04T16:51:53.353385+00:00",
     "legacy_default": false,
     "config": {
       "opening_review_required": true,
@@ -904,9 +883,8 @@
     "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
     "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
     "project_requirements_compliance": {
-      "schema_version": "1.0",
-      "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
-      "range": "CH004_CH010",
+      "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH004_CH010.json",
+      "sha256": "3ac9e04644cb9755a79654e629a35e219baf1f7e578e060da997548f6d3b4868",
       "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
       "chapter_sha256": {
         "CH004": "6a5a886123ec93ed5861e33b74b872d7e8e015472ba84bff59de9b64a4dbf648",
@@ -914,40 +892,26 @@
         "CH006": "d4b0a5739f6332694c02bad06cad3cc149e809a74e4e151813a8f681a29ec7af",
         "CH007": "9c9d4fc7d9ea149e2b46d0ed731f0184f8e531bda85c3983a016baecbb9fb49f",
         "CH008": "2141e68adb20b651c9fb63c3442e8f4dba8ac980d4da8258a365e688fe35adeb",
-        "CH009": "237f280a8e76898468ab841d52772cc527eceffda38290da16788f08ce619980",
-        "CH010": "8fcf0c0efc84a2bf82404f2755ca549f4ee58e663c5642b3db31bfb3d1f0020d"
-      },
-      "reviewed_by": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW",
-      "reviewed_at": "2026-08-04T08:01:00+00:00",
-      "result": "PASS",
-      "findings": [
-        "CH004继续用程闻秋查旧事故档案的具体动作解释她的职业，不靠复杂机构名或系统百科说明推进世界观。",
-        "CH005让韩峥通过真实风险复核展示审核员职责，普通读者只需理解他在决定风险等级和现实行动，不需要记虚构职称体系。",
-        "CH006把无梦者舆论落到住址、病历、快递、消防通道和权限回收等现实代价，维持番茄读者可直接感受的生活层表达。",
-        "CH007至CH008的核心突破均由人物主动复核、医学检查和设备查询取得，没有给程闻秋预知外挂，也没有让韩峥替她完成主线判断。",
-        "CH009的顾明远以交通路线、客流和真实预警收益与女主争论，不用脸谱化邪恶AI或长篇反派宣言替代冲突。",
-        "CH010由程闻秋逐项核算离城、隔离和封站的现实副作用后主动接手自己的17:17事故，兑现女主主动选择与‘未来是参考而非命令’的核心要求。",
-        "七章均未出现研究样本的专名、标志性句式或连续事件链复用，剧情增量来自本书既有共同梦、无梦者、上下文缺口和风险治理发动机。",
-        "CH004至CH010保持第三人称限知与已锁BOOK_VOICE_CARD声纹，职业、制度和科幻设定优先通过行动、人话和现实损失展示。"
-      ]
+        "CH009": "a8e16353b0168c4c36d1a4ac69fa6fcbe60dc18c257e247ba961cc2383b8cd15",
+        "CH010": "35e6a13ef006a5ea1694c19364ef438f938915865af49aba2dad2a1e6ff305a6"
+      }
     },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH004_CH010.json",
-      "sha256": "22a59cc76a15da7fcf6cea080cbaac6bb5f10e91b2e29377f040aef015c0b1d5",
+      "sha256": "c674875c39ac551069267489686ddcbdbd6fe1fb1148a36a80a44d5013837ef8",
       "result": "PASS",
       "warning_count": 0
     },
     "isolated_review": {
       "required": true,
       "reason": "BOUNDARY_CH010",
-      "deferred": false,
+      "deferred": true,
       "evidence": null
     },
-    "blocking_reasons": [
-      "WEB_SESSION_HANDOFF_INVALID:CH010",
-      "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+    "blocking_reasons": [],
+    "warnings": [
+      "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
     ],
-    "warnings": [],
     "chapter_sha256": {
       "CH004": "6a5a886123ec93ed5861e33b74b872d7e8e015472ba84bff59de9b64a4dbf648",
       "CH005": "7307b1a8fe1fd432527e3f9444abebe5612a4351d19ba667df24a0ccb239304d",
@@ -955,7 +919,7 @@
       "CH007": "9c9d4fc7d9ea149e2b46d0ed731f0184f8e531bda85c3983a016baecbb9fb49f",
       "CH008": "2141e68adb20b651c9fb63c3442e8f4dba8ac980d4da8258a365e688fe35adeb",
       "CH009": "a8e16353b0168c4c36d1a4ac69fa6fcbe60dc18c257e247ba961cc2383b8cd15",
-      "CH010": "29a9176a9151ff80faae878c70a6b9c097e2fb03ad1deb25c1b0d22392a6d80a"
+      "CH010": "35e6a13ef006a5ea1694c19364ef438f938915865af49aba2dad2a1e6ff305a6"
     }
   }
 }
