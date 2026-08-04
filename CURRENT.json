@@ -1,8 +1,8 @@
 {
-  "schema_version": "3.1",
+  "schema_version": "3.2",
   "repository": "xiaodingdang2333/chatgpt-novel-production-system",
   "system": {
-    "workflow_version": "3.1.0",
+    "workflow_version": "3.1.1",
     "workflow_path": "workflow/current",
     "status": "CANONICAL_ACTIVE",
     "human_entry": "workflow/current/WORKFLOW_CURRENT.md",
@@ -16,6 +16,7 @@
     "ai_texture_scan_policy": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
     "isolated_codex_review_policy": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
     "project_requirements_policy": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
+    "reliability_hardening_policy": "workflow/current/RELIABILITY_HARDENING_POLICY.json",
     "canonical_runtime": "scripts/novel_quality_runtime/validate_workflow.py",
     "project_state_runtime": "scripts/novel_quality_runtime/validate_project_state.py",
     "chapter_runtime": "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
@@ -70,6 +71,21 @@
     "project_creative_rules_override_generic_creative_rules": true,
     "non_degradable_baselines": ["no_plagiarism_or_protected_copying", "no_forged_human_platform_server_or_model_evidence", "exact_current_text_hash_binding", "git_remote_advance_and_atomic_promotion_safety", "no_force_push_or_destructive_overwrite", "explicit_publication_authorization_required", "no_backdated_project_requirements"]
   },
+  "reliability_hardening": {
+    "active_dynamic_state_source": "PROJECT_STATE_ONLY",
+    "clean_diverged_dispatcher_worktree": "AUTO_REBUILD",
+    "dirty_diverged_dispatcher_worktree": "FAIL_CLOSED_PRESERVE",
+    "web_evidence_binding_source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
+    "post_incident_process_review": "REQUIRED_AFTER_RESOLUTION",
+    "workflow_change_requires_user_approval": true,
+    "policy_ref": "workflow/current/RELIABILITY_HARDENING_POLICY.json"
+  },
+  "incident_process_rule": {
+    "after_each_resolved_production_problem": "ASSESS_WORKFLOW_CAUSE_AND_RECURRENCE_PREVENTION",
+    "if_workflow_optimization_can_prevent_recurrence": "EXPLAIN_PROPOSAL_AND_REQUEST_USER_APPROVAL",
+    "canonical_workflow_mutation_before_user_approval": "FORBIDDEN",
+    "after_user_approval": "IMPLEMENT_WITH_REGRESSION_OR_E2E_TEST_BEFORE_RESUMING_NORMAL_PRODUCTION"
+  },
   "market_kb": {
     "path": "market-kb",
     "book_asset_index_json": "market-kb/书目索引.json",
@@ -83,5 +99,5 @@
     "range_review_schema_ref": "workflow/source-contamination/SOURCE_CONTAMINATION_REVIEW_SCHEMA.json",
     "external_collision_discovery_required_before_chapter_1": true
   },
-  "updated_at": "2026-08-04T00:30:00+08:00"
+  "updated_at": "2026-08-04T18:00:00+08:00"
 }
