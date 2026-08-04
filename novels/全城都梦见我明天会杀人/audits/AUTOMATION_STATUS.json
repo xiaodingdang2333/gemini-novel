@@ -16,11 +16,11 @@
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH008",
+  "first_blocked_chapter": "CH009",
   "blocking_reasons": [
     "ABOVE_MAXIMUM"
   ],
-  "batch_first_blocked_chapter": "CH008",
+  "batch_first_blocked_chapter": "CH009",
   "batch_blocking_reasons": [
     "ABOVE_MAXIMUM"
   ],
@@ -492,19 +492,17 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2625,
+        "measured": 2597,
         "minimum": 2200,
         "maximum": 2600,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "result": "BLOCKED",
-        "reasons": [
-          "ABOVE_MAXIMUM"
-        ],
-        "body_sha256": "a9cfb8ce76d297e96c3083240bb79fb920d0a8bac53817787c2a4e4cb1075669"
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "0b01ca3dcef2fcb06d71ef55909814479a26707cdebbf3216f49289ddfae5c2b"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2625,
+        "measured": 2597,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -589,16 +587,14 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH008_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "5450eeaaf96b87cbdc42282ec1cef78e876498310941f321d1f6b08d01891f57",
-        "draft_sha256": "aaad91ad721165a03be1c7b0be95320eae342a2b70ccda57227a1ccf2881c8c5",
+        "receipt_sha256": "4323bfe90c56ead2826e254b81b797f92e80ba81066871b173b2e1af86b6a165",
+        "draft_sha256": "2141e68adb20b651c9fb63c3442e8f4dba8ac980d4da8258a365e688fe35adeb",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "ABOVE_MAXIMUM"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH009",
@@ -837,10 +833,10 @@
       ]
     }
   ],
-  "fingerprint": "45291253f20eab175c892edb1ad35172c4f742fc11a7c1b56dcc264e3eb495c7",
+  "fingerprint": "d7a31ac3b9291b205b562b384c4f835a98792a27e15d5858983a45ddedea2754",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-04T16:38:30.400344+00:00",
+  "checked_at": "2026-08-04T16:39:31.474618+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "b8b482eae4f252b71873c91077fdb92c53e6ea274591b8a1234f9056d9441816",
@@ -850,7 +846,7 @@
     "quality_extension_version": "quality-extension-1.0.0",
     "status": "PASS",
     "range": "CH004_CH010",
-    "generated_at": "2026-08-04T16:37:19.501707+00:00",
+    "generated_at": "2026-08-04T16:39:31.491790+00:00",
     "legacy_default": false,
     "config": {
       "opening_review_required": true,
@@ -892,21 +888,21 @@
     "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
     "project_requirements_compliance": {
       "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH004_CH010.json",
-      "sha256": "82cd95868acc5cf96e2808a71fefa4132286c69bb2731fae9bac60bd814bb9fe",
+      "sha256": "38fd09df47fe90e8aee2fcd0c9fd32ac300d2c30189d3a0e6863ceaad284429c",
       "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
       "chapter_sha256": {
         "CH004": "6a5a886123ec93ed5861e33b74b872d7e8e015472ba84bff59de9b64a4dbf648",
         "CH005": "7307b1a8fe1fd432527e3f9444abebe5612a4351d19ba667df24a0ccb239304d",
         "CH006": "d4b0a5739f6332694c02bad06cad3cc149e809a74e4e151813a8f681a29ec7af",
         "CH007": "9c9d4fc7d9ea149e2b46d0ed731f0184f8e531bda85c3983a016baecbb9fb49f",
-        "CH008": "aaad91ad721165a03be1c7b0be95320eae342a2b70ccda57227a1ccf2881c8c5",
+        "CH008": "2141e68adb20b651c9fb63c3442e8f4dba8ac980d4da8258a365e688fe35adeb",
         "CH009": "b69e87828d7423fd55b4fb8fd0ce02ca22e7d9e0adabb2f95f49ef577d8024e9",
         "CH010": "a5237b03af041a208133a9cd35124d89ba5dcfd038ed5fb1deb008d26f6fee7e"
       }
     },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH004_CH010.json",
-      "sha256": "6faa643f63626c090d08f1646cb48f8062d6f0d21005d5e55184deb7b1c7300b",
+      "sha256": "782e1e0904ec5394a0ae5a2454f3526191efc655eabe1f56fe146dedb762c359",
       "result": "PASS",
       "warning_count": 0
     },
@@ -925,7 +921,7 @@
       "CH005": "7307b1a8fe1fd432527e3f9444abebe5612a4351d19ba667df24a0ccb239304d",
       "CH006": "d4b0a5739f6332694c02bad06cad3cc149e809a74e4e151813a8f681a29ec7af",
       "CH007": "9c9d4fc7d9ea149e2b46d0ed731f0184f8e531bda85c3983a016baecbb9fb49f",
-      "CH008": "aaad91ad721165a03be1c7b0be95320eae342a2b70ccda57227a1ccf2881c8c5",
+      "CH008": "2141e68adb20b651c9fb63c3442e8f4dba8ac980d4da8258a365e688fe35adeb",
       "CH009": "b69e87828d7423fd55b4fb8fd0ce02ca22e7d9e0adabb2f95f49ef577d8024e9",
       "CH010": "a5237b03af041a208133a9cd35124d89ba5dcfd038ed5fb1deb008d26f6fee7e"
     }
