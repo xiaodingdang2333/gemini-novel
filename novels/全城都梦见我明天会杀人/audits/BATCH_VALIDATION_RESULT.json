@@ -2,17 +2,16 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "09a975df1b7119187816c6e99024999609e90f87",
-  "fingerprint": "ed68ee3707f7ed0ac5ba08ece2c2a03ae2ecaa7ccc7d5c09244aa7a61aef0b25",
+  "source_commit": "7e0d2ac0477af3c11a04835e2044d69f87725278",
+  "fingerprint": "8f78ced82663123c42cf5eb341c47a3e620344494f37e385b54282e53cfb90cb",
   "requested_range": "CH004-CH010",
   "promoted_range": null,
   "formal_until_before": 3,
   "formal_until_after": 3,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH004",
+  "first_blocked_chapter": "CH009",
   "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH010",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+    "ABOVE_MAXIMUM"
   ],
   "chapter_results": [
     {
@@ -647,7 +646,7 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -724,14 +723,10 @@
             ]
           }
         },
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
-        ],
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH009_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "361b3701f6058e87c3de6b5757511625af44e264675cf54c3a9a96a1ba03dc17",
+        "receipt_path": "章节审查/CH009_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "22d955c9b881260934add46d9502a0d7cf3ad1cb2455e7f687e219e9e36ac076",
         "draft_sha256": "4834ebaa6dbdad702c3e2b691b9017f0b2a8828b9cd1a74f23c33c0921336898",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
@@ -739,10 +734,7 @@
       },
       "result": "BLOCKED",
       "reasons": [
-        "ABOVE_MAXIMUM",
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
+        "ABOVE_MAXIMUM"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH009_你们正在制造17点17分.md",
@@ -878,11 +870,11 @@
       }
     }
   ],
-  "checked_at": "2026-08-04T16:40:32.332491+00:00",
+  "checked_at": "2026-08-04T16:40:44.726030+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": true,
+    "repair_required": false,
     "chapter_bindings": {
       "CH004": {
         "draft_ref": "草稿/CH004_旧档案里也少了一段.md",
