@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "PASS",
+  "status": "BLOCKED",
   "range": "CH004_CH010",
-  "generated_at": "2026-08-04T16:58:52.407436+00:00",
+  "generated_at": "2026-08-04T17:00:58.495563+00:00",
   "legacy_default": false,
   "config": {
     "opening_review_required": true,
@@ -45,7 +45,7 @@
   "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
   "project_requirements_compliance": {
     "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH004_CH010.json",
-    "sha256": "3b778db2057f76be648978d682454449bacfce5af691a361db75bf59431c887c",
+    "sha256": "b69c530aaf56325bad4a034ee2b0163ba7e153b62739870b0f0d478c2a132a67",
     "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
     "chapter_sha256": {
       "CH004": "6a5a886123ec93ed5861e33b74b872d7e8e015472ba84bff59de9b64a4dbf648",
@@ -54,25 +54,31 @@
       "CH007": "c97489734bba0b738bfa11169fa5e1604a7c30f21577c064a65f961168bfa236",
       "CH008": "2141e68adb20b651c9fb63c3442e8f4dba8ac980d4da8258a365e688fe35adeb",
       "CH009": "6093a7968f85f7bcc2059610f11c62a650c15f5319d9bbd4c553f9005a58e8c5",
-      "CH010": "fe7eedc56901f851b7aafd0add00182657d1e42f883e4865c784433708cee22f"
+      "CH010": "b828ca94e4fe81158fa1914e356d03fb5259dd81f735e3b5b62680c8ef078c14"
     }
   },
   "ai_texture_scan": {
     "ref": "audits/AI_TEXTURE_SCAN_CH004_CH010.json",
-    "sha256": "6da33654607031bcc0fa549ec22f8f1ab63eee4d79895c6cc515cdcb189c8f20",
+    "sha256": "dafcaf04ca1195598755586f0ee4959d006a1d038d6e417d1ee05a730113951c",
     "result": "PASS",
     "warning_count": 0
   },
   "isolated_review": {
     "required": true,
     "reason": "BOUNDARY_CH010",
-    "deferred": true,
-    "evidence": null
+    "deferred": false,
+    "evidence": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH004_CH010.json",
+      "sha256": "69c22d51bc87b0b40b21210332e077fb584b36d74eac23298add4b6722ca188a",
+      "result": "TARGETED_REVISION_REQUIRED",
+      "review_reason": "BOUNDARY_CH010",
+      "executor": "codex-cli-0.146.0:configured-default-model"
+    }
   },
-  "blocking_reasons": [],
-  "warnings": [
-    "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
+  "blocking_reasons": [
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
+  "warnings": [],
   "chapter_sha256": {
     "CH004": "6a5a886123ec93ed5861e33b74b872d7e8e015472ba84bff59de9b64a4dbf648",
     "CH005": "7307b1a8fe1fd432527e3f9444abebe5612a4351d19ba667df24a0ccb239304d",
@@ -80,6 +86,6 @@
     "CH007": "c97489734bba0b738bfa11169fa5e1604a7c30f21577c064a65f961168bfa236",
     "CH008": "2141e68adb20b651c9fb63c3442e8f4dba8ac980d4da8258a365e688fe35adeb",
     "CH009": "6093a7968f85f7bcc2059610f11c62a650c15f5319d9bbd4c553f9005a58e8c5",
-    "CH010": "fe7eedc56901f851b7aafd0add00182657d1e42f883e4865c784433708cee22f"
+    "CH010": "b828ca94e4fe81158fa1914e356d03fb5259dd81f735e3b5b62680c8ef078c14"
   }
 }
