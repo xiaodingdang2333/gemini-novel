@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate 3.1 server contracts while reusing the mature sample validators."""
+"""Validate 3.1.x server contracts while reusing the mature sample validators."""
 from __future__ import annotations
 
 import json
@@ -65,7 +65,8 @@ def validate_write(path: Path, errors: list[str], workflow_version: str, ruleset
         require(data, field, path, errors)
     if data.get("schema_version") != "1.5": errors.append(f"{path}: schema_version must be 1.5")
     if data.get("workflow_version") != workflow_version: errors.append(f"{path}: workflow_version must be {workflow_version}")
-    if data.get("quality_profile") != "workflow-3.1.0-current": errors.append(f"{path}: quality_profile must be workflow-3.1.0-current")
+    expected_profile = f"workflow-{workflow_version}-current"
+    if data.get("quality_profile") != expected_profile: errors.append(f"{path}: quality_profile must be {expected_profile}")
     if data.get("effective_ruleset_id") != ruleset_id: errors.append(f"{path}: effective_ruleset_id must match current ruleset")
     if data.get("target_mode") != "continue_formal" or data.get("allow_server_codex") is not True: errors.append(f"{path}: explicit server writing contract invalid")
     if data.get("base_branch") != "main" or data.get("auto_upload_to_drafts_after_write") is not False: errors.append(f"{path}: server write must use main base and must not auto-upload")

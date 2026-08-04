@@ -35,6 +35,76 @@ class GitContractTests(unittest.TestCase):
             command = run.call_args.args[0]
             self.assertEqual(command[:3], ["git", "-c", "core.quotePath=false"])
 
+    def _worktree_fixture(self, root: Path) -> tuple[Path, SubprocessGitBackend]:
+        remote = root / "remote.git"
+        source = root / "source"
+        subprocess.check_call(["git", "init", "--bare", "-q", str(remote)])
+        subprocess.check_call(["git", "clone", "-q", str(remote), str(source)])
+
+        def git(*args: str) -> str:
+            return subprocess.check_output(["git", *args], cwd=source, text=True).strip()
+
+        git("config", "user.email", "fixture@example.test")
+        git("config", "user.name", "Fixture")
+        (source / "base.txt").write_text("base\n", encoding="utf-8")
+        git("add", "base.txt")
+        git("commit", "-qm", "base")
+        git("branch", "-M", "main")
+        git("push", "-u", "origin", "main")
+        git("checkout", "-qb", "novel/book")
+        (source / "branch.txt").write_text("first history\n", encoding="utf-8")
+        git("add", "branch.txt")
+        git("commit", "-qm", "first production history")
+        git("push", "-u", "origin", "novel/book")
+        git("checkout", "-q", "main")
+        return source, SubprocessGitBackend(source_repo=source, runner_root=root / "runner")
+
+    @staticmethod
+    def _rewrite_production_branch(source: Path, text: str) -> str:
+        def git(*args: str) -> str:
+            return subprocess.check_output(["git", *args], cwd=source, text=True).strip()
+
+        git("checkout", "-qB", "novel/book", "main")
+        (source / "branch.txt").write_text(text + "\n", encoding="utf-8")
+        git("add", "branch.txt")
+        git("commit", "-qm", "replacement production history")
+        git("push", "--force", "origin", "novel/book")
+        replacement = git("rev-parse", "HEAD")
+        git("checkout", "-q", "main")
+        return replacement
+
+    def test_prepare_worktree_rebuilds_clean_diverged_cache(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, backend = self._worktree_fixture(root)
+            first = backend.prepare_worktree(branch="novel/book", project_id="novel/book")
+            old_head = first.commit
+            replacement = self._rewrite_production_branch(source, "replacement history")
+            self.assertNotEqual(old_head, replacement)
+
+            refreshed = backend.prepare_worktree(branch="novel/book", project_id="novel/book")
+
+            self.assertEqual(refreshed.commit, replacement)
+            self.assertEqual(
+                subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=refreshed.worktree, text=True).strip(),
+                replacement,
+            )
+
+    def test_prepare_worktree_preserves_dirty_diverged_cache(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, backend = self._worktree_fixture(root)
+            first = backend.prepare_worktree(branch="novel/book", project_id="novel/book")
+            dirty_file = first.worktree / "local-only.txt"
+            dirty_file.write_text("preserve me\n", encoding="utf-8")
+            self._rewrite_production_branch(source, "replacement history")
+
+            with self.assertRaisesRegex(GitBackendError, "CACHED_WORKTREE_DIVERGED_DIRTY"):
+                backend.prepare_worktree(branch="novel/book", project_id="novel/book")
+
+            self.assertTrue(dirty_file.is_file())
+            self.assertEqual(dirty_file.read_text(encoding="utf-8"), "preserve me\n")
+
     def test_business_source_commit_skips_dispatcher_receipt_only_commit(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

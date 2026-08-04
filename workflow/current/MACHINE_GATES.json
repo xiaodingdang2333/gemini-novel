@@ -1,1 +1,464 @@
-{"schema_version":"1.6","workflow_version":"3.1.0","failure_mode":"FAIL_CLOSED_WITH_PLAIN_LANGUAGE_STATUS_CARD","integrity_policy_ref":"workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json","english_native_review_policy_ref":"workflow/current/ENGLISH_NATIVE_REVIEW_POLICY.json","ai_texture_scan_policy_ref":"workflow/current/AI_TEXTURE_SCAN_POLICY.json","isolated_codex_review_policy_ref":"workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json","project_requirements_policy_ref":"workflow/current/PROJECT_REQUIREMENTS_POLICY.md","gates":{"ROUTING":{"before":"ANY_WORK","requires":["version_current_match","current_route_match","ruleset_closure_pass","active_project_pointer_valid"]},"PROJECT_BRIEF":{"before":"RESEARCH","requires":["genre","target_platform","minimum_word_count","main_line","romance_level","forbidden_elements","success_definition","human_confirmed"]},"RESEARCH":{"before":"BOOK_DIRECTION_OPTIONS","requires":["risk_receipt","research_coverage_receipt","legal_sources","verifiable_scope","effective_material_coverage","deduplication","structure_teardown","collision_review"],"risk_policy_ref":"workflow/current/RESEARCH_RISK_POLICY.json","coverage_schema_ref":"workflow/current/RESEARCH_COVERAGE.schema.json","enhanced_research_requires_5n":true,"news_creative_seed_allowed_only_when_direction_or_stage_lacks_distinct_engine":true,"news_one_to_one_adaptation_forbidden":true},"BOOK_DIRECTION":{"before":"SELECTED_DIRECTION_MASTER_PLAN","requires":["two_to_three_materially_distinct_complete_options","creative_core_complete","replaceability_test_pass","human_selection"],"repeat_second_option_round":false},"PROJECT_REQUIREMENTS_DIRECTORY":{"before":["CH001_TASK","NEW_PROSE"],"applies_when":["project_created_under_3.1.0"],"requires":["project_requirements_directory_present","empty_directory_allowed","non_degradable_override_absent"],"legacy_project_missing_directory_result":"NOT_APPLICABLE"},"PROJECT_REQUIREMENTS_COMPLIANCE":{"before":"FORMAL_PROMOTION","applies_when":["project_requirements_directory_contains_active_files"],"requires":["effective_requirements_snapshot","requirements_file_hashes","batch_compliance_receipt","receipt_bound_to_requirements_sha","receipt_bound_to_all_candidate_sha","result_pass"],"requirements_change_result":"OLD_COMPLIANCE_AND_ISOLATED_RECEIPTS_STALE"},"MASTER_PLAN":{"before":["FINAL_PUBLICATION_PACKAGE","CH001_TASK","NEW_PROSE"],"requires":["selected_direction_binding","whole_book_core","current_volume_chapter_plan","next_volume_group_plan","future_volume_directions","human_confirmation"],"planning_policy_ref":"workflow/current/ROLLING_PLAN_POLICY.json"},"STORY_STAGE":{"before":"CHAPTER_TASKS_FOR_STAGE","requires":["seven_group_structure","current_volume_match","chapter_range_valid","source_collision_status"],"schema_ref":"workflow/current/STORY_STAGE_SEVEN_STEP.schema.json"},"BOOK_OPENING_DESIGN":{"before":["CH001_TASK","CH001_WRITE_AUTHORIZATION"],"applies_when":["new_project","project_before_ch001_write_authorization"],"requires":["first_200_abnormal_fact","chapter_1_core_problem","chapter_1_protagonist_goal","chapter_1_core_selling_point","chapter_1_reader_question","first_3_chapters_first_material_change","mainline_causal_relevance"],"policy_ref":"workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json"},"PUBLICATION_PACKAGE":{"before":["BOOK_CREATION_OR_UPLOAD","CH001_TASK","CHAPTER_PRODUCTION"],"requires":["master_plan_locked","title","synopsis","tags","lead_display","cover_direction","human_confirmation","publication_directory_present","human_readable_publication_files_present","publication_package_lock_present","final_cover_blob_present"],"required_directory":"发布资料","required_human_files":["README.md","书名与作者.md","简介.md","标签.json","主角展示位.json","封面要求.md"],"required_machine_files":["工程元数据/PUBLICATION_PACKAGE.json","工程元数据/PUBLICATION_PACKAGE_LOCK.json"],"synopsis_gate_ref":"workflow/current/SYNOPSIS_GATE.json","cover_prompt_requires_human_approval":true,"final_cover_requires_human_confirmation":true,"cover_pending_may_not_enter_chapter_production":true},"CHAPTER_WRITE":{"before":"DRAFT_PROSE","requires":["immutable_chapter_task","separate_write_authorization","immutable_prewrite_state_snapshot","volume_plan_ref","story_stage_ref","target_length_min","target_length_max","effective_project_requirements_read_when_enabled"]},"CHAPTER_FAST_CHECK":{"before":"FORMAL_PROMOTION","requires":["task_completed","continuity_pass","character_pass","source_risk_pass","readability_pass","exact_body_non_whitespace_metrics","exact_metrics_match_current_formal_blob","length_contract_pass"],"estimates_forbidden":true,"executor_review_cannot_override_numeric_failure":true},"AI_TEXTURE_SCAN":{"before":"FORMAL_PROMOTION","applies_when":["any_candidate_batch"],"requires":["server_deterministic_scan","all_candidate_hashes_bound","recent_formal_window_recorded","no_prompt_leak","no_long_paragraph_reuse","configured_project_warning_escalations_applied"],"ordinary_warning_result":"DO_NOT_BLOCK_UNLESS_PROJECT_ESCALATED","policy_ref":"workflow/current/AI_TEXTURE_SCAN_POLICY.json"},"ISOLATED_CODEX_REVIEW":{"before":"FORMAL_PROMOTION","applies_when":["new_project_ch001_ch003","cross_ch010","cross_ch020","cross_ch030","future_20_chapter_boundary","story_stage_end_trigger","major_rewrite_trigger"],"requires":["calibration_receipt_pass","review_command_hash_match","executor_match","whitelist_packet","repository_access_false","all_candidate_hashes_bound","requirements_hash_bound","six_dimensions_complete","result_pass"],"targeted_revision_result":"BLOCK_FORMAL_PROMOTION_WITH_REPORT","reviewer_prose_edit_forbidden":true,"probability_score_forbidden":true,"human_reader_claim_forbidden":true,"policy_ref":"workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json"},"ENGLISH_NATIVE_REVIEW":{"before":"FORMAL_PROMOTION","applies_when_any":["00_PROJECT.language_is_English","00_PROJECT.primary_language_is_English","PROJECT_STATE.native_english_style_gate_is_active"],"requires":["direct_english_conception","independent_native_review_artifact","grammar_and_punctuation_pass","idiomatic_collocation_pass","natural_dialogue_pass","native_narrative_rhythm_pass","no_chinese_syntax_transfer","no_sentence_by_sentence_translation_trace","pov_and_tense_consistency_pass","genre_register_fit_pass","mobile_serial_readability_pass","character_voice_consistency_pass"],"required_artifact_pattern":"audits/NATIVE_ENGLISH_REVIEW_CH{num:03d}.json","required_result":"PASS","missing_or_failed_result":"BLOCK_FORMAL_PROMOTION","policy_ref":"workflow/current/ENGLISH_NATIVE_REVIEW_POLICY.json"},"BOOK_OPENING_AUDIT":{"before":"CH001_FORMAL_PROMOTION","applies_when":["new_project","project_before_ch001_write_authorization","project_with_ch001_to_ch003_only"],"requires":["first_200_gate_pass","first_1000_gate_pass","chapter_1_end_gate_pass","score_at_least_80","mainline_causal_relevance","source_originality_pass"],"policy_ref":"workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json"},"FIRST_THREE_CHAPTER_PAYOFF":{"before":"CH004_WRITE_AUTHORIZATION","applies_when":["new_project","project_with_ch001_to_ch003_only"],"requires":["core_selling_point_materially_demonstrated","real_cognition_or_situation_change","opening_promise_not_abandoned","isolated_opening_review_pass"],"policy_ref":"workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json"},"VOLUME_OPENING_LIGHT_GATE":{"before":"NEW_VOLUME_FIRST_CHAPTER_FORMAL_PROMOTION","applies_when":["existing_project_after_ch003","new_volume_first_chapter"],"requires_any_one":["abnormality","contrast","crisis","goal_change","relationship_change","new_cost_or_opportunity"],"hard_score_required":false,"policy_ref":"workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json"},"FORMAL_PROMOTION":{"requires":["exact_current_blob","single_evidence_bundle","exact_numeric_metrics","fact_delta","immutable_before_and_after_state_snapshots","atomic_state_update","committed_transaction","due_cycle_reviews_pass","conditional_language_gates_pass","quality_extension_result_pass","ai_texture_receipt_hash_bound","isolated_review_receipt_hash_bound_when_due","project_requirements_hash_bound_when_enabled"]},"PROJECT_INTEGRITY_BEFORE_QUALITY_CLAIM_OR_MERGE":{"before":["RANGE_QUALITY_PASS","READY_FOR_REVIEW","MERGE_TO_MAIN"],"requires":["explicit_target_project_path","all_formal_chapters_checked","per_chapter_numeric_manifest","zero_blocked_chapters","publication_package_complete","receipt_bound_to_current_formal_blob_set","validator_bound_in_receipt","required_language_review_artifacts_present","required_quality_extension_evidence_present"],"active_project_pointer_is_not_sufficient":true,"runtime":"scripts/novel_quality_runtime/validate_any_project_integrity.py","no_receipt_result":"BLOCKED"},"RETROSPECTIVE_ARTIFACTS":{"requires":["marked_retrospective","cannot_impersonate_prewrite_authorization","fresh_exact_numeric_revalidation","no_automatic_pass"],"quality_claim_before_revalidation":"BLOCKED"},"UPLOAD":{"requires":["formal_current_blob","upload_authorization","idempotent_target","project_integrity_receipt_pass"],"draft_upload_is_publication":false},"MAJOR_CHANGE":{"requires_human_confirmation":true,"triggers_ref":"workflow/current/ROLLING_PLAN_POLICY.json"},"LEGACY_PROJECT_MIGRATION":{"before":"NEXT_NEW_CHAPTER_TASK","requires":["migration_boundary","current_route_migrated","dynamic_state_migrated","current_volume_pointer","plain_status_card","story_stage_files","explicit_project_integrity_scan"],"opening_policy":"NO_RETROACTIVE_BLOCK_AFTER_CH003;NEXT_VOLUME_LIGHT_GATE","project_requirements_policy":"NO_RETROACTIVE_DIRECTORY_OR_COMPLIANCE_GATE","quality_extension_policy":"DETERMINISTIC_SCAN_ON_NEXT_TOUCH;ISOLATED_REVIEW_AT_NEXT_FUTURE_BOUNDARY","english_native_review_policy":"APPLY_ON_NEXT_TOUCHED_CHAPTER;REQUIRE_BEFORE_NEW_RANGE_QUALITY_CLAIM"},"CREATIVE_CORE":{"before":["MASTER_PLAN_LOCK","NEW_PROSE"],"applies_when":["PROJECT_CREATED_UNDER_3_1_0"],"requires":["human_confirmed_locked","reader_promise","story_engine","unique_relationship_pressure","irreversible_cost","distinct_win_condition","replaceability_test_pass"]},"BOOK_VOICE_CARD":{"before":"CH004_WRITE_AUTHORIZATION","applies_when":["PROJECT_CREATED_UNDER_3_1_0"],"requires":["source_range_ch001_ch003","narrative_distance","explanation_boundary","character_observation_differences","dialogue_boundaries","forbidden_generic_patterns"]},"WEB_SESSION_HANDOFF":{"before":"NEXT_WEB_SESSION_AFTER_CONFIGURED_BOUNDARY","applies_when":["PROJECT_CREATED_UNDER_3_1_0","BOUNDARY_CROSSED"],"requires":["exact_candidate_batch_sha256","requirements_sha256","book_voice_card_ref","current_volume_ref","current_story_stage_ref","next_action","recent_chapter_refs","open_debts","character_state_summary"]},"EDITORIAL_READINESS":{"before":["UPLOAD_AUTHORIZATION","SUBMISSION_PACKAGE"],"requires":["calibrated_context_isolated_review_pass","opening_middle_and_latest_formal_sample","exact_formal_sha256","project_requirements_sha256","human_editor_certificate_claim_forbidden"]}},"creative_core_schema_ref":"workflow/current/CREATIVE_CORE.schema.json","book_voice_card_schema_ref":"workflow/current/BOOK_VOICE_CARD.schema.json","web_session_handoff_schema_ref":"workflow/current/WEB_SESSION_HANDOFF.schema.json","editorial_readiness_schema_ref":"workflow/current/EDITORIAL_READINESS_REVIEW.schema.json"}
+{
+  "schema_version": "1.6",
+  "workflow_version": "3.1.1",
+  "failure_mode": "FAIL_CLOSED_WITH_PLAIN_LANGUAGE_STATUS_CARD",
+  "integrity_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
+  "english_native_review_policy_ref": "workflow/current/ENGLISH_NATIVE_REVIEW_POLICY.json",
+  "ai_texture_scan_policy_ref": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
+  "isolated_codex_review_policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
+  "project_requirements_policy_ref": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
+  "gates": {
+    "ROUTING": {
+      "before": "ANY_WORK",
+      "requires": [
+        "version_current_match",
+        "current_route_match",
+        "ruleset_closure_pass",
+        "active_project_pointer_valid"
+      ]
+    },
+    "PROJECT_BRIEF": {
+      "before": "RESEARCH",
+      "requires": [
+        "genre",
+        "target_platform",
+        "minimum_word_count",
+        "main_line",
+        "romance_level",
+        "forbidden_elements",
+        "success_definition",
+        "human_confirmed"
+      ]
+    },
+    "RESEARCH": {
+      "before": "BOOK_DIRECTION_OPTIONS",
+      "requires": [
+        "risk_receipt",
+        "research_coverage_receipt",
+        "legal_sources",
+        "verifiable_scope",
+        "effective_material_coverage",
+        "deduplication",
+        "structure_teardown",
+        "collision_review"
+      ],
+      "risk_policy_ref": "workflow/current/RESEARCH_RISK_POLICY.json",
+      "coverage_schema_ref": "workflow/current/RESEARCH_COVERAGE.schema.json",
+      "enhanced_research_requires_5n": true,
+      "news_creative_seed_allowed_only_when_direction_or_stage_lacks_distinct_engine": true,
+      "news_one_to_one_adaptation_forbidden": true
+    },
+    "BOOK_DIRECTION": {
+      "before": "SELECTED_DIRECTION_MASTER_PLAN",
+      "requires": [
+        "two_to_three_materially_distinct_complete_options",
+        "creative_core_complete",
+        "replaceability_test_pass",
+        "human_selection"
+      ],
+      "repeat_second_option_round": false
+    },
+    "PROJECT_REQUIREMENTS_DIRECTORY": {
+      "before": [
+        "CH001_TASK",
+        "NEW_PROSE"
+      ],
+      "applies_when": [
+        "project_created_under_3.1.0"
+      ],
+      "requires": [
+        "project_requirements_directory_present",
+        "empty_directory_allowed",
+        "non_degradable_override_absent"
+      ],
+      "legacy_project_missing_directory_result": "NOT_APPLICABLE"
+    },
+    "PROJECT_REQUIREMENTS_COMPLIANCE": {
+      "before": "FORMAL_PROMOTION",
+      "applies_when": [
+        "project_requirements_directory_contains_active_files"
+      ],
+      "requires": [
+        "effective_requirements_snapshot",
+        "requirements_file_hashes",
+        "batch_compliance_receipt",
+        "receipt_bound_to_requirements_sha",
+        "receipt_bound_to_all_candidate_sha",
+        "result_pass"
+      ],
+      "requirements_change_result": "OLD_COMPLIANCE_AND_ISOLATED_RECEIPTS_STALE"
+    },
+    "MASTER_PLAN": {
+      "before": [
+        "FINAL_PUBLICATION_PACKAGE",
+        "CH001_TASK",
+        "NEW_PROSE"
+      ],
+      "requires": [
+        "selected_direction_binding",
+        "whole_book_core",
+        "current_volume_chapter_plan",
+        "next_volume_group_plan",
+        "future_volume_directions",
+        "human_confirmation"
+      ],
+      "planning_policy_ref": "workflow/current/ROLLING_PLAN_POLICY.json"
+    },
+    "STORY_STAGE": {
+      "before": "CHAPTER_TASKS_FOR_STAGE",
+      "requires": [
+        "seven_group_structure",
+        "current_volume_match",
+        "chapter_range_valid",
+        "source_collision_status"
+      ],
+      "schema_ref": "workflow/current/STORY_STAGE_SEVEN_STEP.schema.json"
+    },
+    "BOOK_OPENING_DESIGN": {
+      "before": [
+        "CH001_TASK",
+        "CH001_WRITE_AUTHORIZATION"
+      ],
+      "applies_when": [
+        "new_project",
+        "project_before_ch001_write_authorization"
+      ],
+      "requires": [
+        "first_200_abnormal_fact",
+        "chapter_1_core_problem",
+        "chapter_1_protagonist_goal",
+        "chapter_1_core_selling_point",
+        "chapter_1_reader_question",
+        "first_3_chapters_first_material_change",
+        "mainline_causal_relevance"
+      ],
+      "policy_ref": "workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json"
+    },
+    "PUBLICATION_PACKAGE": {
+      "before": [
+        "BOOK_CREATION_OR_UPLOAD",
+        "CH001_TASK",
+        "CHAPTER_PRODUCTION"
+      ],
+      "requires": [
+        "master_plan_locked",
+        "title",
+        "synopsis",
+        "tags",
+        "lead_display",
+        "cover_direction",
+        "human_confirmation",
+        "publication_directory_present",
+        "human_readable_publication_files_present",
+        "publication_package_lock_present",
+        "final_cover_blob_present"
+      ],
+      "required_directory": "发布资料",
+      "required_human_files": [
+        "README.md",
+        "书名与作者.md",
+        "简介.md",
+        "标签.json",
+        "主角展示位.json",
+        "封面要求.md"
+      ],
+      "required_machine_files": [
+        "工程元数据/PUBLICATION_PACKAGE.json",
+        "工程元数据/PUBLICATION_PACKAGE_LOCK.json"
+      ],
+      "synopsis_gate_ref": "workflow/current/SYNOPSIS_GATE.json",
+      "cover_prompt_requires_human_approval": true,
+      "final_cover_requires_human_confirmation": true,
+      "cover_pending_may_not_enter_chapter_production": true
+    },
+    "CHAPTER_WRITE": {
+      "before": "DRAFT_PROSE",
+      "requires": [
+        "immutable_chapter_task",
+        "separate_write_authorization",
+        "immutable_prewrite_state_snapshot",
+        "volume_plan_ref",
+        "story_stage_ref",
+        "target_length_min",
+        "target_length_max",
+        "effective_project_requirements_read_when_enabled"
+      ]
+    },
+    "CHAPTER_FAST_CHECK": {
+      "before": "FORMAL_PROMOTION",
+      "requires": [
+        "task_completed",
+        "continuity_pass",
+        "character_pass",
+        "source_risk_pass",
+        "readability_pass",
+        "exact_body_non_whitespace_metrics",
+        "exact_metrics_match_current_formal_blob",
+        "length_contract_pass"
+      ],
+      "estimates_forbidden": true,
+      "executor_review_cannot_override_numeric_failure": true
+    },
+    "AI_TEXTURE_SCAN": {
+      "before": "FORMAL_PROMOTION",
+      "applies_when": [
+        "any_candidate_batch"
+      ],
+      "requires": [
+        "server_deterministic_scan",
+        "all_candidate_hashes_bound",
+        "recent_formal_window_recorded",
+        "no_prompt_leak",
+        "no_long_paragraph_reuse",
+        "configured_project_warning_escalations_applied"
+      ],
+      "ordinary_warning_result": "DO_NOT_BLOCK_UNLESS_PROJECT_ESCALATED",
+      "policy_ref": "workflow/current/AI_TEXTURE_SCAN_POLICY.json"
+    },
+    "ISOLATED_CODEX_REVIEW": {
+      "before": "FORMAL_PROMOTION",
+      "applies_when": [
+        "new_project_ch001_ch003",
+        "cross_ch010",
+        "cross_ch020",
+        "cross_ch030",
+        "future_20_chapter_boundary",
+        "story_stage_end_trigger",
+        "major_rewrite_trigger"
+      ],
+      "requires": [
+        "calibration_receipt_pass",
+        "review_command_hash_match",
+        "executor_match",
+        "whitelist_packet",
+        "repository_access_false",
+        "all_candidate_hashes_bound",
+        "requirements_hash_bound",
+        "six_dimensions_complete",
+        "result_pass"
+      ],
+      "targeted_revision_result": "BLOCK_FORMAL_PROMOTION_WITH_REPORT",
+      "reviewer_prose_edit_forbidden": true,
+      "probability_score_forbidden": true,
+      "human_reader_claim_forbidden": true,
+      "policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json"
+    },
+    "ENGLISH_NATIVE_REVIEW": {
+      "before": "FORMAL_PROMOTION",
+      "applies_when_any": [
+        "00_PROJECT.language_is_English",
+        "00_PROJECT.primary_language_is_English",
+        "PROJECT_STATE.native_english_style_gate_is_active"
+      ],
+      "requires": [
+        "direct_english_conception",
+        "independent_native_review_artifact",
+        "grammar_and_punctuation_pass",
+        "idiomatic_collocation_pass",
+        "natural_dialogue_pass",
+        "native_narrative_rhythm_pass",
+        "no_chinese_syntax_transfer",
+        "no_sentence_by_sentence_translation_trace",
+        "pov_and_tense_consistency_pass",
+        "genre_register_fit_pass",
+        "mobile_serial_readability_pass",
+        "character_voice_consistency_pass"
+      ],
+      "required_artifact_pattern": "audits/NATIVE_ENGLISH_REVIEW_CH{num:03d}.json",
+      "required_result": "PASS",
+      "missing_or_failed_result": "BLOCK_FORMAL_PROMOTION",
+      "policy_ref": "workflow/current/ENGLISH_NATIVE_REVIEW_POLICY.json"
+    },
+    "BOOK_OPENING_AUDIT": {
+      "before": "CH001_FORMAL_PROMOTION",
+      "applies_when": [
+        "new_project",
+        "project_before_ch001_write_authorization",
+        "project_with_ch001_to_ch003_only"
+      ],
+      "requires": [
+        "first_200_gate_pass",
+        "first_1000_gate_pass",
+        "chapter_1_end_gate_pass",
+        "score_at_least_80",
+        "mainline_causal_relevance",
+        "source_originality_pass"
+      ],
+      "policy_ref": "workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json"
+    },
+    "FIRST_THREE_CHAPTER_PAYOFF": {
+      "before": "CH004_WRITE_AUTHORIZATION",
+      "applies_when": [
+        "new_project",
+        "project_with_ch001_to_ch003_only"
+      ],
+      "requires": [
+        "core_selling_point_materially_demonstrated",
+        "real_cognition_or_situation_change",
+        "opening_promise_not_abandoned",
+        "isolated_opening_review_pass"
+      ],
+      "policy_ref": "workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json"
+    },
+    "VOLUME_OPENING_LIGHT_GATE": {
+      "before": "NEW_VOLUME_FIRST_CHAPTER_FORMAL_PROMOTION",
+      "applies_when": [
+        "existing_project_after_ch003",
+        "new_volume_first_chapter"
+      ],
+      "requires_any_one": [
+        "abnormality",
+        "contrast",
+        "crisis",
+        "goal_change",
+        "relationship_change",
+        "new_cost_or_opportunity"
+      ],
+      "hard_score_required": false,
+      "policy_ref": "workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json"
+    },
+    "FORMAL_PROMOTION": {
+      "requires": [
+        "exact_current_blob",
+        "single_evidence_bundle",
+        "exact_numeric_metrics",
+        "fact_delta",
+        "immutable_before_and_after_state_snapshots",
+        "atomic_state_update",
+        "committed_transaction",
+        "due_cycle_reviews_pass",
+        "conditional_language_gates_pass",
+        "quality_extension_result_pass",
+        "ai_texture_receipt_hash_bound",
+        "isolated_review_receipt_hash_bound_when_due",
+        "project_requirements_hash_bound_when_enabled"
+      ]
+    },
+    "PROJECT_INTEGRITY_BEFORE_QUALITY_CLAIM_OR_MERGE": {
+      "before": [
+        "RANGE_QUALITY_PASS",
+        "READY_FOR_REVIEW",
+        "MERGE_TO_MAIN"
+      ],
+      "requires": [
+        "explicit_target_project_path",
+        "all_formal_chapters_checked",
+        "per_chapter_numeric_manifest",
+        "zero_blocked_chapters",
+        "publication_package_complete",
+        "receipt_bound_to_current_formal_blob_set",
+        "validator_bound_in_receipt",
+        "required_language_review_artifacts_present",
+        "required_quality_extension_evidence_present"
+      ],
+      "active_project_pointer_is_not_sufficient": true,
+      "runtime": "scripts/novel_quality_runtime/validate_any_project_integrity.py",
+      "no_receipt_result": "BLOCKED"
+    },
+    "RETROSPECTIVE_ARTIFACTS": {
+      "requires": [
+        "marked_retrospective",
+        "cannot_impersonate_prewrite_authorization",
+        "fresh_exact_numeric_revalidation",
+        "no_automatic_pass"
+      ],
+      "quality_claim_before_revalidation": "BLOCKED"
+    },
+    "UPLOAD": {
+      "requires": [
+        "formal_current_blob",
+        "upload_authorization",
+        "idempotent_target",
+        "project_integrity_receipt_pass"
+      ],
+      "draft_upload_is_publication": false
+    },
+    "MAJOR_CHANGE": {
+      "requires_human_confirmation": true,
+      "triggers_ref": "workflow/current/ROLLING_PLAN_POLICY.json"
+    },
+    "LEGACY_PROJECT_MIGRATION": {
+      "before": "NEXT_NEW_CHAPTER_TASK",
+      "requires": [
+        "migration_boundary",
+        "current_route_migrated",
+        "dynamic_state_migrated",
+        "current_volume_pointer",
+        "plain_status_card",
+        "story_stage_files",
+        "explicit_project_integrity_scan"
+      ],
+      "opening_policy": "NO_RETROACTIVE_BLOCK_AFTER_CH003;NEXT_VOLUME_LIGHT_GATE",
+      "project_requirements_policy": "NO_RETROACTIVE_DIRECTORY_OR_COMPLIANCE_GATE",
+      "quality_extension_policy": "DETERMINISTIC_SCAN_ON_NEXT_TOUCH;ISOLATED_REVIEW_AT_NEXT_FUTURE_BOUNDARY",
+      "english_native_review_policy": "APPLY_ON_NEXT_TOUCHED_CHAPTER;REQUIRE_BEFORE_NEW_RANGE_QUALITY_CLAIM"
+    },
+    "CREATIVE_CORE": {
+      "before": [
+        "MASTER_PLAN_LOCK",
+        "NEW_PROSE"
+      ],
+      "applies_when": [
+        "PROJECT_CREATED_UNDER_3_1_0"
+      ],
+      "requires": [
+        "human_confirmed_locked",
+        "reader_promise",
+        "story_engine",
+        "unique_relationship_pressure",
+        "irreversible_cost",
+        "distinct_win_condition",
+        "replaceability_test_pass"
+      ]
+    },
+    "BOOK_VOICE_CARD": {
+      "before": "CH004_WRITE_AUTHORIZATION",
+      "applies_when": [
+        "PROJECT_CREATED_UNDER_3_1_0"
+      ],
+      "requires": [
+        "source_range_ch001_ch003",
+        "narrative_distance",
+        "explanation_boundary",
+        "character_observation_differences",
+        "dialogue_boundaries",
+        "forbidden_generic_patterns"
+      ]
+    },
+    "WEB_SESSION_HANDOFF": {
+      "before": "NEXT_WEB_SESSION_AFTER_CONFIGURED_BOUNDARY",
+      "applies_when": [
+        "PROJECT_CREATED_UNDER_3_1_0",
+        "BOUNDARY_CROSSED"
+      ],
+      "requires": [
+        "exact_candidate_batch_sha256",
+        "requirements_sha256",
+        "book_voice_card_ref",
+        "current_volume_ref",
+        "current_story_stage_ref",
+        "next_action",
+        "recent_chapter_refs",
+        "open_debts",
+        "character_state_summary"
+      ]
+    },
+    "EDITORIAL_READINESS": {
+      "before": [
+        "UPLOAD_AUTHORIZATION",
+        "SUBMISSION_PACKAGE"
+      ],
+      "requires": [
+        "calibrated_context_isolated_review_pass",
+        "opening_middle_and_latest_formal_sample",
+        "exact_formal_sha256",
+        "project_requirements_sha256",
+        "human_editor_certificate_claim_forbidden"
+      ]
+    }
+  },
+  "creative_core_schema_ref": "workflow/current/CREATIVE_CORE.schema.json",
+  "book_voice_card_schema_ref": "workflow/current/BOOK_VOICE_CARD.schema.json",
+  "web_session_handoff_schema_ref": "workflow/current/WEB_SESSION_HANDOFF.schema.json",
+  "editorial_readiness_schema_ref": "workflow/current/EDITORIAL_READINESS_REVIEW.schema.json"
+}

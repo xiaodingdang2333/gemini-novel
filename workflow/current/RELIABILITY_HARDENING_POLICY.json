@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.1",
+  "workflow_version": "3.1.1",
+  "status": "CANONICAL_ACTIVE",
+  "policy_id": "NOVEL_RELIABILITY_HARDENING_3_1_1_20260804",
+  "active_dynamic_state_source": "PROJECT_STATE_ONLY",
+  "project_registry_role": "STATIC_DISCOVERY_IDENTITY_AND_BRANCH_ROUTING_ONLY",
+  "dispatcher_worktree_recovery": {
+    "clean_diverged_cache": "AUTO_REBUILD_FROM_REMOTE_PRODUCTION_BRANCH",
+    "dirty_diverged_cache": "FAIL_CLOSED_PRESERVE_FOR_OPERATOR_REVIEW",
+    "force_push": "FORBIDDEN"
+  },
+  "web_evidence_binding": {
+    "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
+    "required_fields": ["raw_sha256", "byte_count", "line_count", "candidate_batch_sha256"],
+    "bind_after_final_candidate_commit": true,
+    "draft_change_invalidates_downstream_evidence": true,
+    "repair_order": [
+      "chapter_review_receipts",
+      "project_requirements_compliance",
+      "web_session_handoff",
+      "isolated_review"
+    ]
+  },
+  "server_runtime": {
+    "repository_managed_environment": "server-integration/systemd/novel-production-dispatcher.env",
+    "ff_only_source_refresh_before_dispatch": true,
+    "runtime_preflight_required": true,
+    "stale_unit_contract_code": "SERVER_RUNTIME_OUTDATED:DISPATCHER_UNIT_CONTRACT"
+  },
+  "workflow_upgrade_migration": {
+    "policy_ref": "workflow/current/WORKFLOW_MIGRATION_POLICY.json",
+    "precheck_before_project_layout_validation": true,
+    "canonical_authorities_only": true,
+    "parallel_state_source_forbidden": true,
+    "compatible_patch_project_missing_new_requirement": "MIGRATION_REQUIRED",
+    "current_version_project_missing_current_requirement": "BLOCK",
+    "migration_must_preserve_historical_prose_evidence": true,
+    "migration_must_not_change_project_workflow_version_for_backward_compatible_patch": true,
+    "migration_receipt_required": true,
+    "post_migration_full_validation_required": true
+  },
+  "post_incident_recurrence_review": {
+    "required_after_problem_is_resolved": true,
+    "questions": [
+      "Is the incident caused or amplified by a workflow or automation design defect?",
+      "Can a deterministic guard, preflight, state simplification, dependency invalidation, test or automation change prevent the same class of incident?",
+      "Would the proposed change preserve fail-closed evidence integrity and user-owned decisions?"
+    ],
+    "if_preventable": "EXPLAIN_PROPOSED_WORKFLOW_CHANGE_TO_USER",
+    "canonical_workflow_change_requires_explicit_user_approval": true,
+    "approval_required_before_repo_workflow_mutation": true,
+    "after_approval": "IMPLEMENT_CHANGE_ADD_REGRESSION_OR_E2E_TEST_THEN_RESUME_PRODUCTION",
+    "one_off_external_failure": "DOCUMENT_AND_CONTINUE_WITHOUT_FORCED_WORKFLOW_CHANGE"
+  },
+  "non_degradable_baselines": [
+    "exact_current_text_hash_binding",
+    "no_forged_human_platform_server_or_model_evidence",
+    "no_force_push_or_destructive_overwrite",
+    "git_remote_advance_and_atomic_promotion_safety",
+    "explicit_publication_authorization_required"
+  ]
+}

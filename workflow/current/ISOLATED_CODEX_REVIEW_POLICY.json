@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "workflow_version": "3.1.0",
+  "workflow_version": "3.1.1",
   "policy_id": "ISOLATED_CODEX_REVIEW",
   "purpose": "Run sparse evidence-bound review in a fresh whitelist-only context, never as six fictional human reviewers.",
   "isolation_boundary": {
@@ -27,7 +27,11 @@
   ],
   "schedule": {
     "new_project_opening_exact_range": "CH001_CH003",
-    "initial_boundaries": [10, 20, 30],
+    "initial_boundaries": [
+      10,
+      20,
+      30
+    ],
     "stable_interval_after": 20,
     "story_stage_end": true,
     "major_rewrite": true,
@@ -51,7 +55,11 @@
     "other_books",
     "author_explanations"
   ],
-  "allowed_results": ["PASS", "TARGETED_REVISION_REQUIRED", "BLOCKED"],
+  "allowed_results": [
+    "PASS",
+    "TARGETED_REVISION_REQUIRED",
+    "BLOCKED"
+  ],
   "review_may_edit_prose": false,
   "calibration_required": true,
   "claims_forbidden": [

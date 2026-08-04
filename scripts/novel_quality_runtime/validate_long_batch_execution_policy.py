@@ -50,9 +50,11 @@ def validate_config(data: dict[str, Any], workflow_version: str) -> None:
     require(expected_context.issubset(set(context.get("required_current_context") or [])), "LONG_BATCH_CONTEXT_INCOMPLETE")
     lifecycle = data.get("branch_lifecycle", {})
     require(lifecycle.get("default_branch") == "main", "DEFAULT_BRANCH_MUST_BE_MAIN")
-    require(lifecycle.get("active_task_definition") == "HEAD_BRANCH_OF_AN_OPEN_PULL_REQUEST", "ACTIVE_TASK_MUST_BE_OPEN_PR_HEAD")
-    require(lifecycle.get("allowed_non_default_branches_when_idle") == 0, "IDLE_BRANCH_COUNT_MUST_BE_ZERO")
-    require(lifecycle.get("closed_or_merged_pull_request_branch_action") == "DELETE", "CLOSED_BRANCH_ACTION_MUST_DELETE")
+    require(lifecycle.get("active_task_definition") == "OPEN_PULL_REQUEST_HEAD_OR_REGISTERED_ACTIVE_PRODUCTION_BRANCH", "ACTIVE_TASK_BRANCH_DEFINITION_INVALID")
+    require(lifecycle.get("registered_active_production_branches_source") == "workflow/PROJECT_REGISTRY.json", "REGISTERED_PRODUCTION_SOURCE_INVALID")
+    require(lifecycle.get("allowed_non_default_branches_when_idle") == "REGISTERED_ACTIVE_PRODUCTION_BRANCHES_ONLY", "IDLE_REGISTERED_PRODUCTION_BRANCH_POLICY_INVALID")
+    require(lifecycle.get("closed_or_merged_pull_request_branch_action") == "DELETE_UNLESS_REGISTERED_ACTIVE_PRODUCTION_BRANCH", "CLOSED_BRANCH_ACTION_MUST_PRESERVE_REGISTERED_PRODUCTION")
+    require(lifecycle.get("registered_active_production_branch_action") == "KEEP_UNTIL_PROJECT_INACTIVE_OR_REBOUND", "REGISTERED_PRODUCTION_BRANCH_LIFECYCLE_INVALID")
     publication = data.get("publication", {})
     require(publication.get("default_mode") == "MANUAL_USER_UPLOAD", "MANUAL_UPLOAD_MUST_BE_DEFAULT")
     require(publication.get("auto_upload_to_drafts") is False, "AUTO_UPLOAD_MUST_BE_FALSE")
@@ -81,16 +83,21 @@ def validate_repository(root: Path) -> dict[str, Any]:
     data = read_json(policy_path); validate_config(data, workflow_version)
     missing = [path.as_posix() for path in REQUIRED_FILES if not (root / path).is_file()]
     require(not missing, f"REQUIRED_EXECUTION_FILES_MISSING:{','.join(missing)}")
-    current, _, active = active_project_record(root); active_project_id = (current.get("system") or {}).get("active_project_id")
+    current, registry, active = active_project_record(root); active_project_id = (current.get("system") or {}).get("active_project_id")
     state = read_json(root / active["project_state_ref"]); require(state.get("project_id") == active_project_id, "ACTIVE_PROJECT_STATE_MISMATCH")
+    registered = {
+        row.get("production_branch") for row in registry.get("projects", [])
+        if isinstance(row, dict) and row.get("project_status") == "ACTIVE_PRODUCTION" and row.get("production_branch")
+    }
+    require(active.get("production_branch") in registered, "ACTIVE_PROJECT_PRODUCTION_BRANCH_NOT_REGISTERED")
     validate_project_upload_defaults(state)
     ruleset = read_json(root / version["effective_ruleset_manifest"])
     require(ruleset.get("workflow_version") == workflow_version, "RULESET_WORKFLOW_VERSION_MISMATCH")
     require((ruleset.get("long_batch_execution_policy") or POLICY_REF.as_posix()) == POLICY_REF.as_posix(), "RULESET_LONG_BATCH_POLICY_REF_MISMATCH")
-    return {"result":"PASS","workflow_version":workflow_version,"policy_id":data["policy_id"],"long_task_minimum_chapters":6,"batch_size":5,"recent_full_chapters":5,"active_project_id":active_project_id,"project_phase":state.get("phase")}
+    return {"result":"PASS","workflow_version":workflow_version,"policy_id":data["policy_id"],"long_task_minimum_chapters":6,"batch_size":5,"recent_full_chapters":5,"active_project_id":active_project_id,"registered_active_production_branches":sorted(registered),"project_phase":state.get("phase")}
 
 def main() -> None:
-    root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
+    root = Path(sys.argv[1] if len(sys.argv)>1 else ".").resolve()
     try: result = validate_repository(root)
     except (PolicyError, KeyError, json.JSONDecodeError, FileNotFoundError, ValueError) as exc:
         print(json.dumps({"result":"BLOCKED","code":str(exc)}, ensure_ascii=False, indent=2)); raise SystemExit(1)

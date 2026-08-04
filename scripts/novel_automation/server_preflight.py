@@ -1,0 +1,85 @@
+from __future__ import annotations
+
+import os
+import shlex
+import subprocess
+from pathlib import Path
+from typing import Mapping
+
+DISPATCHER_UNIT_CONTRACT = "3.1.1"
+
+
+def _git_output(repo: Path, *args: str) -> str | None:
+    completed = subprocess.run(
+        ["git", *args], cwd=repo, text=True,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
+    )
+    return completed.stdout.strip() if completed.returncode == 0 else None
+
+
+def validate_server_preflight(env: Mapping[str, str] | None = None) -> list[str]:
+    values = env or os.environ
+    reasons: list[str] = []
+
+    if values.get("NOVEL_DISPATCHER_UNIT_CONTRACT", "").strip() != DISPATCHER_UNIT_CONTRACT:
+        reasons.append("SERVER_RUNTIME_OUTDATED:DISPATCHER_UNIT_CONTRACT")
+
+    source_value = values.get("NOVEL_SOURCE_REPO", "/home/admin/chatgpt-novel-production-system").strip()
+    source_repo = Path(source_value)
+    if not (source_repo / ".git").exists():
+        reasons.append("SERVER_SOURCE_REPO_INVALID")
+    else:
+        head = _git_output(source_repo, "rev-parse", "HEAD")
+        remote = _git_output(source_repo, "rev-parse", "origin/main")
+        branch = _git_output(source_repo, "branch", "--show-current")
+        dirty = _git_output(source_repo, "status", "--porcelain")
+        if branch != "main":
+            reasons.append("SERVER_SOURCE_REPO_NOT_MAIN")
+        if head is None or remote is None or head != remote:
+            reasons.append("SERVER_SOURCE_REPO_NOT_AT_ORIGIN_MAIN")
+        if dirty:
+            reasons.append("SERVER_SOURCE_REPO_DIRTY")
+
+    command = values.get("NOVEL_ISOLATED_REVIEW_COMMAND", "").strip()
+    if not command:
+        reasons.append("ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED")
+    else:
+        try:
+            parts = shlex.split(command)
+        except ValueError:
+            parts = []
+        if not parts:
+            reasons.append("ISOLATED_REVIEW_COMMAND_INVALID")
+        else:
+            executable = Path(parts[0])
+            if executable.is_absolute() and not executable.is_file():
+                reasons.append("ISOLATED_REVIEW_EXECUTABLE_MISSING")
+            for part in parts[1:]:
+                candidate = Path(part)
+                if candidate.is_absolute() and candidate.suffix == ".py" and not candidate.is_file():
+                    reasons.append("ISOLATED_REVIEW_SCRIPT_MISSING")
+                    break
+
+    codex_value = values.get("NOVEL_CODEX_BIN", "").strip()
+    if not codex_value:
+        reasons.append("NOVEL_CODEX_BIN_NOT_CONFIGURED")
+    else:
+        codex = Path(codex_value)
+        if not codex.is_file() or not os.access(codex, os.X_OK):
+            reasons.append("NOVEL_CODEX_BIN_NOT_EXECUTABLE")
+
+    calibration_value = values.get("NOVEL_ISOLATED_REVIEW_CALIBRATION_RECEIPT", "").strip()
+    if not calibration_value:
+        reasons.append("ISOLATED_REVIEW_CALIBRATION_RECEIPT_NOT_CONFIGURED")
+    elif not Path(calibration_value).is_file():
+        reasons.append("ISOLATED_REVIEW_CALIBRATION_RECEIPT_MISSING")
+
+    timeout_value = values.get("NOVEL_ISOLATED_REVIEW_TIMEOUT_SECONDS", "900").strip()
+    try:
+        timeout = int(timeout_value)
+        if timeout < 60:
+            raise ValueError
+    except ValueError:
+        reasons.append("ISOLATED_REVIEW_TIMEOUT_INVALID")
+
+    return list(dict.fromkeys(reasons))

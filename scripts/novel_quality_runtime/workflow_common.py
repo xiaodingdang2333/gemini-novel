@@ -42,6 +42,14 @@ def compatible_project_workflow_versions(version: dict[str, Any]) -> set[str]:
     return {canonical} if canonical else set()
 
 
+def new_project_quality_workflow_versions(version: dict[str, Any]) -> set[str]:
+    values = version.get("new_project_quality_workflow_versions")
+    if isinstance(values, list) and values and all(isinstance(item, str) and item for item in values):
+        return set(values)
+    canonical = str(version.get("canonical_workflow_version") or "")
+    return {canonical} if canonical else set()
+
+
 def project_workflow_version(*, static: dict[str, Any] | None = None, state: dict[str, Any] | None = None) -> str | None:
     static = static or {}
     state = state or {}
@@ -50,7 +58,13 @@ def project_workflow_version(*, static: dict[str, Any] | None = None, state: dic
 
 
 def project_is_created_under_current(*, version: dict[str, Any], static: dict[str, Any]) -> bool:
-    return static.get("workflow_version") == version.get("canonical_workflow_version")
+    """Return whether the project belongs to the current new-project quality family.
+
+    Patch releases must not silently demote a project created under the preceding
+    compatible 3.1.x release into legacy behavior. VERSION.json therefore declares
+    the exact project versions that retain new-project-only gates.
+    """
+    return static.get("workflow_version") in new_project_quality_workflow_versions(version)
 
 
 def project_version_is_compatible(*, version: dict[str, Any], static: dict[str, Any] | None = None, state: dict[str, Any] | None = None) -> bool:
@@ -62,9 +76,6 @@ def project_ruleset_is_compatible(*, version: dict[str, Any], ruleset_id: str | 
     allowed = set(str(item) for item in (version.get("compatible_project_ruleset_ids") or []) if item)
     if current:
         allowed.add(current)
-    if version.get("canonical_workflow_version") == "3.1.0":
-        allowed.add("NOVEL_WORKFLOW_3_0_1_EFFECTIVE_RULESET_20260724")
-        allowed.add("NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260731")
     return bool(ruleset_id) and str(ruleset_id) in allowed
 
 

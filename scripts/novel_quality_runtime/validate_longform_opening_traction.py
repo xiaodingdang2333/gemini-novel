@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-from workflow_common import active_project_record, load_version, read_json
+from workflow_common import active_project_record, compatible_project_workflow_versions, load_version, project_workflow_version, read_json
 
 PHASE_RANK = {
     "P1_PROJECT_BRIEF": 1, "PROJECT_BRIEF": 1,
@@ -63,9 +63,14 @@ def main() -> None:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     version = load_version(root)
     workflow_version = version["canonical_workflow_version"]
+    compatible_versions = compatible_project_workflow_versions(version)
     _, _, active = active_project_record(root)
     state = read_json(root / active["project_state_ref"])
     project = root / active["project_path"]
+    static = read_json(project / "00_PROJECT.json")
+    project_version = project_workflow_version(static=static, state=state)
+    if project_version not in compatible_versions:
+        fail("PROJECT_WORKFLOW_VERSION_INCOMPATIBLE", {"project": project_version, "compatible": sorted(compatible_versions)})
     project_id = state.get("project_id")
     formal_until = int(state.get("formal_until", 0) or 0)
     rank = PHASE_RANK.get(str(state.get("phase") or ""))
@@ -94,7 +99,7 @@ def main() -> None:
         return
 
     design = read_json(design_path)
-    if design.get("project_id") != project_id or design.get("workflow_version") != workflow_version:
+    if design.get("project_id") != project_id or design.get("workflow_version") != project_version:
         fail("LONGFORM_OPENING_DESIGN_PROJECT_OR_VERSION_MISMATCH")
     if design.get("status") != "PASS" or design.get("mainline_causal_relevance") is not True:
         fail("LONGFORM_OPENING_DESIGN_NOT_PASS")
@@ -107,7 +112,7 @@ def main() -> None:
     if not audit_path.is_file():
         fail("LONGFORM_OPENING_AUDIT_MISSING", AUDIT_REF)
     audit = read_json(audit_path)
-    if audit.get("project_id") != project_id or audit.get("workflow_version") != workflow_version:
+    if audit.get("project_id") != project_id or audit.get("workflow_version") != project_version:
         fail("LONGFORM_OPENING_AUDIT_PROJECT_OR_VERSION_MISMATCH")
     if audit.get("status") != "PASS" or audit.get("source_originality_pass") is not True or audit.get("mainline_causal_relevance") is not True:
         fail("LONGFORM_OPENING_AUDIT_NOT_PASS")
@@ -158,6 +163,8 @@ def main() -> None:
     print(json.dumps({
         "result": "PASS",
         "mode": "LONGFORM_OPENING_GATE_ENFORCED",
+        "canonical_workflow_version": workflow_version,
+        "project_workflow_version": project_version,
         "formal_until": formal_until,
         "score": score,
         "hits": sorted(set(hits)),

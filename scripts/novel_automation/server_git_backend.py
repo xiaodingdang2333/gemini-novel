@@ -96,6 +96,23 @@ class SubprocessGitBackend:
         safe = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in project_id)
         return self.worktrees_root / safe
 
+    def _rebuild_clean_cached_worktree(self, *, worktree: Path, remote_ref: str) -> None:
+        """Replace a clean disposable runner cache with the current remote branch.
+
+        Dispatcher worktrees are caches, never sources of authority. A branch can be
+        intentionally recreated after a lifecycle transition, so a clean cached
+        worktree may legitimately have a history that can no longer fast-forward to
+        the remote. In that case rebuild the cache. Dirty caches fail closed because
+        they may contain uncommitted automation output worth preserving.
+        """
+        dirty = self._git("status", "--porcelain", cwd=worktree).stdout
+        if dirty.strip():
+            raise GitBackendError(f"CACHED_WORKTREE_DIVERGED_DIRTY:{worktree}")
+        self._git("worktree", "remove", "--force", str(worktree), cwd=self.source_repo)
+        self._git("worktree", "prune", cwd=self.source_repo)
+        worktree.parent.mkdir(parents=True, exist_ok=True)
+        self._git("worktree", "add", "--detach", str(worktree), remote_ref, cwd=self.source_repo)
+
     def prepare_worktree(self, *, branch: str, project_id: str) -> BranchSnapshot:
         assert_safe_branch_name(branch)
         self.worktrees_root.mkdir(parents=True, exist_ok=True)
@@ -107,7 +124,16 @@ class SubprocessGitBackend:
             current_branch = self._git("branch", "--show-current", cwd=worktree).stdout.strip()
             if current_branch not in {"", branch}:
                 raise GitBackendError(f"WORKTREE_BRANCH_MISMATCH:{worktree}:{current_branch}:{branch}")
-            self._git("merge", "--ff-only", remote_ref, cwd=worktree)
+            can_fast_forward = self._git(
+                "merge-base", "--is-ancestor", "HEAD", remote_ref,
+                cwd=worktree, check=False,
+            )
+            if can_fast_forward.returncode == 0:
+                self._git("merge", "--ff-only", remote_ref, cwd=worktree)
+            elif can_fast_forward.returncode == 1:
+                self._rebuild_clean_cached_worktree(worktree=worktree, remote_ref=remote_ref)
+            else:
+                raise GitBackendError(f"WORKTREE_ANCESTRY_CHECK_FAILED:{worktree}:{can_fast_forward.stderr.strip()}")
         elif worktree.exists() and any(worktree.iterdir()):
             raise GitBackendError(f"WORKTREE_PATH_NOT_EMPTY:{worktree}")
         else:
