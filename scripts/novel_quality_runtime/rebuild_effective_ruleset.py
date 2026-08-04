@@ -22,6 +22,7 @@ ADDITIONS = {
     "workflow/current/NEW_PROJECT_AUTOMATION_MANIFEST.template.json": "template",
     "workflow/current/RELIABILITY_HARDENING_POLICY.json": "policy",
     "scripts/maintenance/finalize_workflow_3_1_1.py": "release_runtime",
+    "scripts/maintenance/cleanup_remote_branches.py": "runtime",
     "scripts/novel_automation/quality_extension_common.py": "runtime",
     "scripts/novel_automation/ai_texture.py": "runtime",
     "scripts/novel_automation/project_requirements.py": "runtime",
@@ -46,7 +47,8 @@ ADDITIONS = {
     "tests/novel_automation/test_isolated_codex_cli.py": "test",
     "tests/novel_automation/test_locking_and_git_contract.py": "test",
     "tests/novel_automation/test_batch_artifacts.py": "test",
-    "tests/novel_automation/test_server_preflight.py": "test"
+    "tests/novel_automation/test_server_preflight.py": "test",
+    "tests/novel_automation/test_remote_branch_cleanup.py": "test"
 }
 
 
