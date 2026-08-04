@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "workflow_version": "3.1.1",
   "status": "CANONICAL_ACTIVE",
   "policy_id": "NOVEL_RELIABILITY_HARDENING_3_1_1_20260804",
@@ -27,6 +27,18 @@
     "ff_only_source_refresh_before_dispatch": true,
     "runtime_preflight_required": true,
     "stale_unit_contract_code": "SERVER_RUNTIME_OUTDATED:DISPATCHER_UNIT_CONTRACT"
+  },
+  "workflow_upgrade_migration": {
+    "policy_ref": "workflow/current/WORKFLOW_MIGRATION_POLICY.json",
+    "precheck_before_project_layout_validation": true,
+    "canonical_authorities_only": true,
+    "parallel_state_source_forbidden": true,
+    "compatible_patch_project_missing_new_requirement": "MIGRATION_REQUIRED",
+    "current_version_project_missing_current_requirement": "BLOCK",
+    "migration_must_preserve_historical_prose_evidence": true,
+    "migration_must_not_change_project_workflow_version_for_backward_compatible_patch": true,
+    "migration_receipt_required": true,
+    "post_migration_full_validation_required": true
   },
   "post_incident_recurrence_review": {
     "required_after_problem_is_resolved": true,
