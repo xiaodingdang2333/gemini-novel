@@ -2,69 +2,33 @@
   "schema_version": "1.0",
   "request_id": "WEBNOVEL-MAYOR-5D5-20260725-D1",
   "status": "running",
-  "updated_at": "2026-08-04T14:19:19+08:00",
+  "updated_at": "2026-08-04T14:19:22+08:00",
   "effective_sample_count": 0,
   "packet_dir": "sample-results/WEBNOVEL-MAYOR-5D5-20260725-D1/packets",
   "progress": {
-    "stage": "server_sample_worker_started",
-    "message": "Server worker has claimed this request and is attempting legal key_chapter_packet acquisition.",
-    "current_index": null,
+    "stage": "acquiring_sample_batch",
+    "message": "Attempting 1 candidate(s) in required order; target is 1 effective result(s).",
+    "current_index": 1,
     "total_candidates": 5,
     "effective_sample_count": 0,
     "target_effective_sample_count": 1,
     "max_attempts": 5,
-    "current_book": null
+    "current_book": {
+      "title": "Doomsday: An Apocalyptic Prepper/Survival LitRPG",
+      "author": "DJ Jacobson",
+      "channel": "Royal Road"
+    }
   },
   "books": [
     {
       "title": "Doomsday: An Apocalyptic Prepper/Survival LitRPG",
       "author": "DJ Jacobson",
       "legal_access_status": "manual_review_required",
-      "automation_allowed": false,
       "identity_confidence": "exact",
+      "provider": "sonovel_key_chapter_packet",
       "material_scope": "key_chapter_packet",
-      "acquisition_status": "pending",
-      "quality_status": "unchecked"
-    },
-    {
-      "title": "The RPG Apocalypse",
-      "author": "Bombchuu",
-      "legal_access_status": "manual_review_required",
-      "automation_allowed": false,
-      "identity_confidence": "exact",
-      "material_scope": "key_chapter_packet",
-      "acquisition_status": "pending",
-      "quality_status": "unchecked"
-    },
-    {
-      "title": "The Metier Apocalypse",
-      "author": "Falbelo",
-      "legal_access_status": "manual_review_required",
-      "automation_allowed": false,
-      "identity_confidence": "exact",
-      "material_scope": "key_chapter_packet",
-      "acquisition_status": "pending",
-      "quality_status": "unchecked"
-    },
-    {
-      "title": "Nobody's Hero",
-      "author": "noct",
-      "legal_access_status": "manual_review_required",
-      "automation_allowed": false,
-      "identity_confidence": "exact",
-      "material_scope": "key_chapter_packet",
-      "acquisition_status": "pending",
-      "quality_status": "unchecked"
-    },
-    {
-      "title": "When Doomsday Comes, I Can Upgrade My Refuge Infinitely",
-      "author": "Xuanting_Official",
-      "legal_access_status": "manual_review_required",
-      "automation_allowed": false,
-      "identity_confidence": "exact",
-      "material_scope": "key_chapter_packet",
-      "acquisition_status": "pending",
-      "quality_status": "unchecked"
+      "acquisition_status": "running",
+      "quality_status": "checking"
     }
   ],
   "dry_run": false
