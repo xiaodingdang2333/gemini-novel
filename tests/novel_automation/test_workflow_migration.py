@@ -1,0 +1,96 @@
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.novel_quality_runtime.workflow_migration_check import assess_record
+
+
+class WorkflowMigrationTests(unittest.TestCase):
+    def _fixture(self, root: Path, *, project_version: str, current_layout: bool, integrity: bool, receipt: bool):
+        project = root / "novels/demo"
+        (project / "工程元数据").mkdir(parents=True)
+        (project / "audits").mkdir(parents=True)
+        state_ref = "novels/demo/工程元数据/PROJECT_STATE.json"
+        layout_ref = "novels/demo/工程元数据/PROJECT_LAYOUT.json"
+        state = {
+            "project_id": "demo",
+            "workflow_version": project_version,
+            "formal_until": 3,
+        }
+        layout = {
+            "layout_standard_id": "NOVEL_PROJECT_LAYOUT_CURRENT_20260804" if current_layout else "NOVEL_PROJECT_LAYOUT_CURRENT_20260731"
+        }
+        (root / state_ref).write_text(json.dumps(state), encoding="utf-8")
+        (root / layout_ref).write_text(json.dumps(layout), encoding="utf-8")
+        if integrity:
+            (project / "audits/EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY.json").write_text("{}", encoding="utf-8")
+        if receipt:
+            migration = {
+                "schema_version": "1.0",
+                "project_id": "demo",
+                "from_workflow_version": "3.1.0",
+                "to_workflow_version": "3.1.1",
+                "project_workflow_version_preserved": True,
+                "layout_standard_id_after": "NOVEL_PROJECT_LAYOUT_CURRENT_20260804",
+                "result": "PASS",
+            }
+            (project / "audits/WORKFLOW_MIGRATION_3_1_0_TO_3_1_1.json").write_text(json.dumps(migration), encoding="utf-8")
+        return {
+            "project_id": "demo",
+            "project_path": "novels/demo",
+            "project_state_ref": state_ref,
+            "project_layout_ref": layout_ref,
+        }
+
+    def _assess(self, root: Path, record: dict):
+        return assess_record(
+            root,
+            record,
+            current_version="3.1.1",
+            compatible_versions={"3.1.0", "3.1.1"},
+            policy={
+                "migration_catalog": [
+                    {"from": "3.1.0", "to": "3.1.1"}
+                ]
+            },
+            layout_standard={
+                "standard_id": "NOVEL_PROJECT_LAYOUT_CURRENT_20260804",
+                "authority": {"integrity_receipt": "audits/EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY.json"},
+            },
+        )
+
+    def test_compatible_old_project_requests_migration(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            record = self._fixture(root, project_version="3.1.0", current_layout=False, integrity=False, receipt=False)
+            result = self._assess(root, record)
+            self.assertEqual(result["result"], "MIGRATION_REQUIRED")
+            self.assertIn("REFRESH_PROJECT_LAYOUT_STANDARD_ID", result["required_actions"])
+            self.assertIn("GENERATE_EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY", result["required_actions"])
+            self.assertIn("WRITE_WORKFLOW_MIGRATION_RECEIPT", result["required_actions"])
+            self.assertTrue(result["project_workflow_version_preserved"])
+
+    def test_current_project_missing_current_requirement_blocks(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            record = self._fixture(root, project_version="3.1.1", current_layout=False, integrity=False, receipt=False)
+            result = self._assess(root, record)
+            self.assertEqual(result["result"], "BLOCKED")
+            self.assertEqual(result["code"], "CURRENT_PROJECT_MISSING_CURRENT_REQUIREMENT")
+
+    def test_completed_patch_migration_passes_without_rewriting_project_version(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            record = self._fixture(root, project_version="3.1.0", current_layout=True, integrity=True, receipt=True)
+            result = self._assess(root, record)
+            self.assertEqual(result["result"], "PASS")
+            self.assertEqual(result["mode"], "COMPATIBLE_PATCH_MIGRATED")
+            self.assertEqual(result["project_workflow_version"], "3.1.0")
+            self.assertTrue(result["project_workflow_version_preserved"])
+
+
+if __name__ == "__main__":
+    unittest.main()
