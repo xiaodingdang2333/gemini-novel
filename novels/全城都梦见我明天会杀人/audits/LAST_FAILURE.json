@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "de2e4df39db5187e7259b0da6bdad880751744c3",
-  "source_commit": "de2e4df39db5187e7259b0da6bdad880751744c3",
+  "input_commit": "2b1ad2b86c99d215c5c381cc93930238a1565e12",
+  "source_commit": "2b1ad2b86c99d215c5c381cc93930238a1565e12",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -762,29 +762,101 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
+        "dimensions": {
+          "chapter_task": {
+            "result": "PASS",
+            "findings": [
+              "离城、隔离、封站三方案的新增风险被逐项核算，程闻秋拒绝被动躲藏并正式接手17:17异常事故，完成CH010阶段闭合。"
+            ]
+          },
+          "write_authorization": {
+            "result": "PASS",
+            "findings": [
+              "本章只做阶段性行动选择和调查清单，没有提前解决17:17、装置、无梦者或系统展示机制。"
+            ]
+          },
+          "length_contract": {
+            "result": "PASS",
+            "findings": [
+              "正文非空白字符为2599，落在预先锁定的2200至2600范围内。"
+            ]
+          },
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "方案分析全部落到车流、住户、医院转运和换乘人群，价值判断通过人物对话表达，避免抽象哲学长谈。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH009顾明远给出的三套方案，并回扣CH001撞栏案形成阶段呼应，最后建立CH011以后继续调查的四项任务。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋不以自由口号拒绝管控，而是逐项计算干预成本后提出可复核方案；韩峥作为独立复核继续校正她。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "三方案逐个显出副作用，视频决策形成阶段高潮，随后‘调查负责人/独立复核’确立新行动关系，倒计时刷新收束阶段。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "CH001中别人为躲梦撞栏的普通事故在CH010回收为女主选择方法，形成十章结构闭环而不靠旁白宣布主题。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "阶段选择、风险方案和调查清单均源自本书既有事件链，未引入外部样本的专名、台词或情节模板。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "女主既不逃离预言也不反向证明预言虚假，而是把自己的未来正式立成事故调查对象，保持核心设定的独特胜利路径。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "四种方案用清晰的现实后果对比，章节虽信息密集但层次明确，读者能理解女主为何选择‘不躲、继续查’。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "CH010既给出明确阶段性决定，又保留E-04217、同步设备、干预记录和无梦风险四条后续线，适合作为隔离审稿边界。"
+            ]
+          }
+        },
         "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
         ],
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH010_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_sha256": "86100f46fc104e7782018b01dec1deeceee07e7c60b15802e478ee8c0619d5e0",
+        "draft_sha256": "0d8f485c3e7b241b973cf42f89da477b26f723cd5b649b5642eb7f15f50eabac",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
       ]
     }
   ],
-  "fingerprint": "74bd78d9feabd8cf3efc65e1e350809c57aaf57ea333344cbd734443d44be5db",
+  "fingerprint": "51e33d9f2c94b86e2bdf1fbd1526c9488ab17551c0b8861180b34b3b48bf4626",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-04T08:43:48.577744+00:00",
+  "checked_at": "2026-08-04T08:44:19.576376+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "27fe7056882358bf087e01b678d2bdbec6abad89d08a376f1084be41f6d76b46",
