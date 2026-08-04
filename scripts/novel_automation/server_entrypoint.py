@@ -9,6 +9,7 @@ from .dry_run import dry_run_checked_out_repository
 from .novel_dispatcher import ALLOWED_DISPATCH_MODES, run_dispatch_cycle
 from .semantic_review import CommandSemanticReviewer, UnavailableSemanticReviewer
 from .server_git_backend import SubprocessGitBackend
+from .server_preflight import validate_server_preflight
 
 
 def _reviewer_from_environment():
@@ -29,6 +30,24 @@ def main() -> int:
         "NOVEL_RUNNER_ROOT",
         "/home/admin/.local/state/novel-production-dispatcher",
     ))
+    if mode != "DRY_RUN":
+        preflight = validate_server_preflight()
+        if preflight:
+            print(json.dumps({
+                "mode": mode,
+                "results": [{
+                    "project_id": "DISPATCHER",
+                    "branch": None,
+                    "status": "INTERNAL_ERROR",
+                    "output_commit": None,
+                    "detail": ",".join(preflight),
+                    "error_type": "ServerPreflightError",
+                    "error_message": ",".join(preflight),
+                    "stage": "server_preflight",
+                    "retryable": True,
+                }],
+            }, ensure_ascii=False, indent=2))
+            return 1
     backend = SubprocessGitBackend(source_repo=source_repo, runner_root=runner_root)
     reviewer = _reviewer_from_environment()
     allowed_raw = os.environ.get("NOVEL_ALLOWED_BRANCHES", "").strip()
