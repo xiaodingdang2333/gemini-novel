@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from workflow_common import load_version, read_json
+from workflow_common import compatible_project_workflow_versions, load_version, project_workflow_version, read_json
 
 
 def sha256(path: Path) -> str:
@@ -77,6 +77,7 @@ def main() -> int:
     root = Path(__file__).resolve().parents[2]
     version = load_version(root)
     workflow_version = version["canonical_workflow_version"]
+    compatible_versions = compatible_project_workflow_versions(version)
     ruleset_id = read_json(root / version["effective_ruleset_manifest"])["ruleset_id"]
     project = root / args.project_dir
     lock_path = project / "工程元数据/MASTER_PLAN_LOCK.json"
@@ -91,13 +92,15 @@ def main() -> int:
     lock = read_json(lock_path) if lock_path.is_file() else {}
     project_json = read_json(project / "00_PROJECT.json") if (project / "00_PROJECT.json").is_file() else {}
     state = read_json(project / "工程元数据/PROJECT_STATE.json") if (project / "工程元数据/PROJECT_STATE.json").is_file() else {}
+    project_version = project_workflow_version(static=project_json, state=state)
     project_id = project_json.get("project_id", project_json.get("book_id"))
     migrated = bool(state.get("migration_boundary"))
+    add("PROJECT_WORKFLOW_VERSION_COMPATIBLE", project_version in compatible_versions, {"project": project_version, "compatible": sorted(compatible_versions)})
     add("MASTER_PLAN_LOCK_EXISTS", bool(lock), str(lock_path.relative_to(root)))
     add("MASTER_PLAN_PROJECT_MATCH", bool(lock) and lock.get("project_id") == project_id, {"lock": lock.get("project_id"), "project": project_id})
     add("HUMAN_CONFIRMED_LOCKED", lock.get("status") == "HUMAN_CONFIRMED_LOCKED", lock.get("status"))
     if not migrated:
-        add("CURRENT_MASTER_PLAN_WORKFLOW_VERSION", lock.get("workflow_version") == workflow_version, lock.get("workflow_version"))
+        add("PROJECT_MASTER_PLAN_WORKFLOW_VERSION", lock.get("workflow_version") == project_version, {"lock": lock.get("workflow_version"), "project": project_version})
 
     decision_path = project / str(lock.get("decision_ref") or "")
     decision = read_json(decision_path) if decision_path.is_file() else {}
@@ -111,7 +114,7 @@ def main() -> int:
         direction_path = project / direction_ref
         direction = read_json(direction_path) if direction_path.is_file() else {}
         add("BOOK_DIRECTION_DECISION_EXISTS", direction_path.is_file(), direction_ref)
-        add("BOOK_DIRECTION_DECISION_CONFIRMED", direction.get("human_confirmed") is True and direction.get("project_id") == project_id and direction.get("workflow_version") == workflow_version, direction)
+        add("BOOK_DIRECTION_DECISION_CONFIRMED", direction.get("human_confirmed") is True and direction.get("project_id") == project_id and direction.get("workflow_version") == project_version, direction)
         add("MASTER_PLAN_SELECTED_DIRECTION_MATCH", lock.get("selected_direction_id") == direction.get("selected_option_id") and nonempty(lock.get("selected_direction_id")), {"lock": lock.get("selected_direction_id"), "direction": direction.get("selected_option_id")})
 
     outline_ref = str(lock.get("master_outline_ref") or "")
@@ -137,7 +140,7 @@ def main() -> int:
     pointer_path = project / "L1_卷层/CURRENT_VOLUME.json"
     add("CURRENT_VOLUME_POINTER_EXISTS", pointer_path.is_file(), str(pointer_path.relative_to(project)))
     pointer = read_json(pointer_path) if pointer_path.is_file() else {}
-    add("CURRENT_VOLUME_POINTER_WORKFLOW_VERSION", pointer.get("workflow_version") == workflow_version, pointer.get("workflow_version"))
+    add("CURRENT_VOLUME_POINTER_PROJECT_WORKFLOW_VERSION", pointer.get("workflow_version") == project_version, {"pointer": pointer.get("workflow_version"), "project": project_version})
     current = pointer.get("current_volume") or {}
     current_ref = str(current.get("plan_ref") or "")
     current_plan = project / current_ref
@@ -203,6 +206,7 @@ def main() -> int:
     payload = {
         "gate": "ROLLING_MASTER_PLAN_LOCK_GATE",
         "workflow_version": workflow_version,
+        "project_workflow_version": project_version,
         "ruleset_id": ruleset_id,
         "project": project.name,
         "checked_at": datetime.now(timezone.utc).isoformat(),
