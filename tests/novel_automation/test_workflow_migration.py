@@ -9,7 +9,17 @@ from scripts.novel_quality_runtime.workflow_migration_check import assess_record
 
 
 class WorkflowMigrationTests(unittest.TestCase):
-    def _fixture(self, root: Path, *, project_version: str, current_layout: bool, integrity: bool, receipt: bool, receipt_result: str = "PASS"):
+    def _fixture(
+        self,
+        root: Path,
+        *,
+        project_version: str,
+        current_layout: bool,
+        integrity: bool,
+        receipt: bool,
+        receipt_result: str = "PASS",
+        integrity_result: str = "PASS",
+    ):
         project = root / "novels/demo"
         (project / "工程元数据").mkdir(parents=True)
         (project / "audits").mkdir(parents=True)
@@ -26,7 +36,15 @@ class WorkflowMigrationTests(unittest.TestCase):
         (root / state_ref).write_text(json.dumps(state), encoding="utf-8")
         (root / layout_ref).write_text(json.dumps(layout), encoding="utf-8")
         if integrity:
-            (project / "audits/EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY.json").write_text("{}", encoding="utf-8")
+            integrity_payload = {
+                "schema_version": "1.0",
+                "validator": "scripts/novel_quality_runtime/validate_any_project_integrity.py",
+                "project_id": "demo",
+                "formal_until": 3,
+                "blocked_chapters": [] if integrity_result == "PASS" else [{"chapter": "CH001"}],
+                "result": integrity_result,
+            }
+            (project / "audits/EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY.json").write_text(json.dumps(integrity_payload), encoding="utf-8")
         if receipt:
             migration = {
                 "schema_version": "1.0",
@@ -105,6 +123,22 @@ class WorkflowMigrationTests(unittest.TestCase):
             result = self._assess(root, record)
             self.assertEqual(result["result"], "MIGRATION_REQUIRED")
             self.assertEqual(result["required_actions"], ["WRITE_WORKFLOW_MIGRATION_RECEIPT"])
+
+    def test_blocked_integrity_receipt_requires_regeneration(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            record = self._fixture(
+                root,
+                project_version="3.1.0",
+                current_layout=True,
+                integrity=True,
+                receipt=False,
+                integrity_result="BLOCKED",
+            )
+            result = self._assess(root, record)
+            self.assertEqual(result["result"], "MIGRATION_REQUIRED")
+            self.assertIn("GENERATE_EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY", result["required_actions"])
+            self.assertIn("WRITE_WORKFLOW_MIGRATION_RECEIPT", result["required_actions"])
 
 
 if __name__ == "__main__":
