@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "0bbc9139b17644b4086980fc93ba7ceec0a10f8d",
-  "fingerprint": "4955aa9fbc71f3bd6e3b69ec2582643e1b6e2f9f616f7061125a3e7065980b66",
+  "source_commit": "de2e4df39db5187e7259b0da6bdad880751744c3",
+  "fingerprint": "74bd78d9feabd8cf3efc65e1e350809c57aaf57ea333344cbd734443d44be5db",
   "requested_range": "CH004-CH010",
   "promoted_range": null,
   "formal_until_before": 3,
@@ -660,22 +660,100 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
+        "dimensions": {
+          "chapter_task": {
+            "result": "PASS",
+            "findings": [
+              "顾明远正式介入、承认异常、展示围观和布控如何改变路线并提出三类方案，且保留与韩峥的制度共同语言，符合CH009锁定目标。"
+            ]
+          },
+          "write_authorization": {
+            "result": "PASS",
+            "findings": [
+              "本章只提出现实行动可能帮助17:17成形，没有证明系统主动操控未来，也没有提前给出三套方案的最终选择。"
+            ]
+          },
+          "length_contract": {
+            "result": "PASS",
+            "findings": [
+              "正文非空白字符为2600，落在预先锁定的2200至2600范围内。"
+            ]
+          },
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "顾明远始终用具体路线、客流和事故数字说话，不做反派宣言；三人对话具有不同立场但保持当代口语感。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH008的上级联合复核和设备异常，同时回收CH001撞栏事故作为现实干预参照，末尾三方案直接生成CH010分析任务。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋要求证据而非接受顾明远解释，韩峥理解制度却继续质疑，顾明远重公共损失而不回避异常，三方位置清楚。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "设备解释开局后迅速转向E-04217修改链，再用交通路线把抽象自证循环可视化，最后以三方案限时计算形成下一章行动。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "反派或对手不靠恶意建立，而靠真实受益数字和现实风险与女主形成价值冲突，使主题进入可争辩的制度层。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "未复用研究样本的管理者形象、台词或城市控制桥段，路线收敛完全由本书前述共同预警引发。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "‘为了躲预言不断改路线，最后路线反而汇合’把自我实现机制具体化为城市交通，是本书核心发动机的自然扩展。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "三圈管制、两条汇合路线和三类方案均用人物看到的地图解释，不要求读者掌握复杂模型。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "顾明远出现即回答一个问题又抛出更大现实矛盾，E-04217统一归类异常与三方案双钩子支撑追读。"
+            ]
+          }
+        },
         "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
         ],
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH009_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_sha256": "2d0008e07e7155a85a0b1379de5ab95efbf75475360e29bcd47e6776694b483b",
+        "draft_sha256": "c11122aa2fa32c99125688fbec9552d51250ee1e9672bffc0e7d3c420e696769",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH009_你们正在制造17点17分.md",
@@ -739,5 +817,5 @@
       }
     }
   ],
-  "checked_at": "2026-08-04T08:43:17.598597+00:00"
+  "checked_at": "2026-08-04T08:43:48.577744+00:00"
 }
