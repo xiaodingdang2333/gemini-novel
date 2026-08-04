@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "f625e58ee1622b0f72acd79e43f04b199ea585a0",
-  "source_commit": "f625e58ee1622b0f72acd79e43f04b199ea585a0",
+  "input_commit": "78bd01a7a427d96c20f80b65b2d53bb33a02b6ab",
+  "source_commit": "78bd01a7a427d96c20f80b65b2d53bb33a02b6ab",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -293,26 +293,94 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "chapter_task": {
+            "result": "PASS",
+            "findings": [
+              "住址曝光、直播围堵、童年病历泄露、单位收回权限及程闻秋主动保全合法笔记均按CH006任务兑现。"
+            ]
+          },
+          "write_authorization": {
+            "result": "PASS",
+            "findings": [
+              "本章没有把童年病历直接解释成无梦成因，也没有提前揭露二十七名历史对象，只展示当前可核实的现实后果。"
+            ]
+          },
+          "length_contract": {
+            "result": "PASS",
+            "findings": [
+              "正文非空白字符为2346，落在预先锁定的2200至2600范围内。"
+            ]
+          },
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "网络骚扰和单位通知都落到门牌、快递、消防通道与权限回收等日常动作，人物对白自然，未堆砌热搜截图。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH005末尾的病历曝光，程闻秋失去单位权限后仍以当事人身份去做特殊校验，为CH007进入预警中心保持行动链。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋面对围堵先取证、报警、核合法留存范围，不卖惨也不冲动逃跑，符合事故调查员的冷静主动性。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "楼下直播与匿名快递先制造现实压迫，中段权限倒计时增加损失，末尾E-04217入口开启推动她主动离开住处继续查。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘所有人都在预测一个无梦的人下一步走哪’把设定转成具体空间压力，同时让女主通过正常通道行动体现主题而非口号。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "未引入研究作品专有事件或表达，网暴、病历泄露等通用社会压力均服务于本书无梦者设定。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "公众因共同预警反向试图预测唯一无梦者，形成与本书世界规则直接相关的社会冲突，不是泛化网暴桥段。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "场景切换集中在楼下、家中与电话通知，信息均随行动出现，段落清楚且没有复杂系统说明。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "现实骚扰、职业权限归零、旧病历泄露三次加压，结尾女主从正门继续调查，兼具代价和主动选择。"
+            ]
+          }
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH006_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH006_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "bada80b74471ce21c4767c8d1fc7ba2e74976d02b7a0942899582a1dbdf4e495",
+        "draft_sha256": "d4b0a5739f6332694c02bad06cad3cc149e809a74e4e151813a8f681a29ec7af",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH007",
@@ -499,10 +567,10 @@
       ]
     }
   ],
-  "fingerprint": "393f09d0aef0cbe8ae4425f72814e9b415a428c0d527bc8cac2b7a9cad59ee83",
+  "fingerprint": "ac16041b4c81aae89fb4c79490ca66c1789d2c9226ba1a3b908c5e82078df8e9",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-04T08:41:13.733859+00:00",
+  "checked_at": "2026-08-04T08:41:44.646533+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "27fe7056882358bf087e01b678d2bdbec6abad89d08a376f1084be41f6d76b46",
