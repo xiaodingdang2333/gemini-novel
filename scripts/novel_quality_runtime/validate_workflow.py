@@ -36,7 +36,7 @@ def main() -> None:
     if rank is None: fail("UNKNOWN_PROJECT_PHASE", phase)
     project_version=project_workflow_version(static=static,state=state)
     if project_version not in compatible_project_workflow_versions(version): fail("PROJECT_WORKFLOW_VERSION_INCOMPATIBLE",project_version)
-    created_current=project_is_created_under_current(version=version,static=static)
+    new_project_quality_family=project_is_created_under_current(version=version,static=static)
     runtime_dir=Path(__file__).resolve().parent; validated=[]; compatibility_skips=[]
     for command,label in [
         ([sys.executable,str(runtime_dir/"validate_active_workflow_allowlist.py"),str(root)],"active_github_actions_allowlist"),
@@ -48,7 +48,7 @@ def main() -> None:
         ([sys.executable,str(runtime_dir/"validate_project_state.py"),str(root)],"project_state"),
     ]:
         run(command,root); validated.append(label)
-    if created_current:
+    if new_project_quality_family:
         run([sys.executable,str(runtime_dir/"validate_longform_opening_traction.py"),str(root)],root); validated.append("longform_opening_traction")
         migration=bool(state.get("migration_boundary"))
         if rank>=5 or migration or (project/"工程元数据/MASTER_PLAN_LOCK.json").is_file():
@@ -62,9 +62,9 @@ def main() -> None:
     print(json.dumps({
         "result":"PASS","workflow_version":workflow_version,"ruleset_id":ruleset.get("ruleset_id"),
         "entry_model":"VERSION_TO_WORKFLOW_CURRENT","active_project_id":(current.get("system") or {}).get("active_project_id"),
-        "project_phase":phase,"project_workflow_version":project_version,"new_project_3_1":created_current,
+        "project_phase":phase,"project_workflow_version":project_version,"new_project_quality_family":new_project_quality_family,
         "validated_components":validated,"compatibility_skips":compatibility_skips,
-        "compatibility_note":"Skipped checks apply only to immutable 3.0.1 historical evidence. The next candidate batch is still subject to 3.1.0 quality extension in the dispatcher."
+        "compatibility_note":"3.0.1 historical evidence remains immutable. 3.1.0 and 3.1.1 new projects keep the same new-project quality gates; 3.1.1 adds reliability hardening without retroactively invalidating valid 3.1.0 prose evidence."
     },ensure_ascii=False,indent=2))
 
 if __name__=="__main__": main()
