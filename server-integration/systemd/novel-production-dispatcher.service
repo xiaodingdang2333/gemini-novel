@@ -12,20 +12,16 @@ Environment=HOME=/home/admin
 Environment=CODEX_HOME=/home/admin/.codex
 Environment=GIT_TERMINAL_PROMPT=0
 Environment=PYTHONUNBUFFERED=1
-Environment=NOVEL_DISPATCH_MODE=FULL
-Environment=NOVEL_SOURCE_REPO=/home/admin/chatgpt-novel-production-system
-Environment=NOVEL_RUNNER_ROOT=/home/admin/.local/state/novel-production-dispatcher
-Environment=NOVEL_ALLOWED_BRANCHES=
-Environment="NOVEL_ISOLATED_REVIEW_COMMAND=/usr/bin/python3 /home/admin/chatgpt-novel-production-system/scripts/novel_quality_runtime/isolated_codex_cli.py"
-Environment=NOVEL_CODEX_BIN=/home/admin/.local/bin/codex
-Environment=NOVEL_ISOLATED_REVIEW_TIMEOUT_SECONDS=900
-Environment=NOVEL_ISOLATED_REVIEW_CALIBRATION_RECEIPT=/home/admin/.local/state/novel-production-dispatcher/isolated-review-calibration.json
+Environment=NOVEL_DISPATCHER_UNIT_CONTRACT=3.1.1
+EnvironmentFile=/home/admin/chatgpt-novel-production-system/server-integration/systemd/novel-production-dispatcher.env
+ExecStartPre=/usr/bin/git -C /home/admin/chatgpt-novel-production-system fetch --prune origin
+ExecStartPre=/usr/bin/git -C /home/admin/chatgpt-novel-production-system merge --ff-only origin/main
 ExecStart=/usr/bin/python3 -m scripts.novel_automation.server_entrypoint
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=read-only
-ReadWritePaths=/home/admin/chatgpt-novel-production-system/.git /home/admin/.local/state/novel-production-dispatcher /home/admin/.codex /tmp /home/admin/.cache
+ReadWritePaths=/home/admin/chatgpt-novel-production-system /home/admin/.local/state/novel-production-dispatcher /home/admin/.codex /tmp /home/admin/.cache
 TimeoutStartSec=1800
 
 [Install]
