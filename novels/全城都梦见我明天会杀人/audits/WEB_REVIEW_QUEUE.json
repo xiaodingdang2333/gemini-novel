@@ -7,14 +7,16 @@
   "context_range": "CH003-CH014",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "3956ff259c75a2e227ffe7e76ce4058f38b7aad7",
-    "fingerprint": "ea8db705800767f7534c17536b3378310b3c9e60cb883ad6ed3e1a11d31c2f70",
+    "source_commit": "f63c94c0b2bbc6e82370f5cd02c45176237e67dd",
+    "fingerprint": "f1de8d906547133b9a5fc53a81dc62843f683cea8c15b96bbe9452ea9417f2e8",
     "requested_range": "CH004-CH010",
     "promoted_range": null,
     "formal_until": 3,
     "first_blocked_chapter": "CH004",
     "blocking_reasons": [
-      "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_SCHEMA_INVALID"
+      "WEB_SESSION_HANDOFF_INVALID:CH010",
+      "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_SCHEMA_INVALID",
+      "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
     ]
   },
   "evidence_binding": {
@@ -39,9 +41,9 @@
       "CH006": {
         "draft_ref": "草稿/CH006_无梦者上了热搜.md",
         "status": "BOUND",
-        "raw_sha256": "d65b35f539980e0f82e31f715ebee334a441ecf3355dc93b29cbfdd76733d16a",
-        "byte_count": 7350,
-        "line_count": 371
+        "raw_sha256": "7a36fb800a7ad75ae9bd59e51a761a30f51844e7b0ab35a18b5b3444fc231f3e",
+        "byte_count": 7349,
+        "line_count": 370
       },
       "CH007": {
         "draft_ref": "草稿/CH007_是我让你动手.md",
@@ -75,13 +77,13 @@
     "chapter_sha256": {
       "CH004": "55d521f3b56f16bbf818b1809f0aa1f432d3148f5ce4d523980e23d97a8827b3",
       "CH005": "c6ff3b96e3661f7672f297ab457bb773e48ea26ba3624dcc97dfe118d65ae482",
-      "CH006": "d65b35f539980e0f82e31f715ebee334a441ecf3355dc93b29cbfdd76733d16a",
+      "CH006": "7a36fb800a7ad75ae9bd59e51a761a30f51844e7b0ab35a18b5b3444fc231f3e",
       "CH007": "e01d3b491959473d7c1234de9035659c7be6758cafd5ef83cf46584bf180223f",
       "CH008": "b973b34b64597686d86647b787007e7073264b75a2ec2ee4b31c1be7b88e6aa7",
       "CH009": "9971756ec0b7b205dc6cf5ce1e96feadb8f5b8437a143706822048bb47c5ad14",
       "CH010": "684b0831d1592ee4f4a32af485355619e168645b4048d9039fc7708fb3d92385"
     },
-    "candidate_batch_sha256": "b87afac387d01fc00bb1995bebba8168490dfabc6afe8fb228497c15130da8b4",
+    "candidate_batch_sha256": "d505dfb060427c5e755fbe1be4ef574eafde7ad0acbc7eb1febd7454677636fd",
     "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
     "expected_project_requirements_compliance": {
       "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH004_CH010.json",
@@ -90,7 +92,7 @@
       "chapter_sha256": {
         "CH004": "55d521f3b56f16bbf818b1809f0aa1f432d3148f5ce4d523980e23d97a8827b3",
         "CH005": "c6ff3b96e3661f7672f297ab457bb773e48ea26ba3624dcc97dfe118d65ae482",
-        "CH006": "d65b35f539980e0f82e31f715ebee334a441ecf3355dc93b29cbfdd76733d16a",
+        "CH006": "7a36fb800a7ad75ae9bd59e51a761a30f51844e7b0ab35a18b5b3444fc231f3e",
         "CH007": "e01d3b491959473d7c1234de9035659c7be6758cafd5ef83cf46584bf180223f",
         "CH008": "b973b34b64597686d86647b787007e7073264b75a2ec2ee4b31c1be7b88e6aa7",
         "CH009": "9971756ec0b7b205dc6cf5ce1e96feadb8f5b8437a143706822048bb47c5ad14",
@@ -102,7 +104,7 @@
       {
         "path": "检查点/WEB_SESSION_HANDOFF_CH010.json",
         "through_chapter": "CH010",
-        "candidate_batch_sha256": "b87afac387d01fc00bb1995bebba8168490dfabc6afe8fb228497c15130da8b4",
+        "candidate_batch_sha256": "d505dfb060427c5e755fbe1be4ef574eafde7ad0acbc7eb1febd7454677636fd",
         "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
         "required_status": "READY_FOR_NEW_WEB_SESSION"
       }
