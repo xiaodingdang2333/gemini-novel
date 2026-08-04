@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -12,6 +13,9 @@ try:
 except ImportError:
     from workflow_common import active_project_record, load_version, read_json
     from workflow_migration_check import assess_active_project
+    from workflow_common import compute_metrics
+else:
+    from .workflow_common import compute_metrics
 
 
 def _write_json(path: Path, payload: dict) -> None:
@@ -25,6 +29,77 @@ def _run(command: list[str], *, cwd: Path) -> None:
         raise RuntimeError(f"MIGRATION_COMMAND_FAILED:{completed.returncode}:{' '.join(command)}")
 
 
+def _backfill_legacy_evidence_metrics(project: Path) -> list[str]:
+    """Upgrade legacy evidence bundles without changing prose or review claims."""
+    changed: list[str] = []
+    for prose in sorted((project / "正文").glob("CH*.md")):
+        chapter = prose.name[:5]
+        bundle_path = project / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json"
+        if not bundle_path.is_file():
+            continue
+        bundle = read_json(bundle_path)
+        if isinstance(bundle.get("numeric"), dict) and isinstance(bundle["numeric"].get("metrics"), dict):
+            continue
+        legacy_length = bundle.get("length") or {}
+        try:
+            minimum = int(legacy_length["minimum"])
+            maximum = int(legacy_length["maximum"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise RuntimeError(f"LEGACY_EVIDENCE_LENGTH_CONTRACT_INVALID:{chapter}") from exc
+        bundle["numeric"] = {
+            "metrics": compute_metrics(prose),
+            "length_contract": {"min": minimum, "max": maximum},
+        }
+        _write_json(bundle_path, bundle)
+        changed.append(f"BACKFILL_LEGACY_EVIDENCE_METRICS_{chapter}")
+    return changed
+
+
+def _sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _rebuild_legacy_evidence_index(project: Path, state: dict) -> list[str]:
+    """Rebuild stale legacy index pointers from current committed artifacts."""
+    formal_until = int(state.get("formal_until") or 0)
+    entries: list[dict] = []
+    for number in range(1, formal_until + 1):
+        chapter = f"CH{number:03d}"
+        prose_matches = sorted((project / "正文").glob(f"{chapter}_*.md"))
+        contract = project / "章节合同" / f"{chapter}_CONTRACT.json"
+        authorization = project / "章节授权" / f"{chapter}_PREWRITE_AUTHORIZATION.json"
+        bundle = project / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json"
+        if len(prose_matches) != 1 or not contract.is_file() or not authorization.is_file() or not bundle.is_file():
+            raise RuntimeError(f"LEGACY_EVIDENCE_INDEX_INPUT_MISSING:{chapter}")
+        prose = prose_matches[0]
+        entries.append({
+            "chapter": chapter,
+            "formal_path": prose.relative_to(project).as_posix(),
+            "formal_utf8_sha256": _sha256_file(prose),
+            "contract_ref": contract.relative_to(project).as_posix(),
+            "authorization_ref": authorization.relative_to(project).as_posix(),
+            "bundle_ref": bundle.relative_to(project).as_posix(),
+            "bundle_sha256": _sha256_file(bundle),
+            "result": "PASS",
+        })
+    index_path = project / "工程元数据/EVIDENCE_INDEX.json"
+    _write_json(index_path, {
+        "schema_version": "1.0",
+        "index_model": "ONE_BUNDLE_PER_CHAPTER",
+        "project_id": state["project_id"],
+        "workflow_version": state.get("workflow_version"),
+        "formal_until": formal_until,
+        "chapters": entries,
+        "status": "CURRENT",
+    })
+    continuity_path = project / "工程元数据/CONTINUITY_STATE.json"
+    continuity = read_json(continuity_path)
+    continuity["formal_until"] = formal_until
+    continuity.setdefault("continuity_inputs", {})["evidence_index_sha256"] = _sha256_file(index_path)
+    _write_json(continuity_path, continuity)
+    return ["REBUILD_LEGACY_EVIDENCE_INDEX", "REFRESH_LEGACY_CONTINUITY_EVIDENCE_INDEX"]
+
+
 def _build_receipt(*, state: dict, project_path: str, project_version: str, current_version: str,
                    performed: list[str], assessment: dict, active: dict, standard_id: str,
                    result: str, note: str) -> dict:
@@ -34,8 +109,12 @@ def _build_receipt(*, state: dict, project_path: str, project_version: str, curr
         "project_path": project_path,
         "from_workflow_version": project_version,
         "to_workflow_version": current_version,
+        "from_workflow": project_version,
+        "to_workflow": current_version,
         "migration_actions": performed,
         "project_workflow_version_preserved": True,
+        "story_change": False,
+        "migration_boundary": state.get("migration_boundary"),
         "integrity_receipt_ref": assessment.get("integrity_receipt_ref"),
         "project_layout_ref": active["project_layout_ref"],
         "layout_standard_id_after": standard_id,
@@ -72,6 +151,10 @@ def main() -> int:
     receipt_path = project / receipt_ref
 
     try:
+        if "GENERATE_EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY" in actions:
+            performed.extend(_backfill_legacy_evidence_metrics(project))
+        if "REBUILD_LEGACY_EVIDENCE_INDEX" in actions:
+            performed.extend(_rebuild_legacy_evidence_index(project, state))
         if "GENERATE_EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY" in actions:
             _run([
                 sys.executable,

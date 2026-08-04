@@ -121,6 +121,24 @@ def assess_record(
                 integrity_ok = False
         if not integrity_ok:
             actions.append("GENERATE_EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY")
+        index_path = root / project_path / "工程元数据/EVIDENCE_INDEX.json"
+        continuity_path = root / project_path / "工程元数据/CONTINUITY_STATE.json"
+        index_ok = False
+        if index_path.is_file() and continuity_path.is_file():
+            try:
+                index = read_json(index_path)
+                continuity = read_json(continuity_path)
+                index_ok = (
+                    int(index.get("formal_until", -1)) == formal_until
+                    and len(index.get("chapters") or []) == formal_until
+                    and int(continuity.get("formal_until", -1)) == formal_until
+                    and (continuity.get("continuity_inputs") or {}).get("evidence_index_sha256")
+                    == __import__("hashlib").sha256(index_path.read_bytes()).hexdigest()
+                )
+            except Exception:
+                index_ok = False
+        if not index_ok:
+            actions.append("REBUILD_LEGACY_EVIDENCE_INDEX")
 
     if project_version == current_version:
         if actions:

@@ -151,5 +151,86 @@
   "final_decision": {
     "result": "PASS",
     "fail_closed": true
+  },
+  "numeric": {
+    "metrics": {
+      "body_chars_non_whitespace": 2274,
+      "paragraph_count": 142,
+      "short_paragraph_le40_ratio": 0.9296,
+      "dialogue_led_paragraph_ratio": 0.2606,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 2200,
+      "max": 2600
+    }
+  },
+  "ruleset_id": "NOVEL_WORKFLOW_3_1_1_EFFECTIVE_RULESET_20260804",
+  "story_stage_ref": "L2_故事阶段/VOL01_STAGE01.json",
+  "formal_path": "正文/CH001_全城都梦见她杀人.md",
+  "contract_ref": "章节合同/CH001_CONTRACT.json",
+  "contract_content_sha256": "48929acc4443cebd427491e1c7d857e0c202288e168c215b8f52e35869c5deb9",
+  "fast_check": {
+    "result": "PASS",
+    "mode": "LEGACY_COMPATIBILITY_RECHECK",
+    "formal_utf8_sha256": "d9e3d66977ad53799f4a60a67213b65ab4886aae26153f1facde7953e3ef3d14"
+  },
+  "continuity": {
+    "result": "PASS",
+    "mode": "LEGACY_COMPATIBILITY_RECHECK"
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "mode": "LEGACY_SEMANTIC_REVIEW_BINDING"
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "mode": "LEGACY_SEMANTIC_REVIEW_BINDING"
+  },
+  "quality_extension": {
+    "quality_extension_version": "quality-extension-1.0.0",
+    "range": "CH001_CH003",
+    "chapter_sha256": {
+      "CH001": "d9e3d66977ad53799f4a60a67213b65ab4886aae26153f1facde7953e3ef3d14",
+      "CH002": "18134a11f32ddd9bbf631b81e18ed3d7009226482a244a00113846152e0aedeb",
+      "CH003": "87df27d6544cc8bef40d79ff944e37b4c4da72b51a669958eabd1b07a58f2c22"
+    },
+    "ai_texture_scan": {
+      "ref": "audits/AI_TEXTURE_SCAN_CH001_CH003.json",
+      "sha256": "922ca14ea9efde7ab40ae5a4050af4c65433bbadc4b6eced7c5cad0b9661421f",
+      "result": "PASS",
+      "warning_count": 0
+    },
+    "isolated_review": {
+      "required": true,
+      "reason": "OPENING_CH001_CH003",
+      "deferred": false,
+      "evidence": {
+        "ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH003.json",
+        "sha256": "95d62f2a9d7b9e45fd30c44ae26d0f75f87343b1619ae375aaa1882a8765bfcb",
+        "result": "PASS",
+        "review_reason": "OPENING_CH001_CH003",
+        "executor": "codex-cli-0.146.0:configured-default-model"
+      }
+    },
+    "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+    "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
+    "project_requirements_compliance": {
+      "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH003.json",
+      "sha256": "e0e629f9b8a54de3d6dfcfa44c206af2fcd9572e2c8b04ca172d10e9d3033dd2",
+      "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
+      "chapter_sha256": {
+        "CH001": "d9e3d66977ad53799f4a60a67213b65ab4886aae26153f1facde7953e3ef3d14",
+        "CH002": "18134a11f32ddd9bbf631b81e18ed3d7009226482a244a00113846152e0aedeb",
+        "CH003": "87df27d6544cc8bef40d79ff944e37b4c4da72b51a669958eabd1b07a58f2c22"
+      }
+    },
+    "warnings": []
+  },
+  "semantic": {
+    "result": "PASS",
+    "mode": "LEGACY_SEMANTIC_REVIEW_BINDING",
+    "source_ref": "章节审查/CH001_GIT_REVIEW_RECEIPT.json"
   }
 }

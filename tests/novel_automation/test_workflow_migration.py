@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -45,6 +46,12 @@ class WorkflowMigrationTests(unittest.TestCase):
                 "result": integrity_result,
             }
             (project / "audits/EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY.json").write_text(json.dumps(integrity_payload), encoding="utf-8")
+        index_path = project / "工程元数据/EVIDENCE_INDEX.json"
+        index_path.write_text(json.dumps({"formal_until": 3, "chapters": [{"chapter": f"CH{i:03d}"} for i in range(1, 4)]}), encoding="utf-8")
+        (project / "工程元数据/CONTINUITY_STATE.json").write_text(json.dumps({
+            "formal_until": 3,
+            "continuity_inputs": {"evidence_index_sha256": hashlib.sha256(index_path.read_bytes()).hexdigest()},
+        }), encoding="utf-8")
         if receipt:
             migration = {
                 "schema_version": "1.0",
@@ -139,6 +146,15 @@ class WorkflowMigrationTests(unittest.TestCase):
             self.assertEqual(result["result"], "MIGRATION_REQUIRED")
             self.assertIn("GENERATE_EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY", result["required_actions"])
             self.assertIn("WRITE_WORKFLOW_MIGRATION_RECEIPT", result["required_actions"])
+
+    def test_stale_legacy_index_requires_rebuild(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            record = self._fixture(root, project_version="3.1.0", current_layout=True, integrity=True, receipt=True)
+            (root / "novels/demo/工程元数据/EVIDENCE_INDEX.json").unlink()
+            result = self._assess(root, record)
+            self.assertEqual(result["result"], "MIGRATION_REQUIRED")
+            self.assertIn("REBUILD_LEGACY_EVIDENCE_INDEX", result["required_actions"])
 
 
 if __name__ == "__main__":
