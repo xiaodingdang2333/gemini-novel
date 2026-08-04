@@ -20,22 +20,32 @@ ADDITIONS = {
     "workflow/current/NEWS_CREATIVE_SEEDS.schema.json": "schema",
     "workflow/current/EDITORIAL_READINESS_REVIEW.schema.json": "schema",
     "workflow/current/NEW_PROJECT_AUTOMATION_MANIFEST.template.json": "template",
+    "workflow/current/RELIABILITY_HARDENING_POLICY.json": "policy",
     "scripts/novel_automation/quality_extension_common.py": "runtime",
     "scripts/novel_automation/ai_texture.py": "runtime",
     "scripts/novel_automation/project_requirements.py": "runtime",
     "scripts/novel_automation/isolated_review.py": "runtime",
     "scripts/novel_automation/quality_extensions.py": "runtime",
+    "scripts/novel_automation/server_git_backend.py": "runtime",
+    "scripts/novel_automation/server_entrypoint.py": "runtime",
+    "scripts/novel_automation/server_preflight.py": "runtime",
+    "scripts/novel_automation/batch_artifacts.py": "runtime",
     "scripts/novel_quality_runtime/scan_ai_texture.py": "runtime",
     "scripts/novel_quality_runtime/isolated_codex_cli.py": "runtime",
     "scripts/novel_quality_runtime/calibrate_isolated_reviewer.py": "runtime",
     "scripts/novel_quality_runtime/rebuild_effective_ruleset.py": "runtime",
     "scripts/novel_quality_runtime/run_editorial_readiness_review.py": "runtime",
     "scripts/novel_quality_runtime/validate_editorial_readiness_for_upload.py": "runtime",
+    "server-integration/systemd/novel-production-dispatcher.service": "server_runtime",
+    "server-integration/systemd/novel-production-dispatcher.env": "server_runtime",
     "tests/novel_automation/test_quality_extensions.py": "test",
     "tests/novel_automation/test_quality_backend_paths.py": "test",
     "tests/novel_automation/test_quality_promotion.py": "test",
     "tests/novel_automation/test_editorial_readiness.py": "test",
-    "tests/novel_automation/test_isolated_codex_cli.py": "test"
+    "tests/novel_automation/test_isolated_codex_cli.py": "test",
+    "tests/novel_automation/test_locking_and_git_contract.py": "test",
+    "tests/novel_automation/test_batch_artifacts.py": "test",
+    "tests/novel_automation/test_server_preflight.py": "test"
 }
 
 
@@ -59,12 +69,12 @@ def main() -> int:
         if not target.is_file(): missing.append(path); continue
         row = dict(existing[path]); row["git_blob_sha"] = git_blob_sha(target); rows.append(row)
     if missing: raise SystemExit("Missing ruleset files: " + ", ".join(missing))
-    payload["schema_version"] = "5.5"
-    payload["ruleset_id"] = "NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260802"
-    payload["workflow_version"] = "3.1.0"
+    payload["schema_version"] = "5.7"
+    payload["ruleset_id"] = "NOVEL_WORKFLOW_3_1_1_EFFECTIVE_RULESET_20260804"
+    payload["workflow_version"] = "3.1.1"
     payload["required_rule_files"] = rows; payload["required_rule_file_count"] = len(rows)
     manifest_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"result":"PASS","required_rule_file_count":len(rows),"manifest":args.manifest}, ensure_ascii=False))
+    print(json.dumps({"result":"PASS","workflow_version":"3.1.1","ruleset_id":payload["ruleset_id"],"required_rule_file_count":len(rows),"manifest":args.manifest}, ensure_ascii=False))
     return 0
 
 
