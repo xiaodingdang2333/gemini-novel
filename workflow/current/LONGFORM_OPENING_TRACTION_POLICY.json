@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "policy_id": "LONGFORM_OPENING_TRACTION_1_0",
-  "workflow_version": "3.1.0",
+  "workflow_version": "3.1.1",
   "status": "CANONICAL_ACTIVE",
   "purpose": "Adapt the short-story three-reversal craft principle to long-form openings without forcing every chapter or genre into repeated reversals.",
   "applicability": {
@@ -17,7 +17,10 @@
     "opening_audit": "工程元数据/开局审计/LONGFORM_OPENING_AUDIT.json"
   },
   "design_gate": {
-    "before": ["CH001_TASK", "CH001_WRITE_AUTHORIZATION"],
+    "before": [
+      "CH001_TASK",
+      "CH001_WRITE_AUTHORIZATION"
+    ],
     "requires": [
       "first_200_abnormal_fact",
       "chapter_1_core_problem",
@@ -73,7 +76,11 @@
     }
   },
   "three_reversal_adaptation": {
-    "dimensions": ["反常", "反差", "反转"],
+    "dimensions": [
+      "反常",
+      "反差",
+      "反转"
+    ],
     "first_200_minimum_distinct_hits": 1,
     "first_1000_recommended_cumulative_hits": 2,
     "chapter_1_all_three_required": false,
