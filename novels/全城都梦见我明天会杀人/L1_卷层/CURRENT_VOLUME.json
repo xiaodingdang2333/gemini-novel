@@ -1,22 +1,34 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "2.0",
+  "workflow_version": "3.1.0",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "current_volume": {
     "volume_id": "VOL01",
     "title": "17分17秒之后",
-    "plan_ref": "L1_卷层/VOL01_17分17秒之后.md"
+    "plan_ref": "L1_卷层/VOL01_17分17秒之后.md",
+    "chapter_from": 1,
+    "chapter_to": 40,
+    "detail_level": "CURRENT_VOLUME_STRONG_DETAILED_PLAN",
+    "human_lock_status": "HUMAN_CONFIRMED_LOCKED"
   },
-  "volume_id": "VOL01",
-  "title": "17分17秒之后",
-  "chapter_range": "CH001-CH040",
-  "lock_level": "CURRENT_VOLUME_STRONG_DETAILED_PLAN",
-  "volume_goal": "在二十四小时杀人倒计时中兑现全民明日梦与唯一无梦者的核心设定，逐步证明明日梦画面可以真实而解释错误，并取得系统主动删减关键上下文的首个可验证证据。",
-  "current_completed_range": null,
-  "story_stage_refs": [
+  "next_volume": {
+    "volume_id": "VOL02",
+    "title": "未来罪犯",
+    "plan_ref": "L1_卷层/VOL02_未来罪犯.md",
+    "chapter_from": 41,
+    "chapter_to": 75,
+    "detail_level": "GROUP_LEVEL_LOCK"
+  },
+  "future_volumes": [
+    {"volume_id": "VOL03", "title": "被安排的人生", "plan_ref": "L1_卷层/VOL03_被安排的人生.md", "chapter_from": 76, "chapter_to": 115, "detail_level": "DIRECTION_ONLY_LOCK"},
+    {"volume_id": "VOL04", "title": "没有梦的人", "plan_ref": "L1_卷层/VOL04_没有梦的人.md", "chapter_from": 116, "chapter_to": 150, "detail_level": "DIRECTION_ONLY_LOCK"},
+    {"volume_id": "VOL05", "title": "最后一个明天", "plan_ref": "L1_卷层/VOL05_最后一个明天.md", "chapter_from": 151, "chapter_to": 190, "detail_level": "DIRECTION_ONLY_LOCK"},
+    {"volume_id": "VOL06", "title": "未知明天", "plan_ref": "L1_卷层/VOL06_未知明天.md", "chapter_from": 191, "chapter_to": 230, "detail_level": "DIRECTION_ONLY_LOCK"}
+  ],
+  "current_story_stage_refs": [
     "L2_故事阶段/VOL01_STAGE01.json",
     "L2_故事阶段/VOL01_STAGE02.json",
     "L2_故事阶段/VOL01_STAGE03.json"
   ],
-  "prose_authorized": true,
-  "authorization_blocker": null
+  "prose_authorized": true
 }
