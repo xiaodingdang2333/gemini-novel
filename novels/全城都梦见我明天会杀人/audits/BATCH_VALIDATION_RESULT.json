@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "e392aca313b14dac0c5f98eee99f1af7414eb810",
-  "fingerprint": "724422088b752a5fab1cc352cc65cbe2b9690678d95af11b1413e9ad77b18b43",
+  "source_commit": "1b83315c831c604202a8d85424768ca4a43d09c4",
+  "fingerprint": "e2b5d46eb33c0c756adbdbcc41e53399d9bc3e56277cff08bb75041f7180581d",
   "requested_range": "CH004-CH010",
   "promoted_range": null,
   "formal_until_before": 3,
@@ -11,9 +11,7 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH004",
   "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH010",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_SCHEMA_INVALID",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "chapter_results": [
     {
@@ -283,7 +281,7 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -360,27 +358,17 @@
             ]
           }
         },
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH006_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "069a3708c2ad378dc791dcba87beb4d64661a7cb86d55c771d1493a16579a875",
+        "receipt_path": "章节审查/CH006_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "06f1f8fbde4d6dfb0336b5b7c125405b9005caffba01d31a82c2b6303d695cbd",
         "draft_sha256": "7a36fb800a7ad75ae9bd59e51a761a30f51844e7b0ab35a18b5b3444fc231f3e",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH006_无梦者上了热搜.md",
         "status": "BOUND",
@@ -874,11 +862,11 @@
       }
     }
   ],
-  "checked_at": "2026-08-04T18:10:30.565669+00:00",
+  "checked_at": "2026-08-04T18:12:39.717571+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": true,
+    "repair_required": false,
     "chapter_bindings": {
       "CH004": {
         "draft_ref": "草稿/CH004_旧档案里也少了一段.md",
