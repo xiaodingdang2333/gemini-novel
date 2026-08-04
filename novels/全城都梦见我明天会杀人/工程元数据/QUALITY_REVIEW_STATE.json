@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "PASS",
+  "status": "BLOCKED",
   "range": "CH004_CH010",
-  "generated_at": "2026-08-04T16:26:00.480843+00:00",
+  "generated_at": "2026-08-04T16:30:58.695580+00:00",
   "legacy_default": false,
   "config": {
     "opening_review_required": true,
@@ -66,13 +66,19 @@
   "isolated_review": {
     "required": true,
     "reason": "BOUNDARY_CH010",
-    "deferred": true,
-    "evidence": null
+    "deferred": false,
+    "evidence": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH004_CH010.json",
+      "sha256": "ec1925772b6ce4b46c8a0d96e458aea96fff4db8883a73fab17dc5a7407ca9b9",
+      "result": "TARGETED_REVISION_REQUIRED",
+      "review_reason": "BOUNDARY_CH010",
+      "executor": "codex-cli-0.146.0:configured-default-model"
+    }
   },
-  "blocking_reasons": [],
-  "warnings": [
-    "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
+  "blocking_reasons": [
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
+  "warnings": [],
   "chapter_sha256": {
     "CH004": "6a5a886123ec93ed5861e33b74b872d7e8e015472ba84bff59de9b64a4dbf648",
     "CH005": "a64590286852e211a38e5c4707a2e0c6279a319857dc8dc2a8877a7e633226f9",

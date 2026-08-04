@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "cf259186d85c69e3cdc087e8636e99a446009cdb",
-  "source_commit": "cf259186d85c69e3cdc087e8636e99a446009cdb",
+  "input_commit": "962a35b6eab4ed7da0161fca2fc18313a0336726",
+  "source_commit": "962a35b6eab4ed7da0161fca2fc18313a0336726",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -16,13 +16,13 @@
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH010",
+  "first_blocked_chapter": "CH004",
   "blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
-  "batch_first_blocked_chapter": "CH010",
+  "batch_first_blocked_chapter": "CH004",
   "batch_blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -735,7 +735,7 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -790,7 +790,7 @@
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "阶段选择、风险方案和调查清单均源自本书既有事件链，未引入外部样本的专名、台词或情节模板。"
+              "阶段选择、风险方案和调查清单均源自本书既有事件链，未引入外部样本的专名、台词或连续情节结构。"
             ]
           },
           "originality_risk": {
@@ -812,37 +812,33 @@
             ]
           }
         },
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
-        ],
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH010_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "86100f46fc104e7782018b01dec1deeceee07e7c60b15802e478ee8c0619d5e0",
+        "receipt_path": "章节审查/CH010_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "8b83ef2e89f04c65a77150589fbcd4c29f2d4062f130e5c765837ae3a8342fec",
         "draft_sha256": "0d8f485c3e7b241b973cf42f89da477b26f723cd5b649b5642eb7f15f50eabac",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
-      ]
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "1febbe2694657527b10a54854904d3104e3d9bbb6691621f57ba0f709d80e8cc",
+  "fingerprint": "6355ada6c6273097b4cf5b937fbec028362c81b645f83ee268bfb7c65db7f275",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-04T16:26:00.463569+00:00",
+  "checked_at": "2026-08-04T16:30:58.697497+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "b8b482eae4f252b71873c91077fdb92c53e6ea274591b8a1234f9056d9441816",
+  "project_state_sha256": null,
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
-    "status": "PASS",
+    "status": "BLOCKED",
     "range": "CH004_CH010",
-    "generated_at": "2026-08-04T16:26:00.480843+00:00",
+    "generated_at": "2026-08-04T16:30:58.695580+00:00",
     "legacy_default": false,
     "config": {
       "opening_review_required": true,
@@ -905,13 +901,19 @@
     "isolated_review": {
       "required": true,
       "reason": "BOUNDARY_CH010",
-      "deferred": true,
-      "evidence": null
+      "deferred": false,
+      "evidence": {
+        "ref": "audits/ISOLATED_CODEX_REVIEW_CH004_CH010.json",
+        "sha256": "ec1925772b6ce4b46c8a0d96e458aea96fff4db8883a73fab17dc5a7407ca9b9",
+        "result": "TARGETED_REVISION_REQUIRED",
+        "review_reason": "BOUNDARY_CH010",
+        "executor": "codex-cli-0.146.0:configured-default-model"
+      }
     },
-    "blocking_reasons": [],
-    "warnings": [
-      "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
+    "blocking_reasons": [
+      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
     ],
+    "warnings": [],
     "chapter_sha256": {
       "CH004": "6a5a886123ec93ed5861e33b74b872d7e8e015472ba84bff59de9b64a4dbf648",
       "CH005": "a64590286852e211a38e5c4707a2e0c6279a319857dc8dc2a8877a7e633226f9",
