@@ -48,6 +48,19 @@ def _valid_receipt(
     ])
 
 
+def _valid_integrity_receipt(receipt: dict[str, Any], *, project_id: str, formal_until: int) -> bool:
+    validator = str(receipt.get("validator") or "")
+    blocked = receipt.get("blocked_chapters")
+    return all([
+        receipt.get("schema_version") == "1.0",
+        receipt.get("project_id") == project_id,
+        int(receipt.get("formal_until", -1) or -1) == formal_until,
+        validator.endswith("validate_any_project_integrity.py"),
+        receipt.get("result") == "PASS",
+        blocked == [] or blocked is None,
+    ])
+
+
 def assess_record(
     root: Path,
     record: dict[str, Any],
@@ -94,8 +107,20 @@ def assess_record(
 
     if layout.get("layout_standard_id") != standard_id:
         actions.append("REFRESH_PROJECT_LAYOUT_STANDARD_ID")
-    if formal_until > 0 and not (root / project_path / integrity_ref).is_file():
-        actions.append("GENERATE_EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY")
+    if formal_until > 0:
+        integrity_path = root / project_path / integrity_ref
+        integrity_ok = False
+        if integrity_path.is_file():
+            try:
+                integrity_ok = _valid_integrity_receipt(
+                    read_json(integrity_path),
+                    project_id=project_id,
+                    formal_until=formal_until,
+                )
+            except Exception:
+                integrity_ok = False
+        if not integrity_ok:
+            actions.append("GENERATE_EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY")
 
     if project_version == current_version:
         if actions:
