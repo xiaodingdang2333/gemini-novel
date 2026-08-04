@@ -25,6 +25,26 @@ def _run(command: list[str], *, cwd: Path) -> None:
         raise RuntimeError(f"MIGRATION_COMMAND_FAILED:{completed.returncode}:{' '.join(command)}")
 
 
+def _build_receipt(*, state: dict, project_path: str, project_version: str, current_version: str,
+                   performed: list[str], assessment: dict, active: dict, standard_id: str,
+                   result: str, note: str) -> dict:
+    return {
+        "schema_version": "1.0",
+        "project_id": state["project_id"],
+        "project_path": project_path,
+        "from_workflow_version": project_version,
+        "to_workflow_version": current_version,
+        "migration_actions": performed,
+        "project_workflow_version_preserved": True,
+        "integrity_receipt_ref": assessment.get("integrity_receipt_ref"),
+        "project_layout_ref": active["project_layout_ref"],
+        "layout_standard_id_after": standard_id,
+        "validated_at": datetime.now(timezone.utc).isoformat(),
+        "result": result,
+        "note": note,
+    }
+
+
 def main() -> int:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     assessment = assess_active_project(root)
@@ -48,52 +68,79 @@ def main() -> int:
     project_version = str(state.get("workflow_version") or active.get("workflow_version") or "")
     actions = list(assessment.get("required_actions") or [])
     performed: list[str] = []
+    receipt_ref = str(assessment["migration_receipt_ref"])
+    receipt_path = project / receipt_ref
 
-    if "GENERATE_EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY" in actions:
+    try:
+        if "GENERATE_EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY" in actions:
+            _run([
+                sys.executable,
+                str(root / "scripts/novel_quality_runtime/validate_any_project_integrity.py"),
+                str(root),
+                project_path,
+                "--write-manifest",
+            ], cwd=root)
+            performed.append("GENERATE_EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY")
+
+        if "REFRESH_PROJECT_LAYOUT_STANDARD_ID" in actions:
+            layout["layout_standard_id"] = standard_id
+            layout["layout_standard_ref"] = "workflow/current/PROJECT_LAYOUT_STANDARD.json"
+            _write_json(layout_path, layout)
+            performed.append("REFRESH_PROJECT_LAYOUT_STANDARD_ID")
+
+        # A PASS migration receipt must never exist before deterministic migration
+        # work and the current layout validation have both succeeded.
         _run([
             sys.executable,
-            str(root / "scripts/novel_quality_runtime/validate_any_project_integrity.py"),
-            str(root),
+            str(root / "scripts/validate_novel_project_layout.py"),
+            "--project-dir",
             project_path,
-            "--write-manifest",
         ], cwd=root)
-        performed.append("GENERATE_EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY")
 
-    if "REFRESH_PROJECT_LAYOUT_STANDARD_ID" in actions:
-        layout["layout_standard_id"] = standard_id
-        layout["layout_standard_ref"] = "workflow/current/PROJECT_LAYOUT_STANDARD.json"
-        _write_json(layout_path, layout)
-        performed.append("REFRESH_PROJECT_LAYOUT_STANDARD_ID")
+        pass_receipt = _build_receipt(
+            state=state,
+            project_path=project_path,
+            project_version=project_version,
+            current_version=current_version,
+            performed=performed + ["WRITE_WORKFLOW_MIGRATION_RECEIPT"],
+            assessment=assessment,
+            active=active,
+            standard_id=standard_id,
+            result="PASS",
+            note="Backward-compatible patch migration. Project workflow version and historical prose evidence remain unchanged.",
+        )
+        _write_json(receipt_path, pass_receipt)
+        performed.append("WRITE_WORKFLOW_MIGRATION_RECEIPT")
 
-    receipt_ref = str(assessment["migration_receipt_ref"])
-    receipt = {
-        "schema_version": "1.0",
-        "project_id": state["project_id"],
-        "project_path": project_path,
-        "from_workflow_version": project_version,
-        "to_workflow_version": current_version,
-        "migration_actions": performed,
-        "project_workflow_version_preserved": True,
-        "integrity_receipt_ref": assessment.get("integrity_receipt_ref"),
-        "project_layout_ref": active["project_layout_ref"],
-        "layout_standard_id_after": standard_id,
-        "validated_at": datetime.now(timezone.utc).isoformat(),
-        "result": "PASS",
-        "note": "Backward-compatible patch migration. Project workflow version and historical prose evidence remain unchanged.",
-    }
-    _write_json(project / receipt_ref, receipt)
-    performed.append("WRITE_WORKFLOW_MIGRATION_RECEIPT")
-
-    _run([
-        sys.executable,
-        str(root / "scripts/validate_novel_project_layout.py"),
-        "--project-dir",
-        project_path,
-    ], cwd=root)
-
-    after = assess_active_project(root)
-    if after.get("result") != "PASS":
-        print(json.dumps({"result": "BLOCKED", "code": "MIGRATION_POSTCHECK_FAILED", "assessment": after}, ensure_ascii=False, indent=2))
+        after = assess_active_project(root)
+        if after.get("result") != "PASS":
+            fail_receipt = dict(pass_receipt)
+            fail_receipt["result"] = "FAIL"
+            fail_receipt["note"] = "Migration postcheck failed. PASS must not be trusted; rerun migration after fixing the reported blocker."
+            _write_json(receipt_path, fail_receipt)
+            print(json.dumps({"result": "BLOCKED", "code": "MIGRATION_POSTCHECK_FAILED", "assessment": after}, ensure_ascii=False, indent=2))
+            return 1
+    except Exception as exc:
+        # Do not fabricate a PASS receipt when deterministic generation or layout
+        # validation fails. Existing truthful artifacts are preserved for diagnosis.
+        if receipt_path.is_file():
+            try:
+                existing = read_json(receipt_path)
+                if existing.get("result") == "PASS":
+                    existing["result"] = "FAIL"
+                    existing["note"] = "Migration execution failed after receipt creation; PASS invalidated."
+                    existing["failure"] = str(exc)
+                    _write_json(receipt_path, existing)
+            except Exception:
+                pass
+        print(json.dumps({
+            "result": "BLOCKED",
+            "code": "WORKFLOW_MIGRATION_EXECUTION_FAILED",
+            "project_id": state.get("project_id"),
+            "project_path": project_path,
+            "performed_actions": performed,
+            "error": str(exc),
+        }, ensure_ascii=False, indent=2))
         return 1
 
     print(json.dumps({
