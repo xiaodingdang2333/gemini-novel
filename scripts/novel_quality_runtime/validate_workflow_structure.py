@@ -20,7 +20,7 @@ def main() -> None:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     version = load_version(root)
     workflow_version = version.get("canonical_workflow_version")
-    if workflow_version != "3.1.0":
+    if workflow_version != "3.1.1":
         fail("WORKFLOW_VERSION_MISMATCH", workflow_version)
 
     expected = {
@@ -54,6 +54,7 @@ def main() -> None:
 
     registry_expected = {
         "workflow_version": workflow_version,
+        "dynamic_state_policy": "ACTIVE_PROJECT_PROGRESS_LIVES_ONLY_IN_PROJECT_STATE",
         "layout_standard_ref": "workflow/current/PROJECT_LAYOUT_STANDARD.json",
         "synopsis_gate_ref": "workflow/current/SYNOPSIS_GATE.json",
         "effective_ruleset_ref": version["effective_ruleset_manifest"],
@@ -61,6 +62,20 @@ def main() -> None:
     registry_mismatch = {key: {"expected": value, "actual": registry.get(key)} for key, value in registry_expected.items() if registry.get(key) != value}
     if registry_mismatch:
         fail("PROJECT_REGISTRY_ROUTING_MISMATCH", registry_mismatch)
+
+    dynamic_progress_keys = {
+        "formal_until", "draft_until", "last_formal_chapter", "last_fully_closed_chapter",
+        "next_chapter", "next_action", "last_automation_fingerprint", "last_automation_range",
+    }
+    dynamic_leaks = []
+    for project in registry.get("projects", []):
+        if not isinstance(project, dict) or project.get("project_status") != "ACTIVE_PRODUCTION":
+            continue
+        leaked = sorted(dynamic_progress_keys.intersection(project))
+        if leaked:
+            dynamic_leaks.append({"project_id": project.get("project_id"), "fields": leaked})
+    if dynamic_leaks:
+        fail("ACTIVE_REGISTRY_DYNAMIC_STATE_FORBIDDEN", dynamic_leaks)
 
     machine = read_json(root / version["machine_entry"])
     if machine.get("workflow_version") != workflow_version or machine.get("status") != "CANONICAL_ACTIVE":
@@ -74,6 +89,21 @@ def main() -> None:
     missing_31_refs = {key: value for key, value in required_31_refs.items() if machine.get(key) != value}
     if missing_31_refs:
         fail("WORKFLOW_3_1_POLICY_REFS_MISSING", missing_31_refs)
+
+    reliability = machine.get("reliability_hardening")
+    if not isinstance(reliability, dict):
+        fail("WORKFLOW_3_1_1_RELIABILITY_POLICY_MISSING")
+    reliability_expected = {
+        "clean_diverged_dispatcher_worktree": "AUTO_REBUILD",
+        "dirty_diverged_dispatcher_worktree": "FAIL_CLOSED_PRESERVE",
+        "active_dynamic_state_source": "PROJECT_STATE_ONLY",
+        "web_evidence_binding_source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
+        "post_incident_process_review": "REQUIRED_AFTER_RESOLUTION",
+        "workflow_change_requires_user_approval": True,
+    }
+    reliability_mismatch = {key: {"expected": value, "actual": reliability.get(key)} for key, value in reliability_expected.items() if reliability.get(key) != value}
+    if reliability_mismatch:
+        fail("WORKFLOW_3_1_1_RELIABILITY_POLICY_MISMATCH", reliability_mismatch)
 
     manifest_path = root / version["effective_ruleset_manifest"]
     ruleset = read_json(manifest_path)
@@ -128,6 +158,7 @@ def main() -> None:
         "result": "PASS", "workflow_version": workflow_version, "ruleset_id": ruleset.get("ruleset_id"),
         "required_rule_files_checked": len(required), "active_project_id": system.get("active_project_id"),
         "active_project_authorities_scanned": 6, "quality_extension": "BOUND_AND_ACTIVE",
+        "reliability_hardening": "3.1.1_ACTIVE",
     }, ensure_ascii=False, indent=2))
 
 
