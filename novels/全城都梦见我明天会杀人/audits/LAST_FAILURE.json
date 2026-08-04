@@ -3,16 +3,16 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "10f15eb025c621459b0070b6297a0a29cb6ea49d",
-  "source_commit": "10f15eb025c621459b0070b6297a0a29cb6ea49d",
+  "input_commit": "3bfac7c71dd4b501f5c7c8e6d4432ac85898af99",
+  "source_commit": "3bfac7c71dd4b501f5c7c8e6d4432ac85898af99",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 3,
   "formal_until_after": 3,
-  "discovered_range": "CH004-CH004",
-  "requested_range": "CH004-CH004",
+  "discovered_range": "CH004-CH005",
+  "requested_range": "CH004-CH005",
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
@@ -71,12 +71,58 @@
         "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
         "SEMANTIC_REVIEW_RECEIPT_MISSING"
       ]
+    },
+    {
+      "chapter": "CH005",
+      "draft_path": "草稿/CH005_她不是最危险，是最难预测.md",
+      "task_path": "章节合同/CH005_CONTRACT.json",
+      "authorization_path": "章节授权/CH005_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH005_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2266,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "54559dbeae402b7739d4cd863494dd3fd75d0cff5ea3bd07ba765eb9c210f78b"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2266,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH005_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
     }
   ],
-  "fingerprint": "243342ab38ae383f4df1a4ed2fa0e6349996aa41e43be08d413451fa90d1fd21",
+  "fingerprint": "213f5d6a58407efefd3e2a79d80b67e00fb06378e5b6c6b3c9575ed7b2e8beaf",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-04T08:30:53.574307+00:00",
+  "checked_at": "2026-08-04T08:31:55.567572+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "27fe7056882358bf087e01b678d2bdbec6abad89d08a376f1084be41f6d76b46",
@@ -85,8 +131,8 @@
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
     "status": "BLOCKED",
-    "range": "CH004",
-    "generated_at": "2026-08-04T08:30:53.573036+00:00",
+    "range": "CH004_CH005",
+    "generated_at": "2026-08-04T08:31:55.566325+00:00",
     "legacy_default": false,
     "config": {
       "opening_review_required": true,
@@ -128,8 +174,8 @@
     "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
     "project_requirements_compliance": null,
     "ai_texture_scan": {
-      "ref": "audits/AI_TEXTURE_SCAN_CH004.json",
-      "sha256": "114eba1f3a118d4e5dc46bf9feba59f567041dd9bc0c483422a1ba578d109358",
+      "ref": "audits/AI_TEXTURE_SCAN_CH004_CH005.json",
+      "sha256": "2fc5b1f9b10ee1cb890b6bfe1e33bd23bb58e428b60ed7f400651ccb25dc80e5",
       "result": "PASS",
       "warning_count": 0
     },
@@ -144,7 +190,8 @@
     ],
     "warnings": [],
     "chapter_sha256": {
-      "CH004": "6a5a886123ec93ed5861e33b74b872d7e8e015472ba84bff59de9b64a4dbf648"
+      "CH004": "6a5a886123ec93ed5861e33b74b872d7e8e015472ba84bff59de9b64a4dbf648",
+      "CH005": "a64590286852e211a38e5c4707a2e0c6279a319857dc8dc2a8877a7e633226f9"
     }
   }
 }
