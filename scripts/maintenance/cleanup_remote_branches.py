@@ -8,6 +8,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from typing import Any
 
 API_ROOT = "https://api.github.com"
@@ -57,14 +58,29 @@ def parse_time(value: str) -> dt.datetime:
     return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
+def registered_production_branches(registry_path: Path) -> set[str]:
+    if not registry_path.is_file():
+        raise RuntimeError(f"Project registry missing: {registry_path}")
+    payload = json.loads(registry_path.read_text(encoding="utf-8-sig"))
+    branches: set[str] = set()
+    for project in payload.get("projects", []):
+        if not isinstance(project, dict) or project.get("project_status") != "ACTIVE_PRODUCTION":
+            continue
+        branch = project.get("production_branch")
+        if isinstance(branch, str) and branch.strip():
+            branches.add(branch.strip())
+    return branches
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Delete ended-task branches while preserving main and open-PR heads.")
+    parser = argparse.ArgumentParser(description="Delete ended task branches while preserving main, active registered production branches and open-PR heads.")
     parser.add_argument("--repo", required=True, help="owner/repository")
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--grace-minutes", type=int, default=30)
     parser.add_argument("--closed-head", default="")
     parser.add_argument("--closed-head-repo", default="")
     parser.add_argument("--keep", action="append", default=[])
+    parser.add_argument("--registry", default="workflow/PROJECT_REGISTRY.json")
     parser.add_argument("--output", default="")
     args = parser.parse_args()
 
@@ -84,14 +100,16 @@ def main() -> None:
         if item.get("head", {}).get("repo")
         and item["head"]["repo"].get("full_name") == args.repo
     }
-    keep = {default_branch, *args.keep, *open_heads}
+    registered_production = registered_production_branches(Path(args.registry))
+    keep = {default_branch, *args.keep, *open_heads, *registered_production}
     now = dt.datetime.now(dt.timezone.utc)
 
     result: dict[str, Any] = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "repository": args.repo,
         "execute": args.execute,
         "default_branch": default_branch,
+        "registered_active_production_branches": sorted(registered_production),
         "open_pull_request_heads": sorted(open_heads),
         "branches_before": sorted(item["name"] for item in branches),
         "kept": [],
