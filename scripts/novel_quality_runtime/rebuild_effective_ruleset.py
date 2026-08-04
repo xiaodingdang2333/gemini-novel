@@ -21,6 +21,7 @@ ADDITIONS = {
     "workflow/current/EDITORIAL_READINESS_REVIEW.schema.json": "schema",
     "workflow/current/NEW_PROJECT_AUTOMATION_MANIFEST.template.json": "template",
     "workflow/current/RELIABILITY_HARDENING_POLICY.json": "policy",
+    "scripts/maintenance/finalize_workflow_3_1_1.py": "release_runtime",
     "scripts/novel_automation/quality_extension_common.py": "runtime",
     "scripts/novel_automation/ai_texture.py": "runtime",
     "scripts/novel_automation/project_requirements.py": "runtime",
