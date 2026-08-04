@@ -2,18 +2,16 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "b30ba96ade012262f52ca0f11b9de25491b11a6a",
-  "fingerprint": "88a419399125e52b987e3d5a1244113232cfa21a535edaae78ad017b05354f29",
+  "source_commit": "a8fef1f301012877cfc9ecf0a8067d25e4d6b7f0",
+  "fingerprint": "c25103dedf4ee98f59c3fb6a8f62db584f3c30744ff39a5cfe4a7bf4998001a1",
   "requested_range": "CH004-CH010",
   "promoted_range": null,
   "formal_until_before": 3,
   "formal_until_after": 3,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH010",
+  "first_blocked_chapter": "CH004",
   "blocking_reasons": [
-    "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-    "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-    "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
+    "ISOLATED_REVIEW_EXECUTOR_EXIT:2"
   ],
   "chapter_results": [
     {
@@ -767,7 +765,7 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -844,25 +842,17 @@
             ]
           }
         },
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
-        ],
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH010_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "cb5baa71b087c3e1cc8c5a81d41fa85da29b950f326865bafa659e27d9dbfd45",
+        "receipt_path": "章节审查/CH010_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "70d26ae179f3a3da7daaa81039dbfc3315307b41041cb444e5a2b0ceaf9fb85c",
         "draft_sha256": "f14d0beefcebdb2dd018ca6071634a2664603f45104068f08c225441f3e46076",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH010_她不躲了.md",
         "status": "BOUND",
@@ -872,11 +862,11 @@
       }
     }
   ],
-  "checked_at": "2026-08-04T19:45:15.859336+00:00",
+  "checked_at": "2026-08-04T19:47:47.324752+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": true,
+    "repair_required": false,
     "chapter_bindings": {
       "CH004": {
         "draft_ref": "草稿/CH004_旧档案里也少了一段.md",
