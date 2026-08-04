@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from .batch_artifacts import write_batch_artifacts
-from .status import build_status
+from .status import build_status, canonical_fingerprint
 
 
 class ReceiptError(ValueError):
@@ -52,7 +52,13 @@ def _validate_status_payload(payload: dict[str, Any]) -> None:
         finished_at=payload.get("finished_at"),
         project_state_sha256=payload.get("project_state_sha256"),
     )
-    if payload.get("fingerprint") != rebuilt["fingerprint"]:
+    expected_fingerprint = rebuilt["fingerprint"]
+    if "quality_extension_results" in payload:
+        expected_fingerprint = canonical_fingerprint({
+            "base_fingerprint": expected_fingerprint,
+            "quality_extension_results": payload["quality_extension_results"],
+        })
+    if payload.get("fingerprint") != expected_fingerprint:
         raise ReceiptError("AUTOMATION_STATUS_FINGERPRINT_MISMATCH")
 
 
