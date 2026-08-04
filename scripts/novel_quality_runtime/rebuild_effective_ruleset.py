@@ -21,6 +21,8 @@ ADDITIONS = {
     "workflow/current/EDITORIAL_READINESS_REVIEW.schema.json": "schema",
     "workflow/current/NEW_PROJECT_AUTOMATION_MANIFEST.template.json": "template",
     "workflow/current/RELIABILITY_HARDENING_POLICY.json": "policy",
+    "workflow/current/WORKFLOW_MIGRATION_POLICY.json": "policy",
+    "workflow/current/MIGRATION_RECEIPT.schema.json": "schema",
     "scripts/maintenance/finalize_workflow_3_1_1.py": "release_runtime",
     "scripts/maintenance/cleanup_remote_branches.py": "runtime",
     "scripts/novel_automation/quality_extension_common.py": "runtime",
@@ -45,6 +47,8 @@ ADDITIONS = {
     "scripts/novel_quality_runtime/validate_longform_opening_traction.py": "runtime",
     "scripts/novel_quality_runtime/validate_long_batch_execution_policy.py": "runtime",
     "scripts/novel_quality_runtime/workflow_common.py": "runtime",
+    "scripts/novel_quality_runtime/workflow_migration_check.py": "runtime",
+    "scripts/novel_quality_runtime/apply_workflow_migration.py": "runtime",
     "scripts/validate_novel_project_layout.py": "runtime",
     "scripts/validate_server_integration_contracts_v31.py": "runtime",
     ".github/workflows/remote-branch-lifecycle.yml": "infrastructure_workflow",
@@ -58,7 +62,8 @@ ADDITIONS = {
     "tests/novel_automation/test_locking_and_git_contract.py": "test",
     "tests/novel_automation/test_batch_artifacts.py": "test",
     "tests/novel_automation/test_server_preflight.py": "test",
-    "tests/novel_automation/test_remote_branch_cleanup.py": "test"
+    "tests/novel_automation/test_remote_branch_cleanup.py": "test",
+    "tests/novel_automation/test_workflow_migration.py": "test"
 }
 
 
