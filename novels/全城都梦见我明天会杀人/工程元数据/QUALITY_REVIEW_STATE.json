@@ -3,7 +3,7 @@
   "quality_extension_version": "quality-extension-1.0.0",
   "status": "BLOCKED",
   "range": "CH004_CH010",
-  "generated_at": "2026-08-04T19:37:19.615800+00:00",
+  "generated_at": "2026-08-04T19:39:59.432071+00:00",
   "legacy_default": false,
   "config": {
     "opening_review_required": true,
@@ -44,9 +44,8 @@
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
   "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
   "project_requirements_compliance": {
-    "schema_version": "1.0",
-    "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
-    "range": "CH004_CH010",
+    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH004_CH010.json",
+    "sha256": "29f07d8bf34765743f3f67d8fa974d529b57549e1158f9add9dc6f2b6af26a4b",
     "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
     "chapter_sha256": {
       "CH004": "55d521f3b56f16bbf818b1809f0aa1f432d3148f5ce4d523980e23d97a8827b3",
@@ -54,23 +53,9 @@
       "CH006": "b8e286a052bc27c3ce2fa2ed47ae2be798da95482b81ca61b6fc6ae233977a28",
       "CH007": "f65031db6baa8fd2078b2593710817630801aadf27395da0f2aa6ed73b12e8af",
       "CH008": "6c26ac9d4bdf181a56490be0ba886a31a72685e91c2dd76960124daee72d50f4",
-      "CH009": "5912de12b70097c00b4e4458ddd7e8e1a5036146c1ac491e640ed3ebbb4b7142",
+      "CH009": "32e4c1656064b109d7984d94b03d75297fb1ab16e240cae6386574a72ff1e5ac",
       "CH010": "7f51344ae22c5d086366255c330828066d9a7b14c65ccfffe741c0f3f79f1bf6"
-    },
-    "reviewed_by": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW",
-    "reviewed_at": "2026-08-04T08:01:00+00:00",
-    "result": "PASS",
-    "findings": [
-      "CH004继续用程闻秋查旧事故档案的具体动作解释她的职业，不靠复杂机构名或系统百科说明推进世界观。",
-      "CH005让韩峥通过真实风险复核展示审核员职责，普通读者只需理解他在决定风险等级和现实行动，不需要记虚构职称体系。",
-      "CH006把无梦者舆论落到住址、病历、快递、消防通道和权限回收等现实代价，维持番茄读者可直接感受的生活层表达。",
-      "CH007至CH008的核心突破均由人物主动复核、医学检查和设备查询取得，没有给程闻秋预知外挂，也没有让韩峥替她完成主线判断。",
-      "CH009的顾明远以交通路线、客流和真实预警收益与女主争论，不用脸谱化邪恶AI或长篇反派宣言替代冲突。",
-      "CH010由程闻秋逐项核算离城、隔离和封站的现实副作用后主动接手自己的17:17事故，兑现女主主动选择与‘未来是参考而非命令’的核心要求。",
-      "七章均未出现研究样本的专名、标志性句式或连续事件链复用，剧情增量来自本书既有共同梦、无梦者、上下文缺口和风险治理发动机。",
-      "CH004至CH010保持第三人称限知与已锁BOOK_VOICE_CARD声纹，职业、制度和科幻设定优先通过行动、人话和现实损失展示。"
-    ],
-    "candidate_batch_sha256": "fc3f0e945d8b6802911b1e90d5ebb2d5453249048dd1752636a1f0bd18737bcb"
+    }
   },
   "ai_texture_scan": {
     "ref": "audits/AI_TEXTURE_SCAN_CH004_CH010.json",
@@ -82,12 +67,16 @@
     "required": true,
     "reason": "BOUNDARY_CH010",
     "deferred": false,
-    "evidence": null
+    "evidence": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH004_CH010.json",
+      "sha256": "901b77d6106ed93614906077ff8e42dcf3d614fa331a0d33f03f720cb6da2233",
+      "result": "TARGETED_REVISION_REQUIRED",
+      "review_reason": "BOUNDARY_CH010",
+      "executor": "codex-cli-0.146.0:configured-default-model"
+    }
   },
   "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH010",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_SCHEMA_INVALID",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "warnings": [],
   "chapter_sha256": {
