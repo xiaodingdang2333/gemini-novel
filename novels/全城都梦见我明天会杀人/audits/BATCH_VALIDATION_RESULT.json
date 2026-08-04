@@ -2,19 +2,16 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "f6e4d5344a8a67da2db8c695b64e1773ad8c5afd",
-  "fingerprint": "509f4c693e725034b74af58b0cfe1fe1e29aab1b62d057a1c38f7f8498e55c42",
+  "source_commit": "7c33c6de24a314250e194fc79772ab8b615e095a",
+  "fingerprint": "a209fd14bb5a9d45df07dd0ea49c84be01e63223fe443fa476da5d2af977ef3c",
   "requested_range": "CH001-CH003",
   "promoted_range": null,
   "formal_until_before": 0,
   "formal_until_after": 0,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH003",
+  "first_blocked_chapter": "CH001",
   "blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:native_language_quality",
-    "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:pacing_and_paid_hook",
-    "SEMANTIC_REVIEW_REQUIRED_DIMENSION_NOT_PASS"
+    "ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED"
   ],
   "chapter_results": [
     {
@@ -284,7 +281,7 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -306,6 +303,12 @@
               "正文非空白字符为2378，落在预先锁定的2200至2600范围内。"
             ]
           },
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "时间线调查虽信息密度高，但中文表达依靠动作、短句和口语判断推进，术语被控制在读者可直接理解的范围，没有翻译腔或机械分析报告感。"
+            ]
+          },
           "continuity": {
             "result": "PASS",
             "findings": [
@@ -316,6 +319,12 @@
             "result": "PASS",
             "findings": [
               "程闻秋坚持把‘有人删除’降级为‘共同缺失’，避免先定结论；韩峥仍保留对正常审核机制的信任和效率倾向。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "前半通过时间轴筛查持续收紧异常范围，中段落出十一秒硬线索，后半把抽象缺口转成韩峥胸口现实异物，结尾同时保留装置来源与17:17真相两条强追读钩子。"
             ]
           },
           "creative_craft": {
@@ -349,26 +358,17 @@
             ]
           }
         },
-        "required_revisions": [
-          "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:native_language_quality",
-          "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:pacing_and_paid_hook",
-          "SEMANTIC_REVIEW_REQUIRED_DIMENSION_NOT_PASS"
-        ],
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH003_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "97ef56bfb820f761e774514e968c8027eb0ef4997d27185a9c357d7f1a72ca1d",
+        "receipt_path": "章节审查/CH003_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "f7da60c04d66118a432b46d39d6575e3cfca9e5c2b9cf2cec73090e830012caf",
         "draft_sha256": "ed09f4c22f6fb06238a68131fff2f40f0ee3a5f673a206ac98231a9ec9a50640",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:native_language_quality",
-        "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:pacing_and_paid_hook",
-        "SEMANTIC_REVIEW_REQUIRED_DIMENSION_NOT_PASS"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH003_少了十一秒.md",
         "status": "BOUND",
@@ -378,5 +378,5 @@
       }
     }
   ],
-  "checked_at": "2026-08-04T07:22:29.543802+00:00"
+  "checked_at": "2026-08-04T07:23:00.562905+00:00"
 }
