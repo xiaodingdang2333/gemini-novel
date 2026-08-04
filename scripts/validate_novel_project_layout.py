@@ -17,6 +17,7 @@ PHASE_RANK = {
     "CURRENT_VOLUME_READY": 7, "CHAPTER_PRODUCTION": 7, "READY_TO_WRITE": 7,
     "PUBLICATION_READY": 7, "P8_ROLLING_DETAIL": 8, "P9_UPLOAD_AND_FINISH": 9,
 }
+CURRENT_QUALITY_FAMILY = {"3.1.0", "3.1.1"}
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -57,11 +58,11 @@ def validate_project(project: Path, standard: dict[str, Any], workflow_version: 
     static_path = project / "00_PROJECT.json"; state_path = project / "工程元数据/PROJECT_STATE.json"
     static = load_json(static_path) if static_path.is_file() else {}; state = load_json(state_path) if state_path.is_file() else {}
     state_version = state.get("workflow_version") or state.get("workflow_migration_version")
-    compatible_versions = {workflow_version, "3.0.1"} if workflow_version == "3.1.0" else {workflow_version}
+    compatible_versions = ({"3.0.1"} | CURRENT_QUALITY_FAMILY) if workflow_version in CURRENT_QUALITY_FAMILY else {workflow_version}
     profile_name = "CURRENT" if static.get("workflow_version") in compatible_versions or state_version in compatible_versions else "LEGACY"
     profile = standard["profiles"][profile_name]
     missing_root_files = sorted(name for name in profile.get("required_root_files", []) if not (project / name).is_file())
-    required_directories = list(profile.get("required_root_directories", [])); created_under_current = static.get("workflow_version") == workflow_version
+    required_directories = list(profile.get("required_root_directories", [])); created_under_current = static.get("workflow_version") in CURRENT_QUALITY_FAMILY
     if profile_name == "CURRENT" and created_under_current: required_directories.extend(profile.get("new_project_required_root_directories", []))
     missing_root_directories = sorted(name for name in required_directories if not (project / name).is_dir())
     missing_files = sorted(name for name in profile.get("required_files", []) if not (project / name).is_file()); issues: list[str] = []
@@ -116,7 +117,7 @@ def main() -> int:
             projects.append(path)
         scope = "SELECTED_NEW_TOUCHED_OR_ACTIVE"
     results = [validate_project(project, standard, version) for project in projects]; passed = all(row["result"] == "PASS" for row in results)
-    report = {"schema_version": "2.2", "workflow_version": version, "standard_id": standard["standard_id"], "validation_scope": scope, "project_count": len(results), "result": "PASS" if passed else "FAIL", "projects": results}
+    report = {"schema_version": "2.3", "workflow_version": version, "standard_id": standard["standard_id"], "validation_scope": scope, "project_count": len(results), "result": "PASS" if passed else "FAIL", "projects": results}
     rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if args.json_output:
         output = args.json_output if args.json_output.is_absolute() else ROOT / args.json_output; output.parent.mkdir(parents=True, exist_ok=True); output.write_text(rendered, encoding="utf-8")

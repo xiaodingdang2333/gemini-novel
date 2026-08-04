@@ -59,6 +59,13 @@ class BatchArtifactsTests(unittest.TestCase):
         self.assertEqual(payload["status"], "READY_FOR_WEB_REVIEW")
         self.assertEqual(payload["review_range"], "CH013-CH022")
 
+    def test_isolated_targeted_revision_is_not_misclassified_as_evidence_rebind(self):
+        status = self._status()
+        status["batch_first_blocked_chapter"] = "CH008"
+        status["batch_blocking_reasons"] = ["ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"]
+        payload = build_web_review_queue(status, batch_size=10)
+        self.assertEqual(payload["status"], "BLOCKED_CHAPTER_REVIEW_REQUIRED")
+
     def test_write_batch_artifacts(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -88,6 +95,68 @@ class BatchArtifactsTests(unittest.TestCase):
             self.assertEqual(binding["raw_sha256"], hashlib.sha256(raw).hexdigest())
             self.assertEqual(binding["byte_count"], len(raw))
             self.assertEqual(binding["line_count"], 4)
+
+    def test_web_queue_exposes_exact_rebinding_dependencies(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            project_root = Path(temporary)
+            receipt_dir = project_root / "audits"
+            draft_dir = project_root / "草稿"
+            draft_dir.mkdir(parents=True)
+            status = self._status()
+            status["requested_range"] = "CH008-CH010"
+            status["promoted_range"] = None
+            status["formal_until_after"] = 7
+            status["batch_first_blocked_chapter"] = "CH008"
+            status["batch_blocking_reasons"] = ["PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"]
+            status["validation_results"] = []
+            expected_sha = {}
+            for number in range(8, 11):
+                chapter = f"CH{number:03d}"
+                name = f"{chapter}_示例.md"
+                raw = f"# {chapter}\n正文{number}\n".encode("utf-8")
+                (draft_dir / name).write_bytes(raw)
+                status["validation_results"].append({
+                    "chapter": chapter,
+                    "draft_path": f"草稿/{name}",
+                    "result": "PASS",
+                    "reasons": [],
+                })
+                expected_sha[chapter] = hashlib.sha256(raw).hexdigest()
+            status["quality_extension_results"] = {
+                "config": {"web_session_handoff_interval": 10},
+                "project_requirements": {
+                    "enabled": True,
+                    "is_empty": False,
+                    "requirements_sha256": "requirements-sha",
+                },
+            }
+            expected_batch = hashlib.sha256(
+                json.dumps(expected_sha, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            ).hexdigest()
+
+            write_batch_artifacts(receipt_dir=receipt_dir, status_payload=status)
+
+            queue = json.loads((receipt_dir / "WEB_REVIEW_QUEUE.json").read_text(encoding="utf-8"))
+            binding = queue["evidence_binding"]
+            self.assertEqual(queue["status"], "EVIDENCE_REBIND_REQUIRED")
+            self.assertTrue(binding["repair_required"])
+            self.assertEqual(binding["chapter_sha256"], expected_sha)
+            self.assertEqual(binding["candidate_batch_sha256"], expected_batch)
+            self.assertEqual(
+                binding["expected_project_requirements_compliance"]["chapter_sha256"],
+                expected_sha,
+            )
+            self.assertEqual(
+                binding["expected_web_session_handoffs"][0],
+                {
+                    "path": "检查点/WEB_SESSION_HANDOFF_CH010.json",
+                    "through_chapter": "CH010",
+                    "candidate_batch_sha256": expected_batch,
+                    "requirements_sha256": "requirements-sha",
+                    "required_status": "READY_FOR_NEW_WEB_SESSION",
+                },
+            )
+            self.assertEqual(binding["repair_order"][-1], "isolated_review")
 
 
 if __name__ == "__main__":
