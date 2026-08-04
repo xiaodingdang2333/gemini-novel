@@ -1,0 +1,454 @@
+{
+  "schema_version": "1.1",
+  "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
+  "project_path": "novels/全城都梦见我明天会杀人",
+  "branch": "novel/全城都梦见我明天会杀人",
+  "input_commit": "1084640fc30a1c61ce2615324a26164461478408",
+  "source_commit": "1084640fc30a1c61ce2615324a26164461478408",
+  "output_commit": null,
+  "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
+  "workflow_version": "3.1.0",
+  "validation_profile": "chinese-commercial-fiction",
+  "formal_until_before": 0,
+  "formal_until_after": 0,
+  "discovered_range": "CH001-CH003",
+  "requested_range": "CH001-CH003",
+  "processed_range": null,
+  "promoted_range": null,
+  "status": "BLOCKED",
+  "first_blocked_chapter": "CH001",
+  "blocking_reasons": [
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:native_language_quality",
+    "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:pacing_and_paid_hook",
+    "SEMANTIC_REVIEW_REQUIRED_DIMENSION_NOT_PASS"
+  ],
+  "batch_first_blocked_chapter": "CH001",
+  "batch_blocking_reasons": [
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:native_language_quality",
+    "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:pacing_and_paid_hook",
+    "SEMANTIC_REVIEW_REQUIRED_DIMENSION_NOT_PASS"
+  ],
+  "chapter_results": [],
+  "validation_results": [
+    {
+      "chapter": "CH001",
+      "draft_path": "草稿/CH001_全城都梦见她杀人.md",
+      "task_path": "章节合同/CH001_CONTRACT.json",
+      "authorization_path": "章节授权/CH001_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH001_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2274,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "25447db01c2b6d6e13e368e91f884617958a295ce96cbf2b4f52d5a18330e6cc"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2274,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "chapter_task": {
+            "result": "PASS",
+            "findings": [
+              "普通撞栏事故、全民刺杀预警、停权现实代价与韩峥来电均按CH001合同兑现。"
+            ]
+          },
+          "write_authorization": {
+            "result": "PASS",
+            "findings": [
+              "正文范围未超出CH001写作授权，未提前写入十一秒缺失或装置真相。"
+            ]
+          },
+          "length_contract": {
+            "result": "PASS",
+            "findings": [
+              "正文非空白字符为2274，落在预先锁定的2200至2600范围内。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "从临江路事故到权限暂停再到韩峥来电，因果连续且为CH002见面提供直接行动理由。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋以核时间、动作和损失的方式工作，不靠预知自证，主动性与无梦设定一致。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "开篇用现实事故承载世界规则，随后把同一预判逻辑反扣到女主本人，信息递进自然。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "未出现研究样本专名、样本句式、样本人物关系或可识别的连续事件链复用。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "本章独特组合集中在全民共同梦境、唯一无梦调查者与罪前现实处置，未发现需要升级为撞车警报的高识别度组合。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "句子短而清楚，对话承担调查推进；没有长段技术说明和抽象制度术语堆叠。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "前段即有事故冲突，中段放大全城预警，章末由未来受害人主动来电，具备自然追读牵引。"
+            ]
+          }
+        },
+        "required_revisions": [
+          "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:native_language_quality",
+          "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:pacing_and_paid_hook",
+          "SEMANTIC_REVIEW_REQUIRED_DIMENSION_NOT_PASS"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH001_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "899a564bd1e7a7ec370e63cb9e38b50f73fd50dbd965026e08f62274b5e06409",
+        "draft_sha256": "d9e3d66977ad53799f4a60a67213b65ab4886aae26153f1facde7953e3ef3d14",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:native_language_quality",
+        "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:pacing_and_paid_hook",
+        "SEMANTIC_REVIEW_REQUIRED_DIMENSION_NOT_PASS"
+      ]
+    },
+    {
+      "chapter": "CH002",
+      "draft_path": "草稿/CH002_被她杀死的人主动找上门.md",
+      "task_path": "章节合同/CH002_CONTRACT.json",
+      "authorization_path": "章节授权/CH002_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH002_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2288,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "842bed0250e6dbf52bbe7f00f5f01592e06f815ae105c611bfa5b3b8f4984eb8"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2288,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "chapter_task": {
+            "result": "PASS",
+            "findings": [
+              "韩峥主动见面、医院断电预警审核、个人梦境差异、六小时数据权限和下一步原始记录调查均兑现合同。"
+            ]
+          },
+          "write_authorization": {
+            "result": "PASS",
+            "findings": [
+              "本章只推进韩峥个人梦境与合作入口，没有越权提前给出共同十一秒缺失的批量证据结论。"
+            ]
+          },
+          "length_contract": {
+            "result": "PASS",
+            "findings": [
+              "正文非空白字符为2288，落在预先锁定的2200至2600范围内。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH001的停权与韩峥来电，临时访问卡直接生成CH003进入原始数据室的行动。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "韩峥通过先修电备电而非全院转移体现谨慎审核逻辑；程闻秋拒绝因有利片段就自证清白，符合调查员性格。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "职业说明嵌入医院断电电话，不依赖机构百科式解释；男女主第一次合作同时保留立场差异。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "未出现研究样本专名、样本表达或样本特有开篇与人物关系复用。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "未来受害者主动给未来凶手数据权限、并以审核现实预警的职业矛盾建立关系压力，未见高识别度中文作品桥段复刻。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "职业逻辑通过简短问答与一次真实审核体现，术语密度低，人物对白辨识度明确。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "开篇即兑现停权后果，中段个人梦境出现救人意味，章末锁定‘那一刀前发生了什么’，追读目标清晰。"
+            ]
+          }
+        },
+        "required_revisions": [
+          "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:native_language_quality",
+          "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:pacing_and_paid_hook",
+          "SEMANTIC_REVIEW_REQUIRED_DIMENSION_NOT_PASS"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH002_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "b58de783ed8c925368d94c850bb81e2f3b47bb8142517d886bdf38ae0a99a566",
+        "draft_sha256": "18134a11f32ddd9bbf631b81e18ed3d7009226482a244a00113846152e0aedeb",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:native_language_quality",
+        "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:pacing_and_paid_hook",
+        "SEMANTIC_REVIEW_REQUIRED_DIMENSION_NOT_PASS"
+      ]
+    },
+    {
+      "chapter": "CH003",
+      "draft_path": "草稿/CH003_少了十一秒.md",
+      "task_path": "章节合同/CH003_CONTRACT.json",
+      "authorization_path": "章节授权/CH003_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH003_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2378,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "cea1bf82fc6b24cf93b9a187ea5352f218c391b480d966c0de3526ff67f1728b"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2378,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "chapter_task": {
+            "result": "PASS",
+            "findings": [
+              "原始梦境交叉筛选、共同十一秒缺口、韩峥胸口异物和‘17:17异常事故’重新命名均按合同兑现。"
+            ]
+          },
+          "write_authorization": {
+            "result": "PASS",
+            "findings": [
+              "本章只把谋杀解释转为可验证事故假设，没有提前确认装置用途、系统动机或最终救人方案。"
+            ]
+          },
+          "length_contract": {
+            "result": "PASS",
+            "findings": [
+              "正文非空白字符为2378，落在预先锁定的2200至2600范围内。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH002六小时原始数据权限，个人多出的两秒与公众记录缺口形成同一证据链，异物检查自然产生下一阶段调查目标。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋坚持把‘有人删除’降级为‘共同缺失’，避免先定结论；韩峥仍保留对正常审核机制的信任和效率倾向。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "时间轴调查有可视化推进，医学异物把抽象信息缺失转成身体层面的现实危险，前三章认知变化明确。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "未出现研究样本专名、专属科技系统、连续桥段或表达复制，调查方法为通用功能性写法。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "共同缺失十一秒与未知胸口异物共同服务‘真实画面不等于正确解释’，组合仍围绕本书自有核心发动机。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "大量时间点通过短句和操作推进，不依赖技术黑话；‘先确认发生什么，再决定怪谁’准确收束人物方法论。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "数据调查中段形成十一秒硬线索，后半切入身体异物，章末留下明确双悬念，避免纯推理信息停滞。"
+            ]
+          }
+        },
+        "required_revisions": [
+          "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:native_language_quality",
+          "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:pacing_and_paid_hook",
+          "SEMANTIC_REVIEW_REQUIRED_DIMENSION_NOT_PASS"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH003_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "97ef56bfb820f761e774514e968c8027eb0ef4997d27185a9c357d7f1a72ca1d",
+        "draft_sha256": "ed09f4c22f6fb06238a68131fff2f40f0ee3a5f673a206ac98231a9ec9a50640",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:native_language_quality",
+        "SEMANTIC_REVIEW_REQUIRED_DIMENSION_MISSING:pacing_and_paid_hook",
+        "SEMANTIC_REVIEW_REQUIRED_DIMENSION_NOT_PASS"
+      ]
+    }
+  ],
+  "fingerprint": "795da508af5dd77271d267278f85e9c370de2d82b6633e37e22e6f846e5c5825",
+  "started_at": null,
+  "finished_at": null,
+  "checked_at": "2026-08-04T07:18:22.759652+00:00",
+  "needs_owner_action": false,
+  "retryable": true,
+  "project_state_sha256": "c05c1193ca2e406ce03fa2590123ae9f999dc006a6886698faa9ee4ca43f632a",
+  "runner_version": "unified-novel-dispatcher-0.2.0",
+  "quality_extension_results": {
+    "schema_version": "1.0",
+    "quality_extension_version": "quality-extension-1.0.0",
+    "status": "PASS",
+    "range": "CH001_CH003",
+    "generated_at": "2026-08-04T03:03:29.373817+00:00",
+    "legacy_default": false,
+    "config": {
+      "opening_review_required": true,
+      "initial_boundaries": [
+        10,
+        20,
+        30
+      ],
+      "stable_interval": 20,
+      "recent_formal_window": 20,
+      "hard_warning_codes": [],
+      "web_session_handoff_interval": 10
+    },
+    "project_requirements": {
+      "schema_version": "1.0",
+      "policy_version": "project-requirements-1.0.0",
+      "status": "PASS",
+      "enabled": true,
+      "is_empty": false,
+      "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
+      "source_files": [
+        {
+          "path": "项目级要求/README.md",
+          "sha256": "55a0120dc5afa500ec705097e5c8e1b9f6cd3764e658a459711db0ecfb1c9fde",
+          "byte_count": 1144
+        },
+        {
+          "path": "项目级要求/职业与制度表达.md",
+          "sha256": "ce3f67559dc85f19a53acee13e432c2341f2ae80ad47e4c023b9d54fb3b8d29b",
+          "byte_count": 1140
+        }
+      ],
+      "structured_overrides": {},
+      "blocking_reasons": [],
+      "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
+      "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1"
+    },
+    "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+    "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
+    "project_requirements_compliance": {
+      "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH003.json",
+      "sha256": "9d380b38862075869ad265efef906b99f10926d9e1a6374ac463a87671b827c5",
+      "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
+      "chapter_sha256": {
+        "CH001": "d9e3d66977ad53799f4a60a67213b65ab4886aae26153f1facde7953e3ef3d14",
+        "CH002": "18134a11f32ddd9bbf631b81e18ed3d7009226482a244a00113846152e0aedeb",
+        "CH003": "ed09f4c22f6fb06238a68131fff2f40f0ee3a5f673a206ac98231a9ec9a50640"
+      }
+    },
+    "ai_texture_scan": {
+      "ref": "audits/AI_TEXTURE_SCAN_CH001_CH003.json",
+      "sha256": "2a3522e7fc130616ab45798d48291c113c34c8269d9afb5dfbdb60ad7699887a",
+      "result": "PASS",
+      "warning_count": 0
+    },
+    "isolated_review": {
+      "required": true,
+      "reason": "OPENING_CH001_CH003",
+      "deferred": true,
+      "evidence": null
+    },
+    "blocking_reasons": [],
+    "warnings": [
+      "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
+    ],
+    "chapter_sha256": {
+      "CH001": "d9e3d66977ad53799f4a60a67213b65ab4886aae26153f1facde7953e3ef3d14",
+      "CH002": "18134a11f32ddd9bbf631b81e18ed3d7009226482a244a00113846152e0aedeb",
+      "CH003": "ed09f4c22f6fb06238a68131fff2f40f0ee3a5f673a206ac98231a9ec9a50640"
+    }
+  }
+}
