@@ -1,21 +1,21 @@
 {
-  "schema_version": "2.5",
-  "canonical_workflow_version": "3.1.0",
-  "release_type": "MINOR",
-  "released_at": "2026-07-31",
+  "schema_version": "2.6",
+  "canonical_workflow_version": "3.1.1",
+  "release_type": "PATCH",
+  "released_at": "2026-08-04",
   "version_authority": "VERSION.json",
   "workflow_storage_path": "workflow/current",
   "human_entry": "workflow/current/WORKFLOW_CURRENT.md",
   "machine_entry": "workflow/current/WORKFLOW_CURRENT.json",
   "effective_ruleset_manifest": "workflow/current/EFFECTIVE_RULESET.json",
-  "effective_ruleset_id": "NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260803",
+  "effective_ruleset_id": "NOVEL_WORKFLOW_3_1_1_EFFECTIVE_RULESET_20260804",
   "canonical_runtime_entry": "scripts/novel_quality_runtime/validate_workflow.py",
   "canonical_chapter_runtime": "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
   "canonical_project_state_runtime": "scripts/novel_quality_runtime/validate_project_state.py",
-  "previous_canonical_version": "3.0.1",
-  "compatibility": "BACKWARD_COMPATIBLE_QUALITY_EXTENSION",
+  "previous_canonical_version": "3.1.0",
+  "compatibility": "BACKWARD_COMPATIBLE_RELIABILITY_HARDENING",
   "intent_routing": {
-    "long_novel": {"workflow_version": "3.1.0", "pointer": "CURRENT.json", "status": "CANONICAL_ACTIVE"},
+    "long_novel": {"workflow_version": "3.1.1", "pointer": "CURRENT.json", "status": "CANONICAL_ACTIVE"},
     "short_story": {
       "workflow_version": "1.0",
       "pointer": "workflow/short-story/CURRENT.json",
@@ -30,21 +30,31 @@
     "run deterministic AI-texture and cross-chapter repetition scans on every candidate batch",
     "run calibrated context-isolated server Codex review at sparse opening and periodic boundaries",
     "bind all quality-extension evidence to exact candidate hashes and atomic formal promotion",
-    "add project-specific requirement directories for novels created under 3.1.0",
+    "add project-specific requirement directories for novels created under the 3.1.x new-project quality family",
     "allow project creative rules to override generic creative defaults while preserving seven non-degradable truth and safety baselines",
     "keep historical novels exempt from retroactive project-requirement directories and opening review",
     "prevent automation-only quality receipt commits from retriggering the dispatcher",
     "allow final cover creation after prose production while keeping publication-copy confirmation before chapters"
   ],
+  "patch_features": [
+    "automatically rebuild clean diverged dispatcher cache worktrees while preserving dirty caches fail-closed",
+    "publish exact current draft SHA256 byte count line count batch hash and downstream evidence bindings to the web review queue",
+    "make PROJECT_STATE the sole dynamic progress authority for active projects",
+    "run repository-managed dispatcher configuration with explicit runtime preflight and ff-only source refresh",
+    "require a post-incident recurrence review after production problems are resolved and require explicit user approval before canonical workflow changes",
+    "preserve 3.1.0 new-project quality gates under the 3.1.1 patch release"
+  ],
   "historical_records_policy": "Existing project receipts, past audit filenames and committed chapter evidence are immutable historical records and are not renamed.",
   "completed_task_workflow_policy": "Completed project-specific, chapter-range, batch, migration, export and hotfix workflows are archived by Git history and do not remain active GitHub Actions.",
   "forbidden_parallel_versioning": true,
-  "workflow_family_rule": "Only one active version is allowed inside each workflow family. Long-novel 3.1.0 and short-story 1.0 are separate intent-routed workflow families.",
-  "compatible_project_workflow_versions": ["3.0.1", "3.1.0"],
+  "workflow_family_rule": "Only one active version is allowed inside each workflow family. Long-novel 3.1.1 and short-story 1.0 are separate intent-routed workflow families.",
+  "compatible_project_workflow_versions": ["3.0.1", "3.1.0", "3.1.1"],
+  "new_project_quality_workflow_versions": ["3.1.0", "3.1.1"],
   "compatible_project_ruleset_ids": [
     "NOVEL_WORKFLOW_3_0_1_EFFECTIVE_RULESET_20260724",
     "NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260731",
-    "NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260803"
+    "NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260803",
+    "NOVEL_WORKFLOW_3_1_1_EFFECTIVE_RULESET_20260804"
   ],
-  "project_compatibility_policy": "3.0.1 project evidence remains valid; 3.1.0 quality extensions attach prospectively on next candidate batch; only projects created under 3.1.0 require new project-level artifacts."
+  "project_compatibility_policy": "3.0.1 historical evidence remains valid; projects created under 3.1.0 retain all new-project quality gates under 3.1.1; 3.1.1 changes runtime reliability, evidence-repair ergonomics and state authority without retroactively invalidating valid 3.1.0 prose evidence."
 }
