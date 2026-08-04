@@ -59,6 +59,13 @@ class BatchArtifactsTests(unittest.TestCase):
         self.assertEqual(payload["status"], "READY_FOR_WEB_REVIEW")
         self.assertEqual(payload["review_range"], "CH013-CH022")
 
+    def test_isolated_targeted_revision_is_not_misclassified_as_evidence_rebind(self):
+        status = self._status()
+        status["batch_first_blocked_chapter"] = "CH008"
+        status["batch_blocking_reasons"] = ["ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"]
+        payload = build_web_review_queue(status, batch_size=10)
+        self.assertEqual(payload["status"], "BLOCKED_CHAPTER_REVIEW_REQUIRED")
+
     def test_write_batch_artifacts(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
