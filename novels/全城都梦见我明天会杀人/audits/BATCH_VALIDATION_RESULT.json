@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "7c33c6de24a314250e194fc79772ab8b615e095a",
-  "fingerprint": "b3f26769435757a1172e26b35e2b485fd2ac7165278a08083605e9975d2d1c8d",
+  "source_commit": "20b067460bd77cc12f78b872faf15b113a04f07e",
+  "fingerprint": "4e4e122fd8acb5795b0ddcd1db3da35a893ad287b33c9de1ebb986f745463c56",
   "requested_range": "CH001-CH003",
   "promoted_range": null,
   "formal_until_before": 0,
@@ -11,7 +11,7 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH001",
   "blocking_reasons": [
-    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
   ],
   "chapter_results": [
     {
@@ -266,22 +266,22 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2378,
+        "measured": 2499,
         "minimum": 2200,
         "maximum": 2600,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "cea1bf82fc6b24cf93b9a187ea5352f218c391b480d966c0de3526ff67f1728b"
+        "body_sha256": "746ff1a5b548027200ee65c5eea4b22aaac3564353f355f88fd4e3b6a1266581"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2378,
+        "measured": 2499,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -358,25 +358,35 @@
             ]
           }
         },
-        "required_revisions": [],
+        "required_revisions": [
+          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH003_GIT_REVIEW_RECEIPT.json",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH003_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "f7da60c04d66118a432b46d39d6575e3cfca9e5c2b9cf2cec73090e830012caf",
-        "draft_sha256": "ed09f4c22f6fb06238a68131fff2f40f0ee3a5f673a206ac98231a9ec9a50640",
+        "draft_sha256": "87df27d6544cc8bef40d79ff944e37b4c4da72b51a669958eabd1b07a58f2c22",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+      ],
       "draft_binding": {
         "draft_ref": "草稿/CH003_少了十一秒.md",
         "status": "BOUND",
-        "raw_sha256": "ed09f4c22f6fb06238a68131fff2f40f0ee3a5f673a206ac98231a9ec9a50640",
-        "byte_count": 7308,
-        "line_count": 421
+        "raw_sha256": "87df27d6544cc8bef40d79ff944e37b4c4da72b51a669958eabd1b07a58f2c22",
+        "byte_count": 7661,
+        "line_count": 427
       }
     }
   ],
-  "checked_at": "2026-08-04T07:49:49.815948+00:00"
+  "checked_at": "2026-08-04T07:54:04.672550+00:00"
 }
