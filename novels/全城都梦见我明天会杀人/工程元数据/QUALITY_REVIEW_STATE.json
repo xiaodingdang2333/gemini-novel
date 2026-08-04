@@ -3,7 +3,7 @@
   "quality_extension_version": "quality-extension-1.0.0",
   "status": "BLOCKED",
   "range": "CH001_CH003",
-  "generated_at": "2026-08-04T07:23:00.561721+00:00",
+  "generated_at": "2026-08-04T07:49:49.813822+00:00",
   "legacy_default": false,
   "config": {
     "opening_review_required": true,
@@ -63,10 +63,16 @@
     "required": true,
     "reason": "OPENING_CH001_CH003",
     "deferred": false,
-    "evidence": null
+    "evidence": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH003.json",
+      "sha256": "0ad8479047ed60aa27d1836468d560d72725e3534f25dc584de621e3c50e57c1",
+      "result": "TARGETED_REVISION_REQUIRED",
+      "review_reason": "OPENING_CH001_CH003",
+      "executor": "codex-cli-0.146.0:configured-default-model"
+    }
   },
   "blocking_reasons": [
-    "ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "warnings": [],
   "chapter_sha256": {
