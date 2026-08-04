@@ -1,7 +1,7 @@
 {
-  "schema_version": "2.1",
-  "policy_id": "LONG_BATCH_EXECUTION_CURRENT_20260731",
-  "workflow_version": "3.1.0",
+  "schema_version": "2.2",
+  "policy_id": "LONG_BATCH_EXECUTION_CURRENT_20260804",
+  "workflow_version": "3.1.1",
   "status": "CANONICAL_EXECUTION_POLICY",
   "applies_to": "ALL_CURRENT_AND_MIGRATED_NOVEL_PROJECTS",
   "quality_ruleset_relationship": "EXECUTION_TRANSPORT_ONLY_DOES_NOT_WEAKEN_CURRENT_QUALITY_GATES",
@@ -36,11 +36,13 @@
   },
   "branch_lifecycle": {
     "default_branch": "main",
-    "active_task_definition": "HEAD_BRANCH_OF_AN_OPEN_PULL_REQUEST",
-    "allowed_non_default_branches_when_idle": 0,
-    "allowed_non_default_branches_while_running": "ONE_PER_OPEN_TASK",
-    "closed_or_merged_pull_request_branch_action": "DELETE",
-    "stale_branch_sweep": "KEEP_MAIN_AND_OPEN_PULL_REQUEST_HEADS_ONLY",
+    "active_task_definition": "OPEN_PULL_REQUEST_HEAD_OR_REGISTERED_ACTIVE_PRODUCTION_BRANCH",
+    "registered_active_production_branches_source": "workflow/PROJECT_REGISTRY.json",
+    "allowed_non_default_branches_when_idle": "REGISTERED_ACTIVE_PRODUCTION_BRANCHES_ONLY",
+    "allowed_non_default_branches_while_running": "REGISTERED_ACTIVE_PRODUCTION_BRANCHES_PLUS_OPEN_TASK_HEADS",
+    "closed_or_merged_pull_request_branch_action": "DELETE_UNLESS_REGISTERED_ACTIVE_PRODUCTION_BRANCH",
+    "registered_active_production_branch_action": "KEEP_UNTIL_PROJECT_INACTIVE_OR_REBOUND",
+    "stale_branch_sweep": "KEEP_MAIN_REGISTERED_ACTIVE_PRODUCTION_BRANCHES_AND_OPEN_PULL_REQUEST_HEADS_ONLY",
     "new_unregistered_branch_grace_minutes": 30
   },
   "publication": {
