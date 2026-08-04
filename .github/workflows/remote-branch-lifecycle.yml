@@ -9,6 +9,7 @@ on:
       - '.github/workflows/remote-branch-lifecycle.yml'
       - 'scripts/maintenance/cleanup_remote_branches.py'
       - 'workflow/current/LONG_BATCH_EXECUTION_POLICY.json'
+      - 'workflow/PROJECT_REGISTRY.json'
   workflow_dispatch:
 
 permissions:
@@ -29,7 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Keep main and open-task PR branches only
+      - name: Keep main, registered production branches, and open task PR heads
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CLOSED_HEAD: ${{ github.event.pull_request.head.ref || '' }}
