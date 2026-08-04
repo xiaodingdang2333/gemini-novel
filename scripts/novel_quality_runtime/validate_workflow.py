@@ -25,6 +25,18 @@ def run(command: list[str], root: Path) -> None:
     completed=subprocess.run(command,cwd=root,text=True)
     if completed.returncode != 0: fail("CHILD_VALIDATION_FAILED", {"command":command,"exit_code":completed.returncode})
 
+def run_migration_check(root: Path, runtime_dir: Path) -> None:
+    command=[sys.executable,str(runtime_dir/"workflow_migration_check.py"),str(root)]
+    completed=subprocess.run(command,cwd=root,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    if completed.stdout:
+        print(completed.stdout,end="" if completed.stdout.endswith("\n") else "\n")
+    if completed.stderr:
+        print(completed.stderr,file=sys.stderr,end="" if completed.stderr.endswith("\n") else "\n")
+    if completed.returncode == 2:
+        fail("WORKFLOW_MIGRATION_REQUIRED", {"command":command,"exit_code":completed.returncode})
+    if completed.returncode != 0:
+        fail("WORKFLOW_MIGRATION_CHECK_FAILED", {"command":command,"exit_code":completed.returncode})
+
 def main() -> None:
     root=Path(sys.argv[1] if len(sys.argv)>1 else ".").resolve()
     version=load_version(root); workflow_version=version.get("canonical_workflow_version")
@@ -43,6 +55,10 @@ def main() -> None:
         ([sys.executable,str(runtime_dir/"validate_workflow_structure.py"),str(root)],"routing_and_ruleset_closure"),
         ([sys.executable,str(runtime_dir/"validate_long_batch_execution_policy.py"),str(root)],"long_batch_execution_policy"),
         ([sys.executable,str(root/"scripts/validate_server_integration_contracts.py")],"server_integration_contracts"),
+    ]:
+        run(command,root); validated.append(label)
+    run_migration_check(root,runtime_dir); validated.append("workflow_migration_precheck")
+    for command,label in [
         ([sys.executable,str(root/"scripts/validate_novel_project_layout.py"),"--project-dir",project_path],"layout"),
         ([sys.executable,str(runtime_dir/"validate_project_phase_gate.py"),str(root)],"phase_gates"),
         ([sys.executable,str(runtime_dir/"validate_project_state.py"),str(root)],"project_state"),
@@ -64,7 +80,7 @@ def main() -> None:
         "entry_model":"VERSION_TO_WORKFLOW_CURRENT","active_project_id":(current.get("system") or {}).get("active_project_id"),
         "project_phase":phase,"project_workflow_version":project_version,"new_project_quality_family":new_project_quality_family,
         "validated_components":validated,"compatibility_skips":compatibility_skips,
-        "compatibility_note":"3.0.1 historical evidence remains immutable. 3.1.0 and 3.1.1 new projects keep the same new-project quality gates; 3.1.1 adds reliability hardening without retroactively invalidating valid 3.1.0 prose evidence."
+        "compatibility_note":"3.0.1 historical evidence remains immutable. 3.1.0 and 3.1.1 new projects keep the same new-project quality gates; 3.1.1 adds reliability hardening and explicit patch migration without retroactively invalidating valid 3.1.0 prose evidence."
     },ensure_ascii=False,indent=2))
 
 if __name__=="__main__": main()
