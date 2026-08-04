@@ -71,6 +71,17 @@ def _draft_binding(project_root: Path, row: dict[str, Any]) -> dict[str, Any] | 
     }
 
 
+def _evidence_blocker(reason: object) -> bool:
+    value = str(reason)
+    prefixes = (
+        "SEMANTIC_REVIEW_",
+        "PROJECT_REQUIREMENTS_COMPLIANCE_",
+        "WEB_SESSION_HANDOFF_",
+        "QUALITY_EXTENSION_CHAPTER_SHA_MISMATCH",
+    )
+    return any(value.startswith(prefix) for prefix in prefixes)
+
+
 def _evidence_binding(project_root: Path, status_payload: dict[str, Any]) -> dict[str, Any]:
     source_rows = list(status_payload.get("validation_results") or status_payload.get("chapter_results") or [])
     chapter_bindings: dict[str, dict[str, Any]] = {}
@@ -125,14 +136,7 @@ def _evidence_binding(project_root: Path, status_payload: dict[str, Any]) -> dic
         }
 
     blockers = list(status_payload.get("batch_blocking_reasons") or status_payload.get("blocking_reasons") or [])
-    evidence_codes = (
-        "SEMANTIC_REVIEW_",
-        "PROJECT_REQUIREMENTS_COMPLIANCE_",
-        "WEB_SESSION_HANDOFF_",
-        "QUALITY_EXTENSION_CHAPTER_SHA_MISMATCH",
-        "ISOLATED_REVIEW_",
-    )
-    repair_required = any(any(str(reason).startswith(prefix) for prefix in evidence_codes) for reason in blockers)
+    repair_required = any(_evidence_blocker(reason) for reason in blockers)
     return {
         "schema_version": "1.0",
         "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
@@ -205,8 +209,7 @@ def build_web_review_queue(
         raise ValueError("BATCH_SIZE_MUST_BE_POSITIVE")
     blocked = status_payload.get("batch_first_blocked_chapter") or status_payload.get("first_blocked_chapter")
     blockers = list(status_payload.get("batch_blocking_reasons") or status_payload.get("blocking_reasons") or [])
-    evidence_prefixes = ("SEMANTIC_REVIEW_", "PROJECT_REQUIREMENTS_COMPLIANCE_", "WEB_SESSION_HANDOFF_", "QUALITY_EXTENSION_CHAPTER_SHA_MISMATCH", "ISOLATED_REVIEW_")
-    evidence_repair = any(any(str(reason).startswith(prefix) for prefix in evidence_prefixes) for reason in blockers)
+    evidence_repair = any(_evidence_blocker(reason) for reason in blockers)
     if blocked:
         start = int(str(blocked)[2:])
         queue_status = "EVIDENCE_REBIND_REQUIRED" if evidence_repair else "BLOCKED_CHAPTER_REVIEW_REQUIRED"
