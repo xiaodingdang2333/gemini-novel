@@ -2,15 +2,16 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "00861471e3be7f6136b1e34a57b2550c6082e48a",
-  "fingerprint": "14473abf76efebf13e2d08e03012ac1439bd1bbebdc1c997595edfefc0084c93",
-  "requested_range": "CH004-CH009",
+  "source_commit": "2ec46fd65a54458d5d39f44e36719b4468735bb1",
+  "fingerprint": "d06e978a959f6eb26d3577412b83c86d032c0de82fb34171a6cabfb6c7d8521f",
+  "requested_range": "CH004-CH010",
   "promoted_range": null,
   "formal_until_before": 3,
   "formal_until_after": 3,
   "status": "BLOCKED",
   "first_blocked_chapter": "CH004",
   "blocking_reasons": [
+    "WEB_SESSION_HANDOFF_MISSING:CH010",
     "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
   ],
   "chapter_results": [
@@ -331,7 +332,60 @@
         "byte_count": 8085,
         "line_count": 369
       }
+    },
+    {
+      "chapter": "CH010",
+      "draft_path": "草稿/CH010_她不躲了.md",
+      "task_path": "章节合同/CH010_CONTRACT.json",
+      "authorization_path": "章节授权/CH010_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH010_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2599,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "3e4d0b6c05f1b8c9b95a63c36638768cf6b56c241883f6069931311fcc2d09c6"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2599,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH010_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ],
+      "draft_binding": {
+        "draft_ref": "草稿/CH010_她不躲了.md",
+        "status": "BOUND",
+        "raw_sha256": "0d8f485c3e7b241b973cf42f89da477b26f723cd5b649b5642eb7f15f50eabac",
+        "byte_count": 8126,
+        "line_count": 395
+      }
     }
   ],
-  "checked_at": "2026-08-04T08:36:04.019882+00:00"
+  "checked_at": "2026-08-04T08:37:05.601718+00:00"
 }

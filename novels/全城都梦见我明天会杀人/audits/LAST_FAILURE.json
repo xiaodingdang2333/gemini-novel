@@ -3,25 +3,27 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "00861471e3be7f6136b1e34a57b2550c6082e48a",
-  "source_commit": "00861471e3be7f6136b1e34a57b2550c6082e48a",
+  "input_commit": "2ec46fd65a54458d5d39f44e36719b4468735bb1",
+  "source_commit": "2ec46fd65a54458d5d39f44e36719b4468735bb1",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 3,
   "formal_until_after": 3,
-  "discovered_range": "CH004-CH009",
-  "requested_range": "CH004-CH009",
+  "discovered_range": "CH004-CH010",
+  "requested_range": "CH004-CH010",
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
   "first_blocked_chapter": "CH004",
   "blocking_reasons": [
+    "WEB_SESSION_HANDOFF_MISSING:CH010",
     "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
   ],
   "batch_first_blocked_chapter": "CH004",
   "batch_blocking_reasons": [
+    "WEB_SESSION_HANDOFF_MISSING:CH010",
     "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
   ],
   "chapter_results": [],
@@ -301,12 +303,58 @@
         "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
         "SEMANTIC_REVIEW_RECEIPT_MISSING"
       ]
+    },
+    {
+      "chapter": "CH010",
+      "draft_path": "草稿/CH010_她不躲了.md",
+      "task_path": "章节合同/CH010_CONTRACT.json",
+      "authorization_path": "章节授权/CH010_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH010_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2599,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "3e4d0b6c05f1b8c9b95a63c36638768cf6b56c241883f6069931311fcc2d09c6"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2599,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH010_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
     }
   ],
-  "fingerprint": "14473abf76efebf13e2d08e03012ac1439bd1bbebdc1c997595edfefc0084c93",
+  "fingerprint": "d06e978a959f6eb26d3577412b83c86d032c0de82fb34171a6cabfb6c7d8521f",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-04T08:36:04.019882+00:00",
+  "checked_at": "2026-08-04T08:37:05.601718+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "27fe7056882358bf087e01b678d2bdbec6abad89d08a376f1084be41f6d76b46",
@@ -315,8 +363,8 @@
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
     "status": "BLOCKED",
-    "range": "CH004_CH009",
-    "generated_at": "2026-08-04T08:36:04.018623+00:00",
+    "range": "CH004_CH010",
+    "generated_at": "2026-08-04T08:37:05.600465+00:00",
     "legacy_default": false,
     "config": {
       "opening_review_required": true,
@@ -358,18 +406,19 @@
     "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
     "project_requirements_compliance": null,
     "ai_texture_scan": {
-      "ref": "audits/AI_TEXTURE_SCAN_CH004_CH009.json",
-      "sha256": "fc63c501f00da3d9b5ecb50f43e72e299eb56361a17d6c8ac6ceb7078bb9dcd9",
+      "ref": "audits/AI_TEXTURE_SCAN_CH004_CH010.json",
+      "sha256": "7a5cd2651b74fc26e3b00caeccc28c4e8108671e147bfb46c0e1f8ac07c0af4f",
       "result": "PASS",
       "warning_count": 0
     },
     "isolated_review": {
-      "required": false,
-      "reason": null,
+      "required": true,
+      "reason": "BOUNDARY_CH010",
       "deferred": false,
       "evidence": null
     },
     "blocking_reasons": [
+      "WEB_SESSION_HANDOFF_MISSING:CH010",
       "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
     ],
     "warnings": [],
@@ -379,7 +428,8 @@
       "CH006": "d4b0a5739f6332694c02bad06cad3cc149e809a74e4e151813a8f681a29ec7af",
       "CH007": "9c9d4fc7d9ea149e2b46d0ed731f0184f8e531bda85c3983a016baecbb9fb49f",
       "CH008": "7b29da64c663f3c86ed2f6d0fff669fe771a53bd890c885c1b98199bfba1f2fe",
-      "CH009": "c11122aa2fa32c99125688fbec9552d51250ee1e9672bffc0e7d3c420e696769"
+      "CH009": "c11122aa2fa32c99125688fbec9552d51250ee1e9672bffc0e7d3c420e696769",
+      "CH010": "0d8f485c3e7b241b973cf42f89da477b26f723cd5b649b5642eb7f15f50eabac"
     }
   }
 }
