@@ -61,7 +61,6 @@ def _validate_batch_is_fully_passed(status_payload: dict[str, Any]) -> list[dict
 
 
 def _validate_candidate_and_web_review_freshness(*, project_root: Path, rows: list[dict[str, Any]]) -> None:
-    """Preserve the original, precise fail-closed diagnostics before quality-extension checks."""
     for row in rows:
         chapter = str(row["chapter"])
         draft = project_root / row["draft_path"]
@@ -75,20 +74,21 @@ def _validate_candidate_and_web_review_freshness(*, project_root: Path, rows: li
             raise PromotionError(f"PROMOTION_RECEIPT_CHANGED_AFTER_VALIDATION:{chapter}")
 
 
-def _quality_evidence_summary(status_payload: dict[str, Any]) -> dict[str, Any]:
+def _quality_evidence_binding(status_payload: dict[str, Any]) -> dict[str, Any]:
     quality = status_payload.get("quality_extension_results")
     if not isinstance(quality, dict):
         raise PromotionError("PROMOTION_QUALITY_EXTENSION_RESULTS_MISSING")
+    ref = quality.get("receipt_ref")
+    sha = quality.get("receipt_sha256")
+    if quality.get("status") != "PASS" or not isinstance(ref, str) or not ref:
+        raise PromotionError("PROMOTION_IMMUTABLE_QUALITY_RECEIPT_MISSING")
+    if not isinstance(sha, str) or len(sha) != 64:
+        raise PromotionError("PROMOTION_IMMUTABLE_QUALITY_RECEIPT_SHA_MISSING")
     return {
-        "quality_extension_version": quality.get("quality_extension_version"),
+        "result": "PASS",
         "range": quality.get("range"),
-        "chapter_sha256": quality.get("chapter_sha256"),
-        "ai_texture_scan": quality.get("ai_texture_scan"),
-        "isolated_review": quality.get("isolated_review"),
-        "project_requirements_effective_ref": quality.get("project_requirements_effective_ref"),
-        "project_requirements_effective_sha256": quality.get("project_requirements_effective_sha256"),
-        "project_requirements_compliance": quality.get("project_requirements_compliance"),
-        "warnings": quality.get("warnings", []),
+        "ref": ref,
+        "sha256": sha,
     }
 
 
@@ -107,11 +107,7 @@ def apply_successful_promotion(
     if [int(str(row["chapter"])[2:]) for row in rows] != list(range(before + 1, after + 1)):
         raise PromotionError("PROMOTION_CHAPTERS_NOT_CONTIGUOUS")
 
-    # A changed candidate or web-review receipt should retain the original precise
-    # diagnostic. Quality evidence is checked only after those first-layer proofs
-    # are known to still match the current candidate bytes.
     _validate_candidate_and_web_review_freshness(project_root=project_root, rows=rows)
-
     candidate_paths = [project_root / row["draft_path"] for row in rows]
     quality = status_payload.get("quality_extension_results")
     quality_errors = validate_quality_extension_evidence(
@@ -121,7 +117,7 @@ def apply_successful_promotion(
     )
     if quality_errors:
         raise PromotionError("PROMOTION_QUALITY_EXTENSION_INVALID:" + ",".join(quality_errors))
-    quality_summary = _quality_evidence_summary(status_payload)
+    quality_binding = _quality_evidence_binding(status_payload)
 
     formal_root = project_root / manifest["formal_directory"]
     evidence_root = project_root / "evidence"
@@ -140,36 +136,64 @@ def apply_successful_promotion(
     staging = Path(tempfile.mkdtemp(prefix=".promotion-staging-", dir=str(project_root)))
     try:
         for row in rows:
+            chapter = str(row["chapter"])
             draft = project_root / row["draft_path"]
             semantic = row["semantic_review"]
             destination = formal_root / draft.name
             if destination.exists():
-                raise PromotionError(f"PROMOTION_FORMAL_TARGET_EXISTS:{row['chapter']}")
+                raise PromotionError(f"PROMOTION_FORMAL_TARGET_EXISTS:{chapter}")
             staged_formal = staging / "formal" / draft.name
-            staged_evidence = staging / "evidence" / row["chapter"] / "CHAPTER_EVIDENCE_BUNDLE.json"
+            staged_evidence = staging / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json"
             staged_formal.parent.mkdir(parents=True, exist_ok=True)
             staged_evidence.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(draft, staged_formal)
             if _sha256(staged_formal) != semantic["draft_sha256"]:
-                raise PromotionError(f"PROMOTION_STAGED_COPY_SHA_MISMATCH:{row['chapter']}")
+                raise PromotionError(f"PROMOTION_STAGED_COPY_SHA_MISMATCH:{chapter}")
+
+            contract_ref = str(row.get("task_path") or "")
+            authorization_ref = str(row.get("authorization_path") or "")
+            contract_path = project_root / contract_ref
+            authorization_path = project_root / authorization_ref
+            if not contract_ref or not contract_path.is_file():
+                raise PromotionError(f"PROMOTION_CONTRACT_REF_MISSING:{chapter}")
+            if not authorization_ref or not authorization_path.is_file():
+                raise PromotionError(f"PROMOTION_AUTHORIZATION_REF_MISSING:{chapter}")
+            contract = json.loads(contract_path.read_text(encoding="utf-8-sig"))
+            contract_sha = contract.get("contract_content_sha256")
+            if not isinstance(contract_sha, str) or len(contract_sha) != 64:
+                raise PromotionError(f"PROMOTION_CONTRACT_CONTENT_SHA_MISSING:{chapter}")
+
+            length = row["length"]
             evidence = {
-                "schema_version": "3.0",
+                "schema_version": "3.1",
                 "workflow_version": manifest["workflow_version"],
+                "ruleset_id": None,
                 "project_id": manifest["project_id"],
-                "chapter": row["chapter"],
+                "chapter": chapter,
                 "draft_ref": row["draft_path"],
                 "formal_ref": destination.relative_to(project_root).as_posix(),
-                "draft_utf8_sha256": semantic["draft_sha256"],
                 "formal_utf8_sha256": semantic["draft_sha256"],
-                "review_receipt_ref": semantic["receipt_path"],
-                "review_receipt_sha256": semantic["receipt_sha256"],
-                "length": row["length"],
-                "semantic_review": semantic,
-                "quality_extension_evidence": quality_summary,
-                "task_ref": row.get("task_path"),
-                "authorization_ref": row.get("authorization_path"),
+                "contract_ref": contract_ref,
+                "contract_content_sha256": contract_sha,
+                "authorization_ref": authorization_ref,
+                "numeric": {
+                    "metrics": {},
+                    "measurement": length.get("measurement"),
+                    "body_sha256": length.get("body_sha256"),
+                    "length_contract": {
+                        "min": length.get("minimum"),
+                        "max": length.get("maximum"),
+                    },
+                },
+                "semantic_review": {
+                    "result": "PASS",
+                    "ref": semantic["receipt_path"],
+                    "sha256": semantic["receipt_sha256"],
+                    "draft_sha256": semantic["draft_sha256"],
+                    "reviewer_type": semantic.get("executor"),
+                },
+                "quality_extension": quality_binding,
                 "validation_fingerprint": status_payload.get("fingerprint"),
-                "final_decision": {"result": "PASS", "fail_closed": True},
             }
             staged_evidence.write_text(
                 json.dumps(evidence, ensure_ascii=False, indent=2) + "\n",
@@ -182,8 +206,8 @@ def apply_successful_promotion(
         state["branch"] = manifest["production_branch"]
         state["last_automation_fingerprint"] = status_payload["fingerprint"]
         state["last_automation_range"] = status_payload.get("processed_range")
-        state["last_quality_extension_range"] = quality_summary.get("range")
-        state["last_quality_extension_version"] = quality_summary.get("quality_extension_version")
+        state["last_quality_extension_range"] = quality.get("range") if isinstance(quality, dict) else None
+        state["last_quality_extension_version"] = quality.get("quality_extension_version") if isinstance(quality, dict) else None
         staged_state.write_text(
             json.dumps(state, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
