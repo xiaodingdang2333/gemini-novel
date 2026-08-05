@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 from typing import Mapping
 
-DISPATCHER_UNIT_CONTRACT = "3.1.2"
+DISPATCHER_UNIT_CONTRACT = "3.1.3"
 
 
 def _git_output(repo: Path, *args: str) -> str | None:

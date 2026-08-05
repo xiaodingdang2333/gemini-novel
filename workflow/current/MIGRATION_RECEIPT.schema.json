@@ -28,6 +28,23 @@
     "project_layout_ref": {"type": "string", "minLength": 1},
     "layout_standard_id_after": {"type": "string", "minLength": 1},
     "validated_at": {"type": "string", "minLength": 1},
+    "historical_normalized_snapshot_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["chapter", "transaction_ref", "transaction_sha256", "historical_state_after_sha256", "normalized_state_after_ref", "normalized_state_after_sha256", "migration_normalized_after"],
+        "properties": {
+          "chapter": {"type": "string", "pattern": "^CH[0-9]{3}$"},
+          "transaction_ref": {"type": "string", "minLength": 1},
+          "transaction_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "historical_state_after_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "normalized_state_after_ref": {"type": "string", "minLength": 1},
+          "normalized_state_after_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "migration_normalized_after": {"const": true}
+        },
+        "additionalProperties": false
+      }
+    },
     "result": {"enum": ["PASS", "FAIL"]}
   },
   "additionalProperties": true

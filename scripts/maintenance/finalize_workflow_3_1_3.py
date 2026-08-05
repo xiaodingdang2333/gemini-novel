@@ -199,9 +199,9 @@ def main() -> int:
     reliability_policy = load(reliability_path)
     reliability_policy["workflow_version"] = TARGET_VERSION
     reliability_policy["promotion_atomicity"] = {
-        "remote_commit_only_after_full_finalize": true,
-        "project_tree_rollback_on_failure": true,
-        "state_stage_evidence_transaction_integrity_postcheck_required": true
+        "remote_commit_only_after_full_finalize": True,
+        "project_tree_rollback_on_failure": True,
+        "state_stage_evidence_transaction_integrity_postcheck_required": True
     }
     write(reliability_path, reliability_policy)
 
@@ -214,6 +214,11 @@ def main() -> int:
 
     update_schema_enums(ROOT / "workflow/current/PROJECT_STATE.schema.json")
     update_schema_enums(ROOT / "server-integration/schemas/server-write-request.schema.json")
+    server_schema_path = ROOT / "server-integration/schemas/server-write-request.schema.json"
+    server_schema = load(server_schema_path)
+    server_schema.setdefault("properties", {}).setdefault("workflow_version", {})["const"] = TARGET_VERSION
+    server_schema["properties"].setdefault("quality_profile", {})["const"] = f"workflow-{TARGET_VERSION}-current"
+    write(server_schema_path, server_schema)
 
     service_path = ROOT / "server-integration/systemd/novel-production-dispatcher.service"
     service = service_path.read_text(encoding="utf-8")

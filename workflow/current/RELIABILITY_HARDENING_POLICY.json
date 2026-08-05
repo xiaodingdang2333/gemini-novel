@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "workflow_version": "3.1.2",
+  "workflow_version": "3.1.3",
   "status": "CANONICAL_ACTIVE",
   "policy_id": "NOVEL_RELIABILITY_HARDENING_3_1_2_20260805",
   "active_dynamic_state_source": "PROJECT_STATE_ONLY",
@@ -12,7 +12,12 @@
   },
   "web_evidence_binding": {
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "required_fields": ["raw_sha256", "byte_count", "line_count", "candidate_batch_sha256"],
+    "required_fields": [
+      "raw_sha256",
+      "byte_count",
+      "line_count",
+      "candidate_batch_sha256"
+    ],
     "bind_after_final_candidate_commit": true,
     "draft_change_invalidates_downstream_evidence": true,
     "repair_order": [
@@ -79,5 +84,10 @@
     "no_force_push_or_destructive_overwrite",
     "git_remote_advance_and_atomic_promotion_safety",
     "explicit_publication_authorization_required"
-  ]
+  ],
+  "promotion_atomicity": {
+    "remote_commit_only_after_full_finalize": true,
+    "project_tree_rollback_on_failure": true,
+    "state_stage_evidence_transaction_integrity_postcheck_required": true
+  }
 }

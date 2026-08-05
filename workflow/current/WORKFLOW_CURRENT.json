@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "workflow_version": "3.1.2",
+  "workflow_version": "3.1.3",
   "status": "CANONICAL_ACTIVE",
   "version_authority": "VERSION.json",
   "human_entry": "workflow/current/WORKFLOW_CURRENT.md",
@@ -137,7 +137,8 @@
     "new_project_quality_family": [
       "3.1.0",
       "3.1.1",
-      "3.1.2"
+      "3.1.2",
+      "3.1.3"
     ],
     "legacy_projects_retroactive_requirement": false,
     "web_writer_reads_before_each_batch": true,
@@ -334,7 +335,11 @@
     "server_environment_ref": "server-integration/systemd/novel-production-dispatcher.env",
     "server_preflight_runtime": "scripts/novel_automation/server_preflight.py",
     "isolated_review_circuit_breaker": true,
-    "production_maintenance_boundary": "MAINTENANCE_REQUIRED_STATUS"
+    "production_maintenance_boundary": "MAINTENANCE_REQUIRED_STATUS",
+    "promotion_remote_atomicity": true,
+    "promotion_story_stage_rollover": true,
+    "promotion_post_validation": true,
+    "immutable_artifact_patch_compatibility": true
   },
   "incident_recurrence_review": {
     "after_problem_resolved": true,

@@ -163,5 +163,98 @@
   "final_decision": {
     "result": "PASS",
     "fail_closed": true
+  },
+  "numeric": {
+    "metrics": {
+      "body_chars_non_whitespace": 2217,
+      "paragraph_count": 155,
+      "short_paragraph_le40_ratio": 0.9484,
+      "dialogue_led_paragraph_ratio": 0.2774,
+      "prompt_leak": false,
+      "duplicated_long_paragraphs": 0
+    },
+    "length_contract": {
+      "min": 2200,
+      "max": 2600
+    }
+  },
+  "ruleset_id": "NOVEL_WORKFLOW_3_1_3_EFFECTIVE_RULESET_20260805",
+  "story_stage_ref": "L2_故事阶段/VOL01_STAGE01.json",
+  "formal_path": "正文/CH004_旧档案里也少了一段.md",
+  "contract_ref": "章节合同/CH004_CONTRACT.json",
+  "contract_content_sha256": "a14955ca2fd4951d5fdc0537540dc1aa7897798150215d90c9b02a703454f2b5",
+  "fast_check": {
+    "result": "PASS",
+    "mode": "PROMOTION_VALIDATED",
+    "formal_utf8_sha256": "55d521f3b56f16bbf818b1809f0aa1f432d3148f5ce4d523980e23d97a8827b3"
+  },
+  "continuity": {
+    "result": "PASS",
+    "mode": "WEB_SEMANTIC_REVIEW_BINDING"
+  },
+  "creative_craft": {
+    "result": "PASS",
+    "mode": "WEB_SEMANTIC_REVIEW_BINDING"
+  },
+  "source_contamination": {
+    "result": "PASS",
+    "mode": "WEB_SEMANTIC_REVIEW_BINDING"
+  },
+  "quality_extension": {
+    "quality_extension_version": "quality-extension-1.0.0",
+    "range": "CH004_CH010",
+    "chapter_sha256": {
+      "CH004": "55d521f3b56f16bbf818b1809f0aa1f432d3148f5ce4d523980e23d97a8827b3",
+      "CH005": "60957637d726bc1ee54e080c5e5fe4e274f385463d9495482a55b9c768bbcaf0",
+      "CH006": "b8e286a052bc27c3ce2fa2ed47ae2be798da95482b81ca61b6fc6ae233977a28",
+      "CH007": "955c502a8b9ec5d3109c2b6b73ecba495f6668143a9efefc1f67281a013123e1",
+      "CH008": "d4052d7d2ed7dfd3e56fd6c1a7079771b7ac19fbcd1fd68769508043ec902b17",
+      "CH009": "3767b1e8417febbec106f2f7998610241b6e65d98b16fa1e2102f022532046af",
+      "CH010": "f14d0beefcebdb2dd018ca6071634a2664603f45104068f08c225441f3e46076"
+    },
+    "ai_texture_scan": {
+      "ref": "audits/AI_TEXTURE_SCAN_CH004_CH010.json",
+      "sha256": "5d708bc1bdc300bec7c548baee5e80bf7350a79bac753cb96e7bdb53060f1dea",
+      "result": "PASS",
+      "warning_count": 0
+    },
+    "isolated_review": {
+      "required": true,
+      "reason": "BOUNDARY_CH010",
+      "deferred": false,
+      "evidence": {
+        "ref": "audits/ISOLATED_WEB_REVIEW_CH004_CH010.json",
+        "sha256": "f817856b11a92c16e6328e3c7593d3b9467002bcbc97cd7c72cea2bb5c5f0f2f",
+        "result": "PASS",
+        "review_reason": "BOUNDARY_CH010",
+        "executor": "WEB_CHATGPT",
+        "reviewer_type": "WEB_CHATGPT_APPROVED_FALLBACK",
+        "fallback": true,
+        "owner_authorization_ref": "audits/WEB_ISOLATED_REVIEW_AUTHORIZATION_CH004_CH010.json",
+        "owner_authorization_sha256": "29d4a23465ec44e7a0d9d42ce5fc523e9bab85eb764c4333782b9c0f749a9ce1"
+      }
+    },
+    "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+    "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
+    "project_requirements_compliance": {
+      "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH004_CH010.json",
+      "sha256": "ee36cfc22e3141358a390a4bfcbed7ced404791970b9e45168cdcf87a72ae4c2",
+      "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
+      "chapter_sha256": {
+        "CH004": "55d521f3b56f16bbf818b1809f0aa1f432d3148f5ce4d523980e23d97a8827b3",
+        "CH005": "60957637d726bc1ee54e080c5e5fe4e274f385463d9495482a55b9c768bbcaf0",
+        "CH006": "b8e286a052bc27c3ce2fa2ed47ae2be798da95482b81ca61b6fc6ae233977a28",
+        "CH007": "955c502a8b9ec5d3109c2b6b73ecba495f6668143a9efefc1f67281a013123e1",
+        "CH008": "d4052d7d2ed7dfd3e56fd6c1a7079771b7ac19fbcd1fd68769508043ec902b17",
+        "CH009": "3767b1e8417febbec106f2f7998610241b6e65d98b16fa1e2102f022532046af",
+        "CH010": "f14d0beefcebdb2dd018ca6071634a2664603f45104068f08c225441f3e46076"
+      }
+    },
+    "warnings": []
+  },
+  "semantic": {
+    "result": "PASS",
+    "mode": "WEB_SEMANTIC_REVIEW_BINDING",
+    "source_ref": "章节审查/CH004_GIT_REVIEW_RECEIPT.json"
   }
 }

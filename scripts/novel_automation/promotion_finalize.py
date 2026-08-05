@@ -206,7 +206,14 @@ def _upgrade_bundle(
         "mode": "PROMOTION_VALIDATED",
         "formal_utf8_sha256": formal_sha,
     }
-    bundle["continuity"] = {"result": "PASS", "mode": "PROMOTION_VALIDATED"}
+    semantic_review = bundle.get("semantic_review") or {}
+    dimensions = semantic_review.get("dimensions") or {}
+    if semantic_review.get("status") != "PASS":
+        raise PromotionFinalizeError(f"PROMOTION_SEMANTIC_REVIEW_NOT_PASS:{chapter}")
+    for dimension in ("continuity", "creative_craft", "source_contamination"):
+        if (dimensions.get(dimension) or {}).get("result") != "PASS":
+            raise PromotionFinalizeError(f"PROMOTION_SEMANTIC_DIMENSION_NOT_PASS:{chapter}:{dimension}")
+    bundle["continuity"] = {"result": "PASS", "mode": "WEB_SEMANTIC_REVIEW_BINDING"}
     bundle["creative_craft"] = {"result": "PASS", "mode": "WEB_SEMANTIC_REVIEW_BINDING"}
     bundle["source_contamination"] = {"result": "PASS", "mode": "WEB_SEMANTIC_REVIEW_BINDING"}
     quality = bundle.get("quality_extension_evidence")
@@ -489,6 +496,7 @@ def finalize_promoted_project(
     for script in [
         "scripts/novel_quality_runtime/validate_project_state.py",
         "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
+        "scripts/novel_quality_runtime/validate_workflow.py",
     ]:
         _run([sys.executable, str(repo_root / script), str(repo_root)], cwd=repo_root)
 

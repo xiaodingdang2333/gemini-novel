@@ -9,13 +9,13 @@ from pathlib import Path
 
 try:
     from .workflow_common import active_project_record, load_version, read_json
-    from .workflow_migration_check import assess_active_project
+    from .workflow_migration_check import assess_active_project, historical_normalized_snapshot_bindings
 except ImportError:
     from workflow_common import active_project_record, load_version, read_json
-    from workflow_migration_check import assess_active_project
-    from workflow_common import compute_metrics
+    from workflow_migration_check import assess_active_project, historical_normalized_snapshot_bindings
+    from workflow_common import canonical_sha256, compute_metrics
 else:
-    from .workflow_common import compute_metrics
+    from .workflow_common import canonical_sha256, compute_metrics
 
 
 def _write_json(path: Path, payload: dict) -> None:
@@ -60,8 +60,10 @@ def _sha256_file(path: Path) -> str:
 
 
 def _rebuild_legacy_evidence_index(project: Path, state: dict) -> list[str]:
-    """Rebuild stale legacy index pointers from current committed artifacts."""
+    """Rebuild stale index pointers without dropping continuity/source authority."""
     formal_until = int(state.get("formal_until") or 0)
+    index_path = project / "工程元数据/EVIDENCE_INDEX.json"
+    old_index = read_json(index_path) if index_path.is_file() else {}
     entries: list[dict] = []
     for number in range(1, formal_until + 1):
         chapter = f"CH{number:03d}"
@@ -82,8 +84,8 @@ def _rebuild_legacy_evidence_index(project: Path, state: dict) -> list[str]:
             "bundle_sha256": _sha256_file(bundle),
             "result": "PASS",
         })
-    index_path = project / "工程元数据/EVIDENCE_INDEX.json"
-    _write_json(index_path, {
+    source_ref = old_index.get("latest_source_review_ref")
+    payload = {
         "schema_version": "1.0",
         "index_model": "ONE_BUNDLE_PER_CHAPTER",
         "project_id": state["project_id"],
@@ -91,19 +93,43 @@ def _rebuild_legacy_evidence_index(project: Path, state: dict) -> list[str]:
         "formal_until": formal_until,
         "chapters": entries,
         "status": "CURRENT",
-    })
+    }
+    if source_ref:
+        payload["latest_source_review_ref"] = source_ref
+    _write_json(index_path, payload)
+
     continuity_path = project / "工程元数据/CONTINUITY_STATE.json"
     continuity = read_json(continuity_path)
     continuity["formal_until"] = formal_until
-    continuity.setdefault("continuity_inputs", {})["evidence_index_sha256"] = _sha256_file(index_path)
+    inputs = dict(continuity.get("continuity_inputs") or {})
+    inputs["evidence_index_sha256"] = _sha256_file(index_path)
+    blob_set = [
+        {"chapter": row["chapter"], "formal_utf8_sha256": row["formal_utf8_sha256"], "bundle_sha256": row["bundle_sha256"]}
+        for row in entries
+    ]
+    inputs["formal_blob_set_sha256"] = canonical_sha256(blob_set)
+    content_ref = continuity.get("last_full_range_review_ref")
+    if content_ref and (project / str(content_ref)).is_file():
+        inputs["content_review_sha256"] = _sha256_file(project / str(content_ref))
+    if source_ref and (project / str(source_ref)).is_file():
+        inputs["source_review_sha256"] = _sha256_file(project / str(source_ref))
+    latest = f"CH{formal_until:03d}"
+    tx = project / "提交事务" / f"COMMIT_{latest}_R1.json"
+    ledger = project / "章节事实账本" / f"{latest}.json"
+    if tx.is_file():
+        inputs["latest_transaction_sha256"] = _sha256_file(tx)
+    if ledger.is_file():
+        inputs["latest_ledger_sha256"] = _sha256_file(ledger)
+    continuity["continuity_inputs"] = inputs
+    continuity["ready_root"] = canonical_sha256(inputs)
     _write_json(continuity_path, continuity)
     return ["REBUILD_LEGACY_EVIDENCE_INDEX", "REFRESH_LEGACY_CONTINUITY_EVIDENCE_INDEX"]
 
 
 def _build_receipt(*, state: dict, project_path: str, project_version: str, current_version: str,
                    performed: list[str], assessment: dict, active: dict, standard_id: str,
-                   result: str, note: str) -> dict:
-    return {
+                   result: str, note: str, snapshot_bindings: list[dict] | None = None) -> dict:
+    receipt = {
         "schema_version": "1.0",
         "project_id": state["project_id"],
         "project_path": project_path,
@@ -122,6 +148,9 @@ def _build_receipt(*, state: dict, project_path: str, project_version: str, curr
         "result": result,
         "note": note,
     }
+    if snapshot_bindings:
+        receipt["historical_normalized_snapshot_bindings"] = snapshot_bindings
+    return receipt
 
 
 def main() -> int:
@@ -180,6 +209,9 @@ def main() -> int:
             project_path,
         ], cwd=root)
 
+        snapshot_bindings = historical_normalized_snapshot_bindings(root, project_path, state["project_id"])
+        if snapshot_bindings:
+            performed.append("BIND_HISTORICAL_NORMALIZED_SNAPSHOTS")
         pass_receipt = _build_receipt(
             state=state,
             project_path=project_path,
@@ -191,6 +223,7 @@ def main() -> int:
             standard_id=standard_id,
             result="PASS",
             note="Backward-compatible patch migration. Project workflow version and historical prose evidence remain unchanged.",
+            snapshot_bindings=snapshot_bindings,
         )
         _write_json(receipt_path, pass_receipt)
         performed.append("WRITE_WORKFLOW_MIGRATION_RECEIPT")
