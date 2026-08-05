@@ -118,15 +118,65 @@ def validate_due_reviews(project: Path, number: int, stage: dict, transaction: d
             fail("DUE_CYCLE_REVIEW_REF_MISSING", {"chapter": chapter, "review": name, "ref": item["ref"]})
 
 
+
+
+def normalized_migration_snapshot_allowed(
+    *, project: Path, transaction_path: Path, transaction: dict, chapter: str, project_id: str,
+    ref: str, snapshot_path: Path, project_workflow_version: str, runtime_workflow_version: str,
+) -> bool:
+    note = str(transaction.get("migration_note") or "")
+    if not note.startswith("Compatibility transaction generated") or not ref.endswith("_AFTER_MIGRATION.json"):
+        return False
+    try:
+        snapshot = read_json(snapshot_path)
+    except Exception:
+        return False
+    if not all([
+        snapshot.get("migration_normalized_after") is True,
+        snapshot.get("project_id") == project_id,
+        snapshot.get("chapter") == chapter,
+    ]):
+        return False
+    safe_from = re.sub(r"[^0-9A-Za-z]+", "_", project_workflow_version).strip("_")
+    safe_to = re.sub(r"[^0-9A-Za-z]+", "_", runtime_workflow_version).strip("_")
+    receipt_path = project / "audits" / f"WORKFLOW_MIGRATION_{safe_from}_TO_{safe_to}.json"
+    if not receipt_path.is_file():
+        return False
+    try:
+        receipt = read_json(receipt_path)
+    except Exception:
+        return False
+    if receipt.get("result") != "PASS":
+        return False
+    expected = {
+        "chapter": chapter,
+        "transaction_ref": transaction_path.relative_to(project).as_posix(),
+        "transaction_sha256": sha256_file(transaction_path),
+        "historical_state_after_sha256": str(transaction.get("state_after_sha256") or ""),
+        "normalized_state_after_ref": ref,
+        "normalized_state_after_sha256": sha256_file(snapshot_path),
+        "migration_normalized_after": True,
+    }
+    return expected in (receipt.get("historical_normalized_snapshot_bindings") or [])
+
+
 def main() -> None:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     version = load_version(root)
     workflow_version = version["canonical_workflow_version"]
     ruleset = read_json(root / version["effective_ruleset_manifest"])
     ruleset_id = ruleset["ruleset_id"]
+    compatible_versions = set(version.get("compatible_project_workflow_versions") or [])
+    compatible_rulesets = set(version.get("compatible_project_ruleset_ids") or [])
     pipeline = read_json(root / "workflow/current/CHAPTER_PIPELINE.json")
     _, _, active = active_project_record(root)
     state = read_json(root / active["project_state_ref"])
+    project_workflow_version = str(state.get("workflow_version") or active.get("workflow_version") or "")
+    project_ruleset_id = str(state.get("ruleset_id") or "")
+    if project_workflow_version not in compatible_versions:
+        fail("PROJECT_ARTIFACT_WORKFLOW_VERSION_INCOMPATIBLE", project_workflow_version)
+    if project_ruleset_id not in compatible_rulesets:
+        fail("PROJECT_ARTIFACT_RULESET_INCOMPATIBLE", project_ruleset_id)
     project = root / active["project_path"]
     index_path = project / "工程元数据/EVIDENCE_INDEX.json"
     continuity_path = project / "工程元数据/CONTINUITY_STATE.json"
@@ -186,7 +236,7 @@ def main() -> None:
             require_fields(authorization, pipeline["current_write_authorization_required_fields"], "CURRENT_AUTHORIZATION_FIELDS_MISSING", chapter)
             require_fields(bundle, pipeline["current_evidence_bundle_required_fields"], "CURRENT_EVIDENCE_FIELDS_MISSING", chapter)
             require_fields(transaction, pipeline["current_transaction_required_fields"], "CURRENT_TRANSACTION_FIELDS_MISSING", chapter)
-            if contract.get("workflow_version") != workflow_version or contract.get("effective_ruleset_id") != ruleset_id:
+            if contract.get("workflow_version") != project_workflow_version or contract.get("effective_ruleset_id") != project_ruleset_id:
                 fail("CURRENT_TASK_WORKFLOW_OR_RULESET_MISMATCH", chapter)
             if contract.get("project_id") != state.get("project_id") or contract.get("chapter_id") != chapter or contract.get("planned_chapter_id") != chapter:
                 fail("CURRENT_TASK_ID_MISMATCH", chapter)
@@ -210,7 +260,7 @@ def main() -> None:
             target = contract.get("planned_target_length") if isinstance(contract.get("planned_target_length"), dict) else {}
             if target.get("min") != plan_row["min"] or target.get("max") != plan_row["max"]:
                 fail("CURRENT_TASK_LENGTH_PLAN_MISMATCH", {"chapter": chapter, "task": target, "plan": plan_row})
-            if authorization.get("workflow_version") != workflow_version or authorization.get("effective_ruleset_id") != ruleset_id:
+            if authorization.get("workflow_version") != project_workflow_version or authorization.get("effective_ruleset_id") != project_ruleset_id:
                 fail("CURRENT_AUTHORIZATION_WORKFLOW_OR_RULESET_MISMATCH", chapter)
             if authorization.get("project_id") != state.get("project_id") or authorization.get("chapter") != chapter:
                 fail("CURRENT_AUTHORIZATION_ID_MISMATCH", chapter)
@@ -222,7 +272,7 @@ def main() -> None:
                 fail("CURRENT_AUTHORIZATION_STATE_SNAPSHOT_MISMATCH", chapter)
             if authorization.get("result") != "AUTHORIZED":
                 fail("CURRENT_AUTHORIZATION_RESULT_INVALID", chapter)
-            if bundle.get("workflow_version") != workflow_version or bundle.get("ruleset_id") != ruleset_id or bundle.get("story_stage_ref") != stage_ref:
+            if bundle.get("workflow_version") != project_workflow_version or bundle.get("ruleset_id") not in compatible_rulesets or bundle.get("story_stage_ref") != stage_ref:
                 fail("CURRENT_EVIDENCE_WORKFLOW_RULESET_OR_STAGE_MISMATCH", chapter)
             if bundle.get("formal_path") != prose.relative_to(project).as_posix() or bundle.get("formal_utf8_sha256") != sha256_file(prose):
                 fail("CURRENT_EVIDENCE_FORMAL_BINDING_MISMATCH", chapter)
@@ -230,13 +280,31 @@ def main() -> None:
                 fail("CURRENT_EVIDENCE_TASK_OR_AUTH_BINDING_MISMATCH", chapter)
             if (bundle.get("fast_check") or {}).get("result") != "PASS":
                 fail("CURRENT_FAST_CHECK_BLOCKED", chapter)
-            if transaction.get("workflow_version") != workflow_version or transaction.get("ruleset_id") != ruleset_id or transaction.get("chapter") != chapter:
+            if transaction.get("workflow_version") not in compatible_versions or transaction.get("ruleset_id") not in compatible_rulesets or transaction.get("chapter") != chapter:
                 fail("CURRENT_TRANSACTION_WORKFLOW_RULESET_OR_ID_MISMATCH", chapter)
             for side in ("before", "after"):
                 ref = str(transaction.get(f"state_{side}_ref") or "")
                 path = project / ref
-                if not ref.startswith("状态快照/") or not path.is_file() or transaction.get(f"state_{side}_sha256") != sha256_file(path):
-                    fail("CURRENT_TRANSACTION_STATE_SNAPSHOT_MISMATCH", {"chapter": chapter, "side": side})
+                ref_valid = ref.startswith("状态快照/") and path.is_file()
+                sha_valid = ref_valid and transaction.get(f"state_{side}_sha256") == sha256_file(path)
+                if not sha_valid:
+                    compatible_normalized = (
+                        side == "after"
+                        and ref_valid
+                        and normalized_migration_snapshot_allowed(
+                            project=project,
+                            transaction_path=transaction_path,
+                            transaction=transaction,
+                            chapter=chapter,
+                            project_id=str(state.get("project_id") or ""),
+                            ref=ref,
+                            snapshot_path=path,
+                            project_workflow_version=project_workflow_version,
+                            runtime_workflow_version=workflow_version,
+                        )
+                    )
+                    if not compatible_normalized:
+                        fail("CURRENT_TRANSACTION_STATE_SNAPSHOT_MISMATCH", {"chapter": chapter, "side": side})
             validate_due_reviews(project, number, stage, transaction, chapter)
             current_checked += 1
 
@@ -292,6 +360,9 @@ def main() -> None:
     print(json.dumps({
         "result": "PASS",
         "workflow_version": workflow_version,
+        "project_workflow_version": project_workflow_version,
+        "project_ruleset_id": project_ruleset_id,
+        "runtime_ruleset_id": ruleset_id,
         "checked_chapters": checked,
         "historical_chapters_checked": checked - current_checked,
         "current_workflow_chapters_checked": current_checked,

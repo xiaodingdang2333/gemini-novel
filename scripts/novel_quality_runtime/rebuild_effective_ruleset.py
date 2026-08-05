@@ -6,8 +6,8 @@ import hashlib
 import json
 from pathlib import Path
 
-TARGET_VERSION = "3.1.2"
-TARGET_RULESET_ID = "NOVEL_WORKFLOW_3_1_2_EFFECTIVE_RULESET_20260805"
+TARGET_VERSION = "3.1.3"
+TARGET_RULESET_ID = "NOVEL_WORKFLOW_3_1_3_EFFECTIVE_RULESET_20260805"
 
 ADDITIONS = {
     "workflow/current/AI_TEXTURE_SCAN_POLICY.json": "policy",
@@ -30,6 +30,11 @@ ADDITIONS = {
     "workflow/current/MIGRATION_RECEIPT.schema.json": "schema",
     "scripts/maintenance/finalize_workflow_3_1_1.py": "release_runtime",
     "scripts/maintenance/finalize_workflow_3_1_2.py": "release_runtime",
+    "scripts/maintenance/finalize_workflow_3_1_3.py": "release_runtime",
+    "scripts/maintenance/apply_workflow_3_1_3_source_patch.py": "release_runtime",
+    "scripts/maintenance/apply_workflow_3_1_3_followup_patch.py": "release_runtime",
+    "scripts/maintenance/apply_workflow_3_1_3_snapshot_compat_patch.py": "release_runtime",
+    "scripts/maintenance/apply_workflow_3_1_3_snapshot_identity_followup.py": "release_runtime",
     "scripts/maintenance/cleanup_remote_branches.py": "runtime",
     "scripts/novel_automation/quality_extension_common.py": "runtime",
     "scripts/novel_automation/ai_texture.py": "runtime",
@@ -37,6 +42,7 @@ ADDITIONS = {
     "scripts/novel_automation/isolated_review.py": "runtime",
     "scripts/novel_automation/isolated_review_resilience.py": "runtime",
     "scripts/novel_automation/quality_extensions.py": "runtime",
+    "scripts/novel_automation/promotion_finalize.py": "runtime",
     "scripts/novel_automation/server_git_backend.py": "runtime",
     "scripts/novel_automation/server_entrypoint.py": "runtime",
     "scripts/novel_automation/server_preflight.py": "runtime",
@@ -71,7 +77,9 @@ ADDITIONS = {
     "tests/novel_automation/test_batch_artifacts.py": "test",
     "tests/novel_automation/test_server_preflight.py": "test",
     "tests/novel_automation/test_remote_branch_cleanup.py": "test",
-    "tests/novel_automation/test_workflow_migration.py": "test"
+    "tests/novel_automation/test_workflow_migration.py": "test",
+    "tests/novel_automation/test_promotion_finalize.py": "test",
+    "tests/novel_automation/test_workflow_313_snapshot_compatibility.py": "test"
 }
 
 
@@ -95,7 +103,7 @@ def main() -> int:
         if not target.is_file(): missing.append(path); continue
         row = dict(existing[path]); row["git_blob_sha"] = git_blob_sha(target); rows.append(row)
     if missing: raise SystemExit("Missing ruleset files: " + ", ".join(missing))
-    payload["schema_version"] = "5.8"
+    payload["schema_version"] = "5.9"
     payload["ruleset_id"] = TARGET_RULESET_ID
     payload["workflow_version"] = TARGET_VERSION
     payload["required_rule_files"] = rows; payload["required_rule_file_count"] = len(rows)

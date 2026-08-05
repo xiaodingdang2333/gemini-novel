@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "workflow_version": "3.1.2",
+  "workflow_version": "3.1.3",
   "policy_id": "ISOLATED_CODEX_REVIEW",
   "purpose": "Run sparse evidence-bound commercial-fiction review at fixed boundaries, preferring calibrated context-isolated server Codex and allowing an explicitly owner-approved Web ChatGPT fallback only when the Codex dependency is unavailable.",
   "preferred_reviewer": "SERVER_CODEX_CONTEXT_ISOLATED",
@@ -28,7 +28,11 @@
   ],
   "schedule": {
     "new_project_opening_exact_range": "CH001_CH003",
-    "initial_boundaries": [10, 20, 30],
+    "initial_boundaries": [
+      10,
+      20,
+      30
+    ],
     "stable_interval_after": 20,
     "story_stage_end": true,
     "major_rewrite": true,

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -29,6 +30,43 @@ def _catalog_has_path(policy: dict[str, Any], from_version: str, to_version: str
     return False
 
 
+
+
+def historical_normalized_snapshot_bindings(root: Path, project_path: str, project_id: str) -> list[dict[str, str | bool]]:
+    project = root / project_path
+    rows: list[dict[str, str | bool]] = []
+    transaction_dir = project / "提交事务"
+    if not transaction_dir.is_dir():
+        return rows
+    for transaction_path in sorted(transaction_dir.glob("COMMIT_CH*_R1.json")):
+        transaction = read_json(transaction_path)
+        note = str(transaction.get("migration_note") or "")
+        after_ref = str(transaction.get("state_after_ref") or "")
+        if not note.startswith("Compatibility transaction generated") or not after_ref.endswith("_AFTER_MIGRATION.json"):
+            continue
+        after_path = project / after_ref
+        if not after_path.is_file():
+            raise RuntimeError(f"HISTORICAL_NORMALIZED_SNAPSHOT_MISSING:{after_ref}")
+        snapshot = read_json(after_path)
+        chapter = str(transaction.get("chapter") or "")
+        if not all([
+            snapshot.get("migration_normalized_after") is True,
+            snapshot.get("project_id") == project_id,
+            snapshot.get("chapter") == chapter,
+        ]):
+            raise RuntimeError(f"HISTORICAL_NORMALIZED_SNAPSHOT_IDENTITY_INVALID:{chapter}:{after_ref}")
+        rows.append({
+            "chapter": chapter,
+            "transaction_ref": transaction_path.relative_to(project).as_posix(),
+            "transaction_sha256": hashlib.sha256(transaction_path.read_bytes()).hexdigest(),
+            "historical_state_after_sha256": str(transaction.get("state_after_sha256") or ""),
+            "normalized_state_after_ref": after_ref,
+            "normalized_state_after_sha256": hashlib.sha256(after_path.read_bytes()).hexdigest(),
+            "migration_normalized_after": True,
+        })
+    return rows
+
+
 def _valid_receipt(
     receipt: dict[str, Any],
     *,
@@ -36,8 +74,9 @@ def _valid_receipt(
     from_version: str,
     to_version: str,
     layout_standard_id: str,
+    expected_snapshot_bindings: list[dict[str, str | bool]] | None = None,
 ) -> bool:
-    return all([
+    checks = [
         receipt.get("schema_version") == "1.0",
         receipt.get("project_id") == project_id,
         receipt.get("from_workflow_version") == from_version,
@@ -45,7 +84,10 @@ def _valid_receipt(
         receipt.get("project_workflow_version_preserved") is True,
         receipt.get("layout_standard_id_after") == layout_standard_id,
         receipt.get("result") == "PASS",
-    ])
+    ]
+    if expected_snapshot_bindings:
+        checks.append(receipt.get("historical_normalized_snapshot_bindings") == expected_snapshot_bindings)
+    return all(checks)
 
 
 def _valid_integrity_receipt(receipt: dict[str, Any], *, project_id: str, formal_until: int) -> bool:
@@ -171,6 +213,7 @@ def assess_record(
 
     receipt_ref = _receipt_ref(project_version, current_version)
     receipt_path = root / project_path / receipt_ref
+    expected_snapshot_bindings = historical_normalized_snapshot_bindings(root, project_path, project_id)
     receipt_ok = False
     if receipt_path.is_file():
         try:
@@ -180,6 +223,7 @@ def assess_record(
                 from_version=project_version,
                 to_version=current_version,
                 layout_standard_id=standard_id,
+                expected_snapshot_bindings=expected_snapshot_bindings,
             )
         except Exception:
             receipt_ok = False
