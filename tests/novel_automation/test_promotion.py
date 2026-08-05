@@ -14,7 +14,7 @@ from scripts.novel_automation.quality_extensions import run_quality_extensions
 class PromotionTests(unittest.TestCase):
     def _fixture(self, root: Path) -> tuple[Path, dict, Path, dict]:
         project = root / "novels" / "Book"
-        for directory in ("草稿", "正文", "工程元数据", "章节审查"):
+        for directory in ("草稿", "正文", "工程元数据", "章节审查", "tasks", "authorizations", "audits"):
             (project / directory).mkdir(parents=True)
         draft = project / "草稿" / "CH006_Test.md"
         draft.write_text("# CH006 Test\nBody text.\n", encoding="utf-8")
@@ -23,6 +23,11 @@ class PromotionTests(unittest.TestCase):
         draft_sha = hashlib.sha256(draft.read_bytes()).hexdigest()
         receipt_sha = hashlib.sha256(receipt.read_bytes()).hexdigest()
 
+        contract = project / "tasks/CH006_TASK.json"
+        contract.write_text(json.dumps({"contract_content_sha256": "c" * 64}), encoding="utf-8")
+        authorization = project / "authorizations/CH006_WRITE_AUTHORIZATION.json"
+        authorization.write_text(json.dumps({"result": "AUTHORIZED"}), encoding="utf-8")
+
         state_path = project / "工程元数据" / "PROJECT_STATE.json"
         state_path.write_text(json.dumps({"formal_until": 5, "branch": "novel/book"}), encoding="utf-8")
         manifest = {
@@ -30,6 +35,8 @@ class PromotionTests(unittest.TestCase):
             "project_path": "novels/Book",
             "production_branch": "novel/book",
             "workflow_version": "3.0.1",
+            "language": "zh-CN",
+            "validation_profile": "test",
             "formal_directory": "正文",
             "draft_directory": "草稿",
             "receipt_directory": "audits",
@@ -47,10 +54,18 @@ class PromotionTests(unittest.TestCase):
             "draft_path": "草稿/CH006_Test.md",
             "task_path": "tasks/CH006_TASK.json",
             "authorization_path": "authorizations/CH006_WRITE_AUTHORIZATION.json",
-            "length": {"result": "PASS", "body_sha256": "body-sha"},
+            "length": {
+                "result": "PASS",
+                "body_sha256": "body-sha",
+                "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+                "measured": 8,
+                "minimum": 1,
+                "maximum": 100,
+            },
             "semantic_review": {
                 "status": "PASS",
                 "review_mode": "GIT_REVIEW_RECEIPT",
+                "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
                 "receipt_path": "章节审查/CH006_SEMANTIC_REVIEW.json",
                 "receipt_sha256": receipt_sha,
                 "draft_sha256": draft_sha,
@@ -70,7 +85,7 @@ class PromotionTests(unittest.TestCase):
         }
         return project, manifest, state_path, status
 
-    def test_pass_promotes_formal_evidence_and_state(self) -> None:
+    def test_pass_promotes_compact_source_bound_evidence_and_state(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             project, manifest, state_path, status = self._fixture(Path(td))
             changed = apply_successful_promotion(
@@ -83,9 +98,16 @@ class PromotionTests(unittest.TestCase):
             evidence = json.loads(
                 (project / "evidence" / "CH006" / "CHAPTER_EVIDENCE_BUNDLE.json").read_text(encoding="utf-8")
             )
-            self.assertEqual(evidence["final_decision"], {"result": "PASS", "fail_closed": True})
-            self.assertEqual(evidence["draft_utf8_sha256"], evidence["formal_utf8_sha256"])
-            self.assertEqual(evidence["quality_extension_evidence"]["range"], "CH006")
+            self.assertEqual(evidence["schema_version"], "3.1")
+            self.assertEqual(evidence["semantic_review"]["ref"], "章节审查/CH006_SEMANTIC_REVIEW.json")
+            self.assertEqual(evidence["quality_extension"]["result"], "PASS")
+            self.assertTrue(evidence["quality_extension"]["ref"].startswith("audits/QUALITY_EXTENSION_"))
+            for redundant in (
+                "final_decision", "draft_utf8_sha256", "quality_extension_evidence",
+                "review_receipt_ref", "review_receipt_sha256", "semantic",
+                "continuity", "creative_craft", "source_contamination", "formal_path", "task_ref",
+            ):
+                self.assertNotIn(redundant, evidence)
             state = json.loads(state_path.read_text(encoding="utf-8"))
             self.assertEqual(state["formal_until"], 6)
             self.assertIn("正文/CH006_Test.md", changed)
@@ -95,12 +117,7 @@ class PromotionTests(unittest.TestCase):
             project, manifest, state_path, status = self._fixture(Path(td))
             status["status"] = "BLOCKED"
             with self.assertRaisesRegex(PromotionError, "PROMOTION_REQUIRES_PASS_STATUS"):
-                apply_successful_promotion(
-                    project_root=project,
-                    manifest=manifest,
-                    project_state_path=state_path,
-                    status_payload=status,
-                )
+                apply_successful_promotion(project_root=project, manifest=manifest, project_state_path=state_path, status_payload=status)
             self.assertFalse((project / "正文" / "CH006_Test.md").exists())
 
     def test_partial_pass_prefix_cannot_promote(self) -> None:
@@ -114,12 +131,7 @@ class PromotionTests(unittest.TestCase):
             status["batch_first_blocked_chapter"] = "CH007"
             status["batch_blocking_reasons"] = ["SEMANTIC_REVIEW_RECEIPT_MISSING"]
             with self.assertRaises(PromotionError):
-                apply_successful_promotion(
-                    project_root=project,
-                    manifest=manifest,
-                    project_state_path=state_path,
-                    status_payload=status,
-                )
+                apply_successful_promotion(project_root=project, manifest=manifest, project_state_path=state_path, status_payload=status)
             self.assertFalse((project / "正文" / "CH006_Test.md").exists())
 
     def test_missing_full_validation_results_cannot_promote(self) -> None:
@@ -127,24 +139,14 @@ class PromotionTests(unittest.TestCase):
             project, manifest, state_path, status = self._fixture(Path(td))
             status.pop("validation_results")
             with self.assertRaisesRegex(PromotionError, "PROMOTION_REQUIRES_FULL_BATCH_VALIDATION"):
-                apply_successful_promotion(
-                    project_root=project,
-                    manifest=manifest,
-                    project_state_path=state_path,
-                    status_payload=status,
-                )
+                apply_successful_promotion(project_root=project, manifest=manifest, project_state_path=state_path, status_payload=status)
 
     def test_draft_change_after_validation_blocks_promotion(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             project, manifest, state_path, status = self._fixture(Path(td))
             (project / "草稿" / "CH006_Test.md").write_text("changed after review", encoding="utf-8")
             with self.assertRaisesRegex(PromotionError, "PROMOTION_DRAFT_CHANGED_AFTER_REVIEW"):
-                apply_successful_promotion(
-                    project_root=project,
-                    manifest=manifest,
-                    project_state_path=state_path,
-                    status_payload=status,
-                )
+                apply_successful_promotion(project_root=project, manifest=manifest, project_state_path=state_path, status_payload=status)
             self.assertFalse((project / "正文" / "CH006_Test.md").exists())
 
     def test_receipt_change_after_validation_blocks_promotion(self) -> None:
@@ -152,24 +154,14 @@ class PromotionTests(unittest.TestCase):
             project, manifest, state_path, status = self._fixture(Path(td))
             (project / "章节审查" / "CH006_SEMANTIC_REVIEW.json").write_text("changed", encoding="utf-8")
             with self.assertRaisesRegex(PromotionError, "PROMOTION_RECEIPT_CHANGED_AFTER_VALIDATION"):
-                apply_successful_promotion(
-                    project_root=project,
-                    manifest=manifest,
-                    project_state_path=state_path,
-                    status_payload=status,
-                )
+                apply_successful_promotion(project_root=project, manifest=manifest, project_state_path=state_path, status_payload=status)
 
     def test_state_change_during_validation_blocks_promotion(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             project, manifest, state_path, status = self._fixture(Path(td))
             state_path.write_text(json.dumps({"formal_until": 6, "branch": "novel/book"}), encoding="utf-8")
             with self.assertRaisesRegex(PromotionError, "PROJECT_STATE_CHANGED_DURING_VALIDATION"):
-                apply_successful_promotion(
-                    project_root=project,
-                    manifest=manifest,
-                    project_state_path=state_path,
-                    status_payload=status,
-                )
+                apply_successful_promotion(project_root=project, manifest=manifest, project_state_path=state_path, status_payload=status)
 
     def test_non_contiguous_result_cannot_promote(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -177,12 +169,7 @@ class PromotionTests(unittest.TestCase):
             status["chapter_results"][0]["chapter"] = "CH007"
             status["validation_results"] = status["chapter_results"]
             with self.assertRaisesRegex(PromotionError, "PROMOTION_CHAPTERS_NOT_CONTIGUOUS"):
-                apply_successful_promotion(
-                    project_root=project,
-                    manifest=manifest,
-                    project_state_path=state_path,
-                    status_payload=status,
-                )
+                apply_successful_promotion(project_root=project, manifest=manifest, project_state_path=state_path, status_payload=status)
 
     def test_mid_transaction_failure_rolls_back_formal_and_evidence(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -198,12 +185,7 @@ class PromotionTests(unittest.TestCase):
 
             with patch("scripts.novel_automation.promotion.os.replace", side_effect=fail_on_second_target):
                 with self.assertRaisesRegex(PromotionError, "PROMOTION_TRANSACTION_ROLLED_BACK"):
-                    apply_successful_promotion(
-                        project_root=project,
-                        manifest=manifest,
-                        project_state_path=state_path,
-                        status_payload=status,
-                    )
+                    apply_successful_promotion(project_root=project, manifest=manifest, project_state_path=state_path, status_payload=status)
             self.assertFalse((project / "正文" / "CH006_Test.md").exists())
             self.assertFalse((project / "evidence" / "CH006" / "CHAPTER_EVIDENCE_BUNDLE.json").exists())
             self.assertEqual(json.loads(state_path.read_text(encoding="utf-8"))["formal_until"], 5)
