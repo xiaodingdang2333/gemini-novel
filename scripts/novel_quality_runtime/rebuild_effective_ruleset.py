@@ -6,10 +6,15 @@ import hashlib
 import json
 from pathlib import Path
 
+TARGET_VERSION = "3.1.2"
+TARGET_RULESET_ID = "NOVEL_WORKFLOW_3_1_2_EFFECTIVE_RULESET_20260805"
+
 ADDITIONS = {
     "workflow/current/AI_TEXTURE_SCAN_POLICY.json": "policy",
     "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json": "policy",
     "workflow/current/ISOLATED_CODEX_REVIEW_RECEIPT.schema.json": "schema",
+    "workflow/current/WEB_ISOLATED_REVIEW_AUTHORIZATION.schema.json": "schema",
+    "workflow/current/ISOLATED_WEB_REVIEW_RECEIPT.schema.json": "schema",
     "workflow/current/PROJECT_REQUIREMENTS_POLICY.md": "policy",
     "workflow/current/PROJECT_REQUIREMENTS.schema.json": "schema",
     "workflow/current/PROJECT_REQUIREMENTS_COMPLIANCE.schema.json": "schema",
@@ -24,11 +29,13 @@ ADDITIONS = {
     "workflow/current/WORKFLOW_MIGRATION_POLICY.json": "policy",
     "workflow/current/MIGRATION_RECEIPT.schema.json": "schema",
     "scripts/maintenance/finalize_workflow_3_1_1.py": "release_runtime",
+    "scripts/maintenance/finalize_workflow_3_1_2.py": "release_runtime",
     "scripts/maintenance/cleanup_remote_branches.py": "runtime",
     "scripts/novel_automation/quality_extension_common.py": "runtime",
     "scripts/novel_automation/ai_texture.py": "runtime",
     "scripts/novel_automation/project_requirements.py": "runtime",
     "scripts/novel_automation/isolated_review.py": "runtime",
+    "scripts/novel_automation/isolated_review_resilience.py": "runtime",
     "scripts/novel_automation/quality_extensions.py": "runtime",
     "scripts/novel_automation/server_git_backend.py": "runtime",
     "scripts/novel_automation/server_entrypoint.py": "runtime",
@@ -55,6 +62,7 @@ ADDITIONS = {
     "server-integration/systemd/novel-production-dispatcher.service": "server_runtime",
     "server-integration/systemd/novel-production-dispatcher.env": "server_runtime",
     "tests/novel_automation/test_quality_extensions.py": "test",
+    "tests/novel_automation/test_isolated_review_resilience.py": "test",
     "tests/novel_automation/test_quality_backend_paths.py": "test",
     "tests/novel_automation/test_quality_promotion.py": "test",
     "tests/novel_automation/test_editorial_readiness.py": "test",
@@ -87,12 +95,12 @@ def main() -> int:
         if not target.is_file(): missing.append(path); continue
         row = dict(existing[path]); row["git_blob_sha"] = git_blob_sha(target); rows.append(row)
     if missing: raise SystemExit("Missing ruleset files: " + ", ".join(missing))
-    payload["schema_version"] = "5.7"
-    payload["ruleset_id"] = "NOVEL_WORKFLOW_3_1_1_EFFECTIVE_RULESET_20260804"
-    payload["workflow_version"] = "3.1.1"
+    payload["schema_version"] = "5.8"
+    payload["ruleset_id"] = TARGET_RULESET_ID
+    payload["workflow_version"] = TARGET_VERSION
     payload["required_rule_files"] = rows; payload["required_rule_file_count"] = len(rows)
     manifest_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"result":"PASS","workflow_version":"3.1.1","ruleset_id":payload["ruleset_id"],"required_rule_file_count":len(rows),"manifest":args.manifest}, ensure_ascii=False))
+    print(json.dumps({"result":"PASS","workflow_version":TARGET_VERSION,"ruleset_id":payload["ruleset_id"],"required_rule_file_count":len(rows),"manifest":args.manifest}, ensure_ascii=False))
     return 0
 
 

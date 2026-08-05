@@ -11,7 +11,8 @@ from .quality_extension_common import (
 )
 from .ai_texture import scan_ai_texture
 from .project_requirements import collect_project_requirements, _validate_requirements_compliance
-from .isolated_review import _combined_batch_sha, _review_trigger, isolated_review_due, run_isolated_review
+from .isolated_review import _combined_batch_sha, _review_trigger, isolated_review_due
+from .isolated_review_resilience import run_resilient_isolated_review
 
 
 def _quality_config(manifest: dict[str, Any], project_state: dict[str, Any]) -> dict[str, Any]:
@@ -181,7 +182,7 @@ def run_quality_extensions(
     isolated_deferred = False
     if due and not blockers:
         if execute_isolated_review:
-            isolated_reasons, isolated_evidence = run_isolated_review(
+            isolated_reasons, isolated_evidence = run_resilient_isolated_review(
                 project_root=project_root, chapters=chapters, requirements=requirements,
                 receipt_directory=str(manifest["receipt_directory"]), review_reason=str(review_reason),
             )
@@ -250,6 +251,19 @@ def validate_quality_extension_evidence(*, project_root: Path, candidate_paths: 
                 path = project_root / ref
                 if not path.is_file() or _sha256_bytes(path.read_bytes()) != evidence.get("sha256"):
                     reasons.append("ISOLATED_REVIEW_EVIDENCE_SHA_MISMATCH")
+            if evidence.get("fallback") is True:
+                authorization_ref = evidence.get("owner_authorization_ref")
+                authorization_sha = evidence.get("owner_authorization_sha256")
+                if not isinstance(authorization_ref, str) or authorization_ref.startswith("/") or ".." in Path(authorization_ref).parts:
+                    reasons.append("WEB_ISOLATED_REVIEW_AUTHORIZATION_REF_INVALID")
+                else:
+                    authorization_path = project_root / authorization_ref
+                    if (
+                        not authorization_path.is_file()
+                        or not isinstance(authorization_sha, str)
+                        or _sha256_bytes(authorization_path.read_bytes()) != authorization_sha
+                    ):
+                        reasons.append("WEB_ISOLATED_REVIEW_AUTHORIZATION_SHA_MISMATCH")
     compliance = payload.get("project_requirements_compliance")
     requirements = payload.get("project_requirements") or {}
     if requirements.get("enabled") and not requirements.get("is_empty"):

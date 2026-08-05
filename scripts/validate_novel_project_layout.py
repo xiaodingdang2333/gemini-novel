@@ -17,11 +17,19 @@ PHASE_RANK = {
     "CURRENT_VOLUME_READY": 7, "CHAPTER_PRODUCTION": 7, "READY_TO_WRITE": 7,
     "PUBLICATION_READY": 7, "P8_ROLLING_DETAIL": 8, "P9_UPLOAD_AND_FINISH": 9,
 }
-CURRENT_QUALITY_FAMILY = {"3.1.0", "3.1.1"}
 
 
 def load_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def current_quality_family() -> set[str]:
+    version = load_json(ROOT / "VERSION.json")
+    values = version.get("new_project_quality_workflow_versions")
+    if isinstance(values, list) and values and all(isinstance(item, str) and item for item in values):
+        return set(values)
+    canonical = str(version.get("canonical_workflow_version") or "")
+    return {canonical} if canonical else set()
 
 
 def active_project() -> str:
@@ -58,11 +66,12 @@ def validate_project(project: Path, standard: dict[str, Any], workflow_version: 
     static_path = project / "00_PROJECT.json"; state_path = project / "工程元数据/PROJECT_STATE.json"
     static = load_json(static_path) if static_path.is_file() else {}; state = load_json(state_path) if state_path.is_file() else {}
     state_version = state.get("workflow_version") or state.get("workflow_migration_version")
-    compatible_versions = ({"3.0.1"} | CURRENT_QUALITY_FAMILY) if workflow_version in CURRENT_QUALITY_FAMILY else {workflow_version}
+    quality_family = current_quality_family()
+    compatible_versions = ({"3.0.1"} | quality_family) if workflow_version in quality_family else {workflow_version}
     profile_name = "CURRENT" if static.get("workflow_version") in compatible_versions or state_version in compatible_versions else "LEGACY"
     profile = standard["profiles"][profile_name]
     missing_root_files = sorted(name for name in profile.get("required_root_files", []) if not (project / name).is_file())
-    required_directories = list(profile.get("required_root_directories", [])); created_under_current = static.get("workflow_version") in CURRENT_QUALITY_FAMILY
+    required_directories = list(profile.get("required_root_directories", [])); created_under_current = static.get("workflow_version") in quality_family
     if profile_name == "CURRENT" and created_under_current: required_directories.extend(profile.get("new_project_required_root_directories", []))
     missing_root_directories = sorted(name for name in required_directories if not (project / name).is_dir())
     missing_files = sorted(name for name in profile.get("required_files", []) if not (project / name).is_file()); issues: list[str] = []

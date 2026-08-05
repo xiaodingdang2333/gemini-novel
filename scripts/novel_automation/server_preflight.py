@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 from typing import Mapping
 
-DISPATCHER_UNIT_CONTRACT = "3.1.1"
+DISPATCHER_UNIT_CONTRACT = "3.1.2"
 
 
 def _git_output(repo: Path, *args: str) -> str | None:
@@ -73,6 +73,14 @@ def validate_server_preflight(env: Mapping[str, str] | None = None) -> list[str]
         reasons.append("ISOLATED_REVIEW_CALIBRATION_RECEIPT_NOT_CONFIGURED")
     elif not Path(calibration_value).is_file():
         reasons.append("ISOLATED_REVIEW_CALIBRATION_RECEIPT_MISSING")
+
+    breaker_value = values.get("NOVEL_ISOLATED_REVIEW_BREAKER_STATE", "").strip()
+    if not breaker_value:
+        reasons.append("ISOLATED_REVIEW_BREAKER_STATE_NOT_CONFIGURED")
+    else:
+        breaker_parent = Path(breaker_value).parent
+        if not breaker_parent.exists():
+            reasons.append("ISOLATED_REVIEW_BREAKER_PARENT_MISSING")
 
     timeout_value = values.get("NOVEL_ISOLATED_REVIEW_TIMEOUT_SECONDS", "900").strip()
     try:

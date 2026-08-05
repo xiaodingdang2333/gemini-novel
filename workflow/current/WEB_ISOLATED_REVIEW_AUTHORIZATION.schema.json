@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "WEB_ISOLATED_REVIEW_AUTHORIZATION.schema.json",
+  "title": "Owner-approved Web ChatGPT isolated-review fallback authorization",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "authorization_type",
+    "approved",
+    "approval_source",
+    "approved_at",
+    "fallback_reason",
+    "dependency_failure_code",
+    "review_reason",
+    "range",
+    "batch_sha256",
+    "chapter_sha256",
+    "requirements_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "authorization_type": {"const": "OWNER_APPROVED_WEB_REVIEW_FALLBACK"},
+    "approved": {"const": true},
+    "approval_source": {"type": "string", "minLength": 1},
+    "approved_at": {"type": "string", "format": "date-time"},
+    "fallback_reason": {
+      "enum": [
+        "CODEX_DEPENDENCY_UNAVAILABLE",
+        "CODEX_QUOTA_EXHAUSTED",
+        "CODEX_AUTHENTICATION_UNAVAILABLE",
+        "CODEX_SERVICE_UNAVAILABLE"
+      ]
+    },
+    "dependency_failure_code": {"type": "string", "pattern": "^ISOLATED_REVIEW_EXECUTOR_(EXIT|ERROR):"},
+    "review_reason": {"type": "string", "minLength": 1},
+    "range": {"type": "string", "pattern": "^CH[0-9]{3}(?:_CH[0-9]{3})?$"},
+    "batch_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "chapter_sha256": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    },
+    "requirements_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+  }
+}
