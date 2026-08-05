@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.1",
-  "workflow_version": "3.1.1",
+  "schema_version": "1.2",
+  "workflow_version": "3.1.2",
   "status": "CANONICAL_ACTIVE",
-  "policy_id": "NOVEL_RELIABILITY_HARDENING_3_1_1_20260804",
+  "policy_id": "NOVEL_RELIABILITY_HARDENING_3_1_2_20260805",
   "active_dynamic_state_source": "PROJECT_STATE_ONLY",
   "project_registry_role": "STATIC_DISCOVERY_IDENTITY_AND_BRANCH_ROUTING_ONLY",
   "dispatcher_worktree_recovery": {
@@ -39,6 +39,26 @@
     "migration_must_not_change_project_workflow_version_for_backward_compatible_patch": true,
     "migration_receipt_required": true,
     "post_migration_full_validation_required": true
+  },
+  "external_model_dependency": {
+    "codex_isolated_review_circuit_breaker": true,
+    "same_candidate_failure_must_not_repeat_model_invocation": true,
+    "breaker_default": "MANUAL_RESET_REQUIRED",
+    "breaker_state_must_be_server_local": true,
+    "owner_approved_web_chatgpt_fallback": true,
+    "fallback_must_not_impersonate_codex_or_claim_context_isolation": true,
+    "fallback_requires_exact_candidate_hash_binding": true
+  },
+  "production_maintenance_boundary": {
+    "production_goal": "VALIDATE_AND_PROMOTE_CURRENT_NOVEL_MATERIAL",
+    "production_runner_may_modify_canonical_workflow": false,
+    "production_runner_may_modify_runtime_or_tests_to_repair_itself": false,
+    "known_recoverable_infrastructure_faults": "USE_DETERMINISTIC_RECOVERY_PATH_ONLY",
+    "unknown_workflow_or_infrastructure_defect": "FAIL_CLOSED_AND_CREATE_MAINTENANCE_HANDOFF",
+    "maintenance_work_must_use_separate_branch_or_explicit_maintenance_session": true,
+    "maintenance_completion_requires_regression_or_e2e_test_when_automatable": true,
+    "production_resumes_only_after_maintenance_change_is_validated_and_deployed": true,
+    "reason": "Prevent an in-progress chapter production task from expanding into open-ended repository refactoring and consuming model quota or operator time."
   },
   "post_incident_recurrence_review": {
     "required_after_problem_is_resolved": true,
