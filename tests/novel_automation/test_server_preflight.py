@@ -37,6 +37,7 @@ class ServerPreflightTests(unittest.TestCase):
             "NOVEL_ISOLATED_REVIEW_COMMAND": f"/usr/bin/python3 {review}",
             "NOVEL_CODEX_BIN": str(codex),
             "NOVEL_ISOLATED_REVIEW_CALIBRATION_RECEIPT": str(calibration),
+            "NOVEL_ISOLATED_REVIEW_BREAKER_STATE": str(root / "isolated-review-breaker.json"),
             "NOVEL_ISOLATED_REVIEW_TIMEOUT_SECONDS": "900",
         }
 
@@ -53,6 +54,12 @@ class ServerPreflightTests(unittest.TestCase):
                 "SERVER_RUNTIME_OUTDATED:DISPATCHER_UNIT_CONTRACT",
                 validate_server_preflight(env),
             )
+
+    def test_missing_breaker_state_configuration_fails_explicitly(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            env = self._fixture(Path(tmp))
+            env.pop("NOVEL_ISOLATED_REVIEW_BREAKER_STATE")
+            self.assertIn("ISOLATED_REVIEW_BREAKER_STATE_NOT_CONFIGURED", validate_server_preflight(env))
 
     def test_dirty_source_repo_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
