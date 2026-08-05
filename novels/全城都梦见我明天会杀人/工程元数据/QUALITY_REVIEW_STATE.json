@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "BLOCKED",
+  "status": "PASS",
   "range": "CH004_CH010",
-  "generated_at": "2026-08-04T19:56:23.142347+00:00",
+  "generated_at": "2026-08-05T07:12:04.291902+00:00",
   "legacy_default": false,
   "config": {
     "opening_review_required": true,
@@ -67,11 +67,19 @@
     "required": true,
     "reason": "BOUNDARY_CH010",
     "deferred": false,
-    "evidence": null
+    "evidence": {
+      "ref": "audits/ISOLATED_WEB_REVIEW_CH004_CH010.json",
+      "sha256": "f817856b11a92c16e6328e3c7593d3b9467002bcbc97cd7c72cea2bb5c5f0f2f",
+      "result": "PASS",
+      "review_reason": "BOUNDARY_CH010",
+      "executor": "WEB_CHATGPT",
+      "reviewer_type": "WEB_CHATGPT_APPROVED_FALLBACK",
+      "fallback": true,
+      "owner_authorization_ref": "audits/WEB_ISOLATED_REVIEW_AUTHORIZATION_CH004_CH010.json",
+      "owner_authorization_sha256": "29d4a23465ec44e7a0d9d42ce5fc523e9bab85eb764c4333782b9c0f749a9ce1"
+    }
   },
-  "blocking_reasons": [
-    "ISOLATED_REVIEW_EXECUTOR_EXIT:2"
-  ],
+  "blocking_reasons": [],
   "warnings": [],
   "chapter_sha256": {
     "CH004": "55d521f3b56f16bbf818b1809f0aa1f432d3148f5ce4d523980e23d97a8827b3",
