@@ -13,6 +13,7 @@ from scripts.novel_automation.isolated_review_resilience import (
     run_resilient_isolated_review,
 )
 from scripts.novel_automation.quality_extension_common import ChapterInput
+from scripts.novel_automation.quality_extensions import validate_quality_extension_evidence
 
 
 def make_chapter(root: Path, number: int, body: str = "测试正文") -> ChapterInput:
@@ -178,6 +179,50 @@ class WebFallbackTests(unittest.TestCase):
             )
             self.assertIsNone(evidence)
             self.assertIn("WEB_ISOLATED_REVIEW_AUTHORIZATION_SHA_MISMATCH", reasons)
+
+    def test_generic_evidence_validation_rechecks_fallback_authorization_hash(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            chapter = make_chapter(root, 10)
+            requirements = {"requirements_sha256": "b" * 64}
+            auth_path, _ = self._artifacts(root, chapter)
+            reasons, evidence = run_resilient_isolated_review(
+                project_root=root,
+                chapters=[chapter],
+                requirements=requirements,
+                receipt_directory="audits",
+                review_reason="BOUNDARY_CH010",
+            )
+            self.assertEqual(reasons, [])
+            self.assertIsNotNone(evidence)
+
+            scan_path = root / "audits/AI_TEXTURE_SCAN_CH010.json"
+            write_json(scan_path, {"result": "PASS"})
+            payload = {
+                "status": "PASS",
+                "range": "CH010",
+                "chapter_sha256": {"CH010": chapter.raw_sha256},
+                "ai_texture_scan": {"ref": "audits/AI_TEXTURE_SCAN_CH010.json", "sha256": sha256(scan_path)},
+                "isolated_review": {"required": True, "evidence": evidence},
+                "project_requirements": {"enabled": False},
+            }
+            self.assertEqual(validate_quality_extension_evidence(
+                project_root=root,
+                candidate_paths=[chapter.path],
+                payload=payload,
+            ), [])
+
+            authorization = json.loads(auth_path.read_text(encoding="utf-8"))
+            authorization["approval_source"] = "ALTERED_AFTER_BINDING"
+            write_json(auth_path, authorization)
+            self.assertIn(
+                "WEB_ISOLATED_REVIEW_AUTHORIZATION_SHA_MISMATCH",
+                validate_quality_extension_evidence(
+                    project_root=root,
+                    candidate_paths=[chapter.path],
+                    payload=payload,
+                ),
+            )
 
 
 if __name__ == "__main__":
