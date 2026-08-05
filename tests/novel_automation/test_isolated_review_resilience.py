@@ -33,6 +33,10 @@ def write_json(path: Path, payload: dict) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 class CircuitBreakerTests(unittest.TestCase):
     def test_nonzero_executor_opens_breaker_and_next_run_does_not_call_executor(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -85,6 +89,7 @@ class WebFallbackTests(unittest.TestCase):
             "dependency_failure_code": "ISOLATED_REVIEW_EXECUTOR_EXIT:2",
             **metadata,
         }
+        write_json(auth_path, authorization)
         dimensions = {
             name: {"result": "PASS", "findings": [f"{name} checked"]}
             for name in (
@@ -105,13 +110,13 @@ class WebFallbackTests(unittest.TestCase):
             **metadata,
             "fallback_reason": "CODEX_QUOTA_EXHAUSTED",
             "owner_authorization_ref": "audits/WEB_ISOLATED_REVIEW_AUTHORIZATION_CH010.json",
+            "owner_authorization_sha256": sha256(auth_path),
             "limitations": ["NOT_CONTEXT_ISOLATED"],
             "result": "PASS",
             "dimensions": dimensions,
             "findings": [],
             "completed_at": now,
         }
-        write_json(auth_path, authorization)
         write_json(receipt_path, receipt)
         return auth_path, receipt_path
 
@@ -134,6 +139,7 @@ class WebFallbackTests(unittest.TestCase):
             self.assertIsNotNone(evidence)
             self.assertTrue(evidence["fallback"])
             self.assertEqual(evidence["reviewer_type"], "WEB_CHATGPT_APPROVED_FALLBACK")
+            self.assertEqual(evidence["owner_authorization_sha256"], sha256(root / "audits/WEB_ISOLATED_REVIEW_AUTHORIZATION_CH010.json"))
 
     def test_web_fallback_cannot_claim_context_isolation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -153,6 +159,25 @@ class WebFallbackTests(unittest.TestCase):
             )
             self.assertIsNone(evidence)
             self.assertIn("WEB_ISOLATED_REVIEW_LIMITATION_ATTESTATION_INVALID", reasons)
+
+    def test_web_fallback_receipt_blocks_after_authorization_content_changes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            chapter = make_chapter(root, 10)
+            requirements = {"requirements_sha256": "b" * 64}
+            auth_path, _ = self._artifacts(root, chapter)
+            authorization = json.loads(auth_path.read_text(encoding="utf-8"))
+            authorization["approval_source"] = "ALTERED_SOURCE"
+            write_json(auth_path, authorization)
+            reasons, evidence = run_resilient_isolated_review(
+                project_root=root,
+                chapters=[chapter],
+                requirements=requirements,
+                receipt_directory="audits",
+                review_reason="BOUNDARY_CH010",
+            )
+            self.assertIsNone(evidence)
+            self.assertIn("WEB_ISOLATED_REVIEW_AUTHORIZATION_SHA_MISMATCH", reasons)
 
 
 if __name__ == "__main__":
