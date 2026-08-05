@@ -2,7 +2,7 @@
   "schema_version": "3.2",
   "repository": "xiaodingdang2333/chatgpt-novel-production-system",
   "system": {
-    "workflow_version": "3.1.2",
+    "workflow_version": "3.1.3",
     "workflow_path": "workflow/current",
     "status": "CANONICAL_ACTIVE",
     "human_entry": "workflow/current/WORKFLOW_CURRENT.md",
@@ -109,7 +109,10 @@
     "workflow_change_requires_user_approval": true,
     "policy_ref": "workflow/current/RELIABILITY_HARDENING_POLICY.json",
     "production_maintenance_boundary": "FAIL_CLOSED_TO_MAINTENANCE_REQUIRED_STATUS",
-    "same_candidate_model_retry_after_dependency_failure": "FORBIDDEN_UNTIL_BREAKER_RESET"
+    "same_candidate_model_retry_after_dependency_failure": "FORBIDDEN_UNTIL_BREAKER_RESET",
+    "promotion_remote_atomicity": "REQUIRED",
+    "promotion_post_validation": "PROJECT_STATE_CHAPTER_PIPELINE_AND_INTEGRITY_REQUIRED",
+    "promotion_failure_cache_policy": "RESTORE_PROJECT_TREE_BEFORE_RETURNING_ERROR"
   },
   "incident_process_rule": {
     "after_each_resolved_production_problem": "ASSESS_WORKFLOW_CAUSE_AND_RECURRENCE_PREVENTION",
@@ -130,5 +133,5 @@
     "range_review_schema_ref": "workflow/source-contamination/SOURCE_CONTAMINATION_REVIEW_SCHEMA.json",
     "external_collision_discovery_required_before_chapter_1": true
   },
-  "updated_at": "2026-08-05T04:23:25.219021+00:00"
+  "updated_at": "2026-08-05T08:47:37.377352+00:00"
 }

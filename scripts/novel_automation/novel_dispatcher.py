@@ -12,6 +12,7 @@ from .project_identity import (
     status_for_identity_error, validate_three_way_binding, validate_unique_bindings,
 )
 from .promotion import apply_successful_promotion
+from .promotion_finalize import finalize_promoted_project, rollback_project_on_error
 from .quality_extensions import attach_quality_extension_to_status, run_quality_extensions
 from .receipts import same_fingerprint, write_receipts
 from .status import build_status
@@ -142,10 +143,34 @@ def dispatch_checked_out_repository(*, repo_root: Path, branch: str, input_commi
             results.append({"project_id": project.identity.project_id, "status": "IDLE", "payload": status, "detail": "NO_MATERIAL_CHANGE"})
             continue
         if status["status"] == "PASS":
-            apply_successful_promotion(project_root=project.root, manifest=project.manifest, project_state_path=state_path, status_payload=status)
-        failure = status if status["status"] in {"BLOCKED", "NEEDS_OWNER", "INTERNAL_ERROR"} else None
-        run = status if status["status"] == "PASS" else None
-        write_receipts(receipt_dir=receipt_dir, status_payload=status, run_payload=run, failure_payload=failure)
+            with rollback_project_on_error(project.root):
+                apply_successful_promotion(
+                    project_root=project.root,
+                    manifest=project.manifest,
+                    project_state_path=state_path,
+                    status_payload=status,
+                )
+                finalize_promoted_project(
+                    repo_root=repo_root,
+                    project_root=project.root,
+                    manifest=project.manifest,
+                    project_state_path=state_path,
+                    status_payload=status,
+                )
+                write_receipts(
+                    receipt_dir=receipt_dir,
+                    status_payload=status,
+                    run_payload=status,
+                    failure_payload=None,
+                )
+        else:
+            failure = status if status["status"] in {"BLOCKED", "NEEDS_OWNER", "INTERNAL_ERROR"} else None
+            write_receipts(
+                receipt_dir=receipt_dir,
+                status_payload=status,
+                run_payload=None,
+                failure_payload=failure,
+            )
         results.append({"project_id": project.identity.project_id, "status": status["status"], "payload": status})
     if len(results) > 1:
         raise ProjectIdentityError(f"MULTIPLE_PROJECTS_BOUND_TO_BRANCH:{branch}")

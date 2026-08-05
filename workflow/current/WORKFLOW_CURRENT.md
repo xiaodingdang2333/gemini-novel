@@ -1,4 +1,4 @@
-# 小说生产流程 3.1.2（当前唯一人类入口）
+# 小说生产流程 3.1.3（当前唯一人类入口）
 
 根目录 `VERSION.json` 是版本权威。执行长篇小说任务时依次读取：
 
@@ -202,3 +202,10 @@
 - 只有存在真实 Codex 依赖失败码、用户对精确候选范围与哈希作出明确授权时，才允许 Web ChatGPT 完成同六维度降级审稿。该回执必须标明 `WEB_CHATGPT_APPROVED_FALLBACK`、`context_isolation=false`、`repository_access=true`，不得冒充 Codex 或声称上下文隔离。
 - Web fallback 授权和审稿回执都绑定 review reason、章节 SHA256、批次 SHA256、项目要求 SHA256；审稿回执还必须绑定授权文件 SHA256。正文或授权发生变化后旧证据失效。
 - 正常章节生产不得自行修改 canonical workflow、运行时或测试来修复未知故障。已知基础设施问题只走既定确定性恢复路径；未知流程或基础设施缺陷返回 `MAINTENANCE_REQUIRED` 并停止生产，维护工作必须在独立分支或明确维护会话中完成和验证后再恢复。
+
+## 3.1.3 晋升原子性与兼容证据
+
+- 兼容 PATCH 不得要求历史不可变章节合同或写作授权伪装成当前 runtime 版本。合同/授权继续绑定项目自身 workflow authority；后置 evidence/transaction 允许绑定兼容 runtime patch，但必须保持精确章节、哈希和来源绑定。
+- 正式晋升只有在正文复制、PROJECT_STATE 全部游标推进、故事阶段 rollover、单章 ledger/transaction、due-cycle review 绑定、evidence index、continuity、numeric integrity 以及 post-promotion validators 全部 PASS 后，才允许形成远端提交。任一步失败必须恢复晋升前项目目录并禁止 push/main fast-forward。
+- 每5章、卷末、每100章的语义复核不得由确定性 promotion 代码伪造。应由 Web/人工审稿提前形成真实回执，promotion 只负责验证并绑定。
+- evidence bundle 同时保留历史 `quality_extension_evidence` 字段，并写入 canonical `quality_extension` 别名；历史文件不因字段统一而删除旧字段。
