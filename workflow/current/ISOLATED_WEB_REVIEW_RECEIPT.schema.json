@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ISOLATED_WEB_REVIEW_RECEIPT.schema.json",
+  "title": "Owner-approved Web ChatGPT sparse review fallback receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "reviewer_type",
+    "executor",
+    "context_isolation",
+    "repository_access",
+    "review_reason",
+    "range",
+    "batch_sha256",
+    "chapter_sha256",
+    "requirements_sha256",
+    "fallback_reason",
+    "owner_authorization_ref",
+    "owner_authorization_sha256",
+    "limitations",
+    "result",
+    "dimensions",
+    "findings",
+    "completed_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "reviewer_type": {"const": "WEB_CHATGPT_APPROVED_FALLBACK"},
+    "executor": {"const": "WEB_CHATGPT"},
+    "context_isolation": {"const": false},
+    "repository_access": {"const": true},
+    "review_reason": {"type": "string", "minLength": 1},
+    "range": {"type": "string", "pattern": "^CH[0-9]{3}(?:_CH[0-9]{3})?$"},
+    "batch_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "chapter_sha256": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    },
+    "requirements_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "fallback_reason": {
+      "enum": [
+        "CODEX_DEPENDENCY_UNAVAILABLE",
+        "CODEX_QUOTA_EXHAUSTED",
+        "CODEX_AUTHENTICATION_UNAVAILABLE",
+        "CODEX_SERVICE_UNAVAILABLE"
+      ]
+    },
+    "owner_authorization_ref": {"type": "string", "minLength": 1},
+    "owner_authorization_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "limitations": {
+      "type": "array",
+      "contains": {"const": "NOT_CONTEXT_ISOLATED"},
+      "minItems": 1
+    },
+    "result": {"enum": ["PASS", "TARGETED_REVISION_REQUIRED", "BLOCKED"]},
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "promise_delivery",
+        "causality_progression",
+        "character_agency",
+        "subtext_and_reality",
+        "ai_texture",
+        "non_replaceability"
+      ],
+      "properties": {
+        "promise_delivery": {"$ref": "#/$defs/dimension"},
+        "causality_progression": {"$ref": "#/$defs/dimension"},
+        "character_agency": {"$ref": "#/$defs/dimension"},
+        "subtext_and_reality": {"$ref": "#/$defs/dimension"},
+        "ai_texture": {"$ref": "#/$defs/dimension"},
+        "non_replaceability": {"$ref": "#/$defs/dimension"}
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/finding"}
+    },
+    "completed_at": {"type": "string", "format": "date-time"}
+  },
+  "$defs": {
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["result", "findings"],
+      "properties": {
+        "result": {"enum": ["PASS", "WARNING", "BLOCKED"]},
+        "findings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severity", "chapter", "location", "evidence", "reason", "minimal_revision", "preserve"],
+      "properties": {
+        "severity": {"type": "string", "minLength": 1},
+        "chapter": {"type": "string", "minLength": 1},
+        "location": {"type": "string", "minLength": 1},
+        "evidence": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1},
+        "minimal_revision": {"type": "string", "minLength": 1},
+        "preserve": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}
