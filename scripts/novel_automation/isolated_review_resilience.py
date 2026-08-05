@@ -1,0 +1,327 @@
+from __future__ import annotations
+
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from .isolated_review import _combined_batch_sha, _walk_forbidden_output, run_isolated_review
+from .quality_extension_common import (
+    ChapterInput,
+    _atomic_write_json,
+    _canonical_sha256,
+    _chapter_range_name,
+    _load_json,
+    _safe_relative,
+    _sha256_bytes,
+    _sha256_text,
+)
+
+WEB_FALLBACK_REVIEWER_TYPE = "WEB_CHATGPT_APPROVED_FALLBACK"
+WEB_FALLBACK_EXECUTOR = "WEB_CHATGPT"
+DEPENDENCY_FAILURE_PREFIXES = (
+    "ISOLATED_REVIEW_EXECUTOR_EXIT:",
+    "ISOLATED_REVIEW_EXECUTOR_ERROR:",
+)
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _parse_time(value: Any) -> datetime | None:
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return parsed if parsed.tzinfo is not None else None
+
+
+def _metadata(*, chapters: list[ChapterInput], requirements: dict[str, Any], review_reason: str) -> dict[str, Any]:
+    return {
+        "review_reason": review_reason,
+        "range": _chapter_range_name(chapters),
+        "batch_sha256": _combined_batch_sha(chapters),
+        "chapter_sha256": {chapter.chapter: chapter.raw_sha256 for chapter in chapters},
+        "requirements_sha256": requirements.get("requirements_sha256"),
+    }
+
+
+def _breaker_path() -> Path:
+    configured = os.environ.get("NOVEL_ISOLATED_REVIEW_BREAKER_STATE", "").strip()
+    if configured:
+        return Path(configured)
+    return Path.home() / ".local/state/novel-production-dispatcher/isolated-review-breaker.json"
+
+
+def _breaker_key(metadata: dict[str, Any]) -> str:
+    return _canonical_sha256({
+        "metadata": metadata,
+        "reviewer_command_sha256": _sha256_text(os.environ.get("NOVEL_ISOLATED_REVIEW_COMMAND", "").strip()),
+    })
+
+
+def _load_breaker(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        return {"schema_version": "1.0", "entries": {}}
+    try:
+        payload = _load_json(path)
+    except (OSError, ValueError, json.JSONDecodeError):
+        return {"schema_version": "1.0", "entries": {}}
+    entries = payload.get("entries")
+    if payload.get("schema_version") != "1.0" or not isinstance(entries, dict):
+        return {"schema_version": "1.0", "entries": {}}
+    return payload
+
+
+def _clear_breaker(path: Path, key: str) -> None:
+    payload = _load_breaker(path)
+    entries = dict(payload.get("entries") or {})
+    if key not in entries:
+        return
+    entries.pop(key, None)
+    _atomic_write_json(path, {"schema_version": "1.0", "entries": entries})
+
+
+def _open_breaker(path: Path, key: str, reason: str, metadata: dict[str, Any]) -> None:
+    payload = _load_breaker(path)
+    entries = dict(payload.get("entries") or {})
+    entries[key] = {
+        "opened_at": _now().isoformat(),
+        "reason": reason,
+        "review_reason": metadata["review_reason"],
+        "range": metadata["range"],
+        "batch_sha256": metadata["batch_sha256"],
+        "manual_reset_required": True,
+    }
+    _atomic_write_json(path, {"schema_version": "1.0", "entries": entries})
+
+
+def _active_breaker(path: Path, key: str) -> dict[str, Any] | None:
+    payload = _load_breaker(path)
+    row = (payload.get("entries") or {}).get(key)
+    return row if isinstance(row, dict) else None
+
+
+def _validate_dimension_payload(payload: dict[str, Any]) -> list[str]:
+    reasons: list[str] = []
+    required_dimensions = {
+        "promise_delivery",
+        "causality_progression",
+        "character_agency",
+        "subtext_and_reality",
+        "ai_texture",
+        "non_replaceability",
+    }
+    dimensions = payload.get("dimensions")
+    if not isinstance(dimensions, dict) or set(dimensions) != required_dimensions:
+        reasons.append("WEB_ISOLATED_REVIEW_DIMENSIONS_INVALID")
+        dimensions = {}
+    blocked = False
+    for name in required_dimensions:
+        row = dimensions.get(name)
+        if not isinstance(row, dict) or set(row) - {"result", "findings"}:
+            reasons.append(f"WEB_ISOLATED_REVIEW_DIMENSION_SCHEMA_INVALID:{name}")
+            continue
+        if row.get("result") not in {"PASS", "WARNING", "BLOCKED"}:
+            reasons.append(f"WEB_ISOLATED_REVIEW_DIMENSION_RESULT_INVALID:{name}")
+        blocked = blocked or row.get("result") == "BLOCKED"
+        if not isinstance(row.get("findings"), list):
+            reasons.append(f"WEB_ISOLATED_REVIEW_DIMENSION_FINDINGS_INVALID:{name}")
+    findings = payload.get("findings")
+    if not isinstance(findings, list):
+        reasons.append("WEB_ISOLATED_REVIEW_FINDINGS_INVALID")
+    else:
+        required = {"severity", "chapter", "location", "evidence", "reason", "minimal_revision", "preserve"}
+        for index, finding in enumerate(findings):
+            if not isinstance(finding, dict) or not required.issubset(finding):
+                reasons.append(f"WEB_ISOLATED_REVIEW_FINDING_SCHEMA_INVALID:{index}")
+                continue
+            if any(not isinstance(finding.get(key), str) or not finding[key].strip() for key in required):
+                reasons.append(f"WEB_ISOLATED_REVIEW_FINDING_SCHEMA_INVALID:{index}")
+    result = payload.get("result")
+    if result not in {"PASS", "TARGETED_REVISION_REQUIRED", "BLOCKED"}:
+        reasons.append("WEB_ISOLATED_REVIEW_RESULT_INVALID")
+    if result == "PASS" and blocked:
+        reasons.append("WEB_ISOLATED_REVIEW_RESULT_INCONSISTENT")
+    reasons.extend(_walk_forbidden_output(payload))
+    return reasons
+
+
+def _validate_authorization(payload: dict[str, Any], metadata: dict[str, Any]) -> list[str]:
+    reasons: list[str] = []
+    required = {
+        "schema_version",
+        "authorization_type",
+        "approved",
+        "approval_source",
+        "approved_at",
+        "fallback_reason",
+        "dependency_failure_code",
+        "review_reason",
+        "range",
+        "batch_sha256",
+        "chapter_sha256",
+        "requirements_sha256",
+    }
+    if set(payload) != required or payload.get("schema_version") != "1.0":
+        reasons.append("WEB_ISOLATED_REVIEW_AUTHORIZATION_SCHEMA_INVALID")
+    if payload.get("authorization_type") != "OWNER_APPROVED_WEB_REVIEW_FALLBACK" or payload.get("approved") is not True:
+        reasons.append("WEB_ISOLATED_REVIEW_NOT_OWNER_APPROVED")
+    if not isinstance(payload.get("approval_source"), str) or not payload["approval_source"].strip():
+        reasons.append("WEB_ISOLATED_REVIEW_APPROVAL_SOURCE_INVALID")
+    failure_code = payload.get("dependency_failure_code")
+    if not isinstance(failure_code, str) or not failure_code.startswith(DEPENDENCY_FAILURE_PREFIXES):
+        reasons.append("WEB_ISOLATED_REVIEW_DEPENDENCY_FAILURE_NOT_PROVEN")
+    if payload.get("fallback_reason") not in {
+        "CODEX_DEPENDENCY_UNAVAILABLE",
+        "CODEX_QUOTA_EXHAUSTED",
+        "CODEX_AUTHENTICATION_UNAVAILABLE",
+        "CODEX_SERVICE_UNAVAILABLE",
+    }:
+        reasons.append("WEB_ISOLATED_REVIEW_FALLBACK_REASON_INVALID")
+    for key, expected in metadata.items():
+        if payload.get(key) != expected:
+            reasons.append(f"WEB_ISOLATED_REVIEW_AUTHORIZATION_{key.upper()}_MISMATCH")
+    approved_at = _parse_time(payload.get("approved_at"))
+    if approved_at is None or approved_at > _now():
+        reasons.append("WEB_ISOLATED_REVIEW_APPROVED_AT_INVALID")
+    return list(dict.fromkeys(reasons))
+
+
+def _validate_web_receipt(
+    *, payload: dict[str, Any], metadata: dict[str, Any], authorization_ref: str,
+    authorization_sha256: str, fallback_reason: str,
+) -> list[str]:
+    reasons: list[str] = []
+    allowed = {
+        "schema_version",
+        "reviewer_type",
+        "executor",
+        "context_isolation",
+        "repository_access",
+        "review_reason",
+        "range",
+        "batch_sha256",
+        "chapter_sha256",
+        "requirements_sha256",
+        "fallback_reason",
+        "owner_authorization_ref",
+        "owner_authorization_sha256",
+        "limitations",
+        "result",
+        "dimensions",
+        "findings",
+        "completed_at",
+    }
+    if set(payload) != allowed or payload.get("schema_version") != "1.0":
+        reasons.append("WEB_ISOLATED_REVIEW_SCHEMA_INVALID")
+    if payload.get("reviewer_type") != WEB_FALLBACK_REVIEWER_TYPE or payload.get("executor") != WEB_FALLBACK_EXECUTOR:
+        reasons.append("WEB_ISOLATED_REVIEW_REVIEWER_IDENTITY_INVALID")
+    if payload.get("context_isolation") is not False or payload.get("repository_access") is not True:
+        reasons.append("WEB_ISOLATED_REVIEW_LIMITATION_ATTESTATION_INVALID")
+    if payload.get("fallback_reason") != fallback_reason:
+        reasons.append("WEB_ISOLATED_REVIEW_FALLBACK_REASON_MISMATCH")
+    if payload.get("owner_authorization_ref") != authorization_ref:
+        reasons.append("WEB_ISOLATED_REVIEW_AUTHORIZATION_REF_MISMATCH")
+    if payload.get("owner_authorization_sha256") != authorization_sha256:
+        reasons.append("WEB_ISOLATED_REVIEW_AUTHORIZATION_SHA_MISMATCH")
+    limitations = payload.get("limitations")
+    if not isinstance(limitations, list) or "NOT_CONTEXT_ISOLATED" not in limitations:
+        reasons.append("WEB_ISOLATED_REVIEW_LIMITATION_MISSING")
+    for key, expected in metadata.items():
+        if payload.get(key) != expected:
+            reasons.append(f"WEB_ISOLATED_REVIEW_{key.upper()}_MISMATCH")
+    reasons.extend(_validate_dimension_payload(payload))
+    completed_at = _parse_time(payload.get("completed_at"))
+    if completed_at is None or completed_at > _now():
+        reasons.append("WEB_ISOLATED_REVIEW_COMPLETED_AT_INVALID")
+    return list(dict.fromkeys(reasons))
+
+
+def _existing_web_fallback(
+    *, project_root: Path, receipt_directory: str, chapters: list[ChapterInput], requirements: dict[str, Any], review_reason: str,
+) -> tuple[list[str], dict[str, Any] | None]:
+    metadata = _metadata(chapters=chapters, requirements=requirements, review_reason=review_reason)
+    range_name = metadata["range"]
+    root = project_root / receipt_directory
+    auth_path = root / f"WEB_ISOLATED_REVIEW_AUTHORIZATION_{range_name}.json"
+    receipt_path = root / f"ISOLATED_WEB_REVIEW_{range_name}.json"
+    if not auth_path.is_file() and not receipt_path.is_file():
+        return [], None
+    if not auth_path.is_file():
+        return ["WEB_ISOLATED_REVIEW_AUTHORIZATION_MISSING"], None
+    if not receipt_path.is_file():
+        return ["WEB_ISOLATED_REVIEW_RECEIPT_MISSING"], None
+    try:
+        authorization = _load_json(auth_path)
+        receipt = _load_json(receipt_path)
+    except (OSError, ValueError, json.JSONDecodeError):
+        return ["WEB_ISOLATED_REVIEW_ARTIFACT_INVALID_JSON"], None
+    reasons = _validate_authorization(authorization, metadata)
+    authorization_ref = _safe_relative(project_root, auth_path)
+    authorization_sha256 = _sha256_bytes(auth_path.read_bytes())
+    if not reasons:
+        reasons.extend(_validate_web_receipt(
+            payload=receipt,
+            metadata=metadata,
+            authorization_ref=authorization_ref,
+            authorization_sha256=authorization_sha256,
+            fallback_reason=str(authorization.get("fallback_reason")),
+        ))
+    if reasons:
+        return reasons, None
+    evidence = {
+        "ref": _safe_relative(project_root, receipt_path),
+        "sha256": _sha256_bytes(receipt_path.read_bytes()),
+        "result": receipt.get("result"),
+        "review_reason": review_reason,
+        "executor": receipt.get("executor"),
+        "reviewer_type": receipt.get("reviewer_type"),
+        "fallback": True,
+        "owner_authorization_ref": authorization_ref,
+        "owner_authorization_sha256": authorization_sha256,
+    }
+    if receipt.get("result") == "PASS":
+        return [], evidence
+    return [f"ISOLATED_REVIEW_{receipt.get('result')}"] , evidence
+
+
+def run_resilient_isolated_review(
+    *, project_root: Path, chapters: list[ChapterInput], requirements: dict[str, Any], receipt_directory: str, review_reason: str,
+) -> tuple[list[str], dict[str, Any] | None]:
+    fallback_reasons, fallback_evidence = _existing_web_fallback(
+        project_root=project_root,
+        receipt_directory=receipt_directory,
+        chapters=chapters,
+        requirements=requirements,
+        review_reason=review_reason,
+    )
+    if fallback_evidence is not None or fallback_reasons:
+        return fallback_reasons, fallback_evidence
+
+    metadata = _metadata(chapters=chapters, requirements=requirements, review_reason=review_reason)
+    breaker_path = _breaker_path()
+    key = _breaker_key(metadata)
+    if os.environ.get("NOVEL_ISOLATED_REVIEW_BREAKER_RESET", "").strip() == "1":
+        _clear_breaker(breaker_path, key)
+    active = _active_breaker(breaker_path, key)
+    if active is not None:
+        reason = str(active.get("reason") or "UNKNOWN")
+        return [f"ISOLATED_REVIEW_CIRCUIT_OPEN:{reason}", "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"], None
+
+    reasons, evidence = run_isolated_review(
+        project_root=project_root,
+        chapters=chapters,
+        requirements=requirements,
+        receipt_directory=receipt_directory,
+        review_reason=review_reason,
+    )
+    dependency_reason = next((reason for reason in reasons if reason.startswith(DEPENDENCY_FAILURE_PREFIXES)), None)
+    if dependency_reason is not None:
+        _open_breaker(breaker_path, key, dependency_reason, metadata)
+        return [*reasons, "ISOLATED_REVIEW_CIRCUIT_OPENED", "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"], evidence
+    if not reasons:
+        _clear_breaker(breaker_path, key)
+    return reasons, evidence

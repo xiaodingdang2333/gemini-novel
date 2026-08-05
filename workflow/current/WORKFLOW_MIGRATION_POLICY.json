@@ -1,9 +1,9 @@
 {
-  "schema_version": "1.0",
-  "policy_id": "WORKFLOW_MIGRATION_POLICY_CURRENT_20260804",
-  "workflow_version": "3.1.1",
+  "schema_version": "1.1",
+  "policy_id": "WORKFLOW_MIGRATION_POLICY_CURRENT_20260805",
+  "workflow_version": "3.1.2",
   "status": "CANONICAL_ACTIVE",
-  "purpose": "Prevent compatible active projects from failing only because a patch release introduced new runtime or layout requirements.",
+  "purpose": "Prevent compatible active projects from failing only because a patch release introduced new runtime, reliability or layout requirements.",
   "authority": {
     "project_registry": "workflow/PROJECT_REGISTRY.json",
     "dynamic_state": "project_state_ref from PROJECT_REGISTRY",
@@ -29,6 +29,41 @@
       "actions": [
         "refresh_project_layout_standard_id",
         "generate_exact_numeric_and_publication_integrity_if_formal_chapters_exist",
+        "write_workflow_migration_receipt",
+        "rerun_project_layout_validation",
+        "rerun_full_workflow_validation"
+      ],
+      "preserve": [
+        "project_workflow_version",
+        "historical_prose_evidence",
+        "master_plan_lock",
+        "publication_lock"
+      ]
+    },
+    {
+      "from": "3.1.0",
+      "to": "3.1.2",
+      "scope": "ACTIVE_PROJECT_ON_NEXT_TOUCH",
+      "actions": [
+        "verify_current_layout_and_integrity",
+        "write_workflow_migration_receipt",
+        "rerun_project_layout_validation",
+        "rerun_full_workflow_validation"
+      ],
+      "preserve": [
+        "project_workflow_version",
+        "historical_prose_evidence",
+        "existing_3_1_1_migration_receipt",
+        "master_plan_lock",
+        "publication_lock"
+      ]
+    },
+    {
+      "from": "3.1.1",
+      "to": "3.1.2",
+      "scope": "ACTIVE_PROJECT_ON_NEXT_TOUCH",
+      "actions": [
+        "verify_current_layout_and_integrity",
         "write_workflow_migration_receipt",
         "rerun_project_layout_validation",
         "rerun_full_workflow_validation"

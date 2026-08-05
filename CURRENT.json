@@ -2,7 +2,7 @@
   "schema_version": "3.2",
   "repository": "xiaodingdang2333/chatgpt-novel-production-system",
   "system": {
-    "workflow_version": "3.1.1",
+    "workflow_version": "3.1.2",
     "workflow_path": "workflow/current",
     "status": "CANONICAL_ACTIVE",
     "human_entry": "workflow/current/WORKFLOW_CURRENT.md",
@@ -43,33 +43,62 @@
     "mode": "EXECUTE_PROJECT_STATE_NEXT_ACTION_TO_TERMINAL_STATE",
     "status_only_response_forbidden": true,
     "current_required_terminal_state": "PROJECT_STATE_NEXT_ACTION_OR_EXPLICIT_GATE_FAILURE",
-    "stop_only_for": ["LOGIN_REQUIRED", "USER_EXCLUSIVE_AUTHORIZATION_REQUIRED", "PLATFORM_HARD_ERROR", "GIT_CONFLICT_REQUIRING_USER_DECISION", "MAJOR_STORY_CHANGE_REQUIRING_USER_DECISION"]
+    "stop_only_for": [
+      "LOGIN_REQUIRED",
+      "USER_EXCLUSIVE_AUTHORIZATION_REQUIRED",
+      "PLATFORM_HARD_ERROR",
+      "GIT_CONFLICT_REQUIRING_USER_DECISION",
+      "MAJOR_STORY_CHANGE_REQUIRING_USER_DECISION"
+    ]
   },
   "execution_policy": {
     "entrypoint": "VERSION.json",
     "selection_rule": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
     "web_origin_scope": "COMPLETE_NOVEL_PRODUCTION_WORKFLOW",
-    "server_listener_scope": ["market_sample_book_download", "sample_packet_upload", "fanqie_draft_box_upload", "deterministic_ai_texture_scan", "sparse_context_isolated_codex_review", "quality_evidence_promotion_binding"],
+    "server_listener_scope": [
+      "market_sample_book_download",
+      "sample_packet_upload",
+      "fanqie_draft_box_upload",
+      "deterministic_ai_texture_scan",
+      "sparse_context_isolated_codex_review",
+      "quality_evidence_promotion_binding"
+    ],
     "cross_executor_takeover": "SAFE_CHECKPOINT_AND_EXPLICIT_USER_COMMAND_OR_ACCEPTED_HANDOFF_REQUIRED",
     "draft_upload_policy": "READY_VALIDATED_EXACT_RANGE_DRAFT_ONLY_NEVER_AUTO_PUBLISH",
     "fanqie_publish_policy": "DRAFT_UPLOAD_ONLY_NEVER_AUTO_PUBLISH"
   },
   "quality_extension": {
     "deterministic_scan_every_candidate_batch": true,
-    "isolated_review_boundaries": [3, 10, 20, 30],
+    "isolated_review_boundaries": [
+      3,
+      10,
+      20,
+      30
+    ],
     "stable_interval_after_ch030": 20,
     "legacy_opening_retroactive_block": false,
     "calibration_required": true,
     "isolated_reviewer_may_modify_prose": false,
     "probability_score_forbidden": true,
-    "human_reader_claim_forbidden": true
+    "human_reader_claim_forbidden": true,
+    "owner_approved_web_review_fallback": true,
+    "web_fallback_context_isolated": false,
+    "isolated_review_circuit_breaker": "MANUAL_RESET_AFTER_DEPENDENCY_FAILURE"
   },
   "project_requirements": {
     "new_projects_directory": "项目级要求",
     "default_empty": true,
     "legacy_projects_retroactive_requirement": false,
     "project_creative_rules_override_generic_creative_rules": true,
-    "non_degradable_baselines": ["no_plagiarism_or_protected_copying", "no_forged_human_platform_server_or_model_evidence", "exact_current_text_hash_binding", "git_remote_advance_and_atomic_promotion_safety", "no_force_push_or_destructive_overwrite", "explicit_publication_authorization_required", "no_backdated_project_requirements"]
+    "non_degradable_baselines": [
+      "no_plagiarism_or_protected_copying",
+      "no_forged_human_platform_server_or_model_evidence",
+      "exact_current_text_hash_binding",
+      "git_remote_advance_and_atomic_promotion_safety",
+      "no_force_push_or_destructive_overwrite",
+      "explicit_publication_authorization_required",
+      "no_backdated_project_requirements"
+    ]
   },
   "reliability_hardening": {
     "active_dynamic_state_source": "PROJECT_STATE_ONLY",
@@ -78,7 +107,9 @@
     "web_evidence_binding_source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
     "post_incident_process_review": "REQUIRED_AFTER_RESOLUTION",
     "workflow_change_requires_user_approval": true,
-    "policy_ref": "workflow/current/RELIABILITY_HARDENING_POLICY.json"
+    "policy_ref": "workflow/current/RELIABILITY_HARDENING_POLICY.json",
+    "production_maintenance_boundary": "FAIL_CLOSED_TO_MAINTENANCE_REQUIRED_STATUS",
+    "same_candidate_model_retry_after_dependency_failure": "FORBIDDEN_UNTIL_BREAKER_RESET"
   },
   "incident_process_rule": {
     "after_each_resolved_production_problem": "ASSESS_WORKFLOW_CAUSE_AND_RECURRENCE_PREVENTION",
@@ -99,5 +130,5 @@
     "range_review_schema_ref": "workflow/source-contamination/SOURCE_CONTAMINATION_REVIEW_SCHEMA.json",
     "external_collision_discovery_required_before_chapter_1": true
   },
-  "updated_at": "2026-08-04T18:00:00+08:00"
+  "updated_at": "2026-08-05T04:23:25.219021+00:00"
 }

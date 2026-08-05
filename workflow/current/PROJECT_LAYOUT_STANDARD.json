@@ -1,1 +1,134 @@
-{"schema_version":"2.5","standard_id":"NOVEL_PROJECT_LAYOUT_CURRENT_20260804","workflow_version":"3.1.1","chapter_filename_standard":{"directory":"正文","format":"CH{num:03d}_{title}.md","regex":"^CH(?P<num>\\d{3})_(?P<title>.+)\\.md$","number_range":[1,999],"allowed_non_chapter_files":["README.md",".gitkeep"]},"profiles":{"CURRENT":{"selection":"Projects created under the 3.1.x new-project quality family or compatible 3.0.1 current/migrated projects; 3.1.0 and 3.1.1-created projects receive new-project-only artifacts.","required_root_files":["00_PROJECT.json","00_作品总控.md"],"required_root_directories":["L1_卷层","L2_故事阶段","章节合同","章节授权","草稿","正文","章节事实账本","提交事务","evidence","audits","检查点","状态快照","状态卡","工程元数据","发布资料"],"new_project_required_root_directories":["项目级要求"],"new_project_directory_condition":"00_PROJECT.workflow_version is in the 3.1.x new-project quality family; migrated 3.0.1 projects are exempt","required_files":["工程元数据/PROJECT_STATE.json","工程元数据/PROJECT_LAYOUT.json","状态卡/PROJECT_STATUS_CARD.json"],"phase_dependent_files":{"MASTER_PLAN_OR_LATER":["全书总纲.md","工程元数据/MASTER_PLAN_LOCK.json","L1_卷层/CURRENT_VOLUME.json"],"STORY_STAGE_OR_LATER":["L2_故事阶段/*.json"],"PUBLICATION_PACKAGE_OR_LATER":["工程元数据/PUBLICATION_PACKAGE.json","工程元数据/PUBLICATION_PACKAGE_LOCK.json","发布资料/README.md","发布资料/书名与作者.md","发布资料/简介.md","发布资料/标签.json","发布资料/主角展示位.json","发布资料/封面要求.md"],"AFTER_FIRST_FORMAL_CHAPTER":["工程元数据/EVIDENCE_INDEX.json","工程元数据/CONTINUITY_STATE.json","audits/EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY.json"]},"publication_cover_binary_required_before_chapter_production":false,"required_story_stage_when_next_chapter":true,"quality_claim_requires_explicit_project_integrity_receipt":true,"new_project_phase_dependent_files":{"BOOK_DIRECTION_OR_LATER":["工程元数据/CREATIVE_CORE.json"],"AFTER_CH003":["工程元数据/BOOK_VOICE_CARD.json"]}},"LEGACY":{"selection":"Any project not yet migrated to current active authority","required_root_files":["00_PROJECT.json","00_作品总控.md"],"required_root_directories":["正文","工程元数据"],"required_files":["工程元数据/PROJECT_STATE.json","工程元数据/PROJECT_LAYOUT.json"],"next_touch_requires_migration":true,"quality_claim_requires_explicit_project_integrity_scan":true,"project_requirements_retroactive_requirement":false}},"authority":{"static_project":"00_PROJECT.json","human_overview":"00_作品总控.md","whole_book_plan":"全书总纲.md","dynamic_state":"工程元数据/PROJECT_STATE.json","active_registry_dynamic_progress_forbidden":true,"plan_lock":"工程元数据/MASTER_PLAN_LOCK.json","current_volume":"L1_卷层/CURRENT_VOLUME.json","story_stages":"L2_故事阶段","plain_status":"状态卡/PROJECT_STATUS_CARD.json","publication_package":"工程元数据/PUBLICATION_PACKAGE.json","publication_lock":"工程元数据/PUBLICATION_PACKAGE_LOCK.json","human_publication_directory":"发布资料","project_requirements":"项目级要求","project_requirements_effective":"工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json","integrity_receipt":"audits/EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY.json","creative_core":"工程元数据/CREATIVE_CORE.json","book_voice_card":"工程元数据/BOOK_VOICE_CARD.json","web_session_handoff_pattern":"检查点/WEB_SESSION_HANDOFF_CHxxx.json"},"historical_evidence":{"rename_forbidden":true,"delete_forbidden":true,"current_authority":false,"retrospective_files_must_be_marked":true,"retrospective_pass_without_fresh_validation_forbidden":true}}
+{
+  "schema_version": "2.5",
+  "standard_id": "NOVEL_PROJECT_LAYOUT_CURRENT_20260804",
+  "workflow_version": "3.1.2",
+  "chapter_filename_standard": {
+    "directory": "正文",
+    "format": "CH{num:03d}_{title}.md",
+    "regex": "^CH(?P<num>\\d{3})_(?P<title>.+)\\.md$",
+    "number_range": [
+      1,
+      999
+    ],
+    "allowed_non_chapter_files": [
+      "README.md",
+      ".gitkeep"
+    ]
+  },
+  "profiles": {
+    "CURRENT": {
+      "selection": "Projects created under the 3.1.x new-project quality family or compatible 3.0.1 current/migrated projects; 3.1.0, 3.1.1 and 3.1.2-created projects receive new-project-only artifacts.",
+      "required_root_files": [
+        "00_PROJECT.json",
+        "00_作品总控.md"
+      ],
+      "required_root_directories": [
+        "L1_卷层",
+        "L2_故事阶段",
+        "章节合同",
+        "章节授权",
+        "草稿",
+        "正文",
+        "章节事实账本",
+        "提交事务",
+        "evidence",
+        "audits",
+        "检查点",
+        "状态快照",
+        "状态卡",
+        "工程元数据",
+        "发布资料"
+      ],
+      "new_project_required_root_directories": [
+        "项目级要求"
+      ],
+      "new_project_directory_condition": "00_PROJECT.workflow_version is in the 3.1.x new-project quality family; migrated 3.0.1 projects are exempt",
+      "required_files": [
+        "工程元数据/PROJECT_STATE.json",
+        "工程元数据/PROJECT_LAYOUT.json",
+        "状态卡/PROJECT_STATUS_CARD.json"
+      ],
+      "phase_dependent_files": {
+        "MASTER_PLAN_OR_LATER": [
+          "全书总纲.md",
+          "工程元数据/MASTER_PLAN_LOCK.json",
+          "L1_卷层/CURRENT_VOLUME.json"
+        ],
+        "STORY_STAGE_OR_LATER": [
+          "L2_故事阶段/*.json"
+        ],
+        "PUBLICATION_PACKAGE_OR_LATER": [
+          "工程元数据/PUBLICATION_PACKAGE.json",
+          "工程元数据/PUBLICATION_PACKAGE_LOCK.json",
+          "发布资料/README.md",
+          "发布资料/书名与作者.md",
+          "发布资料/简介.md",
+          "发布资料/标签.json",
+          "发布资料/主角展示位.json",
+          "发布资料/封面要求.md"
+        ],
+        "AFTER_FIRST_FORMAL_CHAPTER": [
+          "工程元数据/EVIDENCE_INDEX.json",
+          "工程元数据/CONTINUITY_STATE.json",
+          "audits/EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY.json"
+        ]
+      },
+      "publication_cover_binary_required_before_chapter_production": false,
+      "required_story_stage_when_next_chapter": true,
+      "quality_claim_requires_explicit_project_integrity_receipt": true,
+      "new_project_phase_dependent_files": {
+        "BOOK_DIRECTION_OR_LATER": [
+          "工程元数据/CREATIVE_CORE.json"
+        ],
+        "AFTER_CH003": [
+          "工程元数据/BOOK_VOICE_CARD.json"
+        ]
+      }
+    },
+    "LEGACY": {
+      "selection": "Any project not yet migrated to current active authority",
+      "required_root_files": [
+        "00_PROJECT.json",
+        "00_作品总控.md"
+      ],
+      "required_root_directories": [
+        "正文",
+        "工程元数据"
+      ],
+      "required_files": [
+        "工程元数据/PROJECT_STATE.json",
+        "工程元数据/PROJECT_LAYOUT.json"
+      ],
+      "next_touch_requires_migration": true,
+      "quality_claim_requires_explicit_project_integrity_scan": true,
+      "project_requirements_retroactive_requirement": false
+    }
+  },
+  "authority": {
+    "static_project": "00_PROJECT.json",
+    "human_overview": "00_作品总控.md",
+    "whole_book_plan": "全书总纲.md",
+    "dynamic_state": "工程元数据/PROJECT_STATE.json",
+    "active_registry_dynamic_progress_forbidden": true,
+    "plan_lock": "工程元数据/MASTER_PLAN_LOCK.json",
+    "current_volume": "L1_卷层/CURRENT_VOLUME.json",
+    "story_stages": "L2_故事阶段",
+    "plain_status": "状态卡/PROJECT_STATUS_CARD.json",
+    "publication_package": "工程元数据/PUBLICATION_PACKAGE.json",
+    "publication_lock": "工程元数据/PUBLICATION_PACKAGE_LOCK.json",
+    "human_publication_directory": "发布资料",
+    "project_requirements": "项目级要求",
+    "project_requirements_effective": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+    "integrity_receipt": "audits/EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY.json",
+    "creative_core": "工程元数据/CREATIVE_CORE.json",
+    "book_voice_card": "工程元数据/BOOK_VOICE_CARD.json",
+    "web_session_handoff_pattern": "检查点/WEB_SESSION_HANDOFF_CHxxx.json"
+  },
+  "historical_evidence": {
+    "rename_forbidden": true,
+    "delete_forbidden": true,
+    "current_authority": false,
+    "retrospective_files_must_be_marked": true,
+    "retrospective_pass_without_fresh_validation_forbidden": true
+  }
+}

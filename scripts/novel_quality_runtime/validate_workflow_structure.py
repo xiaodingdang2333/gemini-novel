@@ -20,8 +20,8 @@ def main() -> None:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     version = load_version(root)
     workflow_version = version.get("canonical_workflow_version")
-    if workflow_version != "3.1.1":
-        fail("WORKFLOW_VERSION_MISMATCH", workflow_version)
+    if not isinstance(workflow_version, str) or not re.fullmatch(r"3\.1\.\d+", workflow_version):
+        fail("WORKFLOW_VERSION_FAMILY_MISMATCH", workflow_version)
 
     expected = {
         "workflow_storage_path": "workflow/current",
@@ -92,7 +92,7 @@ def main() -> None:
 
     reliability = machine.get("reliability_hardening")
     if not isinstance(reliability, dict):
-        fail("WORKFLOW_3_1_1_RELIABILITY_POLICY_MISSING")
+        fail("WORKFLOW_3_1_RELIABILITY_POLICY_MISSING")
     reliability_expected = {
         "clean_diverged_dispatcher_worktree": "AUTO_REBUILD",
         "dirty_diverged_dispatcher_worktree": "FAIL_CLOSED_PRESERVE",
@@ -103,7 +103,7 @@ def main() -> None:
     }
     reliability_mismatch = {key: {"expected": value, "actual": reliability.get(key)} for key, value in reliability_expected.items() if reliability.get(key) != value}
     if reliability_mismatch:
-        fail("WORKFLOW_3_1_1_RELIABILITY_POLICY_MISMATCH", reliability_mismatch)
+        fail("WORKFLOW_3_1_RELIABILITY_POLICY_MISMATCH", reliability_mismatch)
 
     manifest_path = root / version["effective_ruleset_manifest"]
     ruleset = read_json(manifest_path)
@@ -158,7 +158,7 @@ def main() -> None:
         "result": "PASS", "workflow_version": workflow_version, "ruleset_id": ruleset.get("ruleset_id"),
         "required_rule_files_checked": len(required), "active_project_id": system.get("active_project_id"),
         "active_project_authorities_scanned": 6, "quality_extension": "BOUND_AND_ACTIVE",
-        "reliability_hardening": "3.1.1_ACTIVE",
+        "reliability_hardening": f"{workflow_version}_ACTIVE",
     }, ensure_ascii=False, indent=2))
 
 

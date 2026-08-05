@@ -1,21 +1,25 @@
 {
   "schema_version": "2.6",
-  "canonical_workflow_version": "3.1.1",
+  "canonical_workflow_version": "3.1.2",
   "release_type": "PATCH",
-  "released_at": "2026-08-04",
+  "released_at": "2026-08-05",
   "version_authority": "VERSION.json",
   "workflow_storage_path": "workflow/current",
   "human_entry": "workflow/current/WORKFLOW_CURRENT.md",
   "machine_entry": "workflow/current/WORKFLOW_CURRENT.json",
   "effective_ruleset_manifest": "workflow/current/EFFECTIVE_RULESET.json",
-  "effective_ruleset_id": "NOVEL_WORKFLOW_3_1_1_EFFECTIVE_RULESET_20260804",
+  "effective_ruleset_id": "NOVEL_WORKFLOW_3_1_2_EFFECTIVE_RULESET_20260805",
   "canonical_runtime_entry": "scripts/novel_quality_runtime/validate_workflow.py",
   "canonical_chapter_runtime": "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
   "canonical_project_state_runtime": "scripts/novel_quality_runtime/validate_project_state.py",
-  "previous_canonical_version": "3.1.0",
+  "previous_canonical_version": "3.1.1",
   "compatibility": "BACKWARD_COMPATIBLE_RELIABILITY_HARDENING",
   "intent_routing": {
-    "long_novel": {"workflow_version": "3.1.1", "pointer": "CURRENT.json", "status": "CANONICAL_ACTIVE"},
+    "long_novel": {
+      "workflow_version": "3.1.2",
+      "pointer": "CURRENT.json",
+      "status": "CANONICAL_ACTIVE"
+    },
     "short_story": {
       "workflow_version": "1.0",
       "pointer": "workflow/short-story/CURRENT.json",
@@ -42,19 +46,32 @@
     "make PROJECT_STATE the sole dynamic progress authority for active projects",
     "run repository-managed dispatcher configuration with explicit runtime preflight and ff-only source refresh",
     "require a post-incident recurrence review after production problems are resolved and require explicit user approval before canonical workflow changes",
-    "preserve 3.1.0 new-project quality gates under the 3.1.1 patch release"
+    "preserve 3.1.0 new-project quality gates under the 3.1.1 patch release",
+    "open a server-local circuit breaker after isolated-review executor dependency failures so the same candidate does not repeatedly consume model quota",
+    "allow an explicitly owner-approved hash-bound Web ChatGPT sparse-review fallback while truthfully recording that it is not context-isolated and is not Codex",
+    "separate chapter production recovery from canonical workflow maintenance so unknown defects fail closed with maintenance-required status instead of expanding into open-ended self-repair"
   ],
   "historical_records_policy": "Existing project receipts, past audit filenames and committed chapter evidence are immutable historical records and are not renamed.",
   "completed_task_workflow_policy": "Completed project-specific, chapter-range, batch, migration, export and hotfix workflows are archived by Git history and do not remain active GitHub Actions.",
   "forbidden_parallel_versioning": true,
-  "workflow_family_rule": "Only one active version is allowed inside each workflow family. Long-novel 3.1.1 and short-story 1.0 are separate intent-routed workflow families.",
-  "compatible_project_workflow_versions": ["3.0.1", "3.1.0", "3.1.1"],
-  "new_project_quality_workflow_versions": ["3.1.0", "3.1.1"],
+  "workflow_family_rule": "Only one active version is allowed inside each workflow family. Long-novel 3.1.2 and short-story 1.0 are separate intent-routed workflow families.",
+  "compatible_project_workflow_versions": [
+    "3.0.1",
+    "3.1.0",
+    "3.1.1",
+    "3.1.2"
+  ],
+  "new_project_quality_workflow_versions": [
+    "3.1.0",
+    "3.1.1",
+    "3.1.2"
+  ],
   "compatible_project_ruleset_ids": [
     "NOVEL_WORKFLOW_3_0_1_EFFECTIVE_RULESET_20260724",
     "NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260731",
     "NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260803",
-    "NOVEL_WORKFLOW_3_1_1_EFFECTIVE_RULESET_20260804"
+    "NOVEL_WORKFLOW_3_1_1_EFFECTIVE_RULESET_20260804",
+    "NOVEL_WORKFLOW_3_1_2_EFFECTIVE_RULESET_20260805"
   ],
-  "project_compatibility_policy": "3.0.1 historical evidence remains valid; projects created under 3.1.0 retain all new-project quality gates under 3.1.1; 3.1.1 changes runtime reliability, evidence-repair ergonomics and state authority without retroactively invalidating valid 3.1.0 prose evidence."
+  "project_compatibility_policy": "3.0.1 historical evidence remains valid; projects created under 3.1.0 or 3.1.1 retain all new-project quality gates under 3.1.2; 3.1.2 changes external-review resilience and production-maintenance isolation without retroactively invalidating valid prose evidence."
 }

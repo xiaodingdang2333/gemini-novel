@@ -1,0 +1,229 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts.novel_automation.isolated_review_resilience import (
+    _metadata,
+    run_resilient_isolated_review,
+)
+from scripts.novel_automation.quality_extension_common import ChapterInput
+from scripts.novel_automation.quality_extensions import validate_quality_extension_evidence
+
+
+def make_chapter(root: Path, number: int, body: str = "测试正文") -> ChapterInput:
+    path = root / f"CH{number:03d}_Test.md"
+    path.write_text(f"# CH{number:03d}\n\n{body}\n", encoding="utf-8")
+    raw = path.read_bytes()
+    return ChapterInput(
+        f"CH{number:03d}",
+        number,
+        path,
+        hashlib.sha256(raw).hexdigest(),
+        raw.decode("utf-8"),
+    )
+
+
+def write_json(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+class CircuitBreakerTests(unittest.TestCase):
+    def test_nonzero_executor_opens_breaker_and_next_run_does_not_call_executor(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            breaker = root / "breaker.json"
+            chapter = make_chapter(root, 10)
+            requirements = {"requirements_sha256": "a" * 64}
+            env = {
+                "NOVEL_ISOLATED_REVIEW_COMMAND": "fake-reviewer",
+                "NOVEL_ISOLATED_REVIEW_BREAKER_STATE": str(breaker),
+            }
+            with patch.dict("os.environ", env, clear=False), patch(
+                "scripts.novel_automation.isolated_review_resilience.run_isolated_review",
+                return_value=(["ISOLATED_REVIEW_EXECUTOR_EXIT:2"], None),
+            ) as reviewer:
+                first_reasons, _ = run_resilient_isolated_review(
+                    project_root=root,
+                    chapters=[chapter],
+                    requirements=requirements,
+                    receipt_directory="audits",
+                    review_reason="BOUNDARY_CH010",
+                )
+                second_reasons, _ = run_resilient_isolated_review(
+                    project_root=root,
+                    chapters=[chapter],
+                    requirements=requirements,
+                    receipt_directory="audits",
+                    review_reason="BOUNDARY_CH010",
+                )
+            self.assertEqual(reviewer.call_count, 1)
+            self.assertIn("ISOLATED_REVIEW_CIRCUIT_OPENED", first_reasons)
+            self.assertTrue(any(reason.startswith("ISOLATED_REVIEW_CIRCUIT_OPEN:") for reason in second_reasons))
+            self.assertIn("ISOLATED_REVIEW_MAINTENANCE_REQUIRED", second_reasons)
+
+
+class WebFallbackTests(unittest.TestCase):
+    def _artifacts(self, root: Path, chapter: ChapterInput) -> tuple[Path, Path]:
+        requirements = {"requirements_sha256": "b" * 64}
+        metadata = _metadata(chapters=[chapter], requirements=requirements, review_reason="BOUNDARY_CH010")
+        auth_path = root / "audits/WEB_ISOLATED_REVIEW_AUTHORIZATION_CH010.json"
+        receipt_path = root / "audits/ISOLATED_WEB_REVIEW_CH010.json"
+        now = datetime.now(timezone.utc).isoformat()
+        authorization = {
+            "schema_version": "1.0",
+            "authorization_type": "OWNER_APPROVED_WEB_REVIEW_FALLBACK",
+            "approved": True,
+            "approval_source": "USER_CHAT_CONFIRMATION",
+            "approved_at": now,
+            "fallback_reason": "CODEX_QUOTA_EXHAUSTED",
+            "dependency_failure_code": "ISOLATED_REVIEW_EXECUTOR_EXIT:2",
+            **metadata,
+        }
+        write_json(auth_path, authorization)
+        dimensions = {
+            name: {"result": "PASS", "findings": [f"{name} checked"]}
+            for name in (
+                "promise_delivery",
+                "causality_progression",
+                "character_agency",
+                "subtext_and_reality",
+                "ai_texture",
+                "non_replaceability",
+            )
+        }
+        receipt = {
+            "schema_version": "1.0",
+            "reviewer_type": "WEB_CHATGPT_APPROVED_FALLBACK",
+            "executor": "WEB_CHATGPT",
+            "context_isolation": False,
+            "repository_access": True,
+            **metadata,
+            "fallback_reason": "CODEX_QUOTA_EXHAUSTED",
+            "owner_authorization_ref": "audits/WEB_ISOLATED_REVIEW_AUTHORIZATION_CH010.json",
+            "owner_authorization_sha256": sha256(auth_path),
+            "limitations": ["NOT_CONTEXT_ISOLATED"],
+            "result": "PASS",
+            "dimensions": dimensions,
+            "findings": [],
+            "completed_at": now,
+        }
+        write_json(receipt_path, receipt)
+        return auth_path, receipt_path
+
+    def test_owner_approved_truthful_web_fallback_passes_without_codex_call(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            chapter = make_chapter(root, 10)
+            requirements = {"requirements_sha256": "b" * 64}
+            self._artifacts(root, chapter)
+            with patch("scripts.novel_automation.isolated_review_resilience.run_isolated_review") as reviewer:
+                reasons, evidence = run_resilient_isolated_review(
+                    project_root=root,
+                    chapters=[chapter],
+                    requirements=requirements,
+                    receipt_directory="audits",
+                    review_reason="BOUNDARY_CH010",
+                )
+            reviewer.assert_not_called()
+            self.assertEqual(reasons, [])
+            self.assertIsNotNone(evidence)
+            self.assertTrue(evidence["fallback"])
+            self.assertEqual(evidence["reviewer_type"], "WEB_CHATGPT_APPROVED_FALLBACK")
+            self.assertEqual(evidence["owner_authorization_sha256"], sha256(root / "audits/WEB_ISOLATED_REVIEW_AUTHORIZATION_CH010.json"))
+
+    def test_web_fallback_cannot_claim_context_isolation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            chapter = make_chapter(root, 10)
+            requirements = {"requirements_sha256": "b" * 64}
+            _, receipt_path = self._artifacts(root, chapter)
+            receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+            receipt["context_isolation"] = True
+            write_json(receipt_path, receipt)
+            reasons, evidence = run_resilient_isolated_review(
+                project_root=root,
+                chapters=[chapter],
+                requirements=requirements,
+                receipt_directory="audits",
+                review_reason="BOUNDARY_CH010",
+            )
+            self.assertIsNone(evidence)
+            self.assertIn("WEB_ISOLATED_REVIEW_LIMITATION_ATTESTATION_INVALID", reasons)
+
+    def test_web_fallback_receipt_blocks_after_authorization_content_changes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            chapter = make_chapter(root, 10)
+            requirements = {"requirements_sha256": "b" * 64}
+            auth_path, _ = self._artifacts(root, chapter)
+            authorization = json.loads(auth_path.read_text(encoding="utf-8"))
+            authorization["approval_source"] = "ALTERED_SOURCE"
+            write_json(auth_path, authorization)
+            reasons, evidence = run_resilient_isolated_review(
+                project_root=root,
+                chapters=[chapter],
+                requirements=requirements,
+                receipt_directory="audits",
+                review_reason="BOUNDARY_CH010",
+            )
+            self.assertIsNone(evidence)
+            self.assertIn("WEB_ISOLATED_REVIEW_AUTHORIZATION_SHA_MISMATCH", reasons)
+
+    def test_generic_evidence_validation_rechecks_fallback_authorization_hash(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            chapter = make_chapter(root, 10)
+            requirements = {"requirements_sha256": "b" * 64}
+            auth_path, _ = self._artifacts(root, chapter)
+            reasons, evidence = run_resilient_isolated_review(
+                project_root=root,
+                chapters=[chapter],
+                requirements=requirements,
+                receipt_directory="audits",
+                review_reason="BOUNDARY_CH010",
+            )
+            self.assertEqual(reasons, [])
+            self.assertIsNotNone(evidence)
+
+            scan_path = root / "audits/AI_TEXTURE_SCAN_CH010.json"
+            write_json(scan_path, {"result": "PASS"})
+            payload = {
+                "status": "PASS",
+                "range": "CH010",
+                "chapter_sha256": {"CH010": chapter.raw_sha256},
+                "ai_texture_scan": {"ref": "audits/AI_TEXTURE_SCAN_CH010.json", "sha256": sha256(scan_path)},
+                "isolated_review": {"required": True, "evidence": evidence},
+                "project_requirements": {"enabled": False},
+            }
+            self.assertEqual(validate_quality_extension_evidence(
+                project_root=root,
+                candidate_paths=[chapter.path],
+                payload=payload,
+            ), [])
+
+            authorization = json.loads(auth_path.read_text(encoding="utf-8"))
+            authorization["approval_source"] = "ALTERED_AFTER_BINDING"
+            write_json(auth_path, authorization)
+            self.assertIn(
+                "WEB_ISOLATED_REVIEW_AUTHORIZATION_SHA_MISMATCH",
+                validate_quality_extension_evidence(
+                    project_root=root,
+                    candidate_paths=[chapter.path],
+                    payload=payload,
+                ),
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

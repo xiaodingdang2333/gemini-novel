@@ -87,6 +87,24 @@ class WorkflowMigrationTests(unittest.TestCase):
             },
         )
 
+    def _assess_312(self, root: Path, record: dict):
+        return assess_record(
+            root,
+            record,
+            current_version="3.1.2",
+            compatible_versions={"3.1.0", "3.1.1", "3.1.2"},
+            policy={
+                "migration_catalog": [
+                    {"from": "3.1.0", "to": "3.1.2"},
+                    {"from": "3.1.1", "to": "3.1.2"},
+                ]
+            },
+            layout_standard={
+                "standard_id": "NOVEL_PROJECT_LAYOUT_CURRENT_20260804",
+                "authority": {"integrity_receipt": "audits/EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY.json"},
+            },
+        )
+
     def test_compatible_old_project_requests_migration(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -155,6 +173,27 @@ class WorkflowMigrationTests(unittest.TestCase):
             result = self._assess(root, record)
             self.assertEqual(result["result"], "MIGRATION_REQUIRED")
             self.assertIn("REBUILD_LEGACY_EVIDENCE_INDEX", result["required_actions"])
+
+    def test_310_project_has_direct_312_patch_path_without_prose_migration(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            record = self._fixture(root, project_version="3.1.0", current_layout=True, integrity=True, receipt=False)
+            result = self._assess_312(root, record)
+            self.assertEqual(result["result"], "MIGRATION_REQUIRED")
+            self.assertEqual(result["from_workflow_version"], "3.1.0")
+            self.assertEqual(result["to_workflow_version"], "3.1.2")
+            self.assertEqual(result["required_actions"], ["WRITE_WORKFLOW_MIGRATION_RECEIPT"])
+            self.assertTrue(result["project_workflow_version_preserved"])
+
+    def test_311_project_has_direct_312_patch_path(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            record = self._fixture(root, project_version="3.1.1", current_layout=True, integrity=True, receipt=False)
+            result = self._assess_312(root, record)
+            self.assertEqual(result["result"], "MIGRATION_REQUIRED")
+            self.assertEqual(result["from_workflow_version"], "3.1.1")
+            self.assertEqual(result["to_workflow_version"], "3.1.2")
+            self.assertEqual(result["required_actions"], ["WRITE_WORKFLOW_MIGRATION_RECEIPT"])
 
 
 if __name__ == "__main__":
