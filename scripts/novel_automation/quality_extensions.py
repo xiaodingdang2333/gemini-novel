@@ -251,6 +251,19 @@ def validate_quality_extension_evidence(*, project_root: Path, candidate_paths: 
                 path = project_root / ref
                 if not path.is_file() or _sha256_bytes(path.read_bytes()) != evidence.get("sha256"):
                     reasons.append("ISOLATED_REVIEW_EVIDENCE_SHA_MISMATCH")
+            if evidence.get("fallback") is True:
+                authorization_ref = evidence.get("owner_authorization_ref")
+                authorization_sha = evidence.get("owner_authorization_sha256")
+                if not isinstance(authorization_ref, str) or authorization_ref.startswith("/") or ".." in Path(authorization_ref).parts:
+                    reasons.append("WEB_ISOLATED_REVIEW_AUTHORIZATION_REF_INVALID")
+                else:
+                    authorization_path = project_root / authorization_ref
+                    if (
+                        not authorization_path.is_file()
+                        or not isinstance(authorization_sha, str)
+                        or _sha256_bytes(authorization_path.read_bytes()) != authorization_sha
+                    ):
+                        reasons.append("WEB_ISOLATED_REVIEW_AUTHORIZATION_SHA_MISMATCH")
     compliance = payload.get("project_requirements_compliance")
     requirements = payload.get("project_requirements") or {}
     if requirements.get("enabled") and not requirements.get("is_empty"):
