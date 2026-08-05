@@ -17,6 +17,7 @@ class SemanticReviewResult:
     review_mode: str
     executor: str | None
     dimensions: dict[str, dict[str, Any]]
+    fact_delta: dict[str, list[str]] | None = None
     required_revisions: tuple[str, ...] = ()
     limitation: str | None = None
     receipt_path: str | None = None
@@ -99,11 +100,13 @@ class CommandSemanticReviewer:
             payload = json.loads(completed.stdout)
             if not isinstance(payload, dict):
                 raise ValueError("object required")
+            fact_delta = payload.get("fact_delta")
             result = SemanticReviewResult(
                 status=str(payload.get("status", "BLOCKED")),
                 review_mode=str(payload.get("review_mode", "EXTERNAL_COMMAND")),
                 executor=str(payload.get("executor") or " ".join(self.argv)),
                 dimensions=dict(payload.get("dimensions") or {}),
+                fact_delta=dict(fact_delta) if isinstance(fact_delta, dict) else None,
                 required_revisions=tuple(str(x) for x in payload.get("required_revisions", [])),
                 limitation=str(payload["limitation"]) if payload.get("limitation") is not None else None,
             )
@@ -123,6 +126,7 @@ class CommandSemanticReviewer:
                 review_mode=result.review_mode,
                 executor=result.executor,
                 dimensions=result.dimensions,
+                fact_delta=result.fact_delta,
                 required_revisions=tuple(dict.fromkeys((*result.required_revisions, *validation_errors))),
                 limitation=result.limitation,
             )
