@@ -41,6 +41,34 @@ def append_unique(values: list, item: str) -> list:
     return values if item in values else [*values, item]
 
 
+def update_human_entry() -> bool:
+    path = ROOT / "workflow/current/WORKFLOW_CURRENT.md"
+    text = path.read_text(encoding="utf-8")
+    original = text
+    text = text.replace(
+        "# 小说生产流程 3.1.1（当前唯一人类入口）",
+        "# 小说生产流程 3.1.2（当前唯一人类入口）",
+        1,
+    )
+    text = text.replace(
+        "历史流程、旧脚本和历史回执只用于核对，不得覆盖当前权威。3.1.1 是 3.1.0 的兼容可靠性补丁；3.1.0 新建项目继续保留全部新项目质量门禁，不因补丁升级降级为旧项目。",
+        "历史流程、旧脚本和历史回执只用于核对，不得覆盖当前权威。3.1.2 是兼容可靠性补丁；3.1.0、3.1.1 新建项目继续保留全部新项目质量门禁，不因补丁升级降级为旧项目。",
+        1,
+    )
+    marker = "## 3.1.2 外部审稿依赖与维护边界"
+    if marker not in text:
+        text = text.rstrip() + "\n\n" + marker + "\n\n" + (
+            "- 稀疏隔离审稿仍优先使用经过校准的服务器 Codex。若同一候选正文和审稿命令出现执行器依赖失败，服务器本地熔断器立即打开；在人工重置前，同一指纹不得再次调用模型。\n"
+            "- 只有存在真实 Codex 依赖失败码、用户对精确候选范围与哈希作出明确授权时，才允许 Web ChatGPT 完成同六维度降级审稿。该回执必须标明 `WEB_CHATGPT_APPROVED_FALLBACK`、`context_isolation=false`、`repository_access=true`，不得冒充 Codex 或声称上下文隔离。\n"
+            "- Web fallback 授权和审稿回执都绑定 review reason、章节 SHA256、批次 SHA256、项目要求 SHA256；审稿回执还必须绑定授权文件 SHA256。正文或授权发生变化后旧证据失效。\n"
+            "- 正常章节生产不得自行修改 canonical workflow、运行时或测试来修复未知故障。已知基础设施问题只走既定确定性恢复路径；未知流程或基础设施缺陷返回 `MAINTENANCE_REQUIRED` 并停止生产，维护工作必须在独立分支或明确维护会话中完成和验证后再恢复。\n"
+        )
+    if text != original:
+        path.write_text(text.rstrip() + "\n", encoding="utf-8")
+        return True
+    return False
+
+
 def main() -> int:
     updated: list[str] = []
 
@@ -60,7 +88,7 @@ def main() -> int:
     for feature in [
         "open a server-local circuit breaker after isolated-review executor dependency failures so the same candidate does not repeatedly consume model quota",
         "allow an explicitly owner-approved hash-bound Web ChatGPT sparse-review fallback while truthfully recording that it is not context-isolated and is not Codex",
-        "separate chapter production recovery from canonical workflow maintenance so production fails closed into a maintenance handoff instead of expanding into open-ended self-repair",
+        "separate chapter production recovery from canonical workflow maintenance so unknown defects fail closed with maintenance-required status instead of expanding into open-ended self-repair",
     ]:
         patch_features = append_unique(patch_features, feature)
     version["patch_features"] = patch_features
@@ -73,7 +101,7 @@ def main() -> int:
     current.setdefault("quality_extension", {})["owner_approved_web_review_fallback"] = True
     current["quality_extension"]["web_fallback_context_isolated"] = False
     current["quality_extension"]["isolated_review_circuit_breaker"] = "MANUAL_RESET_AFTER_DEPENDENCY_FAILURE"
-    current.setdefault("reliability_hardening", {})["production_maintenance_boundary"] = "FAIL_CLOSED_TO_SEPARATE_MAINTENANCE_HANDOFF"
+    current.setdefault("reliability_hardening", {})["production_maintenance_boundary"] = "FAIL_CLOSED_TO_MAINTENANCE_REQUIRED_STATUS"
     current["reliability_hardening"]["same_candidate_model_retry_after_dependency_failure"] = "FORBIDDEN_UNTIL_BREAKER_RESET"
     current["updated_at"] = "2026-08-05T12:00:00+08:00"
     write(current_path, current); updated.append("CURRENT.json")
@@ -89,7 +117,7 @@ def main() -> int:
     isolated["external_dependency_circuit_breaker"] = "MANUAL_RESET_REQUIRED"
     reliability = machine.setdefault("reliability_hardening", {})
     reliability["isolated_review_circuit_breaker"] = True
-    reliability["production_maintenance_boundary"] = "SEPARATE_MAINTENANCE_HANDOFF"
+    reliability["production_maintenance_boundary"] = "MAINTENANCE_REQUIRED_STATUS"
     write(machine_path, machine); updated.append("workflow/current/WORKFLOW_CURRENT.json")
 
     registry_path = ROOT / "workflow/PROJECT_REGISTRY.json"
@@ -107,6 +135,9 @@ def main() -> int:
             "3.1.0, 3.1.1 and 3.1.2-created projects",
         )
     write(layout_path, layout)
+
+    if update_human_entry():
+        updated.append("workflow/current/WORKFLOW_CURRENT.md")
 
     for ref in CURRENT_POLICY_FILES:
         path = ROOT / ref
