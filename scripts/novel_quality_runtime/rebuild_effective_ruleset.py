@@ -13,6 +13,8 @@ ADDITIONS = {
     "workflow/current/AI_TEXTURE_SCAN_POLICY.json": "policy",
     "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json": "policy",
     "workflow/current/ISOLATED_CODEX_REVIEW_RECEIPT.schema.json": "schema",
+    "workflow/current/WEB_ISOLATED_REVIEW_AUTHORIZATION.schema.json": "schema",
+    "workflow/current/ISOLATED_WEB_REVIEW_RECEIPT.schema.json": "schema",
     "workflow/current/PROJECT_REQUIREMENTS_POLICY.md": "policy",
     "workflow/current/PROJECT_REQUIREMENTS.schema.json": "schema",
     "workflow/current/PROJECT_REQUIREMENTS_COMPLIANCE.schema.json": "schema",
