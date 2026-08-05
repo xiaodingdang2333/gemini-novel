@@ -1,7 +1,7 @@
 {
   "schema_version": "2.2",
   "policy_id": "LONG_BATCH_EXECUTION_CURRENT_20260804",
-  "workflow_version": "3.1.1",
+  "workflow_version": "3.1.2",
   "status": "CANONICAL_EXECUTION_POLICY",
   "applies_to": "ALL_CURRENT_AND_MIGRATED_NOVEL_PROJECTS",
   "quality_ruleset_relationship": "EXECUTION_TRANSPORT_ONLY_DOES_NOT_WEAKEN_CURRENT_QUALITY_GATES",
@@ -19,7 +19,12 @@
   },
   "git_transport": {
     "mode": "GITHUB_GIT_DATA_API",
-    "per_batch_sequence": ["CREATE_BLOBS","CREATE_TREE_FROM_CURRENT_TASK_TREE","CREATE_ONE_COMMIT_FOR_BATCH","MOVE_TASK_BRANCH_REF"],
+    "per_batch_sequence": [
+      "CREATE_BLOBS",
+      "CREATE_TREE_FROM_CURRENT_TASK_TREE",
+      "CREATE_ONE_COMMIT_FOR_BATCH",
+      "MOVE_TASK_BRANCH_REF"
+    ],
     "forbid_per_file_commits_for_long_tasks": true,
     "forbid_unrelated_third_party_file_transfer": true,
     "batch_commit_message_pattern": "<project-id>: CHxxx-CHyyy batch"
@@ -32,7 +37,21 @@
     "volume_deep_review_at_volume_end": true,
     "full_book_review_every_chapters": 100,
     "reload_all_historical_prose_for_normal_continuation": false,
-    "required_current_context": ["VERSION_AND_CURRENT_RULESET","PROJECT_STATE","LOCKED_MASTER_PLAN","CURRENT_VOLUME_PLAN","CURRENT_STORY_STAGE","PROJECT_REQUIREMENTS_WHEN_ENABLED","BOOK_VOICE_CARD_WHEN_AVAILABLE","HOT_STATE","PREVIOUS_FORMAL_CHAPTER","FACT_LEDGER","OPEN_DEBTS","CHARACTER_KNOWLEDGE_BOUNDARIES","FORESHADOWING_REGISTRY"]
+    "required_current_context": [
+      "VERSION_AND_CURRENT_RULESET",
+      "PROJECT_STATE",
+      "LOCKED_MASTER_PLAN",
+      "CURRENT_VOLUME_PLAN",
+      "CURRENT_STORY_STAGE",
+      "PROJECT_REQUIREMENTS_WHEN_ENABLED",
+      "BOOK_VOICE_CARD_WHEN_AVAILABLE",
+      "HOT_STATE",
+      "PREVIOUS_FORMAL_CHAPTER",
+      "FACT_LEDGER",
+      "OPEN_DEBTS",
+      "CHARACTER_KNOWLEDGE_BOUNDARIES",
+      "FORESHADOWING_REGISTRY"
+    ]
   },
   "branch_lifecycle": {
     "default_branch": "main",
@@ -59,5 +78,8 @@
     "isolated_quality_review_requires_calibration": true,
     "isolated_quality_review_uses_whitelist_packet_only": true
   },
-  "fallback": {"small_task_max_chapters": 5,"small_task_may_use_contents_api": true}
+  "fallback": {
+    "small_task_max_chapters": 5,
+    "small_task_may_use_contents_api": true
+  }
 }
