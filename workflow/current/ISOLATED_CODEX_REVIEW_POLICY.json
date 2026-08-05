@@ -1,8 +1,9 @@
 {
-  "schema_version": "1.1",
-  "workflow_version": "3.1.1",
+  "schema_version": "1.2",
+  "workflow_version": "3.1.2",
   "policy_id": "ISOLATED_CODEX_REVIEW",
-  "purpose": "Run sparse evidence-bound review in a fresh whitelist-only context, never as six fictional human reviewers.",
+  "purpose": "Run sparse evidence-bound commercial-fiction review at fixed boundaries, preferring calibrated context-isolated server Codex and allowing an explicitly owner-approved Web ChatGPT fallback only when the Codex dependency is unavailable.",
+  "preferred_reviewer": "SERVER_CODEX_CONTEXT_ISOLATED",
   "isolation_boundary": {
     "type": "WRAPPER_CONTROLLED_INPUT_CONTEXT",
     "guarantees": [
@@ -15,7 +16,7 @@
       "operating-system filesystem read confinement",
       "that Codex read-only mode makes every readable path outside the packet inaccessible"
     ],
-    "verified_limitation": "A 2026-08-02 server canary test with codex-cli 0.146.0 showed that read-only mode could read a known /tmp file outside the working directory. Therefore receipts attest input-context isolation only and must not be interpreted as OS-level read isolation."
+    "verified_limitation": "A 2026-08-02 server canary test with codex-cli 0.146.0 showed that read-only mode could read a known /tmp file outside the working directory. Therefore Codex receipts attest input-context isolation only and must not be interpreted as OS-level read isolation."
   },
   "review_dimensions": [
     "promise_delivery",
@@ -27,11 +28,7 @@
   ],
   "schedule": {
     "new_project_opening_exact_range": "CH001_CH003",
-    "initial_boundaries": [
-      10,
-      20,
-      30
-    ],
+    "initial_boundaries": [10, 20, 30],
     "stable_interval_after": 20,
     "story_stage_end": true,
     "major_rewrite": true,
@@ -55,17 +52,50 @@
     "other_books",
     "author_explanations"
   ],
+  "web_chatgpt_fallback": {
+    "enabled": true,
+    "reviewer_type": "WEB_CHATGPT_APPROVED_FALLBACK",
+    "executor": "WEB_CHATGPT",
+    "allowed_only_when": [
+      "Codex external dependency has produced a concrete executor failure code",
+      "the owner explicitly approves the fallback for the exact candidate range and hashes",
+      "the fallback receipt is bound to the same review reason, chapter SHA256 map, batch SHA256 and requirements SHA256"
+    ],
+    "required_authorization_receipt": "audits/WEB_ISOLATED_REVIEW_AUTHORIZATION_<RANGE>.json",
+    "required_review_receipt": "audits/ISOLATED_WEB_REVIEW_<RANGE>.json",
+    "must_attest_context_isolation": false,
+    "must_attest_repository_access": true,
+    "required_limitation": "NOT_CONTEXT_ISOLATED",
+    "may_impersonate_codex": false,
+    "may_claim_context_isolation": false,
+    "review_dimensions_identical_to_preferred_reviewer": true,
+    "exact_hash_binding_required": true
+  },
+  "external_dependency_circuit_breaker": {
+    "enabled": true,
+    "opens_on": [
+      "ISOLATED_REVIEW_EXECUTOR_EXIT:*",
+      "ISOLATED_REVIEW_EXECUTOR_ERROR:*"
+    ],
+    "scope": "EXACT_CANDIDATE_AND_REVIEWER_COMMAND_FINGERPRINT",
+    "state_location": "SERVER_LOCAL_NON_REPOSITORY_STATE",
+    "default_retry_policy": "MANUAL_RESET_REQUIRED",
+    "same_fingerprint_must_not_reinvoke_model_while_open": true,
+    "production_may_continue_only_with_valid_preexisting_review_evidence_or_owner_approved_fallback": true
+  },
   "allowed_results": [
     "PASS",
     "TARGETED_REVISION_REQUIRED",
     "BLOCKED"
   ],
   "review_may_edit_prose": false,
-  "calibration_required": true,
+  "calibration_required_for_codex": true,
   "claims_forbidden": [
     "six human reviewers approved",
     "review predicts hit probability",
     "review guarantees AI assistance is undetectable",
-    "reviewer was OS-sandboxed from all repository-readable files"
+    "reviewer was OS-sandboxed from all repository-readable files",
+    "Web ChatGPT fallback was context-isolated",
+    "Web ChatGPT fallback was executed by Codex"
   ]
 }
