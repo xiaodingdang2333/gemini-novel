@@ -11,7 +11,8 @@ from .quality_extension_common import (
 )
 from .ai_texture import scan_ai_texture
 from .project_requirements import collect_project_requirements, _validate_requirements_compliance
-from .isolated_review import _combined_batch_sha, _review_trigger, isolated_review_due, run_isolated_review
+from .isolated_review import _combined_batch_sha, _review_trigger, isolated_review_due
+from .isolated_review_resilience import run_resilient_isolated_review
 
 
 def _quality_config(manifest: dict[str, Any], project_state: dict[str, Any]) -> dict[str, Any]:
@@ -181,7 +182,7 @@ def run_quality_extensions(
     isolated_deferred = False
     if due and not blockers:
         if execute_isolated_review:
-            isolated_reasons, isolated_evidence = run_isolated_review(
+            isolated_reasons, isolated_evidence = run_resilient_isolated_review(
                 project_root=project_root, chapters=chapters, requirements=requirements,
                 receipt_directory=str(manifest["receipt_directory"]), review_reason=str(review_reason),
             )
