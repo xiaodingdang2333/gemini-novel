@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -103,7 +104,7 @@ def main() -> int:
     current["quality_extension"]["isolated_review_circuit_breaker"] = "MANUAL_RESET_AFTER_DEPENDENCY_FAILURE"
     current.setdefault("reliability_hardening", {})["production_maintenance_boundary"] = "FAIL_CLOSED_TO_MAINTENANCE_REQUIRED_STATUS"
     current["reliability_hardening"]["same_candidate_model_retry_after_dependency_failure"] = "FORBIDDEN_UNTIL_BREAKER_RESET"
-    current["updated_at"] = "2026-08-05T12:00:00+08:00"
+    current["updated_at"] = datetime.now(timezone.utc).isoformat()
     write(current_path, current); updated.append("CURRENT.json")
 
     machine_path = ROOT / "workflow/current/WORKFLOW_CURRENT.json"
