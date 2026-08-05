@@ -80,7 +80,7 @@ def main() -> None:
         "entry_model":"VERSION_TO_WORKFLOW_CURRENT","active_project_id":(current.get("system") or {}).get("active_project_id"),
         "project_phase":phase,"project_workflow_version":project_version,"new_project_quality_family":new_project_quality_family,
         "validated_components":validated,"compatibility_skips":compatibility_skips,
-        "compatibility_note":"3.0.1 historical evidence remains immutable. 3.1.0 and 3.1.1 new projects keep the same new-project quality gates; 3.1.1 adds reliability hardening and explicit patch migration without retroactively invalidating valid 3.1.0 prose evidence."
+        "compatibility_note":"3.0.1 historical evidence remains immutable. Projects created under 3.1.0, 3.1.1 or 3.1.2 keep the same new-project quality gates; 3.1.2 adds isolated-review dependency resilience and production-maintenance isolation without retroactively invalidating valid prose evidence."
     },ensure_ascii=False,indent=2))
 
 if __name__=="__main__": main()
