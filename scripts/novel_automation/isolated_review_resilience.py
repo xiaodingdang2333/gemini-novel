@@ -191,7 +191,8 @@ def _validate_authorization(payload: dict[str, Any], metadata: dict[str, Any]) -
 
 
 def _validate_web_receipt(
-    *, payload: dict[str, Any], metadata: dict[str, Any], authorization_ref: str, fallback_reason: str,
+    *, payload: dict[str, Any], metadata: dict[str, Any], authorization_ref: str,
+    authorization_sha256: str, fallback_reason: str,
 ) -> list[str]:
     reasons: list[str] = []
     allowed = {
@@ -207,6 +208,7 @@ def _validate_web_receipt(
         "requirements_sha256",
         "fallback_reason",
         "owner_authorization_ref",
+        "owner_authorization_sha256",
         "limitations",
         "result",
         "dimensions",
@@ -223,6 +225,8 @@ def _validate_web_receipt(
         reasons.append("WEB_ISOLATED_REVIEW_FALLBACK_REASON_MISMATCH")
     if payload.get("owner_authorization_ref") != authorization_ref:
         reasons.append("WEB_ISOLATED_REVIEW_AUTHORIZATION_REF_MISMATCH")
+    if payload.get("owner_authorization_sha256") != authorization_sha256:
+        reasons.append("WEB_ISOLATED_REVIEW_AUTHORIZATION_SHA_MISMATCH")
     limitations = payload.get("limitations")
     if not isinstance(limitations, list) or "NOT_CONTEXT_ISOLATED" not in limitations:
         reasons.append("WEB_ISOLATED_REVIEW_LIMITATION_MISSING")
@@ -257,11 +261,13 @@ def _existing_web_fallback(
         return ["WEB_ISOLATED_REVIEW_ARTIFACT_INVALID_JSON"], None
     reasons = _validate_authorization(authorization, metadata)
     authorization_ref = _safe_relative(project_root, auth_path)
+    authorization_sha256 = _sha256_bytes(auth_path.read_bytes())
     if not reasons:
         reasons.extend(_validate_web_receipt(
             payload=receipt,
             metadata=metadata,
             authorization_ref=authorization_ref,
+            authorization_sha256=authorization_sha256,
             fallback_reason=str(authorization.get("fallback_reason")),
         ))
     if reasons:
@@ -275,6 +281,7 @@ def _existing_web_fallback(
         "reviewer_type": receipt.get("reviewer_type"),
         "fallback": True,
         "owner_authorization_ref": authorization_ref,
+        "owner_authorization_sha256": authorization_sha256,
     }
     if receipt.get("result") == "PASS":
         return [], evidence
