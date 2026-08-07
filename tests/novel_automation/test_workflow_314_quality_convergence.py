@@ -128,3 +128,8 @@ class Workflow314QualityConvergenceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# ROUND 2.3 regression intent:
+# - patch version difference alone must never manufacture migration work;
+# - a real project-local obligation must not be bypassed by no-op compatibility;
+# - receipt is evidence for an obligation, not the trigger that creates one.

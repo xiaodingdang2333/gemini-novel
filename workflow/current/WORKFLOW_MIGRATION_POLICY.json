@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "policy_id": "WORKFLOW_MIGRATION_POLICY_CURRENT_20260805_313",
-  "workflow_version": "3.1.3",
+  "policy_id": "WORKFLOW_MIGRATION_POLICY_CURRENT_20260806_314",
+  "workflow_version": "3.1.4",
   "status": "CANONICAL_ACTIVE",
   "purpose": "Prevent compatible active projects from failing only because a patch release introduced new runtime, reliability or layout requirements.",
   "authority": {
@@ -18,8 +18,15 @@
     "migration_must_not_modify_prose": true,
     "migration_must_not_rewrite_historical_chapter_evidence": true,
     "project_workflow_version_may_remain_historical_when_patch_is_backward_compatible": true,
-    "migration_requires_receipt": true,
-    "migration_requires_post_validation": true
+    "migration_requires_post_validation": true,
+    "migration_obligation_model": {
+      "NO_MIGRATION_OBLIGATION": "Compatible patch requires no project-local mutation, new attestation, evidence rebuild or remediation; PASS without receipt.",
+      "MIGRATION_OBLIGATION_PENDING": "Current project is missing a required project-local mutation, attestation, evidence repair or remediation; migration receipt required.",
+      "MIGRATION_OBLIGATION_SATISFIED": "A real historical migration obligation existed and an exact valid PASS receipt proves completion."
+    },
+    "receipt_is_evidence_not_trigger": true,
+    "failed_receipt_blocks_only_when_corresponding_obligation_still_exists": true,
+    "patch_version_difference_alone_never_creates_migration_obligation": true
   },
   "migration_catalog": [
     {
@@ -29,7 +36,6 @@
       "actions": [
         "refresh_project_layout_standard_id",
         "generate_exact_numeric_and_publication_integrity_if_formal_chapters_exist",
-        "write_workflow_migration_receipt",
         "rerun_project_layout_validation",
         "rerun_full_workflow_validation"
       ],
@@ -38,7 +44,8 @@
         "historical_prose_evidence",
         "master_plan_lock",
         "publication_lock"
-      ]
+      ],
+      "receipt_policy": "WRITE_ONLY_WHEN_NON_RECEIPT_ACTION_OR_NEW_ATTESTATION_IS_REQUIRED"
     },
     {
       "from": "3.1.0",
@@ -46,7 +53,6 @@
       "scope": "ACTIVE_PROJECT_ON_NEXT_TOUCH",
       "actions": [
         "verify_current_layout_and_integrity",
-        "write_workflow_migration_receipt",
         "rerun_project_layout_validation",
         "rerun_full_workflow_validation"
       ],
@@ -56,7 +62,8 @@
         "existing_3_1_1_migration_receipt",
         "master_plan_lock",
         "publication_lock"
-      ]
+      ],
+      "receipt_policy": "WRITE_ONLY_WHEN_NON_RECEIPT_ACTION_OR_NEW_ATTESTATION_IS_REQUIRED"
     },
     {
       "from": "3.1.1",
@@ -64,7 +71,6 @@
       "scope": "ACTIVE_PROJECT_ON_NEXT_TOUCH",
       "actions": [
         "verify_current_layout_and_integrity",
-        "write_workflow_migration_receipt",
         "rerun_project_layout_validation",
         "rerun_full_workflow_validation"
       ],
@@ -73,7 +79,8 @@
         "historical_prose_evidence",
         "master_plan_lock",
         "publication_lock"
-      ]
+      ],
+      "receipt_policy": "WRITE_ONLY_WHEN_NON_RECEIPT_ACTION_OR_NEW_ATTESTATION_IS_REQUIRED"
     },
     {
       "from": "3.0.1",
@@ -82,7 +89,6 @@
       "actions": [
         "verify_current_layout_and_integrity",
         "verify_promotion_derived_evidence_consistency",
-        "write_workflow_migration_receipt",
         "rerun_project_layout_validation",
         "rerun_full_workflow_validation"
       ],
@@ -92,7 +98,8 @@
         "historical_prose_evidence",
         "master_plan_lock",
         "publication_lock"
-      ]
+      ],
+      "receipt_policy": "WRITE_ONLY_WHEN_NON_RECEIPT_ACTION_OR_NEW_ATTESTATION_IS_REQUIRED"
     },
     {
       "from": "3.1.0",
@@ -101,7 +108,6 @@
       "actions": [
         "verify_current_layout_and_integrity",
         "verify_promotion_derived_evidence_consistency",
-        "write_workflow_migration_receipt",
         "rerun_project_layout_validation",
         "rerun_full_workflow_validation"
       ],
@@ -111,7 +117,8 @@
         "historical_prose_evidence",
         "master_plan_lock",
         "publication_lock"
-      ]
+      ],
+      "receipt_policy": "WRITE_ONLY_WHEN_NON_RECEIPT_ACTION_OR_NEW_ATTESTATION_IS_REQUIRED"
     },
     {
       "from": "3.1.1",
@@ -120,7 +127,6 @@
       "actions": [
         "verify_current_layout_and_integrity",
         "verify_promotion_derived_evidence_consistency",
-        "write_workflow_migration_receipt",
         "rerun_project_layout_validation",
         "rerun_full_workflow_validation"
       ],
@@ -130,7 +136,8 @@
         "historical_prose_evidence",
         "master_plan_lock",
         "publication_lock"
-      ]
+      ],
+      "receipt_policy": "WRITE_ONLY_WHEN_NON_RECEIPT_ACTION_OR_NEW_ATTESTATION_IS_REQUIRED"
     },
     {
       "from": "3.1.2",
@@ -139,7 +146,6 @@
       "actions": [
         "verify_current_layout_and_integrity",
         "verify_promotion_derived_evidence_consistency",
-        "write_workflow_migration_receipt",
         "rerun_project_layout_validation",
         "rerun_full_workflow_validation"
       ],
@@ -149,7 +155,8 @@
         "historical_prose_evidence",
         "master_plan_lock",
         "publication_lock"
-      ]
+      ],
+      "receipt_policy": "WRITE_ONLY_WHEN_NON_RECEIPT_ACTION_OR_NEW_ATTESTATION_IS_REQUIRED"
     }
   ]
 }

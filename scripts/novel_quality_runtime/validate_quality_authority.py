@@ -24,6 +24,8 @@ def main() -> int:
     numeric = load(root / "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json")
     machine = load(root / "workflow/current/MACHINE_GATES.json")
     workflow = load(root / "workflow/current/WORKFLOW_CURRENT.json")
+    migration = load(root / "workflow/current/WORKFLOW_MIGRATION_POLICY.json")
+    reliability = load(root / "workflow/current/RELIABILITY_HARDENING_POLICY.json")
     server_schema = load(root / "server-integration/schemas/server-write-request.schema.json")
     state_schema = load(root / "workflow/current/PROJECT_STATE.schema.json")
     ruleset = load(root / version["effective_ruleset_manifest"])
@@ -34,6 +36,8 @@ def main() -> int:
         ("NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY", numeric),
         ("MACHINE_GATES", machine),
         ("WORKFLOW_CURRENT", workflow),
+        ("WORKFLOW_MIGRATION_POLICY", migration),
+        ("RELIABILITY_HARDENING_POLICY", reliability),
     ):
         if payload.get("workflow_version") != current:
             errors.append(f"AUTHORITY_VERSION_MISMATCH:{name}:{payload.get('workflow_version')}:{current}")
@@ -45,6 +49,40 @@ def main() -> int:
     for forbidden in ("chapter_numeric_integrity", "quality_cycles"):
         if forbidden in workflow:
             errors.append(f"WORKFLOW_CURRENT_DUPLICATES_POLICY_AUTHORITY:{forbidden}")
+
+    # Migration obligation semantics have exactly one canonical authority:
+    # WORKFLOW_MIGRATION_POLICY. Reliability policy may reference it, but must
+    # never redefine receipt/no-op/obligation gates.
+    migration_upgrade = reliability.get("workflow_upgrade_migration") or {}
+    if migration_upgrade.get("policy_ref") != "workflow/current/WORKFLOW_MIGRATION_POLICY.json":
+        errors.append("MIGRATION_AUTHORITY_REFERENCE_INVALID")
+
+    forbidden_migration_authority = (
+        "migration_receipt_required",
+        "compatible_patch_without_project_mutation",
+        "migration_requires_receipt",
+        "patch_version_difference_alone_never_creates_migration_obligation",
+        "failed_receipt_blocks_only_when_corresponding_obligation_still_exists",
+        "receipt_is_evidence_not_trigger",
+        "migration_obligation_model",
+    )
+    duplicated_migration_authority = sorted(
+        key for key in forbidden_migration_authority
+        if key in migration_upgrade
+    )
+    if duplicated_migration_authority:
+        errors.append(
+            "RELIABILITY_DUPLICATES_MIGRATION_AUTHORITY:"
+            + ",".join(duplicated_migration_authority)
+        )
+
+    migration_rules = migration.get("rules") or {}
+    if migration_rules.get("receipt_is_evidence_not_trigger") is not True:
+        errors.append("MIGRATION_POLICY_RECEIPT_SEMANTICS_INVALID")
+    if migration_rules.get(
+        "patch_version_difference_alone_never_creates_migration_obligation"
+    ) is not True:
+        errors.append("MIGRATION_POLICY_PATCH_OBLIGATION_SEMANTICS_INVALID")
 
     partition = workflow.get("authority_partition")
     expected_partition = {
@@ -128,6 +166,7 @@ def main() -> int:
         "authority_partition": partition,
         "checks": [
             "single_authority_per_concern",
+            "migration_authority_partition",
             "cover_policy_consistency",
             "isolated_review_fallback_consistency",
             "schema_runtime_version_separation",

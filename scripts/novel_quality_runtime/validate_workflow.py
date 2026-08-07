@@ -53,6 +53,7 @@ def main() -> None:
     for command,label in [
         ([sys.executable,str(runtime_dir/"validate_active_workflow_allowlist.py"),str(root)],"active_github_actions_allowlist"),
         ([sys.executable,str(runtime_dir/"validate_workflow_structure.py"),str(root)],"routing_and_ruleset_closure"),
+        ([sys.executable,str(runtime_dir/"validate_quality_authority.py"),str(root)],"quality_authority_consistency"),
         ([sys.executable,str(runtime_dir/"validate_long_batch_execution_policy.py"),str(root)],"long_batch_execution_policy"),
         ([sys.executable,str(root/"scripts/validate_server_integration_contracts.py")],"server_integration_contracts"),
     ]:
@@ -80,7 +81,7 @@ def main() -> None:
         "entry_model":"VERSION_TO_WORKFLOW_CURRENT","active_project_id":(current.get("system") or {}).get("active_project_id"),
         "project_phase":phase,"project_workflow_version":project_version,"new_project_quality_family":new_project_quality_family,
         "validated_components":validated,"compatibility_skips":compatibility_skips,
-        "compatibility_note":"3.0.1 historical evidence remains immutable. Projects created under 3.1.0, 3.1.1 or 3.1.2 keep the same new-project quality gates; 3.1.2 adds isolated-review dependency resilience and production-maintenance isolation without retroactively invalidating valid prose evidence."
+        "compatibility_note":str(version.get("project_compatibility_policy") or "Compatible project evidence remains governed by VERSION.json.")
     },ensure_ascii=False,indent=2))
 
 if __name__=="__main__": main()

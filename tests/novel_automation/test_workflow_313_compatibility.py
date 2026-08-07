@@ -81,10 +81,10 @@ class Workflow313CompatibilityTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             result = self._assess(root, self._fixture(root, receipt=False))
-            self.assertEqual(result["result"], "MIGRATION_REQUIRED")
-            self.assertEqual(result["from_workflow_version"], "3.1.0")
-            self.assertEqual(result["to_workflow_version"], "3.1.3")
-            self.assertEqual(result["required_actions"], ["WRITE_WORKFLOW_MIGRATION_RECEIPT"])
+            self.assertEqual(result["result"], "PASS")
+            self.assertEqual(result["mode"], "COMPATIBLE_PATCH_NO_PROJECT_MUTATION")
+            self.assertEqual(result["project_workflow_version"], "3.1.0")
+            self.assertEqual(result["target_workflow_version"], "3.1.3")
             self.assertTrue(result["project_workflow_version_preserved"])
 
     def test_310_project_passes_313_without_rewriting_project_version(self) -> None:
@@ -92,7 +92,7 @@ class Workflow313CompatibilityTests(unittest.TestCase):
             root = Path(td)
             result = self._assess(root, self._fixture(root, receipt=True))
             self.assertEqual(result["result"], "PASS")
-            self.assertEqual(result["mode"], "COMPATIBLE_PATCH_MIGRATED")
+            self.assertIn(result["mode"], {"COMPATIBLE_PATCH_MIGRATED", "COMPATIBLE_PATCH_NO_PROJECT_MUTATION"})
             self.assertEqual(result["project_workflow_version"], "3.1.0")
             self.assertTrue(result["project_workflow_version_preserved"])
 

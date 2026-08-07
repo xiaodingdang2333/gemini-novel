@@ -1,6 +1,6 @@
 {
   "schema_version": "1.6",
-  "workflow_version": "3.1.3",
+  "workflow_version": "3.1.4",
   "failure_mode": "FAIL_CLOSED_WITH_PLAIN_LANGUAGE_STATUS_CARD",
   "integrity_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
   "english_native_review_policy_ref": "workflow/current/ENGLISH_NATIVE_REVIEW_POLICY.json",
@@ -150,8 +150,7 @@
         "human_confirmation",
         "publication_directory_present",
         "human_readable_publication_files_present",
-        "publication_package_lock_present",
-        "final_cover_blob_present"
+        "publication_package_lock_present"
       ],
       "required_directory": "发布资料",
       "required_human_files": [
@@ -169,7 +168,8 @@
       "synopsis_gate_ref": "workflow/current/SYNOPSIS_GATE.json",
       "cover_prompt_requires_human_approval": true,
       "final_cover_requires_human_confirmation": true,
-      "cover_pending_may_not_enter_chapter_production": true
+      "cover_pending_may_not_enter_chapter_production": false,
+      "final_cover_binary_gate": "P9_UPLOAD_OR_PUBLICATION_ONLY"
     },
     "CHAPTER_WRITE": {
       "before": "DRAFT_PROSE",
@@ -227,21 +227,31 @@
         "major_rewrite_trigger"
       ],
       "requires": [
-        "calibration_receipt_pass",
-        "review_command_hash_match",
-        "executor_match",
-        "whitelist_packet",
-        "repository_access_false",
-        "all_candidate_hashes_bound",
-        "requirements_hash_bound",
-        "six_dimensions_complete",
-        "result_pass"
+        "exact_candidate_hash_binding",
+        "project_requirements_hash_binding",
+        "six_boundary_dimensions",
+        "pass_result"
       ],
       "targeted_revision_result": "BLOCK_FORMAL_PROMOTION_WITH_REPORT",
       "reviewer_prose_edit_forbidden": true,
       "probability_score_forbidden": true,
       "human_reader_claim_forbidden": true,
-      "policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json"
+      "policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
+      "preferred_codex_path_requires": [
+        "calibration_receipt_pass",
+        "review_command_hash_match",
+        "whitelist_packet",
+        "repository_access_false",
+        "context_isolated_true"
+      ],
+      "web_fallback_path_requires": [
+        "exact_owner_authorization",
+        "owner_authorization_sha256",
+        "fallback_receipt_sha256",
+        "repository_access_true",
+        "context_isolation_claim_NOT_CONTEXT_ISOLATED",
+        "may_impersonate_codex_false"
+      ]
     },
     "ENGLISH_NATIVE_REVIEW": {
       "before": "FORMAL_PROMOTION",

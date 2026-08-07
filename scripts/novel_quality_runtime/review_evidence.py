@@ -190,8 +190,10 @@ def find_due_review(
             audits / f"CH{start:03d}_CH{end:03d}_SMALL_REVIEW.json",
             audits / f"CH{start:03d}-CH{end:03d}_SMALL_REVIEW.json",
         ]
+    elif review_name == "VOLUME_DEEP_REVIEW":
+        candidates = sorted(audits.glob("*DEEP_REVIEW*.json"))
     else:
-        candidates = sorted(audits.glob(f"*{expected_type}*.json"))
+        candidates = sorted(audits.glob("*GLOBAL_REVIEW*.json"))
     valid: list[tuple[Path, dict[str, Any]]] = []
     for path in candidates:
         if not path.is_file():

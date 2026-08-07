@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .semantic_review import SemanticReviewResult
+from .semantic_evidence import validate_fact_delta
 from .validation_plan import ValidationPlanError, resolve_chapter_artifact
 
 GIT_REVIEW_RECEIPT = "GIT_REVIEW_RECEIPT"
@@ -245,9 +246,12 @@ def load_and_validate_receipt(
     allowed_fields = {
         "schema_version", "project_id", "chapter", "draft_sha256",
         "draft_byte_count", "reviewer_type", "review_result", "reviewed_at",
-        "review_execution", "dimensions", "findings", "owner_approval",
+        "review_execution", "dimensions", "fact_delta", "findings", "owner_approval",
     }
-    if set(payload) - allowed_fields or payload.get("schema_version") != "2.0":
+    schema_version = payload.get("schema_version")
+    if set(payload) - allowed_fields or schema_version not in {"2.0", "2.1"}:
+        reasons.append("SEMANTIC_REVIEW_RECEIPT_SCHEMA_INVALID")
+    if schema_version == "2.0" and "fact_delta" in payload:
         reasons.append("SEMANTIC_REVIEW_RECEIPT_SCHEMA_INVALID")
     if payload.get("project_id") != manifest.get("project_id"):
         reasons.append("SEMANTIC_REVIEW_PROJECT_MISMATCH")
@@ -303,6 +307,11 @@ def load_and_validate_receipt(
                 borderline_dimensions.append(name)
         all_dimension_messages.extend(messages)
 
+    if schema_version == "2.1":
+        if set(dimensions) != set(required_dimensions):
+            reasons.append("SEMANTIC_REVIEW_DIMENSION_SCOPE_NOT_EXACT")
+        reasons.extend(validate_fact_delta(payload.get("fact_delta")))
+
     normalized = [message.casefold() for message in all_dimension_messages]
     duplicate_count = Counter(normalized).most_common(1)[0][1] if normalized else 0
     if len(set(normalized)) < min(3, len(required_dimensions)) or duplicate_count > max(2, len(normalized) // 2):
@@ -346,6 +355,7 @@ def load_and_validate_receipt(
         review_mode=GIT_REVIEW_RECEIPT,
         executor=REVIEWER_TYPE,
         dimensions=dimensions,
+        fact_delta=dict(payload["fact_delta"]) if schema_version == "2.1" else None,
         receipt_path=str(path.relative_to(project_root).as_posix()),
         receipt_sha256=receipt_sha,
         draft_sha256=current_draft_sha,

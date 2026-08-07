@@ -214,9 +214,27 @@ def run_quality_extensions(
         "blocking_reasons": list(dict.fromkeys(blockers)), "warnings": list(dict.fromkeys(warnings)),
         "chapter_sha256": {chapter.chapter: chapter.raw_sha256 for chapter in chapters},
     }
+    # Immutable per-candidate receipt: objective evidence is never represented only by
+    # the mutable latest-state pointer. generated_at is excluded from the identity so
+    # rerunning an unchanged batch reuses the exact same receipt bytes/path.
+    immutable_payload = dict(payload)
+    immutable_payload.pop("generated_at", None)
+    receipt_key = _canonical_sha256(immutable_payload)[:16]
+    receipt_path = project_root / str(manifest["receipt_directory"]) / f"QUALITY_EXTENSION_{range_name}_{receipt_key}.json"
+    if receipt_path.is_file():
+        existing = _load_json(receipt_path)
+        if existing != immutable_payload:
+            raise RuntimeError(f"QUALITY_EXTENSION_IMMUTABLE_RECEIPT_COLLISION:{receipt_path.name}")
+    else:
+        _stable_json_write(receipt_path, immutable_payload)
+    bound_payload = dict(immutable_payload)
+    bound_payload["receipt_ref"] = _safe_relative(project_root, receipt_path)
+    bound_payload["receipt_sha256"] = _sha256_bytes(receipt_path.read_bytes())
+    state_payload = dict(bound_payload)
+    state_payload["generated_at"] = _utc_now()
     state_path = project_root / "工程元数据/QUALITY_REVIEW_STATE.json"
-    payload = _stable_json_write(state_path, payload)
-    return QualityExtensionResult("BLOCKED" if blockers else "PASS", tuple(dict.fromkeys(blockers)), tuple(dict.fromkeys(warnings)), payload)
+    _stable_json_write(state_path, state_payload)
+    return QualityExtensionResult("BLOCKED" if blockers else "PASS", tuple(dict.fromkeys(blockers)), tuple(dict.fromkeys(warnings)), bound_payload)
 
 
 def validate_quality_extension_evidence(*, project_root: Path, candidate_paths: Iterable[Path], payload: dict[str, Any] | None) -> list[str]:

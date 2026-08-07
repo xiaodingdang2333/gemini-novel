@@ -281,19 +281,121 @@ def validate_contract_and_authorization(
     return stage
 
 
+
+def _legacy_format_only_receipt_compatible(
+    *, project: Path, receipt_path: Path, expected_raw_sha256: str
+) -> bool:
+    """
+    Historical schema-3.0 compatibility only.
+
+    The old evidence model bound the raw JSON bytes. Some already-promoted
+    receipts were later pretty-printed without semantic changes. Accept that
+    historical case only when:
+      1. the exact raw blob named by the old bundle exists in Git history; and
+      2. that historical JSON and the current JSON are canonically identical.
+
+    This must never authorize a semantic change and is not used by schema 3.1.
+    """
+    import hashlib
+    import subprocess
+
+    try:
+        repo_root = Path(
+            subprocess.check_output(
+                ["git", "-C", str(project), "rev-parse", "--show-toplevel"],
+                text=True,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+        ).resolve()
+
+        rel = receipt_path.resolve().relative_to(repo_root).as_posix()
+
+        commits = subprocess.check_output(
+            ["git", "-C", str(repo_root), "rev-list", "--all", "--", rel],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).splitlines()
+
+        historical = None
+
+        for commit in commits:
+            proc = subprocess.run(
+                ["git", "-C", str(repo_root), "show", f"{commit}:{rel}"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+            )
+            if proc.returncode != 0:
+                continue
+
+            if hashlib.sha256(proc.stdout).hexdigest() == expected_raw_sha256:
+                historical = proc.stdout
+                break
+
+        if historical is None:
+            return False
+
+        historical_json = json.loads(historical.decode("utf-8-sig"))
+        current_json = json.loads(receipt_path.read_text(encoding="utf-8-sig"))
+
+        historical_canonical = json.dumps(
+            historical_json,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        current_canonical = json.dumps(
+            current_json,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+
+        return historical_canonical == current_canonical
+
+    except Exception:
+        return False
+
+
 def validate_semantic_source(
     *, project: Path, manifest: dict[str, Any], chapter: str, prose: Path, bundle: dict[str, Any]
 ):
-    if bundle.get("schema_version") == "3.1":
+    schema_version = str(bundle.get("schema_version") or "")
+    if schema_version == "3.1":
         binding = bundle.get("semantic_review") or {}
         ref = str(binding.get("ref") or "")
         expected_sha = binding.get("sha256")
     else:
         ref = str(bundle.get("review_receipt_ref") or "")
         expected_sha = bundle.get("review_receipt_sha256")
+
     path = project / ref
-    if not ref or not path.is_file() or sha256_file(path) != expected_sha:
+
+    if not ref or not path.is_file():
         fail("SEMANTIC_SOURCE_RECEIPT_SHA_MISMATCH", chapter)
+
+    actual_sha = sha256_file(path)
+    accepted_receipt_sha = expected_sha
+
+    if actual_sha != expected_sha:
+        legacy_format_only = (
+            schema_version == "3.0"
+            and isinstance(expected_sha, str)
+            and len(expected_sha) == 64
+            and _legacy_format_only_receipt_compatible(
+                project=project,
+                receipt_path=path,
+                expected_raw_sha256=expected_sha,
+            )
+        )
+
+        if not legacy_format_only:
+            fail("SEMANTIC_SOURCE_RECEIPT_SHA_MISMATCH", chapter)
+
+        # The historical bundle still identifies its original immutable blob.
+        # The current working-tree receipt is accepted only because Git proves
+        # that its parsed JSON is semantically identical to that exact blob.
+        accepted_receipt_sha = actual_sha
+
     result = load_and_validate_receipt(
         project_root=project,
         manifest=manifest,
@@ -304,7 +406,10 @@ def validate_semantic_source(
     )
     if result.status != "PASS":
         fail("SEMANTIC_SOURCE_RECEIPT_BLOCKED", {"chapter": chapter, "reasons": list(result.required_revisions)})
-    if result.draft_sha256 != sha256_file(prose) or result.receipt_sha256 != expected_sha:
+    if (
+        result.draft_sha256 != sha256_file(prose)
+        or result.receipt_sha256 != accepted_receipt_sha
+    ):
         fail("SEMANTIC_SOURCE_BINDING_MISMATCH", chapter)
     return result
 
@@ -439,10 +544,10 @@ def validate_legacy_artifacts(
     actual_contract_sha: str,
 ) -> None:
     prose_sha = sha256_file(prose)
-    if bundle.get("workflow_version") != project_workflow_version or bundle.get("ruleset_id") not in compatible_rulesets or bundle.get("story_stage_ref") != str((project / f"章节合同/{chapter}_CONTRACT.json") and bundle.get("story_stage_ref")):
-        # Historical 3.0 bundles are immutable; exact stage relation is checked from contract separately.
-        if bundle.get("workflow_version") != project_workflow_version or bundle.get("ruleset_id") not in compatible_rulesets:
-            fail("LEGACY_EVIDENCE_WORKFLOW_OR_RULESET_MISMATCH", chapter)
+    # Historical 3.0 bundles are immutable. Workflow/ruleset compatibility is
+    # checked here; exact story-stage authority is rederived from the contract above.
+    if bundle.get("workflow_version") != project_workflow_version or bundle.get("ruleset_id") not in compatible_rulesets:
+        fail("LEGACY_EVIDENCE_WORKFLOW_OR_RULESET_MISMATCH", chapter)
     formal_ref = str(bundle.get("formal_path") or bundle.get("formal_ref") or "")
     if formal_ref != prose.relative_to(project).as_posix() or bundle.get("formal_utf8_sha256") != prose_sha:
         fail("LEGACY_EVIDENCE_FORMAL_BINDING_MISMATCH", chapter)

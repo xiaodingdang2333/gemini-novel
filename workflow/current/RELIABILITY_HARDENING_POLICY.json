@@ -1,8 +1,8 @@
 {
   "schema_version": "1.2",
-  "workflow_version": "3.1.3",
+  "workflow_version": "3.1.4",
   "status": "CANONICAL_ACTIVE",
-  "policy_id": "NOVEL_RELIABILITY_HARDENING_3_1_2_20260805",
+  "policy_id": "NOVEL_RELIABILITY_HARDENING_3_1_4_20260805",
   "active_dynamic_state_source": "PROJECT_STATE_ONLY",
   "project_registry_role": "STATIC_DISCOVERY_IDENTITY_AND_BRANCH_ROUTING_ONLY",
   "dispatcher_worktree_recovery": {
@@ -31,7 +31,8 @@
     "repository_managed_environment": "server-integration/systemd/novel-production-dispatcher.env",
     "ff_only_source_refresh_before_dispatch": true,
     "runtime_preflight_required": true,
-    "stale_unit_contract_code": "SERVER_RUNTIME_OUTDATED:DISPATCHER_UNIT_CONTRACT"
+    "stale_unit_contract_code": "SERVER_RUNTIME_OUTDATED:DISPATCHER_UNIT_CONTRACT",
+    "unit_contract_policy": "INDEPENDENT_FROM_WORKFLOW_PATCH_VERSION"
   },
   "workflow_upgrade_migration": {
     "policy_ref": "workflow/current/WORKFLOW_MIGRATION_POLICY.json",
@@ -42,7 +43,6 @@
     "current_version_project_missing_current_requirement": "BLOCK",
     "migration_must_preserve_historical_prose_evidence": true,
     "migration_must_not_change_project_workflow_version_for_backward_compatible_patch": true,
-    "migration_receipt_required": true,
     "post_migration_full_validation_required": true
   },
   "external_model_dependency": {
