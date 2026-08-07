@@ -1,4 +1,4 @@
-# 小说生产流程 3.1.3（当前唯一人类入口）
+# 小说生产流程 3.1.4（当前唯一人类入口）
 
 根目录 `VERSION.json` 是版本权威。执行长篇小说任务时依次读取：
 
@@ -209,3 +209,12 @@
 - 正式晋升只有在正文复制、PROJECT_STATE 全部游标推进、故事阶段 rollover、单章 ledger/transaction、due-cycle review 绑定、evidence index、continuity、numeric integrity 以及 post-promotion validators 全部 PASS 后，才允许形成远端提交。任一步失败必须恢复晋升前项目目录并禁止 push/main fast-forward。
 - 每5章、卷末、每100章的语义复核不得由确定性 promotion 代码伪造。应由 Web/人工审稿提前形成真实回执，promotion 只负责验证并绑定。
 - evidence bundle 同时保留历史 `quality_extension_evidence` 字段，并写入 canonical `quality_extension` 别名；历史文件不因字段统一而删除旧字段。
+
+## 3.1.4 质量收敛与单一权威
+
+- 客观机器事实与语义审稿判断严格分权：长度、哈希、文件存在、结构与版本由机器唯一判定；Web/人工只判断语义质量、连续性、人物、节奏、创作性、来源污染与事实增量。
+- 新章节使用 compact evidence bundle，只绑定原始语义回执和不可变 quality batch receipt 的 ref/SHA；禁止把相同 PASS 或相同事实复制到多个字段。
+- 5章、卷末、100章复核必须绑定精确章节范围和每章正式 SHA；正式 validator 每次从原始证据重新推导 PASS。
+- compatible PATCH 在没有项目本地变更时不再写空迁移回执；历史精确 attestation 可以跨后续兼容 PATCH 复用。
+- 最终封面二进制不是正文生产 gate；发布资料文本和封面方向先锁定，实际上传/发布前再强制最终封面。
+- JSON schema 只负责结构，当前 workflow/ruleset 由 VERSION.json + runtime validator 唯一裁决；systemd unit contract 与 workflow patch 版本解耦。

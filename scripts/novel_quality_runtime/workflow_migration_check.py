@@ -67,6 +67,28 @@ def historical_normalized_snapshot_bindings(root: Path, project_path: str, proje
     return rows
 
 
+
+
+def _prior_snapshot_attestation_ok(
+    root: Path, project_path: str, project_id: str, expected: list[dict[str, str | bool]]
+) -> bool:
+    if not expected:
+        return True
+    audits = root / project_path / "audits"
+    for receipt_path in sorted(audits.glob("WORKFLOW_MIGRATION_*_TO_*.json")):
+        try:
+            receipt = read_json(receipt_path)
+        except Exception:
+            continue
+        if (
+            receipt.get("result") == "PASS"
+            and receipt.get("project_id") == project_id
+            and receipt.get("historical_normalized_snapshot_bindings") == expected
+        ):
+            return True
+    return False
+
+
 def _valid_receipt(
     receipt: dict[str, Any],
     *,
@@ -202,6 +224,31 @@ def assess_record(
             "target_workflow_version": current_version,
         }
 
+    expected_snapshot_bindings = historical_normalized_snapshot_bindings(root, project_path, project_id)
+    snapshot_attested = _prior_snapshot_attestation_ok(root, project_path, project_id, expected_snapshot_bindings)
+
+    # PATCH version difference alone is not a migration obligation.
+    # Receipt creation is evidence for a real project-local obligation, never
+    # the trigger that creates one.
+    real_actions = [
+        action for action in actions
+        if action != "WRITE_WORKFLOW_MIGRATION_RECEIPT"
+    ]
+
+    if not real_actions and snapshot_attested:
+        return {
+            "result": "PASS",
+            "mode": "COMPATIBLE_PATCH_NO_PROJECT_MUTATION",
+            "project_id": project_id,
+            "project_path": project_path,
+            "project_workflow_version": project_version,
+            "target_workflow_version": current_version,
+            "project_workflow_version_preserved": True,
+            "snapshot_attestation_reused": bool(expected_snapshot_bindings),
+        }
+
+    actions = real_actions
+
     if not _catalog_has_path(policy, project_version, current_version):
         return {
             "result": "BLOCKED",
@@ -213,7 +260,6 @@ def assess_record(
 
     receipt_ref = _receipt_ref(project_version, current_version)
     receipt_path = root / project_path / receipt_ref
-    expected_snapshot_bindings = historical_normalized_snapshot_bindings(root, project_path, project_id)
     receipt_ok = False
     if receipt_path.is_file():
         try:

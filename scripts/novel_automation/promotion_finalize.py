@@ -11,6 +11,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
+from scripts.novel_automation.semantic_evidence import validate_fact_delta
+from scripts.novel_quality_runtime.review_evidence import (
+    ReviewEvidenceError,
+    exact_review_binding,
+    find_due_review,
+    parse_range,
+    validate_range_review,
+)
 from scripts.novel_quality_runtime.workflow_common import canonical_sha256, compute_metrics
 
 
@@ -19,7 +27,10 @@ class PromotionFinalizeError(RuntimeError):
 
 
 def _read_json(path: Path) -> dict[str, Any]:
-    return json.loads(path.read_text(encoding="utf-8-sig"))
+    payload = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(payload, dict):
+        raise PromotionFinalizeError(f"PROMOTION_JSON_OBJECT_REQUIRED:{path}")
+    return payload
 
 
 def _write_json(path: Path, payload: dict[str, Any]) -> None:
@@ -37,12 +48,7 @@ def _now() -> str:
 
 @contextmanager
 def rollback_project_on_error(project_root: Path) -> Iterator[None]:
-    """Keep promotion atomic at repository-commit level.
-
-    The dispatcher works in a disposable/cache worktree, but a failed post-promotion
-    validator must not leave that worktree dirty because dirty caches intentionally
-    fail closed. Snapshot the project before promotion and restore it on any failure.
-    """
+    """Restore the exact project tree when any promotion-finalization step fails."""
     backup_parent = Path(tempfile.mkdtemp(prefix="novel-promotion-backup-"))
     backup = backup_parent / project_root.name
     shutil.copytree(project_root, backup)
@@ -119,32 +125,72 @@ def _state_after_chapter(project_root: Path, base: dict[str, Any], number: int) 
     return state
 
 
-def _review_passes(path: Path) -> bool:
-    if not path.is_file():
-        return False
-    try:
-        payload = _read_json(path)
-    except Exception:
-        return False
-    result = str(payload.get("result") or payload.get("status") or "")
-    return result == "PASS" or result.startswith("PASS_")
+def _finalize_bundle(*, project_root: Path, chapter: str, runtime_ruleset_id: str) -> None:
+    path = project_root / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json"
+    bundle = _read_json(path)
+    if bundle.get("schema_version") != "3.1":
+        raise PromotionFinalizeError(f"PROMOTION_NEW_BUNDLE_SCHEMA_REQUIRED:{chapter}:{bundle.get('schema_version')}")
+    formal_ref = str(bundle.get("formal_ref") or "")
+    formal_path = project_root / formal_ref
+    if not formal_ref or not formal_path.is_file():
+        raise PromotionFinalizeError(f"PROMOTION_FORMAL_MISSING_FOR_BUNDLE:{chapter}")
+    formal_sha = _sha256(formal_path)
+    if bundle.get("formal_utf8_sha256") != formal_sha:
+        raise PromotionFinalizeError(f"PROMOTION_BUNDLE_FORMAL_SHA_MISMATCH:{chapter}")
+
+    contract_ref = str(bundle.get("contract_ref") or "")
+    contract_path = project_root / contract_ref
+    if not contract_ref or not contract_path.is_file():
+        raise PromotionFinalizeError(f"PROMOTION_CONTRACT_REF_INVALID:{chapter}")
+    contract = _read_json(contract_path)
+    if bundle.get("contract_content_sha256") != contract.get("contract_content_sha256"):
+        raise PromotionFinalizeError(f"PROMOTION_CONTRACT_SHA_BINDING_INVALID:{chapter}")
+
+    semantic = bundle.get("semantic_review")
+    if not isinstance(semantic, dict) or semantic.get("result") != "PASS":
+        raise PromotionFinalizeError(f"PROMOTION_SEMANTIC_BINDING_MISSING:{chapter}")
+    review_ref = str(semantic.get("ref") or "")
+    review_path = project_root / review_ref
+    if not review_ref or not review_path.is_file() or _sha256(review_path) != semantic.get("sha256"):
+        raise PromotionFinalizeError(f"PROMOTION_SEMANTIC_RECEIPT_SHA_MISMATCH:{chapter}")
+    if semantic.get("draft_sha256") != formal_sha:
+        raise PromotionFinalizeError(f"PROMOTION_SEMANTIC_DRAFT_SHA_MISMATCH:{chapter}")
+
+    quality = bundle.get("quality_extension")
+    if not isinstance(quality, dict) or quality.get("result") != "PASS":
+        raise PromotionFinalizeError(f"PROMOTION_QUALITY_BINDING_MISSING:{chapter}")
+    quality_ref = str(quality.get("ref") or "")
+    quality_path = project_root / quality_ref
+    if not quality_ref or not quality_path.is_file() or _sha256(quality_path) != quality.get("sha256"):
+        raise PromotionFinalizeError(f"PROMOTION_QUALITY_RECEIPT_SHA_MISMATCH:{chapter}")
+
+    numeric = bundle.get("numeric")
+    if not isinstance(numeric, dict):
+        raise PromotionFinalizeError(f"PROMOTION_NUMERIC_BINDING_MISSING:{chapter}")
+    length_contract = numeric.get("length_contract")
+    if not isinstance(length_contract, dict):
+        raise PromotionFinalizeError(f"PROMOTION_LENGTH_CONTRACT_MISSING:{chapter}")
+    numeric["metrics"] = compute_metrics(formal_path)
+    bundle["numeric"] = numeric
+    bundle["ruleset_id"] = runtime_ruleset_id
+    _write_json(path, bundle)
 
 
-def _find_due_review(project_root: Path, *, number: int, review_type: str) -> str:
-    audits = project_root / "audits"
-    candidates: list[Path] = []
-    if review_type == "SMALL_REVIEW":
-        start = number - 4
-        candidates.extend([
-            audits / f"CH{start:03d}_CH{number:03d}_SMALL_REVIEW.json",
-            audits / f"CH{start:03d}-CH{number:03d}_SMALL_REVIEW.json",
-        ])
-    else:
-        candidates.extend(sorted(audits.glob(f"*{review_type}*.json")))
-    for path in candidates:
-        if _review_passes(path):
-            return path.relative_to(project_root).as_posix()
-    raise PromotionFinalizeError(f"PROMOTION_DUE_REVIEW_MISSING:{review_type}:CH{number:03d}")
+def _review_fact_delta(project_root: Path, bundle: dict[str, Any], chapter: str) -> tuple[dict[str, list[str]], str, str]:
+    semantic = bundle.get("semantic_review") or {}
+    ref = str(semantic.get("ref") or "")
+    path = project_root / ref
+    if not ref or not path.is_file():
+        raise PromotionFinalizeError(f"PROMOTION_SEMANTIC_RECEIPT_MISSING:{chapter}")
+    sha = _sha256(path)
+    if semantic.get("sha256") != sha:
+        raise PromotionFinalizeError(f"PROMOTION_SEMANTIC_RECEIPT_SHA_MISMATCH:{chapter}")
+    payload = _read_json(path)
+    delta = payload.get("fact_delta")
+    errors = validate_fact_delta(delta)
+    if errors:
+        raise PromotionFinalizeError(f"PROMOTION_FACT_DELTA_INVALID:{chapter}:{','.join(errors)}")
+    return dict(delta), ref, sha
 
 
 def _stage_volume_end(project_root: Path, stage_ref: str) -> int:
@@ -157,7 +203,7 @@ def _stage_volume_end(project_root: Path, stage_ref: str) -> int:
     return max(endings) if endings else 0
 
 
-def _due_reviews(project_root: Path, *, number: int, stage_ref: str) -> dict[str, dict[str, str]]:
+def _due_reviews(project_root: Path, *, project_id: str, number: int, stage_ref: str) -> dict[str, dict[str, Any]]:
     expected: list[str] = []
     if number % 5 == 0:
         expected.append("SMALL_REVIEW")
@@ -165,67 +211,31 @@ def _due_reviews(project_root: Path, *, number: int, stage_ref: str) -> dict[str
         expected.append("VOLUME_DEEP_REVIEW")
     if number % 100 == 0:
         expected.append("GLOBAL_REVIEW")
-    result: dict[str, dict[str, str]] = {}
+    stage = _read_json(project_root / stage_ref)
+    result: dict[str, dict[str, Any]] = {}
     for name in expected:
-        result[name] = {"result": "PASS", "ref": _find_due_review(project_root, number=number, review_type=name)}
+        try:
+            path, payload = find_due_review(
+                project=project_root,
+                project_id=project_id,
+                number=number,
+                stage=stage,
+                review_name=name,
+            )
+        except ReviewEvidenceError as exc:
+            raise PromotionFinalizeError(str(exc)) from exc
+        result[name] = exact_review_binding(project_root, path, payload)
     return result
 
 
-def _upgrade_bundle(
-    *,
-    project_root: Path,
-    chapter: str,
-    runtime_ruleset_id: str,
-) -> None:
-    bundle_path = project_root / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json"
-    bundle = _read_json(bundle_path)
-    contract_path = project_root / "章节合同" / f"{chapter}_CONTRACT.json"
-    contract = _read_json(contract_path)
-    formal_path = project_root / str(bundle.get("formal_ref") or "")
-    if not formal_path.is_file():
-        raise PromotionFinalizeError(f"PROMOTION_FORMAL_MISSING_FOR_BUNDLE:{chapter}")
-    formal_sha = _sha256(formal_path)
-    if bundle.get("formal_utf8_sha256") != formal_sha:
-        raise PromotionFinalizeError(f"PROMOTION_BUNDLE_FORMAL_SHA_MISMATCH:{chapter}")
-
-    length = bundle.get("length") or {}
-    bundle["numeric"] = {
-        "metrics": compute_metrics(formal_path),
-        "length_contract": {
-            "min": int(length.get("minimum")),
-            "max": int(length.get("maximum")),
-        },
-    }
-    bundle["ruleset_id"] = runtime_ruleset_id
-    bundle["story_stage_ref"] = str(contract.get("story_stage_ref") or "")
-    bundle["formal_path"] = str(bundle.get("formal_ref") or "")
-    bundle["contract_ref"] = f"章节合同/{chapter}_CONTRACT.json"
-    bundle["contract_content_sha256"] = str(contract.get("contract_content_sha256") or "")
-    bundle["fast_check"] = {
-        "result": "PASS",
-        "mode": "PROMOTION_VALIDATED",
-        "formal_utf8_sha256": formal_sha,
-    }
-    semantic_review = bundle.get("semantic_review") or {}
-    dimensions = semantic_review.get("dimensions") or {}
-    if semantic_review.get("status") != "PASS":
-        raise PromotionFinalizeError(f"PROMOTION_SEMANTIC_REVIEW_NOT_PASS:{chapter}")
-    for dimension in ("continuity", "creative_craft", "source_contamination"):
-        if (dimensions.get(dimension) or {}).get("result") != "PASS":
-            raise PromotionFinalizeError(f"PROMOTION_SEMANTIC_DIMENSION_NOT_PASS:{chapter}:{dimension}")
-    bundle["continuity"] = {"result": "PASS", "mode": "WEB_SEMANTIC_REVIEW_BINDING"}
-    bundle["creative_craft"] = {"result": "PASS", "mode": "WEB_SEMANTIC_REVIEW_BINDING"}
-    bundle["source_contamination"] = {"result": "PASS", "mode": "WEB_SEMANTIC_REVIEW_BINDING"}
-    quality = bundle.get("quality_extension_evidence")
-    if not isinstance(quality, dict):
-        raise PromotionFinalizeError(f"PROMOTION_QUALITY_EXTENSION_EVIDENCE_MISSING:{chapter}")
-    bundle["quality_extension"] = quality
-    bundle["semantic"] = {
-        "result": "PASS",
-        "mode": "WEB_SEMANTIC_REVIEW_BINDING",
-        "source_ref": str(bundle.get("review_receipt_ref") or ""),
-    }
-    _write_json(bundle_path, bundle)
+def _open_debts_after(contract: dict[str, Any], delta: dict[str, list[str]]) -> list[str]:
+    current = [str(item) for item in (contract.get("inherited_open_debts") or [])]
+    resolved = set(delta["debts_resolved"])
+    result = [item for item in current if item not in resolved]
+    for item in delta["debts_opened"]:
+        if item not in result:
+            result.append(item)
+    return result
 
 
 def _write_ledger_and_transaction(
@@ -237,18 +247,20 @@ def _write_ledger_and_transaction(
     after_state: dict[str, Any],
 ) -> None:
     number = int(chapter[2:])
-    contract = _read_json(project_root / "章节合同" / f"{chapter}_CONTRACT.json")
-    authorization_path = project_root / "章节授权" / f"{chapter}_PREWRITE_AUTHORIZATION.json"
-    authorization = _read_json(authorization_path)
     bundle_path = project_root / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json"
     bundle = _read_json(bundle_path)
-    formal_ref = str(bundle.get("formal_ref") or bundle.get("formal_path") or "")
+    formal_ref = str(bundle["formal_ref"])
     formal_path = project_root / formal_ref
     formal_sha = _sha256(formal_path)
+    contract_path = project_root / str(bundle["contract_ref"])
+    contract = _read_json(contract_path)
+    authorization_path = project_root / str(bundle["authorization_ref"])
+    authorization = _read_json(authorization_path)
+    delta, review_ref, review_sha = _review_fact_delta(project_root, bundle, chapter)
 
     before_ref = str(authorization.get("authorized_state_ref") or "")
     before_path = project_root / before_ref
-    if not before_path.is_file():
+    if not before_ref or not before_path.is_file():
         raise PromotionFinalizeError(f"PROMOTION_AUTHORIZED_STATE_MISSING:{chapter}:{before_ref}")
 
     after_ref = f"状态快照/{chapter}_AFTER.json"
@@ -256,59 +268,91 @@ def _write_ledger_and_transaction(
     _write_json(after_path, after_state)
 
     ledger_ref = f"章节事实账本/{chapter}.json"
+    ledger_path = project_root / ledger_ref
     ledger = {
-        "schema_version": "1.1",
+        "schema_version": "1.2",
         "ledger_id": f"CHLEDGER-{chapter}",
         "chapter": chapter,
         "formal_path": formal_ref,
         "formal_utf8_sha256": formal_sha,
-        "facts": [],
-        "open_debts": list(contract.get("inherited_open_debts") or []),
-        "semantic_fact_delta_mode": "NO_MACHINE_SEMANTIC_INFERENCE",
-        "semantic_review_ref": str(bundle.get("review_receipt_ref") or ""),
+        "fact_delta": delta,
+        "open_debts": _open_debts_after(contract, delta),
+        "semantic_review_ref": review_ref,
+        "semantic_review_sha256": review_sha,
+        "semantic_fact_delta_mode": "WEB_REVIEW_SOURCE_OF_TRUTH_MACHINE_BOUND_ONLY",
         "status": "COMMITTED",
-        "note": "Promotion automation records structural commit truth only and does not fabricate semantic facts.",
     }
-    _write_json(project_root / ledger_ref, ledger)
+    _write_json(ledger_path, ledger)
 
     stage_ref = str(contract.get("story_stage_ref") or "")
+    due = _due_reviews(
+        project_root,
+        project_id=str(bundle.get("project_id") or ""),
+        number=number,
+        stage_ref=stage_ref,
+    )
     transaction = {
-        "schema_version": "3.1",
+        "schema_version": "3.2",
         "commit_id": f"COMMIT_{chapter}_R1",
         "chapter": chapter,
         "formal_version": f"{chapter}-R1",
-        "ledger_id": f"CHLEDGER-{chapter}",
         "status": "COMMITTED",
-        "formal_written": True,
-        "state_applied": True,
-        "route_updated": True,
-        "qa_result": "PASS",
         "formal_path": formal_ref,
         "formal_utf8_sha256": formal_sha,
         "state_before_ref": before_ref,
         "state_before_sha256": _sha256(before_path),
         "state_after_ref": after_ref,
         "state_after_sha256": _sha256(after_path),
-        "authorization_ref": f"章节授权/{chapter}_PREWRITE_AUTHORIZATION.json",
-        "evidence_bundle_ref": f"evidence/{chapter}/CHAPTER_EVIDENCE_BUNDLE.json",
+        "authorization_ref": authorization_path.relative_to(project_root).as_posix(),
+        "authorization_sha256": _sha256(authorization_path),
+        "evidence_bundle_ref": bundle_path.relative_to(project_root).as_posix(),
+        "evidence_bundle_sha256": _sha256(bundle_path),
+        "ledger_ref": ledger_ref,
+        "ledger_sha256": _sha256(ledger_path),
         "project_state_ref": "工程元数据/PROJECT_STATE.json",
         "workflow_version": runtime_version,
         "ruleset_id": runtime_ruleset_id,
-        "due_cycle_reviews": _due_reviews(project_root, number=number, stage_ref=stage_ref),
-        "automation_note": "Generated only after candidate, semantic, quality-extension and promotion gates passed.",
+        "due_cycle_reviews": due,
     }
     _write_json(project_root / "提交事务" / f"COMMIT_{chapter}_R1.json", transaction)
 
 
-def _select_exact_range_review(project_root: Path, formal_until: int, suffix: str, fallback: str | None) -> str | None:
+def _select_full_review(
+    *,
+    project_root: Path,
+    project_id: str,
+    formal_until: int,
+    kind: str,
+    existing_ref: str | None,
+) -> tuple[str, int, str]:
+    if kind == "CONTENT":
+        suffix = "CONTENT_REVIEW"
+        review_type = "FULL_RANGE_CONTENT_CONTINUITY_REVIEW"
+    elif kind == "SOURCE":
+        suffix = "SOURCE_REVIEW"
+        review_type = "FULL_RANGE_SOURCE_CONTAMINATION_REVIEW"
+    else:
+        raise PromotionFinalizeError(f"PROMOTION_FULL_REVIEW_KIND_INVALID:{kind}")
     exact = project_root / "audits" / f"CH001_CH{formal_until:03d}_{suffix}.json"
-    if _review_passes(exact):
-        return exact.relative_to(project_root).as_posix()
-    return fallback
+    path = exact if exact.is_file() else (project_root / existing_ref if existing_ref else exact)
+    try:
+        payload = validate_range_review(
+            project=project_root,
+            path=path,
+            project_id=project_id,
+            expected_type=review_type,
+            expected_start=1,
+            formal_until=formal_until,
+        )
+        _, review_until = parse_range(payload["chapter_range"])
+    except ReviewEvidenceError as exc:
+        raise PromotionFinalizeError(f"PROMOTION_{kind}_REVIEW_INVALID:{exc}") from exc
+    return path.relative_to(project_root).as_posix(), review_until, _sha256(path)
 
 
 def _rebuild_index_and_continuity(project_root: Path, state: dict[str, Any]) -> None:
     formal_until = int(state.get("formal_until", 0) or 0)
+    project_id = str(state.get("project_id") or "")
     index_path = project_root / "工程元数据/EVIDENCE_INDEX.json"
     old_index = _read_json(index_path) if index_path.is_file() else {}
     entries: list[dict[str, Any]] = []
@@ -335,46 +379,55 @@ def _rebuild_index_and_continuity(project_root: Path, state: dict[str, Any]) -> 
             "result": "PASS",
         })
 
-    source_ref = _select_exact_range_review(
-        project_root,
-        formal_until,
-        "SOURCE_REVIEW",
-        str(old_index.get("latest_source_review_ref") or "") or None,
+    source_ref, source_until, source_sha = _select_full_review(
+        project_root=project_root,
+        project_id=project_id,
+        formal_until=formal_until,
+        kind="SOURCE",
+        existing_ref=str(old_index.get("latest_source_review_ref") or "") or None,
     )
-    if not source_ref or not (project_root / source_ref).is_file():
-        raise PromotionFinalizeError("PROMOTION_SOURCE_REVIEW_REF_MISSING")
     index = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "index_model": "ONE_BUNDLE_PER_CHAPTER",
-        "project_id": state["project_id"],
+        "project_id": project_id,
         "workflow_version": state.get("workflow_version"),
         "formal_until": formal_until,
         "chapters": entries,
         "latest_source_review_ref": source_ref,
+        "latest_source_review_until": source_until,
         "status": "CURRENT",
     }
     _write_json(index_path, index)
 
     continuity_path = project_root / "工程元数据/CONTINUITY_STATE.json"
     continuity = _read_json(continuity_path)
-    content_ref = _select_exact_range_review(
-        project_root,
-        formal_until,
-        "CONTENT_REVIEW",
-        str(continuity.get("last_full_range_review_ref") or "") or None,
+    content_ref, content_until, content_sha = _select_full_review(
+        project_root=project_root,
+        project_id=project_id,
+        formal_until=formal_until,
+        kind="CONTENT",
+        existing_ref=str(continuity.get("last_full_range_review_ref") or "") or None,
     )
-    if not content_ref or not (project_root / content_ref).is_file():
-        raise PromotionFinalizeError("PROMOTION_CONTENT_REVIEW_REF_MISSING")
-
     content_review = _read_json(project_root / content_ref)
-    if isinstance(content_review.get("open_facts"), list):
-        continuity["open_facts"] = content_review["open_facts"]
-    if isinstance(content_review.get("open_debts"), list):
-        continuity["open_debts"] = content_review["open_debts"]
+    continuity["schema_version"] = "1.1"
     continuity["formal_until"] = formal_until
     continuity["current_volume"] = state.get("current_volume_id")
     continuity["current_story_stage"] = state.get("current_story_stage_id")
     continuity["last_full_range_review_ref"] = content_ref
+    continuity["last_full_range_review_until"] = content_until
+    if isinstance(content_review.get("open_facts"), list):
+        continuity["open_facts"] = content_review["open_facts"]
+    if isinstance(content_review.get("open_debts"), list):
+        continuity["open_debts"] = content_review["open_debts"]
+
+    pending_ledger_refs = [
+        f"章节事实账本/CH{number:03d}.json"
+        for number in range(content_until + 1, formal_until + 1)
+    ]
+    for ref in pending_ledger_refs:
+        if not (project_root / ref).is_file():
+            raise PromotionFinalizeError(f"PROMOTION_PENDING_LEDGER_MISSING:{ref}")
+    continuity["pending_fact_delta_refs"] = pending_ledger_refs
 
     latest_chapter = f"CH{formal_until:03d}"
     latest_transaction = project_root / "提交事务" / f"COMMIT_{latest_chapter}_R1.json"
@@ -390,11 +443,17 @@ def _rebuild_index_and_continuity(project_root: Path, state: dict[str, Any]) -> 
         }
         for row in entries
     ]
+    pending_ledger_set = [
+        {"ref": ref, "sha256": _sha256(project_root / ref)} for ref in pending_ledger_refs
+    ]
     inputs = {
         "evidence_index_sha256": _sha256(index_path),
         "formal_blob_set_sha256": canonical_sha256(blob_set),
-        "content_review_sha256": _sha256(project_root / content_ref),
-        "source_review_sha256": _sha256(project_root / source_ref),
+        "content_review_sha256": content_sha,
+        "content_review_until": content_until,
+        "source_review_sha256": source_sha,
+        "source_review_until": source_until,
+        "pending_fact_delta_set_sha256": canonical_sha256(pending_ledger_set),
         "latest_transaction_sha256": _sha256(latest_transaction),
         "latest_ledger_sha256": _sha256(latest_ledger),
     }
@@ -455,14 +514,21 @@ def finalize_promoted_project(
         raise PromotionFinalizeError("PROMOTION_FINALIZER_STATE_NOT_ADVANCED")
 
     for row in rows:
-        _upgrade_bundle(project_root=project_root, chapter=str(row["chapter"]), runtime_ruleset_id=runtime_ruleset_id)
+        _finalize_bundle(
+            project_root=project_root,
+            chapter=str(row["chapter"]),
+            runtime_ruleset_id=runtime_ruleset_id,
+        )
 
-    base_state = dict(state)
+    rolling_state = dict(state)
     per_chapter_states: dict[str, dict[str, Any]] = {}
     for row in rows:
         chapter = str(row["chapter"])
         number = int(chapter[2:])
-        per_chapter_states[chapter] = _state_after_chapter(project_root, base_state, number)
+        after_state = _state_after_chapter(project_root, rolling_state, number)
+        after_state["previous_transaction_ref"] = f"提交事务/COMMIT_{chapter}_R1.json"
+        per_chapter_states[chapter] = after_state
+        rolling_state = after_state
 
     final_state = per_chapter_states[str(rows[-1]["chapter"])]
     final_state["branch"] = manifest["production_branch"]
@@ -473,7 +539,7 @@ def finalize_promoted_project(
     final_state["last_quality_extension_version"] = quality.get("quality_extension_version")
     final_state["machine_validation_claimed"] = True
     final_state["machine_validation_note"] = (
-        "Formal promotion, state cursors, due-review bindings, evidence index, continuity and numeric integrity were finalized in one remote-commit transaction."
+        "Promotion finalized from source receipts; no semantic PASS was synthesized by deterministic code."
     )
 
     for row in rows:
@@ -486,19 +552,18 @@ def finalize_promoted_project(
             after_state=per_chapter_states[chapter],
         )
 
-    final_chapter = str(rows[-1]["chapter"])
-    final_state["previous_transaction_ref"] = f"提交事务/COMMIT_{final_chapter}_R1.json"
     _write_json(project_state_path, final_state)
     _rebuild_index_and_continuity(project_root, final_state)
     _refresh_status_card(project_root, final_state)
     _generate_integrity(repo_root, project_root)
 
-    for script in [
-        "scripts/novel_quality_runtime/validate_project_state.py",
-        "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
-        "scripts/novel_quality_runtime/validate_workflow.py",
-    ]:
-        _run([sys.executable, str(repo_root / script), str(repo_root)], cwd=repo_root)
+    # One canonical aggregator only. It already invokes project-state, chapter-pipeline,
+    # integrity-related structure and all current policy validators.
+    _run([
+        sys.executable,
+        str(repo_root / "scripts/novel_quality_runtime/validate_workflow.py"),
+        str(repo_root),
+    ], cwd=repo_root)
 
     return [
         project_state_path.relative_to(project_root).as_posix(),
@@ -507,45 +572,3 @@ def finalize_promoted_project(
         "audits/EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY.json",
         "状态卡/PROJECT_STATUS_CARD.json",
     ]
-
-
-def repair_existing_promoted_range(
-    *,
-    repo_root: Path,
-    project_root: Path,
-    manifest: dict[str, Any],
-    project_state_path: Path,
-    first: int,
-    last: int,
-) -> None:
-    """Deterministic recovery for a previously half-finalized promotion.
-
-    No prose is changed. Existing formal/evidence SHA bindings are verified before
-    structural artifacts are generated.
-    """
-    runtime_version, runtime_ruleset_id = _runtime_authority(repo_root)
-    state = _read_json(project_state_path)
-    state["formal_until"] = last
-    state["draft_until"] = max(int(state.get("draft_until", 0) or 0), last)
-    base_state = dict(state)
-    for number in range(first, last + 1):
-        chapter = f"CH{number:03d}"
-        _upgrade_bundle(project_root=project_root, chapter=chapter, runtime_ruleset_id=runtime_ruleset_id)
-        after_state = _state_after_chapter(project_root, base_state, number)
-        _write_ledger_and_transaction(
-            project_root=project_root,
-            chapter=chapter,
-            runtime_version=runtime_version,
-            runtime_ruleset_id=runtime_ruleset_id,
-            after_state=after_state,
-        )
-        if number == last:
-            state = after_state
-
-    state["previous_transaction_ref"] = f"提交事务/COMMIT_CH{last:03d}_R1.json"
-    state["machine_validation_claimed"] = True
-    state["machine_validation_note"] = "Recovered deterministic structural artifacts for an already-promoted formal range; no prose changed."
-    _write_json(project_state_path, state)
-    _rebuild_index_and_continuity(project_root, state)
-    _refresh_status_card(project_root, state)
-    _generate_integrity(repo_root, project_root)

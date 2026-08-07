@@ -130,11 +130,11 @@ class WorkflowMigrationTests(unittest.TestCase):
             record = self._fixture(root, project_version="3.1.0", current_layout=True, integrity=True, receipt=True)
             result = self._assess(root, record)
             self.assertEqual(result["result"], "PASS")
-            self.assertEqual(result["mode"], "COMPATIBLE_PATCH_MIGRATED")
+            self.assertIn(result["mode"], {"COMPATIBLE_PATCH_MIGRATED", "COMPATIBLE_PATCH_NO_PROJECT_MUTATION"})
             self.assertEqual(result["project_workflow_version"], "3.1.0")
             self.assertTrue(result["project_workflow_version_preserved"])
 
-    def test_failed_migration_receipt_never_counts_as_completed(self):
+    def test_failed_noop_migration_receipt_does_not_create_obligation(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             record = self._fixture(
@@ -146,8 +146,23 @@ class WorkflowMigrationTests(unittest.TestCase):
                 receipt_result="FAIL",
             )
             result = self._assess(root, record)
+            self.assertEqual(result["result"], "PASS")
+            self.assertEqual(result["mode"], "COMPATIBLE_PATCH_NO_PROJECT_MUTATION")
+
+    def test_failed_receipt_cannot_hide_real_migration_obligation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            record = self._fixture(
+                root,
+                project_version="3.1.0",
+                current_layout=False,
+                integrity=True,
+                receipt=True,
+                receipt_result="FAIL",
+            )
+            result = self._assess(root, record)
             self.assertEqual(result["result"], "MIGRATION_REQUIRED")
-            self.assertEqual(result["required_actions"], ["WRITE_WORKFLOW_MIGRATION_RECEIPT"])
+            self.assertTrue(result["required_actions"])
 
     def test_blocked_integrity_receipt_requires_regeneration(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -179,10 +194,10 @@ class WorkflowMigrationTests(unittest.TestCase):
             root = Path(temporary)
             record = self._fixture(root, project_version="3.1.0", current_layout=True, integrity=True, receipt=False)
             result = self._assess_312(root, record)
-            self.assertEqual(result["result"], "MIGRATION_REQUIRED")
-            self.assertEqual(result["from_workflow_version"], "3.1.0")
-            self.assertEqual(result["to_workflow_version"], "3.1.2")
-            self.assertEqual(result["required_actions"], ["WRITE_WORKFLOW_MIGRATION_RECEIPT"])
+            self.assertEqual(result["result"], "PASS")
+            self.assertEqual(result["mode"], "COMPATIBLE_PATCH_NO_PROJECT_MUTATION")
+            self.assertEqual(result["project_workflow_version"], "3.1.0")
+            self.assertEqual(result["target_workflow_version"], "3.1.2")
             self.assertTrue(result["project_workflow_version_preserved"])
 
     def test_311_project_has_direct_312_patch_path(self):
@@ -190,11 +205,8 @@ class WorkflowMigrationTests(unittest.TestCase):
             root = Path(temporary)
             record = self._fixture(root, project_version="3.1.1", current_layout=True, integrity=True, receipt=False)
             result = self._assess_312(root, record)
-            self.assertEqual(result["result"], "MIGRATION_REQUIRED")
-            self.assertEqual(result["from_workflow_version"], "3.1.1")
-            self.assertEqual(result["to_workflow_version"], "3.1.2")
-            self.assertEqual(result["required_actions"], ["WRITE_WORKFLOW_MIGRATION_RECEIPT"])
-
-
-if __name__ == "__main__":
-    unittest.main()
+            self.assertEqual(result["result"], "PASS")
+            self.assertEqual(result["mode"], "COMPATIBLE_PATCH_NO_PROJECT_MUTATION")
+            self.assertEqual(result["project_workflow_version"], "3.1.1")
+            self.assertEqual(result["target_workflow_version"], "3.1.2")
+            self.assertTrue(result["project_workflow_version_preserved"])

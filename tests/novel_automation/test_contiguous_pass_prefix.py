@@ -165,6 +165,46 @@ class ContiguousBatchFailClosedTests(unittest.TestCase):
         self.assertEqual(result["first_blocked_chapter"], "CH001")
         self.assertIn("SEMANTIC_REVIEW_RECEIPT_MISSING", result["blocking_reasons"])
 
+    def _materialize_current_promotion_refs(self, result: dict) -> None:
+        rows = result.get("validation_results") or []
+
+        for row in rows:
+            chapter = str(row["chapter"])
+
+            task_ref = str(row.get("task_path") or f"tasks/{chapter}_TASK.json")
+            authorization_ref = str(
+                row.get("authorization_path")
+                or f"authorizations/{chapter}_WRITE_AUTHORIZATION.json"
+            )
+
+            row["task_path"] = task_ref
+            row["authorization_path"] = authorization_ref
+
+            task = self.project / task_ref
+            task.parent.mkdir(parents=True, exist_ok=True)
+            task.write_text(
+                json.dumps({"contract_content_sha256": "c" * 64}),
+                encoding="utf-8",
+            )
+
+            authorization = self.project / authorization_ref
+            authorization.parent.mkdir(parents=True, exist_ok=True)
+            authorization.write_text(
+                json.dumps({"result": "AUTHORIZED"}),
+                encoding="utf-8",
+            )
+
+        # Keep both status views aligned if they are distinct lists.
+        by_chapter = {
+            str(row["chapter"]): row
+            for row in rows
+        }
+        for row in result.get("chapter_results") or []:
+            canonical = by_chapter.get(str(row.get("chapter")))
+            if canonical is not None:
+                row["task_path"] = canonical["task_path"]
+                row["authorization_path"] = canonical["authorization_path"]
+
     def test_two_passing_chapters_are_promoted_together(self) -> None:
         first = self._write_draft(1)
         second = self._write_draft(2)
@@ -174,6 +214,7 @@ class ContiguousBatchFailClosedTests(unittest.TestCase):
         result = self._validate()
 
         self.assertEqual(result["status"], "PASS")
+        self._materialize_current_promotion_refs(result)
         self.assertEqual(result["formal_until_after"], 2)
         self.assertEqual(result["processed_range"], "CH001-CH002")
         self.assertEqual([row["chapter"] for row in result["chapter_results"]], ["CH001", "CH002"])

@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "workflow_version": "3.1.3",
+  "workflow_version": "3.1.4",
   "status": "CANONICAL_ACTIVE",
   "version_authority": "VERSION.json",
   "human_entry": "workflow/current/WORKFLOW_CURRENT.md",
@@ -138,7 +138,8 @@
       "3.1.0",
       "3.1.1",
       "3.1.2",
-      "3.1.3"
+      "3.1.3",
+      "3.1.4"
     ],
     "legacy_projects_retroactive_requirement": false,
     "web_writer_reads_before_each_batch": true,
@@ -171,58 +172,11 @@
   },
   "quality_extension": {
     "runtime": "scripts/novel_automation/quality_extensions.py",
-    "deterministic_ai_texture_scan": {
-      "every_candidate_batch": true,
-      "model_tokens_required": false,
-      "hard_blocks": [
-        "prompt_leakage",
-        "exact_long_paragraph_reuse",
-        "high_confidence_near_paragraph_reuse",
-        "stale_receipt"
-      ],
-      "ordinary_style_findings_default": "WARNING",
-      "project_may_escalate_warning": true
-    },
-    "isolated_codex_review": {
-      "same_web_context_forbidden": true,
-      "packet_allowlist_only": true,
-      "calibration_required": true,
-      "new_project_boundaries": [
-        3,
-        10,
-        20,
-        30
-      ],
-      "stable_interval_after_ch030": 20,
-      "extra_triggers": [
-        "STORY_STAGE_END",
-        "MAJOR_REWRITE"
-      ],
-      "legacy_opening_retroactive_block": false,
-      "legacy_next_future_boundary": true,
-      "reviewer_may_edit_prose": false,
-      "results": [
-        "PASS",
-        "TARGETED_REVISION_REQUIRED",
-        "BLOCKED"
-      ],
-      "probability_scores_forbidden": true,
-      "human_reader_claim_forbidden": true,
-      "owner_approved_web_chatgpt_fallback": true,
-      "web_fallback_context_isolated": false,
-      "external_dependency_circuit_breaker": "MANUAL_RESET_REQUIRED"
-    },
-    "promotion_binding": {
-      "exact_candidate_hashes": true,
-      "scan_receipt_hash": true,
-      "isolated_receipt_hash_when_due": true,
-      "project_requirements_hash_when_enabled": true,
-      "atomic_transaction_preserved": true
-    },
-    "web_session_handoff_interval_default": 10,
-    "editorial_readiness_before_submission": true,
-    "creative_core_required_before_master_plan_for_new_projects": true,
-    "book_voice_card_required_before_ch004_for_new_projects": true
+    "quality_cycle_policy_ref": "workflow/current/QUALITY_CYCLE_POLICY.json",
+    "ai_texture_policy_ref": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
+    "isolated_review_policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
+    "project_requirements_policy_ref": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
+    "promotion_binding": "IMMUTABLE_BATCH_RECEIPT_BY_EXACT_SHA"
   },
   "evidence_binding": {
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
@@ -247,26 +201,6 @@
     "every_5_chapters_cross_chapter_review_required": true,
     "applies_to_publication_copy_and_master_plan": true,
     "human_editor_certificate_claim_forbidden_without_human_editor": true
-  },
-  "chapter_numeric_integrity": {
-    "contract_min_max_required": true,
-    "measurement": "PROJECT_LANGUAGE_PROFILE",
-    "evidence_exact_metrics_required": true,
-    "estimates_forbidden": true,
-    "below_minimum_blocks_formal_promotion": true,
-    "executor_review_may_not_override": true,
-    "retrospective_artifacts_require_fresh_revalidation": true,
-    "derive_contract_from_current_body_forbidden": true,
-    "project_level_length_override_must_be_declared_before_draft": true
-  },
-  "quality_cycles": {
-    "per_chapter": "FAST_CHECK_PLUS_EXACT_NUMERIC_GATE_PLUS_CONDITIONAL_LANGUAGE_GATE_PLUS_BATCH_AI_TEXTURE_SCAN",
-    "every_5_chapters": "SMALL_REVIEW_PLUS_ENGLISH_CROSS_CHAPTER_REVIEW_WHEN_APPLICABLE",
-    "isolated_review": "CH001_CH003_THEN_CH010_CH020_CH030_THEN_EVERY_20_CHAPTERS_OR_EXPLICIT_TRIGGER",
-    "volume_end": "DEEP_REVIEW_AND_NEXT_VOLUME_DETAILING_PLUS_ISOLATED_REVIEW_TRIGGER",
-    "every_100_chapters": "GLOBAL_REVIEW",
-    "range_quality_claim": "EXPLICIT_PROJECT_PATH_FULL_RANGE_INTEGRITY_RECEIPT",
-    "duplicate_full_audit_forbidden": true
   },
   "execution_scale": {
     "small_task_chapters": {
@@ -371,5 +305,12 @@
   "web_session_handoff_schema": "workflow/current/WEB_SESSION_HANDOFF.schema.json",
   "news_creative_seeds_schema": "workflow/current/NEWS_CREATIVE_SEEDS.schema.json",
   "editorial_readiness_review_schema": "workflow/current/EDITORIAL_READINESS_REVIEW.schema.json",
-  "new_project_automation_manifest_template": "workflow/current/NEW_PROJECT_AUTOMATION_MANIFEST.template.json"
+  "new_project_automation_manifest_template": "workflow/current/NEW_PROJECT_AUTOMATION_MANIFEST.template.json",
+  "authority_partition": {
+    "version_and_compatibility": "VERSION.json",
+    "sequence_and_artifact_model": "workflow/current/CHAPTER_PIPELINE.json",
+    "hard_prerequisites": "workflow/current/MACHINE_GATES.json",
+    "review_cadence_and_semantic_scope": "workflow/current/QUALITY_CYCLE_POLICY.json",
+    "numeric_and_publication_truth": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json"
+  }
 }

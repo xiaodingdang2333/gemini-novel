@@ -1,7 +1,7 @@
 {
   "schema_version": "1.6",
-  "pipeline_id": "SINGLE_STATE_IMMUTABLE_TASK_ATOMIC_PROMOTION_POST_VALIDATION",
-  "workflow_version": "3.1.3",
+  "pipeline_id": "SOURCE_RECEIPT_COMPACT_BUNDLE_ATOMIC_PROMOTION",
+  "workflow_version": "3.1.4",
   "integrity_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
   "ai_texture_scan_policy_ref": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
   "isolated_review_policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
@@ -73,29 +73,6 @@
     "result",
     "created_at"
   ],
-  "current_evidence_bundle_required_fields": [
-    "workflow_version",
-    "project_id",
-    "chapter",
-    "formal_ref",
-    "formal_utf8_sha256",
-    "review_receipt_ref",
-    "review_receipt_sha256",
-    "length",
-    "semantic_review",
-    "quality_extension",
-    "validation_fingerprint",
-    "final_decision"
-  ],
-  "quality_extension_binding_rules": [
-    "ai_texture_scan_runs_for_every_candidate_batch",
-    "isolated_review_runs_only_when_due_and_must_be_calibrated",
-    "project_requirements_compliance_required_only_when_nonempty_and_enabled",
-    "all_quality_receipts_bind_exact_current_candidate_sha256",
-    "quality_receipt_or_requirements_change_invalidates_previous_pass",
-    "server_reviewer_never_modifies_prose",
-    "automation_only_receipt_commit_does_not_retrigger_business_batch"
-  ],
   "current_chapter_binding_rules": [
     "task_workflow_and_ruleset_match_project_authority",
     "task_volume_plan_is_immutable_and_exists",
@@ -115,51 +92,103 @@
     "due_cycle_semantic_review_receipts_exist_before_remote_promotion_commit",
     "promotion_post_validation_failure_restores_pre_promotion_project_tree"
   ],
-  "chapter_length_policy": {
-    "measurement": "body_non_whitespace_characters_excluding_markdown_heading",
-    "target_source": "immutable_chapter_task_or_project_requirement_override",
-    "quality_over_padding": true,
-    "severe_short_default_threshold": 2000,
-    "recommended_default_range": {
-      "min": 2300,
-      "max": 2800
-    },
-    "machine_may_issue_length_exception": false,
-    "executor_review_may_override_numeric_failure": false,
-    "estimate_may_satisfy_gate": false,
-    "exception_invalidated_on_blob_change": true
-  },
-  "review_cycles": {
-    "chapter_fast_check": 1,
-    "server_deterministic_scan_per_candidate_batch": true,
-    "small_review": 5,
-    "web_session_handoff_default": 10,
-    "isolated_review_default_boundaries": [
-      3,
-      10,
-      20,
-      30
-    ],
-    "isolated_review_stable_interval_after_30": 20,
-    "volume_deep_review": true,
-    "global_review": 100,
-    "range_quality_claim_requires_explicit_project_integrity_receipt": true
-  },
   "writing_upload_separation": true,
   "candidate_validation_never_authorizes_prose": true,
   "public_publish_requires_separate_user_authorization": true,
-  "current_transaction_required_fields": [
-    "workflow_version",
-    "ruleset_id",
-    "chapter",
-    "status",
-    "state_before_ref",
-    "state_before_sha256",
-    "state_after_ref",
-    "state_after_sha256",
-    "authorization_ref",
-    "evidence_bundle_ref",
-    "formal_utf8_sha256",
-    "due_cycle_reviews"
-  ]
+  "numeric_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
+  "quality_cycle_policy_ref": "workflow/current/QUALITY_CYCLE_POLICY.json",
+  "evidence_bundle_models": {
+    "3.0": {
+      "status": "HISTORICAL_IMMUTABLE_COMPATIBILITY"
+    },
+    "3.1": {
+      "status": "CURRENT",
+      "required_fields": [
+        "schema_version",
+        "workflow_version",
+        "ruleset_id",
+        "project_id",
+        "chapter",
+        "draft_ref",
+        "formal_ref",
+        "formal_utf8_sha256",
+        "contract_ref",
+        "contract_content_sha256",
+        "authorization_ref",
+        "numeric",
+        "semantic_review",
+        "quality_extension",
+        "validation_fingerprint"
+      ],
+      "forbidden_alias_fields": [
+        "formal_path",
+        "task_ref",
+        "review_receipt_ref",
+        "review_receipt_sha256",
+        "length",
+        "semantic",
+        "continuity",
+        "creative_craft",
+        "source_contamination",
+        "quality_extension_evidence",
+        "final_decision"
+      ]
+    }
+  },
+  "transaction_models": {
+    "3.0": {
+      "status": "HISTORICAL_IMMUTABLE_COMPATIBILITY"
+    },
+    "3.1": {
+      "status": "HISTORICAL_IMMUTABLE_COMPATIBILITY"
+    },
+    "3.2": {
+      "status": "CURRENT",
+      "required_fields": [
+        "schema_version",
+        "commit_id",
+        "chapter",
+        "formal_version",
+        "status",
+        "formal_path",
+        "formal_utf8_sha256",
+        "state_before_ref",
+        "state_before_sha256",
+        "state_after_ref",
+        "state_after_sha256",
+        "authorization_ref",
+        "authorization_sha256",
+        "evidence_bundle_ref",
+        "evidence_bundle_sha256",
+        "ledger_ref",
+        "ledger_sha256",
+        "project_state_ref",
+        "workflow_version",
+        "ruleset_id",
+        "due_cycle_reviews"
+      ]
+    }
+  },
+  "ledger_models": {
+    "1.1": {
+      "status": "HISTORICAL_IMMUTABLE_COMPATIBILITY"
+    },
+    "1.2": {
+      "status": "CURRENT",
+      "required_fields": [
+        "schema_version",
+        "ledger_id",
+        "chapter",
+        "formal_path",
+        "formal_utf8_sha256",
+        "fact_delta",
+        "open_debts",
+        "semantic_review_ref",
+        "semantic_review_sha256",
+        "semantic_fact_delta_mode",
+        "status"
+      ]
+    }
+  },
+  "source_evidence_rule": "FORMAL_PASS_MUST_BE_REDERIVED_FROM_ORIGINAL_HASH_BOUND_RECEIPTS"
 }

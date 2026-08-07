@@ -4,9 +4,23 @@
   "title": "Evidence-backed chapter semantic review receipt",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "project_id", "chapter", "draft_sha256", "draft_byte_count", "reviewer_type", "review_result", "reviewed_at", "review_execution", "dimensions", "findings", "owner_approval"],
+  "required": [
+    "schema_version",
+    "project_id",
+    "chapter",
+    "draft_sha256",
+    "draft_byte_count",
+    "reviewer_type",
+    "review_result",
+    "reviewed_at",
+    "review_execution",
+    "dimensions",
+    "fact_delta",
+    "findings",
+    "owner_approval"
+  ],
   "properties": {
-    "schema_version": {"const": "2.0"},
+    "schema_version": {"const": "2.1"},
     "project_id": {"type": "string", "minLength": 1},
     "chapter": {"type": "string", "pattern": "^CH[0-9]{3}$"},
     "draft_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
@@ -15,7 +29,33 @@
     "review_result": {"enum": ["PASS", "PASS_WITH_OWNER_APPROVAL", "BLOCKED"]},
     "reviewed_at": {"type": "string", "format": "date-time"},
     "review_execution": {"$ref": "#/$defs/review_execution"},
-    "dimensions": {"type": "object", "minProperties": 9, "additionalProperties": {"$ref": "#/$defs/dimension"}},
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "native_language_quality",
+        "continuity",
+        "character_consistency",
+        "pacing_and_paid_hook",
+        "creative_craft",
+        "source_contamination",
+        "originality_risk",
+        "chinese_readability",
+        "platform_readability"
+      ],
+      "properties": {
+        "native_language_quality": {"$ref": "#/$defs/dimension"},
+        "continuity": {"$ref": "#/$defs/dimension"},
+        "character_consistency": {"$ref": "#/$defs/dimension"},
+        "pacing_and_paid_hook": {"$ref": "#/$defs/dimension"},
+        "creative_craft": {"$ref": "#/$defs/dimension"},
+        "source_contamination": {"$ref": "#/$defs/dimension"},
+        "originality_risk": {"$ref": "#/$defs/dimension"},
+        "chinese_readability": {"$ref": "#/$defs/dimension"},
+        "platform_readability": {"$ref": "#/$defs/dimension"}
+      }
+    },
+    "fact_delta": {"$ref": "#/$defs/fact_delta"},
     "findings": {"$ref": "#/$defs/nonempty_findings"},
     "owner_approval": {"$ref": "#/$defs/owner_approval"}
   },
@@ -54,6 +94,25 @@
         "result": {"enum": ["PASS", "BORDERLINE", "BLOCKED"]},
         "findings": {"$ref": "#/$defs/nonempty_findings"}
       }
+    },
+    "fact_delta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "facts_added",
+        "debts_opened",
+        "debts_resolved",
+        "character_state_changes",
+        "relationship_state_changes"
+      ],
+      "properties": {
+        "facts_added": {"type": "array", "items": {"type": "string", "minLength": 4}},
+        "debts_opened": {"type": "array", "items": {"type": "string", "minLength": 4}},
+        "debts_resolved": {"type": "array", "items": {"type": "string", "minLength": 4}},
+        "character_state_changes": {"type": "array", "items": {"type": "string", "minLength": 4}},
+        "relationship_state_changes": {"type": "array", "items": {"type": "string", "minLength": 4}}
+      },
+      "minProperties": 5
     },
     "review_execution": {
       "type": "object",
@@ -98,10 +157,10 @@
                   "PUBLISHED_FORMAL_EDIT",
                   "GATE_OVERRIDE"
                 ]
+              }
             },
             "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
             "overridden_gates": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
-          }
           }
         }
       ]

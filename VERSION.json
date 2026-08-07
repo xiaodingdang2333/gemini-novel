@@ -1,6 +1,6 @@
 {
   "schema_version": "2.6",
-  "canonical_workflow_version": "3.1.3",
+  "canonical_workflow_version": "3.1.4",
   "release_type": "PATCH",
   "released_at": "2026-08-05",
   "version_authority": "VERSION.json",
@@ -8,15 +8,15 @@
   "human_entry": "workflow/current/WORKFLOW_CURRENT.md",
   "machine_entry": "workflow/current/WORKFLOW_CURRENT.json",
   "effective_ruleset_manifest": "workflow/current/EFFECTIVE_RULESET.json",
-  "effective_ruleset_id": "NOVEL_WORKFLOW_3_1_3_EFFECTIVE_RULESET_20260805",
+  "effective_ruleset_id": "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260805",
   "canonical_runtime_entry": "scripts/novel_quality_runtime/validate_workflow.py",
   "canonical_chapter_runtime": "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
   "canonical_project_state_runtime": "scripts/novel_quality_runtime/validate_project_state.py",
-  "previous_canonical_version": "3.1.2",
-  "compatibility": "BACKWARD_COMPATIBLE_RELIABILITY_HARDENING",
+  "previous_canonical_version": "3.1.3",
+  "compatibility": "BACKWARD_COMPATIBLE_QUALITY_CONVERGENCE",
   "intent_routing": {
     "long_novel": {
-      "workflow_version": "3.1.3",
+      "workflow_version": "3.1.4",
       "pointer": "CURRENT.json",
       "status": "CANONICAL_ACTIVE"
     },
@@ -53,24 +53,32 @@
     "validate immutable prewrite artifacts against project authority instead of forcing the active runtime patch onto historical evidence",
     "make formal promotion remote-atomic across project cursors, story-stage rollover, evidence bundle completion, ledgers, transactions, evidence index, continuity, numeric integrity and post-validation",
     "require real due-cycle semantic review receipts before a promotion commit and never synthesize semantic review PASS claims in deterministic code",
-    "restore a project cache worktree to its exact pre-promotion project tree whenever post-promotion finalization fails"
+    "restore a project cache worktree to its exact pre-promotion project tree whenever post-promotion finalization fails",
+    "separate deterministic machine truth from semantic reviewer judgment so objective values have one authority",
+    "revalidate original semantic and immutable quality receipts from final formal bytes instead of trusting copied PASS fields",
+    "bind every due-cycle review to exact chapter range and formal SHA map",
+    "use compact 3.1 evidence bundles and exact 3.2 transaction bindings for new promotions while preserving historical bundles",
+    "make runtime schemas structural and keep current-version compatibility authority only in VERSION.json and runtime validators",
+    "remove historical one-off release patch scripts from the active ruleset and repository tree"
   ],
   "historical_records_policy": "Existing project receipts, past audit filenames and committed chapter evidence are immutable historical records and are not renamed.",
   "completed_task_workflow_policy": "Completed project-specific, chapter-range, batch, migration, export and hotfix workflows are archived by Git history and do not remain active GitHub Actions.",
   "forbidden_parallel_versioning": true,
-  "workflow_family_rule": "Only one active version is allowed inside each workflow family. Long-novel 3.1.3 and short-story 1.0 are separate intent-routed workflow families.",
+  "workflow_family_rule": "Only one active version is allowed inside each workflow family. Long-novel 3.1.4 and short-story 1.0 are separate intent-routed workflow families.",
   "compatible_project_workflow_versions": [
     "3.0.1",
     "3.1.0",
     "3.1.1",
     "3.1.2",
-    "3.1.3"
+    "3.1.3",
+    "3.1.4"
   ],
   "new_project_quality_workflow_versions": [
     "3.1.0",
     "3.1.1",
     "3.1.2",
-    "3.1.3"
+    "3.1.3",
+    "3.1.4"
   ],
   "compatible_project_ruleset_ids": [
     "NOVEL_WORKFLOW_3_0_1_EFFECTIVE_RULESET_20260724",
@@ -78,7 +86,8 @@
     "NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260803",
     "NOVEL_WORKFLOW_3_1_1_EFFECTIVE_RULESET_20260804",
     "NOVEL_WORKFLOW_3_1_2_EFFECTIVE_RULESET_20260805",
-    "NOVEL_WORKFLOW_3_1_3_EFFECTIVE_RULESET_20260805"
+    "NOVEL_WORKFLOW_3_1_3_EFFECTIVE_RULESET_20260805",
+    "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260805"
   ],
-  "project_compatibility_policy": "3.0.1 historical evidence remains valid; projects created under 3.1.0, 3.1.1 or 3.1.2 retain their project workflow authority under 3.1.3. Immutable prewrite artifacts are never rewritten only to match a runtime patch; compatible post-write evidence may record the runtime patch while preserving exact content bindings."
+  "project_compatibility_policy": "Compatible 3.x project authorities and immutable historical evidence remain valid under 3.1.4. Runtime PATCH upgrades do not require no-op project migration receipts; project-local mutation still requires explicit migration evidence."
 }
