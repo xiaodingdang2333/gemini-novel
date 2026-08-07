@@ -3,7 +3,8 @@ Description=Run Novel Production Dispatcher Every 30 Seconds
 
 [Timer]
 OnBootSec=30s
-OnUnitActiveSec=30s
+OnActiveSec=30s
+OnUnitInactiveSec=30s
 AccuracySec=1s
 Persistent=true
 Unit=novel-production-dispatcher.service
