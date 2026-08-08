@@ -42,7 +42,18 @@
   },
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
   "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
-  "project_requirements_compliance": null,
+  "project_requirements_compliance": {
+    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH030.json",
+    "sha256": "6a0389c405f208b91c633e4897aa07ab9bf4b3e997b63732cbcb0c1ff2a55be2",
+    "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
+    "chapter_sha256": {
+      "CH026": "4d16b443a03bedbc10080d2c24196a8332ee1cd745104b2042cab30d3ef01103",
+      "CH027": "5a2ce003eb57e2f22b09cd5850296627f44a6cb5b0ee11f6bada80aecb14f789",
+      "CH028": "6e0fb8972e7a87fc11fabcfb173a59181b9b73e111996431c32d7ce0a7c416a7",
+      "CH029": "743cdec5ad5ff4e54a26a9c79e2e2599be98b9e077c249152b2564b2eff42564",
+      "CH030": "1ebbc73b2ebe34496064cf883dbcbac6bfb678307b1b6d30df7384b73768b0e4"
+    }
+  },
   "ai_texture_scan": {
     "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
     "sha256": "aeadc2c686aafc11fd72c2d1b98691565ee4780120b500714bc79807bb47017a",
@@ -53,11 +64,16 @@
     "required": true,
     "reason": "BOUNDARY_CH030",
     "deferred": false,
-    "evidence": null
+    "evidence": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH026_CH030.json",
+      "sha256": "9f2afaa954b9f28e9263dfa21396f9c2de04b5cd5c65d271cc4c5f49c1237f09",
+      "result": "TARGETED_REVISION_REQUIRED",
+      "review_reason": "BOUNDARY_CH030",
+      "executor": "codex-cli-0.146.0:configured-default-model"
+    }
   },
   "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_MISSING:CH030",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "warnings": [],
   "chapter_sha256": {
@@ -67,7 +83,7 @@
     "CH029": "743cdec5ad5ff4e54a26a9c79e2e2599be98b9e077c249152b2564b2eff42564",
     "CH030": "1ebbc73b2ebe34496064cf883dbcbac6bfb678307b1b6d30df7384b73768b0e4"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_31f7fab7d29f01a0.json",
-  "receipt_sha256": "ba3e2c483d16a7bf8b741dc14b0377d43c090b187852dc9f20885004687bb580",
-  "generated_at": "2026-08-08T17:33:37.341564+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_08fbb96e79cb0f5e.json",
+  "receipt_sha256": "731ff6f0dd57e04759cf960fb964f554b08a494b7045633450a9206263afb433",
+  "generated_at": "2026-08-08T17:40:22.322612+00:00"
 }
