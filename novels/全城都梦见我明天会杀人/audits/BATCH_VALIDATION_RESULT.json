@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "309c5d60d2d21b5173dbe4b23c58bce6a0a277c8",
-  "fingerprint": "5517f865fb62a6b16f05d3fc0cb835c2d391d752e5072ac7a3f2379aa4e609ff",
+  "source_commit": "6df6007c79739ac970f7e3bd8aaf0a9daceabd01",
+  "fingerprint": "368581ae551637c792d865aaa3293a2cf0a2b99d8cd016c5efb1474b5904019f",
   "requested_range": "CH026-CH030",
   "promoted_range": null,
   "formal_until_before": 25,
@@ -408,87 +408,96 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "多方存证和现场移动通过发送回执、门禁、黄线与口头确认展开，没有写成流程清单。"
+              "定向修订后九秒内只保留自动发送回执、一次门禁和短距离入场，叙述时间与物理动作区分清楚。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "从17:16:49承接CH028授权完成，推进到17:16:58第三道门开启，时间和空间连续。"
+              "CH028已让程闻秋在17:16:40到达内通道，本章从17:16:49原地待命接续，17:16:58自然交给CH030。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋坚持证据先于立场，要求原始包分散留存，同时不把媒体变成替她站队的工具。"
+              "程闻秋不再亲手操作证据分发，只确认独立回执并保持手空着，证据边界一致。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "四份证据回执与三道门逐层推进，章末直接露出韩峥，形成进入17:17前最后一拍。"
+              "自动回执与最后一道门并行，九秒被写成主观拉长而非塞入大量现实操作，紧张感成立。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "‘先把发生过什么交给互不相识的人’把证据主题转化为人物选择，兼具情节功能和价值表达。"
+              "外围镜头看不到黄线、主控和记录员，强化‘真实画面裁掉上下文’而不需要旁白重复解释。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "异地医院、独立时间存证和媒体法务都是现实化第三方留存方式，无外部作品专用设定。"
+              "四路留存和现场门禁均承接本书内部既有行动。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "把预测社会里的自证困境转为去中心化证据留存，紧扣本书独有矛盾。"
+              "多节点事实留存与公共镜头误读继续紧扣本书预测社会机制。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "门禁与时间节点清晰，读者能准确理解程闻秋为何被移动以及谁授权了每一步。"
+              "时间点少而明确，物理动作数量有限，读者可以直观核算现场可行性。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "章节长度适中，持续有小目标完成，最后两秒形成极强翻页动力。"
+              "17:16:49到17:16:58形成高压短章段落，末尾等待医生口令的钩子直接衔接高潮。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "17:16:49时程闻秋已经在内通道黄线后完成身份和待命核验",
+            "预建证据包由韩峥个人终端和医院系统自动向四个独立节点发送并取得回执",
+            "17:16:55程闻秋进入备用协助标记但仍未接触器械",
+            "17:16:57韩峥再次确认授权持续有效"
+          ],
+          "debts_opened": [
+            "17:17医生是否会实际发出协助口令"
+          ],
+          "debts_resolved": [
+            "CH029九秒内跨多门、长对话和证据打包的物理时间矛盾已彻底消除"
+          ],
+          "character_state_changes": [
+            "程闻秋把控制权进一步交给可复核记录和现场医疗程序，只保留自己的选择权"
+          ],
+          "relationship_state_changes": [
+            "两人在最后一秒前只通过目光与持续授权确认协作，不用冗长对白替代现场行动"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH029_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "98ad2afd169a89547e1afe27dc25ca01772a8ed7fea5ae12aec26403130dfa58",
+        "receipt_path": "章节审查/CH029_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "847362f59a0c03284ef611fa5dd595bc03a1b08e6f18d2b4f1514f179be763e5",
         "draft_sha256": "18174d3340d6776361026f74f05c2b787f36295fc13da1c68fdb84d349e6c070",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH029_先把证据交给陌生人.md",
         "status": "BOUND",
@@ -615,7 +624,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-08T17:52:05.705942+00:00",
+  "checked_at": "2026-08-08T17:52:44.756514+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
