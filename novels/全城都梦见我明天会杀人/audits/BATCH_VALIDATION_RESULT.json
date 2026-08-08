@@ -2,9 +2,9 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "2381d97b26c541ecf30f8036914d8c3218c45675",
-  "fingerprint": "649685ae3c8862702fa7dc79d3e394c8a12c68470801787bb7cae563fc4be6b9",
-  "requested_range": "CH026-CH028",
+  "source_commit": "dcba2e70b7f6541c146639f44a19f4cdeaf51858",
+  "fingerprint": "045b1f036f41d6b3d3383dd09aa0c101064e2288dd0d45cdce54de7c9c1fae2e",
+  "requested_range": "CH026-CH029",
   "promoted_range": null,
   "formal_until_before": 25,
   "formal_until_after": 25,
@@ -181,9 +181,63 @@
         "byte_count": 8303,
         "line_count": 409
       }
+    },
+    {
+      "chapter": "CH029",
+      "draft_path": "草稿/CH029_先把证据交给陌生人.md",
+      "task_path": "章节合同/CH029_CONTRACT.json",
+      "authorization_path": "章节授权/CH029_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH029_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2200,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "62e0dedfc23f37906969abd85cce4fc6b7d387cdaf56e669037f7cfd7e21ff42"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2200,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH029_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ],
+      "draft_binding": {
+        "draft_ref": "草稿/CH029_先把证据交给陌生人.md",
+        "status": "BOUND",
+        "raw_sha256": "743cdec5ad5ff4e54a26a9c79e2e2599be98b9e077c249152b2564b2eff42564",
+        "byte_count": 6866,
+        "line_count": 331
+      }
     }
   ],
-  "checked_at": "2026-08-08T15:11:07.939644+00:00",
+  "checked_at": "2026-08-08T15:11:46.915946+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
@@ -209,23 +263,32 @@
         "raw_sha256": "0568b0961efbc1041d6587a828ecb5005027019ad9c19bd90192ae776eeac874",
         "byte_count": 8303,
         "line_count": 409
+      },
+      "CH029": {
+        "draft_ref": "草稿/CH029_先把证据交给陌生人.md",
+        "status": "BOUND",
+        "raw_sha256": "743cdec5ad5ff4e54a26a9c79e2e2599be98b9e077c249152b2564b2eff42564",
+        "byte_count": 6866,
+        "line_count": 331
       }
     },
     "chapter_sha256": {
       "CH026": "9e5e077d9e37808c25dabb830cef1c18fab49621a11040f1370b1471af7f92b4",
       "CH027": "834bcadf28c205742fae55d108ca7c024c5d425af2a6415cf8ef413ba6c041dc",
-      "CH028": "0568b0961efbc1041d6587a828ecb5005027019ad9c19bd90192ae776eeac874"
+      "CH028": "0568b0961efbc1041d6587a828ecb5005027019ad9c19bd90192ae776eeac874",
+      "CH029": "743cdec5ad5ff4e54a26a9c79e2e2599be98b9e077c249152b2564b2eff42564"
     },
-    "candidate_batch_sha256": "ea81adfc8c04f4590ba66c51eb7b6cba1cd7f9b246cf2c09d272f9dab20e3fb3",
+    "candidate_batch_sha256": "6a694a33f77d5a936d99882e2d68ad3fb91c1557103715e034c409d6307a34ed",
     "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
     "expected_project_requirements_compliance": {
-      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH028.json",
-      "range": "CH026_CH028",
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH029.json",
+      "range": "CH026_CH029",
       "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
       "chapter_sha256": {
         "CH026": "9e5e077d9e37808c25dabb830cef1c18fab49621a11040f1370b1471af7f92b4",
         "CH027": "834bcadf28c205742fae55d108ca7c024c5d425af2a6415cf8ef413ba6c041dc",
-        "CH028": "0568b0961efbc1041d6587a828ecb5005027019ad9c19bd90192ae776eeac874"
+        "CH028": "0568b0961efbc1041d6587a828ecb5005027019ad9c19bd90192ae776eeac874",
+        "CH029": "743cdec5ad5ff4e54a26a9c79e2e2599be98b9e077c249152b2564b2eff42564"
       },
       "required_result": "PASS"
     },
