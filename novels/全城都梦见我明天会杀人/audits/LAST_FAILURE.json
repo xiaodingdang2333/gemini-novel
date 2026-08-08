@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "9e1a36950051e6b6e3c16acbe576a921875a7ede",
-  "source_commit": "9e1a36950051e6b6e3c16acbe576a921875a7ede",
+  "input_commit": "95d093d02870c8cfdc80433a625048cb199525dc",
+  "source_commit": "95d093d02870c8cfdc80433a625048cb199525dc",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -283,87 +283,96 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "定向修订把风险沟通压缩为短确认，并用并行动作替代重复问答，紧急场景语感明显更真实。"
+              "程序问答已压缩为必要确认，新增内容主要由终端状态、通道占用和人员定位承担，现场语感自然。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "17:16:00至17:16:48时间线可承载当前台词与并行动作，且程闻秋在本章末已到内通道待命。"
+              "17:16:00至17:16:48连续推进；程闻秋在17:16:40前移到内通道，与CH029开头位置一致。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋继续确认医疗依据、本人授权和自身拒绝权，没有因梦境主动要求执行动作。"
+              "程闻秋仍不主动越线、不碰核心器械，并保留拒绝备用协助的权利；韩峥本人决定医疗授权。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "医疗确认、证据包预建、备用协助者前移三条线并行推进，倒计时压力更可信。"
+              "西侧备用人员状态作为快速可核验信息插入，没有增加新的现场流程，倒计时仍持续收紧。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "‘核心器械由医生控制、程闻秋仅可能推动限位机械柄’为公共梦境外观提供了具体而克制的现实解释。"
+              "后备护士随另一危重乘客转运、志愿者被跌倒伤员占用以及单向通道时间估算，直接闭合为何程闻秋成为最近备用者的现实因果。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "新增机械协助条件服务于本书既有异常装置与医疗场景，没有借用外部作品专属设定。"
+              "新增调度与现场任务均属于中央站既有应急环境，没有外部作品专名或专属桥段。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "现实医疗程序与公共梦境画面同形不同义的冲突保持本书不可替代性。"
+              "公共预测压力与现实医疗资源冲突继续服务本书独有机制，而非靠作者强行摆位。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "医疗信息维持高层、非参数化表达，读者能理解谁控制核心动作以及程闻秋的边界。"
+              "备用人员为何来不及通过三条状态和一条预计时间即可理解，信息明确。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "删掉冗长确认后节奏更快，17:16:48停在待命线形成自然续章。"
+              "正文2411字处于合同范围内，动作密度和紧张度适合移动端阅读。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "西侧后备护士正随另一危重乘客转运且不得脱岗",
+            "西侧急救志愿者正在处理跌倒伤员且不得离点",
+            "西侧至东侧最近通道因担架转运临时单向，备用人员无法在17:17前到达",
+            "程闻秋成为备用协助者有独立的距离、可用性和本人授权条件"
+          ],
+          "debts_opened": [
+            "监测是否最终恶化到必须启用程闻秋备用协助"
+          ],
+          "debts_resolved": [
+            "为何不提前调用更专业的西侧备用人员这一因果缺口已闭合"
+          ],
+          "character_state_changes": [
+            "程闻秋接受自己可能成为现实医疗备用协助者，但没有主动推进这一结果"
+          ],
+          "relationship_state_changes": [
+            "韩峥继续以本人授权而非梦境决定是否接受程闻秋作为备用协助者"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH028_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "a704f464f8bd2021f28a2dd519fe9e29787e1ea145b13a76a7d13aac71fa0c1a",
+        "receipt_path": "章节审查/CH028_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "792fc455e6a142563370cc43d854994a4b018a485580f4653217d8c8aed64fce",
         "draft_sha256": "d716be18492c6944d692573c0217a93daa97db717ce666a324c392fcc64a9a95",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH029",
@@ -580,10 +589,10 @@
       ]
     }
   ],
-  "fingerprint": "9fe38c49947d8389fb38f67f4779e2bb8e3f0c528f6f97418ead32016db59ab0",
+  "fingerprint": "fa31bc38ceca19ef99095ea9a5734657ac1261827b05a16ce08cf97a2341196f",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-08T18:10:23.630557+00:00",
+  "checked_at": "2026-08-08T18:11:37.825159+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "fd35e38b4554c5a7c33f2f9e2d8d4c56719e7838f00b9e2bfd59b98e6e397678",
