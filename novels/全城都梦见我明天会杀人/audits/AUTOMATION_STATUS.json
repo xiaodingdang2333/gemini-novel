@@ -3,43 +3,273 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "7f33f8877f4df54315e5985e74e4e056a5b5852b",
-  "source_commit": "7f33f8877f4df54315e5985e74e4e056a5b5852b",
+  "input_commit": "02f7203a764df21fdf591da70b3f95ec561f6bf7",
+  "source_commit": "02f7203a764df21fdf591da70b3f95ec561f6bf7",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 15,
   "formal_until_after": 15,
-  "discovered_range": null,
-  "requested_range": null,
+  "discovered_range": "CH016-CH020",
+  "requested_range": "CH016-CH020",
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
-  "first_blocked_chapter": null,
+  "first_blocked_chapter": "CH016",
   "blocking_reasons": [
-    "FORMAL_EVIDENCE_NOT_PASS:CH011",
-    "FORMAL_EVIDENCE_NOT_PASS:CH012",
-    "FORMAL_EVIDENCE_NOT_PASS:CH013",
-    "FORMAL_EVIDENCE_NOT_PASS:CH014",
-    "FORMAL_EVIDENCE_NOT_PASS:CH015"
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_RECEIPT_MISSING"
   ],
-  "batch_first_blocked_chapter": null,
+  "batch_first_blocked_chapter": "CH016",
   "batch_blocking_reasons": [
-    "FORMAL_EVIDENCE_NOT_PASS:CH011",
-    "FORMAL_EVIDENCE_NOT_PASS:CH012",
-    "FORMAL_EVIDENCE_NOT_PASS:CH013",
-    "FORMAL_EVIDENCE_NOT_PASS:CH014",
-    "FORMAL_EVIDENCE_NOT_PASS:CH015"
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_RECEIPT_MISSING"
   ],
   "chapter_results": [],
-  "validation_results": [],
-  "fingerprint": "c0126b032804f18be01732eb9e3e2ce993101f05f5adbad93871c61648b248e7",
+  "validation_results": [
+    {
+      "chapter": "CH016",
+      "draft_path": "草稿/CH016_那十一秒从没生成过.md",
+      "task_path": "章节合同/CH016_CONTRACT.json",
+      "authorization_path": "章节授权/CH016_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH016_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2255,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "bf1c0f9786eaa85addc946d2360d466d5d0a1fe22ccbc174f985f14eca343cab"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2255,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH016_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH017",
+      "draft_path": "草稿/CH017_规则允许它少给你一点.md",
+      "task_path": "章节合同/CH017_CONTRACT.json",
+      "authorization_path": "章节授权/CH017_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH017_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2240,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "1a21ec7ba1a0b7ce850e247b14b585fa990eaa10fcc8fff1202c0bdf32b7ed65"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2240,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH017_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH018",
+      "draft_path": "草稿/CH018_少十一秒，能救一千个人吗.md",
+      "task_path": "章节合同/CH018_CONTRACT.json",
+      "authorization_path": "章节授权/CH018_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH018_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2244,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "feecbf2e41edc070cdfe5e2b239da68b212e9327246f8e86f8488683412959de"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2244,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH018_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH019",
+      "draft_path": "草稿/CH019_他父亲没有犯罪，可也没有回来.md",
+      "task_path": "章节合同/CH019_CONTRACT.json",
+      "authorization_path": "章节授权/CH019_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH019_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2275,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "6e514493f3c7d6f7346f32bdc77d695b28cd201497570513d9fbab5377a9e3f0"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2275,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH019_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    },
+    {
+      "chapter": "CH020",
+      "draft_path": "草稿/CH020_她的工号变灰了.md",
+      "task_path": "章节合同/CH020_CONTRACT.json",
+      "authorization_path": "章节授权/CH020_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH020_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2382,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "b2793f2821aeae163f84d2fdaa71de77ce36accbe86ceec821904dff63931939"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2382,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH020_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    }
+  ],
+  "fingerprint": "bb7bfca3662e9d66abde4c0ca98a4c0e9bf8c2043663b34eb3858587b471abc5",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-08T06:44:58.705391+00:00",
+  "checked_at": "2026-08-08T06:49:42.790738+00:00",
   "needs_owner_action": false,
-  "retryable": false,
+  "retryable": true,
   "project_state_sha256": "84e09a3615266513423275278aade41a6f4d804851542fd4ee91e27d077292da",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {

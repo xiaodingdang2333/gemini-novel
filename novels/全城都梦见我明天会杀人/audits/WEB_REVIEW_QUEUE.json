@@ -2,35 +2,94 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH016-CH025",
   "context_range": "CH015-CH026",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "7f33f8877f4df54315e5985e74e4e056a5b5852b",
-    "fingerprint": "c0126b032804f18be01732eb9e3e2ce993101f05f5adbad93871c61648b248e7",
-    "requested_range": null,
+    "source_commit": "02f7203a764df21fdf591da70b3f95ec561f6bf7",
+    "fingerprint": "bb7bfca3662e9d66abde4c0ca98a4c0e9bf8c2043663b34eb3858587b471abc5",
+    "requested_range": "CH016-CH020",
     "promoted_range": null,
     "formal_until": 15,
-    "first_blocked_chapter": null,
+    "first_blocked_chapter": "CH016",
     "blocking_reasons": [
-      "FORMAL_EVIDENCE_NOT_PASS:CH011",
-      "FORMAL_EVIDENCE_NOT_PASS:CH012",
-      "FORMAL_EVIDENCE_NOT_PASS:CH013",
-      "FORMAL_EVIDENCE_NOT_PASS:CH014",
-      "FORMAL_EVIDENCE_NOT_PASS:CH015"
+      "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+      "SEMANTIC_REVIEW_RECEIPT_MISSING"
     ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
-    "chapter_bindings": {},
-    "chapter_sha256": {},
-    "candidate_batch_sha256": null,
+    "repair_required": true,
+    "chapter_bindings": {
+      "CH016": {
+        "draft_ref": "草稿/CH016_那十一秒从没生成过.md",
+        "status": "BOUND",
+        "raw_sha256": "0c8b09ecfd7eac5763d89ce0ca53c561a9022e3295f9c0a3bba446b4e4318a9a",
+        "byte_count": 7117,
+        "line_count": 373
+      },
+      "CH017": {
+        "draft_ref": "草稿/CH017_规则允许它少给你一点.md",
+        "status": "BOUND",
+        "raw_sha256": "a7bff8e99c81737013d7934df6cdea39e5d1f86dea5891126dec36103ba90cbb",
+        "byte_count": 7007,
+        "line_count": 309
+      },
+      "CH018": {
+        "draft_ref": "草稿/CH018_少十一秒，能救一千个人吗.md",
+        "status": "BOUND",
+        "raw_sha256": "9bf33e2b01f5472616faa13a4a9a316728c8df7d92f9c6b6e87fa8c5da6981d6",
+        "byte_count": 7085,
+        "line_count": 319
+      },
+      "CH019": {
+        "draft_ref": "草稿/CH019_他父亲没有犯罪，可也没有回来.md",
+        "status": "BOUND",
+        "raw_sha256": "a7ab0730e37da1d444edba86b779a5be91fa0472bc4d4cd36957c7cb3513a950",
+        "byte_count": 7260,
+        "line_count": 395
+      },
+      "CH020": {
+        "draft_ref": "草稿/CH020_她的工号变灰了.md",
+        "status": "BOUND",
+        "raw_sha256": "885dc0badbeee837dc3e10865b15ac0809364d3572e2792c417d442e20531fb2",
+        "byte_count": 7450,
+        "line_count": 395
+      }
+    },
+    "chapter_sha256": {
+      "CH016": "0c8b09ecfd7eac5763d89ce0ca53c561a9022e3295f9c0a3bba446b4e4318a9a",
+      "CH017": "a7bff8e99c81737013d7934df6cdea39e5d1f86dea5891126dec36103ba90cbb",
+      "CH018": "9bf33e2b01f5472616faa13a4a9a316728c8df7d92f9c6b6e87fa8c5da6981d6",
+      "CH019": "a7ab0730e37da1d444edba86b779a5be91fa0472bc4d4cd36957c7cb3513a950",
+      "CH020": "885dc0badbeee837dc3e10865b15ac0809364d3572e2792c417d442e20531fb2"
+    },
+    "candidate_batch_sha256": "4e99888ffa53d9504a4fbd616d64cba1b60689a7358a0405899ed0531a9ecc44",
     "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
-    "expected_project_requirements_compliance": null,
-    "expected_web_session_handoffs": [],
+    "expected_project_requirements_compliance": {
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH016_CH020.json",
+      "range": "CH016_CH020",
+      "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
+      "chapter_sha256": {
+        "CH016": "0c8b09ecfd7eac5763d89ce0ca53c561a9022e3295f9c0a3bba446b4e4318a9a",
+        "CH017": "a7bff8e99c81737013d7934df6cdea39e5d1f86dea5891126dec36103ba90cbb",
+        "CH018": "9bf33e2b01f5472616faa13a4a9a316728c8df7d92f9c6b6e87fa8c5da6981d6",
+        "CH019": "a7ab0730e37da1d444edba86b779a5be91fa0472bc4d4cd36957c7cb3513a950",
+        "CH020": "885dc0badbeee837dc3e10865b15ac0809364d3572e2792c417d442e20531fb2"
+      },
+      "required_result": "PASS"
+    },
+    "expected_web_session_handoffs": [
+      {
+        "path": "检查点/WEB_SESSION_HANDOFF_CH020.json",
+        "through_chapter": "CH020",
+        "candidate_batch_sha256": "4e99888ffa53d9504a4fbd616d64cba1b60689a7358a0405899ed0531a9ecc44",
+        "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
+        "required_status": "READY_FOR_NEW_WEB_SESSION"
+      }
+    ],
     "repair_order": [
       "chapter_review_receipts",
       "project_requirements_compliance",
