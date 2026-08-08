@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "quality_extension_version": "quality-extension-1.0.0",
+  "status": "BLOCKED",
+  "range": "CH026_CH030",
+  "legacy_default": false,
+  "config": {
+    "opening_review_required": true,
+    "initial_boundaries": [
+      10,
+      20,
+      30
+    ],
+    "stable_interval": 20,
+    "recent_formal_window": 20,
+    "hard_warning_codes": [],
+    "web_session_handoff_interval": 10
+  },
+  "project_requirements": {
+    "schema_version": "1.0",
+    "policy_version": "project-requirements-1.0.0",
+    "status": "PASS",
+    "enabled": true,
+    "is_empty": false,
+    "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
+    "source_files": [
+      {
+        "path": "项目级要求/README.md",
+        "sha256": "55a0120dc5afa500ec705097e5c8e1b9f6cd3764e658a459711db0ecfb1c9fde",
+        "byte_count": 1144
+      },
+      {
+        "path": "项目级要求/职业与制度表达.md",
+        "sha256": "ce3f67559dc85f19a53acee13e432c2341f2ae80ad47e4c023b9d54fb3b8d29b",
+        "byte_count": 1140
+      }
+    ],
+    "structured_overrides": {},
+    "blocking_reasons": [],
+    "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
+    "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1"
+  },
+  "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+  "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
+  "project_requirements_compliance": {
+    "schema_version": "1.0",
+    "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
+    "range": "CH026_CH030",
+    "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
+    "chapter_sha256": {
+      "CH026": "fca8a393a426c2b76a7998c580cc0b4b61ea081c927b351e5ad270fa593bb5e5",
+      "CH027": "5a2ce003eb57e2f22b09cd5850296627f44a6cb5b0ee11f6bada80aecb14f789",
+      "CH028": "42a42a602ab388bc48e18b9748d38efbb6af8f44848265047a98c72171b9d7ef",
+      "CH029": "18174d3340d6776361026f74f05c2b787f36295fc13da1c68fdb84d349e6c070",
+      "CH030": "2d1953cfb036e78503c26ee22757658dd42a677ff653a2da05b4d550d98e0430"
+    },
+    "reviewed_by": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW",
+    "reviewed_at": "2026-08-08T17:45:15+00:00",
+    "result": "PASS",
+    "findings": [
+      "CH026定向删减了重复机制归纳后，职业与制度信息主要由护栏分流、现场广播、纸本事实记录和公开直播行为承载，读者无需理解抽象系统术语。",
+      "CH028修订后明确核心医疗定位、固定和主控始终由医护承担，程闻秋仅作为经过本人授权的备用第四协助者，可能按口令推动一次限位机械柄，职业边界和现实责任关系清楚。",
+      "CH028至CH029把证据包预建、程闻秋前移待命和最终四路发送重新分配到可承载的时间段，17:16:49后只剩自动回执、一次门禁与短距离入场，物理时间线合理。",
+      "程闻秋始终没有恢复停职后的内部数据库权限、借韩峥工作权限或主动越过现场门禁；所有前移、待命和最终协助均有可见请求编号、本人授权与医疗口令。",
+      "韩峥继续独立管理自己的病历、梦境原始记录和医疗授权，明确‘这是我的身体’与持续授权，人物主体性未被女主或制度替代。",
+      "CH030修订后通过医护主控、限位机械柄、实时记录终端和外围镜头取景差异呈现‘画面一致但上下文缺失’，减少旁白主题宣告而保持核心承诺。",
+      "本批没有提前揭露明日梦终极真相，也没有把系统简单写成阴谋；即使17:17关键画面成真，正文仍只确认事件性质待定并保留预测公共价值争论。",
+      "未发现外部作品专名、标志性句式或连续桥段污染；医疗描写维持非参数化和非操作化，只说明角色责任边界与动作结果。"
+    ]
+  },
+  "ai_texture_scan": {
+    "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
+    "sha256": "f7b1d3ef261ddc784050e47f424f5a441358b1009c8268d551e865a1b0f7bd77",
+    "result": "PASS",
+    "warning_count": 0
+  },
+  "isolated_review": {
+    "required": true,
+    "reason": "BOUNDARY_CH030",
+    "deferred": false,
+    "evidence": null
+  },
+  "blocking_reasons": [
+    "WEB_SESSION_HANDOFF_INVALID:CH030",
+    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+  ],
+  "warnings": [],
+  "chapter_sha256": {
+    "CH026": "fca8a393a426c2b76a7998c580cc0b4b61ea081c927b351e5ad270fa593bb5e5",
+    "CH027": "5a2ce003eb57e2f22b09cd5850296627f44a6cb5b0ee11f6bada80aecb14f789",
+    "CH028": "42a42a602ab388bc48e18b9748d38efbb6af8f44848265047a98c72171b9d7ef",
+    "CH029": "18174d3340d6776361026f74f05c2b787f36295fc13da1c68fdb84d349e6c070",
+    "CH030": "315b0b7071f5b10de0a84d18f9e44014fd048a9e67722ac1fd19eb11f60f60fe"
+  }
+}
