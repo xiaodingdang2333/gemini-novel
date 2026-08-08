@@ -31,10 +31,13 @@ def validate_server_preflight(env: Mapping[str, str] | None = None) -> list[str]
     else:
         head = _git_output(source_repo, "rev-parse", "HEAD")
         remote = _git_output(source_repo, "rev-parse", "origin/main")
-        branch = _git_output(source_repo, "branch", "--show-current")
         dirty = _git_output(source_repo, "status", "--porcelain")
-        if branch != "main":
-            reasons.append("SERVER_SOURCE_REPO_NOT_MAIN")
+        # The runtime checkout may legitimately retain a legacy local branch name
+        # after that feature branch has been merged/deleted remotely.  Requiring the
+        # literal branch name "main" turns an otherwise byte-identical checkout into
+        # a permanent dispatcher outage.  Exact HEAD equality with origin/main plus
+        # a clean worktree is the stronger authority check: the executed source is
+        # canonical regardless of the local ref label.
         if head is None or remote is None or head != remote:
             reasons.append("SERVER_SOURCE_REPO_NOT_AT_ORIGIN_MAIN")
         if dirty:
