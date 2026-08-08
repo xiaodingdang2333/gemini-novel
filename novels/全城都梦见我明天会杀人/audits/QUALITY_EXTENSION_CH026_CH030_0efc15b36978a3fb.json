@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "quality_extension_version": "quality-extension-1.0.0",
+  "status": "BLOCKED",
+  "range": "CH026_CH030",
+  "legacy_default": false,
+  "config": {
+    "opening_review_required": true,
+    "initial_boundaries": [
+      10,
+      20,
+      30
+    ],
+    "stable_interval": 20,
+    "recent_formal_window": 20,
+    "hard_warning_codes": [],
+    "web_session_handoff_interval": 10
+  },
+  "project_requirements": {
+    "schema_version": "1.0",
+    "policy_version": "project-requirements-1.0.0",
+    "status": "PASS",
+    "enabled": true,
+    "is_empty": false,
+    "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
+    "source_files": [
+      {
+        "path": "项目级要求/README.md",
+        "sha256": "55a0120dc5afa500ec705097e5c8e1b9f6cd3764e658a459711db0ecfb1c9fde",
+        "byte_count": 1144
+      },
+      {
+        "path": "项目级要求/职业与制度表达.md",
+        "sha256": "ce3f67559dc85f19a53acee13e432c2341f2ae80ad47e4c023b9d54fb3b8d29b",
+        "byte_count": 1140
+      }
+    ],
+    "structured_overrides": {},
+    "blocking_reasons": [],
+    "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
+    "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1"
+  },
+  "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+  "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
+  "project_requirements_compliance": {
+    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH030.json",
+    "sha256": "95da9fc84038d06c9f42575235b803be6b6a4450deceb92734b70e442acc886e",
+    "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
+    "chapter_sha256": {
+      "CH026": "fca8a393a426c2b76a7998c580cc0b4b61ea081c927b351e5ad270fa593bb5e5",
+      "CH027": "5a2ce003eb57e2f22b09cd5850296627f44a6cb5b0ee11f6bada80aecb14f789",
+      "CH028": "42a42a602ab388bc48e18b9748d38efbb6af8f44848265047a98c72171b9d7ef",
+      "CH029": "18174d3340d6776361026f74f05c2b787f36295fc13da1c68fdb84d349e6c070",
+      "CH030": "315b0b7071f5b10de0a84d18f9e44014fd048a9e67722ac1fd19eb11f60f60fe"
+    }
+  },
+  "ai_texture_scan": {
+    "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
+    "sha256": "f7b1d3ef261ddc784050e47f424f5a441358b1009c8268d551e865a1b0f7bd77",
+    "result": "PASS",
+    "warning_count": 0
+  },
+  "isolated_review": {
+    "required": true,
+    "reason": "BOUNDARY_CH030",
+    "deferred": false,
+    "evidence": null
+  },
+  "blocking_reasons": [
+    "WEB_SESSION_HANDOFF_INVALID:CH030"
+  ],
+  "warnings": [],
+  "chapter_sha256": {
+    "CH026": "fca8a393a426c2b76a7998c580cc0b4b61ea081c927b351e5ad270fa593bb5e5",
+    "CH027": "5a2ce003eb57e2f22b09cd5850296627f44a6cb5b0ee11f6bada80aecb14f789",
+    "CH028": "42a42a602ab388bc48e18b9748d38efbb6af8f44848265047a98c72171b9d7ef",
+    "CH029": "18174d3340d6776361026f74f05c2b787f36295fc13da1c68fdb84d349e6c070",
+    "CH030": "315b0b7071f5b10de0a84d18f9e44014fd048a9e67722ac1fd19eb11f60f60fe"
+  }
+}
