@@ -2,16 +2,16 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "3bd73f552f1ea1efb583c8974ab9ceec3670465b",
-  "fingerprint": "424ed7b021c1fb80f65d20c2d133833406106b45de85cd0543ae615835148fe0",
+  "source_commit": "5c35e0e80b7620b5dce78e9bca6933a6c36aa9d8",
+  "fingerprint": "8dea09007cc7e109a561ac3e56c46b7810d955da16eaf11a1dd64bea0b5ac85f",
   "requested_range": "CH016-CH020",
   "promoted_range": null,
   "formal_until_before": 15,
   "formal_until_after": 15,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH018",
+  "first_blocked_chapter": "CH016",
   "blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "chapter_results": [
     {
@@ -279,7 +279,7 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -316,7 +316,7 @@
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "商场、客车和医院案例均服务于本书预警治理机制，没有复用外部作品的标志性灾难、专名、台词或反派论证模板。"
+              "商场、客车和医院案例均服务于本书预警治理机制，没有复用外部作品的标志性灾难、专名、台词或既有反派论证结构。"
             ]
           },
           "originality_risk": {
@@ -338,22 +338,35 @@
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "顾明远提供的历史事故显示统一风险提示曾在客运车故障和医院供氧风险中让现实提前行动并避免人员暴露于危险",
+            "北港地下商场旧事故中不同梦境信息造成撤离意见分裂，延误与实际死亡共同成为后来最小必要展示规则的重要历史理由",
+            "顾明远曾在一次未得到有效预警的大型踩踏事故中失去家人，因此真实相信减少未知能够降低死亡"
+          ],
+          "debts_opened": [
+            "当最小展示确实提高部分公共事件的避险效率时，制度应如何计入被省略上下文和提前限制造成的个人损失"
+          ],
+          "debts_resolved": [],
+          "character_state_changes": [
+            "程闻秋明确接受明日梦存在真实救人收益，但坚持收益不能自动授权对尚未发生行为的个人无限处置",
+            "韩峥决定重新打开父亲当年的未来犯罪案验证审核与提前控制的长期代价"
+          ],
+          "relationship_state_changes": [
+            "程闻秋与顾明远的冲突从是否承认系统价值转为如何同时核算公共安全收益与个人权利代价"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH018_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "88ba0c72d06fe179353543da64bcffdaba74b33318590d134fbb55794f8ade76",
+        "receipt_path": "章节审查/CH018_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "49b737467d47df3aaac9d3b96d8d1c8cfc42ae8a682d62ec0fc3b1ca67680e70",
         "draft_sha256": "9bf33e2b01f5472616faa13a4a9a316728c8df7d92f9c6b6e87fa8c5da6981d6",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH018_少十一秒，能救一千个人吗.md",
         "status": "BOUND",
@@ -608,11 +621,11 @@
       }
     }
   ],
-  "checked_at": "2026-08-08T06:55:36.815561+00:00",
+  "checked_at": "2026-08-08T06:58:54.768768+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": true,
+    "repair_required": false,
     "chapter_bindings": {
       "CH016": {
         "draft_ref": "草稿/CH016_那十一秒从没生成过.md",

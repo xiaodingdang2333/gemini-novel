@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "3bd73f552f1ea1efb583c8974ab9ceec3670465b",
-  "source_commit": "3bd73f552f1ea1efb583c8974ab9ceec3670465b",
+  "input_commit": "5c35e0e80b7620b5dce78e9bca6933a6c36aa9d8",
+  "source_commit": "5c35e0e80b7620b5dce78e9bca6933a6c36aa9d8",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -16,13 +16,13 @@
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH018",
+  "first_blocked_chapter": "CH016",
   "blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
-  "batch_first_blocked_chapter": "CH018",
+  "batch_first_blocked_chapter": "CH016",
   "batch_blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -277,7 +277,7 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -314,7 +314,7 @@
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "商场、客车和医院案例均服务于本书预警治理机制，没有复用外部作品的标志性灾难、专名、台词或反派论证模板。"
+              "商场、客车和医院案例均服务于本书预警治理机制，没有复用外部作品的标志性灾难、专名、台词或既有反派论证结构。"
             ]
           },
           "originality_risk": {
@@ -336,22 +336,35 @@
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "顾明远提供的历史事故显示统一风险提示曾在客运车故障和医院供氧风险中让现实提前行动并避免人员暴露于危险",
+            "北港地下商场旧事故中不同梦境信息造成撤离意见分裂，延误与实际死亡共同成为后来最小必要展示规则的重要历史理由",
+            "顾明远曾在一次未得到有效预警的大型踩踏事故中失去家人，因此真实相信减少未知能够降低死亡"
+          ],
+          "debts_opened": [
+            "当最小展示确实提高部分公共事件的避险效率时，制度应如何计入被省略上下文和提前限制造成的个人损失"
+          ],
+          "debts_resolved": [],
+          "character_state_changes": [
+            "程闻秋明确接受明日梦存在真实救人收益，但坚持收益不能自动授权对尚未发生行为的个人无限处置",
+            "韩峥决定重新打开父亲当年的未来犯罪案验证审核与提前控制的长期代价"
+          ],
+          "relationship_state_changes": [
+            "程闻秋与顾明远的冲突从是否承认系统价值转为如何同时核算公共安全收益与个人权利代价"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH018_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "88ba0c72d06fe179353543da64bcffdaba74b33318590d134fbb55794f8ade76",
+        "receipt_path": "章节审查/CH018_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "49b737467d47df3aaac9d3b96d8d1c8cfc42ae8a682d62ec0fc3b1ca67680e70",
         "draft_sha256": "9bf33e2b01f5472616faa13a4a9a316728c8df7d92f9c6b6e87fa8c5da6981d6",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH019",
@@ -585,18 +598,18 @@
       "reasons": []
     }
   ],
-  "fingerprint": "424ed7b021c1fb80f65d20c2d133833406106b45de85cd0543ae615835148fe0",
+  "fingerprint": "8dea09007cc7e109a561ac3e56c46b7810d955da16eaf11a1dd64bea0b5ac85f",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-08T06:55:36.815561+00:00",
+  "checked_at": "2026-08-08T06:58:54.768768+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "84e09a3615266513423275278aade41a6f4d804851542fd4ee91e27d077292da",
+  "project_state_sha256": null,
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
-    "status": "PASS",
+    "status": "BLOCKED",
     "range": "CH016_CH020",
     "legacy_default": false,
     "config": {
@@ -658,13 +671,19 @@
     "isolated_review": {
       "required": true,
       "reason": "BOUNDARY_CH020",
-      "deferred": true,
-      "evidence": null
+      "deferred": false,
+      "evidence": {
+        "ref": "audits/ISOLATED_CODEX_REVIEW_CH016_CH020.json",
+        "sha256": "aef37ce3ae642860f8fda6febfec58b5ef266fd2244c81b3c0a93f874e7c6928",
+        "result": "TARGETED_REVISION_REQUIRED",
+        "review_reason": "BOUNDARY_CH020",
+        "executor": "codex-cli-0.146.0:configured-default-model"
+      }
     },
-    "blocking_reasons": [],
-    "warnings": [
-      "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
+    "blocking_reasons": [
+      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
     ],
+    "warnings": [],
     "chapter_sha256": {
       "CH016": "0c8b09ecfd7eac5763d89ce0ca53c561a9022e3295f9c0a3bba446b4e4318a9a",
       "CH017": "a7bff8e99c81737013d7934df6cdea39e5d1f86dea5891126dec36103ba90cbb",
@@ -672,7 +691,7 @@
       "CH019": "a7ab0730e37da1d444edba86b779a5be91fa0472bc4d4cd36957c7cb3513a950",
       "CH020": "885dc0badbeee837dc3e10865b15ac0809364d3572e2792c417d442e20531fb2"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH016_CH020_e6071c4d1328e14f.json",
-    "receipt_sha256": "b98922cabf65b194530bbfeb472d79f74c49f2857447263990ef3ad7aa209b0e"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH016_CH020_2468a01bdff14081.json",
+    "receipt_sha256": "d3a69e3c08ee3bad5583e92f0832064716b72d6d8680b728bee922d91b272fb1"
   }
 }
