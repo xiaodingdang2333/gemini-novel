@@ -3,29 +3,24 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "c34b102f463629e0c30b51ba92f3cf284f7bf987",
-  "source_commit": "c34b102f463629e0c30b51ba92f3cf284f7bf987",
+  "input_commit": "21aa354f9b6e7ad74338cac9a64a2ec754ac4175",
+  "source_commit": "21aa354f9b6e7ad74338cac9a64a2ec754ac4175",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 20,
-  "formal_until_after": 20,
+  "formal_until_after": 25,
   "discovered_range": "CH021-CH025",
   "requested_range": "CH021-CH025",
-  "processed_range": null,
-  "promoted_range": null,
-  "status": "BLOCKED",
-  "first_blocked_chapter": "CH021",
-  "blocking_reasons": [
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
-  ],
-  "batch_first_blocked_chapter": "CH021",
-  "batch_blocking_reasons": [
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
-  ],
-  "chapter_results": [],
-  "validation_results": [
+  "processed_range": "CH021-CH025",
+  "promoted_range": "CH021-CH025",
+  "status": "PASS",
+  "first_blocked_chapter": null,
+  "blocking_reasons": [],
+  "batch_first_blocked_chapter": null,
+  "batch_blocking_reasons": [],
+  "chapter_results": [
     {
       "chapter": "CH021",
       "draft_path": "草稿/CH021_那场梦救过我妈.md",
@@ -51,27 +46,95 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "林知夏的反对从维修单、烟道脱落和母亲获救的具体经历进入，不用抽象观点先行；程闻秋的回应也始终落在停职通知和规则摘录上。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "紧接CH020的16:58开门场景，从16:59推进到17:02，并承接林知夏‘明日梦救过我家人’的章末问题与程闻秋已停职的权限边界。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋没有因林知夏的私人情感退让证据标准，也没有把明日梦整体定性为骗局；面对企业材料时先核授权和来源，再决定能看什么。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "好友真实获救案例先形成私人压力，随后维修单与停职通知并置，再由许越劳动争议材料把价值冲突转成可核验新案件，章末直接落到09:08停职。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "普通受益者不是制度代言人，林知夏既珍惜明日梦救母的价值又愿意提供可能反证制度的材料，使冲突具有人情与证据的双重压力。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "燃气维修、记者受托材料与明日梦争议均由本书已有社会设定自然发展，没有外部作品专名、标志性台词或连续事件结构复用。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "本章没有走‘好友突然倒戈’或‘系统全是骗局’的简化路线，而让受益者要求保住预警价值，同时把裁决权问题单独拆出。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "维修单、授权页和停职通知承担大部分信息，制度概念只用‘梦可以提醒，但不能直接决定一个人是谁’这一层生活化差异呈现。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "17:17倒计时持续存在，私人冲突有情绪张力，企业新案又在章末快速建立下章目标，阅读动力连续。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "林知夏三年前因明日梦看见母亲倒在浴室而强行安排燃气热水器检修，维修单确认烟道接口脱落，风险因此提前解除",
+            "林知夏作为真实受益者担心程闻秋的调查最终会让明日梦被整体否定，但接受‘预警价值与现实裁决权需要分开’这一调查方向",
+            "林知夏受员工许越委托持有可外部核验的劳动争议材料；许越因一条拷贝公司机密的明日梦在09:08被停职，材料来源不依赖程闻秋已失效的内部权限"
+          ],
+          "debts_opened": [
+            "许越的现实拷贝动作是否由停职后的处置链创造条件，以及该动作的真实意义是什么"
+          ],
+          "debts_resolved": [
+            "林知夏所说‘明日梦救过我家人’的具体事实得到维修单和检修结果支持"
+          ],
+          "character_state_changes": [
+            "程闻秋更明确地把调查目标表述为核验社会如何使用梦境，而非证明明日梦整体无用"
+          ],
+          "relationship_state_changes": [
+            "林知夏从单纯反对程闻秋调查转为在保留明日梦救人价值的前提下提供可核验企业争议材料"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH021_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH021_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "c4123c72d998fe6f6e577603356d5bb6ca6f872e70b24f4fe4eef5de9b794cb9",
+        "draft_sha256": "6dcfa0398ce265d779d5344015ff40bc5e3f9084d7e83ba474a60f0f7bd52198",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH022",
@@ -98,27 +161,93 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "企业案件通过终端禁写规则、IT工单、购买U盘时间和申诉材料逐步展开，技术信息都落在普通工作动作上，没有堆砌安全术语。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH021章末09:08停职，从08:47以前倒查许越条件，再顺序推进到13:51监控；17:02至17:05的当前倒计时保持连续。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋多次拒绝把‘没有同类导出条件’扩大成‘绝不可能泄密’，仍只记录现有材料支持的最小结论，符合其事故调查方法。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "无U盘写入权限、停职、自证要求、购买U盘和临时开放写入权限形成逐级因果推进，章末监控画面与梦境外观开始重合。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "企业并非故意制造泄密，而是在保密和劳动争议程序中一步步创造出梦境所需条件，冲突来自合理措施的组合而非单一恶意。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "劳动争议、终端权限和申诉取证全部服务本书‘提前处置改变现实’主线，没有借用外部作品的公司、技术系统或事件桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "关键突破不是发现公司造假，而是发现个人U盘和写入权限在风险提示后才出现，使自证行为成为预测链的一部分。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "时间戳虽然密集，但每一段都回答一个明确问题：原来能不能拷、为何停职、为何买盘、谁开放权限，逻辑容易跟随。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "案件持续产生新证据而非重复讨论制度，17:05翻开监控截图形成强章末兑现期待。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "许越所在研发终端在明日梦风险提醒前默认禁止向个人移动介质写入，过去三个月没有例外申请，且他无权打开Q7六个核心文件",
+            "09:08停职、09:11账户冻结和后续自证要求先于现实拷贝发生；许越在12:41购买个人U盘，并因停职交接在13:36获得公司临时开放的移动存储写入权限",
+            "许越为了劳动争议申诉要求保存终端外设审计和Q7访问证据，公司当时未直接提供完整后台审计，促使他整理本机工作记录"
+          ],
+          "debts_opened": [
+            "13:51许越进入Q7目录后实际复制了哪些文件、U盘是否离开现场以及系统将如何统计该事件"
+          ],
+          "debts_resolved": [
+            "许越在风险提示出现前已经具备同类个人U盘导出条件这一假设不受现有材料支持"
+          ],
+          "character_state_changes": [
+            "程闻秋在失去官方权限后仍能用当事人授权和外部可核材料重建因果链，调查方法从机构权限转向证据来源控制"
+          ],
+          "relationship_state_changes": []
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH022_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH022_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "ad692cfa323fc6eb97df1863820d588f6fd2179312831052511fa95925b2c408",
+        "draft_sha256": "08965a7341760c8954627c839cbd045e9b2ae8cf81d85f5e98446455c67f4bfa",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH023",
@@ -145,27 +274,96 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "监控秒点、十二个文件、封存单和企业公开回应交替推进，人物判断始终围绕现实动作和证据，不靠长段概念说明。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接接CH022的13:51监控，确认现实动作与梦境外观和台词高度重合，并在17:07至17:08把公司公开回应纳入新的现实反馈。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋承认许越确实复制了一份内部接口清单，没有为了主线把他洗成完全无违规者；同时拒绝把真实复制自动等同于商业秘密外泄。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "先兑现‘预测又准了’的表面结果，再逐层拆开文件等级、U盘封存和处置回执，最后把周祁、韩峥父亲、许越三个样本并列，顺畅进入跨案归纳。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "最有力的冲突来自一条每个字段都可为真的成功记录：动作发生、外泄未发生、处置有效；问题在于记录没有突出自身对动作条件的参与。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "企业公告、劳动争议和个人风险反馈均由本书制度逻辑推出，没有外部作品专名、标志性语句或连续桥段借用。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "本章避免‘预测其实完全错了’的常规翻案，让预测动作高度命中、员工也确有规则违规，从而把争议推进到因果与法律意义。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "‘动作发生／外泄没发生’这一拆分足够直观，复杂的行为意义由封存时间和文件分类自然说明。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "监控与梦境逐帧相似提供即时兑现，企业公告又迅速把事件包装成成功案例，章末三案并列形成更大的机制悬念。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "13:51许越在监督交接会议室内使用个人U盘复制Q7目录下十二个文件，其中一份为内部接口清单但没有核心文件",
+            "13:53后U盘在双方签字下封存，后续检测未见再次读取、上传或转发，商业秘密没有实际外泄",
+            "许越个人风险页面和远澜科技公开回应都把现实复制动作记为核心行为命中，并把未外泄解释为提前处置有效",
+            "许越在现实复制前已于11:26主动申请保全当天监控与终端审计，使‘他从一开始就计划秘密外泄’缺少简单动机支持"
+          ],
+          "debts_opened": [
+            "三个不同场景的提前处置是否具有可复核的共同结构，以及该结构能否解释17:17现实正在收敛的方式"
+          ],
+          "debts_resolved": [
+            "许越梦境中的复制核心动作是否现实发生已得到监控、文件清单和封存记录确认；动作命中但外泄意义不能直接等同"
+          ],
+          "character_state_changes": [
+            "林知夏开始区分‘梦提醒了原本已存在的危险’与‘提醒之后现实条件才长出危险动作’两类情况"
+          ],
+          "relationship_state_changes": [
+            "林知夏不再只以母亲获救经验反对调查，而开始参与对企业案因果顺序的复核"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH023_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH023_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "e4418fe6e8f96f662250a1daed253333346b242eb299b2458b04c52d7e05b76e",
+        "draft_sha256": "cbb3f889d50e11a9a4fc0241c6038b4a31c640cc0a896819c33a24aad16e1766",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH024",
@@ -192,27 +390,97 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "三案比较使用‘预测前—预测后处置—可选空间’纸面栏目和电话复核，抽象规律由具体节点支撑，概念表达控制在读者可跟随范围。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "从CH023章末三个名字继续，准确引用周祁被处置推入西侧走廊、韩峥父亲长期退路减少和许越导出条件后生的既有事实，17:08推进到17:11。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋主动划掉‘只要大家都信梦就会实现’这种过大结论，只保留可复核假设；韩峥则自行承认审核措施可能成为因果链的一部分。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "三案快速叠加后立刻接韩峥现场电话，再把规律套向当前17:17；章末个人管控通知同时‘禁入核心区’又‘要求去东侧观察点’，强力进入下一章。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章不靠系统幕后解释，而从三种尺度不同的现实处置抽出共同结构，并明确保留人物自主选择和多因性，避免宿命论。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "校园、家庭旧案、企业停职与17:17管控均来自本书正式事实，没有外部作品事件模型或专门术语移植。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "规律不是简单‘相信就成真’，而是‘参与者越多、措施越一致，偏离展示路径的现实成本可能越高’，保留可证伪性和社会机制辨识度。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "箭头链和‘越多人提前按同一个结果行动，别的路就越难走’把复杂假设压成直白表达，同时正文仍显示限制条件。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "阶段性规律兑现后立刻出现女主被要求靠近中央站的新措施，理论发现马上转成个人危险，节奏紧。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "程闻秋把周祁、韩峥父亲和许越三个案件统一按预测前条件、预测后处置、可选空间变化和最终动作进行比较",
+            "现有三案支持一个可复核假设：预测成为现实行动依据后会改变当事人的可选空间，参与者越多且措施越一致，偏离被展示路径的现实成本可能越高",
+            "韩峥主动承认自己过去把隔离、调岗和限制工具更多当成处置成本，现在认为审核和限制措施可能成为后续行为的原因之一",
+            "17:11程闻秋收到新管控通知：仍禁止进入中央站核心区，但必须在17:12前前往中央站东侧核心区外临时观察点"
+          ],
+          "debts_opened": [
+            "17:17当前围观、布控、路线和集中保护是否正在按同一结构把程闻秋与韩峥推向中央站"
+          ],
+          "debts_resolved": [
+            "跨校园、家庭旧案和企业场景的提前处置共同结构得到阶段性归纳，但仍未被扩张为普遍必然规律"
+          ],
+          "character_state_changes": [
+            "韩峥从相信严格审核主要是风险刹车，转为承认审核制度本身也可能进入因果链",
+            "程闻秋获得可用于17:17现场逐项核对的收敛假设"
+          ],
+          "relationship_state_changes": [
+            "韩峥与程闻秋在物理隔离状态下仍按合法公开信息协作，且男主开始主动承担审核制度的因果责任"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH024_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH024_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "ed120697440be11e0d739c37761a0941e3b39bfc643fdb5f272e420b7ec7f08e",
+        "draft_sha256": "afec3eb5f71d666f95558c69b674afd6ee31f0ebc0f82854fd369b5e62c81b9f",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH025",
@@ -239,41 +507,693 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "路线收紧通过电子通知、导航重规划、公交绕行和观察点分区具体呈现；物证需求则用‘能拍、能取、能称重’的实体属性说明，直观有力。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH024的17:11转移通知，从17:11:22连续推进到17:14；程闻秋始终不能进入核心区，韩峥位于北侧关联人等待区，两人距离缩短但仍由管控程序物理分开。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋没有因发现路线收敛就擅闯现场，反而要求韩峥按现场规定不动、只用个人病历和本人授权联系医疗组，继续守住合法证据边界。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "住所转移、路线封闭、两人地理收敛、机制证据不足和异常装置物证需求层层加压，章末距17:17仅三分钟，下一阶段现场压力充分。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘禁止进入核心区’和‘必须前往核心区外观察点’两条合理措施并置，自然表现制度如何在避免风险时也压缩路线；没有把合理治理写成阴谋。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "中央站管控、韩峥胸口装置与公开交通通知全部承接本书既有事实，没有外部作品专名、标志性装置设定或连续桥段复用。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "阶段末没有靠新系统权限或秘密文件突破，而把能够由不同实验室独立验证的胸口实体装置设为下一阶段物证，调查方法保持现实证据感。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "空间关系通过核心区、北侧等待区、东侧观察点和三百至四百米距离说明，读者能清楚理解‘被隔开却都在靠近同一中心’。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "CH025完成阶段性机制收束，又把问题压到三分钟倒计时和实体装置，既有结论兑现也有强下一阶段牵引。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "17:11后程闻秋被管控车辆送往中央站东侧核心封控区外观察点；韩峥仍在北侧关联人等待区，两人被隔开但都被现实措施送向中央站周边",
+            "道路封闭、指定管控路线、公共安全提示和分区集中进一步减少17:17相关人员的可选路线，现有收敛假设开始直接套回当前事件",
+            "程闻秋确认现有机制证据仍可能被解释为必要治理代价，单靠规则与案例不足以让公众独立验证17:17解释",
+            "韩峥胸骨下方无既往植入记录且备案日期异常的高密度装置被明确为下一阶段不可替代实体物证；韩峥已用个人病历影像和本人授权联系现场医疗组"
+          ],
+          "debts_opened": [
+            "现场医疗组能否判断异常装置的功能、危险性和可取出方式",
+            "17:17最后三分钟的现场管控是否会继续把两人推进公众梦境中的具体位置"
+          ],
+          "debts_resolved": [
+            "故事阶段CH011-CH025关于‘提前处置是否会参与塑形现实’的目标获得阶段性支持；多个独立案例和17:17当前路线均显示社会行动可成为因果链一部分",
+            "下一阶段需要何种公众可独立验证证据得到明确答案：韩峥体内异常装置的实体物证"
+          ],
+          "character_state_changes": [
+            "程闻秋从证明机制转向准备获得不可否认的实体物证，同时不再把逃离17:17画面当作唯一目标"
+          ],
+          "relationship_state_changes": [
+            "程闻秋与韩峥在现场分区隔离中形成新的协作边界：女主负责因果与证据目标，男主以本人授权开放医疗检查而不替她越权"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH025_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH025_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "eb6436d3b46f119eff9c5469a19aad141104d948477e5aae7c2dd3613f285aa2",
+        "draft_sha256": "098a6df47e621def567d827e07d89491b48092390fe50448ea207ce2dc1f33b8",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ]
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "b44d9786a46822ce4b224380aca1982dd9aa8627645ecc8b1f2cc5704d69f663",
+  "validation_results": [
+    {
+      "chapter": "CH021",
+      "draft_path": "草稿/CH021_那场梦救过我妈.md",
+      "task_path": "章节合同/CH021_CONTRACT.json",
+      "authorization_path": "章节授权/CH021_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH021_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2316,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "2ecc92f916260cb3263d3a9685059ac4b44fb6b130984c4ee97ee8b21b9ae746"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2316,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "林知夏的反对从维修单、烟道脱落和母亲获救的具体经历进入，不用抽象观点先行；程闻秋的回应也始终落在停职通知和规则摘录上。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "紧接CH020的16:58开门场景，从16:59推进到17:02，并承接林知夏‘明日梦救过我家人’的章末问题与程闻秋已停职的权限边界。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋没有因林知夏的私人情感退让证据标准，也没有把明日梦整体定性为骗局；面对企业材料时先核授权和来源，再决定能看什么。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "好友真实获救案例先形成私人压力，随后维修单与停职通知并置，再由许越劳动争议材料把价值冲突转成可核验新案件，章末直接落到09:08停职。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "普通受益者不是制度代言人，林知夏既珍惜明日梦救母的价值又愿意提供可能反证制度的材料，使冲突具有人情与证据的双重压力。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "燃气维修、记者受托材料与明日梦争议均由本书已有社会设定自然发展，没有外部作品专名、标志性台词或连续事件结构复用。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "本章没有走‘好友突然倒戈’或‘系统全是骗局’的简化路线，而让受益者要求保住预警价值，同时把裁决权问题单独拆出。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "维修单、授权页和停职通知承担大部分信息，制度概念只用‘梦可以提醒，但不能直接决定一个人是谁’这一层生活化差异呈现。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "17:17倒计时持续存在，私人冲突有情绪张力，企业新案又在章末快速建立下章目标，阅读动力连续。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "林知夏三年前因明日梦看见母亲倒在浴室而强行安排燃气热水器检修，维修单确认烟道接口脱落，风险因此提前解除",
+            "林知夏作为真实受益者担心程闻秋的调查最终会让明日梦被整体否定，但接受‘预警价值与现实裁决权需要分开’这一调查方向",
+            "林知夏受员工许越委托持有可外部核验的劳动争议材料；许越因一条拷贝公司机密的明日梦在09:08被停职，材料来源不依赖程闻秋已失效的内部权限"
+          ],
+          "debts_opened": [
+            "许越的现实拷贝动作是否由停职后的处置链创造条件，以及该动作的真实意义是什么"
+          ],
+          "debts_resolved": [
+            "林知夏所说‘明日梦救过我家人’的具体事实得到维修单和检修结果支持"
+          ],
+          "character_state_changes": [
+            "程闻秋更明确地把调查目标表述为核验社会如何使用梦境，而非证明明日梦整体无用"
+          ],
+          "relationship_state_changes": [
+            "林知夏从单纯反对程闻秋调查转为在保留明日梦救人价值的前提下提供可核验企业争议材料"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH021_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "c4123c72d998fe6f6e577603356d5bb6ca6f872e70b24f4fe4eef5de9b794cb9",
+        "draft_sha256": "6dcfa0398ce265d779d5344015ff40bc5e3f9084d7e83ba474a60f0f7bd52198",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH022",
+      "draft_path": "草稿/CH022_他原本没有东西可泄.md",
+      "task_path": "章节合同/CH022_CONTRACT.json",
+      "authorization_path": "章节授权/CH022_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH022_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2443,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "0febf40c3b0f382a0ab511867dc0c28ffc510d345d6b103ea2ef701df48db0cf"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2443,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "企业案件通过终端禁写规则、IT工单、购买U盘时间和申诉材料逐步展开，技术信息都落在普通工作动作上，没有堆砌安全术语。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH021章末09:08停职，从08:47以前倒查许越条件，再顺序推进到13:51监控；17:02至17:05的当前倒计时保持连续。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋多次拒绝把‘没有同类导出条件’扩大成‘绝不可能泄密’，仍只记录现有材料支持的最小结论，符合其事故调查方法。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "无U盘写入权限、停职、自证要求、购买U盘和临时开放写入权限形成逐级因果推进，章末监控画面与梦境外观开始重合。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "企业并非故意制造泄密，而是在保密和劳动争议程序中一步步创造出梦境所需条件，冲突来自合理措施的组合而非单一恶意。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "劳动争议、终端权限和申诉取证全部服务本书‘提前处置改变现实’主线，没有借用外部作品的公司、技术系统或事件桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "关键突破不是发现公司造假，而是发现个人U盘和写入权限在风险提示后才出现，使自证行为成为预测链的一部分。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "时间戳虽然密集，但每一段都回答一个明确问题：原来能不能拷、为何停职、为何买盘、谁开放权限，逻辑容易跟随。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "案件持续产生新证据而非重复讨论制度，17:05翻开监控截图形成强章末兑现期待。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "许越所在研发终端在明日梦风险提醒前默认禁止向个人移动介质写入，过去三个月没有例外申请，且他无权打开Q7六个核心文件",
+            "09:08停职、09:11账户冻结和后续自证要求先于现实拷贝发生；许越在12:41购买个人U盘，并因停职交接在13:36获得公司临时开放的移动存储写入权限",
+            "许越为了劳动争议申诉要求保存终端外设审计和Q7访问证据，公司当时未直接提供完整后台审计，促使他整理本机工作记录"
+          ],
+          "debts_opened": [
+            "13:51许越进入Q7目录后实际复制了哪些文件、U盘是否离开现场以及系统将如何统计该事件"
+          ],
+          "debts_resolved": [
+            "许越在风险提示出现前已经具备同类个人U盘导出条件这一假设不受现有材料支持"
+          ],
+          "character_state_changes": [
+            "程闻秋在失去官方权限后仍能用当事人授权和外部可核材料重建因果链，调查方法从机构权限转向证据来源控制"
+          ],
+          "relationship_state_changes": []
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH022_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "ad692cfa323fc6eb97df1863820d588f6fd2179312831052511fa95925b2c408",
+        "draft_sha256": "08965a7341760c8954627c839cbd045e9b2ae8cf81d85f5e98446455c67f4bfa",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH023",
+      "draft_path": "草稿/CH023_预测又算对了一次.md",
+      "task_path": "章节合同/CH023_CONTRACT.json",
+      "authorization_path": "章节授权/CH023_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH023_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2439,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "b19f9cbf29af7f97571d4ba2e69ab021ef29ac91b6415b14008251ca886bf510"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2439,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "监控秒点、十二个文件、封存单和企业公开回应交替推进，人物判断始终围绕现实动作和证据，不靠长段概念说明。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接接CH022的13:51监控，确认现实动作与梦境外观和台词高度重合，并在17:07至17:08把公司公开回应纳入新的现实反馈。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋承认许越确实复制了一份内部接口清单，没有为了主线把他洗成完全无违规者；同时拒绝把真实复制自动等同于商业秘密外泄。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "先兑现‘预测又准了’的表面结果，再逐层拆开文件等级、U盘封存和处置回执，最后把周祁、韩峥父亲、许越三个样本并列，顺畅进入跨案归纳。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "最有力的冲突来自一条每个字段都可为真的成功记录：动作发生、外泄未发生、处置有效；问题在于记录没有突出自身对动作条件的参与。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "企业公告、劳动争议和个人风险反馈均由本书制度逻辑推出，没有外部作品专名、标志性语句或连续桥段借用。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "本章避免‘预测其实完全错了’的常规翻案，让预测动作高度命中、员工也确有规则违规，从而把争议推进到因果与法律意义。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "‘动作发生／外泄没发生’这一拆分足够直观，复杂的行为意义由封存时间和文件分类自然说明。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "监控与梦境逐帧相似提供即时兑现，企业公告又迅速把事件包装成成功案例，章末三案并列形成更大的机制悬念。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "13:51许越在监督交接会议室内使用个人U盘复制Q7目录下十二个文件，其中一份为内部接口清单但没有核心文件",
+            "13:53后U盘在双方签字下封存，后续检测未见再次读取、上传或转发，商业秘密没有实际外泄",
+            "许越个人风险页面和远澜科技公开回应都把现实复制动作记为核心行为命中，并把未外泄解释为提前处置有效",
+            "许越在现实复制前已于11:26主动申请保全当天监控与终端审计，使‘他从一开始就计划秘密外泄’缺少简单动机支持"
+          ],
+          "debts_opened": [
+            "三个不同场景的提前处置是否具有可复核的共同结构，以及该结构能否解释17:17现实正在收敛的方式"
+          ],
+          "debts_resolved": [
+            "许越梦境中的复制核心动作是否现实发生已得到监控、文件清单和封存记录确认；动作命中但外泄意义不能直接等同"
+          ],
+          "character_state_changes": [
+            "林知夏开始区分‘梦提醒了原本已存在的危险’与‘提醒之后现实条件才长出危险动作’两类情况"
+          ],
+          "relationship_state_changes": [
+            "林知夏不再只以母亲获救经验反对调查，而开始参与对企业案因果顺序的复核"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH023_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "e4418fe6e8f96f662250a1daed253333346b242eb299b2458b04c52d7e05b76e",
+        "draft_sha256": "cbb3f889d50e11a9a4fc0241c6038b4a31c640cc0a896819c33a24aad16e1766",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH024",
+      "draft_path": "草稿/CH024_人越相信，路就越窄.md",
+      "task_path": "章节合同/CH024_CONTRACT.json",
+      "authorization_path": "章节授权/CH024_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH024_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2345,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "e96a7c67d1b8c5ffcb85ff6650a7a1c0ce7e297c8462255e061b691bb1a16c62"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2345,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "三案比较使用‘预测前—预测后处置—可选空间’纸面栏目和电话复核，抽象规律由具体节点支撑，概念表达控制在读者可跟随范围。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "从CH023章末三个名字继续，准确引用周祁被处置推入西侧走廊、韩峥父亲长期退路减少和许越导出条件后生的既有事实，17:08推进到17:11。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋主动划掉‘只要大家都信梦就会实现’这种过大结论，只保留可复核假设；韩峥则自行承认审核措施可能成为因果链的一部分。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "三案快速叠加后立刻接韩峥现场电话，再把规律套向当前17:17；章末个人管控通知同时‘禁入核心区’又‘要求去东侧观察点’，强力进入下一章。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章不靠系统幕后解释，而从三种尺度不同的现实处置抽出共同结构，并明确保留人物自主选择和多因性，避免宿命论。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "校园、家庭旧案、企业停职与17:17管控均来自本书正式事实，没有外部作品事件模型或专门术语移植。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "规律不是简单‘相信就成真’，而是‘参与者越多、措施越一致，偏离展示路径的现实成本可能越高’，保留可证伪性和社会机制辨识度。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "箭头链和‘越多人提前按同一个结果行动，别的路就越难走’把复杂假设压成直白表达，同时正文仍显示限制条件。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "阶段性规律兑现后立刻出现女主被要求靠近中央站的新措施，理论发现马上转成个人危险，节奏紧。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "程闻秋把周祁、韩峥父亲和许越三个案件统一按预测前条件、预测后处置、可选空间变化和最终动作进行比较",
+            "现有三案支持一个可复核假设：预测成为现实行动依据后会改变当事人的可选空间，参与者越多且措施越一致，偏离被展示路径的现实成本可能越高",
+            "韩峥主动承认自己过去把隔离、调岗和限制工具更多当成处置成本，现在认为审核和限制措施可能成为后续行为的原因之一",
+            "17:11程闻秋收到新管控通知：仍禁止进入中央站核心区，但必须在17:12前前往中央站东侧核心区外临时观察点"
+          ],
+          "debts_opened": [
+            "17:17当前围观、布控、路线和集中保护是否正在按同一结构把程闻秋与韩峥推向中央站"
+          ],
+          "debts_resolved": [
+            "跨校园、家庭旧案和企业场景的提前处置共同结构得到阶段性归纳，但仍未被扩张为普遍必然规律"
+          ],
+          "character_state_changes": [
+            "韩峥从相信严格审核主要是风险刹车，转为承认审核制度本身也可能进入因果链",
+            "程闻秋获得可用于17:17现场逐项核对的收敛假设"
+          ],
+          "relationship_state_changes": [
+            "韩峥与程闻秋在物理隔离状态下仍按合法公开信息协作，且男主开始主动承担审核制度的因果责任"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH024_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "ed120697440be11e0d739c37761a0941e3b39bfc643fdb5f272e420b7ec7f08e",
+        "draft_sha256": "afec3eb5f71d666f95558c69b674afd6ee31f0ebc0f82854fd369b5e62c81b9f",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH025",
+      "draft_path": "草稿/CH025_所有路都在去中央站.md",
+      "task_path": "章节合同/CH025_CONTRACT.json",
+      "authorization_path": "章节授权/CH025_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH025_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2503,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "3899ad6d4af76e8f96a82df3349784e41228d88f460715fd2e02480ad87d9758"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2503,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "路线收紧通过电子通知、导航重规划、公交绕行和观察点分区具体呈现；物证需求则用‘能拍、能取、能称重’的实体属性说明，直观有力。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH024的17:11转移通知，从17:11:22连续推进到17:14；程闻秋始终不能进入核心区，韩峥位于北侧关联人等待区，两人距离缩短但仍由管控程序物理分开。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋没有因发现路线收敛就擅闯现场，反而要求韩峥按现场规定不动、只用个人病历和本人授权联系医疗组，继续守住合法证据边界。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "住所转移、路线封闭、两人地理收敛、机制证据不足和异常装置物证需求层层加压，章末距17:17仅三分钟，下一阶段现场压力充分。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘禁止进入核心区’和‘必须前往核心区外观察点’两条合理措施并置，自然表现制度如何在避免风险时也压缩路线；没有把合理治理写成阴谋。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "中央站管控、韩峥胸口装置与公开交通通知全部承接本书既有事实，没有外部作品专名、标志性装置设定或连续桥段复用。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "阶段末没有靠新系统权限或秘密文件突破，而把能够由不同实验室独立验证的胸口实体装置设为下一阶段物证，调查方法保持现实证据感。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "空间关系通过核心区、北侧等待区、东侧观察点和三百至四百米距离说明，读者能清楚理解‘被隔开却都在靠近同一中心’。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "CH025完成阶段性机制收束，又把问题压到三分钟倒计时和实体装置，既有结论兑现也有强下一阶段牵引。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "17:11后程闻秋被管控车辆送往中央站东侧核心封控区外观察点；韩峥仍在北侧关联人等待区，两人被隔开但都被现实措施送向中央站周边",
+            "道路封闭、指定管控路线、公共安全提示和分区集中进一步减少17:17相关人员的可选路线，现有收敛假设开始直接套回当前事件",
+            "程闻秋确认现有机制证据仍可能被解释为必要治理代价，单靠规则与案例不足以让公众独立验证17:17解释",
+            "韩峥胸骨下方无既往植入记录且备案日期异常的高密度装置被明确为下一阶段不可替代实体物证；韩峥已用个人病历影像和本人授权联系现场医疗组"
+          ],
+          "debts_opened": [
+            "现场医疗组能否判断异常装置的功能、危险性和可取出方式",
+            "17:17最后三分钟的现场管控是否会继续把两人推进公众梦境中的具体位置"
+          ],
+          "debts_resolved": [
+            "故事阶段CH011-CH025关于‘提前处置是否会参与塑形现实’的目标获得阶段性支持；多个独立案例和17:17当前路线均显示社会行动可成为因果链一部分",
+            "下一阶段需要何种公众可独立验证证据得到明确答案：韩峥体内异常装置的实体物证"
+          ],
+          "character_state_changes": [
+            "程闻秋从证明机制转向准备获得不可否认的实体物证，同时不再把逃离17:17画面当作唯一目标"
+          ],
+          "relationship_state_changes": [
+            "程闻秋与韩峥在现场分区隔离中形成新的协作边界：女主负责因果与证据目标，男主以本人授权开放医疗检查而不替她越权"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH025_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "eb6436d3b46f119eff9c5469a19aad141104d948477e5aae7c2dd3613f285aa2",
+        "draft_sha256": "098a6df47e621def567d827e07d89491b48092390fe50448ea207ce2dc1f33b8",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    }
+  ],
+  "fingerprint": "d9bc8eae2d64387ec79b595401eeca6ca1faa01dcadf8b85c821f90043709199",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-08T09:36:02.876502+00:00",
+  "checked_at": "2026-08-08T09:44:50.968152+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "9e9bb08c6b2b0251ec6082f5108db91c03ccb58176540df04062d0afd9e837fe",
+  "project_state_sha256": null,
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
-    "status": "BLOCKED",
+    "status": "PASS",
     "range": "CH021_CH025",
     "legacy_default": false,
     "config": {
@@ -314,7 +1234,18 @@
     },
     "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
     "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
-    "project_requirements_compliance": null,
+    "project_requirements_compliance": {
+      "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH021_CH025.json",
+      "sha256": "79bb0c3647b7d145120e8c4c0cd150859d5f8272bd76dfcf68593b06d7525d27",
+      "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
+      "chapter_sha256": {
+        "CH021": "6dcfa0398ce265d779d5344015ff40bc5e3f9084d7e83ba474a60f0f7bd52198",
+        "CH022": "08965a7341760c8954627c839cbd045e9b2ae8cf81d85f5e98446455c67f4bfa",
+        "CH023": "cbb3f889d50e11a9a4fc0241c6038b4a31c640cc0a896819c33a24aad16e1766",
+        "CH024": "afec3eb5f71d666f95558c69b674afd6ee31f0ebc0f82854fd369b5e62c81b9f",
+        "CH025": "098a6df47e621def567d827e07d89491b48092390fe50448ea207ce2dc1f33b8"
+      }
+    },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH021_CH025.json",
       "sha256": "b0492d88889072decbda5a0433ee8d9ae487a72d1a0ce18b166c99a32415789c",
@@ -327,9 +1258,7 @@
       "deferred": false,
       "evidence": null
     },
-    "blocking_reasons": [
-      "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
-    ],
+    "blocking_reasons": [],
     "warnings": [],
     "chapter_sha256": {
       "CH021": "6dcfa0398ce265d779d5344015ff40bc5e3f9084d7e83ba474a60f0f7bd52198",
@@ -338,7 +1267,7 @@
       "CH024": "afec3eb5f71d666f95558c69b674afd6ee31f0ebc0f82854fd369b5e62c81b9f",
       "CH025": "098a6df47e621def567d827e07d89491b48092390fe50448ea207ce2dc1f33b8"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH021_CH025_fb8f79a835912e83.json",
-    "receipt_sha256": "4fbf4d08009027dc8b412b3ea8a42e408831d1b0e48385e9ecb5eebb9a50333b"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH021_CH025_6076b1fe9f786f7c.json",
+    "receipt_sha256": "6e3f6231a93aa7d27e009aca9d95a734b1e5cb90d080225b5666fcb1387b04af"
   }
 }
