@@ -150,6 +150,11 @@ def validate_formal_state_consistency(*, project_root: Path, manifest: dict[str,
             errors.append(f"FORMAL_EVIDENCE_SHA_MISMATCH:{chapter}")
         if evidence.get("formal_ref") != prose.relative_to(project_root).as_posix():
             errors.append(f"FORMAL_EVIDENCE_REF_MISMATCH:{chapter}")
-        if (evidence.get("final_decision") or {}).get("result") != "PASS":
+        if str(evidence.get("schema_version") or "") == "3.1":
+            semantic_pass = (evidence.get("semantic_review") or {}).get("result") == "PASS"
+            quality_pass = (evidence.get("quality_extension") or {}).get("result") == "PASS"
+            if not (semantic_pass and quality_pass):
+                errors.append(f"FORMAL_EVIDENCE_NOT_PASS:{chapter}")
+        elif (evidence.get("final_decision") or {}).get("result") != "PASS":
             errors.append(f"FORMAL_EVIDENCE_NOT_PASS:{chapter}")
     return tuple(errors)
