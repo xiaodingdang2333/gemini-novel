@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "6df6007c79739ac970f7e3bd8aaf0a9daceabd01",
-  "fingerprint": "368581ae551637c792d865aaa3293a2cf0a2b99d8cd016c5efb1474b5904019f",
+  "source_commit": "956ea879a80da05f071246cb52e9f98a9d312282",
+  "fingerprint": "bcc0b7d98d6b40621001f222529fb578646eb346d336338f94bbe994eae94d53",
   "requested_range": "CH026-CH030",
   "promoted_range": null,
   "formal_until_before": 25,
@@ -533,75 +533,91 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "17:17逐秒推进清楚，现场医疗、外围镜头和安保反应交替自然，没有解释腔压过情节。"
+              "高潮删去多处主题复述后主要由医护口令、抓腕、镜头遮挡和记录终端承载意义，语言更有现场感。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "从CH029的17:16:58第三道门开启直接进入17:17，没有跳时；章末严格停在韩峥倒地和事件性质待确认。"
+              "从CH029的17:16:58无缝进入17:17，核心器械控制方式与CH028修订后的限位机械柄设定一致。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋只在医生明确确认后配合，没有擅自行动；韩峥本人再次授权并主动抓腕确认，双方主体性完整。"
+              "程闻秋只在明确口令后推动一次限位机械柄，核心医疗控制始终属于医护，行动边界稳定。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "预言关键画面在公众视角逐帧兑现，章末以‘关键画面一致、事件性质待确认’形成强烈认知翻转钩子。"
+              "17:17逐秒推进不再被大量内心宣告打断，公众误读与现场记录形成更强并行张力。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "同一画面在现场是授权医疗协助、在公众镜头里却像袭击，精确兑现本卷‘画面正确不等于结论正确’主题。"
+              "公众只能拍到关键动作、却拍不到黄线、主控和记录信息的视觉裁切承担了核心认知反转。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "所有动作均承接本书既有公共梦境、异常装置、医疗组与门禁设置，没有外部作品标志性桥段。"
+              "高潮机制完全来自本书公共梦境、异常装置、医疗授权和直播社会结构。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "高潮依赖本书独特的信息删减与社会裁决机制，不能简单替换成普通预知或犯罪误会。"
+              "‘每一帧一致但因缺失上下文产生错误定性’的阶段回报清晰且不可替换。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "逐秒时间戳与动作短句高度适合移动阅读，公众视角和现场真实上下文容易区分。"
+              "动作和记录并行但层次清楚，读者容易区分公众看到的内容和现场真实程序。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "本章完成30章边界高潮，同时故意不提前揭晓韩峥生死和装置结果，保证下一章必须阅读。"
+              "高潮兑现充分，章末停在韩峥状态未知与证据追赶舆论的位置，后续牵引强。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "17:17核心器械主控始终由医护掌握，程闻秋只按口令推动一次已限位机械柄",
+            "韩峥在动作前抓住程闻秋并说出‘等他们说可以，再动手’，现场记录设备听见而外围直播无声",
+            "17:17:30医疗口令、备用协助动作和17:17:32后续抢救均被记录员实时留痕",
+            "公共屏仅确认关键画面一致、事件性质待确认，而舆论已迅速定性为预测命中"
+          ],
+          "debts_opened": [
+            "韩峥是否存活以及异常装置处置结果",
+            "完整记录能否追上已经完成的公众定性"
+          ],
+          "debts_resolved": [
+            "17:17公共梦境关键画面获得逐帧兑现",
+            "非医护程闻秋的动作边界与医护控制关系得到现实化呈现"
+          ],
+          "character_state_changes": [
+            "程闻秋在明确程序内承担现实选择后果，并把下一目标转为让证据追上画面"
+          ],
+          "relationship_state_changes": [
+            "程闻秋与韩峥的合作通过持续授权和抓腕确认完成，而非靠保护式代决策"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH030_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "2e3397f412c993be1b99016112c90c84584bcc14812301fa46441dd71b88f757",
+        "receipt_path": "章节审查/CH030_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "afd88434f4237a466774a6d40773a09ce659cca9ac8c4ab856f4151e93bae579",
         "draft_sha256": "2d1953cfb036e78503c26ee22757658dd42a677ff653a2da05b4d550d98e0430",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
@@ -609,11 +625,7 @@
       },
       "result": "BLOCKED",
       "reasons": [
-        "BELOW_MINIMUM",
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+        "BELOW_MINIMUM"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH030_十七点十七分，画面成真.md",
@@ -624,7 +636,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-08T17:52:44.756514+00:00",
+  "checked_at": "2026-08-08T17:53:23.760940+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
