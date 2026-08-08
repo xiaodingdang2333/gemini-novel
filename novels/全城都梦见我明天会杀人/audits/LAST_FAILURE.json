@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "0ec931ef730935d36f52e4382338a8e9efa80333",
-  "source_commit": "0ec931ef730935d36f52e4382338a8e9efa80333",
+  "input_commit": "fd880557417c3b124a8aee4ed1b121dad7aec652",
+  "source_commit": "fd880557417c3b124a8aee4ed1b121dad7aec652",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -18,13 +18,11 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH026",
   "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH030",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+    "WEB_SESSION_HANDOFF_INVALID:CH030"
   ],
   "batch_first_blocked_chapter": "CH026",
   "batch_blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH030",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+    "WEB_SESSION_HANDOFF_INVALID:CH030"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -517,7 +515,7 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -576,33 +574,47 @@
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_REVIEWED_AT_INVALID",
-          "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "17:17:30程闻秋在无菌区外按医生口令推动外侧助力柄至机械止点完成临时固定最后一步",
+            "外围主播主动放大程闻秋手部与韩峥胸前并在回放时把起点裁到17:17:27",
+            "另一记者继续记录医疗转运，现场公众对医疗上下文产生直接争执",
+            "公共屏仍显示事件性质待确认而直播标题提前定罪"
+          ],
+          "debts_opened": [
+            "韩峥是否稳定并最终取出异常装置",
+            "未剪辑记录和四路证据能否改变已经形成的公众定性"
+          ],
+          "debts_resolved": [
+            "第四次隔离审稿关于镜头遮挡重复过多的问题已转化为具体人的主动裁切与选择"
+          ],
+          "character_state_changes": [
+            "程闻秋完成自己主动设定条件下的高风险协助并承担被控制后果"
+          ],
+          "relationship_state_changes": [
+            "程闻秋、韩峥与医生分别通过协助条件、身体授权和医疗主控共同完成17:17动作"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH030_GIT_REVIEW_RECEIPT.json",
+        "receipt_path": "章节审查/CH030_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "266db3ad7eee126cb765e7ed80a4850914f12443d042a3ca60cf0d88397a81b9",
         "draft_sha256": "63087e4ae6e0e74045c403034890789c2d21e804cbc19c4496b0457be969258a",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_REVIEWED_AT_INVALID",
-        "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
-      ]
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "a170fa0085c5927325fba57b0c78c140b001caece458008497bf1cdf61295a54",
+  "fingerprint": "e67706db5f16b1549175651369822782f6f422c3ddce5dd7218c857a318f2f59",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-08T18:45:36.786570+00:00",
+  "checked_at": "2026-08-08T18:46:15.878866+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "fd35e38b4554c5a7c33f2f9e2d8d4c56719e7838f00b9e2bfd59b98e6e397678",
+  "project_state_sha256": null,
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
@@ -649,31 +661,16 @@
     "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
     "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
     "project_requirements_compliance": {
-      "schema_version": "1.0",
-      "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
-      "range": "CH026_CH030",
+      "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH030.json",
+      "sha256": "ff97b3381aaed0d1bb2ba2fc45503e040c9e7b12a2eb40df384ac4516b720955",
       "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
       "chapter_sha256": {
         "CH026": "fca8a393a426c2b76a7998c580cc0b4b61ea081c927b351e5ad270fa593bb5e5",
         "CH027": "5a2ce003eb57e2f22b09cd5850296627f44a6cb5b0ee11f6bada80aecb14f789",
-        "CH028": "59b77708066799b127b4e37e75ea798d1b5b460807077dd561757379574bbe01",
-        "CH029": "6a5e1f45eff5e42991422de0827f1e4636c7b05c2381200633ac1979386bed2d",
-        "CH030": "247c528720fca3e8e2c7c33f7b3434341736d1ec01d3055a64ce5649a478fa45"
-      },
-      "reviewed_by": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW",
-      "reviewed_at": "2026-08-08T18:28:18+00:00",
-      "result": "PASS",
-      "findings": [
-        "CH026至CH030仍以现场人流、影像变化、医疗分工、本人授权、第三方留存和直播行为承载制度信息，未回退成长篇抽象机制说明。",
-        "CH028明确韩峥胸骨后异常物在短距离移动后发生位置变化，因此当前目标是先临时固定再转院正式取出；医疗判断有现实影像与监测依据，不由梦境决定。",
-        "后备护士已经提前到达东侧并承担床边监测，站内志愿者仅具院前急救与转运协助资质；不再通过多重巧合排除专业备用人员。",
-        "程闻秋主动提出接收端预先锁定、医疗主控及口令连续留痕、记录中断则不动作三项条件，女主的调查判断真实参与高潮解法，同时没有越权替医生做医疗决策。",
-        "核心医疗路径、方向和机械止点由两名医生控制，护士承担持续监测，程闻秋只可能按明确口令推动一次受限助力柄；正文不提供可复现医学操作参数。",
-        "CH029只保留四路签收和一个现场连续记录载体，证据层级已从防御式堆叠降至最低充分；正文中的后台章节号已清除。",
-        "CH030通过围观者争执、主播主动裁短回放与另一记者持续记录转运表现公众分歧，不再把舆论写成单一群体反应。",
-        "程闻秋始终未恢复停职后的内部权限，也未借韩峥工作权限；韩峥本人始终掌握病历、梦境原始记录与身体授权。",
-        "本批没有提前证明明日梦整体虚假、没有揭露终极系统真相，也没有把合理治理和医疗行动简单阴谋化；未发现外部作品专名或连续桥段污染。"
-      ]
+        "CH028": "3b7609f4da9b6c31f801f16947f919d289835c37acfe99b4b4ee3c62fa4491ac",
+        "CH029": "da712447cd256c86554edef5dc7aa350859de75496cbb08fe6476add60412cc8",
+        "CH030": "63087e4ae6e0e74045c403034890789c2d21e804cbc19c4496b0457be969258a"
+      }
     },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
@@ -688,8 +685,7 @@
       "evidence": null
     },
     "blocking_reasons": [
-      "WEB_SESSION_HANDOFF_INVALID:CH030",
-      "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+      "WEB_SESSION_HANDOFF_INVALID:CH030"
     ],
     "warnings": [],
     "chapter_sha256": {
@@ -699,7 +695,7 @@
       "CH029": "da712447cd256c86554edef5dc7aa350859de75496cbb08fe6476add60412cc8",
       "CH030": "63087e4ae6e0e74045c403034890789c2d21e804cbc19c4496b0457be969258a"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_85479a335f80cc87.json",
-    "receipt_sha256": "a1664d9495396aa3024568272aad2901bf0782ad837f65bbb317979760a714b1"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_758b15fcda040510.json",
+    "receipt_sha256": "c23d6c477c0616c4af7c61a758858db1a45989fe3a3bbb1e8d00326b4cbfac0d"
   }
 }
