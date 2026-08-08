@@ -2,25 +2,26 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "status": "BLOCKED_CHAPTER_REVIEW_REQUIRED",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH026-CH035",
   "context_range": "CH025-CH036",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "0a4abc0ab1bc42fe21c7276d6c5599f586d43b88",
-    "fingerprint": "0229495acdf96aabab62f4f2829a0a28c0b7c16703bb44c9a4ef1d7bce264cbc",
+    "source_commit": "38e48bb28186a01bd51f543adc1528e56ba7e08e",
+    "fingerprint": "4dde32c33998f8101300a5e96f068b646905c19074be00c1c35a9c21be83b941",
     "requested_range": "CH026-CH030",
     "promoted_range": null,
     "formal_until": 25,
     "first_blocked_chapter": "CH026",
     "blocking_reasons": [
-      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+      "WEB_SESSION_HANDOFF_INVALID:CH030",
+      "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
     ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
       "CH026": {
         "draft_ref": "草稿/CH026_全城都在等十七点十七分.md",
@@ -39,16 +40,16 @@
       "CH028": {
         "draft_ref": "草稿/CH028_这一刀不能偏.md",
         "status": "BOUND",
-        "raw_sha256": "42a42a602ab388bc48e18b9748d38efbb6af8f44848265047a98c72171b9d7ef",
-        "byte_count": 7181,
-        "line_count": 279
+        "raw_sha256": "279847d02636032bf014fe3615d02ac5e425bdd44a31868ba5d0eb6f409008ae",
+        "byte_count": 6475,
+        "line_count": 231
       },
       "CH029": {
         "draft_ref": "草稿/CH029_先把证据交给陌生人.md",
         "status": "BOUND",
-        "raw_sha256": "18174d3340d6776361026f74f05c2b787f36295fc13da1c68fdb84d349e6c070",
-        "byte_count": 6851,
-        "line_count": 341
+        "raw_sha256": "dd7c921efb1cee5ecf6940818109a6ffa2577f7635b35ad42f70d07e1e4fb72b",
+        "byte_count": 5363,
+        "line_count": 259
       },
       "CH030": {
         "draft_ref": "草稿/CH030_十七点十七分，画面成真.md",
@@ -61,11 +62,11 @@
     "chapter_sha256": {
       "CH026": "fca8a393a426c2b76a7998c580cc0b4b61ea081c927b351e5ad270fa593bb5e5",
       "CH027": "5a2ce003eb57e2f22b09cd5850296627f44a6cb5b0ee11f6bada80aecb14f789",
-      "CH028": "42a42a602ab388bc48e18b9748d38efbb6af8f44848265047a98c72171b9d7ef",
-      "CH029": "18174d3340d6776361026f74f05c2b787f36295fc13da1c68fdb84d349e6c070",
+      "CH028": "279847d02636032bf014fe3615d02ac5e425bdd44a31868ba5d0eb6f409008ae",
+      "CH029": "dd7c921efb1cee5ecf6940818109a6ffa2577f7635b35ad42f70d07e1e4fb72b",
       "CH030": "315b0b7071f5b10de0a84d18f9e44014fd048a9e67722ac1fd19eb11f60f60fe"
     },
-    "candidate_batch_sha256": "8c56542536d337cc20a3f4be89ac85476d1d1e3e55ba95d5313b087ef345a660",
+    "candidate_batch_sha256": "6c1bb6d56b7d3fa9ac8f36e316e34995ad05e9675c1879c777ca265a9afe5671",
     "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
     "expected_project_requirements_compliance": {
       "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH030.json",
@@ -74,8 +75,8 @@
       "chapter_sha256": {
         "CH026": "fca8a393a426c2b76a7998c580cc0b4b61ea081c927b351e5ad270fa593bb5e5",
         "CH027": "5a2ce003eb57e2f22b09cd5850296627f44a6cb5b0ee11f6bada80aecb14f789",
-        "CH028": "42a42a602ab388bc48e18b9748d38efbb6af8f44848265047a98c72171b9d7ef",
-        "CH029": "18174d3340d6776361026f74f05c2b787f36295fc13da1c68fdb84d349e6c070",
+        "CH028": "279847d02636032bf014fe3615d02ac5e425bdd44a31868ba5d0eb6f409008ae",
+        "CH029": "dd7c921efb1cee5ecf6940818109a6ffa2577f7635b35ad42f70d07e1e4fb72b",
         "CH030": "315b0b7071f5b10de0a84d18f9e44014fd048a9e67722ac1fd19eb11f60f60fe"
       },
       "required_result": "PASS"
@@ -84,7 +85,7 @@
       {
         "path": "检查点/WEB_SESSION_HANDOFF_CH030.json",
         "through_chapter": "CH030",
-        "candidate_batch_sha256": "8c56542536d337cc20a3f4be89ac85476d1d1e3e55ba95d5313b087ef345a660",
+        "candidate_batch_sha256": "6c1bb6d56b7d3fa9ac8f36e316e34995ad05e9675c1879c777ca265a9afe5671",
         "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
         "required_status": "READY_FOR_NEW_WEB_SESSION"
       }
