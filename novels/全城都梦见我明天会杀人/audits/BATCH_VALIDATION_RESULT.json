@@ -2,17 +2,16 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "02f7203a764df21fdf591da70b3f95ec561f6bf7",
-  "fingerprint": "bb7bfca3662e9d66abde4c0ca98a4c0e9bf8c2043663b34eb3858587b471abc5",
+  "source_commit": "3bd73f552f1ea1efb583c8974ab9ceec3670465b",
+  "fingerprint": "424ed7b021c1fb80f65d20c2d133833406106b45de85cd0543ae615835148fe0",
   "requested_range": "CH016-CH020",
   "promoted_range": null,
   "formal_until_before": 15,
   "formal_until_after": 15,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH016",
+  "first_blocked_chapter": "CH018",
   "blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
   ],
   "chapter_results": [
     {
@@ -40,27 +39,93 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "技术判断通过日志先后、文件是否存在、哈希与重生成记录这些具体动作推进，读者不需要理解底层算法也能跟上证据链。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH015申请到的生成后技术摘要，从‘十一秒值得查’继续排除普通后期剪辑，并保持16点前后的17:17倒计时连续。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋只划掉‘普通后期剪辑’而不宣布全部人为影响被排除，对支持自身方向的证据仍主动保留反证条件。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "七份周祁记录、三类17:17窗口与普通梦境依次缩小解释范围，章末把悬念精准落到公共风险展示原则第三条。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "突破不是靠角色突然猜中真相，而是把‘缺失十一秒’改写成‘范围外从未被生成’，调查问题因此从删文件升级为选择窗口。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "日志、展示窗口和公共安全规则均从本书已有共同梦境与上下文缺口自然发展，没有外部作品专名、台词或连续桥段复用。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "本章没有用黑客篡改录像的常见捷径，而把冲突推进到合法生成流程中的信息选择，使核心设定保持自身机制辨识度。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "复杂技术差异被拆成‘先定范围、再生成、再保存’三步，并反复用具体文件证据验证，信息密集但逻辑清楚。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "开篇立即进入技术摘要，持续产生小结论并在规则文件加载处收章，既有调查获得感也保留下一章明确问题。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "技术摘要显示公共风险梦境先确定展示时间范围，再生成个人梦境片段，公开风险归并发生在个人记录保存之后",
+            "周祁案七份个人记录与17:17现有记录均未出现更长母带、后期删除或重生成记录，普通后期剪辑解释不受现有日志支持",
+            "韩峥作为事件关联人的补充窗口在生成前确定，展示范围比普通公众公共安全窗口更宽"
+          ],
+          "debts_opened": [
+            "公共安全规则具体按什么标准决定每个风险事件的展示开始点与结束点"
+          ],
+          "debts_resolved": [
+            "‘关键十一秒来自公开预警生成后的普通人工剪辑’这一调查假设被现有技术日志排除"
+          ],
+          "character_state_changes": [
+            "程闻秋把调查重点从寻找后期剪辑者转向核验生成前的展示范围选择依据"
+          ],
+          "relationship_state_changes": []
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH016_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH016_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "5c785ef279217ea5d86c17cf08d720e30b2290db4645dca4a351cbdacdd536cd",
+        "draft_sha256": "0c8b09ecfd7eac5763d89ce0ca53c561a9022e3295f9c0a3bba446b4e4318a9a",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH016_那十一秒从没生成过.md",
         "status": "BOUND",
@@ -94,27 +159,93 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "制度条文只摘取与剧情直接相关的最短展示、行动一致性和责任认定三点，并立刻用审核界面和现实案例解释，没有法规式长篇堆砌。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "从CH016章末打开第三条继续，确认展示选择是长期存在且经过审批的制度规则，同时保留‘适用到17:17的具体选择过程尚未证明’这一债务。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋把‘规则存在’和‘规则故意误导’分开记录，韩峥也承认自己只能审核输入后的风险而看不到输入为何被选择。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "条文发现后迅速转向审核员自身盲区和责任认定警告，最后由顾明远主动提供真实事故把下一章从机制调查推向价值冲突。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "制度并非秘密邪恶命令，而是一条有法务、安全评估和历史理由的正常规则，使对抗从抓坏人升级为判断合理制度何时伤人。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "最小必要展示与审核输入盲区围绕本书明日梦治理体系展开，没有借用外部科幻作品的系统名称、专门术语或事件结构。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "规则甚至明确禁止把展示片段单独用于责任认定，与现实社会把片段当结论的冲突形成独特制度悖论，而不是简单反乌托邦阴谋。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "抽象的‘行动一致性’由程闻秋追问成‘为了让人立刻行动，可以少给复杂信息’，再通过审核流程落地，理解门槛可控。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "一章内给出实质规则证据、男主职业认知裂缝和顾明远的新挑战，信息增量明确且章末继续有强问题牵引。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "《公共风险梦境展示原则》允许高风险公共事件采用足以促使避险行动的最短连续片段，并可省略会降低即时行动一致性的复杂信息",
+            "同一规则明确写明展示片段仅用于风险提示，不应单独作为责任认定依据",
+            "韩峥日常审核界面从已选定的风险片段开始，普通审核员无法看到该片段为什么被选为输入"
+          ],
+          "debts_opened": [
+            "17:17公共片段的具体开始点和结束点是否因‘行动一致性’规则而省略救援上下文"
+          ],
+          "debts_resolved": [
+            "展示选择规则是否存在以及是否属于未经授权的秘密操作已得到部分回答：现有规则是经过正式评估和长期执行的制度文件"
+          ],
+          "character_state_changes": [
+            "韩峥第一次明确看见自己的审核工作从一段已经被预先选择的未来开始，程序中立信念进一步松动"
+          ],
+          "relationship_state_changes": []
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH017_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH017_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "e25786e7d34a2f32bdc759df0e0c45cdee3a1aa30be3b9f216a2bc6ebb6967b1",
+        "draft_sha256": "a7bff8e99c81737013d7934df6cdea39e5d1f86dea5891126dec36103ba90cbb",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH017_规则允许它少给你一点.md",
         "status": "BOUND",
@@ -151,23 +282,77 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "顾明远不用抽象安全哲学压人，而用商场撤离、客车取消和医院供氧等具体事故讨论展示规则收益，制度争议保持人话。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接兑现CH017章末的真实受益案例，并把‘最小展示为何存在’从文件理由扩展为真实伤亡代价，随后自然引出韩峥父亲旧案。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋没有否认明日梦救过人，而是坚持把救人收益和被提前处置者承担的代价放进同一张账，符合她一贯的事故核算方法。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "三个获益案例逐步抬高反驳成本，顾明远个人失亲经历进一步增加压力，结尾转入韩峥父亲旧案形成新的情感与证据钩子。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章不给女主轻松辩赢，而让对手持有真实且重要的救人证据，核心命题从‘规则有问题’升级为‘谁承担规则减少风险的代价’。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "商场、客车和医院案例均服务于本书预警治理机制，没有复用外部作品的标志性灾难、专名、台词或反派论证模板。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "顾明远不是以控制欲维护系统，而以自己经历过未知造成的死亡维护最小风险路线，使三种未来观的冲突保留本书独特伦理结构。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "案例数量和伤亡数字均紧跟具体因果动作出现，读者能清楚理解为什么少给信息有时会加快避险，也能理解女主为何仍要求记代价。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "强对手给出真实有效反证，避免调查线单向打脸；章末韩峥主动打开父亲旧案，使人物线和机制线同时向前。"
+            ]
+          }
+        },
         "fact_delta": null,
         "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
         ],
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH018_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_sha256": "88ba0c72d06fe179353543da64bcffdaba74b33318590d134fbb55794f8ade76",
+        "draft_sha256": "9bf33e2b01f5472616faa13a4a9a316728c8df7d92f9c6b6e87fa8c5da6981d6",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH018_少十一秒，能救一千个人吗.md",
@@ -202,27 +387,95 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "旧案没有靠抽象‘社会性死亡’概括，而逐项写停班、门禁冻结、调岗、补贴、再就业和分居，让长期损失具体可见。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH018韩峥主动重开父亲旧案，并继续使用程闻秋的预警前后双时间线方法，把制度收益争议推进到长期个人代价。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋没有把韩峥父亲洗成完全无瑕受害者，明确承认五个月后确有现实暴力，只拒绝把后果倒写成早期预警天然正确。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "从预警前无现实暴力推进到逐月失去工作与关系，再揭出后续打架被反向用于证明早期处置，情绪与因果压力持续累积。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章避免重复CH014的动作语义翻案，而用五个月时间尺度展示合理处置如何逐步压缩退路，形成不同类型的机制证据。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "父亲旧案的职业、家庭和风险档案细节均从韩峥既有背景与本书提前处置主题发展，没有借用外部作品的冤案人物或经典桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "案件不给‘预测完全错误’的干净答案，而保留后续真实暴力并追问因果顺序，避免常规预言冤案的一次性洗白结构。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "五个月变化以日期节点和两条时间线整理，因果关系易于追踪；关键结论都由具体记录支撑，没有跳跃式理论总结。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "韩峥家庭伤口与主线制度问题合流，人物认知发生实质变化，结尾立刻落到程闻秋本人将被暂停工作的现实代价。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "韩峥父亲在未来伤人预警出现前没有现实暴力记录，进入值班室和携带维修工具原本属于正常工作安排",
+            "预警后他经历停班、门禁冻结、岗位调整、收入下降、舆论扩散、再就业受阻和家庭分居，预测中的伤害最终没有发生",
+            "五个月后的 unrelated 酒后冲突被补入原风险档案，并被用来支持早期风险处置具备必要性的结论"
+          ],
+          "debts_opened": [
+            "现行风险审核统计是否系统性忽略提前处置造成的长期职业、关系和社会损失"
+          ],
+          "debts_resolved": [
+            "韩峥父亲旧案并非单一时点的简单误判，现有记录证明其人生变化与预警后的连续现实处置存在明确时间先后链"
+          ],
+          "character_state_changes": [
+            "韩峥从相信更严谨的审核足以限制系统伤害，转为承认即使克制审核也可能成为压缩当事人退路的一环"
+          ],
+          "relationship_state_changes": [
+            "程闻秋没有利用韩峥的家庭伤口替自己证明观点，而继续要求他自己回答当年若由他审核会如何行动，两人的互相校正进一步加深"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH019_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH019_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "127481833ca4359c6bbe7d9911b981ba33d4ce3a15a59e81d002d191fe2b46ba",
+        "draft_sha256": "a7ab0730e37da1d444edba86b779a5be91fa0472bc4d4cd36957c7cb3513a950",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH019_他父亲没有犯罪，可也没有回来.md",
         "status": "BOUND",
@@ -256,27 +509,96 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "停职没有用抽象职业身份危机代替细节，而落实为现场签字、案件分配、数据库访问和工号变灰，普通读者能直接感到代价。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接接住CH019章末正式通知，并保持16:53到16:58的倒计时连续；同时遵守前文已建立的合法取证边界，没有借韩峥权限偷取新材料。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋在只剩三分钟权限时仍不抢查新资料，而逐项核对哪些证据能合法保留，体现她对证据有效性高于短期便利的稳定选择。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "权限倒计时、十七宗案件转交、工号失效和17:17现场分流连续压缩主角行动空间，章末林知夏带着受益者立场直接制造下一章冲突。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘暂停调查员’不是一句剧情惩罚，而被写成可验证且不可逆的职业权限变化，同时保留工资未停等边界，避免过度戏剧化。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "无梦者岗位争议、合法证据包和17:17分流均来自本书自身制度链条，没有外部作品的组织设定、台词或典型迫害桥段复用。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "女主失去官方身份后没有获得地下特权或黑客外挂，反而因坚持证据来源合法而进一步受限，使调查优势继续来自方法而非能力升级。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "三分钟倒计时把哪些文件可留、哪些不能复制写得清楚，社会舆论与单位决定也明确区分为时间相关而非自动因果。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章完成第二组五章的现实代价落点，并在17:17只剩十九分钟时引入好友受益者反对，为CH021提供即时且个人化的继续阅读动力。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "程闻秋被正式暂停事故调查工作，现场签字、案件分配、内部数据库和外勤身份权限全部收回，但通知不是犯罪处分",
+            "程闻秋在权限失效前仅保留五份此前依法取得且完成校验的离线证据，并明确拒绝让韩峥用审核权限替她违规导出新资料",
+            "16:58韩峥被要求在17:00前进入中央站关联人等待区，程闻秋被禁止进入核心区，两人的现实路线开始被17:17管控正式分开",
+            "林知夏在17:17前来到程闻秋处，明确提出明日梦曾真实救过她家人的反对立场"
+          ],
+          "debts_opened": [
+            "无梦者身份是否会从程闻秋个案扩展为高风险岗位的长期准入限制",
+            "林知夏家人被明日梦救下的具体事件会如何挑战程闻秋当前的制度判断"
+          ],
+          "debts_resolved": [],
+          "character_state_changes": [
+            "程闻秋失去正式事故调查员权限，但选择以合法离线证据和个人记录继续处理17:17异常事故"
+          ],
+          "relationship_state_changes": [
+            "程闻秋与韩峥因17:17现场管控被迫物理分开，但双方继续约定只按各自合法权限共享证据",
+            "林知夏从私人好友进入主线争论，成为普通明日梦受益者的直接声音"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH020_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH020_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "0964b9acabbb0cc32b4604dbdbd9bdcd46c384cae0424f455c5cc235816c8bd1",
+        "draft_sha256": "885dc0badbeee837dc3e10865b15ac0809364d3572e2792c417d442e20531fb2",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH020_她的工号变灰了.md",
         "status": "BOUND",
@@ -286,7 +608,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-08T06:49:42.790738+00:00",
+  "checked_at": "2026-08-08T06:55:36.815561+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
