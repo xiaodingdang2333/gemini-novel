@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "BLOCKED",
+  "status": "PASS",
   "range": "CH016_CH020",
   "legacy_default": false,
   "config": {
@@ -43,30 +43,16 @@
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
   "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
   "project_requirements_compliance": {
-    "schema_version": "1.0",
-    "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
-    "range": "CH016_CH020",
+    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH016_CH020.json",
+    "sha256": "3a87d31f0ea53fe9d0afdb488843a27889147c3a2cf25c712237d7378b49ac03",
     "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
     "chapter_sha256": {
       "CH016": "0c8b09ecfd7eac5763d89ce0ca53c561a9022e3295f9c0a3bba446b4e4318a9a",
-      "CH017": "a7bff8e99c81737013d7934df6cdea39e5d1f86dea5891126dec36103ba90cbb",
-      "CH018": "9bf33e2b01f5472616faa13a4a9a316728c8df7d92f9c6b6e87fa8c5da6981d6",
-      "CH019": "a7ab0730e37da1d444edba86b779a5be91fa0472bc4d4cd36957c7cb3513a950",
-      "CH020": "885dc0badbeee837dc3e10865b15ac0809364d3572e2792c417d442e20531fb2"
-    },
-    "reviewed_by": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW",
-    "reviewed_at": "2026-08-08T06:37:40+00:00",
-    "result": "PASS",
-    "findings": [
-      "CH016把技术突破落在日志顺序、文件是否存在和校验记录上，只排除普通后期剪辑，不用复杂术语直接宣布系统真相。",
-      "CH017通过内部规则原文与韩峥日常审核界面展示制度边界，职业信息仍以普通人能理解的审核动作和现实后果表达。",
-      "CH018让顾明远用真实撤离、客运车和医院供氧案例说明规则为何存在，避免把制度负责人写成只会宣言的脸谱反派。",
-      "CH019按预警前后时间线恢复韩峥父亲的停班、调岗、舆论、家庭分离与后续暴力，重点是长期因果而非再次复制单次动作翻案。",
-      "CH020把停职具体写成现场签字、案件分配、数据库和工号权限变灰，并明确依法取得证据与韩峥权限之间不能越界。",
-      "程闻秋始终主导事实拆分、权限边界和因果记录，没有获得预知能力；韩峥提供审核权限与复核但未替她完成核心判断。",
-      "五章的制度和科幻信息均依附日志、规则、旧案、岗位通知与现实损失出现，没有堆砌生硬机构全称制造科幻感。",
-      "本批继续从共同梦境上下文缺失、提前处置和风险治理的既有设定推进，未引入外部样本作品的专名、标志句式或连续事件链。"
-    ]
+      "CH017": "d9bf57f0f0f33c1e2c029f074f0d38f1223efe73be2f0199702d66d545e0cbb1",
+      "CH018": "38921838921f02bff88c32a5cf626af93681509363e24f43b4464dc8c80390b8",
+      "CH019": "ef112c6658e74ae0a15ee2e7c1049094e79b2122b0b04239f8c2cfcc5133232e",
+      "CH020": "2e812216e0cb3da6d6caf54627b1f545fd686845c0b7cb3d769b73977eed4652"
+    }
   },
   "ai_texture_scan": {
     "ref": "audits/AI_TEXTURE_SCAN_CH016_CH020.json",
@@ -78,12 +64,15 @@
     "required": true,
     "reason": "BOUNDARY_CH020",
     "deferred": false,
-    "evidence": null
+    "evidence": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH016_CH020.json",
+      "sha256": "cec02050ead35878556dcd6bdaacb47ba5e0a7d567343de84d0f000e1e82d140",
+      "result": "PASS",
+      "review_reason": "BOUNDARY_CH020",
+      "executor": "codex-cli-0.146.0:configured-default-model"
+    }
   },
-  "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH020",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
-  ],
+  "blocking_reasons": [],
   "warnings": [],
   "chapter_sha256": {
     "CH016": "0c8b09ecfd7eac5763d89ce0ca53c561a9022e3295f9c0a3bba446b4e4318a9a",
@@ -92,7 +81,7 @@
     "CH019": "ef112c6658e74ae0a15ee2e7c1049094e79b2122b0b04239f8c2cfcc5133232e",
     "CH020": "2e812216e0cb3da6d6caf54627b1f545fd686845c0b7cb3d769b73977eed4652"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH016_CH020_1c940df7218b5098.json",
-  "receipt_sha256": "0fe1d9860b8da236df890fc0a919ba88fc5199b6ff0fa99403678f6054b98ed5",
-  "generated_at": "2026-08-08T07:10:14.882065+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH016_CH020_600bd140c1ce73ee.json",
+  "receipt_sha256": "0f0f2c21aee3a50726494879d50c12f76174a46a1fffb1d6c7a80d6bf021d189",
+  "generated_at": "2026-08-08T07:16:57.609291+00:00"
 }
