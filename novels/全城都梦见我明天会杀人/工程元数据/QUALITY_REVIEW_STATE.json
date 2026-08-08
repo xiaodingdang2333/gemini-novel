@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "PASS",
-  "range": "CH016_CH020",
+  "status": "BLOCKED",
+  "range": "CH021_CH025",
   "legacy_default": false,
   "config": {
     "opening_review_required": true,
@@ -42,46 +42,31 @@
   },
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
   "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
-  "project_requirements_compliance": {
-    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH016_CH020.json",
-    "sha256": "3a87d31f0ea53fe9d0afdb488843a27889147c3a2cf25c712237d7378b49ac03",
-    "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
-    "chapter_sha256": {
-      "CH016": "0c8b09ecfd7eac5763d89ce0ca53c561a9022e3295f9c0a3bba446b4e4318a9a",
-      "CH017": "d9bf57f0f0f33c1e2c029f074f0d38f1223efe73be2f0199702d66d545e0cbb1",
-      "CH018": "38921838921f02bff88c32a5cf626af93681509363e24f43b4464dc8c80390b8",
-      "CH019": "ef112c6658e74ae0a15ee2e7c1049094e79b2122b0b04239f8c2cfcc5133232e",
-      "CH020": "2e812216e0cb3da6d6caf54627b1f545fd686845c0b7cb3d769b73977eed4652"
-    }
-  },
+  "project_requirements_compliance": null,
   "ai_texture_scan": {
-    "ref": "audits/AI_TEXTURE_SCAN_CH016_CH020.json",
-    "sha256": "8872b3cdf6ecc61fcf76df121b5f39d0b65ef81b077be8924f0f74220f38b30d",
+    "ref": "audits/AI_TEXTURE_SCAN_CH021_CH025.json",
+    "sha256": "fa88c82c9356f07d42cca32cdc725398c1849c668c0e9d31cc8230a596cf8f45",
     "result": "PASS",
     "warning_count": 0
   },
   "isolated_review": {
-    "required": true,
-    "reason": "BOUNDARY_CH020",
+    "required": false,
+    "reason": null,
     "deferred": false,
-    "evidence": {
-      "ref": "audits/ISOLATED_CODEX_REVIEW_CH016_CH020.json",
-      "sha256": "cec02050ead35878556dcd6bdaacb47ba5e0a7d567343de84d0f000e1e82d140",
-      "result": "PASS",
-      "review_reason": "BOUNDARY_CH020",
-      "executor": "codex-cli-0.146.0:configured-default-model"
-    }
+    "evidence": null
   },
-  "blocking_reasons": [],
+  "blocking_reasons": [
+    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+  ],
   "warnings": [],
   "chapter_sha256": {
-    "CH016": "0c8b09ecfd7eac5763d89ce0ca53c561a9022e3295f9c0a3bba446b4e4318a9a",
-    "CH017": "d9bf57f0f0f33c1e2c029f074f0d38f1223efe73be2f0199702d66d545e0cbb1",
-    "CH018": "38921838921f02bff88c32a5cf626af93681509363e24f43b4464dc8c80390b8",
-    "CH019": "ef112c6658e74ae0a15ee2e7c1049094e79b2122b0b04239f8c2cfcc5133232e",
-    "CH020": "2e812216e0cb3da6d6caf54627b1f545fd686845c0b7cb3d769b73977eed4652"
+    "CH021": "22c7eeeb8bd3c2b5fa4c16f9611545b52fab2fcc8db152f1c4e0046ddac9c44c",
+    "CH022": "08965a7341760c8954627c839cbd045e9b2ae8cf81d85f5e98446455c67f4bfa",
+    "CH023": "cbb3f889d50e11a9a4fc0241c6038b4a31c640cc0a896819c33a24aad16e1766",
+    "CH024": "afec3eb5f71d666f95558c69b674afd6ee31f0ebc0f82854fd369b5e62c81b9f",
+    "CH025": "098a6df47e621def567d827e07d89491b48092390fe50448ea207ce2dc1f33b8"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH016_CH020_600bd140c1ce73ee.json",
-  "receipt_sha256": "0f0f2c21aee3a50726494879d50c12f76174a46a1fffb1d6c7a80d6bf021d189",
-  "generated_at": "2026-08-08T07:16:57.609291+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH021_CH025_fa2a0ad5829c76ef.json",
+  "receipt_sha256": "4640cbcee1fb3d7688035a4bb0914ba352a67f11298f40e3a1964603281c2845",
+  "generated_at": "2026-08-08T09:32:20.942709+00:00"
 }

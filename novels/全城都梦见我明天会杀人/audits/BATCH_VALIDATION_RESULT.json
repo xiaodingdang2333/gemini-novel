@@ -2,696 +2,354 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "ea77e0c58039c9c07a2222b7cbc38b799962d600",
-  "fingerprint": "7cb593d29856741b7b4c7d3634a11b85ceb74d3f6748c0dcbf6a5ed5e76e3c0c",
-  "requested_range": "CH016-CH020",
-  "promoted_range": "CH016-CH020",
-  "formal_until_before": 15,
+  "source_commit": "b60f604bb9484a232379e2392c7784122f1f18ea",
+  "fingerprint": "a176f0a8efea6f1fe7162df4f3e7630ee1bebf32e90d1ced88bc2d81657b0d2f",
+  "requested_range": "CH021-CH025",
+  "promoted_range": null,
+  "formal_until_before": 20,
   "formal_until_after": 20,
-  "status": "PASS",
-  "first_blocked_chapter": null,
-  "blocking_reasons": [],
+  "status": "BLOCKED",
+  "first_blocked_chapter": "CH021",
+  "blocking_reasons": [
+    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+  ],
   "chapter_results": [
     {
-      "chapter": "CH016",
-      "draft_path": "草稿/CH016_那十一秒从没生成过.md",
-      "task_path": "章节合同/CH016_CONTRACT.json",
-      "authorization_path": "章节授权/CH016_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH016_CONTRACT.json",
+      "chapter": "CH021",
+      "draft_path": "草稿/CH021_那场梦救过我妈.md",
+      "task_path": "章节合同/CH021_CONTRACT.json",
+      "authorization_path": "章节授权/CH021_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH021_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2255,
+        "measured": 2313,
         "minimum": 2200,
         "maximum": 2600,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "bf1c0f9786eaa85addc946d2360d466d5d0a1fe22ccbc174f985f14eca343cab"
+        "body_sha256": "0ed9aef60de5acbf4ab6ca115afe41f93fa16558a6382b1030d32e137485afdf"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2255,
+        "measured": 2313,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "技术判断通过日志先后、文件是否存在、哈希与重生成记录这些具体动作推进，读者不需要理解底层算法也能跟上证据链。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "直接承接CH015申请到的生成后技术摘要，从‘十一秒值得查’继续排除普通后期剪辑，并保持16点前后的17:17倒计时连续。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "程闻秋只划掉‘普通后期剪辑’而不宣布全部人为影响被排除，对支持自身方向的证据仍主动保留反证条件。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "七份周祁记录、三类17:17窗口与普通梦境依次缩小解释范围，章末把悬念精准落到公共风险展示原则第三条。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "突破不是靠角色突然猜中真相，而是把‘缺失十一秒’改写成‘范围外从未被生成’，调查问题因此从删文件升级为选择窗口。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "日志、展示窗口和公共安全规则均从本书已有共同梦境与上下文缺口自然发展，没有外部作品专名、台词或连续桥段复用。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "本章没有用黑客篡改录像的常见捷径，而把冲突推进到合法生成流程中的信息选择，使核心设定保持自身机制辨识度。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "复杂技术差异被拆成‘先定范围、再生成、再保存’三步，并反复用具体文件证据验证，信息密集但逻辑清楚。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "开篇立即进入技术摘要，持续产生小结论并在规则文件加载处收章，既有调查获得感也保留下一章明确问题。"
-            ]
-          }
-        },
-        "fact_delta": {
-          "facts_added": [
-            "技术摘要显示公共风险梦境先确定展示时间范围，再生成个人梦境片段，公开风险归并发生在个人记录保存之后",
-            "周祁案七份个人记录与17:17现有记录均未出现更长母带、后期删除或重生成记录，普通后期剪辑解释不受现有日志支持",
-            "韩峥作为事件关联人的补充窗口在生成前确定，展示范围比普通公众公共安全窗口更宽"
-          ],
-          "debts_opened": [
-            "公共安全规则具体按什么标准决定每个风险事件的展示开始点与结束点"
-          ],
-          "debts_resolved": [
-            "‘关键十一秒来自公开预警生成后的普通人工剪辑’这一调查假设被现有技术日志排除"
-          ],
-          "character_state_changes": [
-            "程闻秋把调查重点从寻找后期剪辑者转向核验生成前的展示范围选择依据"
-          ],
-          "relationship_state_changes": []
-        },
-        "required_revisions": [],
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH016_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "5c785ef279217ea5d86c17cf08d720e30b2290db4645dca4a351cbdacdd536cd",
-        "draft_sha256": "0c8b09ecfd7eac5763d89ce0ca53c561a9022e3295f9c0a3bba446b4e4318a9a",
-        "owner_approval_status": "NOT_REQUIRED",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH021_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ],
       "draft_binding": {
-        "draft_ref": "草稿/CH016_那十一秒从没生成过.md",
+        "draft_ref": "草稿/CH021_那场梦救过我妈.md",
         "status": "BOUND",
-        "raw_sha256": "0c8b09ecfd7eac5763d89ce0ca53c561a9022e3295f9c0a3bba446b4e4318a9a",
-        "byte_count": 7117,
-        "line_count": 373
+        "raw_sha256": "22c7eeeb8bd3c2b5fa4c16f9611545b52fab2fcc8db152f1c4e0046ddac9c44c",
+        "byte_count": 7195,
+        "line_count": 337
       }
     },
     {
-      "chapter": "CH017",
-      "draft_path": "草稿/CH017_规则允许它少给你一点.md",
-      "task_path": "章节合同/CH017_CONTRACT.json",
-      "authorization_path": "章节授权/CH017_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH017_CONTRACT.json",
+      "chapter": "CH022",
+      "draft_path": "草稿/CH022_他原本没有东西可泄.md",
+      "task_path": "章节合同/CH022_CONTRACT.json",
+      "authorization_path": "章节授权/CH022_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH022_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2233,
+        "measured": 2443,
         "minimum": 2200,
         "maximum": 2600,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "dc7ea3e6f51b93861ea842983791a3e3efb7ec3642284c059535a6ef7ac773bc"
+        "body_sha256": "0febf40c3b0f382a0ab511867dc0c28ffc510d345d6b103ea2ef701df48db0cf"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2233,
+        "measured": 2443,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "修订后制度信息更多由签发记录、审核页面和输入来源栏承载，减少连续结论句后仍能清楚解释最短展示与行动一致性的含义。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "继续承接CH016发现的生成前展示边界，确认正式展示规则存在，同时仍把17:17具体为何缺十一秒留作未证事实。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "程闻秋仍坚持把规则存在与故意误导分开，韩峥则通过自己滚动审核页面发现工作输入已被预先选择，人物判断方式稳定。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "规则条文、审核界面盲区与责任认定限制连续推进，章末顾明远带着北港等旧事故要求他们看规则曾救过谁，下一章入口明确。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "制度并非秘密命令，而是有评估、有签发、有公开简化说明的长期规则；修订后更多让文件与人物动作自行显示制度悖论。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "公共风险展示、审核输入盲区与行动一致性均由本书既有明日梦治理逻辑推出，没有外部作品专名、标志性台词或连续事件结构复用。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "规则一面允许省略复杂信息、一面禁止将片段单独用于责任认定，社会处置又绕过这一限制，形成属于本书的制度冲突。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "复杂概念被拆成内部条文、公开说明和韩峥实际工作页面三个层次，修订后的句式更自然，读者仍能顺着证据理解。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "本章既给出关键机制证据，又让男主职业认知出现裂缝，并用顾明远的真实事故邀请制造强下一章牵引。"
-            ]
-          }
-        },
-        "fact_delta": {
-          "facts_added": [
-            "《公共风险梦境展示原则》允许高风险公共事件采用足以促使避险行动的最短连续片段，并可省略会降低即时行动一致性的复杂信息",
-            "同一规则明确写明展示片段仅用于风险提示，不应单独作为责任认定依据",
-            "韩峥日常审核界面从已选定的风险片段开始，普通审核员无法看到该片段为什么被选为输入"
-          ],
-          "debts_opened": [
-            "17:17公共片段的具体开始点和结束点是否因行动一致性规则而省略救援上下文"
-          ],
-          "debts_resolved": [
-            "展示选择规则是否存在以及是否属于未经授权的秘密操作已得到部分回答：现有规则是经过正式评估和长期执行的制度文件"
-          ],
-          "character_state_changes": [
-            "韩峥第一次明确看见自己的审核工作从一段已经被预先选择的未来开始，程序中立信念进一步松动"
-          ],
-          "relationship_state_changes": []
-        },
-        "required_revisions": [],
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH017_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "0f6e0dbc07b0b0db6197c55a59908f2259986ab9e1d85c0625689384b5f4cdbf",
-        "draft_sha256": "d9bf57f0f0f33c1e2c029f074f0d38f1223efe73be2f0199702d66d545e0cbb1",
-        "owner_approval_status": "NOT_REQUIRED",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH022_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ],
       "draft_binding": {
-        "draft_ref": "草稿/CH017_规则允许它少给你一点.md",
+        "draft_ref": "草稿/CH022_他原本没有东西可泄.md",
         "status": "BOUND",
-        "raw_sha256": "d9bf57f0f0f33c1e2c029f074f0d38f1223efe73be2f0199702d66d545e0cbb1",
-        "byte_count": 6946,
-        "line_count": 269
+        "raw_sha256": "08965a7341760c8954627c839cbd045e9b2ae8cf81d85f5e98446455c67f4bfa",
+        "byte_count": 7275,
+        "line_count": 347
       }
     },
     {
-      "chapter": "CH018",
-      "draft_path": "草稿/CH018_少十一秒，能救一千个人吗.md",
-      "task_path": "章节合同/CH018_CONTRACT.json",
-      "authorization_path": "章节授权/CH018_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH018_CONTRACT.json",
+      "chapter": "CH023",
+      "draft_path": "草稿/CH023_预测又算对了一次.md",
+      "task_path": "章节合同/CH023_CONTRACT.json",
+      "authorization_path": "章节授权/CH023_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH023_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2231,
+        "measured": 2439,
         "minimum": 2200,
         "maximum": 2600,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "778c17331e853c239289d52e939a4ee101a351faba2a139f22a6904ac444b577"
+        "body_sha256": "b19f9cbf29af7f97571d4ba2e69ab021ef29ac91b6415b14008251ca886bf510"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2231,
+        "measured": 2439,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "修订后北港复盘增加招商主管与保安执行同一撤离指令时的具体差异，顾明远的反方证据更靠现场事实而非抽象说理。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "兑现CH017顾明远给出的三个旧事故编号，并自然把展示规则的公共收益推进到韩峥父亲旧案的个人长期代价。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "程闻秋承认客车与医院案例确有避险收益，同时把周祁停课通知与死亡名单并排，不用口号代替成本核算。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "北港执行分歧、客车停运、医院备用氧源三层证据抬高冲突，再由韩峥主动打开父亲旧案完成情绪与调查双重转场。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "隔离审稿要求压缩的主题总结已改由死亡名单、停课通知、沉默和纸张位置承载，场景保留争议而没有替读者给出完整伦理答案。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "北港撤离、客车部件和医院供氧案例均服务于本书最小必要展示规则的形成史，没有复用外部作品的专名、台词或既有灾难桥段。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "顾明远持有真实救人记录且承认复盘只能证明信息分歧拖慢撤离，反方不被削成错误答案，维持本书三种未来观的复杂冲突。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "新增复盘细节把信息分歧怎样转化为广播变化和撤离速度写得直观，整体字数2231且没有因补长度重新堆叠主题句。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "强反方证据、主角不轻易辩赢和男主家庭旧案同时提供推进，本章作为价值压力章仍有明确事件感和下一章钩子。"
-            ]
-          }
-        },
-        "fact_delta": {
-          "facts_added": [
-            "北港地下商业区复盘记录显示不同梦境后续让现场人员对同一闭店撤离指令产生不同紧迫判断，广播措辞多次变化并造成分区撤离进度差异",
-            "顾明远提供的历史事故显示统一风险提示曾在客运车故障和医院供氧风险中让现实提前行动并避免人员暴露于危险",
-            "顾明远曾在一次未得到有效预警的大型踩踏事故中失去家人，因此真实相信减少未知能够降低死亡"
-          ],
-          "debts_opened": [
-            "当最小展示确实提高部分公共事件的避险效率时，制度应如何计入被省略上下文和提前限制造成的个人损失"
-          ],
-          "debts_resolved": [],
-          "character_state_changes": [
-            "程闻秋明确接受明日梦存在真实救人收益，但坚持收益不能自动授权对尚未发生行为的个人无限处置",
-            "韩峥决定重新打开父亲当年的未来犯罪案验证审核与提前控制的长期代价"
-          ],
-          "relationship_state_changes": [
-            "程闻秋与顾明远的冲突从是否承认系统价值转为如何同时核算公共安全收益与个人权利代价"
-          ]
-        },
-        "required_revisions": [],
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH018_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "9a88c41f27f2f3c3ab08df5ad1fcae9c70f1a731db16ab47b6f177b32348d5f6",
-        "draft_sha256": "38921838921f02bff88c32a5cf626af93681509363e24f43b4464dc8c80390b8",
-        "owner_approval_status": "NOT_REQUIRED",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH023_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ],
       "draft_binding": {
-        "draft_ref": "草稿/CH018_少十一秒，能救一千个人吗.md",
+        "draft_ref": "草稿/CH023_预测又算对了一次.md",
         "status": "BOUND",
-        "raw_sha256": "38921838921f02bff88c32a5cf626af93681509363e24f43b4464dc8c80390b8",
-        "byte_count": 7018,
-        "line_count": 281
+        "raw_sha256": "cbb3f889d50e11a9a4fc0241c6038b4a31c640cc0a896819c33a24aad16e1766",
+        "byte_count": 7362,
+        "line_count": 361
       }
     },
     {
-      "chapter": "CH019",
-      "draft_path": "草稿/CH019_他父亲没有犯罪，可也没有回来.md",
-      "task_path": "章节合同/CH019_CONTRACT.json",
-      "authorization_path": "章节授权/CH019_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH019_CONTRACT.json",
+      "chapter": "CH024",
+      "draft_path": "草稿/CH024_人越相信，路就越窄.md",
+      "task_path": "章节合同/CH024_CONTRACT.json",
+      "authorization_path": "章节授权/CH024_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH024_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2215,
+        "measured": 2345,
         "minimum": 2200,
         "maximum": 2600,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "123ac07d842162cda13cee7665cc19f405701fcf269bddc3d8a5bc158e71b08e"
+        "body_sha256": "e96a7c67d1b8c5ffcb85ff6650a7a1c0ce7e297c8462255e061b691bb1a16c62"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2215,
+        "measured": 2345,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "修订后大量短问短答被并入排班表、物证页、人事意见与时间线动作，旧案仍具体可读且男主表达更像在亲自复核家庭档案。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "承接CH018韩峥主动重开父亲旧案，从预警前排班一路核到五个月后现实暴力，再自然落到16:52程闻秋停职建议。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "程闻秋没有替韩峥下结论，只要求保留时间顺序；韩峥自己承认即使换他审核也可能让现实行动，同时修正过去只把未发生记成处置胜利的习惯。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "停班、门禁、调岗、再就业、分居与五个月后打架形成逐步累积的损失链，章末主角本人收到同类岗位限制，反弹有力。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "本章不做单次画面翻案，而保留父亲后来真实打架这一不干净事实，用时间顺序证明后果不能反向为最初处置背书。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "维修站、岗位调整和家庭风险回访均从韩峥既有父亲未来犯罪背景发展，没有外部作品人物、组织或冤案桥段复用。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "‘没犯罪却没回来’通过长期现实选择叠加完成，既不是系统简单判错，也不是人物彻底洗白，保持预测塑形现实的独立机制。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "预警前后两条时间线和关键日期清晰，修订后对话节奏更有层次，正文2215字符仍满足合同。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "家庭伤口与制度机制合流，韩峥认知发生实质推进，16:52的新风险建议把压力立即转回女主，章末承接紧。"
-            ]
-          }
-        },
-        "fact_delta": {
-          "facts_added": [
-            "韩峥父亲在未来伤人预警出现前没有现实暴力记录，进入值班室和携带维修工具原本属于正常工作安排",
-            "预警后他经历停班、门禁冻结、岗位调整、收入下降、舆论扩散、再就业受阻和家庭分居，预测中的伤害最终没有发生",
-            "五个月后的酒后冲突被补入原风险档案，并被用来支持早期风险处置具备必要性的结论"
-          ],
-          "debts_opened": [
-            "现行风险审核统计是否系统性忽略提前处置造成的长期职业、关系和社会损失"
-          ],
-          "debts_resolved": [
-            "韩峥父亲旧案并非单一时点的简单误判，现有记录证明其人生变化与预警后的连续现实处置存在明确时间先后链"
-          ],
-          "character_state_changes": [
-            "韩峥从相信更严谨审核足以限制系统伤害，转为承认即使克制审核也可能成为压缩当事人退路的一环"
-          ],
-          "relationship_state_changes": [
-            "程闻秋没有利用韩峥家庭伤口替自己证明观点，而只要求保留时间顺序，两人的互相校正进一步加深"
-          ]
-        },
-        "required_revisions": [],
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH019_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "ffbc2fb35bfe7f2ad4d413a9e3dd09e7714bb8d84b48f369ebd80756dd57c9fb",
-        "draft_sha256": "ef112c6658e74ae0a15ee2e7c1049094e79b2122b0b04239f8c2cfcc5133232e",
-        "owner_approval_status": "NOT_REQUIRED",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH024_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ],
       "draft_binding": {
-        "draft_ref": "草稿/CH019_他父亲没有犯罪，可也没有回来.md",
+        "draft_ref": "草稿/CH024_人越相信，路就越窄.md",
         "status": "BOUND",
-        "raw_sha256": "ef112c6658e74ae0a15ee2e7c1049094e79b2122b0b04239f8c2cfcc5133232e",
-        "byte_count": 6982,
-        "line_count": 297
+        "raw_sha256": "afec3eb5f71d666f95558c69b674afd6ee31f0ebc0f82854fd369b5e62c81b9f",
+        "byte_count": 7377,
+        "line_count": 421
       }
     },
     {
-      "chapter": "CH020",
-      "draft_path": "草稿/CH020_她的工号变灰了.md",
-      "task_path": "章节合同/CH020_CONTRACT.json",
-      "authorization_path": "章节授权/CH020_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH020_CONTRACT.json",
+      "chapter": "CH025",
+      "draft_path": "草稿/CH025_所有路都在去中央站.md",
+      "task_path": "章节合同/CH025_CONTRACT.json",
+      "authorization_path": "章节授权/CH025_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH025_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2366,
+        "measured": 2503,
         "minimum": 2200,
         "maximum": 2600,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "5255e9e95f93de868ab79097f462d5f788ad32619428354236e119b88a3d8648"
+        "body_sha256": "3899ad6d4af76e8f96a82df3349784e41228d88f460715fd2e02480ad87d9758"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2366,
+        "measured": 2503,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "修订后停职信息更多由岗位通知、倒计时页面、案件转交和工号失效表现，减少同节拍问答后职业代价更具体。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "承接CH019的16:52通知，从16:53推进到16:58，保留17:17仅剩十九分钟、韩峥必须17:00前进入等待区的时间连续性。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "程闻秋在权限只剩三分钟时仍拒绝抢查未完成资料，严格区分合法保留、他人权限和尚未证实因果，停职没有改变其证据边界。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "权限倒数、十七宗案件转交、工号变灰、两人被现场管控分开连续收紧空间，章末林知夏以家人真实获救立场闯入。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "男主离开前的对话改为‘单位那一栏已经划掉／这条时间线还没结束’，避免口号化坚持，同时用封存袋与纸本保留女主行动身份。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "无梦者岗位争议、合法证据包与17:17分流都沿本书制度链自然发展，没有外部作品专名、标志性句式或连续事件复用。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "女主失去官方权限后没有获得地下权限捷径，反而主动关闭E-04217页面并接受调查工具缩减，使方法论而非外挂继续驱动主线。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "三分钟权限倒数与证据保留条件被压缩得更顺畅，正文2366字符满足合同，人物声线比修订前更有差异。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "第二组五章在主角正式失去工作权限处完成现实代价落点，又在17:17前十九分钟让林知夏提出受益者反对，下一章动力强。"
-            ]
-          }
-        },
-        "fact_delta": {
-          "facts_added": [
-            "程闻秋被正式暂停事故调查工作，现场签字、案件分配、内部数据库和外勤身份权限全部收回，但通知不是犯罪处分",
-            "程闻秋在权限失效前仅保留五份此前依法取得且完成校验的离线证据，并明确拒绝让韩峥用审核权限替她违规导出新资料",
-            "16:58韩峥被要求在17:00前进入中央站关联人等待区，程闻秋被禁止进入核心区，两人的现实路线开始被17:17管控正式分开",
-            "林知夏在17:17前来到程闻秋处，明确提出明日梦曾真实救过她家人的反对立场"
-          ],
-          "debts_opened": [
-            "无梦者身份是否会从程闻秋个案扩展为高风险岗位的长期准入限制",
-            "林知夏家人被明日梦救下的具体事件会如何挑战程闻秋当前的制度判断"
-          ],
-          "debts_resolved": [],
-          "character_state_changes": [
-            "程闻秋失去正式事故调查员权限，但选择以合法离线证据和个人记录继续处理17:17异常事故"
-          ],
-          "relationship_state_changes": [
-            "程闻秋与韩峥因17:17现场管控被迫物理分开，但双方继续约定只按各自合法权限共享证据",
-            "林知夏从私人好友进入主线争论，成为普通明日梦受益者的直接声音"
-          ]
-        },
-        "required_revisions": [],
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH020_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "67765b64c5af39583375445c651a48c686b546561d4a6452345eed62bd03d2ab",
-        "draft_sha256": "2e812216e0cb3da6d6caf54627b1f545fd686845c0b7cb3d769b73977eed4652",
-        "owner_approval_status": "NOT_REQUIRED",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH025_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ],
       "draft_binding": {
-        "draft_ref": "草稿/CH020_她的工号变灰了.md",
+        "draft_ref": "草稿/CH025_所有路都在去中央站.md",
         "status": "BOUND",
-        "raw_sha256": "2e812216e0cb3da6d6caf54627b1f545fd686845c0b7cb3d769b73977eed4652",
-        "byte_count": 7318,
-        "line_count": 311
+        "raw_sha256": "098a6df47e621def567d827e07d89491b48092390fe50448ea207ce2dc1f33b8",
+        "byte_count": 7797,
+        "line_count": 407
       }
     }
   ],
-  "checked_at": "2026-08-08T07:16:11.814869+00:00",
+  "checked_at": "2026-08-08T09:32:20.943682+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
-      "CH016": {
-        "draft_ref": "草稿/CH016_那十一秒从没生成过.md",
+      "CH021": {
+        "draft_ref": "草稿/CH021_那场梦救过我妈.md",
         "status": "BOUND",
-        "raw_sha256": "0c8b09ecfd7eac5763d89ce0ca53c561a9022e3295f9c0a3bba446b4e4318a9a",
-        "byte_count": 7117,
-        "line_count": 373
+        "raw_sha256": "22c7eeeb8bd3c2b5fa4c16f9611545b52fab2fcc8db152f1c4e0046ddac9c44c",
+        "byte_count": 7195,
+        "line_count": 337
       },
-      "CH017": {
-        "draft_ref": "草稿/CH017_规则允许它少给你一点.md",
+      "CH022": {
+        "draft_ref": "草稿/CH022_他原本没有东西可泄.md",
         "status": "BOUND",
-        "raw_sha256": "d9bf57f0f0f33c1e2c029f074f0d38f1223efe73be2f0199702d66d545e0cbb1",
-        "byte_count": 6946,
-        "line_count": 269
+        "raw_sha256": "08965a7341760c8954627c839cbd045e9b2ae8cf81d85f5e98446455c67f4bfa",
+        "byte_count": 7275,
+        "line_count": 347
       },
-      "CH018": {
-        "draft_ref": "草稿/CH018_少十一秒，能救一千个人吗.md",
+      "CH023": {
+        "draft_ref": "草稿/CH023_预测又算对了一次.md",
         "status": "BOUND",
-        "raw_sha256": "38921838921f02bff88c32a5cf626af93681509363e24f43b4464dc8c80390b8",
-        "byte_count": 7018,
-        "line_count": 281
+        "raw_sha256": "cbb3f889d50e11a9a4fc0241c6038b4a31c640cc0a896819c33a24aad16e1766",
+        "byte_count": 7362,
+        "line_count": 361
       },
-      "CH019": {
-        "draft_ref": "草稿/CH019_他父亲没有犯罪，可也没有回来.md",
+      "CH024": {
+        "draft_ref": "草稿/CH024_人越相信，路就越窄.md",
         "status": "BOUND",
-        "raw_sha256": "ef112c6658e74ae0a15ee2e7c1049094e79b2122b0b04239f8c2cfcc5133232e",
-        "byte_count": 6982,
-        "line_count": 297
+        "raw_sha256": "afec3eb5f71d666f95558c69b674afd6ee31f0ebc0f82854fd369b5e62c81b9f",
+        "byte_count": 7377,
+        "line_count": 421
       },
-      "CH020": {
-        "draft_ref": "草稿/CH020_她的工号变灰了.md",
+      "CH025": {
+        "draft_ref": "草稿/CH025_所有路都在去中央站.md",
         "status": "BOUND",
-        "raw_sha256": "2e812216e0cb3da6d6caf54627b1f545fd686845c0b7cb3d769b73977eed4652",
-        "byte_count": 7318,
-        "line_count": 311
+        "raw_sha256": "098a6df47e621def567d827e07d89491b48092390fe50448ea207ce2dc1f33b8",
+        "byte_count": 7797,
+        "line_count": 407
       }
     },
     "chapter_sha256": {
-      "CH016": "0c8b09ecfd7eac5763d89ce0ca53c561a9022e3295f9c0a3bba446b4e4318a9a",
-      "CH017": "d9bf57f0f0f33c1e2c029f074f0d38f1223efe73be2f0199702d66d545e0cbb1",
-      "CH018": "38921838921f02bff88c32a5cf626af93681509363e24f43b4464dc8c80390b8",
-      "CH019": "ef112c6658e74ae0a15ee2e7c1049094e79b2122b0b04239f8c2cfcc5133232e",
-      "CH020": "2e812216e0cb3da6d6caf54627b1f545fd686845c0b7cb3d769b73977eed4652"
+      "CH021": "22c7eeeb8bd3c2b5fa4c16f9611545b52fab2fcc8db152f1c4e0046ddac9c44c",
+      "CH022": "08965a7341760c8954627c839cbd045e9b2ae8cf81d85f5e98446455c67f4bfa",
+      "CH023": "cbb3f889d50e11a9a4fc0241c6038b4a31c640cc0a896819c33a24aad16e1766",
+      "CH024": "afec3eb5f71d666f95558c69b674afd6ee31f0ebc0f82854fd369b5e62c81b9f",
+      "CH025": "098a6df47e621def567d827e07d89491b48092390fe50448ea207ce2dc1f33b8"
     },
-    "candidate_batch_sha256": "eaca5b5b23725a150b5d25a34ef1bb7393096ab9f6921331402eec55c2935e2b",
+    "candidate_batch_sha256": "ce33580b33d9011237ed67818d09a755fed09ec553d7431b3cf55e31dbc0b755",
     "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
     "expected_project_requirements_compliance": {
-      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH016_CH020.json",
-      "range": "CH016_CH020",
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH021_CH025.json",
+      "range": "CH021_CH025",
       "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
       "chapter_sha256": {
-        "CH016": "0c8b09ecfd7eac5763d89ce0ca53c561a9022e3295f9c0a3bba446b4e4318a9a",
-        "CH017": "d9bf57f0f0f33c1e2c029f074f0d38f1223efe73be2f0199702d66d545e0cbb1",
-        "CH018": "38921838921f02bff88c32a5cf626af93681509363e24f43b4464dc8c80390b8",
-        "CH019": "ef112c6658e74ae0a15ee2e7c1049094e79b2122b0b04239f8c2cfcc5133232e",
-        "CH020": "2e812216e0cb3da6d6caf54627b1f545fd686845c0b7cb3d769b73977eed4652"
+        "CH021": "22c7eeeb8bd3c2b5fa4c16f9611545b52fab2fcc8db152f1c4e0046ddac9c44c",
+        "CH022": "08965a7341760c8954627c839cbd045e9b2ae8cf81d85f5e98446455c67f4bfa",
+        "CH023": "cbb3f889d50e11a9a4fc0241c6038b4a31c640cc0a896819c33a24aad16e1766",
+        "CH024": "afec3eb5f71d666f95558c69b674afd6ee31f0ebc0f82854fd369b5e62c81b9f",
+        "CH025": "098a6df47e621def567d827e07d89491b48092390fe50448ea207ce2dc1f33b8"
       },
       "required_result": "PASS"
     },
-    "expected_web_session_handoffs": [
-      {
-        "path": "检查点/WEB_SESSION_HANDOFF_CH020.json",
-        "through_chapter": "CH020",
-        "candidate_batch_sha256": "eaca5b5b23725a150b5d25a34ef1bb7393096ab9f6921331402eec55c2935e2b",
-        "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
-        "required_status": "READY_FOR_NEW_WEB_SESSION"
-      }
-    ],
+    "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",
       "project_requirements_compliance",
