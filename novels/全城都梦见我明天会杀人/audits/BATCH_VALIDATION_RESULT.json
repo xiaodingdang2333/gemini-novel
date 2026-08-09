@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "96b173a0cb8557af05a7af8ffe58978656f9e5bb",
-  "fingerprint": "510e21217c64989614d566ae8211afed7ab3271e18b486bfc12ddae619f14b62",
+  "source_commit": "4681a3bac8c691e3740f2eaf876e5bfff1da54eb",
+  "fingerprint": "12d96c39cb6396e0398a5b2e2215e5f0dc95a6240c59cfcde1f931383c108c4b",
   "requested_range": "CH026-CH030",
   "promoted_range": null,
   "formal_until_before": 25,
@@ -409,87 +409,97 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "玻璃失真不再由旁白连续总结，只保留制服文字、黄线编号、脸部细节变淡和手机取景等可见事实，作者解题口吻明显收敛。"
+              "原本连续证明‘她没有主动促成预言’的否定句已改为视线、脚尖、发麻手指和转运车擦身等正向动作，语言节拍更自然。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "17:16:49从内通道等待线起步，17:16:55仅一次进入并停在备用标记，17:16:58保持该位置交给CH030，不存在重复抵达。"
+              "17:16:49从内通道等待线开始，17:16:55只进入一次正式备用标记，17:16:58仍保持黄线边界，与CH030开头位置完全衔接。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋确认四路签收后即停止操作证据包，进入备用位后持续盯医生主控与记录红点，没有主动制造与梦境相似的动作。"
+              "程闻秋把四路签收确认后收起手机，随后用脚尖守住黄线并把视线放在医生主控上，克制来自行动而非反复自我辩解。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "九秒内只发生自动证据签收、开门进位、现场镜头变化、韩峥再次确认授权与最后开门，物理动作密度合理。"
+              "四路签收、韩峥咳嗽、主播抢角度、开门进位、转运车擦身和最终授权确认连续发生，九秒倒计时没有被同义说明拖慢。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "常设站位牌和腕带编号在现场清楚存在却拍不进门外镜头；转运车经过也未进入直播画面，让信息缺失通过取景自然发生。"
+              "门外镜头持续主动寻找预言角度，而程闻秋的注意力稳定落在医生主控和记录红点上，两条视线自然形成对照。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "四路证据、备用位、站务安保职责均来自本批既有事实，没有新增外部作品机制。"
+              "证据签收、备用站位和媒体取景均承接本书此前情节，未引入外部作品专属机制。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "同一现实现场被不同镜头保留不同信息，和全民共享梦境的展示选择形成独特呼应。"
+              "真实现场中的站位编号、转运车和主控医生不断被直播画框排除，继续体现本书‘真实画面保留什么’比画面真假更重要的机制。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "黄线、玻璃门、备用位和医生主控空间关系明确；删掉机制总结后仍能从具体画面自行理解误读来源。"
+              "空间关系仍清楚：程闻秋从等待线进到备用标记，黄线限制、玻璃门和主控医生的位置都能被普通读者直接追踪。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器实测2319字，处于2200至2600合同范围。"
+              "服务器实测2225字，处于2200至2600合同范围。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "程闻秋确认四路签收后以手指发麻等身体反应承接压力",
+            "韩峥咳嗽时程闻秋脚尖仍抵着黄线内沿等待口令",
+            "转运车从备用位后方经过时程闻秋保持在胶带内沿",
+            "17:16:56后程闻秋的目光持续停在医生握主控的手上"
+          ],
+          "debts_opened": [
+            "完整证据链能否赶上已经加速形成的17:17公共结论"
+          ],
+          "debts_resolved": [
+            "CH029连续同义否定句造成的人工校验节拍已被具体身体动作和现场障碍替代",
+            "程闻秋严格等待医疗口令的主体克制在不重复解释的情况下仍然清楚"
+          ],
+          "character_state_changes": [
+            "程闻秋进入正式备用位后把注意力集中到医生主控和最终口令，身体紧张但行动边界稳定"
+          ],
+          "relationship_state_changes": [
+            "韩峥的持续授权与程闻秋等待医生口令的协作关系在17:17前保持清晰"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH029_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "4779e82417d1fb4ae3cf42e171fe300f985fdf2b253e3bdaa4b3389bd362a77b",
+        "receipt_path": "章节审查/CH029_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "7358e30e9946dc7de179e9e4fc1c8d97beab0375521471c4bb55e150395db17d",
         "draft_sha256": "180c90841f96dfb4a748bfd84b1bd71d24a7e45d0debf7c8880517804aab623c",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH029_先把证据交给陌生人.md",
         "status": "BOUND",
@@ -624,7 +634,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-09T06:12:24.790769+00:00",
+  "checked_at": "2026-08-09T06:13:03.805526+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
