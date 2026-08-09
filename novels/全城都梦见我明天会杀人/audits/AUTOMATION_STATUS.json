@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "8e76b8369f252fb5b87f0340c482b01e331f1102",
-  "source_commit": "8e76b8369f252fb5b87f0340c482b01e331f1102",
+  "input_commit": "b5984ffc15e85b97d6f6577f7d47fd54eaa0e462",
+  "source_commit": "b5984ffc15e85b97d6f6577f7d47fd54eaa0e462",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -168,87 +168,97 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "医疗准备通过视频画面和短对话推进；删除‘见证记录即构成资格’后，外侧助力位的现实边界直接由器械结构与医护现场动作说明，语言更自然。"
+              "最后一分钟的准备被压成短对话和一次现场识别测试，角色通过实际看错与犹豫暴露限制，没有长段资格说明。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "CH008只支持程闻秋昨夜旁观周医生近场读取，本章据此仅保留她认得响应变化这一附加优势，没有把前文旁观经历改写成培训或医疗操作资质。"
+              "CH008只支持程闻秋旁观周医生近场读取，本章仍坚持这一事实；她没有被写成受训人员，只是亲眼看过同一组件从底噪到稳定回应的基线。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋只回答自己能听口令推停并报告可见变化；内部方向、最大行程、响应意义和医疗判断全部由医生负责，没有职业能力越界。"
+              "程闻秋只承担比较可见响应与既有基线、按口令推停的事实任务，响应原因、内部路径和医疗判断继续由医生掌握。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "两名医生与护士分别守主控、固定架和监测，后方专业组仍需约61秒进入；程闻秋作为最近受控人员进入备用链，因果清楚且没有堆叠多个临时失败条件。"
+              "站务急救员两次观察仍无法保证区分底噪与掉响应，医生又明确患者不能为了教学重新移动，备用条件在紧迫窗口内得到可观察验证。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "帘外助力柄被明确为无菌区外的机械推停位，不接触患者且方向、最大行程均由内部主控锁定；它需要的是一双本地按口令动作的手，而不是新的医疗判断者。"
+              "外侧机械推动本身并不要求医疗训练，但当前任务同时要求识别这枚组件没有统一报警阈值的既有稳定基线；这一条件使程闻秋的昨夜亲历成为无法即时复制的操作经验，而非医疗资质。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "CH008近场读取事实按正式正文原样使用；稳定组件、后方专业组和受控观察点均来自本批既有场景，没有借外部作品补设定。"
+              "近场读写器、同步微组件、昨夜读取经历和站内应急人员均从本书既有场景自然延伸，没有外部作品专属机制。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "程闻秋进入备用位由现实空间、器械职责与患者同意共同形成，预言本身没有赋予她专业资格，继续保持本书现实因果塑形未来的独特机制。"
+              "程闻秋进入17:17位置既受共享预言造成的现实收敛影响，又依赖前夜已经留下的个体物证经验，使因果仍不可替换成普通预言桥段。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "读者可以直接理解外侧柄为什么非医护也能操作、医护为什么不能松开核心位置、远端为什么无法替代本地推停，以及专业组到场后仍会接替。"
+              "通过把两段响应直接给现场急救员看并让其判断错误，读者无需技术知识也能理解为什么当前不能临时换一个人边推边判断。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器实测2600字，位于2200至2600合同范围上限，机械门禁通过。"
+              "服务器实测2213字，处于2200至2600合同范围，机械长度门禁通过。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "外侧协作者除按口令推停外，还必须同时比较当前近场响应与这枚组件昨夜稳定基线",
+            "该组件没有统一报警阈值，医生需要持续盯内部影像，不能同时盯外部读写屏",
+            "一名站务急救员现场看两段响应时把底噪判断成掉响应，再看一次仍表示无法保证",
+            "若要让新的观察者建立可靠基线，需要当前体位重新跑稳定段，而韩峥当前不能为教学再次移动",
+            "程闻秋昨夜的旁观经验因此只形成当前无法即时复制的基线识别经验，不构成医疗资质"
+          ],
+          "debts_opened": [
+            "17:17实际推动时程闻秋能否及时识别相对于昨夜稳定基线的异常"
+          ],
+          "debts_resolved": [
+            "程闻秋为何不能被任意在场人员即时替换已由实际识别测试和无法重建基线的现实限制闭合"
+          ],
+          "character_state_changes": [
+            "程闻秋的备用价值被限定为对同一组件既有响应基线的事实识别，不扩展为医疗技能"
+          ],
+          "relationship_state_changes": [
+            "医生保留内部影像和医疗判断，程闻秋只报告外部响应变化，韩峥保留本人同意，后方专业组仍是到场后的替代者"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH027_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "266b1f46d40b63efa57c60448b37552773214432988e129859536d181a31d51d",
+        "receipt_path": "章节审查/CH027_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "35d281c568969ed00f13005feb345d0b87caf064ee1071e5b3919c469ceee0c8",
         "draft_sha256": "83b7fdd2eb9bcd37cf7e6e98fddb1d32f43d718838e2a7750da002af024476e6",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH028",
@@ -572,10 +582,10 @@
       ]
     }
   ],
-  "fingerprint": "504575142eb7188c7ae64b5f59955f4e845c95fabe77e8671ef323d54f9e7c2c",
+  "fingerprint": "d8861b75b4f0e76e6a65c4d8e6c998cd529e73d86d9b7d0514affeb1136bbc25",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-09T13:12:57.505993+00:00",
+  "checked_at": "2026-08-09T13:15:55.841869+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "fd35e38b4554c5a7c33f2f9e2d8d4c56719e7838f00b9e2bfd59b98e6e397678",
