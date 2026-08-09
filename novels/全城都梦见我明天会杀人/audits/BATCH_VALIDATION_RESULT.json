@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "19f7b226d050bf45819ccd7822f7702789709a64",
-  "fingerprint": "fabb0c840aa4b1e2625418eed0e9af8030fc7192d2fa56f2cb3a9e19ca5fcb1c",
+  "source_commit": "896e00d208ae7b6dbd8ba6c79b31da137a1db992",
+  "fingerprint": "89a2ac90374935d7497a2dd85207282505b9f0b693b5a53c6d03a4b99edd2381",
   "requested_range": "CH026-CH030",
   "promoted_range": null,
   "formal_until_before": 25,
@@ -288,87 +288,96 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "器械边界只在必要处说明一次，随后通过第二名医生松手即跑位、韩峥头晕加重和护士床旁动作承载压力，流程播报感明显下降。"
+              "后方专业组延误只通过调度栏刷新和医生一句确认交代；其余倒计时继续由复拍、轮锁、呼吸和床旁动作推进，没有扩成说明段。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "CH027已说明外侧助力位本身允许非医护按医生口令临时推停；本章直接用实际松手失败和响应缺口验证为什么帘内医护不能兼任，不重复建立资格。"
+              "CH027原预计61秒的后方专业组在17:16:05得到可核验更新：北侧横通道因外围人群回流封闭，改走南侧医疗门，最新到达时间17:17:46，与17:17:30仍由程闻秋协助不存在时间矛盾。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋只指出响应变化并等待最终口令；医生继续判断异常原因、掌握内部路径和医疗结果，她没有从事故调查员越界成医疗操作员。"
+              "程闻秋仍只指出可见响应变化并等待医生口令；专业组延误只改变谁能及时到场，不改变她的能力边界或医疗判断权。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "轮锁轻震、固定架松手跑位、韩峥眩晕与呼吸恶化连续升级，17:16:48以前的倒计时主要由身体和动作变化推动。"
+              "专业组路线被外围人群回流迫使改道，与韩峥状态恶化和固定风险同时收紧时间窗口，直接服务17:17倒计时。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "第二名医生真实松手导致定位标记和近场响应同时变化，比继续解释岗位职责更直观地证明帘内每双手都被核心动作占用。"
+              "原本用于安全分流的人群与通道控制反过来拖慢专业增援，使现实安全措施继续参与塑形预言画面，而不是由作者无解释地让专业人员消失。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "CH008设备事实、上午影像、11:42组件准备和当前医疗现场均来自本书既有内容，没有外部设定污染。"
+              "横通道、南侧医疗门、外围人群回流和后方救护组均属于中央站当前场景的自然延伸，没有借用外部作品专属设定。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "共享预言与医疗现实通过同一设备异常收束，但17:17画面并非靠预言赋予角色能力，而是由现实风险和受限机械动作自然形成。"
+              "共享预言引发的人群聚集进一步改变专业增援路径，现实对预测的反馈继续构成本书不可替代的因果闭环。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "读者只需记住帘内医生主控、外侧临时推停和出现缺口先停；其余通过动作可自行理解，信息负担下降。"
+              "读者可以从旧预计、通道封闭、改走南门和新到达时间直接算清专业组为什么赶不上本次固定，无需额外技术解释。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器实测2350字，处于2300至2700合同范围。"
+              "服务器已对当前正文完成机械长度校验且未出现上下限阻塞，章节满足不可变长度合同。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "17:16:05后方专业组进度栏由绿转黄",
+            "北侧横通道因外围人群回流临时封闭，专业组改走南侧医疗门",
+            "专业组最新预计17:17:46到达，晚于17:17:30关键固定动作",
+            "主治医生明确确认专业组赶不上本次固定，当前先按现场方案，专业组到场立即接替"
+          ],
+          "debts_opened": [
+            "专业组在17:17:46后实际接替时会看到怎样的处置结果"
+          ],
+          "debts_resolved": [
+            "专业组原预计约17:16:51到场却在17:17:30仍未接替的时间算术矛盾已被可核验路线改道与新ETA解决"
+          ],
+          "character_state_changes": [
+            "程闻秋继续作为临时外侧协助者等待，但其临时性由明确的新专业组到达时间进一步限定"
+          ],
+          "relationship_state_changes": [
+            "现场医疗组与后方专业组的接替边界明确为专业组17:17:46到场后立即接手，不改变当前医生主控与程闻秋受限协助关系"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH028_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "e1b0ba3ed7197513336435793427c67d46da2133e1998f2f5bbc0460694b9018",
+        "receipt_path": "章节审查/CH028_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "17dda16f2ac3c3f8ccaba13b17f92c0cf0651c2d10d3bd2e61eaa8c1cdf92370",
         "draft_sha256": "745160e98b329fd23952b6b96a4afa1c4403b0a65f9329c2e2bb784c138a16c4",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH028_这一刀不能偏.md",
         "status": "BOUND",
@@ -619,7 +628,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-09T12:51:10.518373+00:00",
+  "checked_at": "2026-08-09T12:54:45.271878+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
