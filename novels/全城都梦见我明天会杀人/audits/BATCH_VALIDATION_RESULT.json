@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "8c47273299a139ff445dfe6da6ca7a7e135bb464",
-  "fingerprint": "094fe494556dce12a5eae569e29a15ecd3ecc4c02149eb41df1717adafc88940",
+  "source_commit": "596a6ba3db82cf43bb66c1b07dcc2dc3aacf4327",
+  "fingerprint": "4e3c71be23f6f26b69b0eeb73cb5157e3537484ab2af96826096bf255e3258c7",
   "requested_range": "CH026-CH030",
   "promoted_range": null,
   "formal_until_before": 25,
@@ -286,87 +286,97 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "复拍变化、轮锁轻震、固定架试松手、响应缺口和等待线观察连续通过动作推进风险，新增信息没有形成脱离现场的流程说明。"
+              "器械说明已压到一次内外分工、一次松手异常和一次缺口停手规则，新增篇幅改由韩峥呼吸、护士动作和医护站姿承载现场压力。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "CH027已建立近场读写器和程闻秋的观察职责；本章让轮锁震动及医生试松手都产生可见响应变化，再正式启用备用位，前后连续。"
+              "CH027已建立程闻秋的既有对照见证资格；本章从17:16复拍恶化直接进入稳定处置，不再重新解释她为什么具备外侧观察资格。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋只指出响应变细或中断并执行停手规则，医生继续掌握内部路径、主控和医疗意义判断，她没有越界成为医疗决策者。"
+              "程闻秋只指出响应变化、等待口令并在既定边界内待命；医生继续掌握内部路径、异常原因和最终医疗判断。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "韩峥状态恶化、床体微动即影响响应、医生无法腾手、备用位启用和17:16:48最终待命形成连续升级，倒计时压力清楚。"
+              "轮锁轻震、试松手导致缺口、韩峥呼吸继续恶化和17:16:48待命连续推进，规则复述减少后倒计时速度明显恢复。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "11:42准备记录、旧备用站位示意和轮锁振动把稳定组件写成早已存在的现实器械；外柄推动锁套越过卡点的作用也能被普通读者直观理解。"
+              "11:42准备记录仅保留一次，轮锁与固定架的真实反馈承担器械可信度；等待线后的篇幅转向患者和医护即时状态，而非继续证明流程合理。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "扁长同步微组件、胸骨附近位置、近场读取和既有医疗点均回扣本书已有事实，没有引入外部作品专属元素。"
+              "同步微组件、近场响应和稳定组件均承接本书已建立事实，没有外部作品专属术语或桥段。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "前文异常设备响应在全城预言倒计时中转化为可见的停手判断，使梦境同形动作由长期证据链收束而不是临时机关。"
+              "前文物证在共享预言倒计时中转化为现实停手信号，关键动作仍由本书独特的信息缺失与现实收敛机制推动。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "帘内保护套筒、帘外锁套助力柄、旁侧读写器与黄线等待位的空间关系明确，读者能理解医生管方向、程闻秋只负责推停与报告。"
+              "读者只需记住医生管内部方向、程闻秋在外侧按口令推停、响应缺口出现就先停，责任关系清楚而不过度重复。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器实测2532字，处于2300至2700合同范围。"
+              "服务器实测2356字，处于2300至2700合同范围。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "17:16复拍继续显示同步微组件位置变化与转运风险",
+            "急救床轮锁轻震会让近场响应变细，固定架试松手也会同步造成定位与响应异常",
+            "11:42稳定组件准备记录继续证明器械早于最后梦境更新存在",
+            "CH028只保留一次完整内外分工与一次响应缺口停手规则",
+            "等待线阶段韩峥呼吸进一步变浅，护士和医生持续维持当前稳定状态"
+          ],
+          "debts_opened": [
+            "17:17实际推动中响应是否会再次中断"
+          ],
+          "debts_resolved": [
+            "CH028重复解释器械结构、站位和停手边界的问题已通过压缩说明并改用现场动作承载解决"
+          ],
+          "character_state_changes": [
+            "程闻秋在进入最终等待线后停止继续询问规则，只观察门后的患者与医护变化"
+          ],
+          "relationship_state_changes": [
+            "医生与程闻秋的职责分工只建立一次，后续由动作而非重复口头确认维持"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH028_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "f58b65bc977eb62a739316bc9ae8b7230c80de54466105c9aefebb1ef670d749",
+        "receipt_path": "章节审查/CH028_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "40f47f773273851aba70370a475613a41f1f17af7b0d71aa4861ad43481a4572",
         "draft_sha256": "c7432119b9a693bea44ae25fce80721205d8d01598c6f7d5294417d235d1c62a",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH028_这一刀不能偏.md",
         "status": "BOUND",
@@ -604,7 +614,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-09T12:22:00.866133+00:00",
+  "checked_at": "2026-08-09T12:22:40.143236+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
