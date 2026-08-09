@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "1e859ae90321c5c30860d948db541b1b3013faae",
-  "fingerprint": "f4677e088fbb52f9cb0a8f70d709dc749e5f049073c1173d0a47592ed704b122",
+  "source_commit": "1e4cccc4a3704a83ee79656c6743b8869f40a618",
+  "fingerprint": "e15abd7babad1d73e4e601a4f8541e78cfbad7b24031d90f9e68c1d0e457d2ac",
   "requested_range": "CH026-CH030",
   "promoted_range": null,
   "formal_until_before": 25,
@@ -11,7 +11,8 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH026",
   "blocking_reasons": [
-    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "WEB_SESSION_HANDOFF_INVALID:CH030",
+    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
   ],
   "chapter_results": [
     {
@@ -146,22 +147,22 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2213,
+        "measured": 2265,
         "minimum": 2200,
         "maximum": 2600,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "f353f5e56801c4f08da70c311bc6ebadcb89ef67a7b25de0b989c00f725981b8"
+        "body_sha256": "039ade07ec8fe918a5c8104dae397c7a2b77dc638d5b9bf198a910e495e7c548"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2213,
+        "measured": 2265,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -220,44 +221,34 @@
             ]
           }
         },
-        "fact_delta": {
-          "facts_added": [
-            "外侧协作者除按口令推停外，还必须同时比较当前近场响应与这枚组件昨夜稳定基线",
-            "该组件没有统一报警阈值，医生需要持续盯内部影像，不能同时盯外部读写屏",
-            "一名站务急救员现场看两段响应时把底噪判断成掉响应，再看一次仍表示无法保证",
-            "若要让新的观察者建立可靠基线，需要当前体位重新跑稳定段，而韩峥当前不能为教学再次移动",
-            "程闻秋昨夜的旁观经验因此只形成当前无法即时复制的基线识别经验，不构成医疗资质"
-          ],
-          "debts_opened": [
-            "17:17实际推动时程闻秋能否及时识别相对于昨夜稳定基线的异常"
-          ],
-          "debts_resolved": [
-            "程闻秋为何不能被任意在场人员即时替换已由实际识别测试和无法重建基线的现实限制闭合"
-          ],
-          "character_state_changes": [
-            "程闻秋的备用价值被限定为对同一组件既有响应基线的事实识别，不扩展为医疗技能"
-          ],
-          "relationship_state_changes": [
-            "医生保留内部影像和医疗判断，程闻秋只报告外部响应变化，韩峥保留本人同意，后方专业组仍是到场后的替代者"
-          ]
-        },
-        "required_revisions": [],
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH027_GIT_REVIEW_RECEIPT.json",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH027_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "35d281c568969ed00f13005feb345d0b87caf064ee1071e5b3919c469ceee0c8",
-        "draft_sha256": "83b7fdd2eb9bcd37cf7e6e98fddb1d32f43d718838e2a7750da002af024476e6",
+        "draft_sha256": "b80fa1929e8a1f1ffb65d040f4a7fe85b8abf857e83afbc357a67dcec1aeb6cd",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+      ],
       "draft_binding": {
         "draft_ref": "草稿/CH027_最后那句话只有他听见.md",
         "status": "BOUND",
-        "raw_sha256": "83b7fdd2eb9bcd37cf7e6e98fddb1d32f43d718838e2a7750da002af024476e6",
-        "byte_count": 6828,
-        "line_count": 281
+        "raw_sha256": "b80fa1929e8a1f1ffb65d040f4a7fe85b8abf857e83afbc357a67dcec1aeb6cd",
+        "byte_count": 6986,
+        "line_count": 283
       }
     },
     {
@@ -639,11 +630,11 @@
       }
     }
   ],
-  "checked_at": "2026-08-09T13:24:23.672576+00:00",
+  "checked_at": "2026-08-09T13:27:57.818957+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
       "CH026": {
         "draft_ref": "草稿/CH026_全城都在等十七点十七分.md",
@@ -655,9 +646,9 @@
       "CH027": {
         "draft_ref": "草稿/CH027_最后那句话只有他听见.md",
         "status": "BOUND",
-        "raw_sha256": "83b7fdd2eb9bcd37cf7e6e98fddb1d32f43d718838e2a7750da002af024476e6",
-        "byte_count": 6828,
-        "line_count": 281
+        "raw_sha256": "b80fa1929e8a1f1ffb65d040f4a7fe85b8abf857e83afbc357a67dcec1aeb6cd",
+        "byte_count": 6986,
+        "line_count": 283
       },
       "CH028": {
         "draft_ref": "草稿/CH028_这一刀不能偏.md",
@@ -683,12 +674,12 @@
     },
     "chapter_sha256": {
       "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
-      "CH027": "83b7fdd2eb9bcd37cf7e6e98fddb1d32f43d718838e2a7750da002af024476e6",
+      "CH027": "b80fa1929e8a1f1ffb65d040f4a7fe85b8abf857e83afbc357a67dcec1aeb6cd",
       "CH028": "a3a69863047347d0409672dc8188f3c0c8ae3daadf5cd09ad04e2c990cdb597a",
       "CH029": "1fcdb6e086ea9796546f510a2504c6a8bface16acde6263fd750da4414c099f2",
       "CH030": "84d184f34fc63b5b75bb38e6c1be6a2b49ecf4e28bee48c4efd5cecfc7543009"
     },
-    "candidate_batch_sha256": "51aef133cfef86fa785df6983384a71d4141147c46449fdafd98fccd2587ce53",
+    "candidate_batch_sha256": "6273b96f41c6e3e88190a48c9dbe74c600c6e5229c8dc59a2a5e7300e9a0ccf8",
     "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
     "expected_project_requirements_compliance": {
       "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH030.json",
@@ -696,7 +687,7 @@
       "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
       "chapter_sha256": {
         "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
-        "CH027": "83b7fdd2eb9bcd37cf7e6e98fddb1d32f43d718838e2a7750da002af024476e6",
+        "CH027": "b80fa1929e8a1f1ffb65d040f4a7fe85b8abf857e83afbc357a67dcec1aeb6cd",
         "CH028": "a3a69863047347d0409672dc8188f3c0c8ae3daadf5cd09ad04e2c990cdb597a",
         "CH029": "1fcdb6e086ea9796546f510a2504c6a8bface16acde6263fd750da4414c099f2",
         "CH030": "84d184f34fc63b5b75bb38e6c1be6a2b49ecf4e28bee48c4efd5cecfc7543009"
@@ -707,7 +698,7 @@
       {
         "path": "检查点/WEB_SESSION_HANDOFF_CH030.json",
         "through_chapter": "CH030",
-        "candidate_batch_sha256": "51aef133cfef86fa785df6983384a71d4141147c46449fdafd98fccd2587ce53",
+        "candidate_batch_sha256": "6273b96f41c6e3e88190a48c9dbe74c600c6e5229c8dc59a2a5e7300e9a0ccf8",
         "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
         "required_status": "READY_FOR_NEW_WEB_SESSION"
       }

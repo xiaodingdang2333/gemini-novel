@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "1e859ae90321c5c30860d948db541b1b3013faae",
-  "source_commit": "1e859ae90321c5c30860d948db541b1b3013faae",
+  "input_commit": "1e4cccc4a3704a83ee79656c6743b8869f40a618",
+  "source_commit": "1e4cccc4a3704a83ee79656c6743b8869f40a618",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -18,11 +18,13 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH026",
   "blocking_reasons": [
-    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "WEB_SESSION_HANDOFF_INVALID:CH030",
+    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
   ],
   "batch_first_blocked_chapter": "CH026",
   "batch_blocking_reasons": [
-    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "WEB_SESSION_HANDOFF_INVALID:CH030",
+    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -151,22 +153,22 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2213,
+        "measured": 2265,
         "minimum": 2200,
         "maximum": 2600,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "f353f5e56801c4f08da70c311bc6ebadcb89ef67a7b25de0b989c00f725981b8"
+        "body_sha256": "039ade07ec8fe918a5c8104dae397c7a2b77dc638d5b9bf198a910e495e7c548"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2213,
+        "measured": 2265,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -225,38 +227,28 @@
             ]
           }
         },
-        "fact_delta": {
-          "facts_added": [
-            "外侧协作者除按口令推停外，还必须同时比较当前近场响应与这枚组件昨夜稳定基线",
-            "该组件没有统一报警阈值，医生需要持续盯内部影像，不能同时盯外部读写屏",
-            "一名站务急救员现场看两段响应时把底噪判断成掉响应，再看一次仍表示无法保证",
-            "若要让新的观察者建立可靠基线，需要当前体位重新跑稳定段，而韩峥当前不能为教学再次移动",
-            "程闻秋昨夜的旁观经验因此只形成当前无法即时复制的基线识别经验，不构成医疗资质"
-          ],
-          "debts_opened": [
-            "17:17实际推动时程闻秋能否及时识别相对于昨夜稳定基线的异常"
-          ],
-          "debts_resolved": [
-            "程闻秋为何不能被任意在场人员即时替换已由实际识别测试和无法重建基线的现实限制闭合"
-          ],
-          "character_state_changes": [
-            "程闻秋的备用价值被限定为对同一组件既有响应基线的事实识别，不扩展为医疗技能"
-          ],
-          "relationship_state_changes": [
-            "医生保留内部影像和医疗判断，程闻秋只报告外部响应变化，韩峥保留本人同意，后方专业组仍是到场后的替代者"
-          ]
-        },
-        "required_revisions": [],
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH027_GIT_REVIEW_RECEIPT.json",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH027_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "35d281c568969ed00f13005feb345d0b87caf064ee1071e5b3919c469ceee0c8",
-        "draft_sha256": "83b7fdd2eb9bcd37cf7e6e98fddb1d32f43d718838e2a7750da002af024476e6",
+        "draft_sha256": "b80fa1929e8a1f1ffb65d040f4a7fe85b8abf857e83afbc357a67dcec1aeb6cd",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+      ]
     },
     {
       "chapter": "CH028",
@@ -616,13 +608,13 @@
       "reasons": []
     }
   ],
-  "fingerprint": "f4677e088fbb52f9cb0a8f70d709dc749e5f049073c1173d0a47592ed704b122",
+  "fingerprint": "e15abd7babad1d73e4e601a4f8541e78cfbad7b24031d90f9e68c1d0e457d2ac",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-09T13:24:23.672576+00:00",
+  "checked_at": "2026-08-09T13:27:57.818957+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": null,
+  "project_state_sha256": "fd35e38b4554c5a7c33f2f9e2d8d4c56719e7838f00b9e2bfd59b98e6e397678",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
@@ -669,8 +661,9 @@
     "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
     "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
     "project_requirements_compliance": {
-      "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH030.json",
-      "sha256": "802db8b573cdcd5f48a3c7fc5a95a45044be9977d19a221079b1de723cc25398",
+      "schema_version": "1.0",
+      "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
+      "range": "CH026_CH030",
       "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
       "chapter_sha256": {
         "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
@@ -678,11 +671,26 @@
         "CH028": "a3a69863047347d0409672dc8188f3c0c8ae3daadf5cd09ad04e2c990cdb597a",
         "CH029": "1fcdb6e086ea9796546f510a2504c6a8bface16acde6263fd750da4414c099f2",
         "CH030": "84d184f34fc63b5b75bb38e6c1be6a2b49ecf4e28bee48c4efd5cecfc7543009"
-      }
+      },
+      "reviewed_by": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW",
+      "reviewed_at": "2026-08-09T13:12:50+00:00",
+      "result": "PASS",
+      "findings": [
+        "CH026继续通过警戒线、人流、转播车和纸本记录呈现共同知情者如何改变现实，职业与制度信息依附具体行动。",
+        "CH027严格保持CH008既有事实边界：程闻秋昨夜只是旁观周医生读取同一微组件，但她亲眼看过从底噪到稳定回应的具体基线；这一经验仅用于识别可见变化，不构成医疗资质。",
+        "CH027把当前不可即时替代条件落实为可观察事实：该组件没有统一报警阈值，站务急救员现场两次观察仍不能保证区分底噪与掉响应，而为新人重建稳定基线需要当前患者再次移动，医疗组明确当前不能为教学增加这一风险。",
+        "CH027继续明确帘外助力柄本身不要求医疗训练，内部路径、行程和医疗判断由医生掌握；程闻秋只负责受限推停和相对既有基线的可见响应报告。",
+        "CH028保留17:17:46后方专业组新ETA、一次真实松手导致定位与响应异常，以及患者持续恶化；医生只要求程闻秋先报告变化，没有提前替她决定异常时的自主停手边界。",
+        "CH029在17:16:56由程闻秋主动提出新的行动边界：开始后若响应先断，她自行停手，不等待第二个口令；若误停造成延误也记为她提出的条件，但重新继续必须由医生确认。该决定将事故调查中的事实边界转化为会真正改变后续动作结果的主动选择。",
+        "CH029继续保留原有折叠屏遮挡、转运改线形成窄视角和一次四路留存完成结果，不恢复重复流程说明。",
+        "CH030在17:17:30直接兑现女主主动决策：医生尚未发出停手指令，程闻秋已因响应中断自行停手，报告后由医生调整并重新发令才继续。",
+        "CH030的六秒回看沿用主播此前手动拉高倍率形成的窄竖屏构图，不引入额外智能追踪；公共屏仍只自动确认时间、位置和关键姿态匹配，事件性质等待人工确认。",
+        "本批未提前揭露韩峥生死、临时固定最终结果、装置取出结果或后台十一秒真相，也没有引入外部作品专属设定。"
+      ]
     },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
-      "sha256": "29ee8c860f99b31daa3603a09c024eb8d3a1f4a583e8fb971c5e9600d29b9b62",
+      "sha256": "8de8f250d8f0e559d794ea3a27cb3786ef751f3372ab2e74cce7404e6f1d0a72",
       "result": "PASS",
       "warning_count": 0
     },
@@ -690,26 +698,21 @@
       "required": true,
       "reason": "BOUNDARY_CH030",
       "deferred": false,
-      "evidence": {
-        "ref": "audits/ISOLATED_CODEX_REVIEW_CH026_CH030.json",
-        "sha256": "0f3dbacdd9190ec3bcd2e6261532aea8cf1dbf59033203ce538d8c79dad470c3",
-        "result": "TARGETED_REVISION_REQUIRED",
-        "review_reason": "BOUNDARY_CH030",
-        "executor": "codex-cli-0.146.0:configured-default-model"
-      }
+      "evidence": null
     },
     "blocking_reasons": [
-      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+      "WEB_SESSION_HANDOFF_INVALID:CH030",
+      "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
     ],
     "warnings": [],
     "chapter_sha256": {
       "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
-      "CH027": "83b7fdd2eb9bcd37cf7e6e98fddb1d32f43d718838e2a7750da002af024476e6",
+      "CH027": "b80fa1929e8a1f1ffb65d040f4a7fe85b8abf857e83afbc357a67dcec1aeb6cd",
       "CH028": "a3a69863047347d0409672dc8188f3c0c8ae3daadf5cd09ad04e2c990cdb597a",
       "CH029": "1fcdb6e086ea9796546f510a2504c6a8bface16acde6263fd750da4414c099f2",
       "CH030": "84d184f34fc63b5b75bb38e6c1be6a2b49ecf4e28bee48c4efd5cecfc7543009"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_dbe859852c8888dd.json",
-    "receipt_sha256": "2b9ab2a509d1e3c0d706da9cc1bbe18e40960847cd242e7b82a0522a3700e800"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_ba82a8b10f7d332a.json",
+    "receipt_sha256": "c0a912a3734d8ae8c5eaa698451f02d0f0a3a1791494ddd906580dda3870eac6"
   }
 }
