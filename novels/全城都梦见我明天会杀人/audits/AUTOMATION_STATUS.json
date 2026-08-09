@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "596a6ba3db82cf43bb66c1b07dcc2dc3aacf4327",
-  "source_commit": "596a6ba3db82cf43bb66c1b07dcc2dc3aacf4327",
+  "input_commit": "f4e04ae08c83dfe5ba48d2150b31ff01aed00704",
+  "source_commit": "f4e04ae08c83dfe5ba48d2150b31ff01aed00704",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -402,87 +402,97 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "程闻秋的紧张主要由手指发麻、脚尖守线、转运车擦身以及视线在主控与响应线之间移动呈现，同义否定句已明显减少。"
+              "备用位的既有痕迹只保留一块常设站位牌，其余篇幅用韩峥呼吸、护士动作、转运车和镜头裁切承载紧张感，语言更自然。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "17:16:49承接CH028内通道等待线，17:16:55一次到达正式备用标记，17:16:58保持原位进入CH030；近场读写器始终位于助力柄旁。"
+              "17:16:49承接CH028等待线，17:16:55一次进入备用标记，17:16:58保持原位交给CH030；主控与读写器的相对位置始终连续。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋只把昨夜经验压缩为连续响应有没有断，不解释设备原理或医学意义，继续符合事故调查员核对可见事实的边界。"
+              "程闻秋不再重复解释自己的规则，只在医生主控和响应线之间观察；证据发送结束后也没有继续操作或扩大权限。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "四路证据签收后立即切回韩峥身体变化、人群抢镜、开门进位和主控与响应双重观察，最后九秒持续收紧。"
+              "四路签收、韩峥呼吸变浅、门外镜头抢位、转运车擦身和最后开门连续发生，最后九秒由身体与空间变化推动。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "磨损站位牌、旧胶痕和转运车经过证明备用位置与医疗通道早已存在；门外镜头只能看到她靠近韩峥，信息差由空间自然形成。"
+              "真实现场里医护和监测信息越来越多，直播取景却越来越窄；只保留一个旧站位痕迹后，非临时安排的可信度仍在且不再显得逐项举证。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "备用位、近场读写器、四路留存和直播现场均承接本书已建立事实，没有新增外部作品机制。"
+              "备用位、读写器、四路留存、医疗通道与直播拍摄均来自本书既有场景，没有新增外部作品机制。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "程闻秋同时盯住医生主控和设备响应，而外部镜头只追她与韩峥之间的金属轮廓，使完整事实与公共画面出现本书特有的信息差。"
+              "同一现场在完整视野和竖屏视野中不断分叉，继续把本书的展示选择机制落实到具体空间和传播动作。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "主控在左、读写器在右、黄线在脚下的空间关系直观；最后一秒读者能够清楚知道她必须同时看住哪两个事实。"
+              "程闻秋脚下黄线、左侧医生主控、右侧响应线和身后转运车构成清晰空间，读者能顺畅进入17:17最后动作。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器实测2208字，处于2200至2600合同范围。"
+              "服务器机械长度门禁通过，正文处于本章2200至2600合同范围。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "四路证据在17:16:52完成签收后程闻秋停止操作手机",
+            "17:16:55程闻秋一次进入正式备用标记，现场只保留一块常设站位牌作为既有痕迹",
+            "韩峥呼吸在最后数秒进一步变浅，护士加密观察并持续稳定支持接口",
+            "外部手机为了避开门框不断缩窄取景，医护与监测信息逐步被裁出画面",
+            "空转运车继续从程闻秋身后通过却没有进入直播中心画面"
+          ],
+          "debts_opened": [
+            "完整现场与公共窄画面之间的信息差能否在事后证据核验中被还原"
+          ],
+          "debts_resolved": [
+            "CH029通过删减磨损胶带、轮痕和多重旧痕迹，消除了反复证明备用位并非临时搭建的人工感"
+          ],
+          "character_state_changes": [
+            "程闻秋进入最终备用位置后把注意力完全转向患者、医生主控与响应线"
+          ],
+          "relationship_state_changes": [
+            "韩峥继续当前方案、医生保持主控、程闻秋等待口令的三方关系在最后一秒由动作维持"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH029_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "42affe1e31472e16e578250f395a7f938eae0cc31cff27bd19ff8c2ffb24d2da",
+        "receipt_path": "章节审查/CH029_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "1109731f9a2e62630cdf5cee0dd57f76e4f10c00918d9805d21068a39db6bfc6",
         "draft_sha256": "dc5e167918f189686882a5ddc2a817196c66c14769467e22121ce5e202fdb3f2",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH030",
@@ -592,10 +602,10 @@
       ]
     }
   ],
-  "fingerprint": "4e3c71be23f6f26b69b0eeb73cb5157e3537484ab2af96826096bf255e3258c7",
+  "fingerprint": "88c8b95a371f360c19a5ab6affcc0bd201ddfdd412a801c57c21772125d7ed61",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-09T12:22:40.143236+00:00",
+  "checked_at": "2026-08-09T12:23:19.107275+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "fd35e38b4554c5a7c33f2f9e2d8d4c56719e7838f00b9e2bfd59b98e6e397678",
