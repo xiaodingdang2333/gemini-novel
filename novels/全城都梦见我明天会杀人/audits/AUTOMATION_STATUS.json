@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "8d2e7242602c58b8427f73890d99aa168a8afc35",
-  "source_commit": "8d2e7242602c58b8427f73890d99aa168a8afc35",
+  "input_commit": "8de8fe2de80aca282c405136fa72b561574c55f8",
+  "source_commit": "8de8fe2de80aca282c405136fa72b561574c55f8",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -477,22 +477,22 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2499,
+        "measured": 2718,
         "minimum": 2400,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "1726cbd66dc7725e93cdae39beb1a54295b642d46be5a38abcecab81a32bc168"
+        "body_sha256": "8adb445b46953c97232f1410e76faaf7da355c6814182a2bc62e3d6e390399b7"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2499,
+        "measured": 2718,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -551,45 +551,32 @@
             ]
           }
         },
-        "fact_delta": {
-          "facts_added": [
-            "程闻秋在17:17开始前已处于备用标记并保持原位",
-            "17:17:16韩峥的完整口令被近处人员和记录设备听见，但门外直播收音被人群与报警声覆盖",
-            "17:17:30内侧保护套筒与外侧助力柄在放大镜头中近乎重成一线",
-            "主播之后主动从17:17:27裁短并循环关键六秒"
-          ],
-          "debts_opened": [
-            "韩峥临时固定是否成功及其真实生存状态",
-            "完整连续记录能否改变已经形成的‘预测命中’公众判断"
-          ],
-          "debts_resolved": [
-            "CH029至CH030备用位重复抵达的HIGH连续性问题已消除",
-            "17:17关键动作段三层同义透视说明已压缩为一处可见事实"
-          ],
-          "character_state_changes": [
-            "程闻秋完成一次受限协助后按要求停下并接受现场控制"
-          ],
-          "relationship_state_changes": [
-            "韩峥的主动授权、医生的医疗主控和程闻秋的外侧协助在完整记录中保持分离，却在公共画面中被合并理解"
-          ]
-        },
-        "required_revisions": [],
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH030_GIT_REVIEW_RECEIPT.json",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH030_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "4cf78ef2106c47c08e3a7e2f11301855bc073c3cfc6598ee0ecdbe78bfaf4310",
-        "draft_sha256": "748148b03fddd2164f72a4429582fd7b4122cb4053dda92227064c45e01f0fd8",
+        "draft_sha256": "7af6c07ac2118655f133af16672a7ed2ddc46ca88f86ec28a543ed563716332c",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
+      ]
     }
   ],
-  "fingerprint": "613a8ce3a974ab434e2f2fc34d0d363fd0eac2db3fcacf449dc0ccbbc57ab36c",
+  "fingerprint": "7715417bfd03ccd58c1f3bba658ac047777d6a272db88ebd696980e3d0cb7b1d",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-09T10:30:49.454706+00:00",
+  "checked_at": "2026-08-09T10:31:27.964598+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "fd35e38b4554c5a7c33f2f9e2d8d4c56719e7838f00b9e2bfd59b98e6e397678",
@@ -667,7 +654,7 @@
     },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
-      "sha256": "d96743f12bb8f43f6bf2bf27d7cb95082c7f120aac0d45927034a8d4b71b2a1b",
+      "sha256": "d2e6571e77d34100096f9ddb79774ead2277afff76bcad8e869acfd8d8e4fe5c",
       "result": "PASS",
       "warning_count": 0
     },
@@ -687,9 +674,9 @@
       "CH027": "521dd30e6af3d96f38d7ba69950957cb0617bebb3231d9918bec5aa86995a018",
       "CH028": "8622fc65102c4defc1d4b5816d76fa237a055dc50c0f637459f2b9139abf36b2",
       "CH029": "fd86857b45cff649a85ce39b226de1d57c7e6568dc8ef3c55839e38ed1207721",
-      "CH030": "748148b03fddd2164f72a4429582fd7b4122cb4053dda92227064c45e01f0fd8"
+      "CH030": "7af6c07ac2118655f133af16672a7ed2ddc46ca88f86ec28a543ed563716332c"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_5f27d7e7dd27d415.json",
-    "receipt_sha256": "63c1996ac8a8ce148df36e86f01a5aee7696c0cfbbf0806fcc477a6f2f2f2a89"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_acff330bc35c3373.json",
+    "receipt_sha256": "c04074d79c7f32c7444f01def6352a346fc6f4f74f7e1391c977a98a4556dc8f"
   }
 }
