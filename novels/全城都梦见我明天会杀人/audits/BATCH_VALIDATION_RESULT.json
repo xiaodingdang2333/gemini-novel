@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "c63906eaf170953af78e929b0fbe138b1b4233ed",
-  "fingerprint": "e98e9d3345e04079f563d73f89df62fefcaf6b2470000903534e005a477f3662",
+  "source_commit": "8e854f71e7348e2d8d934c1b5073278245a3c9ea",
+  "fingerprint": "d6ab2b74bc3210dd450a87cf3aec7965b2ca056de1a987190642a6d179949b7d",
   "requested_range": "CH026-CH030",
   "promoted_range": null,
   "formal_until_before": 25,
@@ -162,87 +162,98 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "个人梦境仍以短消息推进；17:15:50后的医疗准备通过近场读写器、上午影像、固定架和短对话进入场景，没有转成脱离动作的制度说明。"
+              "个人梦境仍以短消息推进；医疗准备和替补筛选均通过暂停画面、现场问答与进度提示进入场景，没有脱离动作的制度说明。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "周医生昨夜使用近场读写器的既有事实被准确回扣：程闻秋亲眼见过无响应与连续响应的差别，本章只把该既有经验前置为17:17外侧观察条件。"
+              "近场读写器继续准确回扣昨夜既有读取经历；站内替补的即时识别失败发生在17:16前，不改变后续CH028既定时间线。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋明确说自己只认得响应画面、不判断医疗结果；她负责报告变化，医疗判断仍由医生承担，符合事故调查员事实边界。"
+              "程闻秋仍只承认可识别响应画面，不承担医疗判断；她被登记备用位来自既有观察经验和现场排除链，而非主动争取处置权。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "关键梦境声音出现后，医疗视频迅速把悬念落到即将发生的现实动作；17:15:59稳定响应仍亮着，为CH028复拍恶化形成直接钩子。"
+              "站内替补误把底噪当中断、后方组仍需61秒进入以及韩峥开始转移，把最后一分钟的可替代性问题直接压缩成行动压力。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "近场读写器来自前文已出现设备，程闻秋对连续与中断的识别来自亲历而非临时赋予的医疗能力，使后续参与具有可验证前因。"
+              "替补人员在同一段回放中明确识别失败，而重新做基线需要再次稳定对照、当前窗口来不及，使程闻秋被选中成为现实排除后的结果。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "近场读写器、未登记同步微组件和昨夜读取经历均来自本书既有成文事实，没有引入外部作品专属技术或桥段。"
+              "近场读写器、未登记同步微组件、站内应急医疗点与后方救护组均由本书现有场景自然延伸，没有外部作品专属机制。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "梦境缺失声音与既有异常设备响应被同一倒计时重新连接，现实证据而非预言本身决定人物接下来能做什么，保持本书独特机制。"
+              "共享预言没有直接决定谁来执行，真正筛选备用者的是既有设备响应、现场岗位占用和被封控拖慢的增援，保持本书现实因果收束。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "医生用响应先断就先报停解释外侧任务，读者无需理解信号原理即可知道程闻秋需要看什么、不能判断什么。"
+              "读者能直观看懂站内替补为何不合格、后方组为何来不及以及程闻秋为什么恰好拥有可用的既有观察经验。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器实测2571字，处于2200至2600合同范围。"
+              "服务器实测2593字，处于2200至2600合同范围。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "17:15:50后近场读写器被装到固定架外侧并朝向备用协助位",
+            "站内急救员对同一响应画面进行即时识别时把底噪误判为中断，未通过当前快速观察要求",
+            "后方救护组预计仍需61秒进入内区，无法覆盖当前医疗窗口",
+            "重新建立一轮基线用于训练新的观察者在当前状态下耗时过长，因此医疗组先登记已有同一组件观察经验的程闻秋",
+            "程闻秋只负责报告可见响应变化，不承担医疗判断"
+          ],
+          "debts_opened": [
+            "后方救护组是否能在实际推动前进入并替换现场备用位",
+            "推动过程中近场响应是否会发生异常"
+          ],
+          "debts_resolved": [
+            "一级风险现场为什么没有优先随机选用站务、安保或其他在场人员：既定替补识别失败且增援时间超过窗口，程闻秋成为当前可用而非预定的选择"
+          ],
+          "character_state_changes": [
+            "程闻秋被动进入备用候选，但继续把自己限定为识别响应连续或中断的事实观察者"
+          ],
+          "relationship_state_changes": [
+            "医生负责专业判断、程闻秋负责外侧事实报告、韩峥保留身体授权，后方专业增援仍拥有到场后替换权"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH027_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "581287f047d2e3f51f4b066bf768d1d35b9beb5f3a161dc1b5afd77a651f7ac7",
+        "receipt_path": "章节审查/CH027_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "8944d795573bb9d5a05e1d45966c89ae8a616b6a72d9de5bdd80cd26c2110a14",
         "draft_sha256": "278490bf1ae43f2c18b80a2049fae7782673ba8d05c3089ef6884fb8f2fad414",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH027_最后那句话只有他听见.md",
         "status": "BOUND",
@@ -618,7 +629,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-09T12:01:30.520436+00:00",
+  "checked_at": "2026-08-09T12:02:44.836601+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
