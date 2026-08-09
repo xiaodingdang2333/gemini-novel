@@ -43,8 +43,9 @@
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
   "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
   "project_requirements_compliance": {
-    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH030.json",
-    "sha256": "da4f28c5b621e3e5e58bf1c0bd47da9673cf782fc2360f98dbac78acca14ae7c",
+    "schema_version": "1.0",
+    "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
+    "range": "CH026_CH030",
     "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
     "chapter_sha256": {
       "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
@@ -52,11 +53,24 @@
       "CH028": "36b9fe0eba6fdf7ea6f8373de6f64cdc7cf267fe9827e618ac02ec84c386396f",
       "CH029": "dcd9a3b89121e7299f3b5c7f7981bd6e837a30f8f414f5d95cef989a017c4480",
       "CH030": "13fea010bf9da65679fa7ed1b61d929a8fa7c843998e3267f0ec8ca9c6907efc"
-    }
+    },
+    "reviewed_by": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW",
+    "reviewed_at": "2026-08-09T05:41:23+00:00",
+    "result": "PASS",
+    "findings": [
+      "CH026继续通过警戒线、人流弧线、转播车和纸本记录呈现共同知情者如何改变现场，职业与制度信息依附具体动作。",
+      "CH028的稳定组件仍明确依据上午影像提前准备，韩峥入场后只复拍、接驳和确认启用，不把器械写成因17:17梦境临时设计。",
+      "CH028新增排他条件直接挂在负责人调度侧栏和医疗对话上：站务负责医疗通道、安保负责外围封控、记录员绑定连续记录终端，均不可离岗；非医护备用者必须先有患者本人授权并登记任务位，因此没有形成脱离场景的大段制度说明。",
+      "CH028只保留一次第二名医生松手导致定位标记滑动的强失败尝试，删去同义腾手复核；医疗主控、无菌边界和外侧助力柄职责仍清楚。",
+      "程闻秋先提出证据与口令条件，又明确要求等待韩峥本人同意，继续保持事故调查员的事实边界和主体性，不越权作医疗决定。",
+      "CH029在常设备用站位牌处轻量回扣腕带编号来自患者授权和医疗任务登记，并说明其他现场人员仍锁在原岗位；该信息服务当前行动，不扩写虚构机构制度。",
+      "CH029四路证据签收、玻璃反光和17:16:49至17:16:58倒计时结构保持生活化、动作化，没有新增设定型职称或内部权限。",
+      "CH030继续以医生主控、外侧辅助动作与直播裁切形成同形不同义的公共画面；本批未提前揭露终极系统真相，也未简单阴谋化治理和医疗行为。"
+    ]
   },
   "ai_texture_scan": {
     "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
-    "sha256": "ca6f606f6de7f2f55e90ac6909837006189f83b69e15287c7ab764148ea0e9d5",
+    "sha256": "9836a25431eda0180be13417837586de08e19a7c1ce9f551a7caaffd335443c2",
     "result": "PASS",
     "warning_count": 0
   },
@@ -64,26 +78,21 @@
     "required": true,
     "reason": "BOUNDARY_CH030",
     "deferred": false,
-    "evidence": {
-      "ref": "audits/ISOLATED_CODEX_REVIEW_CH026_CH030.json",
-      "sha256": "1d6af852481a0ad113ab285f632fc3bc6708295beadf5f864ded92775079915d",
-      "result": "TARGETED_REVISION_REQUIRED",
-      "review_reason": "BOUNDARY_CH030",
-      "executor": "codex-cli-0.146.0:configured-default-model"
-    }
+    "evidence": null
   },
   "blocking_reasons": [
-    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "WEB_SESSION_HANDOFF_INVALID:CH030",
+    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
   ],
   "warnings": [],
   "chapter_sha256": {
     "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
     "CH027": "5a2ce003eb57e2f22b09cd5850296627f44a6cb5b0ee11f6bada80aecb14f789",
-    "CH028": "36b9fe0eba6fdf7ea6f8373de6f64cdc7cf267fe9827e618ac02ec84c386396f",
+    "CH028": "ea0f3c15cd353eede0aa66011e499a45616b05ca3c7854c264cdd03e57497c16",
     "CH029": "dcd9a3b89121e7299f3b5c7f7981bd6e837a30f8f414f5d95cef989a017c4480",
     "CH030": "13fea010bf9da65679fa7ed1b61d929a8fa7c843998e3267f0ec8ca9c6907efc"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_337326332cd183f8.json",
-  "receipt_sha256": "7733f7dccafa58043b41add2245d8be9a8c09e74467e9628cc987d3421a0f1af",
-  "generated_at": "2026-08-09T05:44:26.203384+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_9d01fc53c21cdebd.json",
+  "receipt_sha256": "89234db64683e48d4dc252404adbf29610f7554dd116014835f37ecdf038a123",
+  "generated_at": "2026-08-09T05:47:28.761305+00:00"
 }
