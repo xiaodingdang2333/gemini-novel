@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "36a70db8dcd786c3e314bda30b907d5631bb04e0",
-  "fingerprint": "d4898036683455e715cea58001f4d0d2b6fb28d007a819f751d7b32a2a5d75ab",
+  "source_commit": "a7699486eb2683750ffcd5ca0ea6f894213ec71a",
+  "fingerprint": "fd0dd7e83311a96367cbaa5fddaf50e68ee3b092c51127651d1afba841d71145",
   "requested_range": "CH026-CH030",
   "promoted_range": null,
   "formal_until_before": 25,
@@ -162,87 +162,98 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "前半章继续用短信短句承载梦境新增信息；17:15:50后医疗准备通过屏幕画面、器械动作和短对话落地，没有转成连续制度说明。"
+              "个人梦境仍以短消息推进；17:15:50后的医疗准备通过读写器、上午影像、固定架和短对话进入场景，信息密度高但没有转成脱离动作的制度说明。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "时间从17:15:03连续推进到17:15:59；稳定组件、连续医疗视频、证据地址与备用协助原则均在17:16前真实进入场景，为CH028直接承接复拍恶化建立前序。"
+              "周医生昨夜使用近场读写器的既有事实被准确回扣：程闻秋亲眼见过无响应与连续响应的差别；本章只把该既有经验前置为17:17外侧观察条件，没有改写CH008。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋先要求韩峥只提供梦境原话，后面对医疗备用条件也只提出留存、主控和记录不中断三项边界，没有替医生作专业判断。"
+              "程闻秋明确说‘我认得画面，我不判断医疗结果’，她只负责报告响应变化，医疗判断仍由医生承担，符合事故调查员核对可见事实的边界。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "个人梦境补出关键声音后，医疗视频立即把抽象悬念转成现实准备；韩峥被推向医疗点与17:15:59保持可联络形成连续倒计时钩子。"
+              "关键梦境声音出现后，医疗画面把悬念迅速落到即将发生的现实动作；17:15:59稳定响应仍亮着，为下一章的恶化与调用形成直接钩子。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "银灰箱体上的上午时间标签、固定架封条残胶和医生不提17:17的动作共同证明组件准备来自既有影像，而非为了梦境画面临时出现。"
+              "读写器是前文已经出现的设备，程闻秋对‘连续/断掉’的识别来自亲历而非临时赋予的医疗能力，使她后续可能参与具有可验证前因。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "个人梦境、医疗点、稳定组件和四路留存都承接本书既有线索，没有引入外部作品专属设定或桥段。"
+              "近场读写器、未登记同步微组件和昨夜读取经历均来自本书已正式成文的CH008，没有引入外部作品专属技术或桥段。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "决定行为意义的声音与现实医疗准备并行出现，使共享梦境的展示缺失和现实因果自然交叉，保持本书核心机制。"
+              "梦境缺失声音与既有异常设备响应被同一倒计时重新连接，现实证据而非预言本身决定人物接下来能做什么，保持本书独特机制。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "普通读者可从屏幕里调影像、摆固定架、录入地址和医生短句直接理解接下来可能需要外侧协助，无需额外设定解释。"
+              "医生用‘响应先断就先报停’解释外侧任务，读者无需理解信号原理即可知道程闻秋需要看什么、不能判断什么。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器实测2308字，处于2200至2600合同范围。"
+              "服务器实测2530字，处于2200至2600合同范围。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "17:15:50后近场读写器被装到固定架外侧并朝向可能的备用协助位",
+            "程闻秋回忆并确认昨夜亲眼见过该未登记微组件从无响应到连续响应的变化",
+            "外侧协助除按医生口令推动锁套外，还需观察近场响应是否先中断",
+            "后方救护组若能及时进入则优先使用后方组，现场备用位只是替代方案",
+            "程闻秋只负责报告可见的响应变化，不承担医疗判断"
+          ],
+          "debts_opened": [
+            "后方救护组是否来得及进入以及现场备用位是否真正启用",
+            "推动过程中近场响应是否会发生异常"
+          ],
+          "debts_resolved": [
+            "程闻秋为何可能承担外侧协助不再只依赖韩峥信任，而是新增了由CH008既有亲历事实支撑的可验证观察职责"
+          ],
+          "character_state_changes": [
+            "程闻秋把自己能确认的事实边界收紧为响应连续或中断，不越界解释伤情"
+          ],
+          "relationship_state_changes": [
+            "医生负责专业判断、程闻秋负责外侧事实报告、韩峥保留身体授权，三方职责在17:16前明确分离"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH027_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "e0778fc3343db49ea5330c24c23510311c635bd27d3cc46c03f79fe1cac8c01d",
+        "receipt_path": "章节审查/CH027_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "9017681007e359ea472aa88ab698cc761165ab0f5519b59f8a1c77ebe92bc722",
         "draft_sha256": "521dd30e6af3d96f38d7ba69950957cb0617bebb3231d9918bec5aa86995a018",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH027_最后那句话只有他听见.md",
         "status": "BOUND",
@@ -592,7 +603,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-09T10:36:18.520217+00:00",
+  "checked_at": "2026-08-09T10:38:42.826851+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
