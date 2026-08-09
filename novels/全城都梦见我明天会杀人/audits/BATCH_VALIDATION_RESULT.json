@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "02fe1d597bae4c0d35a1ad90adde0a561d531515",
-  "fingerprint": "e80db85a8b349e4a1ed1b69b08d1c66804aada9fa8343d3e3f5a56be324c4402",
+  "source_commit": "923c1a9a1840c2040a3e2eeeabdabf5a3c1164b9",
+  "fingerprint": "6982b69d560a13f1f0b656e4341ab3f475affdab499156aafbf34b3a6c9be6f1",
   "requested_range": "CH026-CH030",
   "promoted_range": null,
   "formal_until_before": 25,
@@ -375,22 +375,22 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2225,
+        "measured": 2233,
         "minimum": 2200,
         "maximum": 2600,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "045b24dbfce4954c576c7a86cdcf20fa6573f24e61282bbff18552e1f7539491"
+        "body_sha256": "069160fd6805c27545ce824aac985deee2c57d060fe91f63c1cd316b62155f9f"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2225,
+        "measured": 2233,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -449,44 +449,34 @@
             ]
           }
         },
-        "fact_delta": {
-          "facts_added": [
-            "程闻秋确认四路签收后以手指发麻等身体反应承接压力",
-            "韩峥咳嗽时程闻秋脚尖仍抵着黄线内沿等待口令",
-            "转运车从备用位后方经过时程闻秋保持在胶带内沿",
-            "17:16:56后程闻秋的目光持续停在医生握主控的手上"
-          ],
-          "debts_opened": [
-            "完整证据链能否赶上已经加速形成的17:17公共结论"
-          ],
-          "debts_resolved": [
-            "CH029连续同义否定句造成的人工校验节拍已被具体身体动作和现场障碍替代",
-            "程闻秋严格等待医疗口令的主体克制在不重复解释的情况下仍然清楚"
-          ],
-          "character_state_changes": [
-            "程闻秋进入正式备用位后把注意力集中到医生主控和最终口令，身体紧张但行动边界稳定"
-          ],
-          "relationship_state_changes": [
-            "韩峥的持续授权与程闻秋等待医生口令的协作关系在17:17前保持清晰"
-          ]
-        },
-        "required_revisions": [],
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH029_GIT_REVIEW_RECEIPT.json",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH029_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "7358e30e9946dc7de179e9e4fc1c8d97beab0375521471c4bb55e150395db17d",
-        "draft_sha256": "180c90841f96dfb4a748bfd84b1bd71d24a7e45d0debf7c8880517804aab623c",
+        "draft_sha256": "676b684882582e8e2886ecab1840b2c658d0afb4691de2688f61a4b38ae7cb44",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+      ],
       "draft_binding": {
         "draft_ref": "草稿/CH029_先把证据交给陌生人.md",
         "status": "BOUND",
-        "raw_sha256": "180c90841f96dfb4a748bfd84b1bd71d24a7e45d0debf7c8880517804aab623c",
-        "byte_count": 6833,
-        "line_count": 277
+        "raw_sha256": "676b684882582e8e2886ecab1840b2c658d0afb4691de2688f61a4b38ae7cb44",
+        "byte_count": 6855,
+        "line_count": 275
       }
     },
     {
@@ -615,7 +605,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-09T10:13:26.464882+00:00",
+  "checked_at": "2026-08-09T10:14:05.275816+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
@@ -645,9 +635,9 @@
       "CH029": {
         "draft_ref": "草稿/CH029_先把证据交给陌生人.md",
         "status": "BOUND",
-        "raw_sha256": "180c90841f96dfb4a748bfd84b1bd71d24a7e45d0debf7c8880517804aab623c",
-        "byte_count": 6833,
-        "line_count": 277
+        "raw_sha256": "676b684882582e8e2886ecab1840b2c658d0afb4691de2688f61a4b38ae7cb44",
+        "byte_count": 6855,
+        "line_count": 275
       },
       "CH030": {
         "draft_ref": "草稿/CH030_十七点十七分，画面成真.md",
@@ -661,10 +651,10 @@
       "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
       "CH027": "1e24b4b3874f8f3a41e88b863b1ce8b4e6c663a03b4736bb06d66f6c798e50a2",
       "CH028": "d8eb285592f466cc69588b0e24fbce6180c1392a27656225a4f1408b2189b814",
-      "CH029": "180c90841f96dfb4a748bfd84b1bd71d24a7e45d0debf7c8880517804aab623c",
+      "CH029": "676b684882582e8e2886ecab1840b2c658d0afb4691de2688f61a4b38ae7cb44",
       "CH030": "748148b03fddd2164f72a4429582fd7b4122cb4053dda92227064c45e01f0fd8"
     },
-    "candidate_batch_sha256": "9ac27ae5439a3cf01ff8116acba7a5ab11f6455138dd56bf8360d3bd224ae899",
+    "candidate_batch_sha256": "0af41abf2845e10667332c9193d45f860301e2d0dff98685659646bbc603d331",
     "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
     "expected_project_requirements_compliance": {
       "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH030.json",
@@ -674,7 +664,7 @@
         "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
         "CH027": "1e24b4b3874f8f3a41e88b863b1ce8b4e6c663a03b4736bb06d66f6c798e50a2",
         "CH028": "d8eb285592f466cc69588b0e24fbce6180c1392a27656225a4f1408b2189b814",
-        "CH029": "180c90841f96dfb4a748bfd84b1bd71d24a7e45d0debf7c8880517804aab623c",
+        "CH029": "676b684882582e8e2886ecab1840b2c658d0afb4691de2688f61a4b38ae7cb44",
         "CH030": "748148b03fddd2164f72a4429582fd7b4122cb4053dda92227064c45e01f0fd8"
       },
       "required_result": "PASS"
@@ -683,7 +673,7 @@
       {
         "path": "检查点/WEB_SESSION_HANDOFF_CH030.json",
         "through_chapter": "CH030",
-        "candidate_batch_sha256": "9ac27ae5439a3cf01ff8116acba7a5ab11f6455138dd56bf8360d3bd224ae899",
+        "candidate_batch_sha256": "0af41abf2845e10667332c9193d45f860301e2d0dff98685659646bbc603d331",
         "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
         "required_status": "READY_FOR_NEW_WEB_SESSION"
       }
