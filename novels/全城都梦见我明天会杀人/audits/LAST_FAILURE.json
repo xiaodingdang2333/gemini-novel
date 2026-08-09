@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "3a12ef2a6c1f780efbef5a4927b81d3630b3b96b",
-  "source_commit": "3a12ef2a6c1f780efbef5a4927b81d3630b3b96b",
+  "input_commit": "2d11b46327e8d98d0560e79cf1272754299a7f1e",
+  "source_commit": "2d11b46327e8d98d0560e79cf1272754299a7f1e",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -18,11 +18,11 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH026",
   "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH030"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "batch_first_blocked_chapter": "CH026",
   "batch_blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH030"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -610,10 +610,10 @@
       "reasons": []
     }
   ],
-  "fingerprint": "0c780e4a24df728b9b2df0f58d3cecff034154a713a58173844b98c04029fe4d",
+  "fingerprint": "c8d075686a540d103e793020e0a5223456bdd1598a179370f917c4386c1b658e",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-09T10:04:37.907222+00:00",
+  "checked_at": "2026-08-09T10:06:47.482407+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": null,
@@ -684,10 +684,16 @@
       "required": true,
       "reason": "BOUNDARY_CH030",
       "deferred": false,
-      "evidence": null
+      "evidence": {
+        "ref": "audits/ISOLATED_CODEX_REVIEW_CH026_CH030.json",
+        "sha256": "00877cad037700ea2927cb258c82c56149d9d1a7ee3e2fe3999443d5968a20fd",
+        "result": "TARGETED_REVISION_REQUIRED",
+        "review_reason": "BOUNDARY_CH030",
+        "executor": "codex-cli-0.146.0:configured-default-model"
+      }
     },
     "blocking_reasons": [
-      "WEB_SESSION_HANDOFF_INVALID:CH030"
+      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
     ],
     "warnings": [],
     "chapter_sha256": {
@@ -697,7 +703,7 @@
       "CH029": "180c90841f96dfb4a748bfd84b1bd71d24a7e45d0debf7c8880517804aab623c",
       "CH030": "748148b03fddd2164f72a4429582fd7b4122cb4053dda92227064c45e01f0fd8"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_1efc7bd4f4194877.json",
-    "receipt_sha256": "c21775a4a92a80edeb1023aa0bb4f820d787fd8eb427ae6aa49f2e3eaf1ea018"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_7a922b18160596dc.json",
+    "receipt_sha256": "699963222c7476ffd0d8065eaa3423e9428ce217f9fd49e7bb4a61c0f08f82f4"
   }
 }
