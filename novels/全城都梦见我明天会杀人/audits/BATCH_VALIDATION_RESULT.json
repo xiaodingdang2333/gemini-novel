@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "e1c15f96deb35bd729d05096a4fbc3910e43b881",
-  "fingerprint": "8ec55a3c8622805a72138ba18d141ff40a0beedb992d2a736ccc9331e8392bb4",
+  "source_commit": "4ff1480f67e32510b7dbedf49ec0f32cf8b7113b",
+  "fingerprint": "99fa86b5d821491201166b9fe08623a154d5f953de5ee9a2920f29c44da23cda",
   "requested_range": "CH026-CH030",
   "promoted_range": null,
   "formal_until_before": 25,
@@ -261,19 +261,17 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 1963,
+        "measured": 2532,
         "minimum": 2300,
         "maximum": 2700,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "result": "BLOCKED",
-        "reasons": [
-          "BELOW_MINIMUM"
-        ],
-        "body_sha256": "b0a9d4700b982d0249bfcef006909809250aad9aa2d65ed1f8ad810215a91205"
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "06dcdb4a36920729f538b9b710a61103d342a4adeb00e46fd945883c6662257d"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 1963,
+        "measured": 2532,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -347,14 +345,13 @@
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH028_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "d7077be24ec8bf564466f8470336912f8c73acc31d916f5450fd306fccccca74",
-        "draft_sha256": "fff2ddf8b2ab9f9c16ae8fae7240c85b2fd774d143c5c1579688a6a23be8ef71",
+        "draft_sha256": "71d400900f25baa4610ed8d994bb79faf7031a84f399f1598f0d94b9b2489d29",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "BELOW_MINIMUM",
         "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
         "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
         "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
@@ -363,9 +360,9 @@
       "draft_binding": {
         "draft_ref": "草稿/CH028_这一刀不能偏.md",
         "status": "BOUND",
-        "raw_sha256": "fff2ddf8b2ab9f9c16ae8fae7240c85b2fd774d143c5c1579688a6a23be8ef71",
-        "byte_count": 5948,
-        "line_count": 203
+        "raw_sha256": "71d400900f25baa4610ed8d994bb79faf7031a84f399f1598f0d94b9b2489d29",
+        "byte_count": 7667,
+        "line_count": 225
       }
     },
     {
@@ -611,7 +608,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-09T10:49:44.522314+00:00",
+  "checked_at": "2026-08-09T11:26:33.766740+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
@@ -634,9 +631,9 @@
       "CH028": {
         "draft_ref": "草稿/CH028_这一刀不能偏.md",
         "status": "BOUND",
-        "raw_sha256": "fff2ddf8b2ab9f9c16ae8fae7240c85b2fd774d143c5c1579688a6a23be8ef71",
-        "byte_count": 5948,
-        "line_count": 203
+        "raw_sha256": "71d400900f25baa4610ed8d994bb79faf7031a84f399f1598f0d94b9b2489d29",
+        "byte_count": 7667,
+        "line_count": 225
       },
       "CH029": {
         "draft_ref": "草稿/CH029_先把证据交给陌生人.md",
@@ -656,11 +653,11 @@
     "chapter_sha256": {
       "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
       "CH027": "66a5900e4cdce47767a41ad53c6ddbf4a62fc0d0169c86ebb34de485cd77cea7",
-      "CH028": "fff2ddf8b2ab9f9c16ae8fae7240c85b2fd774d143c5c1579688a6a23be8ef71",
+      "CH028": "71d400900f25baa4610ed8d994bb79faf7031a84f399f1598f0d94b9b2489d29",
       "CH029": "23028bc693f9a623ba12a53c9e2aff437f3912535643d9acb7e85b4254582b95",
       "CH030": "7af6c07ac2118655f133af16672a7ed2ddc46ca88f86ec28a543ed563716332c"
     },
-    "candidate_batch_sha256": "07ddf0e5dd47a557dcedbfb5a19cb199c89dcf19ed1afe728c7019f5fa2da116",
+    "candidate_batch_sha256": "b9d7d747965ab3f9f62f7ea29b36768059da56bab0a33a94028e4e633794426a",
     "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
     "expected_project_requirements_compliance": {
       "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH030.json",
@@ -669,7 +666,7 @@
       "chapter_sha256": {
         "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
         "CH027": "66a5900e4cdce47767a41ad53c6ddbf4a62fc0d0169c86ebb34de485cd77cea7",
-        "CH028": "fff2ddf8b2ab9f9c16ae8fae7240c85b2fd774d143c5c1579688a6a23be8ef71",
+        "CH028": "71d400900f25baa4610ed8d994bb79faf7031a84f399f1598f0d94b9b2489d29",
         "CH029": "23028bc693f9a623ba12a53c9e2aff437f3912535643d9acb7e85b4254582b95",
         "CH030": "7af6c07ac2118655f133af16672a7ed2ddc46ca88f86ec28a543ed563716332c"
       },
@@ -679,7 +676,7 @@
       {
         "path": "检查点/WEB_SESSION_HANDOFF_CH030.json",
         "through_chapter": "CH030",
-        "candidate_batch_sha256": "07ddf0e5dd47a557dcedbfb5a19cb199c89dcf19ed1afe728c7019f5fa2da116",
+        "candidate_batch_sha256": "b9d7d747965ab3f9f62f7ea29b36768059da56bab0a33a94028e4e633794426a",
         "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
         "required_status": "READY_FOR_NEW_WEB_SESSION"
       }
