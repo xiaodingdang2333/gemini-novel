@@ -2,25 +2,26 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "status": "BLOCKED_CHAPTER_REVIEW_REQUIRED",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH026-CH035",
   "context_range": "CH025-CH036",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "6fea66443a3e4d3d37b60d8144665dad7295aef2",
-    "fingerprint": "ce8f046e8d5344b435d593205b5be747a2560cbb03d7625d77075849d398fd60",
+    "source_commit": "6cbc0ff93a01bca526bac549d87cdd2a39723000",
+    "fingerprint": "70a0981b94548daab96e159836548de880a970c27479bf69d81d3cf41e4aa9a2",
     "requested_range": "CH026-CH030",
     "promoted_range": null,
     "formal_until": 25,
     "first_blocked_chapter": "CH026",
     "blocking_reasons": [
-      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+      "WEB_SESSION_HANDOFF_INVALID:CH030",
+      "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
     ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
       "CH026": {
         "draft_ref": "草稿/CH026_全城都在等十七点十七分.md",
@@ -32,9 +33,9 @@
       "CH027": {
         "draft_ref": "草稿/CH027_最后那句话只有他听见.md",
         "status": "BOUND",
-        "raw_sha256": "ccc4470840dd24c58f291c925b8c0db5219a36c4d3fe96e25071647bb92cf7a3",
-        "byte_count": 7047,
-        "line_count": 277
+        "raw_sha256": "743ab7640f298544ce68f7d383238a383204b2c74efe5a9047f96c4b858559fa",
+        "byte_count": 7711,
+        "line_count": 287
       },
       "CH028": {
         "draft_ref": "草稿/CH028_这一刀不能偏.md",
@@ -60,12 +61,12 @@
     },
     "chapter_sha256": {
       "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
-      "CH027": "ccc4470840dd24c58f291c925b8c0db5219a36c4d3fe96e25071647bb92cf7a3",
+      "CH027": "743ab7640f298544ce68f7d383238a383204b2c74efe5a9047f96c4b858559fa",
       "CH028": "5fc6e9d3a44e2531b1ada693b2a2ce1d9b80446cf8e0a3191282ffe4d3543a68",
       "CH029": "ff61e53337a88cbabc133c3bf3ab1ef31f46d3bc636677ec67194c9085f25ac3",
       "CH030": "d39c6c427a0db24b1cd1b3878c8746fd3c2039f6c9e7d9241329cece853fa56c"
     },
-    "candidate_batch_sha256": "b89e18317402f5496eaef08772e3f95585ab8a8399d2fc3cad35d962a8e5a0a6",
+    "candidate_batch_sha256": "3d974d49c80b42d1b13d9ab3bb1b7d93dc760745faa4cc58836cb4c2d28eb2bc",
     "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
     "expected_project_requirements_compliance": {
       "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH030.json",
@@ -73,7 +74,7 @@
       "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
       "chapter_sha256": {
         "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
-        "CH027": "ccc4470840dd24c58f291c925b8c0db5219a36c4d3fe96e25071647bb92cf7a3",
+        "CH027": "743ab7640f298544ce68f7d383238a383204b2c74efe5a9047f96c4b858559fa",
         "CH028": "5fc6e9d3a44e2531b1ada693b2a2ce1d9b80446cf8e0a3191282ffe4d3543a68",
         "CH029": "ff61e53337a88cbabc133c3bf3ab1ef31f46d3bc636677ec67194c9085f25ac3",
         "CH030": "d39c6c427a0db24b1cd1b3878c8746fd3c2039f6c9e7d9241329cece853fa56c"
@@ -84,7 +85,7 @@
       {
         "path": "检查点/WEB_SESSION_HANDOFF_CH030.json",
         "through_chapter": "CH030",
-        "candidate_batch_sha256": "b89e18317402f5496eaef08772e3f95585ab8a8399d2fc3cad35d962a8e5a0a6",
+        "candidate_batch_sha256": "3d974d49c80b42d1b13d9ab3bb1b7d93dc760745faa4cc58836cb4c2d28eb2bc",
         "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
         "required_status": "READY_FOR_NEW_WEB_SESSION"
       }
