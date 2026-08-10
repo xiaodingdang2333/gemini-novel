@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "quality_extension_version": "quality-extension-1.0.0",
+  "status": "BLOCKED",
+  "range": "CH026_CH030",
+  "legacy_default": false,
+  "config": {
+    "opening_review_required": true,
+    "initial_boundaries": [
+      10,
+      20,
+      30
+    ],
+    "stable_interval": 20,
+    "recent_formal_window": 20,
+    "hard_warning_codes": [],
+    "web_session_handoff_interval": 10
+  },
+  "project_requirements": {
+    "schema_version": "1.0",
+    "policy_version": "project-requirements-1.0.0",
+    "status": "PASS",
+    "enabled": true,
+    "is_empty": false,
+    "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
+    "source_files": [
+      {
+        "path": "项目级要求/README.md",
+        "sha256": "55a0120dc5afa500ec705097e5c8e1b9f6cd3764e658a459711db0ecfb1c9fde",
+        "byte_count": 1144
+      },
+      {
+        "path": "项目级要求/职业与制度表达.md",
+        "sha256": "ce3f67559dc85f19a53acee13e432c2341f2ae80ad47e4c023b9d54fb3b8d29b",
+        "byte_count": 1140
+      }
+    ],
+    "structured_overrides": {},
+    "blocking_reasons": [],
+    "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
+    "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1"
+  },
+  "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+  "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
+  "project_requirements_compliance": {
+    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH030.json",
+    "sha256": "158f4c47b1c1812f6b2b525b6a39751d7baae54c4267285a98d11f01c3a13f83",
+    "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
+    "chapter_sha256": {
+      "CH026": "18eec378881b6ceac99ab160eae9f5804f71c1c822dd7433bbe085338714874b",
+      "CH027": "b3b606b58a9f4a2085901abcc250da410de0ba016ce3c307f62f491da3772895",
+      "CH028": "9a21deeafc694bd6768792783e6eee5775fb0efc3067b33ce7a8fb945bc791bf",
+      "CH029": "ba50552e1337dcce790cce53281c071d693aac3ac9990b5720c3d0c8fa3e0c45",
+      "CH030": "ee4334da1f90c487d813eb8f63e7b660bba846c28269b677a0d552a1da18a3f6"
+    }
+  },
+  "ai_texture_scan": {
+    "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
+    "sha256": "7b9f6981c6a10a0e92b523dade072aeb8d9321244a4cc49d36606a467c5326a5",
+    "result": "PASS",
+    "warning_count": 0
+  },
+  "isolated_review": {
+    "required": true,
+    "reason": "BOUNDARY_CH030",
+    "deferred": false,
+    "evidence": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH026_CH030.json",
+      "sha256": "340bae4b378bc5512f2d4c3d0074e5fd63e841eab6e1e1e8e983a0e9b0ceb1ed",
+      "result": "TARGETED_REVISION_REQUIRED",
+      "review_reason": "BOUNDARY_CH030",
+      "executor": "codex-cli-0.146.0:configured-default-model"
+    }
+  },
+  "blocking_reasons": [
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+  ],
+  "warnings": [],
+  "chapter_sha256": {
+    "CH026": "18eec378881b6ceac99ab160eae9f5804f71c1c822dd7433bbe085338714874b",
+    "CH027": "b3b606b58a9f4a2085901abcc250da410de0ba016ce3c307f62f491da3772895",
+    "CH028": "9a21deeafc694bd6768792783e6eee5775fb0efc3067b33ce7a8fb945bc791bf",
+    "CH029": "ba50552e1337dcce790cce53281c071d693aac3ac9990b5720c3d0c8fa3e0c45",
+    "CH030": "ee4334da1f90c487d813eb8f63e7b660bba846c28269b677a0d552a1da18a3f6"
+  }
+}
