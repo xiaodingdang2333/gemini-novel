@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "bc596f4e1bc7132442411e1cc94760ffb3d1410d",
-  "source_commit": "bc596f4e1bc7132442411e1cc94760ffb3d1410d",
+  "input_commit": "99eda61fe2f7dd9a9407df70e516601c325256c6",
+  "source_commit": "99eda61fe2f7dd9a9407df70e516601c325256c6",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -368,22 +368,22 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2212,
+        "measured": 2220,
         "minimum": 2200,
         "maximum": 2600,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "4f74dab9cd0c65a6892182bb28d11d75b484b6c71d4bbbab272fd5760ebce283"
+        "body_sha256": "5cc7ee4c21f5b0d89ff73051ba61d917840004809402d3638316098f0ece7cf1"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2212,
+        "measured": 2220,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -442,37 +442,28 @@
             ]
           }
         },
-        "fact_delta": {
-          "facts_added": [
-            "备用标记离助力柄一步且第二条黄线继续隔开医护区",
-            "低处读写器位于助力柄旁而主控仍在医生手中",
-            "外侧柄机械锁在医生放行前保持红色并无法推动",
-            "另一部手机与站内固定摄像头继续连续记录"
-          ],
-          "debts_opened": [
-            "医生放行后程闻秋的主动停手规则能否在真实异常中发挥作用"
-          ],
-          "debts_resolved": [
-            "短篇幅内重复护士提醒和重复擦手守线动作已删除，真正的规则改变获得更清楚的节奏位置"
-          ],
-          "character_state_changes": [
-            "程闻秋在严格守位前提下主动定义异常时自己的停手责任"
-          ],
-          "relationship_state_changes": [
-            "医生通过主控与机械锁掌握开始及重新继续，程闻秋拥有可见异常下的先行停手权"
-          ]
-        },
-        "required_revisions": [],
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH029_GIT_REVIEW_RECEIPT.json",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH029_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "715466e787118523e5ba430be644b9ed3644a08264ecffe7dd4c21c6a7eaae97",
-        "draft_sha256": "c1202102320b09742bbe0ebc3329c6b1b8b482c0d4ba7702e67ba5a1e089c1bb",
+        "draft_sha256": "ff61e53337a88cbabc133c3bf3ab1ef31f46d3bc636677ec67194c9085f25ac3",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+      ]
     },
     {
       "chapter": "CH030",
@@ -590,10 +581,10 @@
       "reasons": []
     }
   ],
-  "fingerprint": "7f8da69bc7229662368ed0cae58d7c476ae98800755ea90adebe4efb89222cd4",
+  "fingerprint": "5eff1c646e021eb9b9cdd9ca0a49b4dda342ca626c4272cd596e8dabfcfe9ca4",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-10T02:16:08.871203+00:00",
+  "checked_at": "2026-08-10T02:16:47.826607+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "fd35e38b4554c5a7c33f2f9e2d8d4c56719e7838f00b9e2bfd59b98e6e397678",
@@ -670,7 +661,7 @@
     },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
-      "sha256": "995559b85c495256b634a967bbefbb1c55773085112b028e612b6327a6458c5e",
+      "sha256": "5855b2ac473d9446468465ae073a2024b9b1ce6ba0f25aa85fb6963e01635975",
       "result": "PASS",
       "warning_count": 0
     },
@@ -689,10 +680,10 @@
       "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
       "CH027": "a75e7367f26ac0f001b449887ed06b157fb6160072f709db3fd5d433b85f0431",
       "CH028": "5fc6e9d3a44e2531b1ada693b2a2ce1d9b80446cf8e0a3191282ffe4d3543a68",
-      "CH029": "c1202102320b09742bbe0ebc3329c6b1b8b482c0d4ba7702e67ba5a1e089c1bb",
+      "CH029": "ff61e53337a88cbabc133c3bf3ab1ef31f46d3bc636677ec67194c9085f25ac3",
       "CH030": "d39c6c427a0db24b1cd1b3878c8746fd3c2039f6c9e7d9241329cece853fa56c"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_7d6b0653ebafb59a.json",
-    "receipt_sha256": "13e79ef72716e964406afcae2a62ab7347d7667a58b3fcbb7ec67546f28e8ec8"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_34c896cd42ab371b.json",
+    "receipt_sha256": "6a8267d02c963cec053e03b221cd35bb8b2a6a23a4864112f886b48b1c8498c0"
   }
 }
