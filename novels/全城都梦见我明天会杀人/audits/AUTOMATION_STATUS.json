@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "7ee2b84d51bdb0823d8f662f0455412e8ff975d2",
-  "source_commit": "7ee2b84d51bdb0823d8f662f0455412e8ff975d2",
+  "input_commit": "6878370d4c9c89e7260b6d4b3c656daa87c2bd06",
+  "source_commit": "6878370d4c9c89e7260b6d4b3c656daa87c2bd06",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -18,13 +18,11 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH026",
   "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH030",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+    "WEB_SESSION_HANDOFF_INVALID:CH030"
   ],
   "batch_first_blocked_chapter": "CH026",
   "batch_blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH030",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+    "WEB_SESSION_HANDOFF_INVALID:CH030"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -402,38 +400,38 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "四路留存只保留一次完成结果，后续以韩峥呼吸、护士动作、折叠屏和转运通道变化推进；程闻秋的主动决策通过短对话进入，没有重复播报程序状态。"
+              "四路留存只保留一次完成结果，直播取景说明进一步压缩；后续主要由患者呼吸、护士动作、折叠屏与医疗通道变化推进，程序性复述减少。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "17:16:49承接CH028内通道等待线，17:16:55一次进入备用标记，17:16:56主动修改停手边界，17:16:58保持原位交给CH030，时间与空间连续。"
+              "17:16:49承接CH028内通道等待线，17:16:55进入备用标记，17:16:56由程闻秋主动修改停手边界，17:16:58保持原位进入CH030，时间空间连续。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋依据自己看到的响应缺口早于监测报警这一事实，主动提出异常先停、再报告；她同时明确重新继续必须等医生确认，没有越界解释医疗原因。"
+              "程闻秋依据响应缺口早于监测报警这一可见事实主动提出异常先停、再报告，并明确重新继续必须由医生确认，没有越界解释医疗原因。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "证据签收结束后迅速切入患者状态、窄视角直播和最后站位；17:16:56的停手规则由女主主动提出，直接为17:17:30动作留下悬念。"
+              "删去重复取景解释后，最后数秒更直接落到韩峥状态、医疗通道、女主主动停手规则和最终开门，17:17高潮前速度更快。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "女主把事故调查中的事实边界转化为行动规则：先对可见异常作保守停手，再把是否继续交还医疗组；这一步真正改变后续动作结果而不夺取医疗决策权。"
+              "现实全景与直播窄景只保留一次清楚对照：折叠屏因医疗转运需要临时收起一扇，外围手机从窄缝获得局部画面，不需要旁白反复解释。"
             ]
           },
           "source_contamination": {
@@ -445,44 +443,53 @@
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "程闻秋的主动性来自她一贯的事实核验方式，而不是获得能力或预知；完整现场与公众窄视角继续构成本书独特的信息差机制。"
+              "证据自保、患者转运与公众窄视角同时作用于同一现场，继续服务本书共享未来画面与现实意义分离的独特机制。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "读者可以清楚理解她提出的是停手权而非继续权：响应先断时她自己停，原因不解释，重新继续必须等医生新确认。"
+              "取景因果只交代一次关键遮挡变化，读者可以通过现场全景与直播局部差异自行理解误读如何形成。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器对当前正文完成机械长度校验，未出现长度上下限阻塞，满足本章不可变长度合同。"
+              "服务器已对当前正文完成机械长度校验且未出现上下限阻塞，章节满足不可变长度合同。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "17:16:52四路留存统一完成后程闻秋停止操作证据包",
+            "医疗点原有折叠屏因转运改线暂时收起靠门一扇，外围手机只能从窄缝取得局部关键画面",
+            "重复的门框、手机横移和器械车取景解释被压缩，只保留一次现实全景与竖屏局部对照",
+            "17:16:56程闻秋主动提出响应先断就自行停手、继续必须等医生重新确认"
+          ],
+          "debts_opened": [
+            "完整连续记录能否在公共结论形成后还原主动停手和医疗全景的意义"
+          ],
+          "debts_resolved": [
+            "隔离审稿关于高潮前重复解释直播窄视角的问题已通过删减一至两处同功能说明解决"
+          ],
+          "character_state_changes": [
+            "程闻秋从被动等待口令转为主动设定自己可承担的停手边界，并愿意承担误停的现实后果"
+          ],
+          "relationship_state_changes": [
+            "医生保留重新继续和医疗判断权，程闻秋拥有基于可见异常先行停手的受限自主权，韩峥继续保留本人方案同意"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH029_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "aa7d89da01a190ac74b76b6ad1beece3b286879bc0240dffcea5a4e735e30f19",
+        "receipt_path": "章节审查/CH029_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "3598ea99ba558970631ea4da753c1046ff89f8dbebbdbd10fcabc4e7975724c9",
         "draft_sha256": "851335f35e4404429cfac6d5a77f239ba9b3699978897b03baf4968692a63a5a",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH030",
@@ -509,38 +516,38 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "非关键秒点已合并，高潮只保留关键时间节点、短口令和动作反馈；六秒回看沿用主播此前手动拉高倍率后的竖屏构图，不再额外解释智能追踪机制。"
+              "高潮继续以短口令、响应中断、主动停手、调整和恢复后的继续推进；六秒回看删除原理性解释，让实际窄画面和围观者反应承担结论。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "CH029由程闻秋主动提出异常先停、重新继续必须等医生确认；本章17:17:30直接兑现这一边界，医生尚未开口她已经自行停手，随后医生调整并重新发令。"
+              "CH029由程闻秋主动提出异常先停、重新继续必须等医生确认；本章17:17:30直接兑现，医生尚未开口她已自行停手，随后医生调整并重新发令。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋的主动停手基于可见响应异常而非医疗判断；停手后她只报告事实，是否继续仍交给医生，符合事故调查员的证据与责任边界。"
+              "程闻秋的主动停手基于可见响应异常而非医疗判断；停手后只报告事实，是否继续仍交给医生，符合事故调查员的事实与责任边界。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "17:17:30响应中断、程闻秋主动停手、医生调整、17:17:31恢复后继续形成紧凑高潮；韩峥倒地与社会先行定性紧接其后，生死悬念未提前揭晓。"
+              "17:17:30异常停手到17:17:31恢复后完成固定保持高速度；删去回看机制解释后，韩峥倒地、公共误读与状态悬念衔接更紧。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "同一次主动停手在完整记录中是女主提出并承担责任的安全决策，在窄竖屏回看中却像动作前短暂停顿，使完整事实与公共画面产生更有力的同形不同义。"
+              "同一次主动停手在完整记录中是女主提出并承担责任的安全决策，在窄竖屏回看中却像动作前短暂停顿；信息差由可见画面自行成立。"
             ]
           },
           "source_contamination": {
@@ -552,51 +559,65 @@
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "女主的主动选择、医疗主控和公共预测画面在同一秒发生但意义分离，持续强化本书共享未来画面不能直接决定现实性质的独特命题。"
+              "女主主动选择、医疗主控和公共预测画面在同一秒发生却意义分离，持续强化共享未来画面不能直接决定现实性质的独特命题。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "回看为什么窄已由主播此前手动放大明确交代；读者也能从主动停手、医生重新确认和公共屏人工定性字段清楚区分完整事实与公众版本。"
+              "主播此前手动放大已足够解释为什么回看窄；正文不再额外说明回放机制，读者可直接从缺失的医生和读写器画面理解信息损失。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器对当前正文完成机械长度校验，未出现长度上下限阻塞，满足本章2400至2800不可变长度合同。"
+              "服务器对当前正文完成机械长度校验且未出现上下限阻塞，满足本章2400至2800不可变长度合同。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "17:17:30响应中断时医生尚未发出停手口令，程闻秋依据自己提出的边界先行停止推动",
+            "响应恢复后必须等医生重新确认才继续",
+            "主播关键动作前已经手动拉高竖屏倍率，六秒回看直接呈现当时局部构图，不再解释回放原理",
+            "原视频、另一记者和固定摄像头继续保存连续记录",
+            "公共屏继续只自动匹配时间、位置和关键姿态，事件性质等待人工确认"
+          ],
+          "debts_opened": [
+            "程闻秋主动停手的完整记录能否改变公众已形成的凶手定性",
+            "韩峥临时固定是否成功以及真实生存状态"
+          ],
+          "debts_resolved": [
+            "隔离审稿关于六秒回看原理性解释重复的问题已通过删除说明句解决",
+            "程闻秋在17:17高潮中的主动决策继续由先于医生口令的停手真实兑现"
+          ],
+          "character_state_changes": [
+            "程闻秋在最接近梦境画面的瞬间主动执行自己提出的停手原则，并在重新继续前把决定权交还医生"
+          ],
+          "relationship_state_changes": [
+            "程闻秋拥有可见异常下的先行停手权，医生保留重新继续和医疗判断权，韩峥本人同意继续作为处置前提"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH030_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "0879b342c2441fe66b709e20cd79abd3a62ba9c973cac07aafcba3c6320ae5bb",
+        "receipt_path": "章节审查/CH030_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "58db81a3512c51b32d946feaf351b38699a0cb23a634b23af9618a2542339d22",
         "draft_sha256": "99dbfa341443c2b212d9e43debac6008a89994ee88b463c2eb10057eb2af88d0",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
-      ]
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "170e5da8f13bac01c3b790982e43782c23c3e2590b9f6a2afdf297c33c5dbf10",
+  "fingerprint": "bed24e8791a105518fe4e7eccb2b7103ae078a236d816105bcf3430f41912ea8",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-10T01:25:40.906325+00:00",
+  "checked_at": "2026-08-10T01:26:56.789815+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "fd35e38b4554c5a7c33f2f9e2d8d4c56719e7838f00b9e2bfd59b98e6e397678",
+  "project_state_sha256": null,
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
@@ -643,32 +664,16 @@
     "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
     "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
     "project_requirements_compliance": {
-      "schema_version": "1.0",
-      "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
-      "range": "CH026_CH030",
+      "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH030.json",
+      "sha256": "68a01f8a6b7d6cad019c6157bb0c1283ccecf43f6619be19c0a90ba6979b82bd",
       "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
       "chapter_sha256": {
         "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
-        "CH027": "83b7fdd2eb9bcd37cf7e6e98fddb1d32f43d718838e2a7750da002af024476e6",
+        "CH027": "b80fa1929e8a1f1ffb65d040f4a7fe85b8abf857e83afbc357a67dcec1aeb6cd",
         "CH028": "a3a69863047347d0409672dc8188f3c0c8ae3daadf5cd09ad04e2c990cdb597a",
-        "CH029": "1fcdb6e086ea9796546f510a2504c6a8bface16acde6263fd750da4414c099f2",
-        "CH030": "84d184f34fc63b5b75bb38e6c1be6a2b49ecf4e28bee48c4efd5cecfc7543009"
-      },
-      "reviewed_by": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW",
-      "reviewed_at": "2026-08-09T13:12:50+00:00",
-      "result": "PASS",
-      "findings": [
-        "CH026继续通过警戒线、人流、转播车和纸本记录呈现共同知情者如何改变现实，职业与制度信息依附具体行动。",
-        "CH027严格保持CH008既有事实边界：程闻秋昨夜只是旁观周医生读取同一微组件，但她亲眼看过从底噪到稳定回应的具体基线；这一经验仅用于识别可见变化，不构成医疗资质。",
-        "CH027把当前不可即时替代条件落实为可观察事实：该组件没有统一报警阈值，站务急救员现场两次观察仍不能保证区分底噪与掉响应，而为新人重建稳定基线需要当前患者再次移动，医疗组明确当前不能为教学增加这一风险。",
-        "CH027继续明确帘外助力柄本身不要求医疗训练，内部路径、行程和医疗判断由医生掌握；程闻秋只负责受限推停和相对既有基线的可见响应报告。",
-        "CH028保留17:17:46后方专业组新ETA、一次真实松手导致定位与响应异常，以及患者持续恶化；医生只要求程闻秋先报告变化，没有提前替她决定异常时的自主停手边界。",
-        "CH029在17:16:56由程闻秋主动提出新的行动边界：开始后若响应先断，她自行停手，不等待第二个口令；若误停造成延误也记为她提出的条件，但重新继续必须由医生确认。该决定将事故调查中的事实边界转化为会真正改变后续动作结果的主动选择。",
-        "CH029继续保留原有折叠屏遮挡、转运改线形成窄视角和一次四路留存完成结果，不恢复重复流程说明。",
-        "CH030在17:17:30直接兑现女主主动决策：医生尚未发出停手指令，程闻秋已因响应中断自行停手，报告后由医生调整并重新发令才继续。",
-        "CH030的六秒回看沿用主播此前手动拉高倍率形成的窄竖屏构图，不引入额外智能追踪；公共屏仍只自动确认时间、位置和关键姿态匹配，事件性质等待人工确认。",
-        "本批未提前揭露韩峥生死、临时固定最终结果、装置取出结果或后台十一秒真相，也没有引入外部作品专属设定。"
-      ]
+        "CH029": "851335f35e4404429cfac6d5a77f239ba9b3699978897b03baf4968692a63a5a",
+        "CH030": "99dbfa341443c2b212d9e43debac6008a89994ee88b463c2eb10057eb2af88d0"
+      }
     },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
@@ -683,8 +688,7 @@
       "evidence": null
     },
     "blocking_reasons": [
-      "WEB_SESSION_HANDOFF_INVALID:CH030",
-      "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+      "WEB_SESSION_HANDOFF_INVALID:CH030"
     ],
     "warnings": [],
     "chapter_sha256": {
@@ -694,7 +698,7 @@
       "CH029": "851335f35e4404429cfac6d5a77f239ba9b3699978897b03baf4968692a63a5a",
       "CH030": "99dbfa341443c2b212d9e43debac6008a89994ee88b463c2eb10057eb2af88d0"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_b060c5ee2ace0c75.json",
-    "receipt_sha256": "a8c1b4455ee1817b4d2acede84063aad65072e4d4c85735538f00faa4a933028"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_0bc560910255b4d8.json",
+    "receipt_sha256": "eb6ffcea6700871b80b544f42f4048ee2dda386ccbd2de05a67972967b53c8f6"
   }
 }
