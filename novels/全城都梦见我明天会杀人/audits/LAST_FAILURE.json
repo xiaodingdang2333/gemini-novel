@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "500fb1305573df4db4321477abdcf75b2b60ea78",
-  "source_commit": "500fb1305573df4db4321477abdcf75b2b60ea78",
+  "input_commit": "bc596f4e1bc7132442411e1cc94760ffb3d1410d",
+  "source_commit": "bc596f4e1bc7132442411e1cc94760ffb3d1410d",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -263,22 +263,22 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2387,
+        "measured": 2346,
         "minimum": 2300,
         "maximum": 2700,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "43b7b8a523cd469f53f04af0cf04b2b632509aac88233751c9a548031baaa315"
+        "body_sha256": "a0c4b599b10ed260df56619e196ccaf89e09cef716da1dd3154c7966860fc429"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2387,
+        "measured": 2346,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -337,37 +337,26 @@
             ]
           }
         },
-        "fact_delta": {
-          "facts_added": [
-            "北侧封闭前的客流峰值从东侧绕行入口推向北侧连接口，南侧医疗门是后方组既定备用路线",
-            "固定架锁在急救床侧面，帘内导向鞘按上午影像确定角度，保护套筒停在鞘口",
-            "帘外助力柄通过封闭传动杆连接保护套筒，方向和最大行程由帘内主控锁定",
-            "外侧协助者只碰助力柄，帘内状态由医生根据实时影像判断"
-          ],
-          "debts_opened": [
-            "17:17实际推动时导向鞘、套筒和读写响应是否保持稳定"
-          ],
-          "debts_resolved": [
-            "CH028重复紧张状态已压缩，且关键医疗动作的空间结构得到提前可视化"
-          ],
-          "character_state_changes": [
-            "程闻秋对自己可触碰的唯一机械部件与医疗边界有了明确现场认知"
-          ],
-          "relationship_state_changes": [
-            "医生掌握主控放行和帘内影像判断，程闻秋只在外侧提供受限直线推力，专业组到场后仍负责接替"
-          ]
-        },
-        "required_revisions": [],
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH028_GIT_REVIEW_RECEIPT.json",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH028_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "bb99cce25023dd673ebd5fafdc63229777c778eddee7b4a94b4cc166166c7ca0",
-        "draft_sha256": "43baf3beb2244f9e059a934fbee8257dd71d77239f24629eae5267be20b0de4a",
+        "draft_sha256": "5fc6e9d3a44e2531b1ada693b2a2ce1d9b80446cf8e0a3191282ffe4d3543a68",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
+      ]
     },
     {
       "chapter": "CH029",
@@ -601,10 +590,10 @@
       "reasons": []
     }
   ],
-  "fingerprint": "b7d9068f8a38c1ee9a021fb640ac9388ab42261b202cad8bb8983dc57d7bf587",
+  "fingerprint": "7f8da69bc7229662368ed0cae58d7c476ae98800755ea90adebe4efb89222cd4",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-10T02:15:29.859209+00:00",
+  "checked_at": "2026-08-10T02:16:08.871203+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "fd35e38b4554c5a7c33f2f9e2d8d4c56719e7838f00b9e2bfd59b98e6e397678",
@@ -681,7 +670,7 @@
     },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
-      "sha256": "c9f4b38ba0d5d655ab2c1cc3c1957158f710f3269218c18b2c717e3806df32c1",
+      "sha256": "995559b85c495256b634a967bbefbb1c55773085112b028e612b6327a6458c5e",
       "result": "PASS",
       "warning_count": 0
     },
@@ -699,11 +688,11 @@
     "chapter_sha256": {
       "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
       "CH027": "a75e7367f26ac0f001b449887ed06b157fb6160072f709db3fd5d433b85f0431",
-      "CH028": "43baf3beb2244f9e059a934fbee8257dd71d77239f24629eae5267be20b0de4a",
+      "CH028": "5fc6e9d3a44e2531b1ada693b2a2ce1d9b80446cf8e0a3191282ffe4d3543a68",
       "CH029": "c1202102320b09742bbe0ebc3329c6b1b8b482c0d4ba7702e67ba5a1e089c1bb",
       "CH030": "d39c6c427a0db24b1cd1b3878c8746fd3c2039f6c9e7d9241329cece853fa56c"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_dd2e51ff2c3c036f.json",
-    "receipt_sha256": "3ea06d036808f2b1d13b064e41cd4cd29fbf04e61de977ca456415e4f3fb9617"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_7d6b0653ebafb59a.json",
+    "receipt_sha256": "13e79ef72716e964406afcae2a62ab7347d7667a58b3fcbb7ec67546f28e8ec8"
   }
 }
