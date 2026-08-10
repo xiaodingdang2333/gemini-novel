@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "a83730eb672782d07f2abc06c46d948a7eed8272",
-  "fingerprint": "2e4f27956bfc422303b72be68abeb2d4d2d92d74d5fef2809e5199fff0564337",
+  "source_commit": "b5877e406d11cda57c77895b5942a9f65ce0bc0c",
+  "fingerprint": "f658dadd1df3e21fa1fcfc0c940ca77a79005104f1017f47db87114d1a9eed70",
   "requested_range": "CH026-CH030",
   "promoted_range": null,
   "formal_until_before": 25,
@@ -283,87 +283,95 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "医疗风险告知被明确写成转运前已持续进行，17:16之后只补最新复拍偏移与症状变化，避免把完整会诊压进三十秒。"
+              "17:16后的风险判断被压缩为新影像变化、一个风险结论、韩峥明确同意和一次必要测试，重复解释处置性质的句子已删除。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "继续承接CH027真实转运掉响应、北侧横通道关闭、南侧医疗门改道和17:17:46专业组到达时间，未改变既有处置链。"
+              "继续承接CH027真实转运掉响应、北侧横通道关闭、南侧医疗门改道和17:17:46专业组到达时间，关键因果未改变。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "韩峥在此前风险告知基础上只对新增异常作当前选择；医生保持独立医疗判断，程闻秋仍没有医疗判断权。"
+              "韩峥只对最新异常重新确认一次医疗选择；医生保持独立医疗判断，程闻秋继续没有医疗判断权。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "17:16后的新增事件压缩为一次复拍偏移、一次必要松手测试、一次症状恶化和备用位前移，时间密度与高潮倒数更匹配。"
+              "17:16:00后的实时动作只保留新增复拍偏移、一次风险结论、一次确认、一次松手测试和症状恶化，倒计时时间密度明显降低。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "医疗组是否启动临时固定继续由影像、症状和真实转运异常推动，17:17只制造时间压力而不是医疗适应理由。"
+              "临时固定继续由新增影像偏移与症状变化推动，是否行动与17:17预言保持分离，读者可直接从动作理解限制。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "异物、导向鞘、保护套筒、红锁助力柄和三名床旁医护均为本批既有要素，本轮只重排准备时序。"
+              "异物、导向鞘、保护套筒、红锁助力柄和床旁三名医护均为既有要素，本轮没有引入新机制或资格。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "预言倒计时与独立医疗决策仍保持两条因果线，韩峥的确认来自现实风险而不是为了配合梦境画面。"
+              "预言倒计时与医疗因果保持独立，高潮仍依赖共享梦境造成的现场压力而非临时编造医疗规则。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "普通读者能看清哪些风险已经提前说明、哪些证据是17:16后新出现，以及为什么当前只需重新确认一次医疗选择。"
+              "普通读者能分清此前已完成的告知与17:16后新增的证据，也能从红锁、口令和待命动作理解程闻秋的权限边界。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器实测2475字，位于2300至2700合同范围，机械长度门禁通过。"
+              "服务器实测2362字，位于2300至2700合同范围，机械长度门禁通过。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "17:16开始时此前风险告知与基础检查已经完成，当前只处理转运异常后的新偏移",
+            "17:16后的医疗选择被收敛为一个新增证据、一句风险结论、韩峥一次明确同意和一次必要松手测试"
+          ],
+          "debts_opened": [
+            "17:17正式固定动作能否在既定受限条件下完成且不造成进一步出血"
+          ],
+          "debts_resolved": [
+            "CH028当前二十五秒内仍承载完整医疗沟通与测试的问题已通过进一步压缩实时动作解决",
+            "重复说明临时固定不是最终处置、备用位不是医疗资格等防质疑式复述已删除"
+          ],
+          "character_state_changes": [
+            "韩峥基于最新异常作一次明确选择，主动性保留且不依赖预言倒计时"
+          ],
+          "relationship_state_changes": [
+            "医生继续掌握医疗判断与主控，程闻秋只在床旁三人不能离位且专业组未到时进入受限外侧待命"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH028_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "52dfb8cc2b3c2e9c8a9518d5afda921c51239a0f167cfc5663a7ecf083bf53bc",
+        "receipt_path": "章节审查/CH028_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "cce95b293e3db66a50b7447af59f956040f7745f32aa5c08b4d3328d329020a0",
         "draft_sha256": "5b31731895b2555ae22ac4346e6f69572ae17d322ebe582e8e6c4c139302c05a",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH028_这一刀不能偏.md",
         "status": "BOUND",
@@ -615,7 +623,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-10T14:54:51.915937+00:00",
+  "checked_at": "2026-08-10T14:55:30.929761+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
