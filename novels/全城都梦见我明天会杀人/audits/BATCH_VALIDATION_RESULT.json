@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "de2d8d16b95857b75be1e3d72949d1d0b22f0b32",
-  "fingerprint": "e2b1c33acb3f2cdb786f07ced28ae026e47c1cd5f6e331a070b2e29099b9eca8",
+  "source_commit": "a83730eb672782d07f2abc06c46d948a7eed8272",
+  "fingerprint": "2e4f27956bfc422303b72be68abeb2d4d2d92d74d5fef2809e5199fff0564337",
   "requested_range": "CH026-CH030",
   "promoted_range": null,
   "formal_until_before": 25,
@@ -161,87 +161,95 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "备用位准备改为15:32已经形成的记录，17:15:34后只确认当前边界和真实转运异常，删掉现场重新筛查与多轮同义规则说明。"
+              "15:32准备记录与17:15:34后的实时段已明确分开，器械和职责说明压缩为一次当前边界确认，后文主要由实际动作呈现。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "严格保持CH008锁定事实：程闻秋只完整旁观过同一组件第三次对准后的稳定回应，没有新增正式训练、医疗资质或器械操作经历。"
+              "继续严格保持CH008事实：程闻秋只旁观过同一组件第三次对准后的稳定回应，没有新增训练、医疗资质或器械操作经历。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋只比较亲眼见过的本机稳定段与当前可见短缺口，原因判断、方向、行程、红锁放行和重新继续仍由医生掌握。"
+              "程闻秋只报告同机可见响应并承担停手，医生继续掌握影像判断、方向、行程、红锁放行和重新继续。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "17:15:34前已完成岗位与器械准备，关键时间段只发生转运、一次真实掉响应、医生复核和韩峥授权，原十四秒过载已明显收敛。"
+              "17:15:34至17:15:59仅保留一次简短边界确认、真实转运中断、医生复核、韩峥同意和转运结果，原二十五秒过载已收敛。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "程闻秋不能靠逃离解决17:17的判断由既有封控、医疗安排和韩峥新增原话共同推动，备用协助则由现实中的一次真实异常确认边界。"
+              "临时备用位的合理性由15:32既有准备、红锁机械限权和现场真实中断共同成立，不再靠连续解释职责边界。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "本机响应、红锁助力柄、床旁三名医护和后方专业组均来自当前批次既有结构，没有为了修订虚构培训或新资格。"
+              "本机响应、红锁助力柄、床旁医护和后方专业组均为既有故事条件，本轮只压缩时序与重复说明。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "女主的临时作用仍来自唯一无梦者的观察经验、共享预言造成的资源错位和受限机械协助，而不是被临时赋予专业技能。"
+              "女主的临时作用仍来自既有观察经验与共享预言造成的现场资源错位，没有被补写成专业医疗能力。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "读者能直接理解红锁未放行时外侧无法有效推进、外侧不接触患者、医生控制医疗决策，程闻秋只负责看见异常就报告和停手。"
+              "读者可直接区分提前完成的准备与当前真实异常，且能从红锁、医生口令和复核动作理解职责边界。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器实测2314字，位于2200至2600合同范围，机械长度门禁通过。"
+              "服务器实测2333字，位于2200至2600合同范围，机械长度门禁通过。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "15:32备用位准备已提前完成，17:15:34后不再重新筛人",
+            "17:15:45后的实时段只保留真实转运响应中断、医疗复核与韩峥临时授权"
+          ],
+          "debts_opened": [
+            "17:17正式推进时程闻秋能否按既定自主停手边界及时停止"
+          ],
+          "debts_resolved": [
+            "CH027当前二十五秒内仍承载过多器械说明、授权和复核的问题已通过进一步前置与压缩解决",
+            "备用位职责边界的程序性重复已删除，改由红锁和实际动作承担说明"
+          ],
+          "character_state_changes": [
+            "程闻秋继续把作用限定为可见响应报告与受限机械停手，不扩张为医学判断"
+          ],
+          "relationship_state_changes": [
+            "韩峥保留身体授权，医生掌握全部医疗判断与放行权，程闻秋只在专业组到场前临时推停"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH027_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "0df35445cbe0f7ac0a9b1f4b2838cd2d56f4a109fcbf4d76c612d0504a5deba7",
+        "receipt_path": "章节审查/CH027_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "4b4764b8d7641f2b1d6bf4a96edcf1056f1c857b0ae7778762e4c5fdbdb945ad",
         "draft_sha256": "586af42c0db45c0ef5755b68fe1033fcb66df801e1a9050172df406cbe2a6a15",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH027_最后那句话只有他听见.md",
         "status": "BOUND",
@@ -607,7 +615,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-10T14:34:23.509633+00:00",
+  "checked_at": "2026-08-10T14:54:51.915937+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
