@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "f367ac7a26db8524ecff35c3fc5e01146afae51e",
-  "source_commit": "f367ac7a26db8524ecff35c3fc5e01146afae51e",
+  "input_commit": "c92bac9ad061c360e8f6c6f5ad15d725f4832acc",
+  "source_commit": "c92bac9ad061c360e8f6c6f5ad15d725f4832acc",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -400,87 +400,95 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "短篇幅内重复的护士呼吸提醒与多次擦手守线动作已经删除，只保留一次紧张身体反应和一次明确站位事实。"
+              "开章用韩峥半卧位、待命灯和红锁未放行这些新状态承接上一章，不再重新介绍医生、固定器和读写器朝向。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "备用标记、第二条黄线、低处读写器和医生主控的位置与CH028建立的固定器结构连续；机械锁未放行前外侧柄无法推动。"
+              "CH028已经完整建立设备与人员关系，本章仅写门侧待命状态和机械锁是否放行；后续读写器只在程闻秋实际需要观察时出现。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋没有提前握柄或跨入医护区，随后仍由她主动提出响应异常先停、继续须医生重新确认的规则。"
+              "程闻秋仍未提前握柄或越线，并主动提出响应先断即停、重新继续必须由医生确认的规则。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "删除重复提醒和擦手后，17:16:55更快落到机械锁、连续记录和17:16:56的主动停手规则改变。"
+              "删去开章场景重置后，四路证据完成、公众窄视角形成和17:16:56主动规则改变连续推进。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "机械锁红色这一可见细节把医生掌握放行权变成物理事实，同时不削弱程闻秋在异常发生后的自主停手权。"
+              "红锁和黄色待命灯以状态变化承担权限说明，避免再次用人员站位和设备列表解释同一边界。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "机械锁属于CH028已建立的外侧助力结构延续，折叠屏、连续录像和四路留存均保持本批既有事实。"
+              "待命灯、机械锁、折叠屏和连续记录均为当前站内处置的既有元素，没有引入新的外部机制。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "女主的主动性仍来自事实核验和责任边界，而不是获得新的技术能力；完整记录与公众窄视角的信息差机制保持独特。"
+              "女主仍通过事实核验和主动停手规则产生决定性作用，公众误读继续来自真实取景缺失而非人为剪辑。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "读者能直观看懂医生未放行时柄推不动、放行后程闻秋才可执行，并能区分开始权、停手权与重新继续权。"
+              "读者能从红锁未放行直接理解当前不能动作，不必再次记忆医生和器械的完整位置关系。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器实测2212字，位于2200至2600合同范围，机械长度门禁通过。"
+              "服务器实测2220字，位于2200至2600合同范围，机械长度门禁通过。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "CH029开章韩峥已经被垫成半卧位",
+            "门侧腕带核对提示与黄色待命灯显示程闻秋仍处等待状态",
+            "助力柄红锁仍未放行，主治医生只要求继续观察"
+          ],
+          "debts_opened": [
+            "红锁何时在医生口令下放行以及程闻秋的主动停手规则是否会被触发"
+          ],
+          "debts_resolved": [
+            "CH029开章重复介绍医生、固定器、读写器朝向和连续线位置的问题已由改变状态式承接解决"
+          ],
+          "character_state_changes": [
+            "程闻秋在待命状态下继续保持不越线、不提前操作，并准备主动定义自己的停手边界"
+          ],
+          "relationship_state_changes": [
+            "医生继续通过主控与机械锁掌握开始和重新继续，程闻秋只拥有可见异常下的先行停手权"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH029_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "715466e787118523e5ba430be644b9ed3644a08264ecffe7dd4c21c6a7eaae97",
+        "receipt_path": "章节审查/CH029_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "271f7a816d944c7c70f7188718529e620bf6f2cff96211c596d37a08eedbb69a",
         "draft_sha256": "ff61e53337a88cbabc133c3bf3ab1ef31f46d3bc636677ec67194c9085f25ac3",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH030",
@@ -598,13 +606,13 @@
       "reasons": []
     }
   ],
-  "fingerprint": "0a3ba606aa90efcd62595a5f264d21e45b5c3a1a82a530cd6471949eae6c610b",
+  "fingerprint": "bd4352541b778a73d4c3b4ed9afc7bd5bc61b20186e68565277da2319c98cc32",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-10T02:21:07.806491+00:00",
+  "checked_at": "2026-08-10T02:21:46.814456+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "fd35e38b4554c5a7c33f2f9e2d8d4c56719e7838f00b9e2bfd59b98e6e397678",
+  "project_state_sha256": null,
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
