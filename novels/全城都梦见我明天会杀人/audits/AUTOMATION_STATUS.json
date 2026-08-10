@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "1b1e7f60d84aa45db14fd94fc783c12ec7e6ebbe",
-  "source_commit": "1b1e7f60d84aa45db14fd94fc783c12ec7e6ebbe",
+  "input_commit": "7a4e59fbed33f75ae1f520f345f39db99b239514",
+  "source_commit": "7a4e59fbed33f75ae1f520f345f39db99b239514",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -399,56 +399,56 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "四路证据功能从多轮逐项说明压缩为接收端、最晚回执、已接收状态和无单点可撤回四个必要事实，说明感明显降低。"
+              "证据段改为韩峥本人终端确认发送，并用两句交代最低材料构成和此前本人授权来源；回执后的同义说明同步压缩，现场节奏更自然。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "四路留存仍在17:16:52前完成并早于实际操作，韩峥病情恶化、窄视角形成和17:16:56停手规则继续顺序衔接。"
+              "韩峥在CH027已保存本人梦境原始导出并决定确认完整后自行发送；本章由其本人终端执行分发，既往影像、医疗判断摘要和此前外侧协助本人授权均承接既有事实。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋仍坚持证据先离场，同时把注意力转回韩峥和现场变化，没有在临界十秒继续做抽象取证讲解。"
+              "程闻秋仍只要求提前锁定四路地址并核对回执，没有替韩峥发送或查看附件；韩峥保留本人材料与授权的处置权。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "压缩证据说明后，17:16:52至17:16:55由器械车、门灯、监测声和韩峥呼吸直接推进，倒计时重新获得现场速度。"
+              "17:16:49至17:16:52只完成发送主体、最低材料和回执确认，随后立即切回器械车、门灯、监测声与韩峥恶化，临界十秒没有再次被证据说明拖慢。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "证据独立性由四个已接收回执和无法由单一接收端收回全部材料体现，随后立刻切回玻璃门后的真实动作。"
+              "四路保障现在由明确人物动作产生：韩峥本人终端执行分发，四个接收端均已接收且最晚回执早于操作；不可撤回性只保留一次事实表达。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "异地医院、独立时间存证、媒体法务和本地医疗封存均为本批既有证据路径，没有新增外部机制。"
+              "本人梦境原始导出、既往影像、医疗判断摘要、本人授权和四路接收端均为本批既有证据链，没有增加外部机制。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "职业取证特征仍通过先留存后行动和主动承担误停责任体现，不依赖长段功能解释。"
+              "证据链的可信度来自韩峥本人材料控制、程闻秋的外部留存要求和多方接收，而非叙事临时出现的无主体保险。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "读者只需记住四个接收端均已接收、最晚时间早于操作以及没有单一现场口径能收回全部材料。"
+              "读者可直接回答谁发送、包里有什么、授权来自哪里，并能在一句话内理解四路已接收且不能由单一现场口径全部撤回。"
             ]
           },
           "platform_readability": {
@@ -458,26 +458,38 @@
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "证据包由韩峥本人终端在其确认后执行分发",
+            "最低材料构成为韩峥本人梦境原始导出、既往影像、当前医疗判断摘要和此前本人确认的临时外侧协助授权记录",
+            "程闻秋只负责要求锁定四路地址并核对回执，不替韩峥发送或查看附件",
+            "四路最晚回执仍为17:16:52且早于实际操作"
+          ],
+          "debts_opened": [
+            "四路材料在事件后能否抵抗公众短画面的先行定性"
+          ],
+          "debts_resolved": [
+            "四路证据突然完成却缺少发送主体、最低材料和授权来源的问题已在原段落内补清",
+            "回执后同一结论被连续重复的问题已压缩"
+          ],
+          "character_state_changes": [
+            "程闻秋完成外部证据条件核对后继续把注意力转回当前操作责任，韩峥保持本人材料与授权控制权"
+          ],
+          "relationship_state_changes": [
+            "韩峥负责本人材料发送与授权，程闻秋负责证据条件与停手边界，医生继续掌握医疗判断和重新继续权"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH029_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "cf4cb06393c9ef9de12b29de509d84793744d7033b69f0e5b0eeda0d9e35bb71",
+        "receipt_path": "章节审查/CH029_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "17b480d366785687c420f4d974a4df6fe734e38f35d7737bf6f4724195b9da28",
         "draft_sha256": "ba50552e1337dcce790cce53281c071d693aac3ac9990b5720c3d0c8fa3e0c45",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH030",
@@ -593,13 +605,13 @@
       "reasons": []
     }
   ],
-  "fingerprint": "6b1614b6ec34970cd633ef1f4d8299fe1f1168c904a93f8cc51fbd2e3a81acb6",
+  "fingerprint": "446db92e98ac07ba7171787c0c656d66a89b29d62e5cb78f4a26954e1e9e8469",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-10T07:56:54.612604+00:00",
+  "checked_at": "2026-08-10T07:58:43.988369+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "fd35e38b4554c5a7c33f2f9e2d8d4c56719e7838f00b9e2bfd59b98e6e397678",
+  "project_state_sha256": null,
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
