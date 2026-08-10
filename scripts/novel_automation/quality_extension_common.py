@@ -12,7 +12,7 @@ from typing import Any, Iterable
 
 QUALITY_EXTENSION_VERSION = "quality-extension-1.0.0"
 AI_TEXTURE_SCANNER_VERSION = "ai-texture-scanner-1.0.0"
-ISOLATED_REVIEW_POLICY_VERSION = "isolated-codex-review-1.0.0"
+ISOLATED_REVIEW_POLICY_VERSION = "isolated-codex-review-1.1.0"
 PROJECT_REQUIREMENTS_POLICY_VERSION = "project-requirements-1.0.0"
 
 NON_DEGRADABLE_DIRECTIVES = {

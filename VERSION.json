@@ -8,7 +8,7 @@
   "human_entry": "workflow/current/WORKFLOW_CURRENT.md",
   "machine_entry": "workflow/current/WORKFLOW_CURRENT.json",
   "effective_ruleset_manifest": "workflow/current/EFFECTIVE_RULESET.json",
-  "effective_ruleset_id": "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260805",
+  "effective_ruleset_id": "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260810_CONVERGENCE",
   "canonical_runtime_entry": "scripts/novel_quality_runtime/validate_workflow.py",
   "canonical_chapter_runtime": "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
   "canonical_project_state_runtime": "scripts/novel_quality_runtime/validate_project_state.py",
@@ -59,7 +59,10 @@
     "bind every due-cycle review to exact chapter range and formal SHA map",
     "use compact 3.1 evidence bundles and exact 3.2 transaction bindings for new promotions while preserving historical bundles",
     "make runtime schemas structural and keep current-version compatibility authority only in VERSION.json and runtime validators",
-    "remove historical one-off release patch scripts from the active ruleset and repository tree"
+    "remove historical one-off release patch scripts from the active ruleset and repository tree",
+    "preserve the prior isolated-review finding set across candidate SHA revisions and use targeted recheck instead of duplicate full audit",
+    "reject unrelated newly discovered findings on unchanged chapters during targeted recheck unless the current revision directly caused the regression",
+    "stop isolated semantic revision churn after three targeted rechecks and require manual adjudication instead of reinvoking the model indefinitely"
   ],
   "historical_records_policy": "Existing project receipts, past audit filenames and committed chapter evidence are immutable historical records and are not renamed.",
   "completed_task_workflow_policy": "Completed project-specific, chapter-range, batch, migration, export and hotfix workflows are archived by Git history and do not remain active GitHub Actions.",
@@ -87,7 +90,8 @@
     "NOVEL_WORKFLOW_3_1_1_EFFECTIVE_RULESET_20260804",
     "NOVEL_WORKFLOW_3_1_2_EFFECTIVE_RULESET_20260805",
     "NOVEL_WORKFLOW_3_1_3_EFFECTIVE_RULESET_20260805",
-    "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260805"
+    "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260805",
+    "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260810_CONVERGENCE"
   ],
   "project_compatibility_policy": "Compatible 3.x project authorities and immutable historical evidence remain valid under 3.1.4. Runtime PATCH upgrades do not require no-op project migration receipts; project-local mutation still requires explicit migration evidence."
 }
