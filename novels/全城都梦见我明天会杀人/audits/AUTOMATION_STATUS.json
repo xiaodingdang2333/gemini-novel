@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "39fa8b49ff72b9e86fb2e633bca4cdf5897842f0",
-  "source_commit": "39fa8b49ff72b9e86fb2e633bca4cdf5897842f0",
+  "input_commit": "6e4812635a688ba1e66f0234713586c7c3cee8fc",
+  "source_commit": "6e4812635a688ba1e66f0234713586c7c3cee8fc",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -283,87 +283,96 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "17:16:12后的重复扶稳确认已压缩，关键动作只保留试松手失败、患者症状和倒计时推进，现场节奏更紧。"
+              "重复的喘息、监测与扶稳状态已经删除，新增篇幅用于客流改道和固定器结构的可见事实，信息密度提高。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "17:16:05专业组仍因北侧横通道封闭改走南侧医疗门，预计17:17:46到达；17:16:12试松手造成定位与响应异常的因果保持完整。"
+              "北侧横通道封闭直接承接CH027已显示的北侧负荷上升；固定架、导向鞘、保护套筒、封闭传动杆和外侧柄的关系也为CH030实际推动建立连续空间基础。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋仍只报告可见响应变化，不解释医疗原因，也没有提前获得自行继续的权限，为CH029主动提出停手边界保留角色选择。"
+              "程闻秋明确只碰帘外助力柄，帘内导向、行程和影像判断全部由医生控制；她仍没有医疗解释权。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "删去两处同功能的扶稳与固定状态复述后，专业组延误、试松手失败、韩峥头晕加重和启用备用位连续推进最后一分钟。"
+              "待命阶段只保留首次位置响应异常、韩峥头晕加重和17:16:31监测变化触发前移三个推进节点，删除同功能等待动作。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "内部核心手位不可释放由一次真实松手失败完成证明，后续不再用相近姿势反复确认同一稳定状态。"
+              "固定器结构通过镜头扫过床轮、固定座、导向鞘和外侧柄来呈现，使后续外侧推动不再依赖抽象医学说明。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "同步微组件、近场读写器、固定架、站内医疗通道和后方专业组均承接本书既有事实，没有引入外部作品专属机制。"
+              "固定架、导向鞘、保护套筒与封闭传动属于当前医疗处置的具体结构化展开，没有改变同步微组件或明日梦机制。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "外围人群造成专业组改道，医疗安全约束又把程闻秋推向共享梦境中的位置，现实反馈塑形未来的独特因果仍成立。"
+              "外部人流改变救护路线、内部固定结构又限制谁能释放手位，多个现实约束都由现场动作产生，而非无来源巧合。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "读者可通过一次松手失败、患者恶化和备用位启用理解现场压力，不再需要多轮固定架与医护姿势说明。"
+              "读者能明确区分帘内导向与帘外助力：医生锁方向和行程，程闻秋只在放行后提供直线推力。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器实测2341字，位于2300至2700合同范围，机械长度门禁通过。"
+              "服务器实测2387字，位于2300至2700合同范围，机械长度门禁通过。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "北侧封闭前的客流峰值从东侧绕行入口推向北侧连接口，南侧医疗门是后方组既定备用路线",
+            "固定架锁在急救床侧面，帘内导向鞘按上午影像确定角度，保护套筒停在鞘口",
+            "帘外助力柄通过封闭传动杆连接保护套筒，方向和最大行程由帘内主控锁定",
+            "外侧协助者只碰助力柄，帘内状态由医生根据实时影像判断"
+          ],
+          "debts_opened": [
+            "17:17实际推动时导向鞘、套筒和读写响应是否保持稳定"
+          ],
+          "debts_resolved": [
+            "CH028重复紧张状态已压缩，且关键医疗动作的空间结构得到提前可视化"
+          ],
+          "character_state_changes": [
+            "程闻秋对自己可触碰的唯一机械部件与医疗边界有了明确现场认知"
+          ],
+          "relationship_state_changes": [
+            "医生掌握主控放行和帘内影像判断，程闻秋只在外侧提供受限直线推力，专业组到场后仍负责接替"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH028_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "b3e120ebe571f14d3fe7248a4e655be430a0317db7e09239aa7ee53f840e89d1",
+        "receipt_path": "章节审查/CH028_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "bb99cce25023dd673ebd5fafdc63229777c778eddee7b4a94b4cc166166c7ca0",
         "draft_sha256": "43baf3beb2244f9e059a934fbee8257dd71d77239f24629eae5267be20b0de4a",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH029",
@@ -390,87 +399,96 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "折叠屏、车辆和手机取景不再被逐次校准，物理遮挡只用一次清楚变化说明，后续改由倒数、轮子声和人物动作推进。"
+              "短篇幅内重复的护士呼吸提醒与多次擦手守线动作已经删除，只保留一次紧张身体反应和一次明确站位事实。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "17:16:49承接CH028内通道等待线，17:16:55进入备用标记，17:16:56程闻秋主动修改停手边界，17:16:58保持原位进入CH030，时间空间连续。"
+              "备用标记、第二条黄线、低处读写器和医生主控的位置与CH028建立的固定器结构连续；机械锁未放行前外侧柄无法推动。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋仍依据响应缺口早于监测报警这一可见事实主动提出异常先停、再报告，并明确重新继续必须由医生确认，没有越界解释医疗原因。"
+              "程闻秋没有提前握柄或跨入医护区，随后仍由她主动提出响应异常先停、继续须医生重新确认的规则。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "取景说明收敛后，最后数秒由韩峥咳嗽、混乱倒数、连续记录和程闻秋准备动作直接压向17:16:56的主动停手规则。"
+              "删除重复提醒和擦手后，17:16:55更快落到机械锁、连续记录和17:16:56的主动停手规则改变。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "医疗通道必须开放，因此靠门折叠屏被收起贴墙；公众镜头只能从单一窄缝拍到程闻秋、助力柄和韩峥胸前，同时医生与低处读写器被遮挡，错误叙事的物理原因一次成立。"
+              "机械锁红色这一可见细节把医生掌握放行权变成物理事实，同时不削弱程闻秋在异常发生后的自主停手权。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "四路留存、近场响应、折叠屏、侧门、转运设备和固定摄像头均承接当前小说既有场景，没有外部作品专属元素。"
+              "机械锁属于CH028已建立的外侧助力结构延续，折叠屏、连续录像和四路留存均保持本批既有事实。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "完整连续记录与公众窄幅画面同时存在，继续服务共享未来画面与现实意义分离的独特机制，而非普通剪辑误会。"
+              "女主的主动性仍来自事实核验和责任边界，而不是获得新的技术能力；完整记录与公众窄视角的信息差机制保持独特。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "读者只需记住一次折叠屏变化即可理解为什么公众拍不到医生和低处读写器；后续现场紧张感由动作承担，信息负担降低。"
+              "读者能直观看懂医生未放行时柄推不动、放行后程闻秋才可执行，并能区分开始权、停手权与重新继续权。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器实测2227字，位于2200至2600合同范围，机械长度门禁通过。"
+              "服务器实测2212字，位于2200至2600合同范围，机械长度门禁通过。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "备用标记离助力柄一步且第二条黄线继续隔开医护区",
+            "低处读写器位于助力柄旁而主控仍在医生手中",
+            "外侧柄机械锁在医生放行前保持红色并无法推动",
+            "另一部手机与站内固定摄像头继续连续记录"
+          ],
+          "debts_opened": [
+            "医生放行后程闻秋的主动停手规则能否在真实异常中发挥作用"
+          ],
+          "debts_resolved": [
+            "短篇幅内重复护士提醒和重复擦手守线动作已删除，真正的规则改变获得更清楚的节奏位置"
+          ],
+          "character_state_changes": [
+            "程闻秋在严格守位前提下主动定义异常时自己的停手责任"
+          ],
+          "relationship_state_changes": [
+            "医生通过主控与机械锁掌握开始及重新继续，程闻秋拥有可见异常下的先行停手权"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH029_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "1dfb8b3f24f294e1a148f5c217b508fb8b277e5130f9b12bdb6ab6f8f06db1f4",
+        "receipt_path": "章节审查/CH029_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "715466e787118523e5ba430be644b9ed3644a08264ecffe7dd4c21c6a7eaae97",
         "draft_sha256": "c1202102320b09742bbe0ebc3329c6b1b8b482c0d4ba7702e67ba5a1e089c1bb",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH030",
@@ -580,10 +598,10 @@
       ]
     }
   ],
-  "fingerprint": "4fa693fcf052eeb19b3efe54dff953c430d95a8dc8a09c919b3576ae9140b862",
+  "fingerprint": "6a3b0d2815c69c88fa666ffb3643f1216bd0dc08dafa1c725b84747ffb3a40a5",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-10T01:55:40.780469+00:00",
+  "checked_at": "2026-08-10T01:56:19.792830+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "fd35e38b4554c5a7c33f2f9e2d8d4c56719e7838f00b9e2bfd59b98e6e397678",
