@@ -67,6 +67,8 @@ jobs:
           python tests/novel_automation/test_contiguous_pass_prefix.py
           python tests/novel_automation/test_promotion.py
           python tests/novel_automation/test_formal_change_gate.py
+      - name: Run 3.1.4 quality convergence regression tests
+        run: python tests/novel_automation/test_workflow_314_quality_convergence.py
       - name: Enforce formal text change integrity
         env:
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}

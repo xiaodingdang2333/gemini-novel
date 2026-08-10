@@ -16,6 +16,10 @@ from .quality_extension_common import (
     _sha256_bytes, _sha256_text,
 )
 
+DEFAULT_MAX_TARGETED_RECHECKS = 3
+_CONVERGENCE_STATUSES = {"TARGETED_RECHECK_REQUIRED", "PASS", "MANUAL_ADJUDICATION_REQUIRED"}
+_METADATA_BINDING_KEYS = ("review_reason", "range", "batch_sha256", "chapter_sha256", "requirements_sha256")
+
 
 def _review_trigger(project_root: Path, chapters: list[ChapterInput]) -> tuple[bool, str | None, list[str]]:
     path = project_root / "工程元数据" / "QUALITY_REVIEW_TRIGGER.json"
@@ -100,14 +104,19 @@ def _find_optional_context(project_root: Path) -> list[Path]:
     candidates = [
         project_root / "工程元数据/CREATIVE_CORE.json", project_root / "工程元数据/BOOK_PROMISE.json",
         project_root / "工程元数据/BOOK_VOICE_CARD.json", project_root / "工程元数据/PUBLICATION_PACKAGE.json",
+        project_root / "工程元数据/CONTINUITY_STATE.json",
         project_root / "发布资料/简介.md", project_root / "发布资料/书名与作者.md",
     ]
     return [path for path in candidates if path.is_file() and path.stat().st_size <= 300_000]
 
 
-def _review_instruction(*, review_reason: str, requirements_present: bool) -> str:
+def _review_instruction(
+    *, review_reason: str, requirements_present: bool, review_mode: str = "FULL_REVIEW",
+    changed_chapters: list[str] | None = None, targeted_round: int | None = None,
+    max_targeted_rechecks: int | None = None,
+) -> str:
     priority = "项目级要求是本书的最高创作与质量要求；与通用创作建议冲突时，以项目级要求为准。" if requirements_present else "本项目没有额外项目级要求。"
-    return f"""# 隔离式商业小说审稿任务
+    base = f"""# 隔离式商业小说审稿任务
 
 你只能依据本目录中的匿名正文和白名单上下文审稿。不得假设你知道总纲、章节任务、作者意图、历史对话或其他仓库内容。
 
@@ -118,15 +127,58 @@ def _review_instruction(*, review_reason: str, requirements_present: bool) -> st
 不可被项目要求覆盖的底线：不得抄袭或复制受保护内容；不得伪造真人、平台、服务器或模型执行结果；回执必须绑定当前正文哈希；不得绕过Git并发、远端前进、原子晋升、强推限制或公开发布授权。
 
 请检查六个维度：promise_delivery、causality_progression、character_agency、subtext_and_reality、ai_texture、non_replaceability。
+"""
+    if review_mode == "TARGETED_RECHECK":
+        changed = "、".join(changed_chapters or []) or "（无）"
+        base += f"""
+
+## 定向复核模式
+
+这是第 {targeted_round} / {max_targeted_rechecks} 轮 TARGETED_RECHECK，不是新的 FULL_REVIEW。`PRIOR_ISOLATED_REVIEW.json` 中的 findings 是上一轮已经封闭的审稿问题集合；本轮首要任务是逐项判断这些问题在当前正文中是否已经解决。
+
+本轮正文发生变化的章节仅为：{changed}。
+
+收敛规则：
+1. 禁止重新从头自由扫描整批正文并挖掘上一轮已经存在、但上一轮没有提出的新问题。
+2. 已经 PASS 的维度不得无理由重新打开。只有当本轮改动直接造成清晰的新回归时，才允许新增 finding。
+3. 新增 finding 必须位于本轮发生变化的章节，并且必须是本轮修改直接造成的回归；不能把旧稿中早已存在但上一轮漏掉的问题当作新问题。
+4. 禁止为了修复当前文本而倒推、发明或补写此前并不存在的培训、资质、器械能力、人物经历、历史事实或作者解释。若正文当前条件不足，应要求修改当前可见文本，而不是虚构前史。
+5. 若上一轮 findings 均已解决，且本轮修改没有产生直接回归，应返回 PASS，不得为了“再保险”继续追加改稿要求。
+6. 仍需修改时，只保留未解决的旧问题和本轮修改直接造成的回归，并给出最小修改范围。
+"""
+    base += """
 
 只允许输出严格JSON。顶层结果只能是 PASS、TARGETED_REVISION_REQUIRED 或 BLOCKED。每个问题必须指出章节、位置、短证据、影响、最小修改范围和必须保留的优点。禁止给爆款概率、签约概率、百分比、打分或虚构真人读者意见。不得直接修改正文。
 """
+    return base
 
 
-def _build_review_packet(*, project_root: Path, chapters: list[ChapterInput], requirements: dict[str, Any], review_reason: str, temp_root: Path) -> dict[str, Any]:
+def _current_metadata(*, chapters: list[ChapterInput], requirements: dict[str, Any], review_reason: str) -> dict[str, Any]:
+    return {
+        "review_reason": review_reason,
+        "range": _chapter_range_name(chapters),
+        "batch_sha256": _combined_batch_sha(chapters),
+        "chapter_sha256": {chapter.chapter: chapter.raw_sha256 for chapter in chapters},
+        "requirements_sha256": requirements.get("requirements_sha256"),
+    }
+
+
+def _build_review_packet(
+    *, project_root: Path, chapters: list[ChapterInput], requirements: dict[str, Any], review_reason: str,
+    temp_root: Path, review_mode: str = "FULL_REVIEW", prior_review: dict[str, Any] | None = None,
+    targeted_round: int | None = None, max_targeted_rechecks: int | None = None,
+    changed_chapters: list[str] | None = None,
+) -> dict[str, Any]:
     text_parts = [f"\n\n<!-- {chapter.chapter} -->\n\n{chapter.text.strip()}\n" for chapter in chapters]
     (temp_root / "ANONYMIZED_TEXT.md").write_text("".join(text_parts), encoding="utf-8")
-    (temp_root / "REVIEW_INSTRUCTION.md").write_text(_review_instruction(review_reason=review_reason, requirements_present=not requirements.get("is_empty", True)), encoding="utf-8")
+    (temp_root / "REVIEW_INSTRUCTION.md").write_text(_review_instruction(
+        review_reason=review_reason,
+        requirements_present=not requirements.get("is_empty", True),
+        review_mode=review_mode,
+        changed_chapters=changed_chapters,
+        targeted_round=targeted_round,
+        max_targeted_rechecks=max_targeted_rechecks,
+    ), encoding="utf-8")
     context_files: list[dict[str, str]] = []
     for source in _find_optional_context(project_root):
         target_name = "CONTEXT_" + re.sub(r"[^A-Za-z0-9._-]", "_", source.name)
@@ -138,13 +190,19 @@ def _build_review_packet(*, project_root: Path, chapters: list[ChapterInput], re
         source = project_root / row["path"]
         requirement_texts.append(f"\n\n## {row['path']}\n\n{source.read_text(encoding='utf-8-sig')}\n")
     (temp_root / "PROJECT_REQUIREMENTS.md").write_text("".join(requirement_texts), encoding="utf-8")
+    if review_mode == "TARGETED_RECHECK":
+        if prior_review is None:
+            raise ValueError("TARGETED_RECHECK_PRIOR_REVIEW_REQUIRED")
+        _atomic_write_json(temp_root / "PRIOR_ISOLATED_REVIEW.json", prior_review)
     metadata = {
         "schema_version": "1.0", "policy_version": ISOLATED_REVIEW_POLICY_VERSION,
-        "review_reason": review_reason, "range": _chapter_range_name(chapters),
-        "batch_sha256": _combined_batch_sha(chapters),
-        "chapter_sha256": {chapter.chapter: chapter.raw_sha256 for chapter in chapters},
-        "requirements_sha256": requirements.get("requirements_sha256"),
+        **_current_metadata(chapters=chapters, requirements=requirements, review_reason=review_reason),
         "requirements_present": not requirements.get("is_empty", True), "context_files": context_files,
+        "review_mode": review_mode,
+        "targeted_recheck_round": targeted_round if review_mode == "TARGETED_RECHECK" else None,
+        "max_targeted_rechecks": max_targeted_rechecks if review_mode == "TARGETED_RECHECK" else None,
+        "changed_chapters": list(changed_chapters or []) if review_mode == "TARGETED_RECHECK" else [],
+        "prior_batch_sha256": prior_review.get("batch_sha256") if prior_review is not None else None,
         "repository_material_excluded": ["full_master_plan", "chapter_task_cards", "write_authorizations", "web_review_receipts", "market_sample_text", "git_history", "other_novels", "author_explanations"],
     }
     _atomic_write_json(temp_root / "PACKET_METADATA.json", metadata)
@@ -173,7 +231,7 @@ def _validate_isolated_payload(*, payload: dict[str, Any], metadata: dict[str, A
     if payload.get("reviewer_type") != "SERVER_CODEX_CONTEXT_ISOLATED": reasons.append("ISOLATED_REVIEW_REVIEWER_TYPE_INVALID")
     if payload.get("executor") != calibration.get("executor"): reasons.append("ISOLATED_REVIEW_EXECUTOR_NOT_CALIBRATED")
     if payload.get("context_isolation") is not True or payload.get("repository_access") is not False: reasons.append("ISOLATED_REVIEW_CONTEXT_ISOLATION_NOT_ATTESTED")
-    for key in ("review_reason", "range", "batch_sha256", "chapter_sha256", "requirements_sha256"):
+    for key in _METADATA_BINDING_KEYS:
         if payload.get(key) != metadata.get(key): reasons.append(f"ISOLATED_REVIEW_{key.upper()}_MISMATCH")
     result = payload.get("result")
     if result not in {"PASS", "TARGETED_REVISION_REQUIRED", "BLOCKED"}: reasons.append("ISOLATED_REVIEW_RESULT_INVALID")
@@ -206,40 +264,300 @@ def _validate_isolated_payload(*, payload: dict[str, Any], metadata: dict[str, A
     return list(dict.fromkeys(reasons))
 
 
+def _load_receipt(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
+    if not path.is_file():
+        return None, []
+    try:
+        payload = _load_json(path)
+    except (OSError, ValueError, json.JSONDecodeError):
+        return None, ["ISOLATED_REVIEW_EXISTING_RECEIPT_INVALID"]
+    return payload, []
+
+
 def _existing_isolated_review(*, path: Path, metadata: dict[str, Any], calibration: dict[str, Any]) -> tuple[dict[str, Any] | None, list[str]]:
-    if not path.is_file(): return None, []
-    try: payload = _load_json(path)
-    except (OSError, ValueError, json.JSONDecodeError): return None, ["ISOLATED_REVIEW_EXISTING_RECEIPT_INVALID"]
+    payload, reasons = _load_receipt(path)
+    if payload is None:
+        return None, reasons
     reasons = _validate_isolated_payload(payload=payload, metadata=metadata, calibration=calibration)
     return (None, reasons) if reasons else (payload, [])
 
 
+def _prior_review_for_recheck(*, path: Path, current_metadata: dict[str, Any], calibration: dict[str, Any]) -> tuple[dict[str, Any] | None, list[str]]:
+    payload, reasons = _load_receipt(path)
+    if payload is None:
+        return None, reasons
+    prior_metadata = {key: payload.get(key) for key in _METADATA_BINDING_KEYS}
+    validation = _validate_isolated_payload(payload=payload, metadata=prior_metadata, calibration=calibration)
+    if validation:
+        return None, ["ISOLATED_REVIEW_PRIOR_RECEIPT_INVALID", *validation]
+    stable_keys = ("review_reason", "range", "requirements_sha256")
+    if any(payload.get(key) != current_metadata.get(key) for key in stable_keys):
+        return None, []
+    prior_sha = payload.get("chapter_sha256")
+    current_sha = current_metadata.get("chapter_sha256")
+    if not isinstance(prior_sha, dict) or not isinstance(current_sha, dict) or set(prior_sha) != set(current_sha):
+        return None, []
+    if payload.get("batch_sha256") == current_metadata.get("batch_sha256"):
+        return None, []
+    if payload.get("result") not in {"PASS", "TARGETED_REVISION_REQUIRED"}:
+        return None, []
+    return payload, []
+
+
+def _changed_chapters(prior_review: dict[str, Any], current_metadata: dict[str, Any]) -> list[str]:
+    prior = prior_review.get("chapter_sha256") or {}
+    current = current_metadata.get("chapter_sha256") or {}
+    return sorted(chapter for chapter, sha in current.items() if prior.get(chapter) != sha)
+
+
+def _max_targeted_rechecks() -> int:
+    raw = os.environ.get("NOVEL_ISOLATED_REVIEW_MAX_TARGETED_RECHECKS", "").strip()
+    if not raw:
+        return DEFAULT_MAX_TARGETED_RECHECKS
+    try:
+        value = int(raw)
+    except ValueError:
+        return DEFAULT_MAX_TARGETED_RECHECKS
+    return value if value >= 1 else DEFAULT_MAX_TARGETED_RECHECKS
+
+
+def _convergence_path(*, project_root: Path, receipt_directory: str, range_name: str) -> Path:
+    return project_root / receipt_directory / f"ISOLATED_REVIEW_CONVERGENCE_{range_name}.json"
+
+
+def _convergence_identity(metadata: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "review_reason": metadata.get("review_reason"),
+        "range": metadata.get("range"),
+        "requirements_sha256": metadata.get("requirements_sha256"),
+    }
+
+
+def _load_convergence_state(*, path: Path, metadata: dict[str, Any]) -> tuple[dict[str, Any] | None, list[str]]:
+    if not path.is_file():
+        return None, []
+    try:
+        payload = _load_json(path)
+    except (OSError, ValueError, json.JSONDecodeError):
+        return None, ["ISOLATED_REVIEW_CONVERGENCE_STATE_INVALID"]
+    if payload.get("schema_version") != "1.0":
+        return None, ["ISOLATED_REVIEW_CONVERGENCE_STATE_INVALID"]
+    identity = _convergence_identity(metadata)
+    if any(payload.get(key) != value for key, value in identity.items()):
+        return None, []
+    status = payload.get("status")
+    completed = payload.get("targeted_rechecks_completed")
+    maximum = payload.get("max_targeted_rechecks")
+    if status not in _CONVERGENCE_STATUSES or not isinstance(completed, int) or completed < 0 or not isinstance(maximum, int) or maximum < 1:
+        return None, ["ISOLATED_REVIEW_CONVERGENCE_STATE_INVALID"]
+    for key in ("initial_batch_sha256", "last_batch_sha256", "last_receipt_sha256"):
+        if not isinstance(payload.get(key), str) or not payload[key].strip():
+            return None, ["ISOLATED_REVIEW_CONVERGENCE_STATE_INVALID"]
+    return payload, []
+
+
+def _new_convergence_state(
+    *, metadata: dict[str, Any], prior_review: dict[str, Any], receipt_path: Path,
+    maximum: int, status: str = "TARGETED_RECHECK_REQUIRED",
+) -> dict[str, Any]:
+    return {
+        "schema_version": "1.0",
+        **_convergence_identity(metadata),
+        "initial_batch_sha256": prior_review.get("batch_sha256"),
+        "last_batch_sha256": prior_review.get("batch_sha256"),
+        "last_receipt_sha256": _sha256_bytes(receipt_path.read_bytes()),
+        "targeted_rechecks_completed": 0,
+        "max_targeted_rechecks": maximum,
+        "status": status,
+        "changed_chapters": [],
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+def _write_convergence_state(path: Path, state: dict[str, Any]) -> None:
+    state = dict(state)
+    state["updated_at"] = datetime.now(timezone.utc).isoformat()
+    _atomic_write_json(path, state)
+
+
+def _manual_adjudication(state: dict[str, Any], path: Path) -> tuple[list[str], None]:
+    state = dict(state)
+    state["status"] = "MANUAL_ADJUDICATION_REQUIRED"
+    _write_convergence_state(path, state)
+    return ["ISOLATED_REVIEW_MANUAL_ADJUDICATION_REQUIRED"], None
+
+
+def _validate_targeted_output(payload: dict[str, Any], changed_chapters: list[str], prior_review: dict[str, Any]) -> list[str]:
+    reasons: list[str] = []
+    allowed_chapters = set(changed_chapters)
+    for finding in prior_review.get("findings") or []:
+        if isinstance(finding, dict) and isinstance(finding.get("chapter"), str):
+            allowed_chapters.add(finding["chapter"])
+    findings = payload.get("findings") or []
+    for finding in findings:
+        if isinstance(finding, dict) and finding.get("chapter") not in allowed_chapters:
+            reasons.append(f"ISOLATED_REVIEW_TARGETED_FINDING_OUTSIDE_CONVERGENCE_SCOPE:{finding.get('chapter')}")
+    if payload.get("result") == "TARGETED_REVISION_REQUIRED" and not findings:
+        reasons.append("ISOLATED_REVIEW_TARGETED_RESULT_WITHOUT_FINDINGS")
+    return list(dict.fromkeys(reasons))
+
+
+def _evidence(*, project_root: Path, receipt_path: Path, payload: dict[str, Any], review_reason: str) -> dict[str, Any]:
+    return {
+        "ref": _safe_relative(project_root, receipt_path),
+        "sha256": _sha256_bytes(receipt_path.read_bytes()),
+        "result": payload.get("result"),
+        "review_reason": review_reason,
+        "executor": payload.get("executor"),
+    }
+
+
 def run_isolated_review(*, project_root: Path, chapters: list[ChapterInput], requirements: dict[str, Any], receipt_directory: str, review_reason: str) -> tuple[list[str], dict[str, Any] | None]:
     command = os.environ.get("NOVEL_ISOLATED_REVIEW_COMMAND", "").strip()
-    if not command: return ["ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED"], None
+    if not command:
+        return ["ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED"], None
     calibration_reasons, calibration = _calibration_receipt(command)
-    if calibration_reasons or calibration is None: return calibration_reasons, None
+    if calibration_reasons or calibration is None:
+        return calibration_reasons, None
+
     range_name = _chapter_range_name(chapters)
     receipt_path = project_root / receipt_directory / f"ISOLATED_CODEX_REVIEW_{range_name}.json"
+    metadata = _current_metadata(chapters=chapters, requirements=requirements, review_reason=review_reason)
+    convergence_path = _convergence_path(project_root=project_root, receipt_directory=receipt_directory, range_name=range_name)
+    maximum = _max_targeted_rechecks()
+
+    existing, exact_reasons = _existing_isolated_review(path=receipt_path, metadata=metadata, calibration=calibration)
+    if existing is not None:
+        evidence = _evidence(project_root=project_root, receipt_path=receipt_path, payload=existing, review_reason=review_reason)
+        if existing.get("result") == "PASS":
+            state, state_reasons = _load_convergence_state(path=convergence_path, metadata=metadata)
+            if state_reasons:
+                return state_reasons, None
+            if state is not None and state.get("status") != "PASS":
+                state = dict(state)
+                state["status"] = "PASS"
+                _write_convergence_state(convergence_path, state)
+            return [], evidence
+        if existing.get("result") == "TARGETED_REVISION_REQUIRED":
+            state, state_reasons = _load_convergence_state(path=convergence_path, metadata=metadata)
+            if state_reasons:
+                return state_reasons, None
+            if state is None:
+                state = _new_convergence_state(metadata=metadata, prior_review=existing, receipt_path=receipt_path, maximum=maximum)
+                _write_convergence_state(convergence_path, state)
+            if state.get("status") == "MANUAL_ADJUDICATION_REQUIRED" or int(state.get("targeted_rechecks_completed", 0)) >= int(state.get("max_targeted_rechecks", maximum)):
+                state = dict(state)
+                state["status"] = "MANUAL_ADJUDICATION_REQUIRED"
+                _write_convergence_state(convergence_path, state)
+                return ["ISOLATED_REVIEW_MANUAL_ADJUDICATION_REQUIRED"], evidence
+            return ["ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"], evidence
+        return [f"ISOLATED_REVIEW_{existing.get('result')}"], evidence
+
+    # Hash mismatches are expected after prose revision. Structural receipt errors are not.
+    non_binding_exact_errors = {
+        reason for reason in exact_reasons
+        if reason.startswith("ISOLATED_REVIEW_BATCH_SHA256_MISMATCH")
+        or reason.startswith("ISOLATED_REVIEW_CHAPTER_SHA256_MISMATCH")
+    }
+    unexpected_exact_errors = [reason for reason in exact_reasons if reason not in non_binding_exact_errors]
+    if unexpected_exact_errors and receipt_path.is_file():
+        prior_probe, prior_probe_reasons = _prior_review_for_recheck(path=receipt_path, current_metadata=metadata, calibration=calibration)
+        if prior_probe is None and prior_probe_reasons:
+            return prior_probe_reasons, None
+
+    prior_review, prior_reasons = _prior_review_for_recheck(path=receipt_path, current_metadata=metadata, calibration=calibration)
+    if prior_reasons:
+        return prior_reasons, None
+
+    review_mode = "FULL_REVIEW"
+    changed_chapters: list[str] = []
+    targeted_round: int | None = None
+    state: dict[str, Any] | None = None
+    if prior_review is not None:
+        changed_chapters = _changed_chapters(prior_review, metadata)
+        if not changed_chapters:
+            return ["ISOLATED_REVIEW_PRIOR_BATCH_RELATION_INVALID"], None
+        state, state_reasons = _load_convergence_state(path=convergence_path, metadata=metadata)
+        if state_reasons:
+            return state_reasons, None
+        if state is None:
+            state = _new_convergence_state(metadata=metadata, prior_review=prior_review, receipt_path=receipt_path, maximum=maximum)
+            _write_convergence_state(convergence_path, state)
+        if state.get("status") == "MANUAL_ADJUDICATION_REQUIRED":
+            return ["ISOLATED_REVIEW_MANUAL_ADJUDICATION_REQUIRED"], None
+        stored_maximum = int(state.get("max_targeted_rechecks", maximum))
+        completed_rounds = int(state.get("targeted_rechecks_completed", 0))
+        if completed_rounds >= stored_maximum:
+            return _manual_adjudication(state, convergence_path)
+        review_mode = "TARGETED_RECHECK"
+        targeted_round = completed_rounds + 1
+        maximum = stored_maximum
+    else:
+        stale_state, state_reasons = _load_convergence_state(path=convergence_path, metadata=metadata)
+        if state_reasons:
+            return state_reasons, None
+        if stale_state is not None and stale_state.get("status") == "MANUAL_ADJUDICATION_REQUIRED":
+            return ["ISOLATED_REVIEW_MANUAL_ADJUDICATION_REQUIRED"], None
+
     with tempfile.TemporaryDirectory(prefix="novel-isolated-review-") as temp:
         temp_root = Path(temp)
-        metadata = _build_review_packet(project_root=project_root, chapters=chapters, requirements=requirements, review_reason=review_reason, temp_root=temp_root)
-        existing, _ = _existing_isolated_review(path=receipt_path, metadata=metadata, calibration=calibration)
-        if existing is not None:
-            evidence = {"ref": _safe_relative(project_root, receipt_path), "sha256": _sha256_bytes(receipt_path.read_bytes()), "result": existing.get("result"), "review_reason": review_reason, "executor": existing.get("executor")}
-            return ([], evidence) if existing.get("result") == "PASS" else ([f"ISOLATED_REVIEW_{existing.get('result')}"] , evidence)
+        packet_metadata = _build_review_packet(
+            project_root=project_root, chapters=chapters, requirements=requirements,
+            review_reason=review_reason, temp_root=temp_root, review_mode=review_mode,
+            prior_review=prior_review, targeted_round=targeted_round,
+            max_targeted_rechecks=maximum, changed_chapters=changed_chapters,
+        )
         timeout = int(os.environ.get("NOVEL_ISOLATED_REVIEW_TIMEOUT_SECONDS", "900"))
         try:
-            completed = subprocess.run(shlex.split(command), cwd=temp_root, input=json.dumps({"schema_version": "1.0", "packet_files": sorted(path.name for path in temp_root.iterdir()), "output_contract": "STRICT_JSON_STDOUT"}, ensure_ascii=False), text=True, capture_output=True, timeout=timeout, check=False, env={**os.environ, "NOVEL_ISOLATED_PACKET_DIR": str(temp_root)})
+            completed = subprocess.run(
+                shlex.split(command), cwd=temp_root,
+                input=json.dumps({"schema_version": "1.0", "packet_files": sorted(path.name for path in temp_root.iterdir()), "output_contract": "STRICT_JSON_STDOUT"}, ensure_ascii=False),
+                text=True, capture_output=True, timeout=timeout, check=False,
+                env={**os.environ, "NOVEL_ISOLATED_PACKET_DIR": str(temp_root)},
+            )
         except (OSError, subprocess.TimeoutExpired) as exc:
             return [f"ISOLATED_REVIEW_EXECUTOR_ERROR:{type(exc).__name__}"], None
-        if completed.returncode != 0: return [f"ISOLATED_REVIEW_EXECUTOR_EXIT:{completed.returncode}"], None
+        if completed.returncode != 0:
+            return [f"ISOLATED_REVIEW_EXECUTOR_EXIT:{completed.returncode}"], None
         try:
             payload = json.loads(completed.stdout)
-            if not isinstance(payload, dict): raise ValueError
-        except (json.JSONDecodeError, ValueError): return ["ISOLATED_REVIEW_EXECUTOR_INVALID_JSON"], None
-        validation_reasons = _validate_isolated_payload(payload=payload, metadata=metadata, calibration=calibration)
-        if validation_reasons: return validation_reasons, None
+            if not isinstance(payload, dict):
+                raise ValueError
+        except (json.JSONDecodeError, ValueError):
+            return ["ISOLATED_REVIEW_EXECUTOR_INVALID_JSON"], None
+        validation_reasons = _validate_isolated_payload(payload=payload, metadata=packet_metadata, calibration=calibration)
+        if review_mode == "TARGETED_RECHECK":
+            validation_reasons.extend(_validate_targeted_output(payload, changed_chapters, prior_review or {}))
+        if validation_reasons:
+            return list(dict.fromkeys(validation_reasons)), None
         _atomic_write_json(receipt_path, payload)
-        evidence = {"ref": _safe_relative(project_root, receipt_path), "sha256": _sha256_bytes(receipt_path.read_bytes()), "result": payload["result"], "review_reason": review_reason, "executor": payload.get("executor")}
-        return ([], evidence) if payload["result"] == "PASS" else ([f"ISOLATED_REVIEW_{payload['result']}"], evidence)
+
+    evidence = _evidence(project_root=project_root, receipt_path=receipt_path, payload=payload, review_reason=review_reason)
+    if review_mode == "TARGETED_RECHECK" and state is not None and targeted_round is not None:
+        state = dict(state)
+        state.update({
+            "last_batch_sha256": metadata["batch_sha256"],
+            "last_receipt_sha256": evidence["sha256"],
+            "targeted_rechecks_completed": targeted_round,
+            "changed_chapters": changed_chapters,
+        })
+        if payload["result"] == "PASS":
+            state["status"] = "PASS"
+            _write_convergence_state(convergence_path, state)
+            return [], evidence
+        if payload["result"] == "TARGETED_REVISION_REQUIRED":
+            if targeted_round >= maximum:
+                state["status"] = "MANUAL_ADJUDICATION_REQUIRED"
+                _write_convergence_state(convergence_path, state)
+                return ["ISOLATED_REVIEW_MANUAL_ADJUDICATION_REQUIRED"], evidence
+            state["status"] = "TARGETED_RECHECK_REQUIRED"
+            _write_convergence_state(convergence_path, state)
+            return ["ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"], evidence
+        _write_convergence_state(convergence_path, state)
+        return [f"ISOLATED_REVIEW_{payload['result']}"], evidence
+
+    if payload["result"] == "TARGETED_REVISION_REQUIRED":
+        state = _new_convergence_state(metadata=metadata, prior_review=payload, receipt_path=receipt_path, maximum=maximum)
+        _write_convergence_state(convergence_path, state)
+        return ["ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"], evidence
+    return ([], evidence) if payload["result"] == "PASS" else ([f"ISOLATED_REVIEW_{payload['result']}"], evidence)

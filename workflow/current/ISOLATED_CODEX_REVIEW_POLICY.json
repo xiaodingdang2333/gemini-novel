@@ -1,8 +1,9 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "1.3",
   "workflow_version": "3.1.4",
   "policy_id": "ISOLATED_CODEX_REVIEW",
-  "purpose": "Run sparse evidence-bound commercial-fiction review at fixed boundaries, preferring calibrated context-isolated server Codex and allowing an explicitly owner-approved Web ChatGPT fallback only when the Codex dependency is unavailable.",
+  "runtime_policy_version": "isolated-codex-review-1.1.0",
+  "purpose": "Run sparse evidence-bound commercial-fiction review at fixed boundaries, preferring calibrated context-isolated server Codex and allowing an explicitly owner-approved Web ChatGPT fallback only when the Codex dependency is unavailable. After a targeted revision, recheck the previous finding set instead of starting a duplicate full audit.",
   "preferred_reviewer": "SERVER_CODEX_CONTEXT_ISOLATED",
   "isolation_boundary": {
     "type": "WRAPPER_CONTROLLED_INPUT_CONTEXT",
@@ -44,7 +45,9 @@
     "platform_and_channel",
     "book_promise",
     "book_voice_card",
-    "effective_project_requirements"
+    "continuity_state",
+    "effective_project_requirements",
+    "prior_isolated_review_findings_for_targeted_recheck"
   ],
   "context_forbidden": [
     "master_plan",
@@ -56,6 +59,21 @@
     "other_books",
     "author_explanations"
   ],
+  "convergence": {
+    "first_review_mode": "FULL_REVIEW",
+    "after_candidate_revision_mode": "TARGETED_RECHECK",
+    "previous_review_receipt_required_for_targeted_recheck": true,
+    "changed_chapters_derived_from_exact_sha_map": true,
+    "previous_findings_remain_in_scope": true,
+    "new_findings_allowed_only_for_direct_revision_regression": true,
+    "new_findings_on_unchanged_unrelated_chapters_forbidden": true,
+    "previously_passed_dimensions_reopen_only_for_direct_regression": true,
+    "retroactive_training_qualification_device_capability_character_history_or_author_explanation_invention_forbidden": true,
+    "max_targeted_rechecks": 3,
+    "after_max_targeted_rechecks": "MANUAL_ADJUDICATION_REQUIRED",
+    "model_reinvocation_after_manual_adjudication_required": false,
+    "legacy_targeted_receipt_bootstrap": true
+  },
   "web_chatgpt_fallback": {
     "enabled": true,
     "reviewer_type": "WEB_CHATGPT_APPROVED_FALLBACK",

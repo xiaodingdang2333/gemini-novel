@@ -2,12 +2,17 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
+from scripts.novel_automation.isolated_review import _combined_batch_sha, run_isolated_review
+from scripts.novel_automation.quality_extension_common import ChapterInput
 from scripts.novel_automation.semantic_evidence import validate_fact_delta
 from scripts.novel_quality_runtime.review_evidence import ReviewEvidenceError, validate_range_review
 from scripts.novel_quality_runtime.workflow_migration_check import assess_record
@@ -115,6 +120,227 @@ class Workflow314QualityConvergenceTests(unittest.TestCase):
             self.assertEqual(result["result"], "PASS")
             self.assertEqual(result["mode"], "COMPATIBLE_PATCH_NO_PROJECT_MUTATION")
 
+    def _isolated_chapter(self, root: Path, number: int, text: str) -> ChapterInput:
+        path = root / f"CH{number:03d}.md"
+        path.write_text(text, encoding="utf-8")
+        return ChapterInput(
+            chapter=f"CH{number:03d}",
+            number=number,
+            path=path,
+            raw_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+            text=text,
+        )
+
+    def _isolated_chapters(self, root: Path, *, changed_27: bool = False) -> list[ChapterInput]:
+        return [
+            self._isolated_chapter(root, number, f"正文 {number}" + (" 已修改" if number == 27 and changed_27 else ""))
+            for number in range(26, 31)
+        ]
+
+    def _isolated_payload(
+        self,
+        chapters: list[ChapterInput],
+        *,
+        result: str = "TARGETED_REVISION_REQUIRED",
+        findings: list[dict[str, str]] | None = None,
+    ) -> dict[str, object]:
+        dimensions = {
+            name: {"result": "PASS", "findings": []}
+            for name in (
+                "promise_delivery",
+                "causality_progression",
+                "character_agency",
+                "subtext_and_reality",
+                "ai_texture",
+                "non_replaceability",
+            )
+        }
+        if findings is None and result == "TARGETED_REVISION_REQUIRED":
+            findings = [{
+                "severity": "HIGH",
+                "chapter": "CH027",
+                "location": "关键段落",
+                "evidence": "旧问题仍需定向复核。",
+                "reason": "用于收敛回归测试。",
+                "minimal_revision": "只修当前问题。",
+                "preserve": "保留既有剧情结果。",
+            }]
+        return {
+            "schema_version": "1.0",
+            "reviewer_type": "SERVER_CODEX_CONTEXT_ISOLATED",
+            "executor": "test-executor",
+            "context_isolation": True,
+            "repository_access": False,
+            "review_reason": "BOUNDARY_CH030",
+            "range": "CH026_CH030",
+            "batch_sha256": _combined_batch_sha(chapters),
+            "chapter_sha256": {chapter.chapter: chapter.raw_sha256 for chapter in chapters},
+            "requirements_sha256": "requirements-sha",
+            "result": result,
+            "dimensions": dimensions,
+            "findings": findings or [],
+            "completed_at": datetime.now(timezone.utc).isoformat(),
+        }
+
+    def _isolated_requirements(self) -> dict[str, object]:
+        return {"requirements_sha256": "requirements-sha", "is_empty": True, "source_files": []}
+
+    def _write_isolated_receipt(self, root: Path, chapters: list[ChapterInput]) -> Path:
+        receipt = root / "audits/ISOLATED_CODEX_REVIEW_CH026_CH030.json"
+        receipt.write_text(json.dumps(self._isolated_payload(chapters), ensure_ascii=False), encoding="utf-8")
+        return receipt
+
+    def _run_isolated_with_fake_reviewer(
+        self,
+        root: Path,
+        chapters: list[ChapterInput],
+        fake_run,
+    ) -> tuple[list[str], dict[str, object] | None]:
+        with (
+            patch.dict(os.environ, {"NOVEL_ISOLATED_REVIEW_COMMAND": "fake-reviewer"}, clear=False),
+            patch(
+                "scripts.novel_automation.isolated_review._calibration_receipt",
+                return_value=([], {"executor": "test-executor"}),
+            ),
+            patch("scripts.novel_automation.isolated_review.subprocess.run", side_effect=fake_run),
+        ):
+            return run_isolated_review(
+                project_root=root,
+                chapters=chapters,
+                requirements=self._isolated_requirements(),
+                receipt_directory="audits",
+                review_reason="BOUNDARY_CH030",
+            )
+
+    def test_stale_targeted_receipt_becomes_targeted_recheck(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "audits").mkdir()
+            old = self._isolated_chapters(root)
+            self._write_isolated_receipt(root, old)
+            current = self._isolated_chapters(root, changed_27=True)
+            captured: dict[str, object] = {}
+
+            def fake_run(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
+                packet = Path(str(kwargs["cwd"]))
+                metadata = json.loads((packet / "PACKET_METADATA.json").read_text(encoding="utf-8"))
+                captured.update(metadata)
+                captured["prior_exists"] = (packet / "PRIOR_ISOLATED_REVIEW.json").is_file()
+                payload = self._isolated_payload(current, result="PASS", findings=[])
+                return subprocess.CompletedProcess(args[0], 0, stdout=json.dumps(payload), stderr="")
+
+            reasons, evidence = self._run_isolated_with_fake_reviewer(root, current, fake_run)
+            self.assertEqual(reasons, [])
+            self.assertIsNotNone(evidence)
+            self.assertEqual(captured["review_mode"], "TARGETED_RECHECK")
+            self.assertEqual(captured["changed_chapters"], ["CH027"])
+            self.assertTrue(captured["prior_exists"])
+            state = json.loads((root / "audits/ISOLATED_REVIEW_CONVERGENCE_CH026_CH030.json").read_text(encoding="utf-8"))
+            self.assertEqual(state["status"], "PASS")
+            self.assertEqual(state["targeted_rechecks_completed"], 1)
+
+    def test_targeted_recheck_rejects_unrelated_new_finding(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "audits").mkdir()
+            old = self._isolated_chapters(root)
+            self._write_isolated_receipt(root, old)
+            current = self._isolated_chapters(root, changed_27=True)
+            unrelated = [{
+                "severity": "HIGH",
+                "chapter": "CH026",
+                "location": "未修改段落",
+                "evidence": "这是本轮才新挖出的旧稿问题。",
+                "reason": "不应在定向复核中重新自由挑错。",
+                "minimal_revision": "修改未改章节。",
+                "preserve": "保留原结构。",
+            }]
+
+            def fake_run(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
+                payload = self._isolated_payload(current, findings=unrelated)
+                return subprocess.CompletedProcess(args[0], 0, stdout=json.dumps(payload), stderr="")
+
+            reasons, evidence = self._run_isolated_with_fake_reviewer(root, current, fake_run)
+            self.assertIsNone(evidence)
+            self.assertIn(
+                "ISOLATED_REVIEW_TARGETED_FINDING_OUTSIDE_CONVERGENCE_SCOPE:CH026",
+                reasons,
+            )
+
+    def test_max_targeted_rechecks_requires_manual_adjudication_without_model_call(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "audits").mkdir()
+            old = self._isolated_chapters(root)
+            receipt = self._write_isolated_receipt(root, old)
+            current = self._isolated_chapters(root, changed_27=True)
+            state = {
+                "schema_version": "1.0",
+                "review_reason": "BOUNDARY_CH030",
+                "range": "CH026_CH030",
+                "requirements_sha256": "requirements-sha",
+                "initial_batch_sha256": _combined_batch_sha(old),
+                "last_batch_sha256": _combined_batch_sha(old),
+                "last_receipt_sha256": hashlib.sha256(receipt.read_bytes()).hexdigest(),
+                "targeted_rechecks_completed": 3,
+                "max_targeted_rechecks": 3,
+                "status": "TARGETED_RECHECK_REQUIRED",
+                "changed_chapters": ["CH027"],
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+            }
+            (root / "audits/ISOLATED_REVIEW_CONVERGENCE_CH026_CH030.json").write_text(
+                json.dumps(state, ensure_ascii=False), encoding="utf-8"
+            )
+
+            with (
+                patch.dict(os.environ, {"NOVEL_ISOLATED_REVIEW_COMMAND": "fake-reviewer"}, clear=False),
+                patch(
+                    "scripts.novel_automation.isolated_review._calibration_receipt",
+                    return_value=([], {"executor": "test-executor"}),
+                ),
+                patch("scripts.novel_automation.isolated_review.subprocess.run") as reviewer,
+            ):
+                reasons, evidence = run_isolated_review(
+                    project_root=root,
+                    chapters=current,
+                    requirements=self._isolated_requirements(),
+                    receipt_directory="audits",
+                    review_reason="BOUNDARY_CH030",
+                )
+            reviewer.assert_not_called()
+            self.assertIsNone(evidence)
+            self.assertEqual(reasons, ["ISOLATED_REVIEW_MANUAL_ADJUDICATION_REQUIRED"])
+            stored = json.loads((root / "audits/ISOLATED_REVIEW_CONVERGENCE_CH026_CH030.json").read_text(encoding="utf-8"))
+            self.assertEqual(stored["status"], "MANUAL_ADJUDICATION_REQUIRED")
+
+    def test_exact_targeted_receipt_bootstraps_convergence_without_rerun(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "audits").mkdir()
+            chapters = self._isolated_chapters(root)
+            self._write_isolated_receipt(root, chapters)
+            with (
+                patch.dict(os.environ, {"NOVEL_ISOLATED_REVIEW_COMMAND": "fake-reviewer"}, clear=False),
+                patch(
+                    "scripts.novel_automation.isolated_review._calibration_receipt",
+                    return_value=([], {"executor": "test-executor"}),
+                ),
+                patch("scripts.novel_automation.isolated_review.subprocess.run") as reviewer,
+            ):
+                reasons, evidence = run_isolated_review(
+                    project_root=root,
+                    chapters=chapters,
+                    requirements=self._isolated_requirements(),
+                    receipt_directory="audits",
+                    review_reason="BOUNDARY_CH030",
+                )
+            reviewer.assert_not_called()
+            self.assertEqual(reasons, ["ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"])
+            self.assertIsNotNone(evidence)
+            state = json.loads((root / "audits/ISOLATED_REVIEW_CONVERGENCE_CH026_CH030.json").read_text(encoding="utf-8"))
+            self.assertEqual(state["targeted_rechecks_completed"], 0)
+            self.assertEqual(state["status"], "TARGETED_RECHECK_REQUIRED")
+
     def test_current_repository_has_no_authority_conflict(self) -> None:
         root = Path(__file__).resolve().parents[2]
         completed = subprocess.run(
@@ -133,3 +359,7 @@ if __name__ == "__main__":
 # - patch version difference alone must never manufacture migration work;
 # - a real project-local obligation must not be bypassed by no-op compatibility;
 # - receipt is evidence for an obligation, not the trigger that creates one.
+# ROUND 3.1.4 convergence hotfix intent:
+# - a prose SHA change after TARGETED_REVISION_REQUIRED must enter TARGETED_RECHECK, not a new FULL_REVIEW;
+# - unrelated old problems on unchanged chapters must not be rediscovered as new blockers during targeted recheck;
+# - semantic revision churn must stop after a bounded number of targeted rounds and require manual adjudication.
