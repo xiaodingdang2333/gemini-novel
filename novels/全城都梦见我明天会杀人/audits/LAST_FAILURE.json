@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "7988b2c99001727268106df006c84ca11dffb038",
-  "source_commit": "7988b2c99001727268106df006c84ca11dffb038",
+  "input_commit": "c99dece0d31fe870892f3f1d5b951fd9a32a7a1f",
+  "source_commit": "c99dece0d31fe870892f3f1d5b951fd9a32a7a1f",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -18,13 +18,11 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH026",
   "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH030",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+    "WEB_SESSION_HANDOFF_INVALID:CH030"
   ],
   "batch_first_blocked_chapter": "CH026",
   "batch_blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH030",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+    "WEB_SESSION_HANDOFF_INVALID:CH030"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -603,10 +601,10 @@
       "reasons": []
     }
   ],
-  "fingerprint": "1a8a109c51dcb21a8496b53528bdbb359e5df6fe7854cce2b909fb3e69623871",
+  "fingerprint": "a7f735815c22353e634e9a35448a624e622ec5f1f48d3557f9f9c2b75a2645c6",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-10T07:40:19.194811+00:00",
+  "checked_at": "2026-08-10T07:41:32.886027+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": null,
@@ -656,32 +654,16 @@
     "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
     "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
     "project_requirements_compliance": {
-      "schema_version": "1.0",
-      "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
-      "range": "CH026_CH030",
+      "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH030.json",
+      "sha256": "a9d34884e621111ae6ee2a84495f99373f80550ea45aa080b8d5957b08fb9571",
       "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
       "chapter_sha256": {
-        "CH026": "7a80790f63265e4ea641ae10e790213048429185e69ce33013c0c52133546e38",
-        "CH027": "743ab7640f298544ce68f7d383238a383204b2c74efe5a9047f96c4b858559fa",
+        "CH026": "18eec378881b6ceac99ab160eae9f5804f71c1c822dd7433bbe085338714874b",
+        "CH027": "b3b606b58a9f4a2085901abcc250da410de0ba016ce3c307f62f491da3772895",
         "CH028": "9a21deeafc694bd6768792783e6eee5775fb0efc3067b33ce7a8fb945bc791bf",
-        "CH029": "e24be446e5c65cb6e2287779ab23e88c1f34f29524bb9a22c05fad8bc319a5ca",
-        "CH030": "d39c6c427a0db24b1cd1b3878c8746fd3c2039f6c9e7d9241329cece853fa56c"
-      },
-      "reviewed_by": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW",
-      "reviewed_at": "2026-08-10T02:36:50+00:00",
-      "result": "PASS",
-      "findings": [
-        "CH026既有分流事实保持不变，继续为北侧连接口负荷上升和后方专业组改道提供前因。",
-        "CH027继续保持CH008旁观事实，没有给程闻秋新增医疗训练。15:32既有筛查记录说明远端拍屏会漏短缺口、两名持急救证人员识别不稳定；17:15:45只做一次当前片段识别，随后真实转运中本机再次掉响应，程闻秋先报异常并由医疗组实时影像复核确认为真掉响应，临时选择她不再依赖单次答题。",
-        "CH027明确外侧协助不做医疗判断且不接触患者；程闻秋昨夜完整看过同一组件第三次对准后的持续稳定回应，只负责比较本机当前响应与既有基线。她仍主动选择不因预测逃离，只接受独立安全或医疗理由的移动。",
-        "CH028把器械说明压缩为三条必要边界：程闻秋只碰帘外柄、方向与放行由医生掌握、响应真断先停。新增篇幅用于韩峥询问是否可等待专业组、医生解释继续等待与立即固定的双重风险，并明确即使没有17:17倒计时也会基于影像、症状和真实转运异常作同一医疗决定。",
-        "CH028继续保留北侧横通道封闭、南侧医疗门既定备用路线、17:17:46 ETA，以及第二名医生真实试松手导致定位与响应异常；该试验同时证明内部固定手位不能释放给外侧协助。",
-        "CH029等待段已移除反复设备和站位状态，集中为四路证据在17:16:52前完成并被外部接收、韩峥病情继续恶化、折叠屏因医疗通道让行形成单一窄视角、程闻秋主动提出响应先断就自行停手并承担误停延误、韩峥再次确认本人同意。",
-        "CH029四路回执均早于任何实际操作且状态为已接收；程闻秋把事故复盘中的指令责任空白转化为最窄的自主停手权，原因、方向和重新继续仍由医生决定。",
-        "CH030正文未变，继续兑现17:17:30医生开始口令后程闻秋推动、响应断开时先于医生口令自行停手、恢复后仅在医生重新确认后继续；一级事件预案仍只执行保护性分离并禁止现场定性。",
-        "CH030继续保留韩峥从半卧位倒回床面后的即时医疗反应、胸前导向鞘口敷料血源、公众窄幅画面与其他连续记录并存，以及公共屏只匹配时间位置姿态而等待人工确认事件性质。",
-        "本批仍未提前揭露韩峥最终生存状态、最终固定效果、装置取出结果或后台十一秒真相。"
-      ]
+        "CH029": "4f5b467857819d38d442e5d23de4198dc53e8c83e870594c2358ae94fe469408",
+        "CH030": "ee4334da1f90c487d813eb8f63e7b660bba846c28269b677a0d552a1da18a3f6"
+      }
     },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
@@ -696,8 +678,7 @@
       "evidence": null
     },
     "blocking_reasons": [
-      "WEB_SESSION_HANDOFF_INVALID:CH030",
-      "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+      "WEB_SESSION_HANDOFF_INVALID:CH030"
     ],
     "warnings": [],
     "chapter_sha256": {
@@ -707,7 +688,7 @@
       "CH029": "4f5b467857819d38d442e5d23de4198dc53e8c83e870594c2358ae94fe469408",
       "CH030": "ee4334da1f90c487d813eb8f63e7b660bba846c28269b677a0d552a1da18a3f6"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_2ec71b54686ac23a.json",
-    "receipt_sha256": "7c6f77072e895a523d0b344cf6da6653af56cd25580ff667b8a95f6e937dc003"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_83b488badd0104b0.json",
+    "receipt_sha256": "03c52e76375773539973f012ce751fc1cf29041021b90df910a89e5f74ec2c04"
   }
 }
