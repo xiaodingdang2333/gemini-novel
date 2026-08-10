@@ -3,30 +3,597 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "b5877e406d11cda57c77895b5942a9f65ce0bc0c",
-  "source_commit": "b5877e406d11cda57c77895b5942a9f65ce0bc0c",
+  "input_commit": "ce49f197fd92c5dd657539ad0e2d60a1e91f1e6e",
+  "source_commit": "ce49f197fd92c5dd657539ad0e2d60a1e91f1e6e",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 25,
-  "formal_until_after": 25,
+  "formal_until_after": 30,
   "discovered_range": "CH026-CH030",
   "requested_range": "CH026-CH030",
-  "processed_range": null,
-  "promoted_range": null,
-  "status": "BLOCKED",
-  "first_blocked_chapter": "CH026",
-  "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH030",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+  "processed_range": "CH026-CH030",
+  "promoted_range": "CH026-CH030",
+  "status": "PASS",
+  "first_blocked_chapter": null,
+  "blocking_reasons": [],
+  "batch_first_blocked_chapter": null,
+  "batch_blocking_reasons": [],
+  "chapter_results": [
+    {
+      "chapter": "CH026",
+      "draft_path": "草稿/CH026_全城都在等十七点十七分.md",
+      "task_path": "章节合同/CH026_CONTRACT.json",
+      "authorization_path": "章节授权/CH026_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH026_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2381,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "e53bfd7678842549905a03f9bf9f85060e2f4d0efe282ad823c3c3e4f18f5cca"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2381,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "外围现场改为先呈现已经运行起来的分流、媒体和绕行状态，程闻秋进入观察点后只记录少量可复核结果，避免秒级动作堆叠。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "17:15:02个人梦境更新节点保持不变，东侧绕行回流继续为CH027北侧连接口负荷上升提供前因。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋明确不追着每部手机和每句喊声逐条记录，只围绕蓝色绕行线、镜头朝向和电子钟保留可观察事实。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "17:13:32至17:14:03用于承接已形成的现场状态，17:14之后只保留转播车挪位、人流偏转和两次必要通信，倒计时更符合真实耗时。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "守规矩的人群仍通过分流规则共同塑形现场，但含义主要由既成空间和一条汇总记录呈现，不靠连续逐秒说明。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "分流护栏、媒体区、普通绕行通道、电子钟和共同知情者均来自本章既有现场，没有增加新的外部机制。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "全民共同知情后仍在合规行为中把现实推向梦境画面的核心机制完整保留，时间重排没有改变设定逻辑。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "读者可以区分进入观察点前已经形成的状态与17:14之后真正发生的新变化，时间线更容易跟随。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器实测2381字，位于2200至2600合同范围，机械长度门禁通过。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "17:13:32程闻秋沿外围连廊进入观察点时，东侧分流护栏、媒体核验区和绕行箭头已经处于运行状态",
+            "程闻秋在候看区只围绕绕行线、镜头朝向和电子钟做汇总记录，不再给每个微小动作逐项标秒"
+          ],
+          "debts_opened": [
+            "已经成形的合规分流是否继续把外围人流压力传导到北侧医疗通道"
+          ],
+          "debts_resolved": [
+            "17:14至17:15一分钟内阅读、书写、通信和现场变化过密导致倒计时缺乏现实耗时的问题已通过前置既成状态与合并记录解决"
+          ],
+          "character_state_changes": [
+            "程闻秋主动缩窄记录范围，只保留能由第三方复核的位置与时间结果"
+          ],
+          "relationship_state_changes": [
+            "现场人员继续按既有分流规则约束人群，程闻秋保持外围观察者身份而不介入内部调度"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH026_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "e91971f157644b6952d32a83fe74aec08d5349140771997b276c343f3818aa16",
+        "draft_sha256": "297be19b0f5426876a8a8ad8e62092b67b0e358c4fe3c8b79207771ede0688ca",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH027",
+      "draft_path": "草稿/CH027_最后那句话只有他听见.md",
+      "task_path": "章节合同/CH027_CONTRACT.json",
+      "authorization_path": "章节授权/CH027_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH027_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2333,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "c1568b4674e4e9ce116e19516d8ae2005aa62dd0fc8e959fb3f94e0df20221b3"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2333,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "15:32准备记录与17:15:34后的实时段已明确分开，器械和职责说明压缩为一次当前边界确认，后文主要由实际动作呈现。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "继续严格保持CH008事实：程闻秋只旁观过同一组件第三次对准后的稳定回应，没有新增训练、医疗资质或器械操作经历。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋只报告同机可见响应并承担停手，医生继续掌握影像判断、方向、行程、红锁放行和重新继续。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "17:15:34至17:15:59仅保留一次简短边界确认、真实转运中断、医生复核、韩峥同意和转运结果，原二十五秒过载已收敛。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "临时备用位的合理性由15:32既有准备、红锁机械限权和现场真实中断共同成立，不再靠连续解释职责边界。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "本机响应、红锁助力柄、床旁医护和后方专业组均为既有故事条件，本轮只压缩时序与重复说明。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "女主的临时作用仍来自既有观察经验与共享预言造成的现场资源错位，没有被补写成专业医疗能力。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "读者可直接区分提前完成的准备与当前真实异常，且能从红锁、医生口令和复核动作理解职责边界。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器实测2333字，位于2200至2600合同范围，机械长度门禁通过。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "15:32备用位准备已提前完成，17:15:34后不再重新筛人",
+            "17:15:45后的实时段只保留真实转运响应中断、医疗复核与韩峥临时授权"
+          ],
+          "debts_opened": [
+            "17:17正式推进时程闻秋能否按既定自主停手边界及时停止"
+          ],
+          "debts_resolved": [
+            "CH027当前二十五秒内仍承载过多器械说明、授权和复核的问题已通过进一步前置与压缩解决",
+            "备用位职责边界的程序性重复已删除，改由红锁和实际动作承担说明"
+          ],
+          "character_state_changes": [
+            "程闻秋继续把作用限定为可见响应报告与受限机械停手，不扩张为医学判断"
+          ],
+          "relationship_state_changes": [
+            "韩峥保留身体授权，医生掌握全部医疗判断与放行权，程闻秋只在专业组到场前临时推停"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH027_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "4b4764b8d7641f2b1d6bf4a96edcf1056f1c857b0ae7778762e4c5fdbdb945ad",
+        "draft_sha256": "586af42c0db45c0ef5755b68fe1033fcb66df801e1a9050172df406cbe2a6a15",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH028",
+      "draft_path": "草稿/CH028_这一刀不能偏.md",
+      "task_path": "章节合同/CH028_CONTRACT.json",
+      "authorization_path": "章节授权/CH028_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH028_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2362,
+        "minimum": 2300,
+        "maximum": 2700,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "f021b19b1252c0a9fc4fad23b7178fbcce03ea95cc7935912e520a2555f6e476"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2362,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "17:16后的风险判断被压缩为新影像变化、一个风险结论、韩峥明确同意和一次必要测试，重复解释处置性质的句子已删除。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "继续承接CH027真实转运掉响应、北侧横通道关闭、南侧医疗门改道和17:17:46专业组到达时间，关键因果未改变。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "韩峥只对最新异常重新确认一次医疗选择；医生保持独立医疗判断，程闻秋继续没有医疗判断权。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "17:16:00后的实时动作只保留新增复拍偏移、一次风险结论、一次确认、一次松手测试和症状恶化，倒计时时间密度明显降低。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "临时固定继续由新增影像偏移与症状变化推动，是否行动与17:17预言保持分离，读者可直接从动作理解限制。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "异物、导向鞘、保护套筒、红锁助力柄和床旁三名医护均为既有要素，本轮没有引入新机制或资格。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "预言倒计时与医疗因果保持独立，高潮仍依赖共享梦境造成的现场压力而非临时编造医疗规则。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "普通读者能分清此前已完成的告知与17:16后新增的证据，也能从红锁、口令和待命动作理解程闻秋的权限边界。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器实测2362字，位于2300至2700合同范围，机械长度门禁通过。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "17:16开始时此前风险告知与基础检查已经完成，当前只处理转运异常后的新偏移",
+            "17:16后的医疗选择被收敛为一个新增证据、一句风险结论、韩峥一次明确同意和一次必要松手测试"
+          ],
+          "debts_opened": [
+            "17:17正式固定动作能否在既定受限条件下完成且不造成进一步出血"
+          ],
+          "debts_resolved": [
+            "CH028当前二十五秒内仍承载完整医疗沟通与测试的问题已通过进一步压缩实时动作解决",
+            "重复说明临时固定不是最终处置、备用位不是医疗资格等防质疑式复述已删除"
+          ],
+          "character_state_changes": [
+            "韩峥基于最新异常作一次明确选择，主动性保留且不依赖预言倒计时"
+          ],
+          "relationship_state_changes": [
+            "医生继续掌握医疗判断与主控，程闻秋只在床旁三人不能离位且专业组未到时进入受限外侧待命"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH028_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "cce95b293e3db66a50b7447af59f956040f7745f32aa5c08b4d3328d329020a0",
+        "draft_sha256": "5b31731895b2555ae22ac4346e6f69572ae17d322ebe582e8e6c4c139302c05a",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH029",
+      "draft_path": "草稿/CH029_先把证据交给陌生人.md",
+      "task_path": "章节合同/CH029_CONTRACT.json",
+      "authorization_path": "章节授权/CH029_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH029_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2278,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "2d0330d238ab710919aa61c5d903c5acb52782e12928765c54c4e7a8bd8eac7a"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2278,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "最后九秒不再连续总结证据、本人同意和停手边界已被记录，改由主控、监测、固定位置与红锁助力柄的现场动作承接。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "韩峥本人终端发送、四类最低材料、四路17:16:52前完成接收和程闻秋主动争取异常先停权限均保持不变。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "韩峥继续亲自决定材料发送与身体授权；程闻秋不替他授权，只对自己提出的异常先停承担责任，重新继续仍由医生确认。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "17:16:57后的重复追溯性总结被动作替代，玻璃门打开后立即落到红锁助力柄、稳定响应线和等待医生开始口令，临界倒数更紧。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "法律与取证边界在前文已由人物动作建立，结尾让手、主控和设备位置承担意义，减少程序说明感。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "四路接收端、韩峥本人终端、红锁助力柄和本机响应线均为本批既有事实，没有新增外部机制。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋的职业特征继续通过先留证再行动和主动缩小责任边界体现，而不是靠反复制度性总结。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "读者仍能明确谁发送、材料包含什么、授权来自哪里，同时最后几秒只需跟随人物和器械动作即可理解即将发生的处置。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文机械长度继续位于2200至2600合同范围，服务器未产生长度类阻断。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "17:16:57后主治医生把手重新落回主控、护士压平监测线、第二名医生继续顶住固定位置",
+            "17:16:58玻璃门完全打开后红锁助力柄和低处读写器完整进入程闻秋视野",
+            "程闻秋双手垂在身侧等待医生真正开始口令"
+          ],
+          "debts_opened": [
+            "医生开始口令发出后响应是否会再次中断以及程闻秋是否按自定规则先停"
+          ],
+          "debts_resolved": [
+            "最后九秒同一合法性与可追溯性信息被叙述、记录和人物内心重复确认的问题已通过动作化压缩解决"
+          ],
+          "character_state_changes": [
+            "程闻秋完成证据和责任边界确认后停止解释，把注意力完全交给即将发生的实际操作"
+          ],
+          "relationship_state_changes": [
+            "医生继续控制开始与重新继续，程闻秋只保留自己主动争取的异常先停权，韩峥继续保留本人授权"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH029_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "813bb418c0431d5fa8dcbbf3999d5f7ded9899128ca68b8e2e38f333525f5a6c",
+        "draft_sha256": "0042d698d0588f53c63f1900199b2516e21d077dd7d69e3d91a1ff1970deb46d",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH030",
+      "draft_path": "草稿/CH030_十七点十七分，画面成真.md",
+      "task_path": "章节合同/CH030_CONTRACT.json",
+      "authorization_path": "章节授权/CH030_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH030_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2596,
+        "minimum": 2400,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "dd3c41602576dd9296e55a45bad7d7ba6b226a6e1e730476ffed37df87a34d89"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2596,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "六秒回看之后不再逐项复述两部手机与固定摄像头各自范围，只保留连续记录仍存在这一必要事实。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "六秒窄幅回看、稍远记者连续跟随担架和固定摄像头录制仍与CH029已建立的多路记录连续一致。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋完成自主停手后继续只追问韩峥状态，没有利用完整记录现场争辩或抢夺解释权。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "高潮后迅速从六秒回看落到公共屏事件发生提示和直播标题抢先定性，余波不再停下来论证各设备差异。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "完整记录与病毒式短画面并存由一个窄幅回看和一句连续记录事实即可成立，制度待确认与舆论先判的反差更直接。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "直播回看、记者连续拍摄、固定摄像头和公共屏均为本章既有现场元素，没有新增外部机制。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "同一真实动作被不同信息窗口赋予不同含义的核心机制保持完整，同时减少重复论证。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "读者能直接跟随窄幅回看、公共屏待确认和直播标题定罪的连续反差，不必再次记忆三路设备的详细范围。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器实测2596字，位于2400至2800合同范围，机械长度门禁通过。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "六秒窄幅回看结束后，稍远记者仍跟随担架连续拍摄，侧门固定摄像头录制灯仍亮"
+          ],
+          "debts_opened": [
+            "完整连续记录何时会在后续正式复核中对抗短画面的病毒式传播"
+          ],
+          "debts_resolved": [
+            "高潮后对多路设备取景差异逐项重复说明的问题已压缩解决"
+          ],
+          "character_state_changes": [
+            "程闻秋进入保护性分离后继续保持不自辩，只关心韩峥和固定结果"
+          ],
+          "relationship_state_changes": [
+            "制度记录与公众直播仍形成信息差，安保保护性分离与公众定罪继续保持区分"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH030_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "81eb102998050c887999b175c71ec0a2619441d682d9a81064b7ae2720a519a7",
+        "draft_sha256": "ee4334da1f90c487d813eb8f63e7b660bba846c28269b677a0d552a1da18a3f6",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    }
   ],
-  "batch_first_blocked_chapter": "CH026",
-  "batch_blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH030",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
-  ],
-  "chapter_results": [],
   "validation_results": [
     {
       "chapter": "CH026",
@@ -601,10 +1168,10 @@
       "reasons": []
     }
   ],
-  "fingerprint": "f658dadd1df3e21fa1fcfc0c940ca77a79005104f1017f47db87114d1a9eed70",
+  "fingerprint": "4f24faf4cedecc8750bc4a5bebbdb45449267322c4f9546b4683c7827d01dd77",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-10T14:55:30.929761+00:00",
+  "checked_at": "2026-08-10T16:31:35.553002+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": null,
@@ -612,7 +1179,7 @@
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
-    "status": "BLOCKED",
+    "status": "PASS",
     "range": "CH026_CH030",
     "legacy_default": false,
     "config": {
@@ -654,34 +1221,16 @@
     "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
     "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
     "project_requirements_compliance": {
-      "schema_version": "1.0",
-      "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
-      "range": "CH026_CH030",
+      "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH026_CH030.json",
+      "sha256": "80fef24a1e955a9a963a03819ea6bc3ef83c9ab7cbdf56a97adf07a5e0f0ab5b",
       "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
       "chapter_sha256": {
         "CH026": "297be19b0f5426876a8a8ad8e62092b67b0e358c4fe3c8b79207771ede0688ca",
-        "CH027": "fd1063cddc2125c87bd13ef39ad42b8cd481008e4e00df66515d8ef290a559e4",
-        "CH028": "31285070af39cd455fcd98a93f4464a08d5d959b62df4198e76d65dc75e35c16",
+        "CH027": "586af42c0db45c0ef5755b68fe1033fcb66df801e1a9050172df406cbe2a6a15",
+        "CH028": "5b31731895b2555ae22ac4346e6f69572ae17d322ebe582e8e6c4c139302c05a",
         "CH029": "0042d698d0588f53c63f1900199b2516e21d077dd7d69e3d91a1ff1970deb46d",
         "CH030": "ee4334da1f90c487d813eb8f63e7b660bba846c28269b677a0d552a1da18a3f6"
-      },
-      "reviewed_by": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW",
-      "reviewed_at": "2026-08-10T14:13:40+00:00",
-      "result": "PASS",
-      "findings": [
-        "CH026把17:14前已经运行的分流护栏、媒体核验和绕行箭头前置呈现，进入候看区后只记录蓝线、镜头朝向和电子钟等少量可复核结果；17:15:02个人梦境更新节点保持不变。",
-        "CH026继续保留守规矩的人群在不越线情况下共同塑形现场的反馈链，东侧绕行回流仍能连续解释CH027北侧连接口负荷上升。",
-        "CH027严格保持CH008旁观事实：程闻秋只完整看过同一组件第三次对准后的稳定回应，没有新增正式训练、医疗资质、器械操作经历或医疗判断资格。",
-        "CH027把岗位分工、本机不联网、远端拍屏可能漏短缺口和专业组接替安排固定为15:32已经完成的准备；17:15:34后不再重做短片筛查，关键时间只保留真实转运异常、医疗复核和韩峥授权。",
-        "CH027帘外助力柄仍位于无菌区外且不接触患者，红锁不由医生放行时外侧无法有效推进；方向、行程、原因判断和重新继续全部由医生掌握，程闻秋只报告可见短缺口并按既定边界停手。",
-        "CH027仍通过既有封控、医疗安排和韩峥新增原话说明17:17不能靠两人临时逃离解决，没有因预测主动改动安全或医疗安排。",
-        "CH028明确风险告知、轮锁检查和基础影像对照在转运前已经持续完成，17:16之后真正新增的只有真实转运异常后的复拍偏移、一次必要松手测试、症状恶化和备用位前移。",
-        "CH028医疗决定继续独立于预言：韩峥在既有风险告知基础上只针对最新影像和症状重新确认继续；北侧封闭、南侧医疗门备用路线和17:17:46专业组到达时间保持不变。",
-        "CH028保留胸前深处异物、旁侧血管、沿原通道的导向鞘和限制横向擦动的保护套筒这一组白话空间关系，待命编号仅绑定当前临时位置和授权，不代表新增医疗资质。",
-        "CH029继续由韩峥本人终端发送本人梦境原始导出、既往影像、当前医疗判断摘要和此前本人确认的临时外侧协助授权记录；四个接收端均在实际操作前完成接收，最晚回执仍为17:16:52。",
-        "CH029继续保留程闻秋主动提出响应先断即自行停手并承担误停延误，重新继续必须由医生确认；CH030保持17:17:30医生开始口令、红锁放行、程闻秋先于医生停手、恢复后等待重新确认和17:17:31关键画面成真。",
-        "CH030继续保留保护性分离而非现场定罪、六秒窄幅回看与持续完整记录并存、公共屏事件性质等待人工确认；本批未提前揭露韩峥最终生存状态、最终固定效果、装置取出结果或后台十一秒真相。"
-      ]
+      }
     },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
@@ -693,12 +1242,15 @@
       "required": true,
       "reason": "BOUNDARY_CH030",
       "deferred": false,
-      "evidence": null
+      "evidence": {
+        "ref": "audits/ISOLATED_CODEX_REVIEW_CH026_CH030.json",
+        "sha256": "3d7b9823ca3cf440c2e0f8913edb184935d126846d84f129b0353eecf51ce25a",
+        "result": "PASS",
+        "review_reason": "BOUNDARY_CH030",
+        "executor": "codex-cli-0.146.0:configured-default-model"
+      }
     },
-    "blocking_reasons": [
-      "WEB_SESSION_HANDOFF_INVALID:CH030",
-      "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
-    ],
+    "blocking_reasons": [],
     "warnings": [],
     "chapter_sha256": {
       "CH026": "297be19b0f5426876a8a8ad8e62092b67b0e358c4fe3c8b79207771ede0688ca",
@@ -707,7 +1259,7 @@
       "CH029": "0042d698d0588f53c63f1900199b2516e21d077dd7d69e3d91a1ff1970deb46d",
       "CH030": "ee4334da1f90c487d813eb8f63e7b660bba846c28269b677a0d552a1da18a3f6"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_a71752962fa29c64.json",
-    "receipt_sha256": "d699d7dace03568cedfc9bd573359275a32b8402cb61f41e13dbe24f405b66ea"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_d71fda1597c41c69.json",
+    "receipt_sha256": "7a9f34755ecbf3ecb143cafc3ab8bfd828b8b9fd47090a91d26c63bba76ea68a"
   }
 }
