@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "5a548a8c24e8acdf561f0f4c473f7a6f873c0927",
-  "fingerprint": "e5e6c6c5467356863b7535eedfc63858a6513c1d4f954c33618fa80051f95e22",
+  "source_commit": "dc214f63a3e31999a974ac2385f2dec8c6ab465d",
+  "fingerprint": "5a412b70682b89cf8e1f1d2ad8167b537b120bc68807a9b922e5a4b157b03a9b",
   "requested_range": "CH046-CH050",
   "promoted_range": null,
   "formal_until_before": 45,
@@ -11,8 +11,7 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH046",
   "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_MISSING:CH050",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "chapter_results": [
     {
@@ -40,27 +39,98 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "药店门口的问答、付款、民警说明和网络标题都以生活语言推进，没有把证据边界写成政策宣讲。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH045门外民警与围观者到场，把尚未完成的药店核对在同一现场闭合。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋只问现在发生了什么并保留反事实未知；警方维持秩序而不凭梦抓人，符合前卷确立的边界。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "相似姿态瞬间把紧张度推高，随后以‘差一点命中’剪辑制造新的解释冲突，并用韩峥旧文件引向下一章。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "把‘没有犯罪’同时暴露给三种互相冲突的解释，形成比简单翻案更有张力的结果。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "药店核对、网络剪辑和警方情况说明均从本书许川案自然延伸，没有外部作品专有桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有用主角证明预言必错的常规反转，而保留反事实不可知并把冲突推进到解释口径。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "短句和逐项核对让读者清楚区分相似画面、实际犯罪和现实干预，不需要理解抽象术语。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器实测2412个正文非空白字符，位于2300至2700合同范围内，章节长度门禁通过。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "许川在城南药店完成正常购药后，在民警、保安和围观者在场的情况下离店，全程没有持刀、夺取财物、伤害他人或被刑事控制",
+            "许川受围观者刺激时一度前倾并抬手，形成与公开梦境相似的局部画面，但随后明确选择回家给母亲送药并正常离开",
+            "辖区民警出具情况说明，确认许川持有效处方购药、完成付款、现场仅因围观聚集维持秩序，截至离店未发现违法犯罪行为",
+            "网络剪辑将同一现场解释为“预测差一点命中”或“警方及时介入”，显示没有发生的结果仍可被包装成预测正确",
+            "韩峥找到未来犯罪名单早期评估文件，其中明确写有风险信息使用范围为授权机构内部"
+          ],
+          "debts_opened": [
+            "许川未实施抢劫不能回答在没有名单公开、停单、围观和现场准备时原预测是否会发生，反事实仍未知",
+            "早期评估限定授权机构内部使用，为何后来风险信息扩展到企业、社区与公开传播仍待追查"
+          ],
+          "debts_resolved": [
+            "许川离开药店时是否最终实施公开梦境中的抢劫已经得到否定答案"
+          ],
+          "character_state_changes": [
+            "程闻秋把案件结论明确拆成可确认事实与不可确认反事实，拒绝让‘没发生’自动变成任何一方的胜利"
+          ],
+          "relationship_state_changes": [
+            "许川开始接受程闻秋不会替他证明整个系统错误，而只会把他实际没有犯罪的事实固定下来"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH046_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH046_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "59374a9d1a52ff9392082aa9be7ada4a8ba92fc67a1baa8250d4da054f5310db",
+        "draft_sha256": "440abfd7a90281a27bbb89cefb7b721cec2b49af733ccba94f63d7ba11f009b2",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH046_差一点，也算命中吗.md",
         "status": "BOUND",
@@ -94,27 +164,98 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "旧纸袋、邮件、会议纪要和签字表把历史责任落成可见材料，没有靠长段制度说明。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH046章末‘授权机构内部’文件，立刻核验来源、版本和韩峥签字，因果连续。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋坚持记忆与文件分开；韩峥既不自我洗白也不替后续扩围背未经证明的责任。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "多份旧材料逐层扩大责任问题，章末用许川风险已低但现实后果仍在切入CH048。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘把错分准’让人物关系和制度调查同时推进，避免忏悔戏替代证据戏。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "会议纪要与评估表只是本书内部证据载体，没有复刻外部调查作品的专名或标志性结构。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有设置单一幕后坏人或一份文件解决全部问题，而留下从受控使用到社会扩散的责任链。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "企业、学校、物业、社区等具体对象与‘早期/现在’对照直观，信息量高但可跟随。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器实测2328个正文非空白字符，位于2200至2600合同范围内，章节长度门禁通过。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "韩峥交出的旧邮件、会议纪要和评估表能相互证明未来犯罪名单早期评估材料在正式上线前已经存在",
+            "早期材料明确风险信息限授权机构内部使用，并写有不建议作为单一处置依据的约束",
+            "早期讨论覆盖公安、应急和少数授权高风险岗位管理部门，没有评估企业平台、学校、物业和社区传播",
+            "韩峥当年的签字为有条件支持，并手写要求配合现实证据复核、避免提前公开改变当事人行为",
+            "试运行问题清单曾记录非授权人员二次转述后的责任不明，但当时以不开放公众查询为由降低优先级"
+          ],
+          "debts_opened": [
+            "谁批准风险信息从早期受控机构内部使用扩大到现行企业、住房和社会传播链仍待查明",
+            "韩峥是否还签署过后续扩围版本、其真实责任边界仍需继续核原始材料"
+          ],
+          "debts_resolved": [
+            "韩峥早期评估究竟默认什么使用范围的问题已有原始文件支撑：受控授权机构内部"
+          ],
+          "character_state_changes": [
+            "韩峥开始把自己的签字、记忆和原始文件分开提交，接受只承担证据能够固定的历史责任"
+          ],
+          "relationship_state_changes": [
+            "程闻秋既不替韩峥洗责也不把后来所有扩围后果倒推给他，两人的合作进一步建立在责任分准而非立场一致上"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH047_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH047_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "b752f2829276fcab27dcde745bf405cf2ccadc22a626812ec508062dd83fd3be",
+        "draft_sha256": "99fc3616dda277d1f6ff74167c03fe78d548072f68b404316c69776b9a05a5b1",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH047_那时，我们以为它只会留在里面.md",
         "status": "BOUND",
@@ -148,27 +289,98 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "站点排班、房东电话、借款页面和客服回访把抽象的‘不回滚’写成普通人的具体麻烦。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "紧接CH047章末风险降为低后的三项未恢复事项，并逐项核对状态和责任主体。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋不断删去超出证据的因果措辞，也不替许川决定借款或搬家，符合既有调查方式。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "从站点到住房再到借款逐层加重，最终给出半天复工和仍然搬家的反差，完成制度断裂。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "用‘系统能改自己的字，昨天做过的决定不会一起消失’把数据更新与社会记忆分开。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "工作、租房、借款和客服场景属于本书社会风险标签自然后果，没有外部作品高识别度元素。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有把制度写成纯恶意，也保留平台限制确实撤销和站点后来恢复的正向变化。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "每个处置都明确谁决定、依据什么、有没有结束条件，复杂因果仍能顺着时间读懂。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器实测2453个正文非空白字符，位于2200至2600合同范围内，章节长度门禁通过。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "许川风险降为低以后，平台自身限制已经解除，但站点仍以骑手群不安为由暂不恢复完整排班",
+            "房东知道许川风险已降低后仍未立即确定续租，依据转为此前已经传播的社会印象而非当前风险等级",
+            "停单造成的现金缺口促使许川本人申请三千元借款，到账2876元；这一选择由本人作出，但发生在收入中断之后",
+            "市里书面确认现有申诉主要纠正或更新本人当前风险状态，不当然导致既往第三方处置自动撤销",
+            "风险降为低后二十六小时，站点首次安排许川恢复半天班；房东随后允许续租，但许川仍决定搬到更远且每月贵两百元的住处"
+          ],
+          "debts_opened": [
+            "第三方处置在风险下降后何时、依据什么重新复核或撤销，目前仍没有统一衔接规则",
+            "名单后的借款、搬家等本人选择应如何与既有生活压力和前序处置区分因果仍需连续记录"
+          ],
+          "debts_resolved": [
+            "风险状态下降是否会自动撤销平台、站点和住房等现实后果的问题已经得到否定答案"
+          ],
+          "character_state_changes": [
+            "程闻秋形成‘状态更新与现实回滚不是同一件事’的制度断裂记录框架，同时继续避免把所有后果简单归因给名单"
+          ],
+          "relationship_state_changes": [
+            "许川开始主动要求记录中保留自己作出借款、搬家等选择的主体性，而不是被写成纯粹被动受害者"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH048_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH048_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "d63c632ba74174e0fa06e1914f05005d87c8b978c0c20165f625cc5d51b933b0",
+        "draft_sha256": "a1edf4516cd5e1ac62d1ac9462993ab97f86e9e7cc806e8e484d1b0aafc4fd87",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH048_风险降了，后果没降.md",
         "status": "BOUND",
@@ -202,27 +414,98 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "接豆浆订单、收入数字、借款提醒和搬家纸箱让‘恢复’有可感生活尺度。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH048站点半天排班，进一步完成平台人工复核并兑现借款、搬家和路线回避。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋没有访问骑手后台，而是靠许川本人导出记录；对搬家原因也只写可验证事实。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "账户恢复带来短暂松动，借款和搬家随即证明代价仍在，最后自然引到市里首例处置追踪。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘能恢复的只是自己按掉的按钮’把多主体责任边界压缩成易懂且不失准确的生活表达。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "骑手接单与人工复核均服务于前文平台风控线，没有引入外部故事特有机构或桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "恢复工作不是爽点式一键清零，而与自我回避、债务和住房选择并存，保持主题复杂度。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "收入前后对比、明确的客服能力边界与本人选择使读者容易区分权限恢复和生活恢复。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器实测2347个正文非空白字符，位于2300至2700合同范围内，章节长度门禁通过。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "许川恢复骑手接单并在当日正常完成多笔订单，平台最终人工复核确认当前账户限制全部解除且站点收到同步通知",
+            "平台只能撤销自己的风控限制，无法补偿个人借款、决定住房或要求第三方撤销既往自主处置",
+            "许川恢复权限后仍主动拒绝靠近梦中药店和此前围拍街区的订单，证明权限恢复并不等于行为路径立即恢复",
+            "停单期间产生的三千元借款进入还款期，许川决定先还一千；房东后来同意续租，但许川仍因居住信任下降决定搬家",
+            "市里工作组在许川本人授权后决定把他作为第一例名单现实处置追踪样本，按来源和撤销条件拆分平台、站点、房东及本人行为"
+          ],
+          "debts_opened": [
+            "现实处置追踪能否促使高影响措施在风险变化后得到实际复核，仍需要后续案例验证",
+            "已经产生的收入损失、借款成本、搬家成本和主动回避如何长期影响许川仍不能由权限恢复自动消除"
+          ],
+          "debts_resolved": [
+            "许川能否在人工复核后恢复平台接单及站点正常排班的问题已得到肯定结果"
+          ],
+          "character_state_changes": [
+            "程闻秋把调查方法从单案时间线进一步升级为按处置主体、依据和撤销条件拆分的现实追踪框架"
+          ],
+          "relationship_state_changes": [
+            "许川从要求程闻秋替自己下结论，转为主动提供真实收入、借款和搬家选择并校正记录措辞"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH049_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH049_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "1784936ea43e3b041f35b6ca379e59fb252407d902678b5dfd8a5a470aa40992",
+        "draft_sha256": "ef9b5d49514a14803191a9b5f1b2b51ea5922b05f06137c1fdaca16a41486452",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH049_恢复接单以后.md",
         "status": "BOUND",
@@ -256,27 +539,98 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "七份材料、五栏追踪表和不断增长的投稿邮件把阶段复盘与新问题都写成具体动作。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "完整收束CH041以来许川的停单、申诉、药店、复工链条，并精准接到CH051自证互助阶段。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋拒绝选择‘系统对/错’二元结论；韩峥只陈述自己能由旧文件证明的责任范围。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "前半完成第一案阶段性兑现，后半用47封到71封自证投稿迅速建立下一阶段的新压力。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "让一个刚学会停止自证的人离场，同时让更多人主动进入无尽自证，阶段交接具有镜像效果。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "自证投稿、定位与生活记录均由本书未来犯罪名单逻辑自然推演，不依赖外部作品设定。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "制度改进被限定为追踪而非万能补偿，同时新问题来自个人主动适应而非又一个幕后阴谋。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "复盘先讲发生了什么再讲为什么，五栏表格概念直白，读者能清楚理解阶段结论。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器实测2476个正文非空白字符，位于2400至2800合同范围内，章节长度门禁通过。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "许川第一案复盘正式确认其没有实施公开梦境中的药店抢劫，同时保留没有干预时原预测是否会发生这一反事实未知",
+            "复盘确认名单公开后依次触发平台、站点、住房、家庭、借款、主动绕路、提前报警与围观等现实变化，许川没有回到名单出现前的生活路径",
+            "韩峥在复盘中提交早期评估材料，公开承认自己签过受控使用和现实证据复核意见，但没有把后续扩围责任据为已知结论",
+            "市里同意试行名单现实处置追踪表，记录风险状态、处置主体、现实依据、持续时间以及复核或撤销条件",
+            "第一案结束后，大量标记者开始主动上传定位、消费、聊天甚至私人摄像头等生活记录，希望持续证明自己不会犯罪"
+          ],
+          "debts_opened": [
+            "标记者主动全天自证是否会造成隐私暴露、生活变形和新的风险反馈，成为下一阶段核心问题",
+            "现有名单命中率如何区分预测前风险、现实干预与干预后结果仍待拆分"
+          ],
+          "debts_resolved": [
+            "许川第一案是否实施梦中抢劫、平台接单能否恢复以及现实后果是否会随风险更新自动回滚三项阶段问题已完成复盘"
+          ],
+          "character_state_changes": [
+            "程闻秋把个人案件方法提升为可复制的名单现实处置追踪，并立即识别主动自证可能成为新的生活控制形式"
+          ],
+          "relationship_state_changes": [
+            "韩峥开始公开面对自己参与早期规则的历史责任；许川则从持续自证中退出，重新选择不为未来安排每一步"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH050_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH050_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "89e4ff121786e2915f0b242b801b358c23844edafb18cf077553620b8ca02193",
+        "draft_sha256": "d538a3f25e18294d807a032fa9337935a4dd4e37a1925521ab575a3c9573fc56",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH050_他们开始证明自己没犯罪.md",
         "status": "BOUND",
@@ -286,11 +640,11 @@
       }
     }
   ],
-  "checked_at": "2026-08-11T06:35:07.635561+00:00",
+  "checked_at": "2026-08-11T06:45:42.585924+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": true,
+    "repair_required": false,
     "chapter_bindings": {
       "CH046": {
         "draft_ref": "草稿/CH046_差一点，也算命中吗.md",
