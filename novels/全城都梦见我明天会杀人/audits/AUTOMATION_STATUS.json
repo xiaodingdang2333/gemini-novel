@@ -3,8 +3,8 @@
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "project_path": "novels/全城都梦见我明天会杀人",
   "branch": "novel/全城都梦见我明天会杀人",
-  "input_commit": "b89a0564908a8651fd635bd480c28de4fbfffb2f",
-  "source_commit": "b89a0564908a8651fd635bd480c28de4fbfffb2f",
+  "input_commit": "10d152809e92165514bae5d1dd905087a3f67ea2",
+  "source_commit": "10d152809e92165514bae5d1dd905087a3f67ea2",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -16,13 +16,13 @@
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH046",
+  "first_blocked_chapter": "CH048",
   "blocking_reasons": [
-    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
   ],
-  "batch_first_blocked_chapter": "CH046",
+  "batch_first_blocked_chapter": "CH048",
   "batch_blocking_reasons": [
-    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -272,113 +272,96 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2453,
+        "measured": 2358,
         "minimum": 2200,
         "maximum": 2600,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "fca58277a32686c788ee10a538c41e214108e5ed1f6fc9ecd5a83d1d50a13258"
+        "body_sha256": "d5199fdcd3bb2fefd827f4c3fe420ae20e9e8670c10f2ee131e2fada3865ec85"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2453,
+        "measured": 2358,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "站点排班、房东电话、借款页面和客服回访把抽象的‘不回滚’写成普通人的具体麻烦。"
+              "修订后让骑手群、房东电话、借款页面和站长消息直接承担现实摩擦，删去多处同义主题总结。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "紧接CH047章末风险降为低后的三项未恢复事项，并逐项核对状态和责任主体。"
+              "承接CH047风险降为低后的未恢复事项，按站点、住房、借款与工作组回复继续核对。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋不断删去超出证据的因果措辞，也不替许川决定借款或搬家，符合既有调查方式。"
+              "程闻秋只记录决定人、现实依据和结束条件，对借款因果主动删改越界措辞，也不替许川决定搬家。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "从站点到住房再到借款逐层加重，最终给出半天复工和仍然搬家的反差，完成制度断裂。"
+              "站点群聊把抽象顾虑变成具体阻力，工作组书面回复成为新增证据，章末以恢复半天班与新房订金并置收束。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "用‘系统能改自己的字，昨天做过的决定不会一起消失’把数据更新与社会记忆分开。"
+              "不再反复口头解释‘不回滚’，而用一个决定开始松动、另一个选择已经向前的并置产生余味。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "工作、租房、借款和客服场景属于本书社会风险标签自然后果，没有外部作品高识别度元素。"
+              "骑手群、续租、借款与复核均从本书许川案自然延伸，没有外部作品专有元素。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "没有把制度写成纯恶意，也保留平台限制确实撤销和站点后来恢复的正向变化。"
+              "站长并非纯恶意，而要承担其他骑手可能缺勤的现实成本；制度冲突保留多方合理顾虑。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "每个处置都明确谁决定、依据什么、有没有结束条件，复杂因果仍能顺着时间读懂。"
+              "信息通过短场景和原始消息推进，读者无需先接受抽象结论即可理解后果为何不同步。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器实测2453个正文非空白字符，位于2200至2600合同范围内，章节长度门禁通过。"
+              "修订稿正文非空白字符2358，位于2200至2600合同范围内。"
             ]
           }
         },
-        "fact_delta": {
-          "facts_added": [
-            "许川风险降为低以后，平台自身限制已经解除，但站点仍以骑手群不安为由暂不恢复完整排班",
-            "房东知道许川风险已降低后仍未立即确定续租，依据转为此前已经传播的社会印象而非当前风险等级",
-            "停单造成的现金缺口促使许川本人申请三千元借款，到账2876元；这一选择由本人作出，但发生在收入中断之后",
-            "市里书面确认现有申诉主要纠正或更新本人当前风险状态，不当然导致既往第三方处置自动撤销",
-            "风险降为低后二十六小时，站点首次安排许川恢复半天班；房东随后允许续租，但许川仍决定搬到更远且每月贵两百元的住处"
-          ],
-          "debts_opened": [
-            "第三方处置在风险下降后何时、依据什么重新复核或撤销，目前仍没有统一衔接规则",
-            "名单后的借款、搬家等本人选择应如何与既有生活压力和前序处置区分因果仍需连续记录"
-          ],
-          "debts_resolved": [
-            "风险状态下降是否会自动撤销平台、站点和住房等现实后果的问题已经得到否定答案"
-          ],
-          "character_state_changes": [
-            "程闻秋形成‘状态更新与现实回滚不是同一件事’的制度断裂记录框架，同时继续避免把所有后果简单归因给名单"
-          ],
-          "relationship_state_changes": [
-            "许川开始主动要求记录中保留自己作出借款、搬家等选择的主体性，而不是被写成纯粹被动受害者"
-          ]
-        },
-        "required_revisions": [],
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH048_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "d63c632ba74174e0fa06e1914f05005d87c8b978c0c20165f625cc5d51b933b0",
-        "draft_sha256": "a1edf4516cd5e1ac62d1ac9462993ab97f86e9e7cc806e8e484d1b0aafc4fd87",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH048_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "a10598eca73ba5f75829589f6182419d5e4dc4b9e04aeced677acd63a20ddca9",
+        "draft_sha256": "2ef6d4e6c61eb5216842863605b9f68a8f9d01c80a85dcbfc9c8247c73edaef5",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
+      ]
     },
     {
       "chapter": "CH049",
@@ -390,113 +373,96 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2347,
+        "measured": 2415,
         "minimum": 2300,
         "maximum": 2700,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "01beaa61246c54f4f4d5d25543385ff3fec1f2bd6a1397637764baf200db6937"
+        "body_sha256": "cd095904df79dd88ac203c02ad581e0827861ec92bfbd6b8d2d6e8d7271db7e9"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2347,
+        "measured": 2415,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "接豆浆订单、收入数字、借款提醒和搬家纸箱让‘恢复’有可感生活尺度。"
+              "豆浆首单、骑手群、借款提醒、账号纠正与城南新单把恢复过程写成动作，减少了口号式总结。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "承接CH048站点半天排班，进一步完成平台人工复核并兑现借款、搬家和路线回避。"
+              "承接CH048半天班安排，完成平台人工复核、收入核对、借款还款与本人搬家选择，并推动处置追踪样本。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋没有访问骑手后台，而是靠许川本人导出记录；对搬家原因也只写可验证事实。"
+              "程闻秋仍不能访问骑手后台，只接受许川本人导出；她不替他把主动拒单、搬家或接城南单解释成单一因果。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "账户恢复带来短暂松动，借款和搬家随即证明代价仍在，最后自然引到市里首例处置追踪。"
+              "恢复接单后先有自我回避与同伴摩擦，再由借款提醒打断短暂轻松，结尾用许川主动接城南方向订单形成行为推进。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "‘能恢复的只是自己按掉的按钮’把多主体责任边界压缩成易懂且不失准确的生活表达。"
+              "删去‘A是真的B也是真的’式重复闭环，改用三次拒单与一次主动接单的相邻记录表现变化。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "骑手接单与人工复核均服务于前文平台风控线，没有引入外部故事特有机构或桥段。"
+              "骑手收入、站点排班和人工复核属于本书既有职业线，没有引入外部作品特有桥段。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "恢复工作不是爽点式一键清零，而与自我回避、债务和住房选择并存，保持主题复杂度。"
+              "恢复权限没有变成一键翻案，现实成本和许川本人的犹豫、选择同时存在。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "收入前后对比、明确的客服能力边界与本人选择使读者容易区分权限恢复和生活恢复。"
+              "数字、订单与简短对话形成清楚时间线，各方责任边界容易跟随。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器实测2347个正文非空白字符，位于2300至2700合同范围内，章节长度门禁通过。"
+              "修订稿正文非空白字符2415，位于2300至2700合同范围内。"
             ]
           }
         },
-        "fact_delta": {
-          "facts_added": [
-            "许川恢复骑手接单并在当日正常完成多笔订单，平台最终人工复核确认当前账户限制全部解除且站点收到同步通知",
-            "平台只能撤销自己的风控限制，无法补偿个人借款、决定住房或要求第三方撤销既往自主处置",
-            "许川恢复权限后仍主动拒绝靠近梦中药店和此前围拍街区的订单，证明权限恢复并不等于行为路径立即恢复",
-            "停单期间产生的三千元借款进入还款期，许川决定先还一千；房东后来同意续租，但许川仍因居住信任下降决定搬家",
-            "市里工作组在许川本人授权后决定把他作为第一例名单现实处置追踪样本，按来源和撤销条件拆分平台、站点、房东及本人行为"
-          ],
-          "debts_opened": [
-            "现实处置追踪能否促使高影响措施在风险变化后得到实际复核，仍需要后续案例验证",
-            "已经产生的收入损失、借款成本、搬家成本和主动回避如何长期影响许川仍不能由权限恢复自动消除"
-          ],
-          "debts_resolved": [
-            "许川能否在人工复核后恢复平台接单及站点正常排班的问题已得到肯定结果"
-          ],
-          "character_state_changes": [
-            "程闻秋把调查方法从单案时间线进一步升级为按处置主体、依据和撤销条件拆分的现实追踪框架"
-          ],
-          "relationship_state_changes": [
-            "许川从要求程闻秋替自己下结论，转为主动提供真实收入、借款和搬家选择并校正记录措辞"
-          ]
-        },
-        "required_revisions": [],
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH049_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "1784936ea43e3b041f35b6ca379e59fb252407d902678b5dfd8a5a470aa40992",
-        "draft_sha256": "ef9b5d49514a14803191a9b5f1b2b51ea5922b05f06137c1fdaca16a41486452",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH049_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "e82c92952eecb1775e3131fe5443ce14491fc11046b4c549f59d7dce2f556666",
+        "draft_sha256": "c64f1e60701368109cc8a4844cc0713c07d026206c32169a1a5ca0bf2566c721",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
+      ]
     },
     {
       "chapter": "CH050",
@@ -508,127 +474,110 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2476,
+        "measured": 2598,
         "minimum": 2400,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "ac76c13ebe92b59254b2e0b293b98f8d5309723a4ff1634cd95a72c52b36f951"
+        "body_sha256": "97b0d6de36a0a065629d766a549929aa078f9692438b309a72cad86b63ff6b97"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2476,
+        "measured": 2598,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "七份材料、五栏追踪表和不断增长的投稿邮件把阶段复盘与新问题都写成具体动作。"
+              "复盘不再逐项重念前四章，而围绕追踪表是否能落地展开具体争执，后半用两类自证邮件直接制造新压力。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "完整收束CH041以来许川的停单、申诉、药店、复工链条，并精准接到CH051自证互助阶段。"
+              "阶段结论仍确认许川未抢劫且反事实未知，同时自然承接CH051自证互助群和生活记录问题。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "程闻秋拒绝选择‘系统对/错’二元结论；韩峥只陈述自己能由旧文件证明的责任范围。"
+              "程闻秋坚持各主体只对自己的决定负责、不替追踪表裁判理由；韩峥只陈述原始文件能证明的早期责任。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "前半完成第一案阶段性兑现，后半用47封到71封自证投稿迅速建立下一阶段的新压力。"
+              "会议中加入平台、站点对持续义务、私人材料和责任边界的阻力，有限试行因此被‘逼’出来；结尾摄像头链接外泄和四十分钟定位缺口强化下一案抓力。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "让一个刚学会停止自证的人离场，同时让更多人主动进入无尽自证，阶段交接具有镜像效果。"
+              "把制度改进写成有成本、有边界的一个月试行，同时以‘不用补’对冲越来越强的自我监管冲动。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "自证投稿、定位与生活记录均由本书未来犯罪名单逻辑自然推演，不依赖外部作品设定。"
+              "处置追踪与自证邮件均由本书名单制度自然演化，无外部作品专名或高识别桥段。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "制度改进被限定为追踪而非万能补偿，同时新问题来自个人主动适应而非又一个幕后阴谋。"
+              "没有让会议所有人顺畅接受主角结论，也没有用新制度万能解决旧损失。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "复盘先讲发生了什么再讲为什么，五栏表格概念直白，读者能清楚理解阶段结论。"
+              "平台代表、站点联络人、许川与负责人立场区分明确，制度争议通过具体问题而非抽象术语表达。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "服务器实测2476个正文非空白字符，位于2400至2800合同范围内，章节长度门禁通过。"
+              "修订稿正文非空白字符2598，位于2400至2800合同范围内。"
             ]
           }
         },
-        "fact_delta": {
-          "facts_added": [
-            "许川第一案复盘正式确认其没有实施公开梦境中的药店抢劫，同时保留没有干预时原预测是否会发生这一反事实未知",
-            "复盘确认名单公开后依次触发平台、站点、住房、家庭、借款、主动绕路、提前报警与围观等现实变化，许川没有回到名单出现前的生活路径",
-            "韩峥在复盘中提交早期评估材料，公开承认自己签过受控使用和现实证据复核意见，但没有把后续扩围责任据为已知结论",
-            "市里同意试行名单现实处置追踪表，记录风险状态、处置主体、现实依据、持续时间以及复核或撤销条件",
-            "第一案结束后，大量标记者开始主动上传定位、消费、聊天甚至私人摄像头等生活记录，希望持续证明自己不会犯罪"
-          ],
-          "debts_opened": [
-            "标记者主动全天自证是否会造成隐私暴露、生活变形和新的风险反馈，成为下一阶段核心问题",
-            "现有名单命中率如何区分预测前风险、现实干预与干预后结果仍待拆分"
-          ],
-          "debts_resolved": [
-            "许川第一案是否实施梦中抢劫、平台接单能否恢复以及现实后果是否会随风险更新自动回滚三项阶段问题已完成复盘"
-          ],
-          "character_state_changes": [
-            "程闻秋把个人案件方法提升为可复制的名单现实处置追踪，并立即识别主动自证可能成为新的生活控制形式"
-          ],
-          "relationship_state_changes": [
-            "韩峥开始公开面对自己参与早期规则的历史责任；许川则从持续自证中退出，重新选择不为未来安排每一步"
-          ]
-        },
-        "required_revisions": [],
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH050_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "89e4ff121786e2915f0b242b801b358c23844edafb18cf077553620b8ca02193",
-        "draft_sha256": "d538a3f25e18294d807a032fa9337935a4dd4e37a1925521ab575a3c9573fc56",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH050_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "cacab8239b24f7212e84b408f8410f248e20b69119bb6248ae65ff9e5bd42ba1",
+        "draft_sha256": "521e44861fdbd1dc2c67325488ef09b84ba80307cd8e58ad7ca821dc11051e1f",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
+      ]
     }
   ],
-  "fingerprint": "31d08b57862705c253b6abdae091cefdf7d777fce9b0661276d7801066fdecb9",
+  "fingerprint": "b4bc15bd0ab3bc3a4afd27377272666b7692ff6b411ee42ddfbbdba94780ee2f",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-11T06:46:21.835812+00:00",
+  "checked_at": "2026-08-11T08:27:22.781557+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": null,
+  "project_state_sha256": "5db6dd02f5262c1455d27be8ee24a0f1a1b57ae358c6a80413680e0d9db46133",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
-    "status": "BLOCKED",
+    "status": "PASS",
     "range": "CH046_CH050",
     "legacy_default": false,
     "config": {
@@ -671,46 +620,40 @@
     "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
     "project_requirements_compliance": {
       "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH046_CH050.json",
-      "sha256": "e1ea4066a00225f01b4d56a490c3f78b09f62af6b01012b1eff7ecb8bd6d445a",
+      "sha256": "102831793d63b2a7ef2b835c16941b1ce72a6eae898f1b30956bc80664030be3",
       "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
       "chapter_sha256": {
         "CH046": "440abfd7a90281a27bbb89cefb7b721cec2b49af733ccba94f63d7ba11f009b2",
         "CH047": "99fc3616dda277d1f6ff74167c03fe78d548072f68b404316c69776b9a05a5b1",
-        "CH048": "a1edf4516cd5e1ac62d1ac9462993ab97f86e9e7cc806e8e484d1b0aafc4fd87",
-        "CH049": "ef9b5d49514a14803191a9b5f1b2b51ea5922b05f06137c1fdaca16a41486452",
-        "CH050": "d538a3f25e18294d807a032fa9337935a4dd4e37a1925521ab575a3c9573fc56"
+        "CH048": "2ef6d4e6c61eb5216842863605b9f68a8f9d01c80a85dcbfc9c8247c73edaef5",
+        "CH049": "c64f1e60701368109cc8a4844cc0713c07d026206c32169a1a5ca0bf2566c721",
+        "CH050": "521e44861fdbd1dc2c67325488ef09b84ba80307cd8e58ad7ca821dc11051e1f"
       }
     },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH046_CH050.json",
-      "sha256": "1f290a1aa35d8cd3ffc7d05294a454c512b3b5a864808691da7f044b168497fa",
+      "sha256": "48118d93ccfe6e7a2a067fc63f865276d59b77f567bed60c7ad064ce0369d9e9",
       "result": "PASS",
       "warning_count": 0
     },
     "isolated_review": {
       "required": true,
       "reason": "STABLE_BOUNDARY_CH050",
-      "deferred": false,
-      "evidence": {
-        "ref": "audits/ISOLATED_CODEX_REVIEW_CH046_CH050.json",
-        "sha256": "89ba0940cb3988046e1cdd0e8031d309557f24e5d8f650cf864b7dcf1ba4fe5e",
-        "result": "TARGETED_REVISION_REQUIRED",
-        "review_reason": "STABLE_BOUNDARY_CH050",
-        "executor": "codex-cli-0.146.0:configured-default-model"
-      }
+      "deferred": true,
+      "evidence": null
     },
-    "blocking_reasons": [
-      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "blocking_reasons": [],
+    "warnings": [
+      "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
     ],
-    "warnings": [],
     "chapter_sha256": {
       "CH046": "440abfd7a90281a27bbb89cefb7b721cec2b49af733ccba94f63d7ba11f009b2",
       "CH047": "99fc3616dda277d1f6ff74167c03fe78d548072f68b404316c69776b9a05a5b1",
-      "CH048": "a1edf4516cd5e1ac62d1ac9462993ab97f86e9e7cc806e8e484d1b0aafc4fd87",
-      "CH049": "ef9b5d49514a14803191a9b5f1b2b51ea5922b05f06137c1fdaca16a41486452",
-      "CH050": "d538a3f25e18294d807a032fa9337935a4dd4e37a1925521ab575a3c9573fc56"
+      "CH048": "2ef6d4e6c61eb5216842863605b9f68a8f9d01c80a85dcbfc9c8247c73edaef5",
+      "CH049": "c64f1e60701368109cc8a4844cc0713c07d026206c32169a1a5ca0bf2566c721",
+      "CH050": "521e44861fdbd1dc2c67325488ef09b84ba80307cd8e58ad7ca821dc11051e1f"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH046_CH050_5bb19d056f03e7e2.json",
-    "receipt_sha256": "9e2855c7c503a6295e94b69b23432aabcb1fcf71d27e2bdeaec9447b09b148b0"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH046_CH050_b88db8f26eec2777.json",
+    "receipt_sha256": "59f23c1e6c1cb595b843a8e067be5368fbd8796104d0e2679c4d4176f22ad2af"
   }
 }
