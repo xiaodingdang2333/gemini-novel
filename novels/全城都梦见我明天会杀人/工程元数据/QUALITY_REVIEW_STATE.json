@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "BLOCKED",
+  "status": "PASS",
   "range": "CH061_CH063",
   "legacy_default": false,
   "config": {
@@ -42,7 +42,16 @@
   },
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
   "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
-  "project_requirements_compliance": null,
+  "project_requirements_compliance": {
+    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH061_CH063.json",
+    "sha256": "358f5821046d44e8ba0739be21e764d6233d904f511c441d7548ef74fe6c8e95",
+    "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
+    "chapter_sha256": {
+      "CH061": "e1a57e0c4fd41d51f0f7cc338c9965691587894aba294510bfc6da2530bef7f2",
+      "CH062": "02440f538716bd6622dd051288b5e09021c8625a0531e389fbc6d12e6a77166c",
+      "CH063": "b48b939a122da7dae6648cb4a8e8f842afb648459b89bd484db1e577827f539e"
+    }
+  },
   "ai_texture_scan": {
     "ref": "audits/AI_TEXTURE_SCAN_CH061_CH063.json",
     "sha256": "85f31b93b0138115d038a6b0ec7f39f05db5e4c850f3635cfa25f2875b2cf89d",
@@ -55,16 +64,14 @@
     "deferred": false,
     "evidence": null
   },
-  "blocking_reasons": [
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
-  ],
+  "blocking_reasons": [],
   "warnings": [],
   "chapter_sha256": {
     "CH061": "e1a57e0c4fd41d51f0f7cc338c9965691587894aba294510bfc6da2530bef7f2",
     "CH062": "02440f538716bd6622dd051288b5e09021c8625a0531e389fbc6d12e6a77166c",
     "CH063": "b48b939a122da7dae6648cb4a8e8f842afb648459b89bd484db1e577827f539e"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH061_CH063_38dc8d91fd96932f.json",
-  "receipt_sha256": "f238bcec4771adf6495d50337f3072b38c2ec8750b35ff2480fdfacba72f73d6",
-  "generated_at": "2026-08-11T10:23:14.533564+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH061_CH063_6d870db2fdaf5e58.json",
+  "receipt_sha256": "51e6396436d351637dc74d14657531d81d76c9f1173d97714cdbfe608ebb0d9a",
+  "generated_at": "2026-08-11T13:13:12.219182+00:00"
 }
