@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
+  "workflow_version": "3.1.0",
+  "review_type": "P8_ROLLING_DETAIL",
+  "source_commit": "0058149ec35d7caad13bcaff282dd435769dfbfa",
+  "trigger": {
+    "chapter": "CH040",
+    "from_volume_id": "VOL01",
+    "to_volume_id": "VOL02",
+    "deep_review_ref": "audits/VOL01_CH001_CH040_DEEP_REVIEW.json",
+    "deep_review_sha256": "35ed6930cce2f0aa2a708a5d7fda1294027c734460f33007fca5159e9dd6a80b"
+  },
+  "major_change_triggered": false,
+  "major_change_checks": {
+    "ending_change": false,
+    "core_character_route_change": false,
+    "main_route_change": false,
+    "current_volume_result_change": false,
+    "major_volume_count_change": false,
+    "important_character_entry_order_change": false
+  },
+  "inherited_constraints": [
+    "VOL02开头迅速落到一个普通人的具体第一案，不连续数章空谈制度",
+    "不重复证明十一秒机制或韩峥生还，这些作为第一卷已闭环前提",
+    "程闻秋仍无原工作权限，主动调查不能依赖静默恢复官方数据库权限",
+    "韩峥的名单早期规则经历只提供历史材料与责任视角，不能替女主直接解谜",
+    "装置来源、无梦者原因等长线谜题分散推进，不在名单开篇集中解释"
+  ],
+  "input_locks": {
+    "vol02_group_plan_ref": "L1_卷层/VOL02_未来罪犯.md",
+    "vol02_group_plan_sha256": "135bd2b08bc0ee4120bb395f865c4e4fd8eabc61ca0b8f2cf8ef236ad842c081",
+    "vol03_direction_plan_ref": "L1_卷层/VOL03_被安排的人生.md",
+    "vol03_direction_plan_sha256": "1db9e343f1e35bf870afd59b7f3af1b10d728c6bf4e5749577c866b085908c46"
+  },
+  "output_locks": {
+    "current_volume_plan_ref": "L1_卷层/VOL02_未来罪犯.md",
+    "current_volume_plan_sha256": "654f143c1f904b39e063b3e13bc9ef76f35757ae79e16deb2543b1af6af19502",
+    "next_volume_plan_ref": "L1_卷层/VOL03_被安排的人生.md",
+    "next_volume_plan_sha256": "3392207ee5efc196ba28a89c81093f101faa0cad5db27d326e5294ab96c77bca",
+    "story_stage_refs": [
+      "L2_故事阶段/VOL02_STAGE01.json",
+      "L2_故事阶段/VOL02_STAGE02.json",
+      "L2_故事阶段/VOL02_STAGE03.json"
+    ],
+    "chapter_range": "CH041-CH075"
+  },
+  "result": "PASS",
+  "human_action_required": false,
+  "created_at": "2026-08-11"
+}
