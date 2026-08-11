@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "PASS",
-  "range": "CH036_CH040",
+  "status": "BLOCKED",
+  "range": "CH041_CH045",
   "legacy_default": false,
   "config": {
     "opening_review_required": true,
@@ -42,21 +42,10 @@
   },
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
   "project_requirements_effective_sha256": "3264775bafc69489e4adff1bc3b49f012371434bd4bc6495e3a16f8341bfc80e",
-  "project_requirements_compliance": {
-    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH036_CH040.json",
-    "sha256": "807b1b6fa016db370e38836228c430c9f2b595aa7ff7b7fbe497443c23b7deb5",
-    "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
-    "chapter_sha256": {
-      "CH036": "5fde3e6e451a3cc082affe46e20e56380a8b03cb7d0874b7db81af9c5814f4cd",
-      "CH037": "219b4bb2cc7d4bf18a84a6e4a80e5b603b890a4f8a54ae271d294e25b075ea01",
-      "CH038": "083b22d1516a4ea93e3c91ff8fd1b35f443355728db6be2828593b3d57abace5",
-      "CH039": "1e4b30292aae4b7686d8d3bbdb86cabddcdd55ea13a1fbf11943704e6a5750ae",
-      "CH040": "cfc1a3d9886b095fb8b09efbb2cf191e8ce5f04e5ff1d318005467a731c115b4"
-    }
-  },
+  "project_requirements_compliance": null,
   "ai_texture_scan": {
-    "ref": "audits/AI_TEXTURE_SCAN_CH036_CH040.json",
-    "sha256": "4a6746ab7ad58fa8ae24cf9ecdf59cbe8e6233a33c3ea4952c5b2bb4a11f7808",
+    "ref": "audits/AI_TEXTURE_SCAN_CH041_CH045.json",
+    "sha256": "baf947bb39b2a6245a615cdf856edd893d0a3f1e22413513566df5d7c386dfdb",
     "result": "PASS",
     "warning_count": 0
   },
@@ -66,16 +55,18 @@
     "deferred": false,
     "evidence": null
   },
-  "blocking_reasons": [],
+  "blocking_reasons": [
+    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+  ],
   "warnings": [],
   "chapter_sha256": {
-    "CH036": "5fde3e6e451a3cc082affe46e20e56380a8b03cb7d0874b7db81af9c5814f4cd",
-    "CH037": "219b4bb2cc7d4bf18a84a6e4a80e5b603b890a4f8a54ae271d294e25b075ea01",
-    "CH038": "083b22d1516a4ea93e3c91ff8fd1b35f443355728db6be2828593b3d57abace5",
-    "CH039": "1e4b30292aae4b7686d8d3bbdb86cabddcdd55ea13a1fbf11943704e6a5750ae",
-    "CH040": "cfc1a3d9886b095fb8b09efbb2cf191e8ce5f04e5ff1d318005467a731c115b4"
+    "CH041": "12f609801cb39313fe876abe09adfd60d48441d19957d3d01de0794ed382e501",
+    "CH042": "0dc3bfb44ecb42cd943cb27ab57cdec89a69f9971942aa1659e69c3c10444a37",
+    "CH043": "f10417450aa09cc7ba35a3bf86695d6bb07c3d6d04d122fdb5d1d53de41cedb6",
+    "CH044": "c1e5f64e8274fa30ae4d58988c08169c7e98bfd3308d0e2cc1a2ef5a0c214a3b",
+    "CH045": "8b7c197c123ecd762af0d9aa7c4df7dd181443f11268d38a52065c5c6fc71c61"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH036_CH040_6ffe46a343424741.json",
-  "receipt_sha256": "c33b3492c40abdd13bae4cd24b27586bce2fc7482bbe7d0ff7d2567d0038c6e5",
-  "generated_at": "2026-08-11T02:42:20.620841+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH041_CH045_51af1a9cde56c95e.json",
+  "receipt_sha256": "67f640125520ad5c6ec3076a4a00a999059c8b13ddca7cb7e99d242baaff5c6a",
+  "generated_at": "2026-08-11T04:04:19.515073+00:00"
 }
