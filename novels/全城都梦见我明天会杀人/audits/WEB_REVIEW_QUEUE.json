@@ -2,91 +2,67 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH061-CH070",
   "context_range": "CH060-CH071",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "d7ac58605f3695b483aa81f9b0ba0a5bea4b0a7b",
-    "fingerprint": "cd8785b75596f424fefdb196d549e58279caeb7a300342983ce57e8cff32c848",
-    "requested_range": "CH056-CH060",
-    "promoted_range": "CH056-CH060",
+    "source_commit": "d343d95606fe6266770dc3a7eeb68ef8fc0ce826",
+    "fingerprint": "82b3c2baa83e5696242887d50d046b378562208222e28487885a8f6e51c2df9a",
+    "requested_range": "CH061-CH063",
+    "promoted_range": null,
     "formal_until": 60,
-    "first_blocked_chapter": null,
-    "blocking_reasons": []
+    "first_blocked_chapter": "CH061",
+    "blocking_reasons": [
+      "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+    ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
-      "CH056": {
-        "draft_ref": "草稿/CH056_名单之后，他第一次动手.md",
+      "CH061": {
+        "draft_ref": "草稿/CH061_同样的风险，不同的后来.md",
         "status": "BOUND",
-        "raw_sha256": "1de5021bb7ff93aad4a124612c3d97013c98ba5b558743255896e4c7790d4cd5",
-        "byte_count": 7244,
-        "line_count": 445
+        "raw_sha256": "e1a57e0c4fd41d51f0f7cc338c9965691587894aba294510bfc6da2530bef7f2",
+        "byte_count": 7925,
+        "line_count": 391
       },
-      "CH057": {
-        "draft_ref": "草稿/CH057_先发生什么，后发生什么.md",
+      "CH062": {
+        "draft_ref": "草稿/CH062_你到底依据了什么.md",
         "status": "BOUND",
-        "raw_sha256": "b6c3e3e28f1413fe102e5790a5d95ad3f2d0217af2eabcf1695b31d88809e11c",
-        "byte_count": 7712,
-        "line_count": 441
+        "raw_sha256": "02440f538716bd6622dd051288b5e09021c8625a0531e389fbc6d12e6a77166c",
+        "byte_count": 8085,
+        "line_count": 411
       },
-      "CH058": {
-        "draft_ref": "草稿/CH058_不把名字挂在门口.md",
+      "CH063": {
+        "draft_ref": "草稿/CH063_单一命中率裂开以后.md",
         "status": "BOUND",
-        "raw_sha256": "97cc6bad42d37c788813aa1d521e0baf387e4f2f089f2ab8fdb332e4764e6870",
-        "byte_count": 6999,
-        "line_count": 347
-      },
-      "CH059": {
-        "draft_ref": "草稿/CH059_不是所有提前准备都错.md",
-        "status": "BOUND",
-        "raw_sha256": "3670a1d6687e0e20d5072e5726a8e1793713f62d8572c7d594e331ed6cd3b577",
-        "byte_count": 7305,
-        "line_count": 393
-      },
-      "CH060": {
-        "draft_ref": "草稿/CH060_把九十三点四拆开以后.md",
-        "status": "BOUND",
-        "raw_sha256": "00fb0180d9ec1f871e2dcf0facb193716e8bb4af82a096087e7331678addf35e",
-        "byte_count": 7364,
-        "line_count": 409
+        "raw_sha256": "b48b939a122da7dae6648cb4a8e8f842afb648459b89bd484db1e577827f539e",
+        "byte_count": 8219,
+        "line_count": 485
       }
     },
     "chapter_sha256": {
-      "CH056": "1de5021bb7ff93aad4a124612c3d97013c98ba5b558743255896e4c7790d4cd5",
-      "CH057": "b6c3e3e28f1413fe102e5790a5d95ad3f2d0217af2eabcf1695b31d88809e11c",
-      "CH058": "97cc6bad42d37c788813aa1d521e0baf387e4f2f089f2ab8fdb332e4764e6870",
-      "CH059": "3670a1d6687e0e20d5072e5726a8e1793713f62d8572c7d594e331ed6cd3b577",
-      "CH060": "00fb0180d9ec1f871e2dcf0facb193716e8bb4af82a096087e7331678addf35e"
+      "CH061": "e1a57e0c4fd41d51f0f7cc338c9965691587894aba294510bfc6da2530bef7f2",
+      "CH062": "02440f538716bd6622dd051288b5e09021c8625a0531e389fbc6d12e6a77166c",
+      "CH063": "b48b939a122da7dae6648cb4a8e8f842afb648459b89bd484db1e577827f539e"
     },
-    "candidate_batch_sha256": "e96c38c2f33864204a83173d87599f472209e30d9690ec56540d85d2a114558f",
+    "candidate_batch_sha256": "42497473328c6d5963f7e52931e9e761313aa13da91f3290cdd22365648ecbd3",
     "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
     "expected_project_requirements_compliance": {
-      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH056_CH060.json",
-      "range": "CH056_CH060",
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH061_CH063.json",
+      "range": "CH061_CH063",
       "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
       "chapter_sha256": {
-        "CH056": "1de5021bb7ff93aad4a124612c3d97013c98ba5b558743255896e4c7790d4cd5",
-        "CH057": "b6c3e3e28f1413fe102e5790a5d95ad3f2d0217af2eabcf1695b31d88809e11c",
-        "CH058": "97cc6bad42d37c788813aa1d521e0baf387e4f2f089f2ab8fdb332e4764e6870",
-        "CH059": "3670a1d6687e0e20d5072e5726a8e1793713f62d8572c7d594e331ed6cd3b577",
-        "CH060": "00fb0180d9ec1f871e2dcf0facb193716e8bb4af82a096087e7331678addf35e"
+        "CH061": "e1a57e0c4fd41d51f0f7cc338c9965691587894aba294510bfc6da2530bef7f2",
+        "CH062": "02440f538716bd6622dd051288b5e09021c8625a0531e389fbc6d12e6a77166c",
+        "CH063": "b48b939a122da7dae6648cb4a8e8f842afb648459b89bd484db1e577827f539e"
       },
       "required_result": "PASS"
     },
-    "expected_web_session_handoffs": [
-      {
-        "path": "检查点/WEB_SESSION_HANDOFF_CH060.json",
-        "through_chapter": "CH060",
-        "candidate_batch_sha256": "e96c38c2f33864204a83173d87599f472209e30d9690ec56540d85d2a114558f",
-        "requirements_sha256": "2452e5893587c4c2ebcce64b166f0fdcfee18294f88655dbccc993e7cea58fce",
-        "required_status": "READY_FOR_NEW_WEB_SESSION"
-      }
-    ],
+    "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",
       "project_requirements_compliance",
