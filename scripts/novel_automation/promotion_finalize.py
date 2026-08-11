@@ -69,6 +69,52 @@ def _runtime_authority(repo_root: Path) -> tuple[str, str]:
     return str(version["canonical_workflow_version"]), str(ruleset["ruleset_id"])
 
 
+def _volume_rollover_transition(
+    project_root: Path,
+    state: dict[str, Any],
+    number: int,
+) -> dict[str, str] | None:
+    current_ref = str(state.get("current_volume_ref") or "")
+    if not current_ref:
+        raise PromotionFinalizeError("PROMOTION_CURRENT_VOLUME_REF_MISSING")
+    pointer_path = project_root / current_ref
+    if not pointer_path.is_file():
+        raise PromotionFinalizeError(f"PROMOTION_CURRENT_VOLUME_POINTER_MISSING:{current_ref}")
+    pointer = _read_json(pointer_path)
+    current_volume = pointer.get("current_volume") or {}
+    if current_volume.get("volume_id") != state.get("current_volume_id"):
+        raise PromotionFinalizeError("PROMOTION_CURRENT_VOLUME_ID_MISMATCH")
+    try:
+        volume_to = int(current_volume.get("chapter_to", 0) or 0)
+    except (TypeError, ValueError):
+        volume_to = 0
+    if not volume_to or number != volume_to:
+        return None
+
+    next_volume = pointer.get("next_volume")
+    if not isinstance(next_volume, dict):
+        raise PromotionFinalizeError(f"PROMOTION_NEXT_VOLUME_POINTER_MISSING:CH{number + 1:03d}")
+    next_volume_id = str(next_volume.get("volume_id") or "")
+    next_plan_ref = str(next_volume.get("plan_ref") or "")
+    try:
+        next_volume_from = int(next_volume.get("chapter_from", 0) or 0)
+    except (TypeError, ValueError):
+        next_volume_from = 0
+    if not next_volume_id or not next_plan_ref or next_volume_from != number + 1:
+        raise PromotionFinalizeError(
+            f"PROMOTION_NEXT_VOLUME_POINTER_INVALID:CH{number + 1:03d}:{next_volume_id}:{next_volume_from}"
+        )
+    if not (project_root / next_plan_ref).is_file():
+        raise PromotionFinalizeError(f"PROMOTION_NEXT_VOLUME_PLAN_MISSING:{next_plan_ref}")
+    return {
+        "from_volume_id": str(current_volume.get("volume_id") or ""),
+        "to_volume_id": next_volume_id,
+        "next_volume_plan_ref": next_plan_ref,
+        "trigger_chapter": f"CH{number:03d}",
+        "next_chapter": f"CH{number + 1:03d}",
+    }
+
+
 def _story_stage_for_next(project_root: Path, state: dict[str, Any], next_number: int) -> tuple[str, str]:
     current_ref = str(state.get("current_volume_ref") or "")
     if not current_ref:
@@ -117,10 +163,18 @@ def _state_after_chapter(project_root: Path, base: dict[str, Any], number: int) 
     state["last_fully_closed_chapter"] = f"CH{number:03d}"
     state["last_formal_chapter"] = f"CH{number:03d}"
     state["next_chapter"] = f"CH{number + 1:03d}"
-    stage_id, stage_ref = _story_stage_for_next(project_root, state, number + 1)
-    state["current_story_stage_id"] = stage_id
-    state["current_story_stage_ref"] = stage_ref
-    state["next_action"] = f"BUILD_CH{number + 1:03d}_TASK_FROM_CURRENT_STORY_STAGE"
+
+    rollover = _volume_rollover_transition(project_root, state, number)
+    if rollover is not None:
+        state["phase"] = "P8_ROLLING_DETAIL"
+        state["chapter_production_authorized"] = False
+        state["rolling_detail_transition"] = rollover
+        state["next_action"] = f"DETAIL_{rollover['to_volume_id']}_FOR_CH{number + 1:03d}"
+    else:
+        stage_id, stage_ref = _story_stage_for_next(project_root, state, number + 1)
+        state["current_story_stage_id"] = stage_id
+        state["current_story_stage_ref"] = stage_ref
+        state["next_action"] = f"BUILD_CH{number + 1:03d}_TASK_FROM_CURRENT_STORY_STAGE"
     state["updated_at"] = _now()
     return state
 
@@ -470,10 +524,16 @@ def _refresh_status_card(project_root: Path, state: dict[str, Any]) -> None:
     card["phase"] = state.get("phase")
     card["next_chapter"] = state.get("next_chapter")
     card["next_action"] = state.get("next_action")
-    card["plain_status"] = (
-        f"CH001-{state.get('last_formal_chapter')}已正式完成并通过当前证据链；"
-        f"下一章为{state.get('next_chapter')}，当前故事阶段为{state.get('current_story_stage_id')}。"
-    )
+    if state.get("phase") == "P8_ROLLING_DETAIL":
+        card["plain_status"] = (
+            f"CH001-{state.get('last_formal_chapter')}已正式完成并通过当前证据链；"
+            f"当前卷已闭合，下一章为{state.get('next_chapter')}，需先完成下一卷滚动细化。"
+        )
+    else:
+        card["plain_status"] = (
+            f"CH001-{state.get('last_formal_chapter')}已正式完成并通过当前证据链；"
+            f"下一章为{state.get('next_chapter')}，当前故事阶段为{state.get('current_story_stage_id')}。"
+        )
     card["updated_at"] = _now()
     _write_json(path, card)
 

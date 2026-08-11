@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,6 +12,11 @@ from scripts.novel_automation.promotion_finalize import (
     rollback_project_on_error,
 )
 
+RUNTIME = Path(__file__).resolve().parents[2] / "scripts" / "novel_quality_runtime"
+if str(RUNTIME) not in sys.path:
+    sys.path.insert(0, str(RUNTIME))
+from validate_project_state import _next_chapter_within_scope
+
 
 class PromotionFinalizeTests(unittest.TestCase):
     def _project(self, root: Path) -> Path:
@@ -18,17 +24,35 @@ class PromotionFinalizeTests(unittest.TestCase):
         (project / "L1_卷层").mkdir(parents=True)
         (project / "L2_故事阶段").mkdir(parents=True)
         (project / "L1_卷层/CURRENT_VOLUME.json").write_text(json.dumps({
-            "current_volume": {"volume_id": "VOL01", "chapter_from": 1, "chapter_to": 40},
+            "current_volume": {
+                "volume_id": "VOL01",
+                "plan_ref": "L1_卷层/VOL01.md",
+                "chapter_from": 1,
+                "chapter_to": 40,
+            },
+            "next_volume": {
+                "volume_id": "VOL02",
+                "plan_ref": "L1_卷层/VOL02.md",
+                "chapter_from": 41,
+                "chapter_to": 75,
+                "detail_level": "GROUP_LEVEL_LOCK",
+            },
             "current_story_stage_refs": [
                 "L2_故事阶段/VOL01_STAGE01.json",
                 "L2_故事阶段/VOL01_STAGE02.json",
+                "L2_故事阶段/VOL01_STAGE03.json",
             ],
         }), encoding="utf-8")
+        (project / "L1_卷层/VOL01.md").write_text("VOL01", encoding="utf-8")
+        (project / "L1_卷层/VOL02.md").write_text("VOL02 GROUP LOCK", encoding="utf-8")
         (project / "L2_故事阶段/VOL01_STAGE01.json").write_text(json.dumps({
             "stage_id": "VOL01_STAGE01", "volume_id": "VOL01", "chapter_range": {"from": 1, "to": 10}
         }), encoding="utf-8")
         (project / "L2_故事阶段/VOL01_STAGE02.json").write_text(json.dumps({
             "stage_id": "VOL01_STAGE02", "volume_id": "VOL01", "chapter_range": {"from": 11, "to": 25}
+        }), encoding="utf-8")
+        (project / "L2_故事阶段/VOL01_STAGE03.json").write_text(json.dumps({
+            "stage_id": "VOL01_STAGE03", "volume_id": "VOL01", "chapter_range": {"from": 30, "to": 40}
         }), encoding="utf-8")
         return project
 
@@ -36,8 +60,10 @@ class PromotionFinalizeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             project = self._project(Path(td))
             state = {
+                "phase": "P7_CHAPTER_PRODUCTION",
                 "formal_until": 10,
                 "draft_until": 3,
+                "chapter_production_authorized": True,
                 "current_volume_id": "VOL01",
                 "current_volume_ref": "L1_卷层/CURRENT_VOLUME.json",
                 "current_story_stage_id": "VOL01_STAGE01",
@@ -49,11 +75,14 @@ class PromotionFinalizeTests(unittest.TestCase):
             self.assertEqual(after["last_formal_chapter"], "CH010")
             self.assertEqual(after["next_chapter"], "CH011")
             self.assertEqual(after["current_story_stage_id"], "VOL01_STAGE02")
+            self.assertEqual(after["phase"], "P7_CHAPTER_PRODUCTION")
+            self.assertTrue(after["chapter_production_authorized"])
 
     def test_unresolved_stage_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             project = self._project(Path(td))
             state = {
+                "phase": "P7_CHAPTER_PRODUCTION",
                 "formal_until": 25,
                 "draft_until": 25,
                 "current_volume_id": "VOL01",
@@ -61,6 +90,66 @@ class PromotionFinalizeTests(unittest.TestCase):
             }
             with self.assertRaises(PromotionFinalizeError):
                 _state_after_chapter(project, state, 25)
+
+    def test_volume_end_enters_rolling_detail_without_next_stage(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            project = self._project(Path(td))
+            state = {
+                "phase": "P7_CHAPTER_PRODUCTION",
+                "formal_until": 40,
+                "draft_until": 40,
+                "chapter_production_authorized": True,
+                "current_volume_id": "VOL01",
+                "current_volume_ref": "L1_卷层/CURRENT_VOLUME.json",
+                "current_story_stage_id": "VOL01_STAGE03",
+                "current_story_stage_ref": "L2_故事阶段/VOL01_STAGE03.json",
+            }
+            after = _state_after_chapter(project, state, 40)
+            self.assertEqual(after["formal_until"], 40)
+            self.assertEqual(after["next_chapter"], "CH041")
+            self.assertEqual(after["phase"], "P8_ROLLING_DETAIL")
+            self.assertFalse(after["chapter_production_authorized"])
+            self.assertEqual(after["current_volume_id"], "VOL01")
+            self.assertEqual(after["current_story_stage_id"], "VOL01_STAGE03")
+            self.assertEqual(after["next_action"], "DETAIL_VOL02_FOR_CH041")
+            self.assertEqual(after["rolling_detail_transition"], {
+                "from_volume_id": "VOL01",
+                "to_volume_id": "VOL02",
+                "next_volume_plan_ref": "L1_卷层/VOL02.md",
+                "trigger_chapter": "CH040",
+                "next_chapter": "CH041",
+            })
+
+    def test_volume_rollover_requires_contiguous_next_volume(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            project = self._project(Path(td))
+            pointer_path = project / "L1_卷层/CURRENT_VOLUME.json"
+            pointer = json.loads(pointer_path.read_text(encoding="utf-8"))
+            pointer["next_volume"]["chapter_from"] = 42
+            pointer_path.write_text(json.dumps(pointer), encoding="utf-8")
+            state = {
+                "phase": "P7_CHAPTER_PRODUCTION",
+                "formal_until": 40,
+                "draft_until": 40,
+                "current_volume_id": "VOL01",
+                "current_volume_ref": "L1_卷层/CURRENT_VOLUME.json",
+            }
+            with self.assertRaises(PromotionFinalizeError):
+                _state_after_chapter(project, state, 40)
+
+    def test_rolling_detail_scope_allows_only_exact_closed_boundary(self) -> None:
+        self.assertTrue(_next_chapter_within_scope(
+            phase="P7_CHAPTER_PRODUCTION", formal_until=10, first=1, last=40,
+        ))
+        self.assertFalse(_next_chapter_within_scope(
+            phase="P7_CHAPTER_PRODUCTION", formal_until=40, first=1, last=40,
+        ))
+        self.assertTrue(_next_chapter_within_scope(
+            phase="P8_ROLLING_DETAIL", formal_until=40, first=1, last=40,
+        ))
+        self.assertFalse(_next_chapter_within_scope(
+            phase="P8_ROLLING_DETAIL", formal_until=39, first=1, last=38,
+        ))
 
     def test_project_tree_rolls_back_on_finalize_failure(self) -> None:
         with tempfile.TemporaryDirectory() as td:

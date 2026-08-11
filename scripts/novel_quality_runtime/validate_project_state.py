@@ -31,6 +31,13 @@ def fail(code: str, detail: object = None) -> None:
     print(json.dumps(payload, ensure_ascii=False, indent=2)); raise SystemExit(1)
 
 
+def _next_chapter_within_scope(*, phase: str, formal_until: int, first: int, last: int) -> bool:
+    next_number = formal_until + 1
+    if first <= next_number <= last:
+        return True
+    return phase == "P8_ROLLING_DETAIL" and formal_until == last and next_number == last + 1
+
+
 def main() -> None:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     version = load_version(root); workflow_version = version["canonical_workflow_version"]
@@ -91,8 +98,43 @@ def main() -> None:
         if current_volume_id != state.get("current_volume_id"): fail("CURRENT_VOLUME_ID_MISMATCH", {"state": state.get("current_volume_id"), "pointer": current_volume_id})
         plan_ref = current_volume.get("plan_ref")
         if not plan_ref or not (project / plan_ref).is_file(): fail("CURRENT_VOLUME_PLAN_MISSING", plan_ref)
-        if rank >= 7 and not int(current_volume.get("chapter_from", 0)) <= formal_until + 1 <= int(current_volume.get("chapter_to", 0)):
+        volume_from = int(current_volume.get("chapter_from", 0) or 0)
+        volume_to = int(current_volume.get("chapter_to", 0) or 0)
+        if rank >= 7 and not _next_chapter_within_scope(
+            phase=phase, formal_until=formal_until, first=volume_from, last=volume_to,
+        ):
             fail("NEXT_CHAPTER_OUTSIDE_CURRENT_VOLUME", {"next": formal_until + 1, "volume": current_volume})
+        if phase == "P8_ROLLING_DETAIL":
+            next_volume = volume_pointer.get("next_volume")
+            if not isinstance(next_volume, dict):
+                fail("ROLLING_DETAIL_NEXT_VOLUME_POINTER_MISSING")
+            next_volume_id = str(next_volume.get("volume_id") or "")
+            next_plan_ref = str(next_volume.get("plan_ref") or "")
+            try:
+                next_volume_from = int(next_volume.get("chapter_from", 0) or 0)
+            except (TypeError, ValueError):
+                next_volume_from = 0
+            if not next_volume_id or not next_plan_ref or next_volume_from != formal_until + 1:
+                fail("ROLLING_DETAIL_NEXT_VOLUME_POINTER_INVALID", {
+                    "next": formal_until + 1,
+                    "next_volume": next_volume,
+                })
+            if not (project / next_plan_ref).is_file():
+                fail("ROLLING_DETAIL_NEXT_VOLUME_PLAN_MISSING", next_plan_ref)
+            expected_transition = {
+                "from_volume_id": current_volume_id,
+                "to_volume_id": next_volume_id,
+                "next_volume_plan_ref": next_plan_ref,
+                "trigger_chapter": f"CH{formal_until:03d}",
+                "next_chapter": expected_next,
+            }
+            if state.get("rolling_detail_transition") != expected_transition:
+                fail("ROLLING_DETAIL_TRANSITION_BINDING_INVALID", {
+                    "expected": expected_transition,
+                    "actual": state.get("rolling_detail_transition"),
+                })
+            if state.get("chapter_production_authorized") is not False:
+                fail("ROLLING_DETAIL_CHAPTER_PRODUCTION_MUST_BE_BLOCKED")
 
     if rank >= 6:
         stage_ref = state.get("current_story_stage_ref")
@@ -100,7 +142,11 @@ def main() -> None:
         stage = read_json(project / stage_ref); current_story_stage_id = stage.get("stage_id")
         if current_story_stage_id != state.get("current_story_stage_id") or stage.get("volume_id") != state.get("current_volume_id"): fail("CURRENT_STORY_STAGE_ID_OR_VOLUME_MISMATCH")
         chapter_range = stage.get("chapter_range") or {}
-        if rank >= 7 and not int(chapter_range.get("from", 0)) <= formal_until + 1 <= int(chapter_range.get("to", 0)):
+        stage_from = int(chapter_range.get("from", 0) or 0)
+        stage_to = int(chapter_range.get("to", 0) or 0)
+        if rank >= 7 and not _next_chapter_within_scope(
+            phase=phase, formal_until=formal_until, first=stage_from, last=stage_to,
+        ):
             fail("NEXT_CHAPTER_OUTSIDE_CURRENT_STORY_STAGE", {"next": formal_until + 1, "range": chapter_range})
         seven_keys = [f"step_{i}_{name}" for i, name in [(1,"goal"),(2,"obstacles"),(3,"effort"),(4,"payoff"),(5,"surprise"),(6,"reversal"),(7,"ending")]]
         if any(key not in stage for key in seven_keys) or stage.get("status") != "STORY_STAGE_LOCKED": fail("STORY_STAGE_SEVEN_STEP_INCOMPLETE", seven_keys)
