@@ -2,17 +2,15 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-FEMALE-SCI-FI-TOMORROW-DREAM-20260803-R1",
   "branch": "novel/全城都梦见我明天会杀人",
-  "source_commit": "530df6526393008bb59de35a7c35f4a0f74498c5",
-  "fingerprint": "2a9b4109768433162fa61ccd59a4cd443e54ed365bb409ed34549982cdd30f99",
+  "source_commit": "66b14abc85dea49b38af1e5aed81b632ff5af2aa",
+  "fingerprint": "43b8d86c6bada9ff5a11c734cd9507308e9db8da6baecd3545b68b33f4db3b14",
   "requested_range": "CH031-CH035",
-  "promoted_range": null,
+  "promoted_range": "CH031-CH035",
   "formal_until_before": 30,
-  "formal_until_after": 30,
-  "status": "BLOCKED",
-  "first_blocked_chapter": "CH031",
-  "blocking_reasons": [
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
-  ],
+  "formal_until_after": 35,
+  "status": "PASS",
+  "first_blocked_chapter": null,
+  "blocking_reasons": [],
   "chapter_results": [
     {
       "chapter": "CH031",
@@ -39,27 +37,92 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "控制区内以短句问答、屏幕信息和证据清单推动场景，没有用大段制度说明替代人物行动。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "正文直接承接CH030保护性分离、六秒窄幅回看、固定摄像头和记者连续素材，没有倒回17:17前重演高潮。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋没有先为自己辩解，而是要求固定授权、连续医疗记录、原始视频和装置交接链，符合事故调查员的事实优先习惯。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "从临时控制到警方登记持续推进，章末落在预测成功舆论先跑、完整证据慢一步形成的持续压力上。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "同一六秒画面在公共屏待确认、直播标题定罪与警方保全流程之间产生意义差，继续兑现本书核心机制。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "警务登记、媒体回看、固定机位和封存袋均从CH030既有现场后果自然延伸，没有引入外部作品识别性桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "本章依靠短画面传播速度与完整证据形成速度的差异制造冲突，没有套用通用阴谋反转或降智反派。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "信息层级清楚，读者能够直接区分系统画面匹配、媒体定性和警方正式结论并不是同一件事。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器实测2405个正文非空白字符，位于2200至2600合同范围，章节长度门禁通过。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "警方将韩峥事前医疗授权、中央站连续医疗记录、两路连续视频和装置交接链纳入待核验证据清单",
+            "六秒窄幅视频率先成为舆论中的完整回放，而固定摄像头与记者连续视频仍在走证据保全流程"
+          ],
+          "debts_opened": [
+            "短画面先于完整证据形成公众定性后，正式调查能否追回事件完整意义"
+          ],
+          "debts_resolved": [],
+          "character_state_changes": [
+            "程闻秋被正式控制后失去现场行动权，但仍主动把调查转化为可由第三方独立核验的证据清单"
+          ],
+          "relationship_state_changes": [
+            "程闻秋与警方的关系从现场保护性分离转为程序化证据核验，警方没有直接采用公众定性"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH031_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH031_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "7cfa2d97d3bc24367d9b083824fca1201fab63461d1dd4fcf69989f900709631",
+        "draft_sha256": "33479c06cab022c5fef88eed58ad36f8dc9ff18a0c59ea13bace8195dd7d033d",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH031_所有人都说预测成功了.md",
         "status": "BOUND",
@@ -93,27 +156,93 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "留置区、新闻快讯和第一次询问通过短句与具体材料推进，语言克制，没有把人物情绪写成连续宣言。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "医院急诊联络页确实发布抢救无效的临时状态，同时明确正式死亡确认仍待复核，准确兑现锁定计划并为CH034更正保留空间。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋失去手机和工作权限后没有借韩峥账户或旧系统查案，只要求警方调取授权、连续录像和第三方材料。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "临时死亡状态迅速把社会情绪推向系统，随后询问与第一份第三方授权回执形成反向牵引，章末证据链开始生效。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "医院临时状态与正式死亡确认被明确拆开，使全城把流程状态提前当成最终结论的主题压力落到具体生活信息上。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "留置、医院联络页、第三方授权和固定录像均来自本书既有证据逻辑，没有复现外部作品的高识别度人物关系或桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "本章不是靠假死反转制造悬念，而是让临时状态、公众理解与正式证据之间存在程序时差，保持本书信息解释主题。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "临时状态、正式死亡确认和警方证据核验三个层级反复用具体问答区分，读者不需要理解复杂制度名词。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器实测2488个正文非空白字符，位于2200至2600合同范围，章节长度门禁通过。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "市中心医院急诊联络页对外出现韩峥抢救无效的临时状态，但正式死亡确认仍待复核",
+            "警方确认中央站侧门固定机位存在从17:16以前持续到程闻秋被带走后的原始未剪文件",
+            "一名独立第三方提交了韩峥事前医疗授权的见证记录并进入初步真实性核验"
+          ],
+          "debts_opened": [
+            "医院急诊联络页为何会在正式死亡确认形成前显示抢救无效仍待后续核查"
+          ],
+          "debts_resolved": [],
+          "character_state_changes": [
+            "程闻秋进入留置后失去全部主动调查工具，只能把调查需求转化为警方可依法核验的材料清单"
+          ],
+          "relationship_state_changes": [
+            "程闻秋开始依赖独立第三方和警方程序回收证据，而不是依赖韩峥或原工作权限"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH032_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH032_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "26aa935a77eb85060f5f760bd383a7fea0137d1e168eaa4956c8237888ec3ec2",
+        "draft_sha256": "61d448882693181011b74c5eaaa4dab0c62def2aa94cb8e1c8a728bc7cf35ea4",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH032_韩峥，抢救无效.md",
         "status": "BOUND",
@@ -147,27 +276,96 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "审讯场景通过翻扣梦境截图、空白时间轴和逐项材料核验组织信息，避免连续解释证据法理造成阅读负担。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "本章承接CH032第三方授权开始生效，继续核验固定机位、记者素材和个人梦境差异，同时严格没有提前确认韩峥生还。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋坚持让警方书写时间轴而不是自己制作，主动降低事后自证污染，符合她一贯区分事实与解释的职业习惯。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "授权、固定视频、记者素材、个人梦境差异和医院内部记录依次接入，信息每次都向前一步而没有重复审讯同一问题。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "办案人员主动反扣全城共同梦境截图以减少预设答案干扰，把预知画面对现实证词的污染变成可见的调查动作。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "审讯、时间轴与证据核验均由本书此前案件调查逻辑延伸，没有借用中文作品的独特机构、人物关系或情节骨架。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "冲突不是警察逼供或隐藏证据，而是所有调查者都提前看过同一结论画面后必须主动校正认知偏差，机制具有本书特异性。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "大量材料被转换成八个具体时间问题，读者能跟随授权、口令、停手、抢救和梦境差异逐项建立因果。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器实测2474个正文非空白字符，位于2200至2600合同范围，章节长度门禁通过。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "警方正式确认韩峥授权原始签署时间在17:17之前且授权内容明确写入程闻秋",
+            "侧门固定视频显示动作发生时医疗人员没有中断既定处置并在韩峥倒下后立即接手",
+            "韩峥个人梦境原始文件与公开版本完成初步时间对齐并确认存在内容差异",
+            "医院确认存在与外部抢救无效临时状态不完全一致的内部记录"
+          ],
+          "debts_opened": [
+            "医院内部记录与外部临时状态具体为何不一致仍需正式调取原始材料核验"
+          ],
+          "debts_resolved": [
+            "程闻秋只能等待第三方证据是否真正回流的问题已由授权和连续视频首次正式匹配开始解决"
+          ],
+          "character_state_changes": [
+            "程闻秋从被动等待证据转为在警方程序内建立可独立复核的完整时间轴"
+          ],
+          "relationship_state_changes": [
+            "警方从单纯核验她的行为转为共同控制梦境预设对调查的影响，并开始调取医院内部材料"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH033_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH033_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "16b031c52a14b575f0bcfe965ce08439f134dcfaca53d9badefb199fdb630be8",
+        "draft_sha256": "cb592e2c92148d5e2489f0f78ed5ac5cfb06ac70b5c2e5b65753d011b0b5bc3f",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH033_所有人都提前看过她犯罪.md",
         "status": "BOUND",
@@ -201,27 +399,98 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "医院内部材料通过时间轴、专业结论和物证交接单分层出现，没有堆砌医学名词或把反转写成情绪宣言。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "医院原始记录确认韩峥仍在治疗，急诊联络页临时状态十九分钟后被更正，与CH032已建立的临时发布事实连续一致。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋即使确认韩峥生还，仍把临时状态出错原因、装置性质和系统因果关系拆开处理，没有因为结果有利就跳到阴谋结论。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "生还确认、医疗结果、装置封存、连续录像和韩峥短暂清醒依次升级，章末将本人正式确认自然留给CH035。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "六秒视频与固定机位同时真实却产生相反法律意义的并置，直接兑现画面真实而解释错误的阶段核心。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "医院记录、急诊联络页、封存装置和固定录像均来自本书前文埋设的证据链，没有引入外部作品识别性情节。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "韩峥生还不是无依据假死翻盘，而由连续医院记录和既有高风险救治链逐步证明，反转依赖本书预言信息差机制。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "高层医学结果只说明连接被切断且未造成致命结构损伤，不出现角度、深度或器械参数，读者能理解结果而不会陷入技术细节。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器实测2412个正文非空白字符，位于2300至2700合同范围，章节长度门禁通过。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "医院原始记录正式确认韩峥仍在接受治疗且从未形成死亡确认",
+            "医院急诊联络页曾出现抢救无效临时状态并在十九分钟后更正，具体发布原因仍在核查",
+            "医疗专业记录确认同步装置与相关连接已被切断且此次处置未造成致命结构损伤",
+            "从韩峥体内取出的高密度微型装置样物已经形成正式封存交接单"
+          ],
+          "debts_opened": [
+            "医院急诊联络页为何错误产生抢救无效临时状态仍需发布流程核查",
+            "取出装置的具体性质、来源及其与明日梦系统的关系仍待跨机构检验"
+          ],
+          "debts_resolved": [
+            "韩峥是否在CH030现场处置后死亡的悬念由医院原始记录确认仍在治疗而解决",
+            "CH030关键动作是否属于真实医疗处置的疑问由医疗记录确认连接切断且未造成致命结构损伤而取得核心证据"
+          ],
+          "character_state_changes": [
+            "程闻秋确认韩峥生还后仍坚持区分已证事实与尚待调查的发布错误、装置来源和系统因果"
+          ],
+          "relationship_state_changes": [
+            "警方与程闻秋开始围绕医院原始记录和装置物证形成共同可核验事实，但韩峥本人正式陈述仍未完成"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH034_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH034_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "2d350c4b1ad2d23695a0e803e152047dc280dcd7c0a84487b07784ee196e3246",
+        "draft_sha256": "fb4ddf868dc586221b23b6d5e65aa3c7a446266b08e2a4ac57587e85c1caa390",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH034_韩峥还活着.md",
         "status": "BOUND",
@@ -255,27 +524,97 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "韩峥本人确认、警方笔录和程闻秋重新排列证据材料交替推进，语言保持克制，没有把阶段胜利写成口号式辩论。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "本章完整承接CH034韩峥短暂清醒和本人确认待完成的状态，同时只把后台日志推进到申请调取，没有提前完成CH036证明。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程闻秋没有靠韩峥一句证言被动获救，而是继续要求授权、医疗记录、本人陈述、连续录像和原始梦境逐项互证。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "本人证言闭环后立刻把问题从有没有杀人推进到公开梦境为何缺少决定意义的上下文，章末后台日志申请受理形成下一章明确入口。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "画面真实与法律意义错误被落实为一组已经互相印证的材料，而不是抽象哲学讨论，第一卷核心命题继续具体化。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "授权、医疗记录、个人梦境差异、装置送检和后台日志调取均来自本书既有线索，没有借用外部作品专名或高识别度反转。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "阶段胜利不是证明预言虚假，而是证明同一真实画面不能直接承担犯罪定性，这一胜负条件与本书核心设定高度绑定。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "警方通报、记者追问和程闻秋的短回答把画面发生与行为意义分开，读者可以直接理解而无需额外制度设定表。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器实测2452个正文非空白字符，位于2200至2600合同范围，章节长度门禁通过。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "韩峥正式确认事前医疗授权、现场继续选择以及要求程闻秋等待医疗口令后再动手",
+            "韩峥本人确认程闻秋中途停手源于设备响应异常且医疗组处理后重新给出继续口令",
+            "警方通报确认程闻秋相关动作发生于医疗团队现场处置过程中且韩峥已经恢复意识",
+            "警方针对中央站事件申请调取公开梦境展示链后台日志并获受理"
+          ],
+          "debts_opened": [
+            "公开梦境展示内容与韩峥个人原始梦境之间的上下文差异究竟如何形成仍需后台日志验证"
+          ],
+          "debts_resolved": [
+            "韩峥本人是否会正式确认授权和现场选择的问题已由独立询问记录闭环",
+            "程闻秋关键动作能否继续被直接解释为蓄意伤害的问题已被授权、医疗记录、本人证言和连续录像共同动摇"
+          ],
+          "character_state_changes": [
+            "程闻秋的强制控制措施被调整，但她仍没有恢复原工作权限，并把下一步调查指向依法调取的后台日志"
+          ],
+          "relationship_state_changes": [
+            "程闻秋与韩峥形成更稳定的证据合作，但她仍拒绝直接接受韩峥给出的结论而要求原始记录验证"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_全城都梦见我明天会杀人/novels/全城都梦见我明天会杀人/章节审查/CH035_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH035_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "835069aa7b8b0bc1d97b8832b28da38801990d969a2fe37e18e34e9d3787fe04",
+        "draft_sha256": "6483edf48959f0bce6d38fb3b404ecb99bdd0bdcd9ad6f2da64b12013ad43336",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH035_画面是真的，罪名是错的.md",
         "status": "BOUND",
@@ -285,11 +624,11 @@
       }
     }
   ],
-  "checked_at": "2026-08-11T02:13:47.512561+00:00",
+  "checked_at": "2026-08-11T02:18:36.123321+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": true,
+    "repair_required": false,
     "chapter_bindings": {
       "CH031": {
         "draft_ref": "草稿/CH031_所有人都说预测成功了.md",
