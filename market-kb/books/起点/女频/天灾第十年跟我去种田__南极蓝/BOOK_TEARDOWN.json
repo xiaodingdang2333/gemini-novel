@@ -1,0 +1,23 @@
+{
+  "schema_version":"1.0","sample_id":"QIDIAN-F-DISASTER-FARM-20260813","title":"天灾第十年跟我去种田","author":"南极蓝","platform":"起点","channel":"女频",
+  "source":{"source_ref":"conversation-upload:天灾第十年跟我去种田(南极蓝).txt","content_sha256":"37571528eaf749a9cb57f0cca353f3ef185aa217edebd99d6edb78947eee7db4","chapter_count_detected":2103},
+  "source_quality_map_ref":"market-kb/books/起点/女频/天灾第十年跟我去种田__南极蓝/SOURCE_QUALITY_MAP.json","teardown_scope":"PARTIAL_VERIFIED_WINDOWS",
+  "opening":{"ch001":"女主排队领取领地，世界灾后规则、资源稀缺和她的个人能力都通过‘要不要离开安全区独立生存’这一现实选择进入。","ch001_ch003":"领地不是背景，而是立即产生清理、住房、水、危险生物与物资配置问题；每个问题都能形成行动。","ch001_ch010":"生存资源、天气/污染规则、邻地与动物威胁逐步进入，女主的能力通过干活和交换而不是身份说明兑现。","ch001_ch030":"播种、太阳能、邻居交换、进化动物、种子出芽等小任务连续产生资产变化，让‘种田’在30章内形成可重复经营账本。"},
+  "story_engine":{"engine":"领地日常任务循环 + 资源/生态状态积累 + 外部灾害与组织责任升级","repeatable_unit":"发现具体生存/生产问题→投入劳动/物资→形成可计量结果→与邻居/动物/组织发生新交换→新资产引出新风险和责任","longform_requirement":"日常任务必须改变资产、关系、生态或权限，不能只是重复劳动描写。"},
+  "stage_and_volume_loops":[{"stage":"领地经营","loop":"天气/作物/设施问题→具体劳动→产出或损失→交易/改造→新生产能力"},{"stage":"生态与公共责任","loop":"个人领地发现异常→动物/研究/战队协作→信息上报→公共处置→女主责任和权限扩大"}],
+  "character_relationship_engines":[{"engine":"交换建立可信关系","mechanism":"邻居、战队与研究人员之间的关系由种子、物资、劳力、情报和风险承担不断结算。"},{"engine":"人与进化动物的长期互惠","mechanism":"动物不是装饰；喂养、边界、救助和合作改变巡逻、安全、资源获取与情绪关系。"}],
+  "resource_or_progression_loop":{"resources":["土地","水源","种子/作物","设施","积分","动物伙伴","研究/战队关系"],"loop":"小资源改善提高生产和安全→可处理更大区域/更复杂生态→同时承担更多保护、研究和协调义务。"},
+  "escalation_ladder":[{"level":1,"change":"个人从安全区进入领地独立生存"},{"level":2,"change":"稳定生产、邻地交换、动物与进化林探索"},{"level":3,"change":"研究项目、战队协作、基地治理与区域生态责任"}],
+  "information_release":{"method":"世界规则随播种、戕雨、防护、采集、动物处理等具体任务出现；解释之后马上改变操作。","guardrail":"若世界设定不改变当章生产/安全决策则不应长讲。"},
+  "lifecycle":{"verified_scope":"CH001-891大段可用 + selected CH1500/1900 clean windows","observed_change":"个人活命和小块生产逐渐复合为资产经营、社群交换、动物生态、科研和公共责任。","limit":"CH892后存在间歇污染，后期只使用逐窗核验信息。"},
+  "success_patterns":[{"pattern":"小任务完成后留下资产或关系状态，日常因此会复利"},{"pattern":"灾害/季节重复但约束和准备能力变化，形成同循环不同问题"},{"pattern":"个人资源逐步转成公共研究与治理责任，尺度升级自然"}],
+  "failure_risks":[{"risk":"只描写吃喝收获而没有资产/风险变化会失去推进感"},{"risk":"动物只卖萌不参与生产安全会割裂主线"},{"risk":"后期突然上宏大阴谋而未由领地问题递进会断裂"}],
+  "knowledge_atoms":[
+    {"knowledge_id":"QF_DISASTER_TASK_LEAVES_ASSET_DELTA","knowledge_type":"STORY_ENGINE","problem_solved":"低烈度日常题材如何持续推进","applicability":{"genres":["种田","经营","生存"]},"mechanism":"每个小任务都留下土地、设施、库存、安全、关系或信息中的至少一项永久变化。","observable_result":"完成一章/阶段后能列出资产或状态账本的delta。","failure_mode":"劳动结束后世界恢复原样，只剩过程描写。","transfer_rule":"日常任务必须产生可累积状态，下一任务由新状态自然生成。","anti_copy_boundary":"不得复制领地编号、戕雨、具体作物和资源数值。","evidence_chapter_ranges":["CH001-CH030"]},
+    {"knowledge_id":"QF_DISASTER_REPEAT_LOOP_NEW_CONSTRAINT","knowledge_type":"LIFECYCLE","problem_solved":"重复种田/生存循环如何避免审美疲劳","applicability":{"word_count":"超长篇"},"mechanism":"播种、天气、巡逻等母循环重复，但季节、生态、设备、资产和外部责任持续改变约束。","observable_result":"同类任务第二次出现时至少有一种新约束和一种新能力。","failure_mode":"只更换作物名称，解决方法不变。","transfer_rule":"保留熟悉循环提供稳定感，同时轮换制约条件。","anti_copy_boundary":"不得复制原作具体灾害节奏与农务节点。","evidence_chapter_ranges":["CH020-CH150","selected CH300,CH500"]},
+    {"knowledge_id":"QF_DISASTER_RELATIONSHIP_BY_EXCHANGE_LEDGER","knowledge_type":"CHARACTER_ENGINE","problem_solved":"群像关系如何不靠闲聊维系","applicability":{"cast":"community"},"mechanism":"人物通过物资、劳力、信息、救援和风险承担建立可追踪的互惠/债务。","observable_result":"一次互动后双方资源、信任或义务至少一项改变。","failure_mode":"邻居不断聊天但没有功能依赖。","transfer_rule":"长期群像关系用交换和共同任务形成状态账。","anti_copy_boundary":"不得复制具体领主、队伍和交易物。","evidence_chapter_ranges":["CH024-CH100","selected CH500"]},
+    {"knowledge_id":"QF_DISASTER_ANIMAL_RELATIONSHIP_HAS_JOB","knowledge_type":"CHARACTER_ENGINE","problem_solved":"动物/非人伙伴怎样成为主线而非萌宠插曲","applicability":{"genres":["御兽","种田","末世"]},"mechanism":"非人伙伴关系同时影响安全、侦察、资源、路线和情绪；互信靠边界与互惠累积。","observable_result":"伙伴的存在改变至少一种现实任务方案。","failure_mode":"动物只负责可爱和情绪安慰。","transfer_rule":"非人角色要有不可替代的工作功能和自主边界。","anti_copy_boundary":"不得复制羊老大、狼群、猫等具体角色与事件。","evidence_chapter_ranges":["CH020-CH100","selected CH300,CH800"]},
+    {"knowledge_id":"QF_DISASTER_PRIVATE_ASSET_TO_PUBLIC_DUTY","knowledge_type":"LIFECYCLE","problem_solved":"个人经营长篇后期怎样扩大尺度不换书","applicability":{"word_count":"100万字以上"},"mechanism":"个人领地积累的资源、生态和专业能力逐步成为基地研究/治理需要，因此新权限伴随公共责任。","observable_result":"后期冲突仍从原有资产和日常能力生长，而非突然切世界。","failure_mode":"后期凭空出现拯救世界主线。","transfer_rule":"规模升级优先把私人优势转化成公共义务。","anti_copy_boundary":"不得复制基地制度、研究项目和具体生态危机。","evidence_chapter_ranges":["selected CH500,CH800,CH1500,CH1900 windows"]}
+  ],
+  "anti_copy_boundary":["只迁移资产复利、交换关系、任务循环与责任升级；不复制末世灾害、领地制度、动物和事件链。","污染窗口不得作为后期事实。"],"status":"MERGED"
+}
