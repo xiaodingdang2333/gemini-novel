@@ -1,0 +1,34 @@
+name: Temporary Ruleset Rebuild
+
+on:
+  push:
+    branches:
+      - maintenance/314-market-kb-retrieval-hard-gate
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: maintenance/314-market-kb-retrieval-hard-gate
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild effective ruleset
+        run: python scripts/novel_quality_runtime/rebuild_effective_ruleset.py --root .
+      - name: Commit rebuilt manifest
+        run: |
+          if git diff --quiet -- workflow/current/EFFECTIVE_RULESET.json; then
+            exit 0
+          fi
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add workflow/current/EFFECTIVE_RULESET.json
+          git commit -m "workflow: rebuild effective ruleset for KB reuse gate"
+          git push origin HEAD:maintenance/314-market-kb-retrieval-hard-gate
