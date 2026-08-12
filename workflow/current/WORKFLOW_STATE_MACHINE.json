@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.3",
+  "schema_version": "1.4",
   "workflow_version": "3.1.4",
   "initial_phase": "P1_PROJECT_BRIEF",
   "new_project_only_artifacts": {
@@ -8,6 +8,12 @@
     ],
     "P1_REPOSITORY_MATERIALIZATION": [
       "工程元数据/PROJECT_BOOTSTRAP_RECEIPT.json"
+    ],
+    "P2_MARKET_KB_COVERAGE": [
+      "工程元数据/SAMPLE_COVERAGE_CHECK.json"
+    ],
+    "P2_MARKET_KB_INCREMENTAL_WHEN_REQUIRED": [
+      "工程元数据/MARKET_KB_INCREMENTAL_RECEIPT.json"
     ],
     "P2_CREATIVE_SOURCE_DIVERSIFICATION": [
       "evidence/NEWS_CREATIVE_SEEDS_YYYYMMDD.json"
@@ -42,12 +48,22 @@
     "P2_RESEARCH": {
       "next": "P3_BOOK_DIRECTION",
       "required_artifacts": [
+        "工程元数据/SAMPLE_COVERAGE_CHECK.json",
         "工程元数据/RESEARCH_RISK_RECEIPT.json",
         "工程元数据/RESEARCH_COVERAGE.json",
         "工程元数据/RESEARCH_REPORT.md",
         "audits/STRUCTURAL_COLLISION_MATRIX.json",
         "evidence/NEWS_CREATIVE_SEEDS_YYYYMMDD.json"
       ],
+      "conditional_artifacts": [
+        {
+          "when": "SAMPLE_COVERAGE_CHECK.decision == INCREMENTAL_SAMPLE_REQUIRED",
+          "requires": "工程元数据/MARKET_KB_INCREMENTAL_RECEIPT.json"
+        }
+      ],
+      "market_kb_coverage_gate_ref": "workflow/current/MARKET_KB_COVERAGE_GATE.json",
+      "market_kb_coverage_gate_effective_at": "2026-08-12T21:03:00+08:00",
+      "project_level_research_does_not_substitute_for_market_kb_coverage": true,
       "required_creative_source_lanes": [
         "MODEL_NATIVE_BRAINSTORM",
         "TEARDOWN_FUNCTIONAL_RECOMBINATION",
@@ -121,7 +137,7 @@
       ]
     }
   },
-  "transition_rule": "The current phase may advance only when all required and applicable conditional artifacts exist and applicable human decisions are confirmed. For new P1 confirmations at or after 2026-08-12T18:51:00+08:00, chat-only acknowledgement is never phase evidence: the project must already be materialized and registered in the repository with PROJECT_BOOTSTRAP_RECEIPT PASS before P2 work starts or PROJECT_STATE enters P2_RESEARCH.",
+  "transition_rule": "The current phase may advance only when all required and applicable conditional artifacts exist and applicable human decisions are confirmed. For new P1 confirmations at or after 2026-08-12T18:51:00+08:00, chat-only acknowledgement is never phase evidence: the project must already be materialized and registered in the repository with PROJECT_BOOTSTRAP_RECEIPT PASS before P2 work starts or PROJECT_STATE enters P2_RESEARCH. For new books confirmed at or after 2026-08-12T21:03:00+08:00, or projects explicitly opting into the market-KB coverage gate, P3 is blocked until SAMPLE_COVERAGE_CHECK passes; if that check requires incremental market research, P3 remains blocked until a committed KB_BATCH_MERGE is bound by MARKET_KB_INCREMENTAL_RECEIPT PASS.",
   "major_change_transition": "Any major-change trigger returns the project to P4_MASTER_PLAN and requires a new human change receipt.",
-  "legacy_compatibility": "3.0.1 projects keep historical evidence and are exempt from new-project-only artifacts. Projects whose P1 confirmation predates 2026-08-12T18:51:00+08:00 are not retroactively blocked by PROJECT_BOOTSTRAP_RECEIPT. Existing projects already beyond P2 are not retroactively blocked by the creative-source diversification receipt. Quality extension attaches prospectively on next candidate batch."
+  "legacy_compatibility": "3.0.1 projects keep historical evidence and are exempt from new-project-only artifacts. Projects whose P1 confirmation predates 2026-08-12T18:51:00+08:00 are not retroactively blocked by PROJECT_BOOTSTRAP_RECEIPT. Existing projects are not retroactively blocked by the market-KB coverage gate unless they explicitly set 00_PROJECT.market_kb_coverage_gate_required=true. Existing projects already beyond P2 are not retroactively blocked by the creative-source diversification receipt. Quality extension attaches prospectively on next candidate batch."
 }
