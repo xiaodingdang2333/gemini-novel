@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Market KB incremental research completion receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "workflow_version",
+    "status",
+    "coverage_check_ref",
+    "transaction_ref",
+    "transaction_id",
+    "transaction_protocol",
+    "transaction_status",
+    "kb_manifest_ref",
+    "kb_snapshot_id_after",
+    "target_coverage_key",
+    "sample_count_added",
+    "sample_refs",
+    "updated_knowledge_roles",
+    "generated_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "workflow_version": {"type": "string", "minLength": 1},
+    "status": {"const": "PASS"},
+    "coverage_check_ref": {"const": "工程元数据/SAMPLE_COVERAGE_CHECK.json"},
+    "transaction_ref": {"type": "string", "pattern": "^market-kb/transactions/.+\\.json$"},
+    "transaction_id": {"type": "string", "minLength": 1},
+    "transaction_protocol": {"const": "KB_BATCH_MERGE"},
+    "transaction_status": {"const": "COMMITTED"},
+    "kb_manifest_ref": {"const": "market-kb/12_KB_MANIFEST.json"},
+    "kb_snapshot_id_after": {"type": "string", "minLength": 1},
+    "target_coverage_key": {"type": "string", "minLength": 1},
+    "sample_count_added": {"type": "integer", "minimum": 1},
+    "sample_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "updated_knowledge_roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"enum": ["STRUCTURAL_KNOWLEDGE", "COMMERCIAL_TRANSFORMATION_KNOWLEDGE", "TARGET_PLATFORM_TREND_KNOWLEDGE"]}
+    },
+    "generated_at": {"type": "string", "minLength": 1}
+  }
+}
