@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Market-KB reuse or gap decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version","project_id","workflow_version","status","retrieval_receipt_ref","kb_snapshot_id",
+    "all_required_duties_decided","duties","duplicate_full_teardown_check","generated_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "workflow_version": {"type": "string", "minLength": 1},
+    "status": {"const": "PASS"},
+    "retrieval_receipt_ref": {"const": "工程元数据/KB_RETRIEVAL_RECEIPT.json"},
+    "kb_snapshot_id": {"type": "string", "minLength": 1},
+    "all_required_duties_decided": {"const": true},
+    "duties": {
+      "type": "array", "minItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["duty_id","decision","selected_knowledge_ids","reason"],
+        "properties": {
+          "duty_id": {"type": "string", "minLength": 1},
+          "decision": {"enum": ["REUSE_EXISTING","PARTIAL_GAP_INCREMENTAL","NEW_SAMPLE_REQUIRED"]},
+          "selected_knowledge_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "reason": {"type": "string", "minLength": 1},
+          "gap_description": {"type": "string"}
+        }
+      }
+    },
+    "duplicate_full_teardown_check": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status","registry_ref","all_registered_samples_checked","proposed_new_full_teardowns"],
+      "properties": {
+        "status": {"const": "PASS"},
+        "registry_ref": {"const": "market-kb/01_SAMPLE_REGISTRY.json"},
+        "all_registered_samples_checked": {"const": true},
+        "proposed_new_full_teardowns": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["title","author","decision","reason"],
+            "properties": {
+              "title": {"type": "string", "minLength": 1},
+              "author": {"type": "string", "minLength": 1},
+              "decision": {"enum": ["NEW_FULL_TEARDOWN_ALLOWED","SAMPLE_INCREMENTAL_UPDATE_ONLY","BLOCK_DUPLICATE_FULL_TEARDOWN"]},
+              "reason": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    },
+    "generated_at": {"type": "string", "minLength": 1}
+  }
+}
