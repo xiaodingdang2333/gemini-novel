@@ -174,3 +174,53 @@
 3. 改动是否保持 fail-closed、精确证据链以及用户专属决策权？
 
 如果答案表明流程优化可以避免复发，执行者必须先向用户说明：问题类别、拟修改位置、预期收益和可能副作用。**未经用户明确同意，不得因为一次事故自行修改当前权威流程。** 用户同意后，先落流程/代码改动并补回归或E2E测试，再继续小说生产。
+
+如果只是无法通过流程合理预防的一次性外部故障，可以记录结论后继续，不为了“看起来有改进”而强行增加流程复杂度。
+
+## 质量周期
+
+- 每章：网页快检和精确字数门禁；
+- 每批：服务器确定性AI纹理扫描；
+- 每5章：节奏、重复冲突和开放信息小复查；
+- 指定边界：隔离Codex审稿；
+- 每卷：卷目标、人物成长、关系资源、题材兑现和下一卷细化；
+- 每100章：主线漂移、早期承诺、长期重复和结局可达性。
+
+同一问题不得在多个层级重复做完整审计。
+
+## 服务器失败处理
+
+- 正文或项目要求问题：`BLOCKED`，写报告，不晋升，等待网页定点修改；
+- 隔离审稿提出修改：`TARGETED_REVISION_REQUIRED`，不允许服务器直接改正文；
+- Codex超时、命令不存在或校准失效：到期批次 `INTERNAL_ERROR/BLOCKED`，自动重试但绝不假PASS；
+- 缓存 worktree 干净但与远端分叉：自动重建缓存后继续；缓存 dirty：失败关闭并保留现场；
+- systemd/runtime 配置过期：`SERVER_RUNTIME_OUTDATED` 或对应 preflight 原因，先修基础设施，不把它写成小说质量问题；
+- 普通风格警告：记录到后续周期，不无限卡住生产；
+- 服务器生成的扫描、隔离审稿和状态文件属于自动化证据提交，不得重新触发同一业务批次。
+
+## 不能承诺的结果
+
+流程目标是提高创意独特性、人物真实感、因果和场景质感，减少批量化AI纹理，并让正文达到自然商业小说的编辑可读标准。流程不能诚实保证爆款、签约、平台流量，或保证任何人工编辑和检测工具都无法判断使用过AI辅助。
+
+## 3.1.2 外部审稿依赖与维护边界
+
+- 稀疏隔离审稿仍优先使用经过校准的服务器 Codex。若同一候选正文和审稿命令出现执行器依赖失败，服务器本地熔断器立即打开；在人工重置前，同一指纹不得再次调用模型。
+- 只有存在真实 Codex 依赖失败码、用户对精确候选范围与哈希作出明确授权时，才允许 Web ChatGPT 完成同六维度降级审稿。该回执必须标明 `WEB_CHATGPT_APPROVED_FALLBACK`、`context_isolation=false`、`repository_access=true`，不得冒充 Codex 或声称上下文隔离。
+- Web fallback 授权和审稿回执都绑定 review reason、章节 SHA256、批次 SHA256、项目要求 SHA256；审稿回执还必须绑定授权文件 SHA256。正文或授权发生变化后旧证据失效。
+- 正常章节生产不得自行修改 canonical workflow、运行时或测试来修复未知故障。已知基础设施问题只走既定确定性恢复路径；未知流程或基础设施缺陷返回 `MAINTENANCE_REQUIRED` 并停止生产，维护工作必须在独立分支或明确维护会话中完成和验证后再恢复。
+
+## 3.1.3 晋升原子性与兼容证据
+
+- 兼容 PATCH 不得要求历史不可变章节合同或写作授权伪装成当前 runtime 版本。合同/授权继续绑定项目自身 workflow authority；后置 evidence/transaction 允许绑定兼容 runtime patch，但必须保持精确章节、哈希和来源绑定。
+- 正式晋升只有在正文复制、PROJECT_STATE 全部游标推进、故事阶段 rollover、单章 ledger/transaction、due-cycle review 绑定、evidence index、continuity、numeric integrity 以及 post-promotion validators 全部 PASS 后，才允许形成远端提交。任一步失败必须恢复晋升前项目目录并禁止 push/main fast-forward。
+- 每5章、卷末、每100章的语义复核不得由确定性 promotion 代码伪造。应由 Web/人工审稿提前形成真实回执，promotion 只负责验证并绑定。
+- evidence bundle 同时保留历史 `quality_extension_evidence` 字段，并写入 canonical `quality_extension` 别名；历史文件不因字段统一而删除旧字段。
+
+## 3.1.4 质量收敛与单一权威
+
+- 客观机器事实与语义审稿判断严格分权：长度、哈希、文件存在、结构与版本由机器唯一判定；Web/人工只判断语义质量、连续性、人物、节奏、创作性、来源污染与事实增量。
+- 新章节使用 compact evidence bundle，只绑定原始语义回执和不可变 quality batch receipt 的 ref/SHA；禁止把相同 PASS 或相同事实复制到多个字段。
+- 5章、卷末、100章复核必须绑定精确章节范围和每章正式 SHA；正式 validator 每次从原始证据重新推导 PASS。
+- compatible PATCH 在没有项目本地变更时不再写空迁移回执；历史精确 attestation 可以跨后续兼容 PATCH 复用。
+- 最终封面二进制不是正文生产 gate；发布资料文本和封面方向先锁定，实际上传/发布前再强制最终封面。
+- JSON schema 只负责结构，当前 workflow/ruleset 由 VERSION.json + runtime validator 唯一裁决；systemd unit contract 与 workflow patch 版本解耦。
