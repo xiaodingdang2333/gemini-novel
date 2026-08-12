@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "QIDIAN-F-DAO-CHAMPION-20260813",
+  "source_ref": "conversation-upload:被夺一切后我成了仙道魁首(盛唐无夜).txt",
+  "content_sha256": "16257ee60a3fa8e9177a87c2d59419b9ace4f8b9059608bebb5dd13026d54743",
+  "overall_status": "PARTIAL_USABLE",
+  "windows": [
+    {"range": "CH001-CH015", "status": "CLEAN", "reason": "少蘅拒绝回档、资质证明、入宗、神通与早期任务链连续，可完整承担开篇研究。"},
+    {"range": "selected target windows CH022,CH026,CH028,CH050,CH100,CH150,CH200,CH300,CH500-CH503", "status": "CLEAN", "reason": "抽样段落目标人物、修炼资源与阶段迁移连续，可用于有限的成长/生命周期证据。"},
+    {"range": "CH016 onward remaining bodies", "status": "SUSPECT", "reason": "大量章节出现目标段落被随机别书段落替换或混排，不能按连续全文处理。"},
+    {"range": "inserted pseudo CH244 between CH272 and CH273", "status": "CONTAMINATED", "reason": "该段涉及赵琦/辛月/召唤契约，与本书人物体系不符，明确排除。"}
+  ],
+  "contaminated_or_untrusted_ranges": ["many unverified bodies from CH016 onward", "foreign pseudo CH244 insertion near 52.8%"],
+  "usable_for_teardown": true,
+  "generated_at": "2026-08-13T00:37:00+08:00"
+}
