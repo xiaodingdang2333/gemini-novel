@@ -1,0 +1,23 @@
+{
+  "schema_version":"1.0","sample_id":"QIDIAN-F-BEAST-ZERO-20260813","title":"御兽从零分开始","author":"给我加葱","platform":"起点","channel":"女频",
+  "source":{"source_ref":"conversation-upload:御兽从零分开始(给我加葱).txt","content_sha256":"e05814dc607d0d72e453f9c9708de369959c6c35a5480201e031f9daa234fb8d","chapter_count_detected":2405},
+  "source_quality_map_ref":"market-kb/books/起点/女频/御兽从零分开始__给我加葱/SOURCE_QUALITY_MAP.json","teardown_scope":"PARTIAL_VERIFIED_WINDOWS",
+  "opening":{"ch001":"女主先以考试0分这种现实失败开场，再揭示异常来自自主觉醒；能力不是脱离现实的外挂，而马上改变升学和人生路线。","ch001_ch003":"自主觉醒得到家庭/学校验证，读者迅速知道御兽世界的社会门槛与女主新目标。","ch001_ch010":"从‘能不能成为御兽师’进入选择第一只宠兽、经济约束、契约和初步训练，让目标变成可操作行动。","ch001_ch030":"宠兽性格、训练、学校选择与第一次公开测试逐步互相绑定；成长通过具体技能/比赛结果被看见。"},
+  "story_engine":{"engine":"主宠共同成长 + 训练/任务/比赛公开验证 + 新宠/新地图扩展","repeatable_unit":"发现能力或短板→制定训练/资源方案→宠兽以性格参与→在比赛/任务中验证→获得新资格/资源→进入更高环境","longform_requirement":"每只新宠必须带来新的关系与训练问题，而不是同一数值系统再复制一遍。"},
+  "stage_and_volume_loops":[{"stage":"训练验证","loop":"技能短板→针对训练→宠兽反馈→公开对战/任务→熟练度或战术重估"},{"stage":"地图升级","loop":"旧层级证明实力→进入更高学校/赛事/地区→遇到新规则与资源→队伍结构重新配置"}],
+  "character_relationship_engines":[{"engine":"宠兽既是资源也是角色","mechanism":"宠兽有偏好、情绪、理解和主动选择，训练方案需要协商/适配；关系变化直接影响战术与成长。"},{"engine":"人类评价阶梯","mechanism":"老师、同学、赛事观众和更高层专业人士依据实际表现不断重估女主，不靠一次震惊永久定型。"}],
+  "resource_or_progression_loop":{"resources":["契约位","宠兽个体","技能熟练度","进化条件","训练知识","赛事资格"],"loop":"知识和训练把潜力转成可验证能力；公开结果换来更高资源与舞台，再暴露新的训练约束。"},
+  "escalation_ladder":[{"level":1,"change":"自主觉醒、首宠与升学"},{"level":2,"change":"校内训练、团队/赛事与多宠协作"},{"level":3,"change":"跨地区/更高学校与更专业赛事环境"}],
+  "information_release":{"method":"御兽规则通常由女主遇到训练难题、资源选择或比赛判断时自然出现，并马上影响方案。","guardrail":"百科知识若不改变训练/战术就应压缩。"},
+  "lifecycle":{"verified_scope":"CH001-120 clean + selected CH300/500/700 windows","observed_change":"从单宠升学逐步进入多宠、技能组合、公开赛事和更高环境；核心循环保持但问题复杂度上升。","limit":"CH822后源严重错序/污染，不据该文件复原完整后期。"},
+  "success_patterns":[{"pattern":"升级数值始终通过宠兽具体行为和公开测试可见"},{"pattern":"宠兽人格让训练、战斗和日常关系共用同一批事件"},{"pattern":"进入更高舞台时同步更换资源、知识和对手规则"}],
+  "failure_risks":[{"risk":"新宠只是新增技能栏，人物功能重复"},{"risk":"赛事过密导致剧情只剩胜负"},{"risk":"训练解释脱离具体决策形成百科堆砌"}],
+  "knowledge_atoms":[
+    {"knowledge_id":"QF_BEAST_REALITY_GOAL_AFTER_AWAKENING","knowledge_type":"OPENING","problem_solved":"能力觉醒如何避免与现实目标脱节","applicability":{"genres":["御兽","异能成长"]},"mechanism":"先给现实失败，再让觉醒改变升学/职业资格，使能力立刻对应一个可执行目标。","observable_result":"前三章能说清能力带来什么现实机会与下一步。","failure_mode":"觉醒后只展示酷炫能力，没有人生路线变化。","transfer_rule":"超凡能力首次出现时同步改变一个现实资格、资源或期限。","anti_copy_boundary":"不得复制0分考试、自主觉醒、具体御兽高中与人物。","evidence_chapter_ranges":["CH001-CH003"]},
+    {"knowledge_id":"QF_BEAST_PET_AS_AGENT_AND_RESOURCE","knowledge_type":"CHARACTER_ENGINE","problem_solved":"宠兽如何同时承担情感和升级而不两张皮","applicability":{"genres":["御兽","召唤"]},"mechanism":"宠兽拥有主动偏好和可观察反应；训练/进化方案既是资源管理，也是双方关系协商。","observable_result":"关系变化会改变训练、战斗或任务执行。","failure_mode":"宠兽只在战斗时出现，日常是技能图标。","transfer_rule":"每只核心宠兽至少拥有一个战术功能、一个关系需求和一个会改变方案的主动倾向。","anti_copy_boundary":"不得复制牙宝、小寻宝等宠兽与具体技能。","evidence_chapter_ranges":["CH005-CH030","selected CH500"]},
+    {"knowledge_id":"QF_BEAST_TRAIN_PUBLIC_PROOF_LOOP","knowledge_type":"PROGRESSION","problem_solved":"长期训练如何避免流水账","applicability":{"genres":["成长","竞技"]},"mechanism":"训练围绕具体短板，随后必须在比赛/任务中被公开验证；验证结果反过来产生新训练问题。","observable_result":"训练前后有可比较结果，且结果带来新资格/资源/限制。","failure_mode":"不断训练但没有外部测试，或比赛胜负与训练无关。","transfer_rule":"每个主要训练阶段都安排一次真实环境验证，并让结果改变下一周期计划。","anti_copy_boundary":"不得复制具体赛事、技能熟练度数值和训练动作。","evidence_chapter_ranges":["CH030-CH120","selected CH300,CH700"]},
+    {"knowledge_id":"QF_BEAST_MULTI_PET_FUNCTION_DIFFERENTIATION","knowledge_type":"STORY_ENGINE","problem_solved":"多宠长篇如何避免队伍膨胀同质化","applicability":{"cast":"multi-companion"},"mechanism":"不同宠兽的属性、技能、训练方式和性格制造不同问题，主角需要在资源和上场机会间做选择。","observable_result":"移除某只宠兽会缺少独特战术或关系功能。","failure_mode":"所有宠兽都按相同升级模板成长。","transfer_rule":"新增伙伴必须新增一种问题类型，而不只是增加战力。","anti_copy_boundary":"不得复制原作宠兽组合、属性和进化路线。","evidence_chapter_ranges":["CH060-CH120","selected CH500"]},
+    {"knowledge_id":"QF_BEAST_STAGE_UPGRADE_CHANGES_ENVIRONMENT","knowledge_type":"LIFECYCLE","problem_solved":"御兽几十万字后如何继续升级而不只抬战力","applicability":{"word_count":"50万字以上"},"mechanism":"旧舞台证明能力后，进入更高学校/赛事/地区；新舞台同步改变评价规则、资源、知识门槛和队伍策略。","observable_result":"地图升级后至少两项规则性条件变化。","failure_mode":"只换更强对手，训练和决策模式完全相同。","transfer_rule":"每次大阶段迁移同步重置评价标准和资源约束。","anti_copy_boundary":"不得复制原作学校、地区、赛事或星际路线。","evidence_chapter_ranges":["CH001-CH120","selected CH300,CH700"]}
+  ],
+  "anti_copy_boundary":["只迁移宠兽作为角色、训练验证、功能差异与舞台升级规律；不复制宠兽、技能、赛事、地图、学校和事件链。","CH822后污染/错序文本不得用于知识生成。"],"status":"MERGED"
+}
