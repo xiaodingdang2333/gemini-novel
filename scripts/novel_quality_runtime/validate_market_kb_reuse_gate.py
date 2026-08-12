@@ -5,7 +5,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from market_kb_retrieval_common import knowledge_inventory, load_knowledge_entries
+from market_kb_retrieval_common import knowledge_inventory
 
 ROOT = Path(__file__).resolve().parents[2]
 GATE_REF = "workflow/current/MARKET_KB_RETRIEVAL_AND_REUSE_GATE.json"
@@ -14,15 +14,12 @@ REUSE_REF = "工程元数据/KB_REUSE_OR_GAP_DECISION.json"
 CONSUMPTION_REF = "工程元数据/KB_CONSUMPTION_RECEIPT.json"
 
 PHASE_RANK = {
-    "P1_PROJECT_BRIEF": 1, "PROJECT_BRIEF": 1,
-    "P2_RESEARCH": 2, "RESEARCH": 2,
-    "P3_BOOK_DIRECTION": 3, "BOOK_DIRECTION": 3,
-    "P4_MASTER_PLAN": 4, "MASTER_PLAN": 4,
-    "P5_STORY_STAGE": 5, "STORY_STAGE": 5,
-    "P6_PUBLICATION_PACKAGE": 6, "PUBLICATION_PACKAGE": 6,
-    "P6_CHAPTER_PRODUCTION": 7, "P7_CHAPTER_PRODUCTION": 7,
-    "CURRENT_VOLUME_READY": 7, "CHAPTER_PRODUCTION": 7, "READY_TO_WRITE": 7,
-    "PUBLICATION_READY": 7, "P8_ROLLING_DETAIL": 8, "P9_UPLOAD_AND_FINISH": 9,
+    "P1_PROJECT_BRIEF": 1, "PROJECT_BRIEF": 1, "P2_RESEARCH": 2, "RESEARCH": 2,
+    "P3_BOOK_DIRECTION": 3, "BOOK_DIRECTION": 3, "P4_MASTER_PLAN": 4, "MASTER_PLAN": 4,
+    "P5_STORY_STAGE": 5, "STORY_STAGE": 5, "P6_PUBLICATION_PACKAGE": 6, "PUBLICATION_PACKAGE": 6,
+    "P6_CHAPTER_PRODUCTION": 7, "P7_CHAPTER_PRODUCTION": 7, "CURRENT_VOLUME_READY": 7,
+    "CHAPTER_PRODUCTION": 7, "READY_TO_WRITE": 7, "PUBLICATION_READY": 7,
+    "P8_ROLLING_DETAIL": 8, "P9_UPLOAD_AND_FINISH": 9,
 }
 
 
@@ -58,22 +55,30 @@ def require(project: Path, ref: str, code: str) -> dict:
     return read_json(path)
 
 
-def registered_title_author_pairs(root: Path) -> set[tuple[str, str]]:
-    registry = read_json(root / "market-kb/01_SAMPLE_REGISTRY.json")
-    samples = registry.get("samples") or {}
-    rows = samples.values() if isinstance(samples, dict) else samples if isinstance(samples, list) else []
+def registry_rows(payload: dict) -> list[dict]:
+    samples = payload.get("samples") or {}
+    if isinstance(samples, dict):
+        return [row for row in samples.values() if isinstance(row, dict)]
+    if isinstance(samples, list):
+        return [row for row in samples if isinstance(row, dict)]
+    return []
+
+
+def registered_title_author_pairs(root: Path, registry_refs: list[str]) -> set[tuple[str, str]]:
     pairs: set[tuple[str, str]] = set()
-    for row in rows:
-        if not isinstance(row, dict):
-            continue
-        title = str(row.get("title") or "").strip().casefold()
-        author = str(row.get("author") or "").strip().casefold()
-        if title and author:
-            pairs.add((title, author))
+    for ref in registry_refs:
+        path = root / ref
+        if not path.is_file():
+            fail("KB_SAMPLE_REGISTRY_MISSING", ref)
+        for row in registry_rows(read_json(path)):
+            title = str(row.get("title") or "").strip().casefold()
+            author = str(row.get("author") or "").strip().casefold()
+            if title and author:
+                pairs.add((title, author))
     return pairs
 
 
-def validate_project(root: Path, project: Path, gate: dict, inventory: dict, entries: list[dict]) -> dict:
+def validate_project(root: Path, project: Path, gate: dict, inventory: dict) -> dict:
     static = read_json(project / "00_PROJECT.json")
     state = read_json(project / "工程元数据/PROJECT_STATE.json")
     phase = str(state.get("phase") or "")
@@ -98,23 +103,27 @@ def validate_project(root: Path, project: Path, gate: dict, inventory: dict, ent
 
     retrieval = require(project, RETRIEVAL_REF, "KB_RETRIEVAL_RECEIPT_MISSING")
     if (
-        retrieval.get("schema_version") != "1.0"
-        or retrieval.get("status") != "PASS"
-        or retrieval.get("project_id") != project_id
-        or retrieval.get("workflow_version") != workflow_version
+        retrieval.get("schema_version") != "1.0" or retrieval.get("status") != "PASS"
+        or retrieval.get("project_id") != project_id or retrieval.get("workflow_version") != workflow_version
         or retrieval.get("kb_control_ref") != "market-kb/00_KB_CONTROL.json"
         or retrieval.get("kb_snapshot_id") != current_snapshot
         or retrieval.get("retrieval_algorithm") != "DETERMINISTIC_FULL_INDEX_SCAN_V1"
         or retrieval.get("index_snapshot_sha256") != inventory["index_snapshot_sha256"]
         or int(retrieval.get("indexed_source_file_count", 0) or 0) != inventory["source_file_count"]
         or int(retrieval.get("indexed_knowledge_entry_count", 0) or 0) != inventory["knowledge_entry_count"]
-        or retrieval.get("full_index_traversal") is not True
-        or retrieval.get("raw_sample_text_injected") is not False
+        or retrieval.get("full_index_traversal") is not True or retrieval.get("raw_sample_text_injected") is not False
     ):
         fail("KB_RETRIEVAL_RECEIPT_INVALID", project_id)
+
     query = retrieval.get("query_dimensions") or {}
-    if not str(query.get("target_platform") or "").strip() or not str(query.get("channel") or "").strip() or not str(query.get("genre_niche") or "").strip() or len(query.get("duties") or []) < 3:
+    if (
+        not str(query.get("target_platform") or "").strip()
+        or not str(query.get("channel") or "").strip()
+        or not str(query.get("genre_niche") or "").strip()
+        or len(query.get("duties") or []) < 3
+    ):
         fail("KB_RETRIEVAL_QUERY_DIMENSIONS_INSUFFICIENT", project_id)
+
     top_hits = retrieval.get("top_hits") or []
     if not top_hits:
         fail("KB_RETRIEVAL_TOP_HITS_MISSING", project_id)
@@ -136,6 +145,7 @@ def validate_project(root: Path, project: Path, gate: dict, inventory: dict, ent
         or len(reuse.get("duties") or []) < 3
     ):
         fail("KB_REUSE_OR_GAP_DECISION_INVALID", project_id)
+
     for duty in reuse.get("duties") or []:
         decision = str((duty or {}).get("decision") or "")
         selected = set((duty or {}).get("selected_knowledge_ids") or [])
@@ -148,10 +158,18 @@ def validate_project(root: Path, project: Path, gate: dict, inventory: dict, ent
         if decision != "REUSE_EXISTING" and not str((duty or {}).get("gap_description") or "").strip():
             fail("KB_REUSE_GAP_DESCRIPTION_MISSING", duty.get("duty_id"))
 
+    expected_registry_refs = gate.get("sample_registry_refs") or ["market-kb/01_SAMPLE_REGISTRY.json"]
     duplicate = reuse.get("duplicate_full_teardown_check") or {}
-    if duplicate.get("status") != "PASS" or duplicate.get("registry_ref") != "market-kb/01_SAMPLE_REGISTRY.json" or duplicate.get("all_registered_samples_checked") is not True:
-        fail("KB_DUPLICATE_TEARDOWN_CHECK_INVALID", project_id)
-    existing_pairs = registered_title_author_pairs(root)
+    actual_registry_refs = duplicate.get("registry_refs") or []
+    if (
+        duplicate.get("status") != "PASS"
+        or set(actual_registry_refs) != set(expected_registry_refs)
+        or len(actual_registry_refs) != len(expected_registry_refs)
+        or duplicate.get("all_registered_samples_checked") is not True
+    ):
+        fail("KB_DUPLICATE_TEARDOWN_CHECK_INVALID", {"project_id": project_id, "expected_registry_refs": expected_registry_refs})
+
+    existing_pairs = registered_title_author_pairs(root, expected_registry_refs)
     for proposal in duplicate.get("proposed_new_full_teardowns") or []:
         title = str((proposal or {}).get("title") or "").strip()
         author = str((proposal or {}).get("author") or "").strip()
@@ -175,6 +193,7 @@ def validate_project(root: Path, project: Path, gate: dict, inventory: dict, ent
         or consumption.get("no_sample_specific_expression_or_event_chain_injected") is not True
     ):
         fail("KB_CONSUMPTION_RECEIPT_INVALID", project_id)
+
     consumed_ids: set[str] = set()
     direction_ids: set[str] = set()
     for direction in directions:
@@ -192,8 +211,10 @@ def validate_project(root: Path, project: Path, gate: dict, inventory: dict, ent
             if not str((row or {}).get("use_for") or "").strip() or not str((row or {}).get("functional_transformation") or "").strip():
                 fail("KB_CONSUMPTION_TRANSFORMATION_MISSING", {"direction": did, "knowledge_id": kid})
             consumed_ids.add(kid)
+
     if len(consumed_ids) < 3 or int(consumption.get("distinct_consumed_knowledge_count", 0) or 0) != len(consumed_ids):
         fail("KB_CONSUMPTION_DISTINCT_KNOWLEDGE_INSUFFICIENT", {"actual": len(consumed_ids), "recorded": consumption.get("distinct_consumed_knowledge_count")})
+
     rejected_ids: set[str] = set()
     for row in consumption.get("rejected_high_relevance") or []:
         kid = str((row or {}).get("knowledge_id") or "")
@@ -204,13 +225,11 @@ def validate_project(root: Path, project: Path, gate: dict, inventory: dict, ent
         fail("KB_RETRIEVAL_TOP_HITS_NOT_FULLY_ACCOUNTED_FOR", sorted(top_ids - consumed_ids - rejected_ids))
 
     return {
-        "project": project.name,
-        "project_id": project_id,
-        "result": "PASS",
-        "phase": phase,
+        "project": project.name, "project_id": project_id, "result": "PASS", "phase": phase,
         "kb_snapshot_id": current_snapshot,
         "indexed_source_file_count": inventory["source_file_count"],
         "indexed_knowledge_entry_count": inventory["knowledge_entry_count"],
+        "sample_registry_count": len(expected_registry_refs),
         "distinct_consumed_knowledge_count": len(consumed_ids),
     }
 
@@ -219,7 +238,6 @@ def main() -> int:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT).resolve()
     gate = read_json(root / GATE_REF)
     inventory = knowledge_inventory(root)
-    entries = load_knowledge_entries(root)
     registry = read_json(root / "workflow/PROJECT_REGISTRY.json")
     results = []
     for row in registry.get("projects") or []:
@@ -229,9 +247,9 @@ def main() -> int:
         if not rel:
             continue
         project = root / rel
-        if not (project / "00_PROJECT.json").is_file() or not (project / "工程元数据/PROJECT_STATE.json").is_file() or not (project / "工程元数据/PROJECT_BRIEF.json").is_file():
+        if not all((project / ref).is_file() for ref in ["00_PROJECT.json", "工程元数据/PROJECT_STATE.json", "工程元数据/PROJECT_BRIEF.json"]):
             continue
-        results.append(validate_project(root, project, gate, inventory, entries))
+        results.append(validate_project(root, project, gate, inventory))
     print(json.dumps({"result": "PASS", "gate_id": gate.get("gate_id"), "inventory": inventory, "projects": results}, ensure_ascii=False, indent=2))
     return 0
 
