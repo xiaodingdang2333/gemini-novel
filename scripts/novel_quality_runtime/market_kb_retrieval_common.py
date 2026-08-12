@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -67,34 +68,44 @@ def _walk_atoms(value: Any, prefix: str = "root") -> list[tuple[str, dict[str, A
     return out
 
 
+def _book_knowledge_atoms(payload: Any) -> list[tuple[str, dict[str, Any]]]:
+    if not isinstance(payload, dict):
+        return []
+    rows = payload.get("knowledge_atoms")
+    if not isinstance(rows, list):
+        return []
+    return [
+        (f"root.knowledge_atoms[{i}]", row)
+        for i, row in enumerate(rows)
+        if isinstance(row, dict)
+    ]
+
+
 def _knowledge_id(path: Path, locator: str, record: dict[str, Any]) -> str:
     for key in ("knowledge_id", "id", "pattern_id", "model_id"):
         val = str(record.get(key) or "").strip()
         if val:
             return val
-    stem = re.sub(r"[^0-9A-Za-z_\-]+", "_", path.stem).strip("_") or "KB"
+    path_key = f"{path.parent.name}_{path.stem}"
+    stem = re.sub(r"[^0-9A-Za-z_\-]+", "_", path_key).strip("_") or "KB"
     loc = re.sub(r"[^0-9A-Za-z_\-]+", "_", locator).strip("_")
     return f"AUTO_{stem}_{loc}"
 
 
 def load_knowledge_entries(root: Path) -> list[dict[str, Any]]:
     entries: list[dict[str, Any]] = []
-    seen: set[tuple[str, str]] = set()
+    seen_source_ids: set[tuple[str, str]] = set()
     for path in discover_knowledge_sources(root):
         rel = path.relative_to(root).as_posix()
         payload = _read_json(path)
-        atoms = _walk_atoms(payload)
+        atoms = _book_knowledge_atoms(payload) if path.name == "BOOK_TEARDOWN.json" else _walk_atoms(payload)
         for locator, record in atoms:
             knowledge_id = _knowledge_id(path, locator, record)
-            key = (rel, knowledge_id)
-            if key in seen:
+            source_key = (rel, knowledge_id)
+            if source_key in seen_source_ids:
                 continue
-            seen.add(key)
-            knowledge_type = str(
-                record.get("knowledge_type")
-                or record.get("knowledge_role")
-                or path.stem
-            )
+            seen_source_ids.add(source_key)
+            knowledge_type = str(record.get("knowledge_type") or record.get("knowledge_role") or path.stem)
             entries.append({
                 "knowledge_id": knowledge_id,
                 "knowledge_type": knowledge_type,
@@ -103,6 +114,10 @@ def load_knowledge_entries(root: Path) -> list[dict[str, Any]]:
                 "record": record,
             })
     entries.sort(key=lambda row: (row["source_ref"], row["knowledge_id"]))
+    counts = Counter(row["knowledge_id"] for row in entries)
+    duplicates = sorted(kid for kid, count in counts.items() if count > 1)
+    if duplicates:
+        raise ValueError("market-kb knowledge_id must be globally unique: " + ", ".join(duplicates))
     return entries
 
 
