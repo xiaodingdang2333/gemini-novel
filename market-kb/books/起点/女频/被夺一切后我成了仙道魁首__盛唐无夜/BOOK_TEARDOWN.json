@@ -1,0 +1,22 @@
+{
+  "schema_version":"1.0","sample_id":"QIDIAN-F-DAO-CHAMPION-20260813","title":"被夺一切后我成了仙道魁首","author":"盛唐无夜","platform":"起点","channel":"女频",
+  "source":{"source_ref":"conversation-upload:被夺一切后我成了仙道魁首(盛唐无夜).txt","content_sha256":"16257ee60a3fa8e9177a87c2d59419b9ace4f8b9059608bebb5dd13026d54743","chapter_count_detected":504},
+  "source_quality_map_ref":"market-kb/books/起点/女频/被夺一切后我成了仙道魁首__盛唐无夜/SOURCE_QUALITY_MAP.json","teardown_scope":"PARTIAL_VERIFIED_WINDOWS",
+  "opening":{"ch001":"面对‘是否回到最初改变一切’的诱惑，女主明确拒绝回头，先用选择而不是受害经历定义主体性。","ch001_ch003":"贫困现实、仙门测试和资质差异迅速把抽象‘向前’转成争取修行资格的行动。","ch001_ch010":"隐藏/特殊资质、入门与功法资源逐步兑现，成长路径形成可追踪台阶。","ch001_ch030":"早期任务、修炼、资源争夺和秘境/大比等阶段目标出现；因源污染，CH016后仅使用核验窗口。"},
+  "story_engine":{"engine":"阶段目标明确的修炼成长 + 资源选择 + 能力组合与地图迁移","repeatable_unit":"获得阶段目标→选择功法/任务/资源→实际修炼或争夺→能力状态改变→进入更高阶段/地图","longform_requirement":"升级要同时改变可做之事、资源结构和责任，不能只抬境界。"},
+  "stage_and_volume_loops":[{"stage":"修炼阶段","loop":"目标门槛→选择资源/法门→修炼验证→能力变化→新门槛"},{"stage":"地图/关系","loop":"旧区域完成阶段目标→进入秘境/新域/更高组织→新规则与伙伴资源重新组合"}],
+  "character_relationship_engines":[{"engine":"主体性由拒绝与选择证明","mechanism":"女主面对回档、家族、资源和修炼路径时主动决定并承担后果。"},{"engine":"伙伴作为能力/资源互补","mechanism":"伙伴与灵兽不是只陪伴，而能改变路线、资源和战斗/修炼选择。"}],
+  "resource_or_progression_loop":{"resources":["资质/神通","功法","任务资源","秘境机会","伙伴/灵兽","境界"],"loop":"能力证明换取新资源和机会；每个新资源要求新的取舍、暴露风险或地图。"},
+  "escalation_ladder":[{"level":1,"change":"贫困个人争取入仙门"},{"level":2,"change":"宗门任务、法门与秘境阶段竞争"},{"level":3,"change":"跨区域、更多伙伴/资源与更高境界选择"}],
+  "information_release":{"method":"体系知识主要在选择功法、完成任务、理解神通或进入新区域时出现，并直接影响修炼决策。","guardrail":"境界/法门名词不能替代状态变化。"},
+  "lifecycle":{"verified_scope":"CH001-015 clean + selected clean checkpoints through CH503","observed_change":"个人资格争夺扩展为宗门资源、秘境、伙伴与跨区域修行。","limit":"中段大量抓取污染，不重建连续剧情链。"},
+  "success_patterns":[{"pattern":"第一章用拒绝回档明确价值方向，后续成长不是单纯复仇"},{"pattern":"阶段目标和资源门槛让升级有具体行动而非抽象修炼"}],
+  "failure_risks":[{"risk":"成熟修仙模板会吞没书籍专属差异"},{"risk":"境界提升但目标/责任不变会形成假升级"},{"risk":"角色过强且资源不断送上门会削弱选择成本"}],
+  "knowledge_atoms":[
+    {"knowledge_id":"QF_DAO_AGENCY_BY_REFUSAL_AND_FORWARD_CHOICE","knowledge_type":"CHARACTER_ENGINE","problem_solved":"受害/重来型女主如何避免主体性被前世经历吞掉","applicability":{"channel":"女频"},"mechanism":"开篇让主角面对看似最优的回退选项，主动拒绝并选择带代价的新路线。","observable_result":"读者先知道她要成为什么样的人，再知道她会获得什么。","failure_mode":"重生只是为了提前拿答案和打脸。","transfer_rule":"高主体性开篇优先给一个不可逆选择，而不是一串受害清单。","anti_copy_boundary":"不得复制回到最初的具体提示、家族人物和仙门测试。","evidence_chapter_ranges":["CH001-CH003"]},
+    {"knowledge_id":"QF_DAO_PROGRESS_WITH_STAGE_GATE","knowledge_type":"PROGRESSION","problem_solved":"幻想升级如何让读者持续知道下一步","applicability":{"genres":["仙侠","幻想成长"]},"mechanism":"每阶段存在明确资格/任务/秘境/大比等门槛，资源与修炼围绕跨过门槛组织。","observable_result":"当前目标、需要资源和完成条件可被清楚回答。","failure_mode":"只说要变强，没有阶段完成标准。","transfer_rule":"长升级线拆成可闭环门槛，每次跨越后更换问题类型。","anti_copy_boundary":"不得复制具体宗门、秘境、境界与神通。","evidence_chapter_ranges":["CH002-CH015","selected CH028,CH050,CH100"]},
+    {"knowledge_id":"QF_DAO_NEW_RESOURCE_REQUIRES_NEW_DECISION","knowledge_type":"STORY_ENGINE","problem_solved":"资源不断增加如何避免纯堆数值","applicability":{"genres":["成长","冒险"]},"mechanism":"新功法、神通、灵物或伙伴必须迫使主角改变训练、路线、暴露或合作决策。","observable_result":"获得资源后的行动空间发生变化。","failure_mode":"资源只是战力+1。","transfer_rule":"每个重要资源都回答‘它让主角多了什么选择，同时多了什么成本’。","anti_copy_boundary":"不得复制青帝、具体功法、灵兽和宝物。","evidence_chapter_ranges":["CH007-CH015","selected CH150,CH200,CH300"]},
+    {"knowledge_id":"QF_DAO_MAP_UPGRADE_RECONFIGURES_RESOURCES","knowledge_type":"LIFECYCLE","problem_solved":"幻想长篇地图升级如何不是换背景","applicability":{"word_count":"50万字以上"},"mechanism":"进入新区域时资源来源、竞争者、知识和伙伴功能重新配置，使旧能力要重新组合。","observable_result":"新地图至少改变两项决策条件。","failure_mode":"只是敌人境界更高。","transfer_rule":"地图迁移同时更换资源约束和阶段目标。","anti_copy_boundary":"不得复制原作地域、宗门和具体路线。","evidence_chapter_ranges":["selected CH100,CH200,CH300,CH500"]}
+  ],
+  "anti_copy_boundary":["只吸收主体性选择、阶段门槛、资源—决策与地图升级规律；不复制神通、功法、宗门、人物和事件链。","污染章节不得用于具体结构复原。"],"status":"MERGED"
+}
