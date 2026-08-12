@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "pattern_set_id": "QIDIAN_FEMALE_STRUCTURED_PATTERNS_20260813",
+  "status": "ACTIVE",
+  "platform": "起点",
+  "channel": "女频",
+  "source_scope": "7 user-provided texts with PARTIAL_VERIFIED_WINDOWS and per-book SOURCE_QUALITY_MAP",
+  "source_books": [
+    "秩序游戏","逆霖","御兽从零分开始","天灾第十年跟我去种田","宋檀记事","被夺一切后我成了仙道魁首","伪像报告"
+  ],
+  "patterns": [
+    {
+      "id": "QF_ARC_PAYOFF_LEAVES_PERMISSION_OR_ASSET_DELTA",
+      "knowledge_role": "STRUCTURAL_KNOWLEDGE",
+      "duty": "单元/阶段闭环转成长篇状态",
+      "pattern": "局部问题解决后必须留下可复用的权限、职业身份、资产、资源、关系义务或行动资格之一；下一阶段从这个新状态产生，而不是复位再换一个同类事件。",
+      "evidence_samples": ["秩序游戏","逆霖","天灾第十年跟我去种田","宋檀记事"],
+      "evidence_atoms": ["QF_ORDER_FIRST_ARC_TO_CAREER","QF_NILIN_EVIDENCE_CHANGES_PERMISSION","QF_DISASTER_TASK_LEAVES_ASSET_DELTA","QF_SONGTAN_MICROPROJECT_COMPOUNDING"],
+      "quality_test": "阶段闭环后至少能列出一项永久状态delta，并解释它如何制造下一阶段问题。",
+      "anti_copy_boundary": "不得复制样本职业、组织、领地、产品、案件或具体事件链。"
+    },
+    {
+      "id": "QF_STABLE_MOTHER_LOOP_ROTATES_CONSTRAINT_AND_FUNCTION",
+      "knowledge_role": "STRUCTURAL_KNOWLEDGE",
+      "duty": "50万字以上长篇防重复",
+      "pattern": "可以保留读者熟悉的母循环，但每次重复至少改变一种约束和一种冲突功能，例如从个人资源到团队执行、从训练到公开验证、从生产到公共责任、从单案真相到制度处置。",
+      "evidence_samples": ["御兽从零分开始","天灾第十年跟我去种田","宋檀记事","秩序游戏"],
+      "evidence_atoms": ["QF_BEAST_TRAIN_PUBLIC_PROOF_LOOP","QF_DISASTER_REPEAT_LOOP_NEW_CONSTRAINT","QF_SONGTAN_PRODUCT_PROOF_TO_NEXT_DEMAND","QF_ORDER_LOOP_FUNCTION_ROTATION"],
+      "quality_test": "连续三个核心循环若约束、解法和状态结果均同类，标记MOTHER_LOOP_STAGNATION。",
+      "anti_copy_boundary": "只复用循环变异原则，不复制赛事、灾害、产品、游戏规则或原作推进顺序。"
+    },
+    {
+      "id": "QF_NONHUMAN_COMPANION_THREE_FUNCTION_TEST",
+      "knowledge_role": "STRUCTURAL_KNOWLEDGE",
+      "duty": "宠兽/动物/非人伙伴长期可写性",
+      "pattern": "核心非人伙伴至少同时具备不可替代的任务/战术功能、会改变相处方式的关系需求、以及能迫使主角调整方案的主动倾向；三者缺一，伙伴容易退化成技能栏或卖萌挂件。",
+      "evidence_samples": ["御兽从零分开始","天灾第十年跟我去种田"],
+      "evidence_atoms": ["QF_BEAST_PET_AS_AGENT_AND_RESOURCE","QF_BEAST_MULTI_PET_FUNCTION_DIFFERENTIATION","QF_DISASTER_ANIMAL_RELATIONSHIP_HAS_JOB"],
+      "quality_test": "移除该非人角色后，若任务方案、关系状态和决策都几乎不变，标记COMPANION_DECORATION_RISK。",
+      "anti_copy_boundary": "不得复制具体宠兽、动物、技能、训练方式或人与动物事件。"
+    },
+    {
+      "id": "QF_HIGH_CONCEPT_CONCRETE_CONSTRAINT_BEFORE_LORE",
+      "knowledge_role": "STRUCTURAL_KNOWLEDGE",
+      "duty": "高概念开篇落地",
+      "pattern": "高概念出现前或同时先建立主角不可忽略的现实限制/损失，再让异常逐级侵入并改变一个具体选择；世界规则随后按行动需要解释。",
+      "evidence_samples": ["伪像报告","秩序游戏","逆霖"],
+      "evidence_atoms": ["QF_PSEUDO_CONSTRAINT_BEFORE_MECHANISM","QF_ORDER_REALITY_INTRUSION_LADDER","QF_NILIN_ACCUSATION_TO_EVIDENCE"],
+      "quality_test": "前三章必须能回答：主角原本受什么现实约束、异常改变了什么选择、第一次证据/结果是什么。",
+      "anti_copy_boundary": "不得复制老年濒死、规则游戏、古代冤案等具体开篇配置。"
+    },
+    {
+      "id": "QF_NEW_RESOURCE_MUTATES_DECISION_SPACE",
+      "knowledge_role": "STRUCTURAL_KNOWLEDGE",
+      "duty": "升级/资源获得防数值化",
+      "pattern": "重要新能力、宠兽、功法、权限或信息不能只增加强度；它必须增加新的可选方案，同时带来新的训练、暴露、责任、协作或资源分配成本。",
+      "evidence_samples": ["御兽从零分开始","被夺一切后我成了仙道魁首","秩序游戏","伪像报告"],
+      "evidence_atoms": ["QF_BEAST_STAGE_UPGRADE_CHANGES_ENVIRONMENT","QF_DAO_NEW_RESOURCE_REQUIRES_NEW_DECISION","QF_ORDER_POWER_COST_IDENTITY_EROSION","QF_PSEUDO_NONLEVEL_PROGRESS_BY_OPTION_SPACE"],
+      "quality_test": "重大升级后若主角只是用同一种解法更快解决问题，标记RESOURCE_STATIC_BONUS。",
+      "anti_copy_boundary": "不得复制具体技能、神通、人格能力、伪像或升级节点。"
+    }
+  ],
+  "aliases_to_existing_kb": [
+    {"candidate":"阶段结束留下永久变化","covered_by":["STATE_VARIABLE_PROGRESS_TEST","IRREVERSIBLE_ARC_STATE_CHANGE"],"decision":"KEEP_QIDIAN_FEMALE_SPECIALIZATION","reason":"本批进一步明确了单元型/经营型起点女频中权限或资产delta如何成为下一阶段入口。"},
+    {"candidate":"循环要换冲突功能","covered_by":["CONFLICT_FUNCTION_ROTATION","PAYOFF_GENERATES_NEXT_PROBLEM_CLASS"],"decision":"KEEP_QIDIAN_FEMALE_SPECIALIZATION","reason":"本批增加了稳定母循环与约束轮换的具体长篇使用条件。"},
+    {"candidate":"升级要改变决策空间","covered_by":["MECHANISM_DECISION_SPACE_MUTATION","PERMISSION_OBLIGATION_SCALE_SYNC"],"decision":"KEEP_AS_CROSS_SAMPLE_CONFIRMATION","reason":"新样本覆盖御兽、仙侠、规则悬疑和非数值成长四种女频结构。"},
+    {"candidate":"设定必须改变行动","covered_by":["INFORMATION_MUST_CHANGE_ACTION"],"decision":"NO_NEW_PATTERN","reason":"已有规则足够，不重复晋升。"},
+    {"candidate":"高能力角色需要代价/权限摩擦","covered_by":["COMPETENCE_NEEDS_DECISION_COST_OR_BLIND_SPOT"],"decision":"NO_NEW_PATTERN","reason":"逆霖与秩序只作为新证据源，不另造同义规则。"}
+  ],
+  "writing_context_policy": "Only abstract pattern, quality_test and anti_copy_boundary may enter new-project planning; source titles and evidence atoms are retrieval/audit metadata, not prose-generation material."
+}
