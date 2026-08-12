@@ -176,11 +176,12 @@ def validate_market_kb_coverage(
 
     check = require_file(project, SAMPLE_COVERAGE_CHECK_REF, "SAMPLE_COVERAGE_CHECK_MISSING")
     if (
-        check.get("schema_version") != "1.0"
+        check.get("schema_version") != "1.1"
         or check.get("project_id") != project_id
         or check.get("workflow_version") != project_version
         or check.get("decision") not in {"NO_INCREMENTAL_SAMPLE_REQUIRED", "INCREMENTAL_SAMPLE_REQUIRED"}
-        or check.get("kb_manifest_ref") != "market-kb/12_KB_MANIFEST.json"
+        or check.get("kb_control_ref") != "market-kb/00_KB_CONTROL.json"
+        or check.get("foundation_manifest_ref") != "market-kb/12_KB_MANIFEST.json"
         or check.get("coverage_matrix_ref") != "market-kb/02_GENRE_COVERAGE_MATRIX.json"
         or missing(check.get("target_coverage_key"))
         or missing(check.get("evidence_refs"))
@@ -192,19 +193,25 @@ def validate_market_kb_coverage(
         if not (root / rel).exists() and not (project / rel).exists():
             fail("SAMPLE_COVERAGE_EVIDENCE_REF_MISSING", str(ref))
 
-    manifest = read_json(root / str(check["kb_manifest_ref"]))
+    control = read_json(root / str(check["kb_control_ref"]))
+    foundation_manifest = read_json(root / str(check["foundation_manifest_ref"]))
     matrix = read_json(root / str(check["coverage_matrix_ref"]))
     coverage_rows = matrix.get("coverage_by_platform_channel_role") or {}
     key = str(check["target_coverage_key"])
     decision = check.get("decision")
 
+    if missing(control.get("snapshot_id")) or missing(control.get("sample_count")):
+        fail("MARKET_KB_CONTROL_INVALID")
+    if missing(foundation_manifest.get("snapshot_id")):
+        fail("MARKET_KB_FOUNDATION_MANIFEST_INVALID")
+
     if decision == "NO_INCREMENTAL_SAMPLE_REQUIRED":
         if check.get("coverage_status") != "COVERED":
             fail("SAMPLE_COVERAGE_NO_INCREMENTAL_STATUS_INVALID", check.get("coverage_status"))
-        if check.get("kb_snapshot_id_before") != manifest.get("snapshot_id"):
+        if check.get("kb_snapshot_id_before") != control.get("snapshot_id"):
             fail(
                 "SAMPLE_COVERAGE_SNAPSHOT_NOT_CURRENT",
-                {"receipt": check.get("kb_snapshot_id_before"), "current": manifest.get("snapshot_id")},
+                {"receipt": check.get("kb_snapshot_id_before"), "current": control.get("snapshot_id")},
             )
         row = coverage_rows.get(key)
         if not isinstance(row, dict) or "COVERED" not in str(row.get("status") or ""):
@@ -214,7 +221,7 @@ def validate_market_kb_coverage(
             "result": "PASS",
             "decision": decision,
             "target_coverage_key": key,
-            "kb_snapshot_id": manifest.get("snapshot_id"),
+            "kb_snapshot_id": control.get("snapshot_id"),
         }
 
     if check.get("coverage_status") != "GAP_FOUND" or not check.get("gap_reasons") or not check.get("required_incremental_scope"):
@@ -222,14 +229,14 @@ def validate_market_kb_coverage(
 
     receipt = require_file(project, MARKET_KB_INCREMENTAL_RECEIPT_REF, "MARKET_KB_INCREMENTAL_RECEIPT_MISSING")
     if (
-        receipt.get("schema_version") != "1.0"
+        receipt.get("schema_version") != "1.1"
         or receipt.get("project_id") != project_id
         or receipt.get("workflow_version") != project_version
         or receipt.get("status") != "PASS"
         or receipt.get("coverage_check_ref") != SAMPLE_COVERAGE_CHECK_REF
         or receipt.get("transaction_protocol") != "KB_BATCH_MERGE"
         or receipt.get("transaction_status") != "COMMITTED"
-        or receipt.get("kb_manifest_ref") != "market-kb/12_KB_MANIFEST.json"
+        or receipt.get("kb_control_ref") != "market-kb/00_KB_CONTROL.json"
         or receipt.get("target_coverage_key") != key
         or int(receipt.get("sample_count_added", 0) or 0) < 1
         or not receipt.get("sample_refs")
@@ -253,10 +260,10 @@ def validate_market_kb_coverage(
         if not (root / str(ref)).exists():
             fail("MARKET_KB_INCREMENTAL_SAMPLE_REF_MISSING", ref)
 
-    if receipt.get("kb_snapshot_id_after") != manifest.get("snapshot_id"):
+    if receipt.get("kb_snapshot_id_after") != control.get("snapshot_id"):
         fail(
             "MARKET_KB_INCREMENTAL_SNAPSHOT_NOT_CURRENT",
-            {"receipt": receipt.get("kb_snapshot_id_after"), "current": manifest.get("snapshot_id")},
+            {"receipt": receipt.get("kb_snapshot_id_after"), "current": control.get("snapshot_id")},
         )
     if receipt.get("kb_snapshot_id_after") == check.get("kb_snapshot_id_before"):
         fail("MARKET_KB_INCREMENTAL_SNAPSHOT_DID_NOT_ADVANCE")
