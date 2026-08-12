@@ -12,6 +12,18 @@ CURRENT_ADDITIONS = {
     "scripts/novel_quality_runtime/validate_quality_authority.py": "runtime",
     "scripts/novel_automation/semantic_evidence.py": "runtime",
     "tests/novel_automation/test_workflow_314_quality_convergence.py": "test",
+    "scripts/market_kb_retrieval.py": "runtime",
+    "scripts/novel_quality_runtime/market_kb_retrieval_common.py": "runtime",
+    "scripts/novel_quality_runtime/validate_market_kb_reuse_gate.py": "runtime",
+    "tests/novel_automation/test_workflow_314_market_kb_retrieval_reuse_gate.py": "test",
+    "workflow/current/MARKET_KB_RETRIEVAL_AND_REUSE_GATE.json": "machine_gate",
+    "workflow/current/MARKET_KB_RETRIEVAL_AND_REUSE_POLICY.md": "human_policy",
+    "workflow/current/KB_RETRIEVAL_RECEIPT.schema.json": "schema",
+    "workflow/current/KB_REUSE_OR_GAP_DECISION.schema.json": "schema",
+    "workflow/current/KB_CONSUMPTION_RECEIPT.schema.json": "schema",
+    "market-kb/BOOK_TEARDOWN.schema.json": "schema",
+    "market-kb/SOURCE_QUALITY_MAP.schema.json": "schema",
+    "market-kb/README.md": "human_market_kb_entry",
 }
 HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")
 
