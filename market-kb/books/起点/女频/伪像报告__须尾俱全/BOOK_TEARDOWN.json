@@ -1,0 +1,22 @@
+{
+  "schema_version":"1.0","sample_id":"QIDIAN-F-PSEUDOIMAGE-20260813","title":"伪像报告","author":"须尾俱全","platform":"起点","channel":"女频",
+  "source":{"source_ref":"conversation-upload:伪像报告(须尾俱全).txt","content_sha256":"53cd667b41b9883a7bbe965f46897f9f1e4f93b3604011235ef8aefd3136db2b","chapter_count_detected":598},
+  "source_quality_map_ref":"market-kb/books/起点/女频/伪像报告__须尾俱全/SOURCE_QUALITY_MAP.json","teardown_scope":"PARTIAL_VERIFIED_WINDOWS",
+  "opening":{"ch001":"以年迈、身体脆弱且临近死亡的麦明河开场，异常首先与极具体的身体限制和后悔绑定，而不是先展示战力。","ch001_ch003":"死亡/幻觉与医院现实不断互相否定，主角需要判断哪个世界可信；身体弱势本身成为决策成本。","ch001_ch010":"视角转到金雪梨，再回到麦明河；不同人物从不同入口接触巢穴/伪像规则，读者通过交叉证据拼世界。","ch001_ch030":"麦明河、金雪梨、柴司多线并进，同一机制在求生、猎取、追踪与身份辨认中显示不同用途，群像并非平行短篇。"},
+  "story_engine":{"engine":"多POV角色各自追求 + 共享异常规则/物件造成交叉因果","repeatable_unit":"某角色带着私人目标进入异常→发现规则局部版本→用/误用伪像→结果影响另一角色的目标或信息→视角切换验证/推翻理解","longform_requirement":"每次换POV必须改变共享世界状态或另一条线的信息，不允许独立单元互不相干。"},
+  "stage_and_volume_loops":[{"stage":"单POV异常","loop":"身体/职业/关系限制→接触伪像或巢穴→试探规则→付出代价→获得局部事实"},{"stage":"群像交叉","loop":"不同角色的局部事实互相矛盾/补足→共同对象或事件交汇→认知模型更新→新的追逐/选择"}],
+  "character_relationship_engines":[{"engine":"不同能力边界制造互补","mechanism":"角色的年龄、职业、身体和猎人经验不同，对同一规则能做与不能做的事情不同。"},{"engine":"信息交叉重估","mechanism":"角色先依据自身经历判断他人/规则，后由其他POV提供证据修正。"}],
+  "resource_or_progression_loop":{"resources":["伪像使用条件","巢穴规则知识","人物网络","现实身份/身体状态"],"loop":"不是战力升级，而是知道更多规则、拥有更多可行方案，同时旧信息可能被新POV改写。"},
+  "escalation_ladder":[{"level":1,"change":"个人濒死与单一异常空间"},{"level":2,"change":"猎人职业、多个伪像与城市追逐"},{"level":3,"change":"多个POV围绕共享规则/对象形成互相影响的网络"}],
+  "information_release":{"method":"规则真相不由统一旁白颁布，而由不同角色在不同成本下验证；同一概念可先呈现矛盾版本。","guardrail":"切视角必须新增证据或改变前一视角的解释。"},
+  "lifecycle":{"verified_scope":"CH001-030 clean + selected target prefixes to late chapters","observed_change":"从个人异常求生扩展到职业猎人、城市行动、多角色因果网络；不是等级数值驱动。","limit":"CH031后正文大量混排污染，只使用逐窗核验前缀。"},
+  "success_patterns":[{"pattern":"角色限制先于机制，异常因此直接改变具体生存选择"},{"pattern":"多POV不是换镜头，而是用不同证据拼同一规则"},{"pattern":"不靠等级也能通过信息、关系和可行方案变化形成进度"}],
+  "failure_risks":[{"risk":"POV过多而没有共享因果对象会碎片化"},{"risk":"规则过于含糊导致读者无法建立预测"},{"risk":"只有信息升级没有现实状态变化会显得绕"}],
+  "knowledge_atoms":[
+    {"knowledge_id":"QF_PSEUDO_CONSTRAINT_BEFORE_MECHANISM","knowledge_type":"OPENING","problem_solved":"怪异高概念怎样避免角色像机制导游","applicability":{"genres":["怪谈","规则幻想","社会悬疑"]},"mechanism":"先把主角的身体、生活和迫切遗憾建立清楚，再让异常改变这些已知限制。","observable_result":"机制出现时读者立即知道它为什么对这个人重要。","failure_mode":"先展示世界奇观，人物只是解释工具。","transfer_rule":"高概念开篇先立人物不可忽略的现实约束。","anti_copy_boundary":"不得复制老年女主、生命示警器、医院巢穴和采雏菊意象。","evidence_chapter_ranges":["CH001-CH004"]},
+    {"knowledge_id":"QF_PSEUDO_POV_CROSSVALIDATES_RULE","knowledge_type":"INFORMATION_RELEASE","problem_solved":"多视角怎样服务规则悬疑而不是分散注意","applicability":{"pov":"ensemble"},"mechanism":"不同POV接触同一世界规则的不同侧面，后一视角要验证、反驳或补足前一视角。","observable_result":"换POV后读者对同一规则的可预测性提高或被有证据地修正。","failure_mode":"每个POV讲完全独立的故事。","transfer_rule":"每次视角切换至少改变一条共享事实或另一个角色的决策空间。","anti_copy_boundary":"不得复制麦明河、金雪梨、柴司及其具体异常。","evidence_chapter_ranges":["CH001-CH030"]},
+    {"knowledge_id":"QF_PSEUDO_NONLEVEL_PROGRESS_BY_OPTION_SPACE","knowledge_type":"PROGRESSION","problem_solved":"无升级文如何制造成长和阶段感","applicability":{"progression":"non-numeric"},"mechanism":"进度体现在规则理解、可用工具、盟友/敌人网络和可选方案扩张，同时每种方案有条件限制。","observable_result":"角色没有更高等级，但能处理此前无法处理的问题。","failure_mode":"只积累设定知识，不改变任何选择。","transfer_rule":"非数值成长用‘可行方案集合’变化衡量。","anti_copy_boundary":"不得复制伪像具体功能和猎人行业规则。","evidence_chapter_ranges":["CH005-CH030","selected CH100,CH200,CH300 prefixes"]},
+    {"knowledge_id":"QF_PSEUDO_ENSEMBLE_SHARED_CAUSAL_OBJECT","knowledge_type":"LIFECYCLE","problem_solved":"大群像长期连载如何不散","applicability":{"cast":"multi-pov"},"mechanism":"让多条人物线持续围绕共享规则、物件、追逐对象或后果发生因果交换；角色可暂不相见，但行为会改变别人的环境。","observable_result":"任一主线重大行动能在另一POV留下可追踪后果。","failure_mode":"每条线只能靠最后强行会师连接。","transfer_rule":"群像长期线需要共享因果资产，不只共享世界观。","anti_copy_boundary":"不得复制具体伪像、巢穴和人物关系。","evidence_chapter_ranges":["CH010-CH030","selected late target prefixes"]}
+  ],
+  "anti_copy_boundary":["只吸收约束优先、多POV交叉验证、非数值进度和共享因果对象；不复制伪像/巢穴、人物、具体规则和事件链。","CH031后污染正文仅允许逐窗验证。"],"status":"MERGED"
+}
