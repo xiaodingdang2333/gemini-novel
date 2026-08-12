@@ -9,10 +9,12 @@ on:
       - 'CURRENT.json'
       - 'README.md'
       - 'workflow/**'
+      - 'market-kb/**'
       - 'server-integration/**'
       - 'server-write-requests/**'
       - 'sample-requests/**'
       - 'sample-results/**'
+      - 'scripts/market_kb_retrieval.py'
       - 'scripts/novel_quality_runtime/**'
       - 'scripts/novel_automation/**'
       - 'tests/novel_automation/**'
@@ -28,10 +30,12 @@ on:
       - 'CURRENT.json'
       - 'README.md'
       - 'workflow/**'
+      - 'market-kb/**'
       - 'server-integration/**'
       - 'server-write-requests/**'
       - 'sample-requests/**'
       - 'sample-results/**'
+      - 'scripts/market_kb_retrieval.py'
       - 'scripts/novel_quality_runtime/**'
       - 'scripts/novel_automation/**'
       - 'tests/novel_automation/**'
@@ -59,7 +63,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Compile current runtimes
-        run: python -m compileall -q scripts/novel_quality_runtime scripts/novel_automation scripts/validate_novel_project_layout.py scripts/validate_server_integration_contracts.py
+        run: python -m compileall -q scripts/market_kb_retrieval.py scripts/novel_quality_runtime scripts/novel_automation scripts/validate_novel_project_layout.py scripts/validate_server_integration_contracts.py
       - name: Run fail-closed promotion regression tests
         run: |
           python tests/novel_automation/test_git_review_receipt.py
@@ -70,6 +74,8 @@ jobs:
           python tests/novel_automation/test_formal_change_gate.py
       - name: Run 3.1.4 quality convergence regression tests
         run: python tests/novel_automation/test_workflow_314_quality_convergence.py
+      - name: Run market-KB hard-gate regression tests
+        run: python tests/novel_automation/test_workflow_314_market_kb_retrieval_reuse_gate.py
       - name: Enforce formal text change integrity
         env:
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
@@ -87,5 +93,7 @@ jobs:
         run: python scripts/novel_quality_runtime/test_sample_selection_5n_gate.py
       - name: Run long-batch execution policy tests
         run: python scripts/novel_quality_runtime/test_long_batch_execution_policy.py
+      - name: Validate full market-KB retrieval, reuse and consumption gate
+        run: python scripts/novel_quality_runtime/validate_market_kb_reuse_gate.py .
       - name: Validate workflow, server contracts, project state and chapter evidence chain
         run: python scripts/novel_quality_runtime/validate_workflow.py .
