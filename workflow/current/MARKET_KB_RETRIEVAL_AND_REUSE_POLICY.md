@@ -10,7 +10,7 @@
 
 ## 全库遍历的含义
 
-全库遍历指机器扫描所有当前可用的结构化知识源：03—10聚合库、incremental增量知识、以后标准化单书 `BOOK_TEARDOWN.json` 中的 `knowledge_atoms`。遍历结果绑定确定性 `index_snapshot_sha256`。
+全库遍历指机器扫描所有当前可用的结构化知识源：03—10聚合库、incremental增量知识、标准化单书 `BOOK_TEARDOWN.json` 中的 `knowledge_atoms`。遍历结果绑定确定性 `index_snapshot_sha256`。
 
 **不允许**为了证明全库遍历而把所有样本全文重新注入模型。原文只作为拆书证据；新书规划只读取检索命中的抽象知识条目及其防抄边界。
 
@@ -26,11 +26,18 @@
 
 ## 防重复拆书
 
-选择新全文样本前必须扫描 `market-kb/01_SAMPLE_REGISTRY.json`：
+选择新全文样本前必须扫描**全部当前样本注册表**：
+
+- `market-kb/01_SAMPLE_REGISTRY.json`：foundation 样本；
+- `market-kb/13_INCREMENTAL_SAMPLE_REGISTRY.json`：foundation 之后所有已合并增量样本。
+
+两张表共同构成防重复发现面，不能只查其中一张。
 
 - 同书同内容已完整拆：`BLOCK_DUPLICATE_FULL_TEARDOWN`；
 - 同书有新增章节或新版本：`SAMPLE_INCREMENTAL_UPDATE_ONLY`；
-- 注册表无匹配且确实对应知识缺口：才允许 `NEW_FULL_TEARDOWN_ALLOWED`。
+- 两张注册表均无匹配且确实对应知识缺口：才允许 `NEW_FULL_TEARDOWN_ALLOWED`。
+
+新增 KB 增量事务只要引入了新样本，就必须同步登记到 `13_INCREMENTAL_SAMPLE_REGISTRY.json`，否则该事务不视为防重复闭环完成。
 
 ## P3 知识消费
 
@@ -46,6 +53,8 @@
 ## 单书拆书新标准
 
 新增结构型全文拆书必须符合 `market-kb/BOOK_TEARDOWN.schema.json`，同时生成 `SOURCE_QUALITY_MAP`。只有市场榜单、简介和荣誉页只能形成市场信号，不得冒充开篇/生命周期全文拆书。
+
+来源存在拼书、错章、重复或随机污染时，必须标成 `PARTIAL_VERIFIED_WINDOWS`；只有 `SOURCE_QUALITY_MAP.overall_status=CLEAN_FULL_TEXT` 才能宣称全文验证。
 
 ## 防抄
 
