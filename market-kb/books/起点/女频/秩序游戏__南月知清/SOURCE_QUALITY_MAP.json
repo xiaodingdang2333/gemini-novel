@@ -1,0 +1,15 @@
+{
+  "schema_version":"1.0",
+  "sample_id":"QIDIAN-F-ORDER-GAME-20260813",
+  "source_ref":"conversation-upload:秩序游戏(南月知清).txt",
+  "content_sha256":"9180a42450602ff06a07a681e68eac8df96d74af24f58008bd3ecf5f884031cc",
+  "overall_status":"PARTIAL_USABLE",
+  "windows":[
+    {"range":"CH001-CH030","status":"CLEAN","reason":"章节号1-30连续；人工核对开篇、规则游戏首轮与首轮收束，目标人物/机制叙事连续。"},
+    {"range":"CH031-CH249 selected chapter-opening prefixes","status":"SUSPECT","reason":"章节号整体连续到249，但中后段多章在目标正文后混入无关作品段落；仅显式核过的目标前缀可作为证据。"},
+    {"range":"CH075, CH125, CH248-CH249 mixed bodies","status":"CONTAMINATED","reason":"已观察到目标段落与战争、古言、玄幻等无关文本混排，不能把整章当作原作证据。"}
+  ],
+  "contaminated_or_untrusted_ranges":["CH031-CH249 unverified body text","explicit mixed bodies: CH075,CH125,CH248-CH249"],
+  "usable_for_teardown":true,
+  "generated_at":"2026-08-13T00:32:00+08:00"
+}
