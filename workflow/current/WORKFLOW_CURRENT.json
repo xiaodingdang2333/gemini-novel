@@ -44,7 +44,16 @@
         "STANDARD",
         "ENHANCED"
       ],
-      "news_seed_when_stuck": true
+      "creative_source_lanes": [
+        "MODEL_NATIVE_BRAINSTORM",
+        "TEARDOWN_FUNCTIONAL_RECOMBINATION",
+        "RECENT_PUBLIC_NEWS_ABSTRACTION"
+      ],
+      "creative_source_lanes_required_for_new_books": true,
+      "recent_public_news_window_days": 30,
+      "news_seed_receipt_required_for_new_books": true,
+      "news_lane_must_win_final_selection": false,
+      "existing_projects_retroactive_news_seed_gate": false
     },
     {
       "id": "P3",
@@ -128,7 +137,14 @@
       "distinct_win_condition",
       "replaceability_test"
     ],
-    "news_creative_seed_only_when_needed": true,
+    "new_book_creative_source_diversification_required": true,
+    "required_candidate_source_lanes": [
+      "MODEL_NATIVE_BRAINSTORM",
+      "TEARDOWN_FUNCTIONAL_RECOMBINATION",
+      "RECENT_PUBLIC_NEWS_ABSTRACTION"
+    ],
+    "all_source_lanes_share_same_originality_and_longform_gate": true,
+    "news_candidate_selection_not_mandatory": true,
     "news_one_to_one_adaptation_forbidden": true,
     "real_names_locations_units_and_event_sequence_must_be_removed": true
   },
