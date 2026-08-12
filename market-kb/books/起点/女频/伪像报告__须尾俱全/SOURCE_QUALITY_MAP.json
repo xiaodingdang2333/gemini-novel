@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "QIDIAN-F-PSEUDOIMAGE-20260813",
+  "source_ref": "conversation-upload:伪像报告(须尾俱全).txt",
+  "content_sha256": "53cd667b41b9883a7bbe965f46897f9f1e4f93b3604011235ef8aefd3136db2b",
+  "overall_status": "PARTIAL_USABLE",
+  "windows": [
+    {"range": "CH001-CH030", "status": "CLEAN", "reason": "麦明河、金雪梨、柴司多视角主叙事连续，伪像/巢穴规则可完整核验。"},
+    {"range": "selected target chapter-opening prefixes CH050,CH100,CH150,CH200,CH300,CH500,CH597", "status": "CLEAN", "reason": "开头目标人物和机制连续，可用于有限的中后期群像/规则尺度证据。"},
+    {"range": "CH031-CH597 remaining bodies", "status": "SUSPECT", "reason": "大量章节在目标前缀之后混入无关都市、修仙、战争等随机文本，未经逐窗核验不可使用。"}
+  ],
+  "contaminated_or_untrusted_ranges": ["mixed bodies after early clean window", "explicit unrelated paragraphs observed around CH300 and CH596-597"],
+  "usable_for_teardown": true,
+  "generated_at": "2026-08-13T00:38:00+08:00"
+}
