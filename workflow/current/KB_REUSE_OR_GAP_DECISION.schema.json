@@ -31,10 +31,13 @@
     },
     "duplicate_full_teardown_check": {
       "type": "object", "additionalProperties": false,
-      "required": ["status","registry_ref","all_registered_samples_checked","proposed_new_full_teardowns"],
+      "required": ["status","registry_refs","all_registered_samples_checked","proposed_new_full_teardowns"],
       "properties": {
         "status": {"const": "PASS"},
-        "registry_ref": {"const": "market-kb/01_SAMPLE_REGISTRY.json"},
+        "registry_refs": {
+          "type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true,
+          "items": {"enum": ["market-kb/01_SAMPLE_REGISTRY.json", "market-kb/13_INCREMENTAL_SAMPLE_REGISTRY.json"]}
+        },
         "all_registered_samples_checked": {"const": true},
         "proposed_new_full_teardowns": {
           "type": "array",
