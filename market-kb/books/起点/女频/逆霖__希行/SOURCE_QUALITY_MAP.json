@@ -1,0 +1,9 @@
+{
+  "schema_version":"1.0","sample_id":"QIDIAN-F-NILIN-20260813","source_ref":"conversation-upload:逆霖(希行).txt","content_sha256":"be9e81d65846aa2b8933ecbf2c2351739b1848dcc9b6da88f608664ec98d46d7","overall_status":"PARTIAL_USABLE",
+  "windows":[
+    {"range":"CH001-CH031","status":"CLEAN","reason":"首个章节序列连续，林霖/萧鹗/飞鹰卫主叙事完整可核；足以拆开篇、职业证据与首个案件阶段。"},
+    {"range":"CH032-CH046","status":"CONTAMINATED","reason":"多章在少量目标文本后出现现代、玄幻等无关作品段落，不可整章使用。"},
+    {"range":"after first CH046 / second CH001 reset","status":"CONTAMINATED","reason":"源文件在约61.57%位置重新出现第一章学徒，属于另一书/拼接段，全部排除。"}
+  ],
+  "contaminated_or_untrusted_ranges":["CH032 onward except separately reverified excerpts","all text after first CH046 reset boundary"],"usable_for_teardown":true,"generated_at":"2026-08-13T00:33:00+08:00"
+}
