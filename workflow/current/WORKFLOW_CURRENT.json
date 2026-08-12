@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "2.1",
   "workflow_version": "3.1.4",
   "status": "CANONICAL_ACTIVE",
   "version_authority": "VERSION.json",
@@ -33,7 +33,13 @@
       "id": "P1",
       "name": "立项",
       "owner": "USER_AND_EXECUTOR",
-      "human_decision": "PROJECT_BRIEF_CONFIRMATION"
+      "human_decision": "PROJECT_BRIEF_CONFIRMATION",
+      "repository_materialization_required_after_confirmation": true,
+      "repository_materialization_gate_effective_at": "2026-08-12T18:51:00+08:00",
+      "project_bootstrap_receipt": "工程元数据/PROJECT_BOOTSTRAP_RECEIPT.json",
+      "registry_entry_required": true,
+      "chat_only_phase_progression_forbidden": true,
+      "p2_may_start_only_after_bootstrap_pass": true
     },
     {
       "id": "P2",
@@ -111,6 +117,27 @@
     "MASTER_PLAN_CONFIRMATION",
     "PUBLICATION_PACKAGE_CONFIRMATION"
   ],
+  "project_bootstrap": {
+    "gate_effective_at": "2026-08-12T18:51:00+08:00",
+    "applies_to": "NEW_PROJECTS_CONFIRMED_AT_OR_AFTER_GATE_EFFECTIVE_AT",
+    "required_before": "P2_RESEARCH",
+    "stable_project_id_required": true,
+    "provisional_project_path_allowed_before_final_title": true,
+    "provisional_registry_status": "PROVISIONAL_RESEARCH",
+    "production_branch_required_during_p1_p2": false,
+    "required_refs": [
+      "00_PROJECT.json",
+      "工程元数据/PROJECT_STATE.json",
+      "工程元数据/PROJECT_BRIEF.json",
+      "状态卡/PROJECT_STATUS_CARD.json",
+      "项目级要求/",
+      "workflow/PROJECT_REGISTRY.json"
+    ],
+    "receipt_ref": "工程元数据/PROJECT_BOOTSTRAP_RECEIPT.json",
+    "chat_only_research_direction_or_master_plan_is_noncanonical": true,
+    "backfill_cannot_impersonate_original_phase_order": true,
+    "existing_projects_retroactive_requirement": false
+  },
   "planning_lock": {
     "whole_book": "STRONG_CORE_LOCK",
     "current_volume": "STRONG_CHAPTER_LOCK",
@@ -312,10 +339,11 @@
     "quality_extension": "scripts/novel_automation/quality_extensions.py",
     "quality_scanner_cli": "scripts/novel_quality_runtime/scan_ai_texture.py",
     "isolated_reviewer_calibration": "scripts/novel_quality_runtime/calibrate_isolated_reviewer.py",
-    "server_preflight": "scripts/novel_automation/server_preflight.py"
+    "server_preflight": "scripts/novel_automation/server_preflight.py",
+    "project_phase_gate": "scripts/novel_quality_runtime/validate_project_phase_gate.py"
   },
   "publication_order": "MASTER_PLAN_LOCK_BEFORE_FINAL_TITLE_SYNOPSIS_TAGS_AND_COVER_DIRECTION;CONFIRMED_PUBLICATION_TEXT_PACKAGE_BEFORE_CHAPTER_PRODUCTION;FINAL_COVER_OPTIONAL_UNTIL_UPLOAD_OR_PUBLICATION",
-  "legacy_project_policy": "MIGRATE_ACTIVE_AUTHORITY_ON_NEXT_TOUCH;PRESERVE_COMMITTED_HISTORICAL_EVIDENCE;NO_RETROACTIVE_PROJECT_REQUIREMENTS_DIRECTORY;NO_RETROACTIVE_OPENING_BLOCK_AFTER_CH003;DETERMINISTIC_SCAN_ON_NEXT_TOUCH;ISOLATED_REVIEW_AT_NEXT_FUTURE_BOUNDARY;FRESH_EXACT_NUMERIC_VALIDATION_REQUIRED_BEFORE_QUALITY_CLAIM;ENGLISH_NATIVE_REVIEW_APPLIES_ON_NEXT_TOUCHED_CHAPTER;RENAME_ACTIVE_PRODUCTION_BRANCH_TO_NOVEL_SLASH_CONFIRMED_BOOK_TITLE",
+  "legacy_project_policy": "MIGRATE_ACTIVE_AUTHORITY_ON_NEXT_TOUCH;PRESERVE_COMMITTED_HISTORICAL_EVIDENCE;NO_RETROACTIVE_PROJECT_REQUIREMENTS_DIRECTORY;NO_RETROACTIVE_OPENING_BLOCK_AFTER_CH003;NO_RETROACTIVE_P1_BOOTSTRAP_FOR_PROJECTS_CONFIRMED_BEFORE_2026_08_12T18_51_PLUS08;DETERMINISTIC_SCAN_ON_NEXT_TOUCH;ISOLATED_REVIEW_AT_NEXT_FUTURE_BOUNDARY;FRESH_EXACT_NUMERIC_VALIDATION_REQUIRED_BEFORE_QUALITY_CLAIM;ENGLISH_NATIVE_REVIEW_APPLIES_ON_NEXT_TOUCHED_CHAPTER;RENAME_ACTIVE_PRODUCTION_BRANCH_TO_NOVEL_SLASH_CONFIRMED_BOOK_TITLE",
   "creative_core_schema": "workflow/current/CREATIVE_CORE.schema.json",
   "book_voice_card_schema": "workflow/current/BOOK_VOICE_CARD.schema.json",
   "web_session_handoff_schema": "workflow/current/WEB_SESSION_HANDOFF.schema.json",
