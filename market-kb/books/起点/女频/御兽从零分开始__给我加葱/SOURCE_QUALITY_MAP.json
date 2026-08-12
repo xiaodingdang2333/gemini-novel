@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "QIDIAN-F-BEAST-ZERO-20260813",
+  "source_ref": "conversation-upload:御兽从零分开始(给我加葱).txt",
+  "content_sha256": "e05814dc607d0d72e453f9c9708de369959c6c35a5480201e031f9daa234fb8d",
+  "overall_status": "PARTIAL_USABLE",
+  "windows": [
+    {"range": "CH001-CH120", "status": "CLEAN", "reason": "开篇至早期校园、训练和赛事窗口目标叙事连续。"},
+    {"range": "selected windows CH300, CH500, CH700", "status": "CLEAN", "reason": "抽样核对为乔桑与御兽主叙事，可用于中期升级证据。"},
+    {"range": "CH121-CH821 remaining bodies", "status": "SUSPECT", "reason": "存在重复标题、空壳标题和跳章抓取噪声，未逐窗核对部分不得直接使用。"},
+    {"range": "CH822 onward", "status": "CONTAMINATED", "reason": "出现明显章节回退、重复、错号和无关作品段落，不能作为连续正文。"}
+  ],
+  "contaminated_or_untrusted_ranges": ["duplicate or empty headings around CH162-196", "major duplicate/reset sequence from about CH822 onward", "unverified late bodies"],
+  "usable_for_teardown": true,
+  "generated_at": "2026-08-13T00:34:00+08:00"
+}
