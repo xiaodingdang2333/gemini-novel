@@ -27,6 +27,9 @@ PHASE_RANK = {
 
 PROJECT_BOOTSTRAP_GATE_EFFECTIVE_AT = datetime.fromisoformat("2026-08-12T18:51:00+08:00")
 PROJECT_BOOTSTRAP_RECEIPT_REF = "工程元数据/PROJECT_BOOTSTRAP_RECEIPT.json"
+MARKET_KB_COVERAGE_GATE_REF = "workflow/current/MARKET_KB_COVERAGE_GATE.json"
+SAMPLE_COVERAGE_CHECK_REF = "工程元数据/SAMPLE_COVERAGE_CHECK.json"
+MARKET_KB_INCREMENTAL_RECEIPT_REF = "工程元数据/MARKET_KB_INCREMENTAL_RECEIPT.json"
 
 
 def fail(code: str, detail: object = None) -> None:
@@ -152,6 +155,126 @@ def validate_project_bootstrap(
     return True
 
 
+def validate_market_kb_coverage(
+    *,
+    root: Path,
+    project: Path,
+    project_id: str,
+    project_version: str,
+    brief: dict,
+    static: dict,
+) -> dict:
+    gate = read_json(root / MARKET_KB_COVERAGE_GATE_REF)
+    effective_at = parse_confirmation_time(gate.get("gate_effective_at"))
+    confirmed_at = parse_confirmation_time(brief.get("confirmed_at"))
+    explicit_opt_in = static.get("market_kb_coverage_gate_required") is True
+    required = explicit_opt_in or (
+        confirmed_at is not None and effective_at is not None and confirmed_at >= effective_at
+    )
+    if not required:
+        return {"required": False, "result": "NOT_APPLICABLE"}
+
+    check = require_file(project, SAMPLE_COVERAGE_CHECK_REF, "SAMPLE_COVERAGE_CHECK_MISSING")
+    if (
+        check.get("schema_version") != "1.0"
+        or check.get("project_id") != project_id
+        or check.get("workflow_version") != project_version
+        or check.get("decision") not in {"NO_INCREMENTAL_SAMPLE_REQUIRED", "INCREMENTAL_SAMPLE_REQUIRED"}
+        or check.get("kb_manifest_ref") != "market-kb/12_KB_MANIFEST.json"
+        or check.get("coverage_matrix_ref") != "market-kb/02_GENRE_COVERAGE_MATRIX.json"
+        or missing(check.get("target_coverage_key"))
+        or missing(check.get("evidence_refs"))
+    ):
+        fail("SAMPLE_COVERAGE_CHECK_INVALID")
+
+    for ref in check.get("evidence_refs", []):
+        rel = Path(str(ref))
+        if not (root / rel).exists() and not (project / rel).exists():
+            fail("SAMPLE_COVERAGE_EVIDENCE_REF_MISSING", str(ref))
+
+    manifest = read_json(root / str(check["kb_manifest_ref"]))
+    matrix = read_json(root / str(check["coverage_matrix_ref"]))
+    coverage_rows = matrix.get("coverage_by_platform_channel_role") or {}
+    key = str(check["target_coverage_key"])
+    decision = check.get("decision")
+
+    if decision == "NO_INCREMENTAL_SAMPLE_REQUIRED":
+        if check.get("coverage_status") != "COVERED":
+            fail("SAMPLE_COVERAGE_NO_INCREMENTAL_STATUS_INVALID", check.get("coverage_status"))
+        if check.get("kb_snapshot_id_before") != manifest.get("snapshot_id"):
+            fail(
+                "SAMPLE_COVERAGE_SNAPSHOT_NOT_CURRENT",
+                {"receipt": check.get("kb_snapshot_id_before"), "current": manifest.get("snapshot_id")},
+            )
+        row = coverage_rows.get(key)
+        if not isinstance(row, dict) or "COVERED" not in str(row.get("status") or ""):
+            fail("SAMPLE_COVERAGE_EXISTING_ROLE_NOT_COVERED", key)
+        return {
+            "required": True,
+            "result": "PASS",
+            "decision": decision,
+            "target_coverage_key": key,
+            "kb_snapshot_id": manifest.get("snapshot_id"),
+        }
+
+    if check.get("coverage_status") != "GAP_FOUND" or not check.get("gap_reasons") or not check.get("required_incremental_scope"):
+        fail("SAMPLE_COVERAGE_INCREMENTAL_GAP_INVALID")
+
+    receipt = require_file(project, MARKET_KB_INCREMENTAL_RECEIPT_REF, "MARKET_KB_INCREMENTAL_RECEIPT_MISSING")
+    if (
+        receipt.get("schema_version") != "1.0"
+        or receipt.get("project_id") != project_id
+        or receipt.get("workflow_version") != project_version
+        or receipt.get("status") != "PASS"
+        or receipt.get("coverage_check_ref") != SAMPLE_COVERAGE_CHECK_REF
+        or receipt.get("transaction_protocol") != "KB_BATCH_MERGE"
+        or receipt.get("transaction_status") != "COMMITTED"
+        or receipt.get("kb_manifest_ref") != "market-kb/12_KB_MANIFEST.json"
+        or receipt.get("target_coverage_key") != key
+        or int(receipt.get("sample_count_added", 0) or 0) < 1
+        or not receipt.get("sample_refs")
+    ):
+        fail("MARKET_KB_INCREMENTAL_RECEIPT_INVALID")
+
+    transaction_ref = str(receipt.get("transaction_ref") or "")
+    transaction_path = root / transaction_ref
+    if not transaction_path.is_file():
+        fail("MARKET_KB_TRANSACTION_MISSING", transaction_ref)
+    transaction = read_json(transaction_path)
+    if (
+        transaction.get("protocol") != "KB_BATCH_MERGE"
+        or transaction.get("status") != "COMMITTED"
+        or transaction.get("transaction_id") != receipt.get("transaction_id")
+        or int(transaction.get("sample_count_added", 0) or 0) != int(receipt.get("sample_count_added", 0) or 0)
+    ):
+        fail("MARKET_KB_TRANSACTION_MISMATCH")
+
+    for ref in receipt.get("sample_refs", []):
+        if not (root / str(ref)).exists():
+            fail("MARKET_KB_INCREMENTAL_SAMPLE_REF_MISSING", ref)
+
+    if receipt.get("kb_snapshot_id_after") != manifest.get("snapshot_id"):
+        fail(
+            "MARKET_KB_INCREMENTAL_SNAPSHOT_NOT_CURRENT",
+            {"receipt": receipt.get("kb_snapshot_id_after"), "current": manifest.get("snapshot_id")},
+        )
+    if receipt.get("kb_snapshot_id_after") == check.get("kb_snapshot_id_before"):
+        fail("MARKET_KB_INCREMENTAL_SNAPSHOT_DID_NOT_ADVANCE")
+    row = coverage_rows.get(key)
+    if not isinstance(row, dict) or "COVERED" not in str(row.get("status") or ""):
+        fail("MARKET_KB_INCREMENTAL_TARGET_ROLE_NOT_COVERED", key)
+
+    return {
+        "required": True,
+        "result": "PASS",
+        "decision": decision,
+        "target_coverage_key": key,
+        "kb_snapshot_id_before": check.get("kb_snapshot_id_before"),
+        "kb_snapshot_id_after": receipt.get("kb_snapshot_id_after"),
+        "transaction_id": receipt.get("transaction_id"),
+    }
+
+
 def validate_research_coverage(project: Path, project_id: str, project_version: str, project_ruleset_id: str, risk: dict) -> dict:
     coverage = require_file(project, "工程元数据/RESEARCH_COVERAGE.json", "RESEARCH_COVERAGE_MISSING")
     selected = risk.get("selected_level")
@@ -182,10 +305,10 @@ def validate_research_coverage(project: Path, project_id: str, project_version: 
             for field in ["material_id", "material_ref", "teardown_ref", "legal_access_basis", "coverage_scope", "dedup_key"]:
                 if missing(pack.get(field)):
                     fail("RESEARCH_MATERIAL_FIELD_MISSING", {"direction": direction_id, "field": field})
-            key = str(pack["dedup_key"]).casefold().strip()
-            if key in seen_keys:
-                fail("RESEARCH_MATERIAL_DUPLICATED_ACROSS_DIRECTIONS", key)
-            seen_keys.add(key)
+            key_dedup = str(pack["dedup_key"]).casefold().strip()
+            if key_dedup in seen_keys:
+                fail("RESEARCH_MATERIAL_DUPLICATED_ACROSS_DIRECTIONS", key_dedup)
+            seen_keys.add(key_dedup)
             for field in ["material_ref", "teardown_ref"]:
                 if not (project / str(pack[field])).is_file():
                     fail("RESEARCH_MATERIAL_OR_TEARDOWN_REF_MISSING", {"direction": direction_id, "field": field, "ref": pack[field]})
@@ -258,13 +381,14 @@ def main() -> None:
 
     project_bootstrap_required = False
     project_bootstrap_pass = False
+    brief = None
     if rank >= 2 and not migration:
         brief = require_file(project, "工程元数据/PROJECT_BRIEF.json", "PROJECT_BRIEF_MISSING")
         if brief.get("project_id") != project_id or brief.get("workflow_version") != project_version or brief.get("human_confirmed") is not True:
             fail("PROJECT_BRIEF_INVALID")
-        for key in ["genre", "target_platform", "minimum_word_count", "main_line", "romance_level", "forbidden_elements", "success_definition", "confirmed_at"]:
-            if missing(brief.get(key)):
-                fail("PROJECT_BRIEF_FIELD_MISSING", key)
+        for key_brief in ["genre", "target_platform", "minimum_word_count", "main_line", "romance_level", "forbidden_elements", "success_definition", "confirmed_at"]:
+            if missing(brief.get(key_brief)):
+                fail("PROJECT_BRIEF_FIELD_MISSING", key_brief)
         confirmed_at = parse_confirmation_time(brief.get("confirmed_at"))
         project_bootstrap_required = confirmed_at is not None and confirmed_at >= PROJECT_BOOTSTRAP_GATE_EFFECTIVE_AT
         if project_bootstrap_required:
@@ -279,8 +403,17 @@ def main() -> None:
                 static=static,
             )
 
+    market_kb_coverage = None
     research = None
     if rank >= 3 and not migration:
+        market_kb_coverage = validate_market_kb_coverage(
+            root=root,
+            project=project,
+            project_id=project_id,
+            project_version=project_version,
+            brief=brief or {},
+            static=static,
+        )
         risk = require_file(project, "工程元数据/RESEARCH_RISK_RECEIPT.json", "RESEARCH_RISK_RECEIPT_MISSING")
         if risk.get("project_id") != project_id or risk.get("workflow_version") != project_version or risk.get("selected_level") not in {"LIGHT", "STANDARD", "ENHANCED"}:
             fail("RESEARCH_RISK_RECEIPT_INVALID")
@@ -325,6 +458,7 @@ def main() -> None:
         "formal_until": formal_until,
         "project_bootstrap_required": project_bootstrap_required,
         "project_bootstrap_pass": project_bootstrap_pass,
+        "market_kb_coverage": market_kb_coverage,
         "research": research,
         "current_story_stage": stage.get("stage_id") if stage else None,
         "new_project_3_1_artifacts_required": created_current,
