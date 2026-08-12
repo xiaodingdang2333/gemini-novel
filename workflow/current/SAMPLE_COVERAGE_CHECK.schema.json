@@ -4,32 +4,20 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "schema_version",
-    "project_id",
-    "workflow_version",
-    "target_platform",
-    "channel",
-    "platform_role",
-    "genre_niche",
-    "kb_manifest_ref",
-    "kb_snapshot_id_before",
-    "coverage_matrix_ref",
-    "target_coverage_key",
-    "coverage_status",
-    "decision",
-    "evidence_refs",
-    "gap_reasons",
-    "generated_at"
+    "schema_version","project_id","workflow_version","target_platform","channel","platform_role","genre_niche",
+    "kb_control_ref","foundation_manifest_ref","kb_snapshot_id_before","coverage_matrix_ref","target_coverage_key",
+    "coverage_status","decision","evidence_refs","gap_reasons","generated_at"
   ],
   "properties": {
-    "schema_version": {"const": "1.0"},
+    "schema_version": {"const": "1.1"},
     "project_id": {"type": "string", "minLength": 1},
     "workflow_version": {"type": "string", "minLength": 1},
     "target_platform": {"type": "string", "minLength": 1},
     "channel": {"type": "string", "minLength": 1},
     "platform_role": {"enum": ["CREATIVE_SOURCE", "COMMERCIAL_TRANSFORMATION", "TARGET_PLATFORM"]},
     "genre_niche": {"type": "string", "minLength": 1},
-    "kb_manifest_ref": {"const": "market-kb/12_KB_MANIFEST.json"},
+    "kb_control_ref": {"const": "market-kb/00_KB_CONTROL.json"},
+    "foundation_manifest_ref": {"const": "market-kb/12_KB_MANIFEST.json"},
     "kb_snapshot_id_before": {"type": "string", "minLength": 1},
     "coverage_matrix_ref": {"const": "market-kb/02_GENRE_COVERAGE_MATRIX.json"},
     "target_coverage_key": {"type": "string", "minLength": 1},
@@ -49,11 +37,7 @@
       "if": {"properties": {"decision": {"const": "INCREMENTAL_SAMPLE_REQUIRED"}}},
       "then": {
         "required": ["required_incremental_scope"],
-        "properties": {
-          "coverage_status": {"const": "GAP_FOUND"},
-          "gap_reasons": {"minItems": 1},
-          "required_incremental_scope": {"minItems": 1}
-        }
+        "properties": {"coverage_status": {"const": "GAP_FOUND"},"gap_reasons": {"minItems": 1},"required_incremental_scope": {"minItems": 1}}
       }
     }
   ]
