@@ -6,6 +6,9 @@
     "PROJECT_CREATION": [
       "项目级要求/"
     ],
+    "P2_CREATIVE_SOURCE_DIVERSIFICATION": [
+      "evidence/NEWS_CREATIVE_SEEDS_YYYYMMDD.json"
+    ],
     "BEFORE_MASTER_PLAN": [
       "工程元数据/CREATIVE_CORE.json"
     ],
@@ -31,11 +34,17 @@
         "工程元数据/RESEARCH_RISK_RECEIPT.json",
         "工程元数据/RESEARCH_COVERAGE.json",
         "工程元数据/RESEARCH_REPORT.md",
-        "audits/STRUCTURAL_COLLISION_MATRIX.json"
-      ],
-      "optional_when_needed": [
+        "audits/STRUCTURAL_COLLISION_MATRIX.json",
         "evidence/NEWS_CREATIVE_SEEDS_YYYYMMDD.json"
-      ]
+      ],
+      "required_creative_source_lanes": [
+        "MODEL_NATIVE_BRAINSTORM",
+        "TEARDOWN_FUNCTIONAL_RECOMBINATION",
+        "RECENT_PUBLIC_NEWS_ABSTRACTION"
+      ],
+      "news_search_window_days": 30,
+      "news_lane_selection_required": false,
+      "existing_projects_retroactive_requirement": false
     },
     "P3_BOOK_DIRECTION": {
       "next": "P4_MASTER_PLAN",
@@ -103,5 +112,5 @@
   },
   "transition_rule": "The current phase may advance only when all required and applicable conditional artifacts exist and applicable human decisions are confirmed.",
   "major_change_transition": "Any major-change trigger returns the project to P4_MASTER_PLAN and requires a new human change receipt.",
-  "legacy_compatibility": "3.0.1 projects keep historical evidence and are exempt from new-project-only artifacts. Quality extension attaches prospectively on next candidate batch."
+  "legacy_compatibility": "3.0.1 projects keep historical evidence and are exempt from new-project-only artifacts. Existing projects already beyond P2 are not retroactively blocked by the creative-source diversification receipt. Quality extension attaches prospectively on next candidate batch."
 }
