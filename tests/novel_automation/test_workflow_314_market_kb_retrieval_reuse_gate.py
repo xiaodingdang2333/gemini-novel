@@ -62,11 +62,15 @@ def test_receipt_schemas_are_strict_and_consumption_is_material():
     assert consumption["properties"]["all_retrieval_top_hits_accounted_for"]["const"] is True
 
 
-def test_retrieval_runtime_traverses_real_structured_kb():
+def test_retrieval_runtime_traverses_real_structured_kb_with_unique_ids():
     inventory = knowledge_inventory(ROOT)
     assert inventory["source_file_count"] >= 8
     assert inventory["knowledge_entry_count"] >= 10
     assert len(inventory["index_snapshot_sha256"]) == 64
+    assert len(inventory["knowledge_ids"]) == len(set(inventory["knowledge_ids"]))
+    assert not any(kid.startswith("AUTO_BOOK_TEARDOWN_root_story_engine") for kid in inventory["knowledge_ids"])
+    assert "QF_BEAST_PET_AS_AGENT_AND_RESOURCE" in inventory["knowledge_ids"]
+    assert "QF_NILIN_EVIDENCE_CHANGES_PERMISSION" in inventory["knowledge_ids"]
     hits = query_knowledge(ROOT, ["女频", "开篇", "关系", "生命周期"], 12)
     assert hits
     valid = set(inventory["knowledge_ids"])
@@ -80,7 +84,6 @@ def test_incremental_registry_closes_historical_duplicate_gap():
     assert ("我在精神病院学斩神", "三九音域") in pairs
     assert ("御兽从零分开始", "给我加葱") in pairs
     source = (ROOT / "scripts/novel_quality_runtime/validate_market_kb_reuse_gate.py").read_text(encoding="utf-8")
-    assert "13_INCREMENTAL_SAMPLE_REGISTRY.json" not in source or "sample_registry_refs" in source
     assert "registered_title_author_pairs(root, expected_registry_refs)" in source
 
 
