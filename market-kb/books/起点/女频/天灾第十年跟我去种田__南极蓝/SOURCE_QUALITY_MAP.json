@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "sample_id": "QIDIAN-F-DISASTER-FARM-20260813",
+  "source_ref": "conversation-upload:天灾第十年跟我去种田(南极蓝).txt",
+  "content_sha256": "37571528eaf749a9cb57f0cca353f3ef185aa217edebd99d6edb78947eee7db4",
+  "overall_status": "PARTIAL_USABLE",
+  "windows": [
+    {"range": "CH001-CH489", "status": "CLEAN", "reason": "领地、生存、种植、交换、动物关系等主叙事稳定连续。"},
+    {"range": "CH490-CH500", "status": "SUSPECT", "reason": "章节编号出现498/499/491等抓取错序，但目标叙事仍可逐章核验。"},
+    {"range": "CH501-CH891", "status": "CLEAN", "reason": "抽样及目标人物标记显示主叙事稳定，可用于中期扩张证据。"},
+    {"range": "CH892 onward", "status": "SUSPECT", "reason": "开始出现间歇性无关作品插入、错章与重复；仅显式核验窗口可用。"},
+    {"range": "selected late target windows around CH1500 and CH1900", "status": "CLEAN", "reason": "目标人物及领地/研究/生态主线连续，可作为后期尺度升级的有限证据。"}
+  ],
+  "contaminated_or_untrusted_ranges": ["explicit foreign insertion near CH1068", "unverified bodies after CH892", "source placeholders at latest chapters"],
+  "usable_for_teardown": true,
+  "generated_at": "2026-08-13T00:35:00+08:00"
+}
