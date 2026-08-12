@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "dimensions": {
     "platform": ["起点", "晋江", "七猫", "番茄"],
     "channel": ["男频", "女频"],
@@ -44,6 +44,23 @@
       "waived_duties": ["近期新书信号"],
       "gap_id": "OPEN_KNOWLEDGE_GAP_FAST_TRANSMIGRATION_RECENT_NEW_BOOK_SIGNAL",
       "status": "FOUNDATION_ROLE_PARTIAL_WITH_EXPLICIT_SOURCE_WAIVER"
+    },
+    "起点|女频|TARGET_PLATFORM": {
+      "sample_count": 7,
+      "sample_titles": ["秩序游戏", "逆霖", "御兽从零分开始", "天灾第十年跟我去种田", "宋檀记事", "被夺一切后我成了仙道魁首", "伪像报告"],
+      "duties_covered": [
+        "高概念/规则悬疑开篇与单元转职业",
+        "专业证据驱动权限变化",
+        "御兽主宠成长与长期舞台升级",
+        "重复任务循环与资产/公共责任升级",
+        "低烈度经营微项目复利",
+        "女频幻想阶段门槛与资源决策",
+        "多视角规则交叉验证与非数值成长"
+      ],
+      "source_scope": "PARTIAL_VERIFIED_WINDOWS_WITH_SOURCE_QUALITY_MAP",
+      "structured_teardown_ref": "market-kb/transactions/KB-QIDIAN-FEMALE-STRUCTURED-20260813.json",
+      "pattern_ref": "market-kb/incremental/QIDIAN_FEMALE_STRUCTURED_PATTERNS_20260813.json",
+      "status": "TARGET_PLATFORM_STRUCTURAL_ROLE_COVERED_INCREMENTAL"
     }
   },
   "effective_foundation_summary": {
@@ -53,5 +70,14 @@
     "role_combinations_complete": 5,
     "role_combinations_partial_with_explicit_waiver": 1,
     "untracked_gaps": 0
+  },
+  "incremental_coverage_summary": {
+    "起点|女频|TARGET_PLATFORM": {
+      "effective_samples": 7,
+      "full_text_verified": 0,
+      "partial_verified_windows": 7,
+      "knowledge_atoms_available": true,
+      "status": "STRUCTURAL_TARGET_PLATFORM_COVERED"
+    }
   }
 }
