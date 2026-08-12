@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "transaction_id": "KB-QIDIAN-FEMALE-STRUCTURED-20260813",
+  "protocol": "KB_BATCH_MERGE",
+  "status": "COMMITTED",
+  "created_at": "2026-08-13T00:52:00+08:00",
+  "source_scope": "7 user-provided Qidian female texts; all source use restricted to verified clean windows",
+  "sample_count_added": 7,
+  "sample_count_before": 29,
+  "sample_count_after": 36,
+  "snapshot_before": "KB-FOUNDATION-029-MALE-6D5",
+  "snapshot_after": "KB-FOUNDATION-036-QIDIAN-FEMALE-STRUCTURED",
+  "sample_registry_ref": "market-kb/13_INCREMENTAL_SAMPLE_REGISTRY.json",
+  "book_teardown_refs": [
+    "market-kb/books/起点/女频/秩序游戏__南月知清/BOOK_TEARDOWN.json",
+    "market-kb/books/起点/女频/逆霖__希行/BOOK_TEARDOWN.json",
+    "market-kb/books/起点/女频/御兽从零分开始__给我加葱/BOOK_TEARDOWN.json",
+    "market-kb/books/起点/女频/天灾第十年跟我去种田__南极蓝/BOOK_TEARDOWN.json",
+    "market-kb/books/起点/女频/宋檀记事__荆棘之歌/BOOK_TEARDOWN.json",
+    "market-kb/books/起点/女频/被夺一切后我成了仙道魁首__盛唐无夜/BOOK_TEARDOWN.json",
+    "market-kb/books/起点/女频/伪像报告__须尾俱全/BOOK_TEARDOWN.json"
+  ],
+  "source_quality_refs": [
+    "market-kb/books/起点/女频/秩序游戏__南月知清/SOURCE_QUALITY_MAP.json",
+    "market-kb/books/起点/女频/逆霖__希行/SOURCE_QUALITY_MAP.json",
+    "market-kb/books/起点/女频/御兽从零分开始__给我加葱/SOURCE_QUALITY_MAP.json",
+    "market-kb/books/起点/女频/天灾第十年跟我去种田__南极蓝/SOURCE_QUALITY_MAP.json",
+    "market-kb/books/起点/女频/宋檀记事__荆棘之歌/SOURCE_QUALITY_MAP.json",
+    "market-kb/books/起点/女频/被夺一切后我成了仙道魁首__盛唐无夜/SOURCE_QUALITY_MAP.json",
+    "market-kb/books/起点/女频/伪像报告__须尾俱全/SOURCE_QUALITY_MAP.json"
+  ],
+  "promoted_pattern_ref": "market-kb/incremental/QIDIAN_FEMALE_STRUCTURED_PATTERNS_20260813.json",
+  "updated_coverage_ref": "market-kb/02_GENRE_COVERAGE_MATRIX.json",
+  "teardown_scope_result": "PASS_PARTIAL_VERIFIED_WINDOWS_ONLY",
+  "source_quality_summary": {
+    "clean_full_text": 0,
+    "partial_usable": 7,
+    "rejected": 0,
+    "claim_full_text_verified": false
+  },
+  "contamination_policy": {
+    "raw_text_merged": false,
+    "contaminated_windows_used": false,
+    "proper_nouns_promoted_into_transferable_rules": false,
+    "specific_event_chains_promoted": false,
+    "verbatim_prose_promoted": false,
+    "abstract_functional_knowledge_only": true
+  },
+  "knowledge_reuse_upgrade": {
+    "single_book_standard_schema": "market-kb/BOOK_TEARDOWN.schema.json",
+    "source_quality_schema": "market-kb/SOURCE_QUALITY_MAP.schema.json",
+    "incremental_registry_closes_historical_sample_discovery_gap": true
+  },
+  "rollback_policy": "Remove the seven book directories, the structured pattern set and incremental registry entries; restore market-kb/00_KB_CONTROL.json and 02_GENRE_COVERAGE_MATRIX.json to the prior snapshot; invalidate any project KB retrieval/consumption receipt bound to KB-FOUNDATION-036-QIDIAN-FEMALE-STRUCTURED."
+}
