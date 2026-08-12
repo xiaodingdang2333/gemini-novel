@@ -1,0 +1,22 @@
+{
+  "schema_version":"1.0","sample_id":"QIDIAN-F-NILIN-20260813","title":"逆霖","author":"希行","platform":"起点","channel":"女频",
+  "source":{"source_ref":"conversation-upload:逆霖(希行).txt","content_sha256":"be9e81d65846aa2b8933ecbf2c2351739b1848dcc9b6da88f608664ec98d46d7","chapter_count_detected":104},
+  "source_quality_map_ref":"market-kb/books/起点/女频/逆霖__希行/SOURCE_QUALITY_MAP.json","teardown_scope":"PARTIAL_VERIFIED_WINDOWS",
+  "opening":{"ch001":"女主刚死后进入陌生身份，醒来就面对认罪与杖毙，生存压力先于穿越解释。","ch001_ch003":"她不靠喊冤，而是抓尸体现象、伤情和现场矛盾提出可检验反证，使‘活下去’与专业判断绑定。","ch001_ch010":"案件暂缓后，身份、王府权力和新的刺杀风险继续压住她；救治与观察不断改变别人对她的权限判断。","ch001_ch030":"首个矿山/刺杀/权力案件把个人免死扩展到协助调查、救人和接触更高权力，职业能力与政治后果共载。"},
+  "story_engine":{"engine":"案件证据→现实权限变化→更高层权力/案件","repeatable_unit":"危险指控或异常→女主观察/医疗判断→提出可验证证据→权力人物决定是否采用→结果改变身份与责任","longform_requirement":"真相必须受到制度、身份和利益约束，不能每案只靠女主一锤定音。"},
+  "stage_and_volume_loops":[{"stage":"案件","loop":"生死/指控压力→专业证据→现场验证→权力裁决→新身份状态"},{"stage":"权力","loop":"解决局部问题→获得有限信任→进入更高权限区域→发现更复杂利益约束"}],
+  "character_relationship_engines":[{"engine":"能力证据驱动信任","mechanism":"萧鹗、杜容等不是因人设说明相信女主，而是因她在救治、现场和危险中的实际结果逐步调整判断。"},{"engine":"信息义务压力","mechanism":"女主知道/会做的东西越多，越需要决定对谁展示、展示多少以及承担何种怀疑。"}],
+  "resource_or_progression_loop":{"resources":["专业可信度","调查接触权","关键人物信任","身份安全"],"loop":"用证据换临时权限→在新权限中解决更难问题→权限扩大同时提高暴露和责任。"},
+  "escalation_ladder":[{"level":1,"change":"个人被冤与免死"},{"level":2,"change":"王府刺杀、救治和内部证据"},{"level":3,"change":"矿山、军政调查与更高权力后果"}],
+  "information_release":{"method":"专业知识只在需要解释尸体、伤情、行动风险时出现，并马上改变处置。","guardrail":"不能把专业判断写成万能作者答案。"},
+  "lifecycle":{"verified_scope":"CH001-031 clean window","observed_change":"从自证清白升级到以专业行动参与权力案件。","limit":"CH032后污染严重，不据上传源推断全书生命周期。"},
+  "success_patterns":[{"pattern":"开篇生死压力与专业能力第一次证明发生在同一案件"},{"pattern":"证据不是信息奖励，而直接决定是否处刑、救治、调查与接近权力"}],
+  "failure_risks":[{"risk":"女主知识总正确会把案件写成单向讲课"},{"risk":"权力角色只负责惊叹会削弱制度阻力"},{"risk":"每案都从尸检开始会功能重复"}],
+  "knowledge_atoms":[
+    {"knowledge_id":"QF_NILIN_ACCUSATION_TO_EVIDENCE","knowledge_type":"OPENING","problem_solved":"专业型女主如何在前三章迅速证明能力","applicability":{"genres":["职业悬疑","案件文"]},"mechanism":"把主角置于直接损失中，让专业证据首先用于自救，并要求外部可验证。","observable_result":"能力第一次展示立刻改变处置结果。","failure_mode":"先用长篇履历说明主角厉害。","transfer_rule":"专业能力必须先解决主角眼前不可回避的问题，再获得更大舞台。","anti_copy_boundary":"不得复制穿越王府、杖毙、尸体流血或具体凶案。","evidence_chapter_ranges":["CH001-CH004"]},
+    {"knowledge_id":"QF_NILIN_EVIDENCE_CHANGES_PERMISSION","knowledge_type":"STORY_ENGINE","problem_solved":"案件线如何与人物成长同一条因果链","applicability":{"genres":["法医","鉴证","制度悬疑"]},"mechanism":"每项有效证据不只解谜，还改变主角能否活、能否接触现场、能否被信任和能否参与下一案。","observable_result":"案件结束后权限状态发生永久delta。","failure_mode":"案子破了但人物身份回到原点。","transfer_rule":"案件结论至少改变一项现实权限或义务。","anti_copy_boundary":"不得复制齐王府、飞鹰卫、矿山案和人物配置。","evidence_chapter_ranges":["CH001-CH030"]},
+    {"knowledge_id":"QF_NILIN_COMPETENCE_NEEDS_AUTHORITY_FRICTION","knowledge_type":"CHARACTER_ENGINE","problem_solved":"聪明专业主角如何避免万能化","applicability":{"protagonist":"high-competence"},"mechanism":"主角能看出问题，不等于有权行动；权力、身份、证据标准和可信度构成执行摩擦。","observable_result":"正确判断仍需说服、承担风险或等待授权。","failure_mode":"主角一句专业术语所有人立即服从。","transfer_rule":"能力与执行权分离，用权限摩擦保持不确定性。","anti_copy_boundary":"不得复制具体官制和人物权力关系。","evidence_chapter_ranges":["CH004-CH030"]},
+    {"knowledge_id":"QF_NILIN_CASE_TO_INSTITUTION_SCALE","knowledge_type":"LIFECYCLE","problem_solved":"职业案件如何从小案升级而不只提高凶手强度","applicability":{"word_count":"长篇"},"mechanism":"局部证据逐步碰到组织流程、军政利益和身份责任，使问题从‘谁做的’升级为‘谁能承认/处理真相’。","observable_result":"下一阶段新增制度主体和责任，而非只新增嫌疑人。","failure_mode":"每卷只是更复杂的同类凶案。","transfer_rule":"案件升级优先扩大责任链和权限结构。","anti_copy_boundary":"不得复制原作政治案件。","evidence_chapter_ranges":["CH016-CH031"]}
+  ],
+  "anti_copy_boundary":["只吸收证据—权限—责任的功能结构，不复制古代法医案件、角色、官制和事件链。","CH032之后污染内容完全隔离。"],"status":"MERGED"
+}
