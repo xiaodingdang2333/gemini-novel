@@ -5,6 +5,10 @@
   "gate_id": "NEW_BOOK_FULL_KB_RETRIEVAL_REUSE_BEFORE_P3",
   "gate_effective_at": "2026-08-12T23:56:00+08:00",
   "before": "P3_BOOK_DIRECTION",
+  "human_policy_ref": "workflow/current/MARKET_KB_RETRIEVAL_AND_REUSE_POLICY.md",
+  "retrieval_runtime_ref": "scripts/market_kb_retrieval.py",
+  "book_teardown_schema_ref": "market-kb/BOOK_TEARDOWN.schema.json",
+  "source_quality_map_schema_ref": "market-kb/SOURCE_QUALITY_MAP.schema.json",
   "applies_when_any": [
     "new_project_p1_confirmed_at_or_after_gate_effective_at",
     "00_PROJECT.market_kb_reuse_gate_required_is_true"
@@ -13,6 +17,11 @@
     "retrieval": "工程元数据/KB_RETRIEVAL_RECEIPT.json",
     "reuse_or_gap": "工程元数据/KB_REUSE_OR_GAP_DECISION.json",
     "consumption": "工程元数据/KB_CONSUMPTION_RECEIPT.json"
+  },
+  "receipt_schemas": {
+    "retrieval": "workflow/current/KB_RETRIEVAL_RECEIPT.schema.json",
+    "reuse_or_gap": "workflow/current/KB_REUSE_OR_GAP_DECISION.schema.json",
+    "consumption": "workflow/current/KB_CONSUMPTION_RECEIPT.schema.json"
   },
   "rules": {
     "full_structured_kb_index_traversal_required": true,
