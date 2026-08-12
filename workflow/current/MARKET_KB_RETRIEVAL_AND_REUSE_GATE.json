@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "3.1.4",
+  "status": "CANONICAL_ACTIVE",
+  "gate_id": "NEW_BOOK_FULL_KB_RETRIEVAL_REUSE_BEFORE_P3",
+  "gate_effective_at": "2026-08-12T23:56:00+08:00",
+  "before": "P3_BOOK_DIRECTION",
+  "applies_when_any": [
+    "new_project_p1_confirmed_at_or_after_gate_effective_at",
+    "00_PROJECT.market_kb_reuse_gate_required_is_true"
+  ],
+  "receipts": {
+    "retrieval": "工程元数据/KB_RETRIEVAL_RECEIPT.json",
+    "reuse_or_gap": "工程元数据/KB_REUSE_OR_GAP_DECISION.json",
+    "consumption": "工程元数据/KB_CONSUMPTION_RECEIPT.json"
+  },
+  "rules": {
+    "full_structured_kb_index_traversal_required": true,
+    "raw_sample_fulltext_global_traversal_forbidden": true,
+    "only_relevant_abstract_knowledge_enters_planning_context": true,
+    "retrieval_receipt_must_bind_current_kb_snapshot": true,
+    "retrieval_receipt_must_bind_deterministic_index_snapshot_sha256": true,
+    "retrieval_must_scan_all_registered_structured_knowledge_sources": true,
+    "every_required_planning_duty_must_have_reuse_or_gap_decision": true,
+    "existing_relevant_knowledge_must_be_reused_or_explicitly_rejected_with_reason": true,
+    "duplicate_full_teardown_check_required_before_new_sample_teardown": true,
+    "same_book_same_content_full_teardown_duplicate_result": "BLOCK_DUPLICATE_FULL_TEARDOWN",
+    "same_book_new_content_result": "SAMPLE_INCREMENTAL_UPDATE_ONLY",
+    "new_full_teardown_allowed_only_for_uncovered_gap": true,
+    "every_p3_direction_must_bind_consumed_knowledge_ids": true,
+    "all_retrieval_top_hits_must_be_consumed_or_rejected_with_reason": true,
+    "minimum_distinct_consumed_knowledge_ids_across_p3_options": 3,
+    "sample_specific_names_event_chains_or_prose_may_not_enter_planning_context": true,
+    "project_level_5n_collision_research_does_not_substitute_for_full_kb_retrieval": true,
+    "market_signal_metadata_does_not_substitute_for_structural_teardown_when_structure_is_needed": true,
+    "existing_projects_retroactive_block": false
+  }
+}
