@@ -1,0 +1,22 @@
+{
+  "schema_version":"1.0","sample_id":"QIDIAN-F-SONGTAN-20260813","title":"宋檀记事","author":"荆棘之歌","platform":"起点","channel":"女频",
+  "source":{"source_ref":"conversation-upload:宋檀记事(荆棘之歌).txt","content_sha256":"65665e58bdd6312734f44942661236e8f9a93bffa49bda5550c99cd801904c1b","chapter_count_detected":1892},
+  "source_quality_map_ref":"market-kb/books/起点/女频/宋檀记事__荆棘之歌/SOURCE_QUALITY_MAP.json","teardown_scope":"PARTIAL_VERIFIED_WINDOWS",
+  "opening":{"ch001":"返乡能力与现实谋生目标快速绑定：特殊经验不先用于打脸，而是直接回答‘以后靠什么活’。","ch001_ch003":"家庭、土地、种植和产品品质构成第一批具体行动；读者很快能预期长期会看到生产和经营。","ch001_ch010":"能力优势通过真实产品和家人反馈得到证明，再转成出售、客户与扩大生产的现实问题。","ch001_ch030":"多种农事、家庭分工、买卖和新需求交替出现，形成低冲突但连续增量的经营循环。"},
+  "story_engine":{"engine":"产品/资源小项目复利 + 客户需求 + 家庭/乡村群像扩张","repeatable_unit":"尝试一种生产/产品→品质被具体人物验证→形成需求/收入→需要扩大设施、人手或品类→新人物/新问题进入","longform_requirement":"扩品不能随机，新项目应由已有需求、季节、资源或人物能力自然生成。"},
+  "stage_and_volume_loops":[{"stage":"小项目","loop":"投入土地/劳力→产出→试吃/使用证明→出售/交换→再投资"},{"stage":"经营扩张","loop":"需求变大→人手/供应/物流/新客户问题→引入功能型群像→扩大稳定资产"}],
+  "character_relationship_engines":[{"engine":"共同劳动关系","mechanism":"家人和帮工的差异通过谁负责生产、销售、运输、直播、烹饪等具体职责呈现。"},{"engine":"客户变长期节点","mechanism":"一次产品验证带来复购、介绍、合作或新的资源关系，使配角不是一次性夸赞者。"}],
+  "resource_or_progression_loop":{"resources":["土地/产品","现金流","客户","设施","劳力","渠道"],"loop":"小项目形成可见收益→收益扩大生产能力→新能力带来更复杂经营和人际协调。"},
+  "escalation_ladder":[{"level":1,"change":"返乡自给与小规模种植"},{"level":2,"change":"高品质产品销售、客户和家庭分工"},{"level":3,"change":"多品类、直播/物流、更多合作与地域性经营网络"}],
+  "information_release":{"method":"农业、产品和经营知识多随正在解决的生产/销售问题出现，读者先看到结果再理解原因。","guardrail":"生活细节若不改变项目状态可压缩。"},
+  "lifecycle":{"verified_scope":"CH001-200 clean + selected CH500/800/1000/1500 windows","observed_change":"长期核心仍是生产与生活，但资产、人手、客户和品类持续复利，规模扩大不需要切换成战斗型主线。","limit":"中后段抓取有污染，未复原全部1892章。"},
+  "success_patterns":[{"pattern":"每个小产品都是完整微项目，同时给下一个需求留入口"},{"pattern":"群像通过工作职责加入，天然带新场景而非硬塞支线"},{"pattern":"低烈度剧情用收入、库存、设施和关系的可见变化保持进度"}],
+  "failure_risks":[{"risk":"产品永远惊艳所有人会失去阻力"},{"risk":"品类无限扩张但没有资源约束会变流水账"},{"risk":"配角只负责吃惊和夸赞会功能同质化"}],
+  "knowledge_atoms":[
+    {"knowledge_id":"QF_SONGTAN_PRODUCT_PROOF_TO_NEXT_DEMAND","knowledge_type":"STORY_ENGINE","problem_solved":"经营文如何让一个小事件自然生下一个事件","applicability":{"genres":["经营","种田","美食"]},"mechanism":"新产品先通过具体使用者验证价值，价值立刻制造购买、扩产、物流或供应问题。","observable_result":"兑现不是终点，而会生成不同类型的下一需求。","failure_mode":"每次只重复‘做出来→大家夸→赚一笔’。","transfer_rule":"产品兑现后强制问：新需求让资源、执行还是关系哪一项变难。","anti_copy_boundary":"不得复制具体茶叶、菜价、农产品和客户。","evidence_chapter_ranges":["CH001-CH030","selected CH500,CH800"]},
+    {"knowledge_id":"QF_SONGTAN_MICROPROJECT_COMPOUNDING","knowledge_type":"LIFECYCLE","problem_solved":"低冲突日常如何撑超长篇","applicability":{"word_count":"100万字以上"},"mechanism":"每个短项目留下可复用资产、人手、渠道或客户，后续项目在旧资产上叠加而非重启。","observable_result":"数十章后能看到经营系统比开篇复杂且更有能力。","failure_mode":"每次开新项目都像第一天创业。","transfer_rule":"短周期闭环必须留下至少一个会参与下一项目的长期资产。","anti_copy_boundary":"不得复制原作具体扩产品顺序和村庄人物。","evidence_chapter_ranges":["CH001-CH200","selected CH500,CH1000"]},
+    {"knowledge_id":"QF_SONGTAN_CAST_ENTERS_BY_JOB","knowledge_type":"CHARACTER_ENGINE","problem_solved":"日常群像如何避免角色堆积","applicability":{"cast":"large-community"},"mechanism":"新人物先承担明确生产、销售、技术、运输、家庭或客户功能，再由共事产生性格与关系。","observable_result":"移除角色会导致某个经营功能缺位。","failure_mode":"新角色只来聊天或夸主角。","transfer_rule":"群像新增优先从任务缺口招人，而不是从人设清单塞人。","anti_copy_boundary":"不得复制具体家庭成员和岗位组合。","evidence_chapter_ranges":["CH020-CH200","selected CH800"]},
+    {"knowledge_id":"QF_SONGTAN_LOW_CONFLICT_VISIBLE_PROGRESS","knowledge_type":"PACING","problem_solved":"没有大战和强反派时如何维持进度感","applicability":{"tone":"slice-of-life"},"mechanism":"用产量、订单、设施、人手、客户、技能和生活质量的连续状态变化替代敌人强度。","observable_result":"章节可以温和，但连续数章后至少一项现实状态明显前进。","failure_mode":"只有氛围和吃喝，没有任何累积。","transfer_rule":"低冲突连载建立可见进度账，不强行制造反派。","anti_copy_boundary":"不得复制具体经营数据与产品。","evidence_chapter_ranges":["CH001-CH200","selected CH500,CH800,CH1000"]}
+  ],
+  "anti_copy_boundary":["仅迁移微项目复利、功能群像和可见进度；不复制返乡设定、具体农产、价格、家庭人物和事件顺序。","污染晚段不参与知识生成。"],"status":"MERGED"
+}
