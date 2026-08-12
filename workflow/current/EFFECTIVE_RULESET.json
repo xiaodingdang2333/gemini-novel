@@ -21,7 +21,7 @@
     "server-integration/schemas/server-write-request.schema.json",
     "server-integration/schemas/project-upload-fields.schema.json"
   ],
-  "required_rule_file_count": 145,
+  "required_rule_file_count": 148,
   "required_rule_files": [
     {
       "path": ".github/workflows/long-batch-execution-policy.yml",
@@ -41,7 +41,7 @@
     {
       "path": ".github/workflows/novel-workflow.yml",
       "role": "continuous_validation",
-      "git_blob_sha": "de0e17f417c7ac3743b3c5030655240775a277e1"
+      "git_blob_sha": "99b213828a460ce9fbf90d57a7921f740ada4bf8"
     },
     {
       "path": ".github/workflows/remote-branch-lifecycle.yml",
@@ -62,6 +62,16 @@
       "path": "VERSION.json",
       "role": "version_authority",
       "git_blob_sha": "ae87f60f005f9a301496479c186a3f4d6bc4193e"
+    },
+    {
+      "path": "market-kb/01_SAMPLE_REGISTRY.json",
+      "role": "market_kb_foundation_registry",
+      "git_blob_sha": "6614f803ea490e3a261bdd6024394b17c855b400"
+    },
+    {
+      "path": "market-kb/13_INCREMENTAL_SAMPLE_REGISTRY.json",
+      "role": "market_kb_incremental_registry",
+      "git_blob_sha": "fef92928d424278cc00f54ddb82ff3e042708651"
     },
     {
       "path": "market-kb/BOOK_TEARDOWN.schema.json",
@@ -191,7 +201,7 @@
     {
       "path": "scripts/novel_quality_runtime/rebuild_effective_ruleset.py",
       "role": "runtime",
-      "git_blob_sha": "49d3fc6ca7d516995f65fb76c9b60128d73df5ee"
+      "git_blob_sha": "af46df7730b7be4f1d36b79a8c3c515fec42d8ac"
     },
     {
       "path": "scripts/novel_quality_runtime/review_evidence.py",
@@ -281,7 +291,12 @@
     {
       "path": "scripts/novel_quality_runtime/validate_market_kb_reuse_gate.py",
       "role": "runtime",
-      "git_blob_sha": "56dfa9c6e9a66f63c9b6aa9040fb1d21b57f3757"
+      "git_blob_sha": "5ed73d341a6d1c70b9bd7dfd459249f71f66bdd5"
+    },
+    {
+      "path": "scripts/novel_quality_runtime/validate_market_kb_structured_teardowns.py",
+      "role": "runtime",
+      "git_blob_sha": "4256844a05b52917ba6011ef3b7284cbfe33c700"
     },
     {
       "path": "scripts/novel_quality_runtime/validate_master_plan_lock.py",
@@ -436,7 +451,7 @@
     {
       "path": "tests/novel_automation/test_workflow_314_market_kb_retrieval_reuse_gate.py",
       "role": "test",
-      "git_blob_sha": "8967a212141dfd45291e723b4fcb49407b9f6189"
+      "git_blob_sha": "206d10f47c2a33674c1542fcde4d792a68fec4b2"
     },
     {
       "path": "tests/novel_automation/test_workflow_314_quality_convergence.py",
@@ -556,7 +571,7 @@
     {
       "path": "workflow/current/KB_REUSE_OR_GAP_DECISION.schema.json",
       "role": "schema",
-      "git_blob_sha": "d1f5ddb1f20269bdbb7b684d83c5b6a9355a8b93"
+      "git_blob_sha": "2709f7b482fe7ef331fe37a84d6f4df2647140af"
     },
     {
       "path": "workflow/current/LEGACY_PROJECT_MIGRATION_POLICY.md",
@@ -591,12 +606,12 @@
     {
       "path": "workflow/current/MARKET_KB_RETRIEVAL_AND_REUSE_GATE.json",
       "role": "machine_gate",
-      "git_blob_sha": "2334fbe2ba25a0893e2664eb0022681762c1305f"
+      "git_blob_sha": "758e736243ffc71e42ac0ed70754fbf4a750c569"
     },
     {
       "path": "workflow/current/MARKET_KB_RETRIEVAL_AND_REUSE_POLICY.md",
       "role": "human_policy",
-      "git_blob_sha": "da272f2922ec83e96c4453cb3929d2312d247e61"
+      "git_blob_sha": "261296ba9c6b189d083f030f982bd5e21965fd77"
     },
     {
       "path": "workflow/current/MASTER_PLAN_LOCK.schema.json",
