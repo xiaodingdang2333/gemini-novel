@@ -9,6 +9,10 @@
   "retrieval_runtime_ref": "scripts/market_kb_retrieval.py",
   "book_teardown_schema_ref": "market-kb/BOOK_TEARDOWN.schema.json",
   "source_quality_map_schema_ref": "market-kb/SOURCE_QUALITY_MAP.schema.json",
+  "sample_registry_refs": [
+    "market-kb/01_SAMPLE_REGISTRY.json",
+    "market-kb/13_INCREMENTAL_SAMPLE_REGISTRY.json"
+  ],
   "applies_when_any": [
     "new_project_p1_confirmed_at_or_after_gate_effective_at",
     "00_PROJECT.market_kb_reuse_gate_required_is_true"
@@ -30,6 +34,7 @@
     "retrieval_receipt_must_bind_current_kb_snapshot": true,
     "retrieval_receipt_must_bind_deterministic_index_snapshot_sha256": true,
     "retrieval_must_scan_all_registered_structured_knowledge_sources": true,
+    "duplicate_scan_must_cover_foundation_and_incremental_sample_registries": true,
     "every_required_planning_duty_must_have_reuse_or_gap_decision": true,
     "existing_relevant_knowledge_must_be_reused_or_explicitly_rejected_with_reason": true,
     "duplicate_full_teardown_check_required_before_new_sample_teardown": true,
