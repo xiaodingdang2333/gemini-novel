@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "3.1.4",
+  "status": "CANONICAL_ACTIVE",
+  "gate_id": "NEW_BOOK_MARKET_KB_COVERAGE_BEFORE_P3",
+  "gate_effective_at": "2026-08-12T21:03:00+08:00",
+  "before": "P3_BOOK_DIRECTION",
+  "applies_when_any": [
+    "new_project_p1_confirmed_at_or_after_gate_effective_at",
+    "00_PROJECT.market_kb_coverage_gate_required_is_true"
+  ],
+  "sample_coverage_check_ref": "工程元数据/SAMPLE_COVERAGE_CHECK.json",
+  "sample_coverage_check_schema_ref": "workflow/current/SAMPLE_COVERAGE_CHECK.schema.json",
+  "incremental_receipt_ref": "工程元数据/MARKET_KB_INCREMENTAL_RECEIPT.json",
+  "incremental_receipt_schema_ref": "workflow/current/MARKET_KB_INCREMENTAL_RECEIPT.schema.json",
+  "kb_manifest_ref": "market-kb/12_KB_MANIFEST.json",
+  "coverage_matrix_ref": "market-kb/02_GENRE_COVERAGE_MATRIX.json",
+  "allowed_decisions": [
+    "NO_INCREMENTAL_SAMPLE_REQUIRED",
+    "INCREMENTAL_SAMPLE_REQUIRED"
+  ],
+  "rules": {
+    "sample_coverage_check_is_mandatory": true,
+    "no_incremental_sample_required_must_bind_existing_coverage": true,
+    "incremental_required_blocks_p3_until_batch_merge_committed": true,
+    "incremental_receipt_must_bind_current_kb_snapshot": true,
+    "incremental_receipt_must_bind_kb_batch_merge_transaction": true,
+    "target_platform_channel_role_gap_may_not_be_satisfied_by_project_level_collision_teardown_alone": true,
+    "project_level_5n_research_does_not_substitute_for_market_kb_coverage_check": true,
+    "existing_projects_retroactive_block": false
+  }
+}
