@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Full market-KB retrieval receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version","project_id","workflow_version","status","kb_control_ref","kb_snapshot_id",
+    "retrieval_algorithm","index_snapshot_sha256","indexed_source_file_count","indexed_knowledge_entry_count",
+    "full_index_traversal","query_dimensions","top_hits","raw_sample_text_injected","generated_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "workflow_version": {"type": "string", "minLength": 1},
+    "status": {"const": "PASS"},
+    "kb_control_ref": {"const": "market-kb/00_KB_CONTROL.json"},
+    "kb_snapshot_id": {"type": "string", "minLength": 1},
+    "retrieval_algorithm": {"const": "DETERMINISTIC_FULL_INDEX_SCAN_V1"},
+    "index_snapshot_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "indexed_source_file_count": {"type": "integer", "minimum": 1},
+    "indexed_knowledge_entry_count": {"type": "integer", "minimum": 1},
+    "full_index_traversal": {"const": true},
+    "query_dimensions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["target_platform","channel","genre_niche","duties"],
+      "properties": {
+        "target_platform": {"type": "string", "minLength": 1},
+        "channel": {"type": "string", "minLength": 1},
+        "genre_niche": {"type": "string", "minLength": 1},
+        "duties": {"type": "array", "minItems": 3, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "top_hits": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["knowledge_id","source_ref","knowledge_type","relevance_reason"],
+        "properties": {
+          "knowledge_id": {"type": "string", "minLength": 1},
+          "source_ref": {"type": "string", "minLength": 1},
+          "knowledge_type": {"type": "string", "minLength": 1},
+          "relevance_reason": {"type": "string", "minLength": 1},
+          "score": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "raw_sample_text_injected": {"const": false},
+    "generated_at": {"type": "string", "minLength": 1}
+  }
+}
