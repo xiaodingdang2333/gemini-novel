@@ -1,0 +1,35 @@
+{
+  "schema_version":"1.0","sample_id":"QIDIAN-F-ORDER-GAME-20260813","title":"秩序游戏","author":"南月知清","platform":"起点","channel":"女频",
+  "source":{"source_ref":"conversation-upload:秩序游戏(南月知清).txt","content_sha256":"9180a42450602ff06a07a681e68eac8df96d74af24f58008bd3ecf5f884031cc","chapter_count_detected":249},
+  "source_quality_map_ref":"market-kb/books/起点/女频/秩序游戏__南月知清/SOURCE_QUALITY_MAP.json","teardown_scope":"PARTIAL_VERIFIED_WINDOWS",
+  "opening":{
+    "ch001":"先用短视频/直播这种极熟悉媒介展示似真似假的异常，再让同城死亡报道与现实声音冲突，最后把异常推进到女主门口；高概念不是先解释规则，而是逐级侵入现实。",
+    "ch001_ch003":"异常从屏幕进入实体场景，女主被卷入封闭规则事件；生存目标与寻找规则/凶手绑定，读者问题从‘真假怪谈’升级为‘怎样活着解题’。",
+    "ch001_ch010":"神格、身份与阵营信息不是一次说明，而是在指认、争辩和死亡风险中逐条获得；每条新信息改变下一次选择。",
+    "ch001_ch030":"约CH020完成第一场游戏，随后立刻把结果兑换成身体变化、正式组织、评级/奖金与下一次任务资格，使首个单元结局成为长篇职业入口。"
+  },
+  "story_engine":{"engine":"封闭规则事件局部闭环 + 事件外职业/组织成长","repeatable_unit":"进入异常事件→观察矛盾→交换/隐瞒信息→角色选择与牺牲→验证规则→完成任务→得到能力/身份/新责任","longform_requirement":"每一轮必须改变规则类型、社会规模或女主权限，不能只换皮凶案。"},
+  "stage_and_volume_loops":[
+    {"stage":"单局","loop":"不完整规则→角色博弈→错误解释造成代价→女主用新证据修正模型→不可逆选择闭环"},
+    {"stage":"局外","loop":"任务结果→积分/评级/人格能力→组织权限提高→接触更大异常与更高责任"}
+  ],
+  "character_relationship_engines":[
+    {"engine":"信息不对称联盟","mechanism":"同一局内人物因神格、阵营、私人关系拥有不同信息和利益；结盟与指认随证据变化而重排。"},
+    {"engine":"职业共同体重估","mechanism":"女主的判断能力通过一次次任务结果被组织成员验证，而不是靠旁白宣布聪明。"}
+  ],
+  "resource_or_progression_loop":{"resources":["任务信息","积分/评级","人格能力","组织权限"],"loop":"解题质量与承担风险→获得资源→资源扩大可做之事，同时引入能力失控/人格吞噬与更高任务责任。"},
+  "escalation_ladder":[{"level":1,"change":"个人住处附近的单一异常与封闭游戏"},{"level":2,"change":"正式白夜人职业、多人协作和能力控制"},{"level":3,"change":"城市级公共异常、历史事件与更复杂人格规则"}],
+  "information_release":{"method":"先呈现规则表象和矛盾证据，解释只在角色需要做决定时补齐；规则可被误读，后果负责验证。","guardrail":"术语增加必须对应新的决策空间。"},
+  "lifecycle":{"verified_scope":"CH001-030完整窗口 + 多个中后期目标前缀","observed_change":"单场求生逐步转为职业任务、组织协同、能力代价与城市尺度异常。","limit":"中后段源污染，不能据此声称完成249章连续生命周期复原。"},
+  "success_patterns":[{"pattern":"现实媒介→本地矛盾→实体威胁的三级异常升级"},{"pattern":"首个单元在约20章闭环，随后把结局转成长期职业状态"},{"pattern":"规则信息必须通过选择和伤亡产生可验证后果"}],
+  "failure_risks":[{"risk":"规则术语堆积而不改变行动"},{"risk":"每局重复‘猜身份+投票’导致功能同质化"},{"risk":"女主总靠正确推理无代价取胜，聪明会扁平化"}],
+  "knowledge_atoms":[
+    {"knowledge_id":"QF_ORDER_REALITY_INTRUSION_LADDER","knowledge_type":"OPENING","problem_solved":"高概念规则悬疑如何在首章迅速落地而不先讲设定","applicability":{"channel":"女频","genres":["规则悬疑","社会悬疑"]},"mechanism":"先让异常存在于可怀疑的媒介，再出现本地可核实矛盾，最后侵入主角私人空间。","observable_result":"同一章读者问题连续从真假→关联自身→立即危险升级。","failure_mode":"一开始直接说明完整世界观，异常失去侵入感。","transfer_rule":"高概念先通过三级现实侵入建立可信危险，再解释机制。","anti_copy_boundary":"不得复制天子游戏、人格三规则、新娘坠楼、直播旅馆或具体顺序。","evidence_chapter_ranges":["CH001"]},
+    {"knowledge_id":"QF_ORDER_RULE_INFO_CHANGES_VOTE","knowledge_type":"STORY_ENGINE","problem_solved":"规则信息如何避免成为说明书","applicability":{"genres":["规则怪谈","推理","制度悬疑"]},"mechanism":"每条规则/身份信息立即改变结盟、指认、救人与牺牲选择，并由后果验证。","observable_result":"新信息出现后至少一项人物决策状态发生变化。","failure_mode":"规则只增加名词，不改变任何行动。","transfer_rule":"新增规则必须绑定一个可观察选择和一个可验证后果。","anti_copy_boundary":"不得复制神格、乱法、天子/庶民阵营或原作具体解题链。","evidence_chapter_ranges":["CH004-CH019"]},
+    {"knowledge_id":"QF_ORDER_FIRST_ARC_TO_CAREER","knowledge_type":"LIFECYCLE","problem_solved":"单元型高概念怎样自然撑成长篇","applicability":{"word_count":"50万字以上","structure":"case-loop"},"mechanism":"第一单元完整兑现核心体验后，不重置，而把结果变成正式职业、评级、资源和下一层责任。","observable_result":"首单元结束后主角的身份/权限永久改变。","failure_mode":"每个单元结束回到原点，只剩换案例。","transfer_rule":"第一轮局部闭环必须制造长期身份状态，成为后续单元的入口。","anti_copy_boundary":"不得复制白夜人名称、积分数值、具体奖金与组织配置。","evidence_chapter_ranges":["CH020-CH030"]},
+    {"knowledge_id":"QF_ORDER_POWER_COST_IDENTITY_EROSION","knowledge_type":"PROGRESSION","problem_solved":"聪明/强能力主角如何保持不确定性","applicability":{"genres":["异能","规则悬疑"]},"mechanism":"能力提高可解题权限，同时增加失控、人格被吞噬或控制成本。","observable_result":"更强能力不是纯奖励，而扩大决策代价。","failure_mode":"升级只让主角更快按正确答案。","transfer_rule":"每一级新权限至少同步一项新约束、责任或自我风险。","anti_copy_boundary":"不得复制窥视、控制人格及具体人格吞噬表现。","evidence_chapter_ranges":["CH021-CH030","selected CH100-CH150 prefixes"]},
+    {"knowledge_id":"QF_ORDER_LOOP_FUNCTION_ROTATION","knowledge_type":"LIFECYCLE","problem_solved":"规则单元长期连载如何防重复","applicability":{"structure":"episodic-longform"},"mechanism":"保持‘进入异常→判断→选择→后果’母循环，但每阶段轮换冲突功能：私人求生、团队协作、能力控制、公共秩序、历史/制度。","observable_result":"新阶段的问题类别变化，而不只是敌人更强。","failure_mode":"连续多局只有换场景的身份猜谜。","transfer_rule":"稳定母循环内至少轮换一项冲突功能和一项永久状态。","anti_copy_boundary":"不得复制原作具体游戏、人格、人物和事件。","evidence_chapter_ranges":["CH001-CH030","selected CH050,CH100,CH150,CH200,CH225 prefixes"]}
+  ],
+  "anti_copy_boundary":["仅迁移功能规律；人物、人格/神格名、异常案件、组织名、事件链和原句全部隔离。","中后段污染文本不得作为任何知识证据。"],
+  "status":"MERGED"
+}
