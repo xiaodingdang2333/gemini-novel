@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Market-KB consumption receipt for P3 options",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version","project_id","workflow_version","status","retrieval_receipt_ref","reuse_or_gap_ref",
+    "kb_snapshot_id","direction_count","direction_consumption","rejected_high_relevance","all_retrieval_top_hits_accounted_for",
+    "distinct_consumed_knowledge_count","no_sample_specific_expression_or_event_chain_injected","generated_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "workflow_version": {"type": "string", "minLength": 1},
+    "status": {"const": "PASS"},
+    "retrieval_receipt_ref": {"const": "工程元数据/KB_RETRIEVAL_RECEIPT.json"},
+    "reuse_or_gap_ref": {"const": "工程元数据/KB_REUSE_OR_GAP_DECISION.json"},
+    "kb_snapshot_id": {"type": "string", "minLength": 1},
+    "direction_count": {"type": "integer", "minimum": 2, "maximum": 3},
+    "direction_consumption": {
+      "type": "array", "minItems": 2, "maxItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["direction_id","consumed"],
+        "properties": {
+          "direction_id": {"type": "string", "minLength": 1},
+          "consumed": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["knowledge_id","use_for","functional_transformation","source_expression_inherited"],
+              "properties": {
+                "knowledge_id": {"type": "string", "minLength": 1},
+                "use_for": {"type": "string", "minLength": 1},
+                "functional_transformation": {"type": "string", "minLength": 1},
+                "source_expression_inherited": {"const": false}
+              }
+            }
+          }
+        }
+      }
+    },
+    "rejected_high_relevance": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["knowledge_id","reason"],
+        "properties": {
+          "knowledge_id": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "all_retrieval_top_hits_accounted_for": {"const": true},
+    "distinct_consumed_knowledge_count": {"type": "integer", "minimum": 3},
+    "no_sample_specific_expression_or_event_chain_injected": {"const": true},
+    "generated_at": {"type": "string", "minLength": 1}
+  }
+}
