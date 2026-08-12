@@ -93,6 +93,8 @@ jobs:
         run: python scripts/novel_quality_runtime/test_sample_selection_5n_gate.py
       - name: Run long-batch execution policy tests
         run: python scripts/novel_quality_runtime/test_long_batch_execution_policy.py
+      - name: Validate structured market-KB teardown packages
+        run: python scripts/novel_quality_runtime/validate_market_kb_structured_teardowns.py
       - name: Validate full market-KB retrieval, reuse and consumption gate
         run: python scripts/novel_quality_runtime/validate_market_kb_reuse_gate.py .
       - name: Validate workflow, server contracts, project state and chapter evidence chain
