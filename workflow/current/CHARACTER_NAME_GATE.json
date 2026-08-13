@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "3.1.4",
+  "status": "CANONICAL_ACTIVE",
+  "gate_id": "CORE_CHARACTER_NAME_REGISTRY_AND_DIVERSITY_BEFORE_P5",
+  "gate_effective_at": "2026-08-13T11:28:00+08:00",
+  "before": "P5_STORY_STAGE",
+  "applies_when_any": [
+    "new_project_p1_confirmed_at_or_after_gate_effective_at",
+    "00_PROJECT.character_name_gate_required_is_true"
+  ],
+  "decision_ref": "工程元数据/CHARACTER_NAME_DECISION.json",
+  "decision_schema_ref": "workflow/current/CHARACTER_NAME_DECISION.schema.json",
+  "registry_ref": "workflow/CHARACTER_NAME_REGISTRY.json",
+  "candidate_pool_min_per_core_role": 20,
+  "rules": {
+    "selected_name_must_come_from_candidate_pool": true,
+    "candidate_pool_names_must_be_unique_within_role": true,
+    "selected_full_name_must_be_unique_across_other_novel_projects": true,
+    "selected_given_name_must_be_unique_across_registered_core_or_major_characters": true,
+    "selected_names_must_be_unique_across_core_roles_in_same_project": true,
+    "selected_name_must_be_registered_before_p5": true,
+    "repository_scan_is_fallback_for_registry_gaps": true,
+    "repository_scan_root": "novels",
+    "repository_scan_excluded_directory_names": ["研究", "evidence", "audits", "归档", "samples", "source", "sources"],
+    "repository_scan_extensions": [".md", ".json", ".txt"],
+    "market_kb_and_external_source_names_do_not_count_as_own_project_collisions": true,
+    "intentional_same_legal_identity_aliases_inside_one_project_may_be_recorded_outside_core_roles": true
+  },
+  "temporary_blocked_given_names": [
+    "知微", "既明", "青禾", "晚晴", "明昭", "沉舟", "裴渡", "林栖"
+  ],
+  "temporary_style_reset_reason": "2026-08-13 audit found repeated or over-concentrated literary-style naming patterns across the user's own novel projects. These given names are blocked for newly locked core roles until the list is explicitly revised by workflow maintenance.",
+  "failure_codes": [
+    "CHARACTER_NAME_DECISION_MISSING",
+    "CHARACTER_NAME_DECISION_INVALID",
+    "CHARACTER_NAME_CANDIDATE_POOL_INSUFFICIENT",
+    "CHARACTER_NAME_NOT_IN_CANDIDATE_POOL",
+    "CHARACTER_NAME_FULL_COLLISION",
+    "CHARACTER_NAME_GIVEN_COLLISION",
+    "CHARACTER_NAME_STYLE_PATTERN_BLOCKED",
+    "CHARACTER_NAME_REPO_SCAN_COLLISION",
+    "CHARACTER_NAME_REGISTRY_ENTRY_MISSING"
+  ]
+}
