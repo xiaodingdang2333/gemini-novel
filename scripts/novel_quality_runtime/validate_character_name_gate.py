@@ -108,6 +108,7 @@ def validate_character_name_gate(
     registry_path = root / REGISTRY_REF
     registry = _read_json(registry_path)
     expected_registry_sha = _registry_sha256(registry_path)
+    decision_registry_sha = str(decision.get("registry_snapshot_sha256") or "")
 
     if (
         decision.get("schema_version") != "1.0"
@@ -116,7 +117,8 @@ def validate_character_name_gate(
         or decision.get("status") != "PASS"
         or decision.get("gate_ref") != GATE_REF
         or decision.get("registry_ref") != REGISTRY_REF
-        or decision.get("registry_snapshot_sha256") != expected_registry_sha
+        or len(decision_registry_sha) != 64
+        or any(ch not in "0123456789abcdef" for ch in decision_registry_sha)
         or decision.get("repository_scan_completed") is not True
     ):
         _fail("CHARACTER_NAME_DECISION_INVALID")
@@ -204,7 +206,9 @@ def validate_character_name_gate(
     return {
         "required": True,
         "result": "PASS",
-        "registry_snapshot_sha256": expected_registry_sha,
+        "decision_registry_snapshot_sha256": decision_registry_sha,
+        "current_registry_sha256": expected_registry_sha,
+        "registry_snapshot_matches_current": decision_registry_sha == expected_registry_sha,
         "core_roles": validated_roles,
     }
 

@@ -29,11 +29,11 @@ CURRENT_ADDITIONS = {
     "market-kb/13_INCREMENTAL_SAMPLE_REGISTRY.json": "market_kb_incremental_registry",
     "workflow/current/CHARACTER_NAME_GATE.json": "machine_gate",
     "workflow/current/CHARACTER_NAME_DECISION.schema.json": "schema",
-    "workflow/CHARACTER_NAME_REGISTRY.json": "character_name_registry",
     "scripts/novel_quality_runtime/validate_character_name_gate.py": "runtime",
     "tests/novel_automation/test_workflow_314_character_name_gate.py": "test",
 }
 HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")
+MUTABLE_OPERATIONAL_REFS = {"workflow/CHARACTER_NAME_REGISTRY.json"}
 
 
 def git_blob_sha(path: Path) -> str:
@@ -54,6 +54,7 @@ def main() -> int:
         row["path"]: row for row in payload.get("required_rule_files", [])
         if isinstance(row, dict) and isinstance(row.get("path"), str)
         and not HISTORICAL_RELEASE_RE.search(row["path"])
+        and row["path"] not in MUTABLE_OPERATIONAL_REFS
     }
     for path, role in CURRENT_ADDITIONS.items():
         existing[path] = {"path": path, "role": role}
