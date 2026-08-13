@@ -65,6 +65,10 @@ def main() -> None:
         ([sys.executable,str(runtime_dir/"validate_project_state.py"),str(root)],"project_state"),
     ]:
         run(command,root); validated.append(label)
+    character_decision_exists=(project/"工程元数据/CHARACTER_NAME_DECISION.json").is_file()
+    if rank>=5 or character_decision_exists:
+        run([sys.executable,str(runtime_dir/"validate_character_name_gate.py"),str(root),"--project-path",project_path],root)
+        validated.append("character_name_registry_and_diversity_gate")
     if new_project_quality_family:
         run([sys.executable,str(runtime_dir/"validate_longform_opening_traction.py"),str(root)],root); validated.append("longform_opening_traction")
         migration=bool(state.get("migration_boundary"))
