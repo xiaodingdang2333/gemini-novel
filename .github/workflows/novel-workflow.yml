@@ -76,6 +76,8 @@ jobs:
         run: python tests/novel_automation/test_workflow_314_quality_convergence.py
       - name: Run market-KB hard-gate regression tests
         run: python tests/novel_automation/test_workflow_314_market_kb_retrieval_reuse_gate.py
+      - name: Run character-name hard-gate regression tests
+        run: python tests/novel_automation/test_workflow_314_character_name_gate.py
       - name: Enforce formal text change integrity
         env:
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
