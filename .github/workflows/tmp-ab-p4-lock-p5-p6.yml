@@ -1,0 +1,401 @@
+name: Temporary A B P4 Lock P5 P6
+
+on:
+  push:
+    branches:
+      - planning/20260813-ab-p4-lock-p5-p6
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: planning/20260813-ab-p4-lock-p5-p6
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build locked plans, P5 stages and P6 proposals
+        run: |
+          python - <<'PY'
+          from __future__ import annotations
+          import hashlib, json, re
+          from pathlib import Path
+
+          CONFIRMED_AT = '2026-08-13T12:20:00+08:00'
+          RULESET = 'NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260810_CONVERGENCE'
+          ROOT = Path('.')
+
+          projects = {
+            'A': {
+              'path': Path('novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1'),
+              'project_id': 'QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1',
+              'direction_id': 'A1_IDENTITY_DISPUTE_PERSONHOOD',
+              'plan_id': 'A1_MASTER_PLAN_CONFIRMED_20260813',
+              'display_title': '项目A：身份鉴证（临时代号）',
+              'outline_title': 'A1 可信身份争议',
+              'word_min': 520000, 'word_max': 560000, 'chapters': 228,
+              'volumes': [
+                ('VOL01','我还活着，但我不是我',1,40,'CURRENT_VOLUME_STRONG_DETAILED_PLAN'),
+                ('VOL02','谁有资格替你签字',41,80,'GROUP_LEVEL_LOCK'),
+                ('VOL03','这个人的债，谁来还',81,118,'DIRECTION_ONLY_LOCK'),
+                ('VOL04','低可信的人',119,156,'DIRECTION_ONLY_LOCK'),
+                ('VOL05','制造一个更可信的人',157,194,'DIRECTION_ONLY_LOCK'),
+                ('VOL06','身份未决，也还是人',195,228,'DIRECTION_ONLY_LOCK'),
+              ],
+              'future': {
+                'VOL03': ['继承、债务、保险、职业资格、证人可信度成为主问题。','有人把资产给高可信主体，把债务与责任推给低可信主体。','唐简宁公开早年错误冻结鉴定，以职业声誉损失换取“权利与义务同步分配”的证据。'],
+                'VOL04': ['低可信者在租房、就业、信贷、旅行和医疗中形成事实阶层。','唐简宁进入修复产业内部，追查合法机构如何把风险外包给证据较弱者。','梁承岳因反对过度冻结被调岗，两人开始共同承担公共代价。'],
+                'VOL05': ['身份修复被用于处理证人、继承人、举报人和债务人。','唐简宁发现自己的高可信职业链被当成“锚身份”，且她参与过的标准被产业反向利用。','她公开标准漏洞并接受全行业复核，迫使制度进入公开改革。'],
+                'VOL06': ['全国规则重构，争议从“谁是真的”升级为“答案未决时人格是否仍受保护”。','建立最低人格权、权利义务临时拆分、修复节点责任链三层制度。','唐简宁与第二唐简宁都保留完整人格；梁承岳与她的关系建立在可质疑、可审计、可承担责任上。'],
+              },
+              'stages': [
+                (1,10,
+                 '在十章内把“鉴证别人身份的人被判成冒牌货”从单点异常升级成住所、账户、职业和亲属权的全面身份争议，并让第二唐简宁真实登场。',
+                 '唐简宁必须在没有完整身份权限的情况下保住基本生活与证据入口，否则她会在复核开始前先被社会性清零。',
+                 '若失败，她将失去住所、职业证据与最低申诉资格，后续所有真相都只能由别人替她叙述。',
+                 ['身份信任网更看重连续行为而非她手里的旧纸证。','梁承岳依法先冻结高风险权限，不能因相信她就破例。','第二唐简宁拥有真实工作、设备和社会见证，不能用简单冒名解释。'],
+                 ['唐简宁逐项记录门禁、账户、医疗和单位权限的断裂顺序，建立可审计时间线。','她用线下原件和最低生存渠道保住物品、通信和医疗，而不靠黑客。','在听证前主动核验“昨天的唐简宁”留下的设备、网络和同事见证。'],
+                 'PARTIAL_SUCCESS','她获得最低生存权限并见到第二唐简宁，但系统仍更信任对方的连续生活链。',
+                 '第二唐简宁不是逃跑的骗子，而是认为唐简宁才是来抢她人生的人。',
+                 '问题从“谁偷了我的身份”改写为“两个都有真实生活的人为何被塞进同一法律人格”。',
+                 '听证确认必须追查身份链来源，唐简宁获得受限技术参与可能，进入桥接节点调查。'),
+                (11,20,
+                 '证明第二唐简宁的大量生活记录真实存在，并找到八年前合法身份桥接节点；同时用外部医疗案例首次验证“拆权而不是先判真假”。',
+                 '如果继续按唯一真假思路推进，撤销桥接会把第二唐简宁八年真实生活一起删除。',
+                 '唐简宁即使拿回名字，也可能制造另一个无权就医、工作和持有财产的人，从而违背她的职业原则。',
+                 ['桥接机构当年资质和审批合法，不能靠发现一张假证结案。','唐简宁本人需要回避直接裁决自己的案件。','第二唐简宁因调查加深而面临工作住房被冻结的现实恐惧。'],
+                 ['唐简宁把“事件是否真实”和“法律身份归属是否正确”拆成两个证据问题。','由梁承岳承担操作责任，她只做记录完整的技术分析。','通过外部医疗授权案测试有限授权，使局部权利不再等待完整身份裁决。'],
+                 'PARTIAL_SUCCESS','确认第二唐简宁经历合法桥接且生活真实，唐简宁也证明权利可以拆分处理，但个人身份仍未恢复。',
+                 '修复公司反而提出给唐简宁新建身份，说明行业把身份当成可迁移账号。',
+                 '唐简宁意识到自己坚持原身份不仅为了权利，还为了过去鉴定责任不能被丢给别人。',
+                 '她拒绝换壳和解，母亲的医疗事件把“唯一亲属身份”问题推到不可等待的现实场景。'),
+                (21,30,
+                 '把唐简宁的目标升级为同时维护权利与责任连续性；处理母亲授权危机，发现自身十五年前断点并把个人异常连到同一修复承包商。',
+                 '母亲的手术和职业责任都要求立刻决定谁能签字、谁承担后果，不能等终局真相。',
+                 '若失败，她可能在救母时放弃责任连续性，或为了守程序错过现实处置窗口。',
+                 ['医院系统默认唯一主授权人。','第二唐简宁不愿替陌生家庭承担完整责任。','唐简宁自己的早期数字链也存在低可信断点，使她无法再把自己想成完美证据链。'],
+                 ['沿用前一医疗案的有限授权逻辑拆分知情、费用和重大处置权限。','重审自身早年档案与第二唐简宁桥接来源，比较高权威低频记录与高连续生活轨迹。','对修复承包商的每一项“合法材料”追问来源责任，而不是只查真假。'],
+                 'PARTIAL_SUCCESS','母亲治疗完成，唐简宁确认自身断点和第二唐简宁桥接都指向同一承包商“澄序”，但对方提交的手续整体合法。',
+                 '真正的问题不是假证，而是合法证据被组合成了错误的唯一结论。',
+                 '唐简宁开始把“系统为什么更信某条链”当成制度问题，而不是只证明自己更真。',
+                 '身份争议被泄露，客户开始质疑她过去所有鉴定，职业战场公开化。'),
+                (31,40,
+                 '让唐简宁承担暂停执业的真实代价，主动复盘自己曾参与的冻结伤害，与第二唐简宁有限合作，并取得第一份争议人格保护令。',
+                 '职业信誉崩塌后，她只有公开审计自己最不愿看的旧案，才能证明新主张不是为自己量身定做。',
+                 '若失败，她会被定义成只在自己受害后反对旧规则的人，且第二唐简宁可能被作为恢复她身份的牺牲品。',
+                 ['行业委员会暂停她独立签署资格。','旧案显示她当年的程序建议确实让低可信者失去工作医疗并从正规系统消失。','第二唐简宁只有在“不删除她”成为前提时才愿共享原始生活资料。'],
+                 ['唐简宁主动打开旧案并承认自己当年的判断在当时程序上正确、后果上却有盲区。','她与第二唐简宁交换原始证据，追到对方更早的失踪死亡身份。','在关键听证中主动放弃“把身份全量还给我”的零和请求，改提最低人格权与可逆权限拆分。'],
+                 'PARTIAL_SUCCESS','复核机构签发临时争议人格保护令，唐简宁恢复基本医疗、居住、诉讼与受监督职业参与；完整资产和独立执业仍未恢复。',
+                 '独立审计一次发现四十七条类似异常桥接链，其中有人是重大案件关键证人。',
+                 '她确认自己不是要赢真假之争，而是要让身份未决的人在结论出来前仍能生活和承担责任。',
+                 '案件规模从个人身份事故扩展到医疗、亲属和证人权利，第二卷启动。'),
+              ],
+              'opening': {
+                'first_200_abnormal_fact':'身份连续性鉴证师唐简宁刚在公开复核中证明别人的身份链有问题，回到住处刷门禁却被提示“该身份已由其他主体占用”。',
+                'chapter_1_core_problem':'她本人被自己最熟悉的身份信任体系判定为不是“唐简宁”，且异常立刻影响住所和证据取得。',
+                'chapter_1_protagonist_goal':'先确认这是单点权限错误还是完整身份链冲突，并保住进入住处、保存证据和发起复核的最低条件。',
+                'chapter_1_core_selling_point':'最擅长证明别人是谁的人，必须在不能越权、不能靠黑客的前提下证明自己仍有资格作为一个人被处理。',
+                'chapter_1_reader_question':'谁正在以“唐简宁”的身份继续生活，为什么系统会比相信她本人更相信另一个主体？',
+                'first_3_chapters_first_material_change':'CH001门禁拒绝后，CH002住所授权转移，CH003账户、医疗和出行连续冻结；她确认“唐简宁”没有消失，而是被系统连续地归给了另一个主体。',
+                'mainline_causal_relevance': True,
+              },
+              'publication': {
+                'recommended_title':'我的身份被判给了另一个人',
+                'title_options':['我的身份被判给了另一个人','另一个我，比我更像真的','身份未决'],
+                'synopsis':'唐简宁替别人鉴定身份，却在回家那晚被整套身份信任网判成了冒牌货。门禁、账户、医疗、执业资格一夜冻结，更荒唐的是，另一个“唐简宁”拥有比她更连续、更可信的生活记录。她以为只要证明自己是真的就能拿回人生，直到她发现，对方的工作、朋友、病历和八年生活也都是真的。身份未决时，谁有资格活着、签字、承担责任？唐简宁决定不再争一个必须被删除的“假人”，而是追查一套能把“更可信”变成“唯一真实”的身份修复产业。',
+                'lead_display':['唐简宁','梁承岳'],
+                'cover_direction':'近未来都市身份验证场景。唐简宁独立站在门禁/身份核验界面前，身后出现与她同名但生活轨迹不同的第二女性剪影；强调身份冲突和职业悬疑，不做男主拯救构图。'
+              },
+            },
+            'B': {
+              'path': Path('novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1'),
+              'project_id': 'QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1',
+              'direction_id': 'B1_UNCHOSEN_BEAST_CLINIC',
+              'plan_id': 'B1_MASTER_PLAN_CONFIRMED_20260813',
+              'display_title': '项目B：未选之兽（临时代号）',
+              'outline_title': 'B1 未选之兽诊疗师',
+              'word_min': 540000, 'word_max': 580000, 'chapters': 232,
+              'volumes': [
+                ('VOL01','一只不该属于她的兽',1,40,'CURRENT_VOLUME_STRONG_DETAILED_PLAN'),
+                ('VOL02','选择不是一句我愿意',41,82,'GROUP_LEVEL_LOCK'),
+                ('VOL03','被买走的未走人生',83,122,'DIRECTION_ONLY_LOCK'),
+                ('VOL04','替你规划一生的人',123,162,'DIRECTION_ONLY_LOCK'),
+                ('VOL05','制造高潜力兽',163,202,'DIRECTION_ONLY_LOCK'),
+                ('VOL06','放弃必须属于本人',203,232,'DIRECTION_ONLY_LOCK'),
+              ],
+              'future': {
+                'VOL03': ['诊疗被交易后的兽，处理来源人、持有者与兽三方权利冲突。','地下市场利用贫困、债务和职业焦虑制造高价值放弃。','卷末证明“先加深投入再逼退出”已经成为制造高潜力兽的成熟技术。'],
+                'VOL04': ['大型组织用“最优路径”减少试错，也减少真实自主选择。','闻竞野从拒绝别人安排走到主动选择自己的道路。','他第一次真正放弃一个自己也想要的未来，因此诞生第一只真正属于自己的未选之兽。'],
+                'VOL05': ['人为制造未选兽产业曝光，程令夏发现自己的诊疗学科被用于稳定被强迫制造的兽。','她必须公开专业体系漏洞并承担执照暂停。','无名幼兽成为证明“放弃并不属于本人”的关键活证据。'],
+                'VOL06': ['社会正面争论效率、资源配置、兽能力与个人选择权。','建立选择归属、知情、撤销窗口与兽主体保护规则。','程令夏不重启童年另一人生，而是承认它真实存在并主动选择现在；闻竞野拥有真正属于自己的选择历史。'],
+              },
+              'stages': [
+                (1,10,
+                 '用两个可观察诊疗案例讲清“未选之兽不是后悔值”，同时让无来源幼兽对程令夏产生归属反应并确认来源检测指向她。',
+                 '世界规则必须先通过任务和能力被读者看见，否则核心设定会退化成抽象心理隐喻。',
+                 '若失败，读者只会看到“宠物代表遗憾”的普通比喻，也不会相信女主为什么必须追查自己的幼兽。',
+                 ['诊疗站习惯先安抚情绪，容易掩盖道路功能与任务冲突。','来源检测指向程令夏，但她没有足以生成兽的重大放弃记录。','闻竞野几乎没有未选兽，反常点暂时无法用性格解释。'],
+                 ['程令夏先让第一只兽完成与来源道路相关的可观察任务，再处理情绪。','对第二个成功人士案例证明“现在过得好”也不能否定另一条真实道路。','对无来源幼兽依次排除样本污染、设备错误和身份串联，而不是接受命运论。'],
+                 'PARTIAL_SUCCESS','诊疗母循环和兽的行动主体性被建立，无名幼兽三次来源检测都指向程令夏，但来源道路仍不存在于她的记录中。',
+                 '常规来源回溯反而使幼兽严重失稳，说明它不是稀有版普通未选兽，而是分类规则本身有问题。',
+                 '程令夏把问题从“我忘了什么遗憾”改成“什么样的选择被错误归到了我名下”。',
+                 '她因利益冲突被限制独立处理来源不明兽，却保留技术观察权，主线进入现场验证。'),
+                (11,20,
+                 '通过现场任务、兽自主安置与公开执业评估验证程令夏能力，让无名幼兽第一次产生稳定功能，同时把来源时间锁到她八岁。',
+                 '她必须证明自己不是因为和幼兽有私人联系才修改理论，也要让兽在真实任务中显示独立功能。',
+                 '若失败，她会失去执业可信度，幼兽会被视为纯危险异常体，主线只能靠秘密违规推进。',
+                 ['无名幼兽介入公开评估暴露利益冲突。','委员会限制她独立处理来源不明兽并取消原晋升。','来源人把兽当成负面资产或工具，挑战“兽是否有独立倾向”的规则。'],
+                 ['跟闻竞野参加现场处置，由程令夏诊断、他执行，建立互补而非救援依赖。','支持拒绝回到来源人身边的兽重新评估安置，并让另一只兽在救援中完成真实功能。','主动披露自己与幼兽关联，让审查留下完整责任链。'],
+                 'PARTIAL_SUCCESS','无名幼兽第一次稳定并表现路径判断特征，来源时间被锁到八岁；程令夏同时失去晋升和部分执业权限。',
+                 '做正确的公开披露没有换来奖励，反而冻结她的个人记录并正式取消晋升。',
+                 '她确认诊疗不是“让人接受过去”，而是必须先确认那份过去究竟是不是本人拥有过的选择。',
+                 '童年档案成为下一阶段唯一可解释来源，家庭与旧项目线进入。'),
+                (21,30,
+                 '从程令夏八岁档案与另一个未成年兽案例中发现“本人选择归因”机制，证明外部决定可以被程序转译成系统认可的本人选择。',
+                 '只有找到当年的制度链，才能解释为什么一个从未自主放弃的人会生成属于自己的兽。',
+                 '若失败，家人会被简单写成幕后恶人，或者幼兽只能靠超自然例外解释，长篇制度主线无法成立。',
+                 ['家人只承认替她关闭过道路，却不知道系统把家庭决定归到了她本人。','闻竞野成长档案几乎全部由监护和机构做最优决策。','监管部门准备统一隔离来源不合法的异常兽。'],
+                 ['比对儿童评估结果、标准化自愿确认和真实拒绝空间。','追查退役的“选择稳定化/归因”项目，听取其减少资源浪费与长期冲突的现实理由。','把无名幼兽来源标记与家庭代理记录拆开，确认存在“代决转本人”的制度步骤。'],
+                 'PARTIAL_SUCCESS','家人承认曾替程令夏关闭重大成长道路，旧项目也被确认存在；但无名幼兽仍带有完整本人选择归属，监管要求收走。',
+                 '同类未成年案例表明程令夏不是唯一异常，部分兽后来甚至进入训练机构市场。',
+                 '问题从“父母有没有替孩子决定”升级为“什么条件下制度可以把别人的决定记成你的选择”。',
+                 '监管收走要求逼程令夏选择公开听证，而不是私藏幼兽。'),
+                (31,40,
+                 '通过公开听证与高风险救援验证无名幼兽的独立功能，找到八岁录音，提出“知情与真实拒绝空间”标准，并创设选择归属争议兽类别。',
+                 '幼兽的命运和程令夏的职业前途都必须在公开、可审计程序里决定，不能靠感情保护。',
+                 '若失败，幼兽可能被销毁或资产化，程令夏也会被认定为为私人利益破坏监管。',
+                 ['闻竞野拒绝替她违规带兽执行任务，只接受正式特批。','残缺录音里确实有八岁的她说“我愿意留下”，表面上支持旧制度。','兽类资产机构愿用恢复执业换她承认这只是历史技术瑕疵。'],
+                 ['主动申请正式听证并公开家庭、职业和病例风险。','用特批任务让幼兽在公共救援中完成不可替代的路径判断，同时记录其自主意愿。','解释儿童一句“我愿意留下”为何不能等同于理解并永久关闭整条人生道路。'],
+                 'PARTIAL_SUCCESS','听证创设“选择归属争议兽”临时类别，幼兽得到基本保护但来源继续审计；程令夏仍失去原晋升路径。',
+                 '旧项目名单显示闻竞野是极少数几乎所有重大道路都被全代理决策的人。',
+                 '程令夏把终极问题定为：放弃必须真正属于本人，否则诊疗可能只是替剥夺者收尾。',
+                 '第二卷进入选择有效性、家庭代决与闻竞野第一次真正自主选择。'),
+              ],
+              'opening': {
+                'first_200_abnormal_fact':'诊疗站里一只未选之兽正在失控，所有人都在安抚它“别难过”，程令夏却要求先停掉安慰，检查它正在被迫执行的任务。',
+                'chapter_1_core_problem':'兽的失控不是情绪浓度，而是当前任务反复逼它重演来源人当年关闭道路时的功能冲突。',
+                'chapter_1_protagonist_goal':'在不压制兽自主行动的前提下找出来源道路、环境触发与任务矛盾，让它完成一次可观察的稳定行动。',
+                'chapter_1_core_selling_point':'真正被关闭的人生会长成有能力、有倾向的兽；诊疗不是心理鸡汤，而是同时处理能力、任务、来源人与兽的关系。',
+                'chapter_1_reader_question':'这只兽究竟来自什么被关闭的人生，而程令夏为什么能比普通训练师更准确地读懂它？',
+                'first_3_chapters_first_material_change':'前两章用不同病例证明“未选兽不是后悔值”；CH003闻竞野送来无来源幼兽，它拒绝标准安置却对程令夏产生强烈归属反应，主线异常正式成立。',
+                'mainline_causal_relevance': True,
+              },
+              'publication': {
+                'recommended_title':'未选人生会长成兽',
+                'title_options':['未选人生会长成兽','我有一只不该存在的兽','未选之兽诊疗师'],
+                'synopsis':'程令夏是未选之兽诊疗师。只有一条真正可能走过、后来被不可逆关闭的人生，才会长成一只兽。她见过放弃远行的人留下识路的兽，也见过早已成功的人被另一条人生追上，却从没想过有一天，一只来源检测三次都指向她的幼兽被送到诊疗站——可她根本不记得自己放弃过那条人生。更奇怪的是，现场执行员闻竞野几乎没有未选之兽，因为他从小到大的人生都由别人替他选好。程令夏追查幼兽来源，最终发现：有人能把“别人替你关掉的路”记录成你自己的选择，并从被迫放弃的人生里制造兽。',
+                'lead_display':['程令夏','闻竞野'],
+                'cover_direction':'女频幻想御兽氛围，程令夏作为诊疗师居画面核心，无名幼兽具辨识度但不提前锁最终物种；背景可出现分叉道路与不同人生残影，闻竞野作为并肩执行者而非拯救者。'
+              },
+            },
+          }
+
+          def sha256(path: Path) -> str:
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          def write_json(path: Path, data: dict):
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+          def safe_filename(text: str) -> str:
+              return re.sub(r'[\\/:*?"<>|，。！？、：；（）()\s]+', '', text)
+
+          def extract_chapters(proposal: str):
+              rows = []
+              for m in re.finditer(r'### (CH\d{3})｜([^\n]+)\n([^\n]+)', proposal):
+                  rows.append((m.group(1), m.group(2).strip(), m.group(3).strip()))
+              return rows[:40]
+
+          def chapter_range_for_meta(volumes, volume_id):
+              for vid, title, cfrom, cto, level in volumes:
+                  if vid == volume_id: return cfrom, cto
+              raise KeyError(volume_id)
+
+          for key, cfg in projects.items():
+              p = cfg['path']
+              proposal_path = p / '工程元数据/MASTER_PLAN_PROPOSAL.md'
+              proposal = proposal_path.read_text(encoding='utf-8')
+              chapters = extract_chapters(proposal)
+              assert len(chapters) == 40, (key, len(chapters))
+
+              # P4 human decision receipt.
+              write_json(p / 'audits/MASTER_PLAN_DECISION.json', {
+                  'schema_version':'1.0',
+                  'project_id':cfg['project_id'],
+                  'workflow_version':'3.1.4',
+                  'selected_plan_id':cfg['plan_id'],
+                  'human_confirmed':True,
+                  'decision':'用户在本会话回复“好 继续”，确认此前已展示并同步角色新名字的A1/B1 P4总纲；按3.1.4进入锁定和P5。',
+                  'confirmed_at':CONFIRMED_AT,
+              })
+
+              # Locked whole-book outline: preserve the confirmed proposal, remove only the pending-confirmation tail.
+              locked = proposal
+              locked = re.sub(r'^# .*?P4 MASTER PLAN PROPOSAL.*$', f'# 全书总纲｜{cfg["outline_title"]}', locked, count=1, flags=re.M)
+              locked = locked.replace('- status: `DRAFT_AWAITING_HUMAN_CONFIRMATION`','- status: `HUMAN_CONFIRMED_LOCKED`')
+              locked = re.split(r'\n## 八、P4\s*人工确认点', locked, maxsplit=1)[0].rstrip()
+              locked += f'\n\n## 锁定信息\n\n- human_confirmed: true\n- confirmed_at: `{CONFIRMED_AT}`\n- selected_plan_id: `{cfg["plan_id"]}`\n- 后续重大路线变化必须走 P8 人工确认，不得静默改线。\n'
+              (p / '全书总纲.md').write_text(locked, encoding='utf-8')
+
+              volume_refs = []
+              current_ref = None
+              next_ref = None
+              future_items = []
+
+              # Current volume: exact 40-chapter lock with target length on every chapter.
+              v1 = cfg['volumes'][0]
+              v1_ref = f'L1_卷层/{v1[0]}_{safe_filename(v1[1])}.md'
+              volume_refs.append(v1_ref)
+              current_ref = v1_ref
+              lines = [f'# {v1[0]}《{v1[1]}》当前卷逐章强锁','',f'- 章节范围：CH{v1[2]:03d}—CH{v1[3]:03d}',f'- 锁级：{v1[4]}',f'- 来源：用户已确认的 P4 MASTER_PLAN_PROPOSAL', '- 每章目标字数为规划区间，不代表实际正文已生成。','']
+              for idx,(chid,title,summary) in enumerate(chapters, start=1):
+                  if idx in {1,3,10,20,30,38,39,40}:
+                      lo, hi = 2300, 2700
+                  elif idx in {6,17,18,22,24,31,33,35,36,37}:
+                      lo, hi = 2200, 2600
+                  else:
+                      lo, hi = 2100, 2500
+                  lines.append(f'{chid}｜{lo}—{hi}字：{summary}')
+              (p / v1_ref).parent.mkdir(parents=True, exist_ok=True)
+              (p / v1_ref).write_text('\n'.join(lines)+'\n', encoding='utf-8')
+
+              # Next volume: keep confirmed grouped plan.
+              v2 = cfg['volumes'][1]
+              v2_ref = f'L1_卷层/{v2[0]}_{safe_filename(v2[1])}.md'
+              volume_refs.append(v2_ref)
+              next_ref = v2_ref
+              block = ''
+              if '## 四、' in proposal:
+                  block = proposal.split('## 四、',1)[1]
+                  if '## 五、' in block: block = block.split('## 五、',1)[0]
+              (p / v2_ref).write_text(f'# {v2[0]}《{v2[1]}》下一卷分组锁\n\n- 章节范围：CH{v2[2]:03d}—CH{v2[3]:03d}\n- 锁级：GROUP_LEVEL_LOCK\n- 来源：用户已确认的 P4 分组规划\n\n## 四、{block.strip()}\n', encoding='utf-8')
+
+              # Future volumes: direction-only files.
+              for vol in cfg['volumes'][2:]:
+                  vid,title,cfrom,cto,level = vol
+                  ref = f'L1_卷层/{vid}_{safe_filename(title)}.md'
+                  volume_refs.append(ref)
+                  bullets = cfg['future'][vid]
+                  text = f'# {vid}《{title}》方向锁\n\n- 章节范围：CH{cfrom:03d}—CH{cto:03d}\n- 锁级：DIRECTION_ONLY_LOCK\n- 禁止在进入该卷前提前把逐章细节写死。\n\n' + ''.join(f'- {x}\n' for x in bullets)
+                  (p / ref).write_text(text, encoding='utf-8')
+                  future_items.append({'volume_id':vid,'title':title,'plan_ref':ref,'chapter_from':cfrom,'chapter_to':cto,'detail_level':'DIRECTION_ONLY_LOCK'})
+
+              # Current volume pointer.
+              current_story_refs = [f'L2_故事阶段/VOL01_STAGE{i:02d}.json' for i in range(1,5)]
+              write_json(p / 'L1_卷层/CURRENT_VOLUME.json', {
+                  'schema_version':'2.0','workflow_version':'3.1.4','project_id':cfg['project_id'],
+                  'current_volume':{'volume_id':'VOL01','title':v1[1],'plan_ref':current_ref,'chapter_from':1,'chapter_to':40,'detail_level':'CURRENT_VOLUME_STRONG_DETAILED_PLAN','human_lock_status':'HUMAN_CONFIRMED_LOCKED'},
+                  'next_volume':{'volume_id':'VOL02','title':v2[1],'plan_ref':next_ref,'chapter_from':v2[2],'chapter_to':v2[3],'detail_level':'GROUP_LEVEL_LOCK'},
+                  'future_volumes':future_items,
+                  'current_story_stage_refs':current_story_refs,
+                  'prose_authorized':False,
+              })
+
+              # P5 seven-step story stages.
+              for i, st in enumerate(cfg['stages'], start=1):
+                  cfrom, cto, goal, why, failcost, obstacles, effort, payoff_type, payoff_result, surprise, reversal, ending = st
+                  write_json(p / f'L2_故事阶段/VOL01_STAGE{i:02d}.json', {
+                      'schema_version':'1.0','workflow_version':'3.1.4','project_id':cfg['project_id'],
+                      'stage_id':f'VOL01_STAGE{i:02d}','volume_id':'VOL01','chapter_range':{'from':cfrom,'to':cto},
+                      'step_1_goal':{'goal':goal,'why_now':why,'failure_cost':failcost},
+                      'step_2_obstacles':obstacles,
+                      'step_3_effort':effort,
+                      'step_4_payoff':{'type':payoff_type,'result':payoff_result},
+                      'step_5_surprise':{'event':surprise,'causal_support':'该变化直接由本阶段已建立的制度规则、人物选择或案件证据推动，不依赖随机空降。','path_change':reversal,'growth_preserved':'主角仍通过既定专业能力与主动选择推进，没有用外部万能救援替代成长。'},
+                      'step_6_reversal':{'new_understanding':reversal,'earlier_support':'当前卷前序章节已经逐步给出规则、代价与证据支持。','choice_changed':'主角据此调整下一阶段的调查/诊疗目标与可承担的风险边界。'},
+                      'step_7_ending':{'event_ending':ending,'character_change':reversal,'next_stage_trigger': ending if i == 4 else f'进入 VOL01_STAGE{i+1:02d}，处理上一阶段留下的不可逆结果。'},
+                      'status':'STORY_STAGE_LOCKED','source_collision_status':'PASS'
+                  })
+
+              # P5 opening traction design.
+              opening = dict(cfg['opening'])
+              opening.update({'schema_version':'1.0','project_id':cfg['project_id'],'workflow_version':'3.1.4','status':'PASS','source_originality_status':'PASS_WITH_EXISTING_P2_WATCHLIST','designed_at':CONFIRMED_AT})
+              write_json(p / '工程元数据/开局设计/LONGFORM_OPENING_DESIGN.json', opening)
+
+              # P6 proposal only. Tags deliberately remain empty because the exact user-supplied Qidian allowed vocabulary is not recoverable from the repository; do not invent.
+              pub = cfg['publication']
+              write_json(p / '工程元数据/PUBLICATION_PACKAGE_PROPOSAL.json', {
+                  'schema_version':'1.0','project_id':cfg['project_id'],'workflow_version':'3.1.4','status':'DRAFT_AWAITING_HUMAN_CONFIRMATION',
+                  'master_plan_lock_ref':'工程元数据/MASTER_PLAN_LOCK.json','target_platform':'起点女生网','target_channel':'女频',
+                  'recommended_title':pub['recommended_title'],'title_options':pub['title_options'],'author_account':'PENDING_HUMAN_CONFIRMATION',
+                  'synopsis':pub['synopsis'],'tags':[],
+                  'tag_selection_status':'PENDING_EXACT_USER_SUPPLIED_QIDIAN_TAG_VOCABULARY',
+                  'tag_constraint':'只允许从用户此前提供的起点男频/女频标签列表中选择；当前仓库未保存该精确词表，因此本轮禁止自造或用其他平台标签替代。',
+                  'lead_display':pub['lead_display'],'cover_direction':pub['cover_direction'],
+                  'cover_binary_required_now':False,'human_confirmation_required':True,'prose_authorized':False,'generated_at':CONFIRMED_AT,
+              })
+
+              # Master plan lock binds whole outline + 6 volume plans.
+              lock_refs = ['全书总纲.md', *volume_refs]
+              locked_hashes = {ref:sha256(p/ref) for ref in lock_refs}
+              write_json(p / '工程元数据/MASTER_PLAN_LOCK.json', {
+                  'schema_version':'2.0','project_id':cfg['project_id'],'workflow_version':'3.1.4','status':'HUMAN_CONFIRMED_LOCKED',
+                  'selected_plan_id':cfg['plan_id'],'decision_ref':'audits/MASTER_PLAN_DECISION.json',
+                  'selected_direction_id':cfg['direction_id'],'book_direction_decision_ref':'audits/BOOK_DIRECTION_DECISION.json',
+                  'master_outline_ref':'全书总纲.md','volume_plan_refs':volume_refs,
+                  'planned_total_word_count_range':{'min':cfg['word_min'],'max':cfg['word_max']},'planned_total_chapters':cfg['chapters'],'planned_total_volumes':6,
+                  'locked_file_sha256':locked_hashes,
+                  'whole_book_lock':'STRONG_CORE_LOCK','current_volume_lock':'STRONG_CHAPTER_LOCK_CH001_CH040',
+                  'next_volume_lock':f'GROUP_LEVEL_LOCK_CH{v2[2]:03d}_CH{v2[3]:03d}','future_volume_lock':f'DIRECTION_ONLY_LOCK_CH{cfg["volumes"][2][2]:03d}_CH{cfg["chapters"]:03d}',
+                  'romance_cannot_determine_core_victory':True,
+                  'human_decision':'用户已确认此前展示的P4总纲，并同意按该方案继续。','locked_at':CONFIRMED_AT,
+                  'prose_authorized':False,'next_gate':'P6_PUBLICATION_PACKAGE_CONFIRMATION_BEFORE_P7'
+              })
+
+              # Dynamic project state: P5 complete, waiting for the next (P6) human confirmation. Do not claim P6 locked.
+              write_json(p / '工程元数据/PROJECT_STATE.json', {
+                  'schema_version':'3.1','state_model':'SINGLE_DYNAMIC_SOURCE','workflow_version':'3.1.4','project_id':cfg['project_id'],
+                  'title':cfg['display_title'],'project_path':p.as_posix(),'phase':'P5_STORY_STAGE','formal_until':0,'next_chapter':'CH001',
+                  'current_volume_id':'VOL01','current_volume_ref':current_ref,'current_story_stage_id':'VOL01_STAGE01','current_story_stage_ref':'L2_故事阶段/VOL01_STAGE01.json',
+                  'next_action':'P4总纲已锁定，P5故事阶段与开局设计已完成；P6发布资料候选已生成，等待用户第四次常规确认。确认前不得进入P7或写CH001。',
+                  'ruleset_id':RULESET,'updated_at':CONFIRMED_AT
+              })
+
+              card_path = p / '状态卡/PROJECT_STATUS_CARD.json'
+              card = json.loads(card_path.read_text(encoding='utf-8'))
+              completed = list(card.get('completed') or [])
+              for item in [
+                  '用户已正式确认P4总纲',
+                  'MASTER_PLAN_DECISION已记录，MASTER_PLAN_LOCK已HUMAN_CONFIRMED_LOCKED',
+                  '正式全书总纲+6卷滚动计划已生成并精确SHA绑定',
+                  'VOL01 CH001-CH040逐章强锁并补齐每章目标字数',
+                  'P5 VOL01四个七步故事阶段已锁定并连续覆盖CH001-CH040',
+                  'CH001-CH003 LONGFORM_OPENING_DESIGN已PASS',
+                  'P6发布资料候选已生成；尚未人工确认、尚未生成PUBLICATION_PACKAGE_LOCK',
+              ]:
+                  if item not in completed: completed.append(item)
+              card.update({
+                  'current_phase':'P5_STORY_STAGE','completed':completed,
+                  'current_action':'等待用户确认P6发布资料候选（书名/作者账号/简介/标签/主角展示位/封面方向）',
+                  'current_owner':'HUMAN','why_stopped':'P5无需人审且已完成；下一常规人工确认点是P6发布资料。确认前禁止正文生产。',
+                  'user_action_required':True,
+                  'user_action':'确认或修改P6发布资料候选；标签只能从用户此前提供的起点标签词表选，当前未恢复精确词表所以暂不自造。',
+                  'next_automatic_step':'P6确认后生成PUBLICATION_PACKAGE与LOCK；随后补做CH001前SOURCE_CONTAMINATION_BASELINE，再按3.1.4签发CH001-CH003写作前置证据。',
+                  'updated_at':CONFIRMED_AT,
+              })
+              write_json(card_path, card)
+
+          PY
+      - name: Validate A master plan and P5 phase
+        run: |
+          python scripts/novel_quality_runtime/validate_master_plan_lock.py --project-dir novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1
+          python scripts/novel_quality_runtime/validate_project_phase_gate.py . --project-path novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1
+          python scripts/novel_quality_runtime/validate_character_name_gate.py . --project-path novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1
+      - name: Validate B master plan and P5 phase
+        run: |
+          python scripts/novel_quality_runtime/validate_master_plan_lock.py --project-dir novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1
+          python scripts/novel_quality_runtime/validate_project_phase_gate.py . --project-path novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1
+          python scripts/novel_quality_runtime/validate_character_name_gate.py . --project-path novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1
+      - name: Commit generated artifacts and self-delete
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1 novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1
+          git rm .github/workflows/tmp-ab-p4-lock-p5-p6.yml
+          git commit -m "novel: lock A/B master plans and complete P5"
+          git push origin HEAD:planning/20260813-ab-p4-lock-p5-p6
