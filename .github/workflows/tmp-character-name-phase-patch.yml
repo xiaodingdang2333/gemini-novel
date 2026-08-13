@@ -1,0 +1,81 @@
+name: Temporary Character Name Phase Gate Patch
+
+on:
+  push:
+    branches:
+      - workflow/20260813-character-name-hard-gate
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: workflow/20260813-character-name-hard-gate
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Patch canonical phase gate and machine gate registry
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          phase = Path('scripts/novel_quality_runtime/validate_project_phase_gate.py')
+          text = phase.read_text(encoding='utf-8')
+          import_needle = 'from workflow_common import (\n'
+          import_line = 'from validate_character_name_gate import validate_character_name_gate\n\n'
+          if import_line not in text:
+              if import_needle not in text:
+                  raise SystemExit('phase gate import anchor missing')
+              text = text.replace(import_needle, import_line + import_needle, 1)
+          block = '''    if rank >= 5:\n        lock = require_file(project, "工程元数据/MASTER_PLAN_LOCK.json", "MASTER_PLAN_LOCK_MISSING")\n'''
+          replacement = '''    if rank >= 5:\n        if not migration:\n            try:\n                validate_character_name_gate(\n                    root=root, project=project, project_id=project_id, project_version=project_version,\n                    brief=brief or {}, static=static,\n                )\n            except ValueError as exc:\n                print(str(exc))\n                raise SystemExit(1)\n        lock = require_file(project, "工程元数据/MASTER_PLAN_LOCK.json", "MASTER_PLAN_LOCK_MISSING")\n'''
+          if replacement not in text:
+              if block not in text:
+                  raise SystemExit('phase gate rank>=5 anchor missing')
+              text = text.replace(block, replacement, 1)
+          phase.write_text(text, encoding='utf-8')
+
+          mg = Path('workflow/current/MACHINE_GATES.json')
+          payload = json.loads(mg.read_text(encoding='utf-8'))
+          payload['schema_version'] = '1.8'
+          payload['gates']['CHARACTER_NAME'] = {
+              'before': ['MASTER_PLAN_LOCK', 'P5_STORY_STAGE'],
+              'applies_when_any': [
+                  'new_project_p1_confirmed_at_or_after_2026_08_13T11_28_PLUS08',
+                  '00_PROJECT.character_name_gate_required_is_true'
+              ],
+              'requires': [
+                  'character_name_decision_pass',
+                  'candidate_pool_at_least_20_per_core_role',
+                  'selected_name_from_candidate_pool',
+                  'full_name_unique_across_other_novel_projects',
+                  'given_name_unique_across_registered_core_or_major_characters',
+                  'temporary_style_reset_patterns_clear',
+                  'own_novels_repository_scan_clear',
+                  'selected_core_names_registered'
+              ],
+              'gate_ref': 'workflow/current/CHARACTER_NAME_GATE.json',
+              'decision_ref': '工程元数据/CHARACTER_NAME_DECISION.json',
+              'registry_ref': 'workflow/CHARACTER_NAME_REGISTRY.json',
+              'runtime': 'scripts/novel_quality_runtime/validate_character_name_gate.py',
+              'external_sample_names_are_not_own_project_collisions': True,
+              'existing_projects_retroactive_block': False
+          }
+          mg.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          PY
+      - name: Rebuild exact ruleset closure
+        run: python scripts/novel_quality_runtime/rebuild_effective_ruleset.py --root .
+      - name: Commit patch and remove temporary workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/novel_quality_runtime/validate_project_phase_gate.py workflow/current/MACHINE_GATES.json workflow/current/EFFECTIVE_RULESET.json
+          git rm .github/workflows/tmp-character-name-phase-patch.yml
+          git commit -m "workflow: enforce character names in canonical phase gate"
+          git push origin HEAD:workflow/20260813-character-name-hard-gate
