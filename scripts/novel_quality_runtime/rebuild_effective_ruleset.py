@@ -27,6 +27,11 @@ CURRENT_ADDITIONS = {
     "market-kb/README.md": "human_market_kb_entry",
     "market-kb/01_SAMPLE_REGISTRY.json": "market_kb_foundation_registry",
     "market-kb/13_INCREMENTAL_SAMPLE_REGISTRY.json": "market_kb_incremental_registry",
+    "workflow/current/CHARACTER_NAME_GATE.json": "machine_gate",
+    "workflow/current/CHARACTER_NAME_DECISION.schema.json": "schema",
+    "workflow/CHARACTER_NAME_REGISTRY.json": "character_name_registry",
+    "scripts/novel_quality_runtime/validate_character_name_gate.py": "runtime",
+    "tests/novel_automation/test_workflow_314_character_name_gate.py": "test",
 }
 HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")
 
