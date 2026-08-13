@@ -1,0 +1,88 @@
+name: Temporary Character Registry Growth Fix
+
+on:
+  push:
+    branches:
+      - workflow/20260813-character-registry-growth-fix
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: workflow/20260813-character-registry-growth-fix
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Patch mutable registry behavior
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          p = Path('scripts/novel_quality_runtime/validate_character_name_gate.py')
+          s = p.read_text(encoding='utf-8')
+          s = s.replace(
+              '    expected_registry_sha = _registry_sha256(registry_path)\n\n    if (\n',
+              '    expected_registry_sha = _registry_sha256(registry_path)\n    decision_registry_sha = str(decision.get("registry_snapshot_sha256") or "")\n\n    if (\n',
+              1,
+          )
+          s = s.replace(
+              '        or decision.get("registry_ref") != REGISTRY_REF\n        or decision.get("registry_snapshot_sha256") != expected_registry_sha\n        or decision.get("repository_scan_completed") is not True\n',
+              '        or decision.get("registry_ref") != REGISTRY_REF\n        or len(decision_registry_sha) != 64\n        or any(ch not in "0123456789abcdef" for ch in decision_registry_sha)\n        or decision.get("repository_scan_completed") is not True\n',
+              1,
+          )
+          s = s.replace(
+              '        "registry_snapshot_sha256": expected_registry_sha,\n        "core_roles": validated_roles,\n',
+              '        "decision_registry_snapshot_sha256": decision_registry_sha,\n        "current_registry_sha256": expected_registry_sha,\n        "registry_snapshot_matches_current": decision_registry_sha == expected_registry_sha,\n        "core_roles": validated_roles,\n',
+              1,
+          )
+          p.write_text(s, encoding='utf-8')
+
+          p = Path('scripts/novel_quality_runtime/rebuild_effective_ruleset.py')
+          s = p.read_text(encoding='utf-8')
+          s = s.replace('    "workflow/CHARACTER_NAME_REGISTRY.json": "character_name_registry",\n', '', 1)
+          anchor = 'HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")\n'
+          if 'MUTABLE_OPERATIONAL_REFS' not in s:
+              s = s.replace(anchor, anchor + 'MUTABLE_OPERATIONAL_REFS = {"workflow/CHARACTER_NAME_REGISTRY.json"}\n', 1)
+          s = s.replace(
+              '        and not HISTORICAL_RELEASE_RE.search(row["path"])\n',
+              '        and not HISTORICAL_RELEASE_RE.search(row["path"])\n        and row["path"] not in MUTABLE_OPERATIONAL_REFS\n',
+              1,
+          )
+          p.write_text(s, encoding='utf-8')
+
+          p = Path('workflow/current/CHARACTER_NAME_GATE.json')
+          gate = json.loads(p.read_text(encoding='utf-8'))
+          gate['schema_version'] = '1.2'
+          gate['rules']['registry_is_mutable_operational_data'] = True
+          gate['rules']['decision_registry_snapshot_hash_is_audit_only'] = True
+          gate['rules']['current_registry_is_revalidated_every_run'] = True
+          gate['rules']['registry_growth_must_not_invalidate_prior_passed_decisions_by_hash_alone'] = True
+          p.write_text(json.dumps(gate, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+          p = Path('tests/novel_automation/test_workflow_314_character_name_gate.py')
+          s = p.read_text(encoding='utf-8')
+          marker = '\n\nif __name__ == "__main__":\n'
+          test = '''\n    def test_registry_growth_does_not_invalidate_prior_decision_hash(self):\n        tmp, root, project, project_id, brief, static = self._fixture()\n        self.addCleanup(tmp.cleanup)\n        registry_path = root / "workflow/CHARACTER_NAME_REGISTRY.json"\n        registry = json.loads(registry_path.read_text(encoding="utf-8"))\n        registry["entries"].append({\n            "project_id": "LATER", "project_path": "novels/LATER",\n            "name": "钱海峰", "given_name": "海峰", "role": "男主",\n            "importance": "CORE", "source_ref": "novels/LATER/人物.md"\n        })\n        registry_path.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")\n        result = validate_character_name_gate(\n            root=root, project=project, project_id=project_id, project_version="3.1.4",\n            brief=brief, static=static\n        )\n        self.assertEqual(result["result"], "PASS")\n        self.assertFalse(result["registry_snapshot_matches_current"])\n'''
+          if 'test_registry_growth_does_not_invalidate_prior_decision_hash' not in s:
+              s = s.replace(marker, test + marker, 1)
+          p.write_text(s, encoding='utf-8')
+          PY
+      - name: Rebuild exact ruleset closure
+        run: python scripts/novel_quality_runtime/rebuild_effective_ruleset.py --root .
+      - name: Run focused regression
+        run: python tests/novel_automation/test_workflow_314_character_name_gate.py
+      - name: Commit and self-delete
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/novel_quality_runtime/validate_character_name_gate.py scripts/novel_quality_runtime/rebuild_effective_ruleset.py workflow/current/CHARACTER_NAME_GATE.json workflow/current/EFFECTIVE_RULESET.json tests/novel_automation/test_workflow_314_character_name_gate.py
+          git rm .github/workflows/tmp-character-registry-growth-fix.yml
+          git commit -m "workflow: make character registry append-safe"
+          git push origin HEAD:workflow/20260813-character-registry-growth-fix
