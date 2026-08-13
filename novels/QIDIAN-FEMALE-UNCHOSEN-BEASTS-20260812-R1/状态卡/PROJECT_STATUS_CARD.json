@@ -1,7 +1,7 @@
 {
   "project_id": "QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "workflow_version": "3.1.4",
-  "current_phase": "P3_BOOK_DIRECTION",
+  "current_phase": "P4_MASTER_PLAN",
   "completed": [
     "P1立项与仓库物化",
     "旧pre-KB36 P3/P4证据已作废并保留supersession审计",
@@ -9,14 +9,17 @@
     "17个结构化源/123条唯一知识全库遍历PASS",
     "KB复用/缺口判断PASS：无需新增拆书",
     "ENHANCED原创与结构碰撞重跑PASS_WITH_WATCHLIST",
-    "fresh B1/B2/B3知识消费回执PASS"
+    "fresh B1/B2/B3知识消费回执PASS",
+    "用户确认B1_UNCHOSEN_BEAST_CLINIC",
+    "BOOK_DIRECTION_DECISION已记录",
+    "CREATIVE_CORE已HUMAN_CONFIRMED_LOCKED"
   ],
-  "current_action": "等待用户选择fresh B1/B2/B3整书方向",
-  "current_owner": "HUMAN",
-  "why_stopped": "P3整书方向是人工确认点；未确认前不能锁CREATIVE_CORE或进入P4",
-  "user_action_required": true,
-  "user_action": "选择 B1 / B2 / B3",
-  "next_automatic_step": "记录BOOK_DIRECTION_DECISION并锁CREATIVE_CORE，然后进入P4总纲",
+  "current_action": "起草B1整书总纲与卷层规划",
+  "current_owner": "WEB_CHATGPT",
+  "why_stopped": "P3人工确认已完成，当前进入P4总纲设计；总纲尚未提交用户确认",
+  "user_action_required": false,
+  "user_action": null,
+  "next_automatic_step": "生成P4总纲草案：全书核心、当前卷逐章、下一卷分组、后续卷方向；完成后提交用户确认，确认前不创建MASTER_PLAN_LOCK",
   "internal_details_ref": "工程元数据/PROJECT_STATE.json",
-  "updated_at": "2026-08-13T01:31:00+08:00"
+  "updated_at": "2026-08-13T08:51:00+08:00"
 }
