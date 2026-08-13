@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
+  "workflow_version": "3.1.4",
+  "policy_ref": "workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json",
+  "design_ref": "工程元数据/开局设计/LONGFORM_OPENING_DESIGN.json",
+  "status": "PASS",
+  "opening_excerpt": "“这份在职证明，不能证明他去年就在这里工作。”复核厅里安静了一瞬。墙面公屏上，十二项身份材料全是绿色。学历、社保、纳税、公司门禁、设备登录、银行流水、职业档案——每一项后面都挂着“已核验”。坐在申请席上的男人立刻抬头：“十二项都通过了，还不算？”唐简宁没有看他，只把其中三条拖到同一条时间轴上。“不是不算。是要先看谁证明了谁。”她点开那份在职证明的来源链。最上层显示：公司人事系统，可信等级A。再往下",
+  "opening_excerpt_non_whitespace_characters": 200,
+  "first_200_hits": ["反常", "反差"],
+  "first_200_gate_pass": true,
+  "first_200_evidence": {
+    "specific_person": "唐简宁在复核厅现场审查一名申请人的身份材料。",
+    "specific_scene": "墙面公屏展示十二项均为绿色已核验的身份材料。",
+    "observable_event_or_abnormal_fact": "十二项表面均通过，但唐简宁立即指出在职证明不能证明声称的历史任职，并开始拆证据来源。",
+    "contrast": "系统给出十二个绿色结果，专业鉴证却认为必须先判断它们是否来自独立来源。",
+    "mainline_relevance": "证据来源与结果可信度的分离，是女主随后审查自身身份异常的核心方法。"
+  },
+  "first_1000_gate_pass": true,
+  "first_1000_evidence": {
+    "protagonist_current_situation": "唐简宁作为身份连续性鉴证师参与正式复核。",
+    "specific_problem_threat_loss_or_opportunity": "表面十二项都通过的材料存在互相引用的可能，错误结论会进入长期身份记录。",
+    "core_selling_point": "女主不是凭直觉识假，而是追踪证据生成时间、来源和相互引用关系。",
+    "protagonist_goal_or_forced_action": "她要求调取原始日志，在证据不足时拒绝先做真假结论。",
+    "reader_question": "她能否证明这些绿色材料究竟是独立证据还是同一个结论循环给自己作证。"
+  },
+  "chapter_1_end_gate_pass": true,
+  "chapter_1_end_evidence": {
+    "hits": ["material_situation_change", "larger_problem_cost_or_opportunity_revealed", "irreversible_or_costly_protagonist_action"],
+    "material_situation_change": "唐简宁本人被自家门禁排除在住户权限之外，身份争议从职业案件转成她的现实危机。",
+    "larger_problem_cost_or_opportunity_revealed": "姓名和证件号仍是唐简宁，但当前持有人对应另一组生物主体，问题进入法律人格与主体归属层。",
+    "irreversible_or_costly_protagonist_action": "她主动阻止物业刷新或重置数据，并保存第一次错误回执，选择保留异常现场而不是优先恢复便利。",
+    "natural_next_chapter_pull": "物业后台究竟如何记录现持有人，以及她能否在不越权的情况下进入自己住所，直接推动CH002。"
+  },
+  "dimension_scores": {
+    "specificity": 15,
+    "situation_or_event_abnormality": 13,
+    "character_identity_or_situation_contrast": 9,
+    "cognition_or_situation_change": 9,
+    "core_problem_and_goal": 18,
+    "core_selling_point": 14,
+    "protagonist_agency": 10,
+    "mainline_causal_relevance": 5
+  },
+  "score": 93,
+  "first_three_chapter_payoff": {
+    "status": "PASS",
+    "core_selling_point_materially_demonstrated": true,
+    "at_least_one_real_cognition_or_situation_change": true,
+    "opening_promise_not_abandoned": true,
+    "evidence": [
+      "CH001用证据来源循环审查证明唐简宁的专业方法，章末同一方法转向她自己的身份异常。",
+      "CH002从门禁拒绝推进到住宅授权已迁移，并由私人保险柜证明异常进入私人资产主体权限。",
+      "CH003通过银行、通信、出行、医疗的差异化回执排除简单注销和全系统故障，形成‘法律身份仍在但当前主体不是她’的关键认知变化。",
+      "前三章所有关键推进均由唐简宁主动取证、保全和推理完成，梁承岳未提前承担核心胜利。"
+    ]
+  },
+  "source_originality_pass": true,
+  "source_originality_evidence_ref": "audits/SOURCE_CONTAMINATION_REVIEW_CH001_CH003.json",
+  "mainline_causal_relevance": true,
+  "direct_block_conditions": {
+    "no_event_in_first_200_non_whitespace_characters": false,
+    "opening_abnormality_unrelated_to_mainline": false,
+    "no_goal_or_action_in_chapter_1": false,
+    "fake_dream_fake_death_or_misunderstanding_immediately_cancels_all_suspense": false,
+    "copied_or_source-derived_opening_expression": false
+  },
+  "reviewed_at": "2026-08-13T09:48:00Z"
+}
