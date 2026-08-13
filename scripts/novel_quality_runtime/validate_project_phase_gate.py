@@ -5,6 +5,8 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+from validate_character_name_gate import validate_character_name_gate
+
 from workflow_common import (
     active_project_record,
     compatible_project_workflow_versions,
@@ -435,6 +437,15 @@ def main() -> None:
         if created_current:
             validate_creative_core(project, project_id)
     stage = None
+    if rank >= 4 and not migration:
+        try:
+            validate_character_name_gate(
+                root=root, project=project, project_id=project_id, project_version=project_version,
+                brief=brief or {}, static=static,
+            )
+        except ValueError as exc:
+            print(str(exc))
+            raise SystemExit(1)
     if rank >= 5:
         lock = require_file(project, "工程元数据/MASTER_PLAN_LOCK.json", "MASTER_PLAN_LOCK_MISSING")
         if lock.get("status") != "HUMAN_CONFIRMED_LOCKED" or lock.get("project_id") != project_id:

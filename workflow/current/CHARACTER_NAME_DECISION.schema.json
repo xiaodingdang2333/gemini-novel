@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Core character name decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "project_id", "workflow_version", "status", "gate_ref", "registry_ref",
+    "registry_snapshot_sha256", "core_roles", "repository_scan_completed", "generated_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "workflow_version": {"const": "3.1.4"},
+    "status": {"const": "PASS"},
+    "gate_ref": {"const": "workflow/current/CHARACTER_NAME_GATE.json"},
+    "registry_ref": {"const": "workflow/CHARACTER_NAME_REGISTRY.json"},
+    "registry_snapshot_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "repository_scan_completed": {"const": true},
+    "core_roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role_id", "role_label", "selected_name", "given_name", "candidate_pool",
+          "exact_collision_hits", "given_name_collision_hits", "blocked_style_pattern_hits", "repository_scan_hits"
+        ],
+        "properties": {
+          "role_id": {"type": "string", "minLength": 1},
+          "role_label": {"type": "string", "minLength": 1},
+          "selected_name": {"type": "string", "minLength": 2},
+          "given_name": {"type": "string", "minLength": 1},
+          "candidate_pool": {
+            "type": "array",
+            "minItems": 20,
+            "items": {"type": "string", "minLength": 2}
+          },
+          "exact_collision_hits": {"type": "array", "maxItems": 0},
+          "given_name_collision_hits": {"type": "array", "maxItems": 0},
+          "blocked_style_pattern_hits": {"type": "array", "maxItems": 0},
+          "repository_scan_hits": {"type": "array", "maxItems": 0}
+        }
+      }
+    },
+    "generated_at": {"type": "string", "minLength": 1}
+  }
+}

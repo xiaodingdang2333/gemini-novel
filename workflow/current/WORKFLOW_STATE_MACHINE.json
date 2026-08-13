@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.5",
+  "schema_version": "1.7",
   "workflow_version": "3.1.4",
   "initial_phase": "P1_PROJECT_BRIEF",
   "new_project_only_artifacts": {
@@ -14,6 +14,7 @@
     ],
     "P2_CREATIVE_SOURCE_DIVERSIFICATION": ["evidence/NEWS_CREATIVE_SEEDS_YYYYMMDD.json"],
     "BEFORE_MASTER_PLAN": ["工程元数据/CREATIVE_CORE.json"],
+    "BEFORE_P4_NAME_LOCK": ["工程元数据/CHARACTER_NAME_DECISION.json"],
     "BEFORE_CH004": ["工程元数据/BOOK_VOICE_CARD.json"],
     "EVERY_CONFIGURED_WEB_SESSION_BOUNDARY": ["检查点/WEB_SESSION_HANDOFF_CHxxx.json"]
   },
@@ -64,12 +65,29 @@
     },
     "P3_BOOK_DIRECTION": {
       "next": "P4_MASTER_PLAN",
-      "required_artifacts": ["工程元数据/BOOK_DIRECTION_OPTIONS.md","audits/BOOK_DIRECTION_DECISION.json","工程元数据/CREATIVE_CORE.json"],
-      "human_decision": "BOOK_DIRECTION_CONFIRMATION"
+      "required_artifacts": [
+        "工程元数据/BOOK_DIRECTION_OPTIONS.md",
+        "audits/BOOK_DIRECTION_DECISION.json",
+        "工程元数据/CREATIVE_CORE.json",
+        "工程元数据/CHARACTER_NAME_DECISION.json"
+      ],
+      "human_decision": "BOOK_DIRECTION_CONFIRMATION",
+      "character_name_gate_ref": "workflow/current/CHARACTER_NAME_GATE.json",
+      "character_name_gate_effective_at": "2026-08-13T11:37:00+08:00",
+      "character_name_registry_ref": "workflow/CHARACTER_NAME_REGISTRY.json",
+      "core_character_candidate_pool_required": true,
+      "full_name_and_given_name_collision_scan_required": true,
+      "repository_scan_fallback_required": true,
+      "p4_draft_forbidden_until_character_name_gate_pass": true
     },
     "P4_MASTER_PLAN": {
       "next": "P5_STORY_STAGE",
-      "required_artifacts": ["全书总纲.md","工程元数据/MASTER_PLAN_LOCK.json","L1_卷层/CURRENT_VOLUME.json"],
+      "required_artifacts": [
+        "全书总纲.md",
+        "工程元数据/CHARACTER_NAME_DECISION.json",
+        "工程元数据/MASTER_PLAN_LOCK.json",
+        "L1_卷层/CURRENT_VOLUME.json"
+      ],
       "human_decision": "MASTER_PLAN_CONFIRMATION"
     },
     "P5_STORY_STAGE": {"next": "P6_PUBLICATION_PACKAGE_OR_P7_CHAPTER_PRODUCTION", "required_artifacts": ["PROJECT_STATE.current_story_stage_ref"]},
@@ -82,7 +100,7 @@
     "P8_ROLLING_DETAIL": {"next": "P5_STORY_STAGE", "required_artifacts": ["VOLUME_DEEP_REVIEW","UPDATED_L1_卷层/CURRENT_VOLUME.json","NEXT_VOLUME_STORY_STAGE_FILES"]},
     "P9_UPLOAD_AND_FINISH": {"next": "COMPLETE", "required_artifacts": ["UPLOAD_AUTHORIZATION","FINAL_BOOK_REVIEW","EDITORIAL_READINESS_REVIEW"]}
   },
-  "transition_rule": "The current phase may advance only when all required and applicable conditional artifacts exist and applicable human decisions are confirmed. New books subject to the full-KB retrieval/reuse gate may not enter P3 until the deterministic structured knowledge index has been fully traversed, all required planning duties have explicit reuse-or-gap decisions, duplicate full-teardown screening has passed, and every P3 option has a KB_CONSUMPTION_RECEIPT that accounts for every retrieval top hit as consumed or explicitly rejected. Global traversal of raw sample full text is forbidden; only relevant abstract knowledge may enter planning context.",
+  "transition_rule": "The current phase may advance only when all required and applicable conditional artifacts exist and applicable human decisions are confirmed. New books subject to the full-KB retrieval/reuse gate may not enter P3 until the deterministic structured knowledge index has been fully traversed, all required planning duties have explicit reuse-or-gap decisions, duplicate full-teardown screening has passed, and every P3 option has a KB_CONSUMPTION_RECEIPT that accounts for every retrieval top hit as consumed or explicitly rejected. Before P4 drafting, projects subject to the character-name gate must bind every core role to a >=20-name candidate pool, pass registered full-name and given-name collision checks, pass own-repository fallback scans for both full names and multi-character given names, and register the selected core names. Global traversal of raw sample full text is forbidden; only relevant abstract knowledge may enter planning context.",
   "major_change_transition": "Any major-change trigger returns the project to P4_MASTER_PLAN and requires a new human change receipt.",
-  "legacy_compatibility": "3.0.1 projects keep historical evidence and are exempt from new-project-only artifacts. Existing projects are not retroactively blocked by PROJECT_BOOTSTRAP, market-KB coverage, creative-source diversification, or full-KB retrieval/reuse gates unless explicitly opted in."
+  "legacy_compatibility": "3.0.1 projects keep historical evidence and are exempt from new-project-only artifacts. Existing projects are not retroactively blocked by PROJECT_BOOTSTRAP, market-KB coverage, creative-source diversification, full-KB retrieval/reuse, or character-name gates unless explicitly opted in."
 }
