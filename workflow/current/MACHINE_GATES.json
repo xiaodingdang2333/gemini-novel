@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7",
+  "schema_version": "1.8",
   "workflow_version": "3.1.4",
   "failure_mode": "FAIL_CLOSED_WITH_PLAIN_LANGUAGE_STATUS_CARD",
   "integrity_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
@@ -498,6 +498,32 @@
         "project_requirements_sha256",
         "human_editor_certificate_claim_forbidden"
       ]
+    },
+    "CHARACTER_NAME": {
+      "before": [
+        "MASTER_PLAN_LOCK",
+        "P5_STORY_STAGE"
+      ],
+      "applies_when_any": [
+        "new_project_p1_confirmed_at_or_after_2026_08_13T11_28_PLUS08",
+        "00_PROJECT.character_name_gate_required_is_true"
+      ],
+      "requires": [
+        "character_name_decision_pass",
+        "candidate_pool_at_least_20_per_core_role",
+        "selected_name_from_candidate_pool",
+        "full_name_unique_across_other_novel_projects",
+        "given_name_unique_across_registered_core_or_major_characters",
+        "temporary_style_reset_patterns_clear",
+        "own_novels_repository_scan_clear",
+        "selected_core_names_registered"
+      ],
+      "gate_ref": "workflow/current/CHARACTER_NAME_GATE.json",
+      "decision_ref": "工程元数据/CHARACTER_NAME_DECISION.json",
+      "registry_ref": "workflow/CHARACTER_NAME_REGISTRY.json",
+      "runtime": "scripts/novel_quality_runtime/validate_character_name_gate.py",
+      "external_sample_names_are_not_own_project_collisions": true,
+      "existing_projects_retroactive_block": false
     }
   },
   "creative_core_schema_ref": "workflow/current/CREATIVE_CORE.schema.json",
