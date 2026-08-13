@@ -104,6 +104,24 @@ class CharacterNameGateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "CHARACTER_NAME_CANDIDATE_POOL_INSUFFICIENT"):
             validate_character_name_gate(root=root, project=project, project_id=project_id, project_version="3.1.4", brief=brief, static=static)
 
+    def test_registry_growth_does_not_invalidate_prior_decision_hash(self):
+        tmp, root, project, project_id, brief, static = self._fixture()
+        self.addCleanup(tmp.cleanup)
+        registry_path = root / "workflow/CHARACTER_NAME_REGISTRY.json"
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        registry["entries"].append({
+            "project_id": "LATER", "project_path": "novels/LATER",
+            "name": "钱海峰", "given_name": "海峰", "role": "男主",
+            "importance": "CORE", "source_ref": "novels/LATER/人物.md"
+        })
+        registry_path.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        result = validate_character_name_gate(
+            root=root, project=project, project_id=project_id, project_version="3.1.4",
+            brief=brief, static=static
+        )
+        self.assertEqual(result["result"], "PASS")
+        self.assertFalse(result["registry_snapshot_matches_current"])
+
 
 if __name__ == "__main__":
     unittest.main()
