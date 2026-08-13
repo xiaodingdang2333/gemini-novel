@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "gate": "SOURCE_CONTAMINATION_BASELINE_V1",
+  "status": "ACTIVE",
+  "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
+  "project_title": "我的身份被判给了另一个人",
+  "source_scope": {
+    "market_kb_snapshot_id": "KB-FOUNDATION-036-QIDIAN-FEMALE-STRUCTURED",
+    "market_sample_set_id": "A_ENHANCED_5N_PLUS_KB36_AND_PUBLIC_COLLISION_20260813",
+    "writer_context_policy": "FUNCTIONAL_SYNTHESIS_ONLY_PROTECTED_SURFACE_EXCLUDED",
+    "collision_discovery": {
+      "status": "PASS",
+      "search_terms": [
+        "我的身份被判给了另一个人 小说",
+        "小说 身份 被判给 另一个人 冒牌货 身份系统",
+        "番茄小说 身份 冒牌货 两个 唐简宁",
+        "起点 女频 身份 争议 鉴证 冒牌货"
+      ],
+      "metadata_source_refs": [
+        "研究/IDENTITY_COMPARABLES_20260812.md",
+        "audits/STRUCTURAL_COLLISION_MATRIX.json",
+        "https://www.jjwxc.net/onebook.php?novelid=5076853"
+      ],
+      "watchlist_status": "WATCHLIST_ADDED"
+    }
+  },
+  "source_records": [
+    {
+      "source_id": "QIDIAN-F-NILIN-20260813",
+      "record_role": "USED_CREATIVE_SOURCE",
+      "title": "逆霖",
+      "author": "希行",
+      "source_public_ref": "https://www.qidian.com/search?kw=逆霖",
+      "protected_proper_names": [
+        {"value":"萧鹗","role":"人物","distinctiveness":"HIGH"},
+        {"value":"杜容","role":"人物","distinctiveness":"HIGH"},
+        {"value":"齐王府","role":"组织/地点","distinctiveness":"HIGH"},
+        {"value":"飞鹰卫","role":"组织","distinctiveness":"HIGH"}
+      ],
+      "protected_relationship_anchors": [
+        {"id":"NILIN_REL_01","summary":"专业型女主通过案件结果逐步获得权力人物的信任与行动空间。","semantic_tags":["案件结果换信任","权力人物授予权限"],"distinctiveness":"HIGH"}
+      ],
+      "protected_opening_event_anchors": [
+        {"id":"NILIN_OPEN_01","summary":"女主在古代危险指控中以医疗/尸体现象提出可验证反证以保命。","semantic_tags":["古代致命指控","尸体医疗反证","免死自救"],"distinctiveness":"HIGH"}
+      ],
+      "protected_mechanism_tags":["古代法医证据改变权力处置","案件进入军政权力层"],
+      "allowed_functional_takeaways":["有效证据应改变现实权限或义务","专业能力与执行权限分离"],
+      "excluded_surface":["专名、古代官制、王府案件、尸检入口、具体人物关系、连续事件链和原始表达"],
+      "source_content_ref":null,
+      "source_content_access_basis":null
+    },
+    {
+      "source_id":"QIDIAN-F-PSEUDOIMAGE-20260813",
+      "record_role":"USED_CREATIVE_SOURCE",
+      "title":"伪像报告",
+      "author":"须尾俱全",
+      "source_public_ref":"https://www.qidian.com/search?kw=伪像报告",
+      "protected_proper_names":[
+        {"value":"麦明河","role":"人物","distinctiveness":"HIGH"},
+        {"value":"金雪梨","role":"人物","distinctiveness":"HIGH"},
+        {"value":"柴司","role":"人物","distinctiveness":"HIGH"}
+      ],
+      "protected_relationship_anchors":[
+        {"id":"PSEUDO_REL_01","summary":"多名角色凭不同身体、职业与信息边界交叉验证共享异常规则。","semantic_tags":["多POV交叉验证","共享异常对象"],"distinctiveness":"HIGH"}
+      ],
+      "protected_opening_event_anchors":[
+        {"id":"PSEUDO_OPEN_01","summary":"以年迈濒死人物的身体限制与医院现实为入口，再逐步接触异常机制。","semantic_tags":["老年濒死入口","医院现实","异常空间"],"distinctiveness":"HIGH"}
+      ],
+      "protected_mechanism_tags":["伪像规则","巢穴规则","多POV共享因果对象"],
+      "allowed_functional_takeaways":["高概念先建立现实限制再解释机制","信息增长必须扩大可行方案"],
+      "excluded_surface":["麦明河、金雪梨、柴司、伪像、巢穴、老年濒死入口、医院异常、多POV具体配置、原始表达"],
+      "source_content_ref":null,
+      "source_content_access_basis":null
+    },
+    {
+      "source_id":"QIDIAN-F-ORDER-GAME-20260813",
+      "record_role":"EXTERNAL_COLLISION_WATCHLIST",
+      "title":"秩序游戏",
+      "author":"南月知清",
+      "source_public_ref":"https://www.qidian.com/search?kw=秩序游戏",
+      "protected_proper_names":[
+        {"value":"白夜人","role":"组织/职业名","distinctiveness":"HIGH"},
+        {"value":"天子游戏","role":"机制名","distinctiveness":"HIGH"}
+      ],
+      "protected_relationship_anchors":[
+        {"id":"ORDER_REL_01","summary":"异常规则事件中人物因阵营和信息不对称反复结盟与指认。","semantic_tags":["规则事件阵营","信息不对称结盟","身份指认"],"distinctiveness":"HIGH"}
+      ],
+      "protected_opening_event_anchors":[
+        {"id":"ORDER_OPEN_01","summary":"异常先出现在直播/短视频等媒介，再由同城矛盾升级并侵入主角私人空间。","semantic_tags":["直播媒介异常","同城现实矛盾","私人空间侵入"],"distinctiveness":"HIGH"}
+      ],
+      "protected_mechanism_tags":["规则游戏","积分评级","人格能力","任务组织"],
+      "allowed_functional_takeaways":["本项目已主动拒绝其三级现实侵入模板，只保留通用的‘新信息必须改变选择’原则"],
+      "excluded_surface":["白夜人、天子游戏、神格/人格、直播旅馆、规则游戏、积分评级、具体事件顺序和原始表达"],
+      "source_content_ref":null,
+      "source_content_access_basis":null
+    },
+    {
+      "source_id":"JJWXC-5641309","record_role":"EXTERNAL_COLLISION_WATCHLIST","title":"那个顶替女主身份的恶毒女配","author":"降妖督者","source_public_ref":"https://www.jjwxc.net/onebook.php?novelid=5641309","protected_proper_names":[],
+      "protected_relationship_anchors":[{"id":"JJ564_REL_01","summary":"公开元数据核心是依靠信物与旧识造成身份顶替和关系误认。","semantic_tags":["信物身份顶替","旧识关系误认"],"distinctiveness":"HIGH"}],
+      "protected_opening_event_anchors":[{"id":"JJ564_OPEN_01","summary":"以关系网络把错误人物当作原身份持有人作为主要冲突入口。","semantic_tags":["关系误认入口","身份顶替"],"distinctiveness":"HIGH"}],
+      "protected_mechanism_tags":["信物认亲","关系网络误认"],"allowed_functional_takeaways":["同题材可以借鉴身份冲突需迅速产生现实后果"],"excluded_surface":["信物认亲、具体人物关系、穿书入口、事件链、原始表达"],"source_content_ref":null,"source_content_access_basis":null
+    },
+    {
+      "source_id":"JJWXC-4320277","record_role":"EXTERNAL_COLLISION_WATCHLIST","title":"那些被偷走身份的年代","author":"玄音","source_public_ref":"https://www.jjwxc.net/onebook.php?novelid=4320277","protected_proper_names":[],
+      "protected_relationship_anchors":[{"id":"JJ432_REL_01","summary":"公开元数据围绕年代背景中的身份被占用及家族清算关系展开。","semantic_tags":["年代家族关系","身份被占用","重生清算"],"distinctiveness":"HIGH"}],
+      "protected_opening_event_anchors":[{"id":"JJ432_OPEN_01","summary":"以重生后面对既有身份侵占作为清算发动点。","semantic_tags":["重生入口","身份侵占","家族清算"],"distinctiveness":"HIGH"}],
+      "protected_mechanism_tags":["重生身份清算","年代家族线"],"allowed_functional_takeaways":["身份冲突应产生不可逆生活代价"],"excluded_surface":["姐妹/家族关系、重生清算链、具体年代事件、原始表达"],"source_content_ref":null,"source_content_access_basis":null
+    },
+    {
+      "source_id":"FANQIE-7373403016491452466","record_role":"EXTERNAL_COLLISION_WATCHLIST","title":"冒名顶替真千金后，嫁入了豪门","author":"笑语晏晏","source_public_ref":"https://fanqienovel.com/keyword/7373403016491452466","protected_proper_names":[],
+      "protected_relationship_anchors":[{"id":"FQ737_REL_01","summary":"公开元数据以真千金认亲、豪门身份与婚姻权益为关系压力。","semantic_tags":["豪门认亲","婚姻权益","冒名身份"],"distinctiveness":"HIGH"}],
+      "protected_opening_event_anchors":[{"id":"FQ737_OPEN_01","summary":"身份冒用通过亲缘/认亲证据进入豪门关系。","semantic_tags":["亲缘证据","豪门入口","冒名身份"],"distinctiveness":"HIGH"}],
+      "protected_mechanism_tags":["DNA/亲缘认亲","豪门身份权益"],"allowed_functional_takeaways":["身份证据必须改变现实权益"],"excluded_surface":["DNA认亲入口、豪门联姻、跑路链、具体关系与表达"],"source_content_ref":null,"source_content_access_basis":null
+    },
+    {
+      "source_id":"FANQIE-7325516434858067987","record_role":"EXTERNAL_COLLISION_WATCHLIST","title":"被顶替身份后，我靠卡牌召唤打脸","author":"偷个懒儿","source_public_ref":"https://fanqienovel.com/keyword/7325516434858067987","protected_proper_names":[],
+      "protected_relationship_anchors":[{"id":"FQ732_REL_01","summary":"公开元数据将身份顶替与婚姻/主家匹配关系结合。","semantic_tags":["婚姻匹配","主家争斗","身份互换"],"distinctiveness":"HIGH"}],
+      "protected_opening_event_anchors":[{"id":"FQ732_OPEN_01","summary":"通过觉醒/能力入口发现身份匹配结果异常并进入打脸线。","semantic_tags":["觉醒入口","能力外挂","身份匹配异常"],"distinctiveness":"HIGH"}],
+      "protected_mechanism_tags":["卡牌召唤","觉醒匹配","打脸升级"],"allowed_functional_takeaways":["身份变化应可观察地改变资源与权限"],"excluded_surface":["觉醒仪式、匹配婚姻、卡牌升级、主家争斗、原始表达"],"source_content_ref":null,"source_content_access_basis":null
+    },
+    {
+      "source_id":"FANQIE-7629317236376734744","record_role":"EXTERNAL_COLLISION_WATCHLIST","title":"真千金让位，我假的又如何","author":"果实在思考","source_public_ref":"https://fanqienovel.com/page/7629317236376734744","protected_proper_names":[],
+      "protected_relationship_anchors":[{"id":"FQ762_REL_01","summary":"公开元数据包含主动借用他人身份进入家族与权力关系。","semantic_tags":["主动借身份","家族权力","复仇关系"],"distinctiveness":"HIGH"}],
+      "protected_opening_event_anchors":[{"id":"FQ762_OPEN_01","summary":"以借用亡者/真千金身份进入新权力环境为故事入口。","semantic_tags":["亡者身份","入府入口","权力复仇"],"distinctiveness":"HIGH"}],
+      "protected_mechanism_tags":["借用亡者身份","古代权谋身份"],"allowed_functional_takeaways":["社会身份与出身不一致可制造责任冲突"],"excluded_surface":["亡国公主、借死者身份入府、宅斗朝堂链、具体关系、原始表达"],"source_content_ref":null,"source_content_access_basis":null
+    },
+    {
+      "source_id":"JJWXC-5076853","record_role":"EXTERNAL_COLLISION_WATCHLIST","title":"谁抢了我的身份","author":"玖妤","source_public_ref":"https://www.jjwxc.net/onebook.php?novelid=5076853","protected_proper_names":[],
+      "protected_relationship_anchors":[{"id":"JJ507_REL_01","summary":"公开简介以女主身份被替换后，由亲密关系角色协助寻找原身份为主要关系承诺。","semantic_tags":["伴侣协助找身份","身份恢复","关系救援"],"distinctiveness":"HIGH"}],
+      "protected_opening_event_anchors":[{"id":"JJ507_OPEN_01","summary":"公开简介包含身份被替换、无法回家认亲以及银行卡受限等连续生活后果。","semantic_tags":["回不了家","银行卡冻结","身份被替换"],"distinctiveness":"HIGH"}],
+      "protected_mechanism_tags":["原身份找回","关系协助恢复身份"],"allowed_functional_takeaways":["身份异常应迅速落到住所与金融等具体生活后果"],"excluded_surface":["伴侣救援式找回身份、回家认亲链、金融冻结连续顺序、具体人物关系、原始表达"],"source_content_ref":null,"source_content_access_basis":null
+    }
+  ],
+  "project_surface": {
+    "proper_names":["唐简宁","梁承岳","澄序"],
+    "relationship_anchors":[
+      {"id":"PROJECT_REL_01","summary":"唐简宁与梁承岳是身份争议当事人与依法限制高风险权限的复核员，后续合作必须保留监督、回避与责任边界。","semantic_tags":["争议当事人-复核员","监督式协作","权限边界约束"],"distinctiveness":"HIGH"},
+      {"id":"PROJECT_REL_02","summary":"唐简宁与第二唐简宁最初争夺同一法律人格的现实权利，随后因双方生活都真实而转为有限共同调查。","semantic_tags":["双主体同一法律人格","零和权利争议","竞争者转有限合作"],"distinctiveness":"HIGH"}
+    ],
+    "opening_event_anchors":[
+      {"id":"PROJECT_OPEN_01","summary":"CH001先用公开身份链复核展示唐简宁的鉴证能力，再在回家门禁处让她本人被判为身份已被其他主体占用。","semantic_tags":["职业鉴证先行","证据来源循环识别","回家门禁主体占用"],"distinctiveness":"HIGH"},
+      {"id":"PROJECT_OPEN_02","summary":"CH002物业不能人工越权放行，唐简宁依靠线下租赁原件进入取物，但个人智能保险柜继续拒绝当前主体。","semantic_tags":["住宅授权转移","线下原件合法取物","保险柜主体拒绝"],"distinctiveness":"HIGH"},
+      {"id":"PROJECT_OPEN_03","summary":"CH003银行、通信、出行和医疗等服务连续失败，唐简宁确认身份记录仍有效，只是被归到另一个生物主体。","semantic_tags":["跨服务连续冻结","身份记录仍有效","生物主体不匹配"],"distinctiveness":"HIGH"}
+    ],
+    "mechanism_tags":["身份连续性权重","法律人格桥接","权限拆分与冻结","可审计事件时间线"]
+  },
+  "source_reviews": [
+    {"source_id":"QIDIAN-F-NILIN-20260813","acknowledged_proper_name_overlap":[],"acknowledged_relationship_anchor_ids":[],"acknowledged_opening_event_anchor_ids":[],"acknowledged_mechanism_tags":[],"comparison_evidence":{"names":"项目人物与组织命名均独立，未使用萧鹗、杜容、齐王府、飞鹰卫。","relationship":"本项目梁承岳首先依法限制唐简宁，双方是制度责任边界内的复核协作，不是通过古代案件结果获得权力人物私人信任。","opening_chain":"本项目CH001从现代公开身份链复核进入住宅门禁身份占用，不含古代指控、处刑、尸体或医疗反证自救。","mechanism":"只吸收‘证据改变权限/能力不等于权限’的抽象功能，具体机制改为身份连续性权重与法律人格权限。","independent_difference":"本书长期发动机是两个真实主体争议同一法律人格并追查身份修复治理，而非古代案件向军政权力升级。"},"verdict":"PASS"},
+    {"source_id":"QIDIAN-F-PSEUDOIMAGE-20260813","acknowledged_proper_name_overlap":[],"acknowledged_relationship_anchor_ids":[],"acknowledged_opening_event_anchor_ids":[],"acknowledged_mechanism_tags":[],"comparison_evidence":{"names":"项目未使用该作人物与机制专名。","relationship":"本项目前三章为唐简宁单一限知推进，核心关系是身份争议双方及复核责任，不采用多POV角色交叉验证共享异常。","opening_chain":"本项目从职业鉴证与住宅/账户权限断裂进入异常，不以年迈濒死、医院或异常空间为入口。","mechanism":"仅保留‘现实约束先于机制说明’的抽象写法，具体机制为身份连续性、权限与审计。","independent_difference":"故事进度由法律人格权利、责任与可审计证据状态改变推动，不靠伪像规则知识或猎人式资源网络。"},"verdict":"PASS"},
+    {"source_id":"QIDIAN-F-ORDER-GAME-20260813","acknowledged_proper_name_overlap":[],"acknowledged_relationship_anchor_ids":[],"acknowledged_opening_event_anchor_ids":[],"acknowledged_mechanism_tags":[],"comparison_evidence":{"names":"项目专名与该作无重合。","relationship":"本项目没有规则游戏阵营、投票或身份指认联盟；梁承岳的约束来自法定复核职责。","opening_chain":"CH001是职业复核后回家门禁异常，不采用直播媒介→同城矛盾→实体规则事件的三级侵入链。","mechanism":"项目无积分、评级、人格能力或封闭规则局，核心是身份连续性证据与权利拆分。","independent_difference":"该来源的高风险开篇规律已在KB消费阶段明确拒绝，当前卷也不采用其首局转职业的具体骨架。"},"verdict":"PASS"},
+    {"source_id":"JJWXC-5641309","acknowledged_proper_name_overlap":[],"acknowledged_relationship_anchor_ids":[],"acknowledged_opening_event_anchor_ids":[],"acknowledged_mechanism_tags":[],"comparison_evidence":{"names":"未接触或复用该作专名。","relationship":"本项目争议由身份连续性系统与真实生活链造成，不靠旧识/信物把另一人认成女主。","opening_chain":"本项目首章先完成职业鉴证，再以门禁主体占用落钩，不以认亲或关系误认开场。","mechanism":"本项目机制是跨系统身份连续性与权限权重，不是信物认亲。","independent_difference":"目标从夺回社会关系升级到两个真实主体的人格权、责任与桥接治理。"},"verdict":"PASS"},
+    {"source_id":"JJWXC-4320277","acknowledged_proper_name_overlap":[],"acknowledged_relationship_anchor_ids":[],"acknowledged_opening_event_anchor_ids":[],"acknowledged_mechanism_tags":[],"comparison_evidence":{"names":"未复用专名。","relationship":"本项目无重生姐妹/家族清算主结构。","opening_chain":"本项目是当下职业鉴证师即时遭遇系统主体错配，不从重生复仇启动。","mechanism":"冲突由身份连续性权重和法律人格桥接驱动，而非重生后揭穿冒名。","independent_difference":"主线追问制度如何处理两个都真实的生活主体，而非夺回被偷身份后清算。"},"verdict":"PASS"},
+    {"source_id":"FANQIE-7373403016491452466","acknowledged_proper_name_overlap":[],"acknowledged_relationship_anchor_ids":[],"acknowledged_opening_event_anchor_ids":[],"acknowledged_mechanism_tags":[],"comparison_evidence":{"names":"未复用专名。","relationship":"本项目不以豪门亲缘或婚姻权益决定身份真实性。","opening_chain":"前三章是职业复核→住宅授权→跨公共服务主体错配，不以DNA认亲入豪门。","mechanism":"本项目依据证据来源连续性与权限状态，不以血缘证明作为唯一真伪标准。","independent_difference":"两个主体的生活都真实，问题是法律人格归属与责任，不是豪门真假千金胜负。"},"verdict":"PASS"},
+    {"source_id":"FANQIE-7325516434858067987","acknowledged_proper_name_overlap":[],"acknowledged_relationship_anchor_ids":[],"acknowledged_opening_event_anchor_ids":[],"acknowledged_mechanism_tags":[],"comparison_evidence":{"names":"未复用专名。","relationship":"本项目不以婚姻匹配或主家关系承载身份冲突。","opening_chain":"前三章无觉醒、异能或打脸仪式，靠合法证据保全和跨系统审计推进。","mechanism":"本项目没有卡牌/能力升级，所有解法受权限和审计约束。","independent_difference":"胜法是拆分权利并追查桥接来源，不是获得外挂后夺回匹配身份。"},"verdict":"PASS"},
+    {"source_id":"FANQIE-7629317236376734744","acknowledged_proper_name_overlap":[],"acknowledged_relationship_anchor_ids":[],"acknowledged_opening_event_anchor_ids":[],"acknowledged_mechanism_tags":[],"comparison_evidence":{"names":"未复用专名。","relationship":"唐简宁没有主动借用他人身份进入家族/权力结构。","opening_chain":"她被动遭遇自己的法律身份被归给另一主体，前三章均在现代生活权限中取证。","mechanism":"本项目为近未来身份连续性与法律人格治理，无古代借名入府机制。","independent_difference":"核心伦理是两个真实主体都不能被删除，而不是借假身份完成复仇或上位。"},"verdict":"PASS"},
+    {"source_id":"JJWXC-5076853","acknowledged_proper_name_overlap":[],"acknowledged_relationship_anchor_ids":[],"acknowledged_opening_event_anchor_ids":[],"acknowledged_mechanism_tags":[],"comparison_evidence":{"names":"未复用该作专名。","relationship":"本项目核心搭档CH006才依法接案，前三章完全由唐简宁主动取证；长期也不以伴侣替她找回身份为胜法。","opening_chain":"虽然同样涉及住所与金融权限，但本项目CH001先以身份鉴证职业案件建立能力，CH002通过线下租赁原件合法取物，CH003用多系统回执推导‘身份存在但主体不匹配’，事件因果与赢法不同。","mechanism":"本项目不是简单原身份被人替换，而是两个主体都拥有真实连续生活链，系统按连续性权重把同一法律人格归给另一主体。","independent_difference":"长篇目标从个人身份找回升级为人格权拆分、责任归属和身份修复产业审计，且禁止男方救援承担核心胜利。"},"verdict":"PASS"}
+  ]
+}
