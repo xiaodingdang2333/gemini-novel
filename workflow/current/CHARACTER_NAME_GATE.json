@@ -1,10 +1,10 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "workflow_version": "3.1.4",
   "status": "CANONICAL_ACTIVE",
-  "gate_id": "CORE_CHARACTER_NAME_REGISTRY_AND_DIVERSITY_BEFORE_P5",
-  "gate_effective_at": "2026-08-13T11:28:00+08:00",
-  "before": "P5_STORY_STAGE",
+  "gate_id": "CORE_CHARACTER_NAME_REGISTRY_AND_DIVERSITY_BEFORE_P4",
+  "gate_effective_at": "2026-08-13T11:37:00+08:00",
+  "before": "P4_MASTER_PLAN_DRAFT",
   "applies_when_any": [
     "new_project_p1_confirmed_at_or_after_gate_effective_at",
     "00_PROJECT.character_name_gate_required_is_true"
@@ -19,18 +19,22 @@
     "selected_full_name_must_be_unique_across_other_novel_projects": true,
     "selected_given_name_must_be_unique_across_registered_core_or_major_characters": true,
     "selected_names_must_be_unique_across_core_roles_in_same_project": true,
-    "selected_name_must_be_registered_before_p5": true,
+    "selected_given_names_must_be_unique_across_core_roles_in_same_project": true,
+    "selected_name_must_be_registered_before_p4_plan_draft": true,
     "repository_scan_is_fallback_for_registry_gaps": true,
+    "repository_scan_must_check_full_name_and_two_character_or_longer_given_name": true,
     "repository_scan_root": "novels",
     "repository_scan_excluded_directory_names": ["研究", "evidence", "audits", "归档", "samples", "source", "sources"],
     "repository_scan_extensions": [".md", ".json", ".txt"],
+    "one_character_given_name_repo_scan": "WARN_ONLY",
     "market_kb_and_external_source_names_do_not_count_as_own_project_collisions": true,
-    "intentional_same_legal_identity_aliases_inside_one_project_may_be_recorded_outside_core_roles": true
+    "intentional_same_legal_identity_aliases_inside_one_project_may_be_recorded_outside_core_roles": true,
+    "receipt_self_report_never_overrides_machine_scan": true
   },
   "temporary_blocked_given_names": [
     "知微", "既明", "青禾", "晚晴", "明昭", "沉舟", "裴渡", "林栖"
   ],
-  "temporary_style_reset_reason": "2026-08-13 audit found repeated or over-concentrated literary-style naming patterns across the user's own novel projects. These given names are blocked for newly locked core roles until the list is explicitly revised by workflow maintenance.",
+  "temporary_style_reset_reason": "2026-08-13 audit found repeated or over-concentrated literary-style naming patterns across the user's own novel projects. These given names are blocked for newly planned core roles until explicitly revised by workflow maintenance.",
   "failure_codes": [
     "CHARACTER_NAME_DECISION_MISSING",
     "CHARACTER_NAME_DECISION_INVALID",
