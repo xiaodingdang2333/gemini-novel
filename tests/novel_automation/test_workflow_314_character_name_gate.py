@@ -40,7 +40,7 @@ class CharacterNameGateTest(unittest.TestCase):
                 "repository_scan_excluded_directory_names": ["研究", "evidence", "audits"],
                 "repository_scan_extensions": [".md", ".json", ".txt"]
             },
-            "temporary_blocked_given_names": blocked or ["知微", "裴渡"]
+            "temporary_blocked_given_names": blocked if blocked is not None else ["知微", "裴渡"]
         }
         self._write(root, "workflow/current/CHARACTER_NAME_GATE.json", gate)
         entries = []
