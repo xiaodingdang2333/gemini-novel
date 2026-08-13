@@ -34,11 +34,12 @@ def _parse_time(value: object) -> datetime | None:
 
 
 def _given_name(full_name: str) -> str:
-    name = "".join(str(full_name).strip().split())
+    raw = str(full_name).strip()
+    name = "".join(raw.split())
     if not name:
         return ""
-    if all(ord(ch) < 128 for ch in name) and " " in str(full_name).strip():
-        return str(full_name).strip().split()[-1]
+    if all(ord(ch) < 128 for ch in name) and " " in raw:
+        return raw.split()[-1]
     for surname in COMPOUND_SURNAMES:
         if name.startswith(surname) and len(name) > len(surname):
             return name[len(surname):]
@@ -49,7 +50,9 @@ def _registry_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _repo_exact_hits(root: Path, project: Path, full_name: str, gate: dict) -> list[str]:
+def _repo_term_hits(root: Path, project: Path, term: str, gate: dict) -> list[str]:
+    if not term:
+        return []
     novels_root = root / str(gate["rules"]["repository_scan_root"])
     excluded = set(gate["rules"].get("repository_scan_excluded_directory_names", []))
     extensions = set(gate["rules"].get("repository_scan_extensions", []))
@@ -73,7 +76,7 @@ def _repo_exact_hits(root: Path, project: Path, full_name: str, gate: dict) -> l
             text = path.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
             continue
-        if full_name in text:
+        if term in text:
             hits.append(rel.as_posix())
     return sorted(set(hits))
 
@@ -123,6 +126,7 @@ def validate_character_name_gate(
         _fail("CHARACTER_NAME_DECISION_INVALID", "core_roles")
     min_pool = int(gate.get("candidate_pool_min_per_core_role", 20))
     selected_names: set[str] = set()
+    selected_given_names: set[str] = set()
     registry_entries = registry.get("entries") or []
     project_rel = project.relative_to(root).as_posix()
     blocked_given = set(gate.get("temporary_blocked_given_names") or [])
@@ -145,6 +149,9 @@ def validate_character_name_gate(
         given = _given_name(selected)
         if role.get("given_name") != given:
             _fail("CHARACTER_NAME_DECISION_INVALID", {"role_id": role_id, "expected_given_name": given, "actual": role.get("given_name")})
+        if given in selected_given_names:
+            _fail("CHARACTER_NAME_GIVEN_COLLISION", {"role_id": role_id, "given_name": given, "scope": "same_project_core_roles"})
+        selected_given_names.add(given)
         if given in blocked_given:
             _fail("CHARACTER_NAME_STYLE_PATTERN_BLOCKED", {"role_id": role_id, "selected_name": selected, "given_name": given})
 
@@ -162,9 +169,14 @@ def validate_character_name_gate(
         if given_hits:
             _fail("CHARACTER_NAME_GIVEN_COLLISION", {"role_id": role_id, "selected_name": selected, "given_name": given, "registry_hits": given_hits})
 
-        repo_hits = _repo_exact_hits(root, project, selected, gate)
-        if repo_hits:
-            _fail("CHARACTER_NAME_REPO_SCAN_COLLISION", {"role_id": role_id, "selected_name": selected, "hits": repo_hits[:20]})
+        repo_full_hits = _repo_term_hits(root, project, selected, gate)
+        if repo_full_hits:
+            _fail("CHARACTER_NAME_REPO_SCAN_COLLISION", {"role_id": role_id, "selected_name": selected, "term": selected, "hits": repo_full_hits[:20]})
+        repo_given_hits: list[str] = []
+        if len(given) >= 2:
+            repo_given_hits = _repo_term_hits(root, project, given, gate)
+            if repo_given_hits:
+                _fail("CHARACTER_NAME_GIVEN_COLLISION", {"role_id": role_id, "selected_name": selected, "given_name": given, "repository_hits": repo_given_hits[:20]})
 
         recorded_entry = [
             row for row in registry_entries
@@ -180,7 +192,14 @@ def validate_character_name_gate(
         for empty_field in ["exact_collision_hits", "given_name_collision_hits", "blocked_style_pattern_hits", "repository_scan_hits"]:
             if role.get(empty_field) != []:
                 _fail("CHARACTER_NAME_DECISION_INVALID", {"role_id": role_id, "field": empty_field})
-        validated_roles.append({"role_id": role_id, "selected_name": selected, "given_name": given, "candidate_pool_count": len(pool)})
+        validated_roles.append({
+            "role_id": role_id,
+            "selected_name": selected,
+            "given_name": given,
+            "candidate_pool_count": len(pool),
+            "repository_full_name_hits": len(repo_full_hits),
+            "repository_given_name_hits": len(repo_given_hits),
+        })
 
     return {
         "required": True,
