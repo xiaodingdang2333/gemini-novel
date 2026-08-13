@@ -23,7 +23,7 @@ class CharacterNameGateTest(unittest.TestCase):
             path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return path
 
-    def _fixture(self, *, selected="赵砚", given="砚", existing_name="沈知微", existing_given="知微", blocked=None, pool_size=20):
+    def _fixture(self, *, selected="赵砚", given="砚", existing_name="沈知微", existing_given="知微", blocked=None, pool_size=20, registry_has_existing=True):
         temporary = tempfile.TemporaryDirectory()
         root = Path(temporary.name)
         project_id = "TEST-PROJECT"
@@ -31,9 +31,9 @@ class CharacterNameGateTest(unittest.TestCase):
         project = root / project_rel
         project.mkdir(parents=True)
         gate = {
-            "schema_version": "1.0",
+            "schema_version": "1.1",
             "workflow_version": "3.1.4",
-            "gate_effective_at": "2026-08-13T11:28:00+08:00",
+            "gate_effective_at": "2026-08-13T11:37:00+08:00",
             "candidate_pool_min_per_core_role": 20,
             "rules": {
                 "repository_scan_root": "novels",
@@ -43,13 +43,11 @@ class CharacterNameGateTest(unittest.TestCase):
             "temporary_blocked_given_names": blocked or ["知微", "裴渡"]
         }
         self._write(root, "workflow/current/CHARACTER_NAME_GATE.json", gate)
-        registry = {
-            "schema_version": "1.0",
-            "entries": [
-                {"project_id": "OLD", "project_path": "novels/OLD", "name": existing_name, "given_name": existing_given, "role": "女主", "importance": "CORE", "source_ref": "novels/OLD/人物.md"},
-                {"project_id": project_id, "project_path": project_rel, "name": selected, "given_name": given, "role": "女主", "importance": "CORE", "source_ref": f"{project_rel}/工程元数据/CHARACTER_NAME_DECISION.json"}
-            ]
-        }
+        entries = []
+        if registry_has_existing:
+            entries.append({"project_id": "OLD", "project_path": "novels/OLD", "name": existing_name, "given_name": existing_given, "role": "女主", "importance": "CORE", "source_ref": "novels/OLD/人物.md"})
+        entries.append({"project_id": project_id, "project_path": project_rel, "name": selected, "given_name": given, "role": "女主", "importance": "CORE", "source_ref": f"{project_rel}/工程元数据/CHARACTER_NAME_DECISION.json"})
+        registry = {"schema_version": "1.0", "entries": entries}
         registry_path = self._write(root, "workflow/CHARACTER_NAME_REGISTRY.json", registry)
         pool = [selected] + [f"赵{chr(0x4e00+i)}" for i in range(max(pool_size - 1, 0))]
         decision = {
@@ -65,7 +63,7 @@ class CharacterNameGateTest(unittest.TestCase):
         }
         self._write(root, f"{project_rel}/工程元数据/CHARACTER_NAME_DECISION.json", decision)
         self._write(root, "novels/OLD/人物.md", f"旧角色：{existing_name}\n")
-        brief = {"confirmed_at": "2026-08-13T11:30:00+08:00"}
+        brief = {"confirmed_at": "2026-08-13T11:38:00+08:00"}
         static = {"character_name_gate_required": True}
         return temporary, root, project, project_id, brief, static
 
@@ -84,6 +82,12 @@ class CharacterNameGateTest(unittest.TestCase):
 
     def test_blocks_given_name_collision_even_when_surname_differs(self):
         tmp, root, project, project_id, brief, static = self._fixture(selected="许知微", given="知微", blocked=[])
+        self.addCleanup(tmp.cleanup)
+        with self.assertRaisesRegex(ValueError, "CHARACTER_NAME_GIVEN_COLLISION"):
+            validate_character_name_gate(root=root, project=project, project_id=project_id, project_version="3.1.4", brief=brief, static=static)
+
+    def test_blocks_unregistered_legacy_given_name_from_repository_scan(self):
+        tmp, root, project, project_id, brief, static = self._fixture(selected="许知微", given="知微", blocked=[], registry_has_existing=False)
         self.addCleanup(tmp.cleanup)
         with self.assertRaisesRegex(ValueError, "CHARACTER_NAME_GIVEN_COLLISION"):
             validate_character_name_gate(root=root, project=project, project_id=project_id, project_version="3.1.4", brief=brief, static=static)
