@@ -5,6 +5,10 @@ import json
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from scripts.novel_automation.promotion_preflight import (
     preflight_successful_promotion,
     restore_project_always,
@@ -12,7 +16,7 @@ from scripts.novel_automation.promotion_preflight import (
 from scripts.novel_automation.quality_extensions import attach_quality_extension_to_status
 from scripts.novel_automation.validate_and_promote_project import validate_project
 
-RUNTIME = Path(__file__).resolve().parents[1] / "novel_quality_runtime"
+RUNTIME = ROOT / "scripts" / "novel_quality_runtime"
 if str(RUNTIME) not in sys.path:
     sys.path.insert(0, str(RUNTIME))
 from workflow_common import active_project_record, read_json, sha256_file
