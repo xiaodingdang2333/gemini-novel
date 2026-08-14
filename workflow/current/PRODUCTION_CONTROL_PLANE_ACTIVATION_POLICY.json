@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "PRODUCTION_CONTROL_PLANE_ACTIVATION_BEFORE_FIRST_PROSE",
+  "workflow_version": "3.1.4",
+  "status": "CANONICAL_ACTIVE",
+  "gate_effective_at": "2026-08-14T10:18:00+08:00",
+  "applies_to": "PROJECTS_CONFIRMED_AT_OR_AFTER_GATE_EFFECTIVE_AT",
+  "required_before": [
+    "CH001_TASK",
+    "CH001_PREWRITE_AUTHORIZATION",
+    "FIRST_CANDIDATE_PROSE",
+    "P7_SERVER_DISPATCH"
+  ],
+  "receipt_ref": "工程元数据/PRODUCTION_CONTROL_PLANE_ACTIVATION.json",
+  "registry_ref": "workflow/PROJECT_REGISTRY.json",
+  "required_registry_binding": {
+    "title_status": "CONFIRMED",
+    "project_status": "ACTIVE_PRODUCTION",
+    "branch_role": "PRODUCTION",
+    "production_branch_required": true
+  },
+  "activation_commit": {
+    "must_be_ancestor_of_origin_main": true,
+    "must_be_ancestor_of_production_branch": true,
+    "must_contain_active_registry_binding": true,
+    "must_change_registry": true,
+    "must_be_control_plane_only": true,
+    "must_precede_first_draft_commit": true
+  },
+  "allowed_activation_paths": [
+    "CURRENT.json",
+    "workflow/PROJECT_REGISTRY.json",
+    "workflow/current/EFFECTIVE_RULESET.json",
+    "<project_path>/00_PROJECT.json",
+    "<project_path>/工程元数据/AUTOMATION_MANIFEST.json",
+    "<project_path>/工程元数据/PROJECT_STATE.json",
+    "<project_path>/状态卡/PROJECT_STATUS_CARD.json"
+  ],
+  "forbidden_activation_path_prefixes": [
+    "<project_path>/草稿/",
+    "<project_path>/正文/",
+    "<project_path>/章节合同/",
+    "<project_path>/章节授权/",
+    "<project_path>/章节审查/"
+  ],
+  "retroactivity": {
+    "existing_projects_confirmed_before_gate_effective_at": "NOT_REQUIRED",
+    "backfilled_receipt_cannot_rewrite_history": true
+  },
+  "failure_mode": "BLOCK_P7_AND_FORMAL_PROMOTION"
+}
