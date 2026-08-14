@@ -17,7 +17,7 @@ HEX40 = re.compile(r"^[0-9a-f]{40}$")
 
 def _git(repo_root: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        ["git", "-C", str(repo_root), *args],
+        ["git", "-C", str(repo_root), "-c", "core.quotePath=false", *args],
         check=check,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
