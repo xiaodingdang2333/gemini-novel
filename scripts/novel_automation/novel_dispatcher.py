@@ -7,6 +7,7 @@ from typing import Any
 from .discovery import continuous_draft_range, discover_chapter_files, discover_projects
 from .git_backend import GitBackend, GitBackendError, assert_safe_branch_name
 from .locking import LockBusyError, exclusive_lock, safe_project_lock_name
+from .production_control_plane_activation import validate_production_control_plane_activation
 from .project_identity import (
     ProjectIdentityError, identity_from_manifest, load_json, registry_identities,
     status_for_identity_error, validate_three_way_binding, validate_unique_bindings,
@@ -108,6 +109,14 @@ def dispatch_checked_out_repository(*, repo_root: Path, branch: str, input_commi
             validate_three_way_binding(
                 registry_identity=registry_identity, manifest_identity=identity_from_manifest(project.manifest),
                 project_state=state, current_branch=branch,
+            )
+            validate_production_control_plane_activation(
+                repo_root=repo_root,
+                project_root=project.root,
+                registry=registry,
+                project_id=project.identity.project_id,
+                project_path=project.identity.project_path,
+                production_branch=branch,
             )
             formal_until = int(state.get("formal_until", 0))
             discovered = discover_chapter_files(project.root / project.manifest["draft_directory"])
