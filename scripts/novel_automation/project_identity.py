@@ -16,6 +16,8 @@ RESERVED_PRODUCTION_SEGMENTS = {"agent", "feat", "feature", "fix", "release", "h
 
 ALLOWED_BRANCH_ROLES = {"PRODUCTION", "NON_PRODUCTION", "ARCHIVED_NON_PRODUCTION"}
 PROJECT_STATUSES = {"ACTIVE_PRODUCTION", "INACTIVE_ARCHIVED_IN_MAIN"}
+NON_PRODUCTION_REGISTRY_STATUSES = {"PROVISIONAL_RESEARCH", "ACTIVE_PLANNING"}
+NON_PRODUCTION_REGISTRY_ROLES = {"PROVISIONAL_NON_PRODUCTION", "NON_PRODUCTION"}
 
 
 @dataclass(frozen=True)
@@ -152,7 +154,20 @@ def registry_identities(registry: dict[str, Any]) -> list[ProjectIdentity]:
     for item in projects:
         if not isinstance(item, dict):
             raise ProjectIdentityError("REGISTRY_PROJECT_OBJECT_REQUIRED")
-        if "production_branch" not in item and item.get("project_status") != "INACTIVE_ARCHIVED_IN_MAIN":
+
+        project_status = item.get("project_status")
+        if project_status in NON_PRODUCTION_REGISTRY_STATUSES:
+            branch = item.get("production_branch")
+            if branch not in (None, ""):
+                raise ProjectIdentityError(
+                    f"NON_PRODUCTION_PROJECT_MUST_NOT_HAVE_PRODUCTION_BRANCH:{item.get('project_id')}"
+                )
+            role = item.get("branch_role")
+            if role not in NON_PRODUCTION_REGISTRY_ROLES:
+                raise ProjectIdentityError(f"INVALID_NON_PRODUCTION_BRANCH_ROLE:{role}")
+            continue
+
+        if "production_branch" not in item and project_status != "INACTIVE_ARCHIVED_IN_MAIN":
             continue
         identities.append(identity_from_manifest(item))
     return identities
