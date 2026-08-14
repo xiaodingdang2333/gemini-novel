@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.novel_automation.length_contract import count_english_words, load_length_contract
 from scripts.novel_quality_runtime.retrospective_above_maximum_review import validate_review
+from scripts.novel_quality_runtime.workflow_common import compute_metrics
 
 
 def fail(code: str, detail: object = None) -> None:
@@ -31,11 +32,7 @@ def sha256_file(path: Path) -> str:
 
 
 def body_non_whitespace_chars(path: Path) -> int:
-    text = path.read_text(encoding="utf-8-sig")
-    lines = text.splitlines()
-    if lines and re.match(r"^\s*#\s+CH\d{3}\b", lines[0]):
-        text = "\n".join(lines[1:])
-    return len(re.sub(r"\s+", "", text))
+    return int(compute_metrics(path)["body_chars_non_whitespace"])
 
 
 def phase_rank(value: object) -> int:
@@ -161,7 +158,6 @@ def main() -> None:
         contract_path = next((p for p in contract_candidates(project, chapter) if p.is_file()), None)
         if contract_path is None:
             if number <= int(state.get("formal_until") or 0):
-                text = prose.read_text(encoding="utf-8-sig")
                 rows.append({
                     "chapter": chapter,
                     "title": state.get("title"),
