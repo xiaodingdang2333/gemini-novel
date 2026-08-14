@@ -2,29 +2,55 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "BLOCKED_CHAPTER_REVIEW_REQUIRED",
   "review_range": "CH001-CH010",
   "context_range": "CH001-CH011",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "10cf863cba3713e4b4fd0466106fb4f2f161b5b8",
-    "fingerprint": "2c0cce1e05fef72d3f8e068f1543b62e91e53120c95a85e923fe55647e73bd4a",
-    "requested_range": null,
+    "source_commit": "7980b57a18fb26f4cfc18aa011a9a3883823a86f",
+    "fingerprint": "ddfef01ad4f0fc3be9f11cbbfad7be26f98b26226f9c43204ace1ee6b11d753f",
+    "requested_range": "CH001-CH003",
     "promoted_range": null,
     "formal_until": 0,
-    "first_blocked_chapter": null,
+    "first_blocked_chapter": "CH001",
     "blocking_reasons": [
-      "PROJECT_STATE_BRANCH_MISSING"
+      "ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH"
     ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
     "repair_required": false,
-    "chapter_bindings": {},
-    "chapter_sha256": {},
-    "candidate_batch_sha256": null,
-    "requirements_sha256": null,
+    "chapter_bindings": {
+      "CH001": {
+        "draft_ref": "草稿/CH001_该身份已由其他主体占用.md",
+        "status": "BOUND",
+        "raw_sha256": "2a48801cad9777959bffbb620237a069cdc472ea014b267de6f2b4fa36ed02a3",
+        "byte_count": 7426,
+        "line_count": 249
+      },
+      "CH002": {
+        "draft_ref": "草稿/CH002_现持有人.md",
+        "status": "BOUND",
+        "raw_sha256": "e24bf2a5222a5c73e28b3dabc862700cdfcf5aac8991f2bd1603f04e5cf55e6d",
+        "byte_count": 6917,
+        "line_count": 261
+      },
+      "CH003": {
+        "draft_ref": "草稿/CH003_唐简宁还在.md",
+        "status": "BOUND",
+        "raw_sha256": "29d31bfcd43d1ae60b86f3e9ca93fec8edee14669d14a52a41acfe5397cf7c74",
+        "byte_count": 7580,
+        "line_count": 271
+      }
+    },
+    "chapter_sha256": {
+      "CH001": "2a48801cad9777959bffbb620237a069cdc472ea014b267de6f2b4fa36ed02a3",
+      "CH002": "e24bf2a5222a5c73e28b3dabc862700cdfcf5aac8991f2bd1603f04e5cf55e6d",
+      "CH003": "29d31bfcd43d1ae60b86f3e9ca93fec8edee14669d14a52a41acfe5397cf7c74"
+    },
+    "candidate_batch_sha256": "e4696e079935e71342f948d1b76664e685eba05f393ad9eb5eded705f520de74",
+    "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],
     "repair_order": [
