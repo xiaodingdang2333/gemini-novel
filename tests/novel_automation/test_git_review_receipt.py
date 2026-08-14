@@ -12,6 +12,7 @@ from scripts.novel_automation.git_review_receipt import (
     load_and_validate_receipt,
 )
 from scripts.novel_automation.validate_and_promote_project import validate_project
+from test_production_control_plane_activation import ProductionControlPlaneActivationTests  # noqa: F401
 
 
 ALL_DIMS = tuple(dict.fromkeys(REQUIRED_DIMENSIONS + (
