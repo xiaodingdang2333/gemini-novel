@@ -162,11 +162,14 @@ def apply_successful_promotion(
             contract_sha = contract.get("contract_content_sha256")
             if not isinstance(contract_sha, str) or len(contract_sha) != 64:
                 raise PromotionError(f"PROMOTION_CONTRACT_CONTENT_SHA_MISSING:{chapter}")
+            contract_workflow_version = contract.get("workflow_version")
+            if not isinstance(contract_workflow_version, str) or not contract_workflow_version:
+                contract_workflow_version = manifest["workflow_version"]
 
             length = row["length"]
             evidence = {
                 "schema_version": "3.1",
-                "workflow_version": manifest["workflow_version"],
+                "workflow_version": contract_workflow_version,
                 "ruleset_id": None,
                 "project_id": manifest["project_id"],
                 "chapter": chapter,
