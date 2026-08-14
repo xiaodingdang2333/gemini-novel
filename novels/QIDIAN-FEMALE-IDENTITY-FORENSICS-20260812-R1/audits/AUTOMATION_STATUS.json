@@ -18,11 +18,11 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH001",
   "blocking_reasons": [
-    "ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "batch_first_blocked_chapter": "CH001",
   "batch_blocking_reasons": [
-    "ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -368,10 +368,10 @@
       "reasons": []
     }
   ],
-  "fingerprint": "38d82bd0a3687344d45dec6578ba9faadf914f5e10deb83646d1c6be1c6aeaab",
+  "fingerprint": "e069d0a0c8885cfdb4ee0096566ce55a09e3cc04bf6114a62b0f977c96677344",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-14T02:55:49.988985+00:00",
+  "checked_at": "2026-08-14T03:08:23.629329+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": null,
@@ -421,10 +421,16 @@
       "required": true,
       "reason": "OPENING_CH001_CH003",
       "deferred": false,
-      "evidence": null
+      "evidence": {
+        "ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH003.json",
+        "sha256": "4d5c1f9109f34d9ee98b7cbd28f80fda8dfcbfc654fac22e656faff5a5c2757c",
+        "result": "TARGETED_REVISION_REQUIRED",
+        "review_reason": "OPENING_CH001_CH003",
+        "executor": "codex-cli-0.146.0:configured-default-model"
+      }
     },
     "blocking_reasons": [
-      "ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH"
+      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
     ],
     "warnings": [],
     "chapter_sha256": {
@@ -432,7 +438,7 @@
       "CH002": "e24bf2a5222a5c73e28b3dabc862700cdfcf5aac8991f2bd1603f04e5cf55e6d",
       "CH003": "29d31bfcd43d1ae60b86f3e9ca93fec8edee14669d14a52a41acfe5397cf7c74"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH003_2ccfc892db035deb.json",
-    "receipt_sha256": "8e7bbf5d1e3a4d6902eda3a729f3a3fcb7631d54d6d66658ccc49219ab93d9b8"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH003_99a966818e764d85.json",
+    "receipt_sha256": "c9001ccc55a3edc2d22baf8208d4e6e92b30d79c0429f2766f181ef9eab216b3"
   }
 }
