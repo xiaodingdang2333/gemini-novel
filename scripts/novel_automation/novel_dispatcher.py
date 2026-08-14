@@ -14,6 +14,7 @@ from .project_identity import (
 )
 from .promotion import apply_successful_promotion
 from .promotion_finalize import finalize_promoted_project, rollback_project_on_error
+from .promotion_preflight import preflight_successful_promotion
 from .quality_extensions import attach_quality_extension_to_status, run_quality_extensions
 from .receipts import same_fingerprint, write_receipts
 from .status import build_status
@@ -152,6 +153,13 @@ def dispatch_checked_out_repository(*, repo_root: Path, branch: str, input_commi
             results.append({"project_id": project.identity.project_id, "status": "IDLE", "payload": status, "detail": "NO_MATERIAL_CHANGE"})
             continue
         if status["status"] == "PASS":
+            preflight_successful_promotion(
+                repo_root=repo_root,
+                project_root=project.root,
+                manifest=project.manifest,
+                project_state_path=state_path,
+                status_payload=status,
+            )
             with rollback_project_on_error(project.root):
                 apply_successful_promotion(
                     project_root=project.root,

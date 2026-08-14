@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -49,3 +51,24 @@ def test_machine_entry_has_two_to_three_options_and_four_decisions() -> None:
 
 def test_machine_entry_exposes_current_execution_policies() -> None:
     pass
+
+
+def _run(command: list[str]) -> None:
+    completed = subprocess.run(command, cwd=ROOT)
+    if completed.returncode != 0:
+        raise SystemExit(completed.returncode)
+
+
+def main() -> None:
+    test_contract_hash_is_stable()
+    test_metrics_exclude_heading()
+    test_version_current_registry_routes_match()
+    test_machine_entry_has_two_to_three_options_and_four_decisions()
+    test_machine_entry_exposes_current_execution_policies()
+    _run([sys.executable, "tests/novel_automation/test_promotion_preflight.py"])
+    _run([sys.executable, "scripts/novel_automation/ci_pending_promotion_preflight.py", "."])
+    print("workflow regression tests passed")
+
+
+if __name__ == "__main__":
+    main()
