@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "source_commit": "1c26b5bf7073988e283b3048eced7de6cadaff4e",
-  "fingerprint": "b0f54b60115c53b4b38002d21e8b34169d469d63e9b2e6191a1ff47f363a6c72",
+  "source_commit": "913fe604d58919fc1cb164a43fbc20024d00c91d",
+  "fingerprint": "10a91f7f08df8245104f1d9cb8d089c6fd54797fc039c86ef09fd25cf630088f",
   "requested_range": "CH001-CH003",
   "promoted_range": null,
   "formal_until_before": 0,
@@ -11,7 +11,7 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH001",
   "blocking_reasons": [
-    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
   ],
   "chapter_results": [
     {
@@ -24,112 +24,101 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2412,
+        "measured": 2372,
         "minimum": 2300,
         "maximum": 2700,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "2a48801cad9777959bffbb620237a069cdc472ea014b267de6f2b4fa36ed02a3"
+        "body_sha256": "425a814c77cc13208a51de77d5b55fb20cb283d503b59a1898d33d24cacf07ac"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2412,
+        "measured": 2372,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "中文叙述自然克制，职业术语通过现场动作和对话落地，没有连续说明书式概念堆砌。"
+              "删去门禁异常后的两段方法论讲解后，职业判断主要通过不重刷、录屏和保存首份回执的动作呈现，中文叙述更自然。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "职业复核结束后在同一晚回家触发门禁异常，时间、证据保全动作与VOL01_STAGE01的起点连续。"
+              "职业复核结束后同日晚间21:08触发住宅权限异常，事件时间、终端编号和物业后台信息仍与后续CH002连续。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "唐简宁先查来源再下结论，面对自己身份异常也先保全原始回执，不因私人恐慌破坏已锁定专业人格。"
+              "唐简宁仍坚持来源先于结论，但修订后不再反复解释原则，而是用拒绝重试和保全原始状态体现专业习惯。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "前段以十二个绿标拆成三条独立证据完成职业兑现，后段迅速反转到本人门禁被拒，章末身份占用形成强续读钩子。"
+              "职业案例完成能力兑现后迅速切入私人身份危机，删减说明段没有削弱章末当前持有人异常，反而缩短了抵达强钩子的路径。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "“绿的是结果，不是来源”先在案件中建立方法，再反扣到女主自身，形成结构回声而非单纯口号重复。"
+              "“绿的是结果，不是来源”保留在职业场景和最终回扣两个关键位置，中段减少同义解释后，结构回声比主题讲义更突出。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "正文未出现基线中受保护专名，也未采用古代尸检自救、多POV异常空间或直播规则入侵等受保护开篇链。"
+              "本轮仅压缩职业方法论显性说明，没有引入基线保护专名、关系模板、事件链或近邻作品机制表层。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "身份异常从现代身份鉴证职业场景切入，并以证据来源循环与住宅主体权限冲突为独立发动方式，未复刻近邻的伴侣救援找回身份路径。"
+              "现代身份连续性鉴证、证据引用闭环和住宅主体权限冲突仍构成独立发动方式，修订没有向认亲、伴侣救援或普通账号盗用靠拢。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "长短句交替清楚，系统提示与人物行动分层明确，关键信息可在移动端快速辨认。"
+              "删减两段解释后，门禁异常部分由系统提示、人物动作和短对话直接推进，移动端阅读节奏更紧。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "首章目标、能力卖点、个人危机和章末悬念均在单章内完成，适合番茄女频悬疑脑洞的快速入题节奏。"
+              "首章仍在单章内完成专业能力、现实危机和身份占用钩子，且修订降低重复说明，适合番茄女频悬疑脑洞快速入题。"
             ]
           }
         },
-        "fact_delta": {
-          "facts_added": [
-            "唐简宁能识别多份表面通过材料背后的证据来源循环，并坚持调取原始签名再下结论。",
-            "21:08左右唐简宁自家门禁确认其声纹、面容和设备特征，却判定该身份已由其他主体占用。",
-            "物业端仍显示住户姓名和证件号为唐简宁，但当前持有人对应的生物主体已不是她。"
-          ],
-          "debts_opened": [
-            "是谁成为法律身份唐简宁的当前持有人。",
-            "20:49至21:08之间的上游身份状态变更从何处发起。"
-          ],
-          "debts_resolved": [],
-          "character_state_changes": [
-            "唐简宁从旁观身份争议的专业复核者变成自身身份争议当事人，并主动进入证据保全状态。"
-          ],
-          "relationship_state_changes": []
-        },
-        "required_revisions": [],
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH001_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "7e8d7a1c737141bee3c93d1f53278294b167185135b0856137a9404cc646bbec",
-        "draft_sha256": "2a48801cad9777959bffbb620237a069cdc472ea014b267de6f2b4fa36ed02a3",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH001_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "ff1b93cf8a327e03d39c8b890fdc6bf9c519802125c08f5c9dd7b82188e0d095",
+        "draft_sha256": "425a814c77cc13208a51de77d5b55fb20cb283d503b59a1898d33d24cacf07ac",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
+      ],
       "draft_binding": {
         "draft_ref": "草稿/CH001_该身份已由其他主体占用.md",
         "status": "BOUND",
-        "raw_sha256": "2a48801cad9777959bffbb620237a069cdc472ea014b267de6f2b4fa36ed02a3",
-        "byte_count": 7426,
+        "raw_sha256": "425a814c77cc13208a51de77d5b55fb20cb283d503b59a1898d33d24cacf07ac",
+        "byte_count": 7306,
         "line_count": 249
       }
     },
@@ -143,17 +132,17 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2245,
+        "measured": 2330,
         "minimum": 2100,
         "maximum": 2500,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "e24bf2a5222a5c73e28b3dabc862700cdfcf5aac8991f2bd1603f04e5cf55e6d"
+        "body_sha256": "395c2d0a9e55bc074843f878403b761cc755bf10b1635713463775272c322eaf"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2245,
+        "measured": 2330,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -165,55 +154,55 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "物业现场对话具有真实工作语气，制度限制通过人物协商展开，没有把权限规则写成抽象设定说明。"
+              "新增的文件袋字迹和陈主管追问嵌在保险柜动作里，没有形成额外解释段，物业场景对话仍保持自然工作语气。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "承接CH001的21:08门禁失败，新增20:52物业同步与20:49保险柜更新，时间线向前追溯且没有自撞。"
+              "21:08门禁失败、20:52物业同步和20:49:31保险柜更新时间继续严密衔接，新增私人细节不改变既有时间线。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "唐简宁主动阻止强刷、要求线下原件和见证记录，继续坚持来源优先与合法取证，不使用越权捷径。"
+              "唐简宁在母亲字迹前出现短暂停顿，但仍拒绝硬开保险柜，私人压力和专业克制同时成立，没有改变其证据优先人格。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "本章从住宅权限问题推进到私人保险柜所有权问题，每一层限制都扩大身份异常的现实代价，结尾自然把读者推向跨系统验证。"
+              "新增情感缝隙只有数句，不拖慢线下取物和保险柜失败的升级，章末仍把住宅权限问题推进到私人所有权。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "“人认得她、系统权限不认她”的矛盾通过纸质租赁原件与智能保险柜形成新旧证据载体对照，主题表达具体。"
+              "母亲写下的“原件别折”把抽象身份材料变成具体生活物件，也让“不可替代”不再只是职业判断而带有私人重量。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "未出现基线保护的亲缘认亲、豪门联姻、卡牌觉醒、古代借名或规则游戏事件链，线下租赁取物路径为本项目独立设计。"
+              "本轮只在既有母亲出生材料设定上增加文件袋字迹和现场追问，没有引入基线保护关系链或近邻事件结构。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "身份危机的推进核心是住宅授权迁移与私人资产主体校验，而不是通过家族、恋爱关系或单一身份证明夺回身份。"
+              "住宅故障流程与智能保险柜主体校验仍是本章主要机制，新增私人痕迹没有把故事转成认亲、血缘证明或家庭替身份裁决。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "场景单一但信息层级清楚，短对话、操作步骤和时间节点交替，未形成大段重复受阻描述。"
+              "新增段落句子短而具体，处在保险柜启动前形成一次自然停顿，前后程序信息仍清晰易读。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "第二章立即兑现首章门禁钩子，并把冲突从住宅入口升级到私人财产权，连续付费点和升级感明确。"
+              "第二章继续兑现首章门禁钩子，并在不降低推进速度的情况下增加人物生活质感，保险柜失败仍构成明确升级点。"
             ]
           }
         },
@@ -221,7 +210,8 @@
           "facts_added": [
             "住宅租赁合同仍有效，但20:52上游身份状态同步后住户进入权限已迁移到同名现持有人。",
             "唐简宁凭线下租赁原件和物业故障取物流程获得一次合法进入机会，系统住户权限并未恢复。",
-            "私人智能保险柜在20:49:31更新身份凭据后拒绝唐简宁开启，异常已进入私人资产授权层。"
+            "私人智能保险柜在20:49:31更新身份凭据后拒绝唐简宁开启，异常已进入私人资产授权层。",
+            "保险柜内的出生材料装在母亲写有“原件别折”的文件袋里，唐简宁在无法取出这些材料时出现短暂停顿。"
           ],
           "debts_opened": [
             "保险柜、物业和其他系统为何在相邻分钟内接受同一上游主体更新。"
@@ -230,17 +220,17 @@
             "CH001门禁拒绝并非单个门禁设备临时故障，住宅授权后台已真实发生主体迁移。"
           ],
           "character_state_changes": [
-            "唐简宁取得最低限度的换洗物品与执业资料，同时决定保留住宅现场而不是强行恢复控制。"
+            "唐简宁取得最低限度的换洗物品与执业资料，同时因无法取出带有母亲字迹的出生材料第一次显出私人压力，但仍选择保留证据现场。"
           ],
           "relationship_state_changes": [
-            "物业人员从单纯识别熟客转为作为线下合同与一次取物流程的见证方，但无权替唐简宁恢复住户权限。"
+            "陈主管从程序见证者进一步注意到唐简宁对柜内私人材料的在意，但仍只能按物业权限边界提供见证。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH002_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "604ec69a253869c614dcf03e5c13f3c5bfc5de72e6c57a6ea23509ba045983d3",
-        "draft_sha256": "e24bf2a5222a5c73e28b3dabc862700cdfcf5aac8991f2bd1603f04e5cf55e6d",
+        "receipt_sha256": "632db9409c478e74e9754cfc2babd38cf85448b477a485cef0a58452135d841d",
+        "draft_sha256": "395c2d0a9e55bc074843f878403b761cc755bf10b1635713463775272c322eaf",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -250,9 +240,9 @@
       "draft_binding": {
         "draft_ref": "草稿/CH002_现持有人.md",
         "status": "BOUND",
-        "raw_sha256": "e24bf2a5222a5c73e28b3dabc862700cdfcf5aac8991f2bd1603f04e5cf55e6d",
-        "byte_count": 6917,
-        "line_count": 261
+        "raw_sha256": "395c2d0a9e55bc074843f878403b761cc755bf10b1635713463775272c322eaf",
+        "byte_count": 7180,
+        "line_count": 269
       }
     },
     {
@@ -265,17 +255,17 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2484,
+        "measured": 2531,
         "minimum": 2300,
         "maximum": 2700,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "29d31bfcd43d1ae60b86f3e9ca93fec8edee14669d14a52a41acfe5397cf7c74"
+        "body_sha256": "c192eed17ca994c1e90b3d4f277a34a5fd4651f0b048f0b1a241ecc9cb8e10c2"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2484,
+        "measured": 2531,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -287,81 +277,83 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "银行、通信、出行和医院四段各自承担不同信息功能，语言保持现场感，没有把跨系统核验写成相同句式的机械罗列。"
+              "银行、通信、网约车和医院现在通过打印项、灰色按钮、司机来电、临时医疗号等不同现场细节区分，减少了同构枚举和整齐总结。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "20:49至20:53的跨系统更新时间与CH002保险柜、物业记录严密衔接，CH003由这些既有节点推导上游身份状态异常。"
+              "保险柜20:49:31、医疗20:50、银行20:51、住宅20:52、通信20:53的时间链完整保留，并自然导向查找20:49之前的独立记录。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "唐简宁把连续受限转化为主动实验，区分低风险公共服务与高可信实名权限，并持续要求保留冲突状态和原始回执。"
+              "唐简宁继续用排除法而非强行恢复权限，并主动把网约车降为辅助证据、区分源事件时间与落地时间，专业判断直接改变下一步行动。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "四类系统并非重复打击，而是逐步排除注销、单点故障等解释，最终收束为“唐简宁还在，只是不是她”的认知跃迁。"
+              "通信和网约车流程被压缩后，第三章不再横向重复受挫；五分钟阶梯时间窗成为新变量，章末明确决定去单位查20:49之前的原始签名，推进到CH004。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "四列表、五个更新时间和最后的事实陈述把推理过程可视化，形成职业能力驱动剧情而不是作者直接揭晓设定。"
+              "四列表从记录失败升级为新增“落地时间”和“源事件时间”两层分析，推理工具本身发生变化，避免只靠概念性总结推进。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "正文没有采用近邻作品的伴侣协助找回身份、回家认亲或豪门真假千金解决链，金融与住所表层相似被改写为跨系统主体连续性审计。"
+              "本轮仅压缩公共服务流程并强化既有时间链与单位原始签名调查，没有引入近邻作品专名、伴侣救援、认亲或规则游戏结构。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "关键新意落在“法律身份仍有效但当前生物主体失配”的制度性判断，并通过不同权限级别的服务差异建立独立机制。"
+              "法律身份仍有效而控制主体迁移的核心机制继续通过差异化权限和传播时间验证，下一步追查独立签名进一步强化身份鉴证职业发动机。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "时间点和系统回执具有明确视觉节奏，结论段采用短句递进，信息密度高但核心推导仍易于跟随。"
+              "删去多组重复排比后，长短句和现场对话比例更均衡，信息密度仍高但银行、通信、出行、医疗之间的功能边界更容易跟随。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "前三章完成职业能力展示、生活权利崩塌和机制认知升级，第三章末给出更大的互斥主体问题而不是提前解决身份争议。"
+              "第三章不仅完成全域身份冲突认知，还在章末形成可执行的新目标，避免前三章以纯总结收尾，续读动力直接指向公司原始记录。"
             ]
           }
         },
         "fact_delta": {
           "facts_added": [
-            "银行账户、通信号码、出行历史和医疗人格均未被删除，但高可信实名控制权限与唐简宁当前生物主体发生冲突。",
-            "私人保险柜、医疗人格、银行控制、住宅授权和通信高可信操作在20:49至20:53之间连续接受主体状态更新。",
-            "医疗急诊仍可通过临时医疗号获得救治，受影响的是实名病历归属与结算等身份连续性权限。",
-            "住宅争议系统明确返回法律身份唐简宁存在互斥主体记录。"
+            "银行账户、通信号码、网约车历史与医疗人格均未被删除，但高可信实名控制权限与唐简宁当前生物主体发生冲突。",
+            "私人保险柜、医疗人格、银行控制、住宅授权和通信高可信操作在20:49至20:53之间按窄时间窗连续接受主体状态更新。",
+            "医疗急诊仍可通过临时医疗号获得救治，受影响的是既往病历归属与实名结算等身份连续性权限。",
+            "唐简宁区分各系统的落地时间与未知源事件时间，并把20:49之前确定为下一轮取证窗口。",
+            "她决定下一站前往单位，核查昨晚20:49之前的原始登录、设备签名、闸机源日志和工作确认记录。"
           ],
           "debts_opened": [
-            "哪个上游身份节点在五分钟内向多个独立服务传播了新的当前主体。"
+            "哪个上游身份节点在20:49之前触发了随后五分钟内的跨系统主体更新。",
+            "单位在20:49之前留下的独立工作记录是否仍能与唐简宁当前生物主体连续对应。"
           ],
           "debts_resolved": [
-            "系统并未删除法律身份唐简宁，也不是所有公共服务同时失效；核心异常是高可信权限的当前控制主体与她的生物主体分离。"
+            "系统并未删除法律身份唐简宁，也不是所有公共服务同时失效；核心异常集中在需要高可信主体承担责任的权限。"
           ],
           "character_state_changes": [
-            "唐简宁从保全单点错误转为建立第一版身份事件时间线，并把目标从证明自己是谁调整为追查系统为何把答案交给另一个主体。"
+            "唐简宁从建立异常清单推进到区分源事件与落地传播，并选定单位原始签名作为下一处主动核验目标。"
           ],
           "relationship_state_changes": []
         },
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH003_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "766ffe25be0ffdfbe56727eb98ab4879b6c17b70511708b9f3d8a007cfc7b20d",
-        "draft_sha256": "29d31bfcd43d1ae60b86f3e9ca93fec8edee14669d14a52a41acfe5397cf7c74",
+        "receipt_sha256": "3cbf8e293c2a7ea2ea8fd0f2766ce70c428bbe34a1930040202c385951fca9da",
+        "draft_sha256": "c192eed17ca994c1e90b3d4f277a34a5fd4651f0b048f0b1a241ecc9cb8e10c2",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -371,46 +363,46 @@
       "draft_binding": {
         "draft_ref": "草稿/CH003_唐简宁还在.md",
         "status": "BOUND",
-        "raw_sha256": "29d31bfcd43d1ae60b86f3e9ca93fec8edee14669d14a52a41acfe5397cf7c74",
-        "byte_count": 7580,
-        "line_count": 271
+        "raw_sha256": "c192eed17ca994c1e90b3d4f277a34a5fd4651f0b048f0b1a241ecc9cb8e10c2",
+        "byte_count": 7603,
+        "line_count": 219
       }
     }
   ],
-  "checked_at": "2026-08-14T03:09:05.639479+00:00",
+  "checked_at": "2026-08-14T03:23:48.470582+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
       "CH001": {
         "draft_ref": "草稿/CH001_该身份已由其他主体占用.md",
         "status": "BOUND",
-        "raw_sha256": "2a48801cad9777959bffbb620237a069cdc472ea014b267de6f2b4fa36ed02a3",
-        "byte_count": 7426,
+        "raw_sha256": "425a814c77cc13208a51de77d5b55fb20cb283d503b59a1898d33d24cacf07ac",
+        "byte_count": 7306,
         "line_count": 249
       },
       "CH002": {
         "draft_ref": "草稿/CH002_现持有人.md",
         "status": "BOUND",
-        "raw_sha256": "e24bf2a5222a5c73e28b3dabc862700cdfcf5aac8991f2bd1603f04e5cf55e6d",
-        "byte_count": 6917,
-        "line_count": 261
+        "raw_sha256": "395c2d0a9e55bc074843f878403b761cc755bf10b1635713463775272c322eaf",
+        "byte_count": 7180,
+        "line_count": 269
       },
       "CH003": {
         "draft_ref": "草稿/CH003_唐简宁还在.md",
         "status": "BOUND",
-        "raw_sha256": "29d31bfcd43d1ae60b86f3e9ca93fec8edee14669d14a52a41acfe5397cf7c74",
-        "byte_count": 7580,
-        "line_count": 271
+        "raw_sha256": "c192eed17ca994c1e90b3d4f277a34a5fd4651f0b048f0b1a241ecc9cb8e10c2",
+        "byte_count": 7603,
+        "line_count": 219
       }
     },
     "chapter_sha256": {
-      "CH001": "2a48801cad9777959bffbb620237a069cdc472ea014b267de6f2b4fa36ed02a3",
-      "CH002": "e24bf2a5222a5c73e28b3dabc862700cdfcf5aac8991f2bd1603f04e5cf55e6d",
-      "CH003": "29d31bfcd43d1ae60b86f3e9ca93fec8edee14669d14a52a41acfe5397cf7c74"
+      "CH001": "425a814c77cc13208a51de77d5b55fb20cb283d503b59a1898d33d24cacf07ac",
+      "CH002": "395c2d0a9e55bc074843f878403b761cc755bf10b1635713463775272c322eaf",
+      "CH003": "c192eed17ca994c1e90b3d4f277a34a5fd4651f0b048f0b1a241ecc9cb8e10c2"
     },
-    "candidate_batch_sha256": "e4696e079935e71342f948d1b76664e685eba05f393ad9eb5eded705f520de74",
+    "candidate_batch_sha256": "7a5ebcc2d33e8c4670dae27b39141ba17d7981afd2cc74ae2cda7fdade4d7286",
     "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],
