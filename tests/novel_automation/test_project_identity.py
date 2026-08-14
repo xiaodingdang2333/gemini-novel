@@ -9,6 +9,7 @@ from scripts.novel_automation.project_identity import (
     identity_from_manifest,
     is_batch_style_branch,
     is_forbidden_production_branch,
+    registry_identities,
     validate_three_way_binding,
     validate_unique_bindings,
 )
@@ -79,6 +80,86 @@ class ProjectIdentityTests(unittest.TestCase):
             }
         )
         self.assertEqual(identity.branch_role, "ARCHIVED_NON_PRODUCTION")
+
+    def test_registry_skips_provisional_research_without_poisoning_production(self) -> None:
+        identities = registry_identities(
+            {
+                "projects": [
+                    {
+                        "project_id": "research-001",
+                        "project_path": "novels/Research",
+                        "project_status": "PROVISIONAL_RESEARCH",
+                        "production_branch": None,
+                        "branch_role": "PROVISIONAL_NON_PRODUCTION",
+                    },
+                    {
+                        "project_id": "book-001",
+                        "project_path": "novels/Book",
+                        "title": "Book",
+                        "project_status": "ACTIVE_PRODUCTION",
+                        "production_branch": "novel/Book",
+                        "branch_role": "PRODUCTION",
+                    },
+                ]
+            }
+        )
+        self.assertEqual([row.project_id for row in identities], ["book-001"])
+
+    def test_registry_skips_active_planning_without_poisoning_production(self) -> None:
+        identities = registry_identities(
+            {
+                "projects": [
+                    {
+                        "project_id": "planning-001",
+                        "project_path": "novels/Planning",
+                        "project_status": "ACTIVE_PLANNING",
+                        "production_branch": None,
+                        "branch_role": "NON_PRODUCTION",
+                    },
+                    {
+                        "project_id": "book-001",
+                        "project_path": "novels/Book",
+                        "title": "Book",
+                        "project_status": "ACTIVE_PRODUCTION",
+                        "production_branch": "novel/Book",
+                        "branch_role": "PRODUCTION",
+                    },
+                ]
+            }
+        )
+        self.assertEqual([row.project_id for row in identities], ["book-001"])
+
+    def test_non_production_registry_row_with_branch_fails_closed(self) -> None:
+        with self.assertRaisesRegex(ProjectIdentityError, "NON_PRODUCTION_PROJECT_MUST_NOT_HAVE_PRODUCTION_BRANCH"):
+            registry_identities(
+                {
+                    "projects": [
+                        {
+                            "project_id": "research-001",
+                            "project_path": "novels/Research",
+                            "project_status": "PROVISIONAL_RESEARCH",
+                            "production_branch": "novel/Research",
+                            "branch_role": "PROVISIONAL_NON_PRODUCTION",
+                        }
+                    ]
+                }
+            )
+
+    def test_non_production_registry_row_with_invalid_role_fails_closed(self) -> None:
+        with self.assertRaisesRegex(ProjectIdentityError, "INVALID_NON_PRODUCTION_BRANCH_ROLE"):
+            registry_identities(
+                {
+                    "projects": [
+                        {
+                            "project_id": "research-001",
+                            "project_path": "novels/Research",
+                            "project_status": "PROVISIONAL_RESEARCH",
+                            "production_branch": None,
+                            "branch_role": "PRODUCTION",
+                        }
+                    ]
+                }
+            )
 
     def test_same_project_cannot_bind_two_production_branches(self) -> None:
         identities = [
