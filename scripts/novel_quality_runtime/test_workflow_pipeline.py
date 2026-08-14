@@ -43,13 +43,20 @@ def test_machine_entry_has_two_to_three_options_and_four_decisions() -> None:
     phase = next(item for item in machine["phases"] if item["id"] == "P3")
     assert phase["option_count"] == {"min": 2, "max": 3}
     assert len(machine["human_decisions"]) == 4
-    publication_order = set(machine["publication_order"].split(";"))
-    assert "MASTER_PLAN_LOCK_BEFORE_FINAL_TITLE_SYNOPSIS_TAGS_AND_COVER" in publication_order
-    assert "FINAL_PUBLICATION_DIRECTORY_AND_COVER_BEFORE_CHAPTER_PRODUCTION" in publication_order
+    publication_order = str(machine.get("publication_order") or "").split(";")
+    assert publication_order == [
+        "MASTER_PLAN_LOCK_BEFORE_FINAL_TITLE_SYNOPSIS_TAGS_AND_COVER_DIRECTION",
+        "CONFIRMED_PUBLICATION_TEXT_PACKAGE_BEFORE_CHAPTER_PRODUCTION",
+        "FINAL_COVER_OPTIONAL_UNTIL_UPLOAD_OR_PUBLICATION",
+    ]
 
 
 def test_machine_entry_exposes_current_execution_policies() -> None:
-    pass
+    machine = read_json(ROOT / "workflow/current/WORKFLOW_CURRENT.json")
+    assert machine["reliability_hardening"]["promotion_remote_atomicity"] is True
+    assert machine["reliability_hardening"]["promotion_post_validation"] is True
+    assert machine["production_branch_policy"]["latest_main_required_before_promotion"] is True
+    assert machine["production_branch_policy"]["main_integration_method"] == "FAST_FORWARD_ONLY"
 
 
 def _run(command: list[str]) -> None:
