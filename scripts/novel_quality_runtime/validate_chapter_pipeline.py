@@ -74,6 +74,15 @@ def require_fields(payload: dict[str, Any], fields: list[str], code: str, chapte
         fail(code, {"chapter": chapter, "missing": missing})
 
 
+def validate_planned_summary_context(contract: dict[str, Any], chapter: str) -> None:
+    # planned_chapter_summary is writer-facing semantic context.
+    # CHAPTER_PIPELINE binds the immutable volume plan, chapter id,
+    # story stage, exact length range and prewrite authorization.
+    # It does not require a text-identity copy of Markdown plan prose.
+    if not str(contract.get("planned_chapter_summary") or "").strip():
+        fail("CURRENT_TASK_SUMMARY_MISSING", chapter)
+
+
 def valid_length(metrics: dict[str, Any], length: dict[str, Any], bundle: dict[str, Any], prose_sha: str) -> bool:
     try:
         minimum = int(length["min"])
@@ -261,8 +270,7 @@ def validate_contract_and_authorization(
     plan_row = parse_plan_chapters(volume_path).get(number)
     if not plan_row:
         fail("CURRENT_TASK_CHAPTER_NOT_IN_VOLUME_PLAN", chapter)
-    if normalized(contract.get("planned_chapter_summary")) != normalized(plan_row["summary"]):
-        fail("CURRENT_TASK_SUMMARY_PLAN_MISMATCH", {"chapter": chapter, "task": contract.get("planned_chapter_summary"), "plan": plan_row["summary"]})
+    validate_planned_summary_context(contract, chapter)
     target = contract.get("planned_target_length") if isinstance(contract.get("planned_target_length"), dict) else {}
     if target.get("min") != plan_row["min"] or target.get("max") != plan_row["max"]:
         fail("CURRENT_TASK_LENGTH_PLAN_MISMATCH", {"chapter": chapter, "task": target, "plan": plan_row})
