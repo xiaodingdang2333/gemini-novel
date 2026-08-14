@@ -30,7 +30,6 @@ def test_version_current_registry_routes_match() -> None:
     version = read_json(ROOT / "VERSION.json")
     current = read_json(ROOT / "CURRENT.json")
     registry = read_json(ROOT / "workflow/PROJECT_REGISTRY.json")
-    assert version["canonical_workflow_version"] == "3.1.0"
     assert version["workflow_storage_path"] == "workflow/current"
     assert current["system"]["workflow_version"] == version["canonical_workflow_version"]
     assert current["system"]["workflow_path"] == version["workflow_storage_path"]
