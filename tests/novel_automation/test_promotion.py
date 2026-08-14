@@ -24,7 +24,10 @@ class PromotionTests(unittest.TestCase):
         receipt_sha = hashlib.sha256(receipt.read_bytes()).hexdigest()
 
         contract = project / "tasks/CH006_TASK.json"
-        contract.write_text(json.dumps({"contract_content_sha256": "c" * 64}), encoding="utf-8")
+        contract.write_text(json.dumps({
+            "workflow_version": "3.1.4",
+            "contract_content_sha256": "c" * 64,
+        }), encoding="utf-8")
         authorization = project / "authorizations/CH006_WRITE_AUTHORIZATION.json"
         authorization.write_text(json.dumps({"result": "AUTHORIZED"}), encoding="utf-8")
 
@@ -99,6 +102,8 @@ class PromotionTests(unittest.TestCase):
                 (project / "evidence" / "CH006" / "CHAPTER_EVIDENCE_BUNDLE.json").read_text(encoding="utf-8")
             )
             self.assertEqual(evidence["schema_version"], "3.1")
+            self.assertEqual(manifest["workflow_version"], "3.0.1")
+            self.assertEqual(evidence["workflow_version"], "3.1.4")
             self.assertEqual(evidence["semantic_review"]["ref"], "章节审查/CH006_SEMANTIC_REVIEW.json")
             self.assertEqual(evidence["quality_extension"]["result"], "PASS")
             self.assertTrue(evidence["quality_extension"]["ref"].startswith("audits/QUALITY_EXTENSION_"))
