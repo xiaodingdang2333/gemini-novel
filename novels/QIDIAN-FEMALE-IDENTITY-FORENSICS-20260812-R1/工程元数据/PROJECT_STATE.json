@@ -17,7 +17,7 @@
   "publication_upload_status": "MANUAL_UPLOAD_ONLY_NOT_REQUESTED",
   "auto_upload_to_drafts": false,
   "source_contamination_baseline_ref": "工程元数据/SOURCE_CONTAMINATION_BASELINE.json",
-  "source_contamination_review_ref": "audits/SOURCE_CONTAMINATION_REVIEW_CH001_CH003.json",
+  "source_contamination_review_ref": "audits/CH001_CH004_SOURCE_REVIEW.json",
   "continuity_state_ref": "工程元数据/CONTINUITY_STATE.json",
   "current_origin_receipt_ref": "audits/CURRENT_WORKFLOW_ORIGIN.json",
   "automation_manifest_ref": "工程元数据/AUTOMATION_MANIFEST.json",
@@ -27,34 +27,28 @@
   "execution_origin": "web_chatgpt",
   "execution_owner": "web_chatgpt",
   "ownership_started_at": "2026-08-13T16:39:00+08:00",
-  "candidate_range": "CH001_CH003",
+  "candidate_range": "CH004_CH004",
   "candidate_chapter_sha256": {
-    "CH001": "425a814c77cc13208a51de77d5b55fb20cb283d503b59a1898d33d24cacf07ac",
-    "CH002": "395c2d0a9e55bc074843f878403b761cc755bf10b1635713463775272c322eaf",
-    "CH003": "c192eed17ca994c1e90b3d4f277a34a5fd4651f0b048f0b1a241ecc9cb8e10c2"
+    "CH004": "277843d85fb9d7c22092b7bbf6c8851d83166e7896f6b9b13cee73b894797460"
   },
   "candidate_git_blob_sha": {
-    "CH001": "dd6a33e68d2f940ad6ecc9c58e33166158e72357",
-    "CH002": "e1c52cefc73c5332ca69dc1c5c102d1d7ca75568",
-    "CH003": "0d4819ff3b4244c45971a8499558323154c117d8"
+    "CH004": "e2dbaed824efff38c620ea26a1d47c98e2fa3f42"
   },
-  "web_semantic_review_status": "PASS_CH001_CH003",
-  "source_contamination_review_status": "PASS",
+  "web_semantic_review_status": "PASS_CH004",
+  "source_contamination_review_status": "PASS_CH001_CH004",
   "opening_audit_status": "PASS",
-  "machine_ci_status": "PENDING_AFTER_TARGETED_REVISION",
-  "blocking_gate": "SERVER_QUALITY_EXTENSION_REQUIRED",
-  "blocking_detail": "CH001_CH003已按SERVER_CODEX_CONTEXT_ISOLATED首轮finding完成最小定向修订并刷新Web语义与来源污染SHA绑定；需服务器对当前精确候选字节重新执行AI_TEXTURE，并按3.1.4收敛规则执行SERVER_CODEX_CONTEXT_ISOLATED TARGETED_RECHECK，未PASS前禁止晋升正文。",
-  "next_action": "BUILD_CH004_TASK_FROM_CURRENT_STORY_STAGE",
+  "machine_ci_status": "PENDING_CH004_AUTOMATION",
+  "next_action": "RUN_CH004_SERVER_VALIDATION_AND_PROMOTION",
   "ruleset_id": "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260810_CONVERGENCE",
-  "updated_at": "2026-08-14T09:03:21.298277+00:00",
+  "updated_at": "2026-08-15T16:39:00+00:00",
   "last_automation_fingerprint": "4246214b9c205f840bafdec98584e9ac34b889f56c6afd78bb87293e72cb5cb0",
   "last_automation_range": "CH001-CH003",
   "last_quality_extension_range": "CH001_CH003",
   "last_quality_extension_version": "quality-extension-1.0.0",
-  "draft_until": 3,
+  "draft_until": 4,
   "last_fully_closed_chapter": "CH003",
   "last_formal_chapter": "CH003",
   "previous_transaction_ref": "提交事务/COMMIT_CH003_R1.json",
   "machine_validation_claimed": true,
-  "machine_validation_note": "Promotion finalized from source receipts; no semantic PASS was synthesized by deterministic code."
+  "machine_validation_note": "CH001-CH003 promotion finalized from source receipts; CH004 is a new authorized candidate awaiting server automation validation."
 }
