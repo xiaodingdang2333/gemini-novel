@@ -3,50 +3,52 @@
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "project_path": "novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "input_commit": "48a333f2952b4e40913cee55289301c805861fa4",
-  "source_commit": "48a333f2952b4e40913cee55289301c805861fa4",
+  "input_commit": "f43a7b6786ed1b28027f00ce97b15dffaaa994ed",
+  "source_commit": "f43a7b6786ed1b28027f00ce97b15dffaaa994ed",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
   "validation_profile": "chinese-commercial-fiction",
-  "formal_until_before": 9,
-  "formal_until_after": 9,
-  "discovered_range": "CH010-CH010",
-  "requested_range": "CH010-CH010",
+  "formal_until_before": 11,
+  "formal_until_after": 11,
+  "discovered_range": "CH012-CH012",
+  "requested_range": "CH012-CH012",
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH010",
+  "first_blocked_chapter": "CH012",
   "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH010"
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_RECEIPT_MISSING"
   ],
-  "batch_first_blocked_chapter": "CH010",
+  "batch_first_blocked_chapter": "CH012",
   "batch_blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH010"
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_RECEIPT_MISSING"
   ],
   "chapter_results": [],
   "validation_results": [
     {
-      "chapter": "CH010",
-      "draft_path": "草稿/CH010_你才是那个陌生人.md",
-      "task_path": "章节合同/CH010_CONTRACT.json",
-      "authorization_path": "章节授权/CH010_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH010_CONTRACT.json",
+      "chapter": "CH012",
+      "draft_path": "草稿/CH012_名字不能替事件作证.md",
+      "task_path": "章节合同/CH012_CONTRACT.json",
+      "authorization_path": "章节授权/CH012_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH012_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2394,
-        "minimum": 2300,
-        "maximum": 2700,
+        "measured": 2205,
+        "minimum": 2100,
+        "maximum": 2500,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "374c85722ca4704b9d8575b0d8edd338c4c33919d1f2a6ae558661c08de8744e"
+        "body_sha256": "4d4e2a6f61dd3e194153e6bbc2484e989a0d02f5e33180783321206cc6804f1f"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2394,
+        "measured": 2205,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -54,99 +56,39 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "听证通过隔断解除、双主体校验、双方问答和五项核验节点推进，制度内容都嵌在现场冲突里，没有变成解释性会议纪要。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "直接兑现CH009排定的09:30正式听证和R-4471责任争议；第二主体对16:31、7C19及修改意见的确认与上一章证据链一致，同时继续保留唐简宁独立不在场链。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "唐简宁没有用母亲认人或早期纸质材料压倒另一主体，而是主动提出先核其生活记录是否真实；第二主体也要求双方同源标准，双方都具备自己的现实利益和证据意识。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "第一次见面迅速完成视觉反预期、立场冲突、R-4471本人确认和下一阶段任务锁定；章末从‘谁是真的’切到‘另一主体的真实生活是否真实发生’，明确进入CH011。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "第二主体不是复制脸或心虚替身，而是一个外貌不同、却真诚认为自己生活被陌生人夺走的人；两个人都拒绝让出历史，使身份冲突从谜底猜测升级为人格与责任分配。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "听证规则、双主体校验、R-4471和生活连续性核验均来自本项目既有锁定机制，没有引入来源基线保护专名或近邻作品关系结构。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "第一次见面没有采用真假千金、易容冒名或反派自爆，而是让双方都拥有可验证现实并要求对等核验，继续强化事件真实性与法律身份归属可分离的原创机制。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "对话短促、现场动作清楚，A/B主体标签只用于听证边界；正文已移除章节编号元信息，不存在工程流程词泄漏。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "第二主体的第一句核心质问直接兑现卷计划强钩子，又没有当场给出简单答案；五类生活记录成为下一章可操作任务，续读驱动力明确。"
-            ]
-          }
-        },
+        "dimensions": {},
         "fact_delta": null,
         "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
         ],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH010_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "c9c8871a439a9f33dbba8076914b1f51dcfbbd03305ed5ae1e8c9ddaffe09354",
-        "draft_sha256": "374c85722ca4704b9d8575b0d8edd338c4c33919d1f2a6ae558661c08de8744e",
-        "owner_approval_status": "NOT_REQUIRED",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH012_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
       ]
     }
   ],
-  "fingerprint": "a153fa69f739b29d7a9aac0895e186af3cbaff798b88bff77d955afd612cdd0e",
+  "fingerprint": "e6ee5edcd39d8a69bbe996f42c6267e65a226ee18e46c9446f44516edaa2ac3f",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-16T03:53:31.496554+00:00",
+  "checked_at": "2026-08-16T04:55:10.821911+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "85afb21949efee164a5bc342cd0d68681f124e8974eb1883e961a29ebbe27291",
+  "project_state_sha256": "ad37a45093d7ddd24962b0d8378b2d5148db4c443621e69413855e71061886ca",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
-    "status": "BLOCKED",
-    "range": "CH010",
+    "status": "PASS",
+    "range": "CH012",
     "legacy_default": false,
     "config": {
       "opening_review_required": true,
@@ -178,25 +120,23 @@
     "project_requirements_effective_sha256": "ddf1f9ec72a99cf28cd1be53b56f8930d13c645f7daab20f16a65b5a6a224565",
     "project_requirements_compliance": null,
     "ai_texture_scan": {
-      "ref": "audits/AI_TEXTURE_SCAN_CH010.json",
-      "sha256": "49f3801fbdd4b518df52b5f1506a04ef91f5be4ed907846933703cc49429de97",
+      "ref": "audits/AI_TEXTURE_SCAN_CH012.json",
+      "sha256": "1fc0b27ff110261fbec6a940b6538e0f46016b722c27b7a2a9dfe0a2ad0aed16",
       "result": "PASS",
       "warning_count": 0
     },
     "isolated_review": {
-      "required": true,
-      "reason": "BOUNDARY_CH010",
+      "required": false,
+      "reason": null,
       "deferred": false,
       "evidence": null
     },
-    "blocking_reasons": [
-      "WEB_SESSION_HANDOFF_INVALID:CH010"
-    ],
+    "blocking_reasons": [],
     "warnings": [],
     "chapter_sha256": {
-      "CH010": "374c85722ca4704b9d8575b0d8edd338c4c33919d1f2a6ae558661c08de8744e"
+      "CH012": "4d4e2a6f61dd3e194153e6bbc2484e989a0d02f5e33180783321206cc6804f1f"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH010_5b4dd86cff51a236.json",
-    "receipt_sha256": "f5cfe9c9ab8ac714605778df4d31090b153932db89772c3653539c4fdf4d5e2f"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH012_a3c9f668640b09b1.json",
+    "receipt_sha256": "879b6407b98659be7a198ec5f51857cca139385fb10a7d293e9d8125094dad4a"
   }
 }
