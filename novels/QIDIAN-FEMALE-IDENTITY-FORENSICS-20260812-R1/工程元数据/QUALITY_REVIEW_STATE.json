@@ -43,16 +43,22 @@
     "required": true,
     "reason": "BOUNDARY_CH010",
     "deferred": false,
-    "evidence": null
+    "evidence": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH010.json",
+      "sha256": "052527a857b552ae258cb79e92bcc5a2528f03c2f9a9fb8d8d38a438bc500143",
+      "result": "TARGETED_REVISION_REQUIRED",
+      "review_reason": "BOUNDARY_CH010",
+      "executor": "codex-cli-0.146.0:configured-default-model"
+    }
   },
   "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_MISSING:CH010"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "warnings": [],
   "chapter_sha256": {
     "CH010": "00e5a490c52e683ebdc1951537784fff53a93d5b68104a253670a3b02864513b"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH010_2af9faf5da3b58e1.json",
-  "receipt_sha256": "1921ee7ee15043f53c12666a9d4b273e891debc9ff13acadaf1364c7180c7a8f",
-  "generated_at": "2026-08-16T03:47:03.924187+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH010_666145c0bb1a546a.json",
+  "receipt_sha256": "05fdf90c8c291837d9e3cbe00f35c28e5d03ae864dcb9a0f472430ade2d1b501",
+  "generated_at": "2026-08-16T03:50:10.543818+00:00"
 }
