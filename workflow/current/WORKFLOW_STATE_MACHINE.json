@@ -30,7 +30,12 @@
       "repository_materialization_gate_effective_at": "2026-08-12T18:51:00+08:00",
       "registry_entry_required": true,
       "chat_only_phase_progression_forbidden": true,
-      "project_state_may_enter_p2_only_after_bootstrap_pass": true
+      "project_state_may_enter_p2_only_after_bootstrap_pass": true,
+      "blank_slate_gate_effective_at": "2026-08-16T12:36:00+08:00",
+      "hard_constraints_required": ["target_platform","channel","minimum_word_count","forbidden_elements","success_definition"],
+      "creative_fields_allow_exact_undecided_literal": ["genre","main_line","romance_level"],
+      "undecided_literal": "UNDECIDED",
+      "project_brief_sha256_bound_in_bootstrap_after_blank_slate_gate": true
     },
     "P2_RESEARCH": {
       "next": "P3_BOOK_DIRECTION",
@@ -61,7 +66,9 @@
       "required_creative_source_lanes": ["MODEL_NATIVE_BRAINSTORM","TEARDOWN_FUNCTIONAL_RECOMBINATION","RECENT_PUBLIC_NEWS_ABSTRACTION"],
       "news_search_window_days": 30,
       "news_lane_selection_required": false,
-      "existing_projects_retroactive_requirement": false
+      "existing_projects_retroactive_requirement": false,
+      "cross_genre_exploration_when": "PROJECT_BRIEF.genre == UNDECIDED",
+      "concrete_target_platform_and_channel_required": true
     },
     "P3_BOOK_DIRECTION": {
       "next": "P4_MASTER_PLAN",
@@ -72,6 +79,10 @@
         "工程元数据/CHARACTER_NAME_DECISION.json"
       ],
       "human_decision": "BOOK_DIRECTION_CONFIRMATION",
+      "selected_direction_required_fields_after_blank_slate_gate": ["genre","subgenre","main_line","romance_level"],
+      "creative_core_is_post_p3_authority": true,
+      "project_brief_rewrite_forbidden": true,
+      "p4_requires_no_undecided_in_selected_direction": true,
       "character_name_gate_ref": "workflow/current/CHARACTER_NAME_GATE.json",
       "character_name_gate_effective_at": "2026-08-13T11:37:00+08:00",
       "character_name_registry_ref": "workflow/CHARACTER_NAME_REGISTRY.json",
@@ -88,7 +99,8 @@
         "工程元数据/MASTER_PLAN_LOCK.json",
         "L1_卷层/CURRENT_VOLUME.json"
       ],
-      "human_decision": "MASTER_PLAN_CONFIRMATION"
+      "human_decision": "MASTER_PLAN_CONFIRMATION",
+      "concrete_creative_core_required_for_projects_confirmed_at_or_after": "2026-08-16T12:36:00+08:00"
     },
     "P5_STORY_STAGE": {"next": "P6_PUBLICATION_PACKAGE_OR_P7_CHAPTER_PRODUCTION", "required_artifacts": ["PROJECT_STATE.current_story_stage_ref"]},
     "P6_PUBLICATION_PACKAGE": {"next": "P7_CHAPTER_PRODUCTION", "required_artifacts": ["工程元数据/PUBLICATION_PACKAGE.json"], "human_decision": "PUBLICATION_PACKAGE_CONFIRMATION"},
@@ -100,7 +112,7 @@
     "P8_ROLLING_DETAIL": {"next": "P5_STORY_STAGE", "required_artifacts": ["VOLUME_DEEP_REVIEW","UPDATED_L1_卷层/CURRENT_VOLUME.json","NEXT_VOLUME_STORY_STAGE_FILES"]},
     "P9_UPLOAD_AND_FINISH": {"next": "COMPLETE", "required_artifacts": ["UPLOAD_AUTHORIZATION","FINAL_BOOK_REVIEW","EDITORIAL_READINESS_REVIEW"]}
   },
-  "transition_rule": "The current phase may advance only when all required and applicable conditional artifacts exist and applicable human decisions are confirmed. New books subject to the full-KB retrieval/reuse gate may not enter P3 until the deterministic structured knowledge index has been fully traversed, all required planning duties have explicit reuse-or-gap decisions, duplicate full-teardown screening has passed, and every P3 option has a KB_CONSUMPTION_RECEIPT that accounts for every retrieval top hit as consumed or explicitly rejected. Before P4 drafting, projects subject to the character-name gate must bind every core role to a >=20-name candidate pool, pass registered full-name and given-name collision checks, pass own-repository fallback scans for both full names and multi-character given names, and register the selected core names. Global traversal of raw sample full text is forbidden; only relevant abstract knowledge may enter planning context.",
+  "transition_rule": "The current phase may advance only when all required and applicable conditional artifacts exist and applicable human decisions are confirmed. For projects confirmed at or after 2026-08-16T12:36:00+08:00, P1 may carry the exact literal UNDECIDED only in genre, main_line and romance_level while target_platform and channel remain concrete; PROJECT_BRIEF is immutable after bootstrap and its SHA256 is bound in the bootstrap receipt. If P1 genre is UNDECIDED, P2 may perform cross-genre concept exploration within the confirmed platform/channel and hard constraints. Before P4, CREATIVE_CORE must lock concrete genre, subgenre, main_line and romance_level and none may remain UNDECIDED. New books subject to the full-KB retrieval/reuse gate may not enter P3 until the deterministic structured knowledge index has been fully traversed, all required planning duties have explicit reuse-or-gap decisions, duplicate full-teardown screening has passed, and every P3 option has a KB_CONSUMPTION_RECEIPT that accounts for every retrieval top hit as consumed or explicitly rejected. Before P4 drafting, projects subject to the character-name gate must bind every core role to a >=20-name candidate pool, pass registered full-name and given-name collision checks, pass own-repository fallback scans for both full names and multi-character given names, and register the selected core names. Global traversal of raw sample full text is forbidden; only relevant abstract knowledge may enter planning context.",
   "major_change_transition": "Any major-change trigger returns the project to P4_MASTER_PLAN and requires a new human change receipt.",
-  "legacy_compatibility": "3.0.1 projects keep historical evidence and are exempt from new-project-only artifacts. Existing projects are not retroactively blocked by PROJECT_BOOTSTRAP, market-KB coverage, creative-source diversification, full-KB retrieval/reuse, or character-name gates unless explicitly opted in."
+  "legacy_compatibility": "3.0.1 projects keep historical evidence and are exempt from new-project-only artifacts. Existing projects and projects confirmed before 2026-08-16T12:36:00+08:00 are not retroactively blocked by the blank-slate creative-core gate. Existing projects are not retroactively blocked by PROJECT_BOOTSTRAP, market-KB coverage, creative-source diversification, full-KB retrieval/reuse, or character-name gates unless explicitly opted in."
 }
