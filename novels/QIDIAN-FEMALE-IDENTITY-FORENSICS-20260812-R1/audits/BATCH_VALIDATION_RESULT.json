@@ -2,19 +2,15 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "source_commit": "014075a23b4a286d27b64acb143268ab5518bb81",
-  "fingerprint": "2e04ab71a4c8d4b484a40068c94e9d9a52b601f4acfc527b16c40e8b76e63c5d",
+  "source_commit": "4fbbdcf5f7c52af5359abce8cad7adad362e6bd8",
+  "fingerprint": "ac45e77ad76a768394df7b1bd4fa9e33010880a11ce0bb25dc260a72f4265b6d",
   "requested_range": "CH012-CH012",
-  "promoted_range": null,
+  "promoted_range": "CH012-CH012",
   "formal_until_before": 11,
-  "formal_until_after": 11,
-  "status": "BLOCKED",
-  "first_blocked_chapter": "CH012",
-  "blocking_reasons": [
-    "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-    "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-    "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
-  ],
+  "formal_until_after": 12,
+  "status": "PASS",
+  "first_blocked_chapter": null,
+  "blocking_reasons": [],
   "chapter_results": [
     {
       "chapter": "CH012",
@@ -41,7 +37,7 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -100,26 +96,41 @@
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "唐简宁正式把‘现实事件是否发生’与‘事件为什么归属法律身份唐简宁’拆为两个不同待证命题，并把已验证生活记录的姓名字段遮掉后重新比较证明力。",
+            "居住、医疗、社保和工作等事件在去除姓名字段后仍保持独立证据支持，但这些现实来源本身并不负责证明最终法律身份归属。",
+            "唐简宁提交身份链来源核验申请，范围包括历史主体绑定原始来源、绑定变更前序记录与责任节点，以及迁移、合并、修复类操作是否改变主体和法律身份对应关系。",
+            "身份链来源调查对争议主体A和B同时适用，不允许只调查第二主体的来源链。",
+            "梁承岳准予来源调查，但唐简宁因同时是争议主体A而必须回避唯一身份归属的直接裁决；她仍可提交证据、提出核验请求、监督查看授权材料和提出异议。",
+            "唐简宁在当前案件中的角色从案件分析参与人调整为争议主体A/技术问题提交人，不能自行决定证据最终权重或唯一身份归属。",
+            "第一份历史身份链来源包已进入调阅队列，但尚未打开，当前没有获得其具体历史内容。"
+          ],
+          "debts_opened": [
+            "历史主体绑定、变更见证及迁移/合并/修复类记录中，究竟哪一处形成了第二争议主体与法律身份唐简宁的来源连接。",
+            "独立复核程序在唐简宁回避最终裁决后，将如何评价双方历史身份链的来源与证明力。"
+          ],
+          "debts_resolved": [
+            "CH011留下的‘真实事件为何都落在同一法律身份下’已转化为正式可执行的身份链来源调查，而不再只是待解释现象。"
+          ],
+          "character_state_changes": [
+            "唐简宁接受自己越接近案件核心、越不能亲手决定最终结论的程序代价；她保留技术调查和异议能力，但失去直接参与自己唯一身份归属裁决的权限。"
+          ],
+          "relationship_state_changes": [
+            "唐简宁与第二争议主体仍争夺同一姓名，但双方首次共同接受‘两边身份链都查、最终裁决都不由当事人自己完成’的对称程序边界；梁承岳继续保持程序责任人而非任何一方代理人。"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH012_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "25b2d6182a6465ba8b32550ef68a134d0734f97abda4d5fc597b9f2dda6755f2",
+        "receipt_path": "章节审查/CH012_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "b9640a738d4742f56926cce9ce527d0e1910cb4e66e85a9aa365130c65ee6faf",
         "draft_sha256": "4d4e2a6f61dd3e194153e6bbc2484e989a0d02f5e33180783321206cc6804f1f",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH012_名字不能替事件作证.md",
         "status": "BOUND",
@@ -129,11 +140,11 @@
       }
     }
   ],
-  "checked_at": "2026-08-16T04:57:14.837322+00:00",
+  "checked_at": "2026-08-16T04:59:46.740997+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": true,
+    "repair_required": false,
     "chapter_bindings": {
       "CH012": {
         "draft_ref": "草稿/CH012_名字不能替事件作证.md",
