@@ -39,7 +39,22 @@
       "project_bootstrap_receipt": "工程元数据/PROJECT_BOOTSTRAP_RECEIPT.json",
       "registry_entry_required": true,
       "chat_only_phase_progression_forbidden": true,
-      "p2_may_start_only_after_bootstrap_pass": true
+      "p2_may_start_only_after_bootstrap_pass": true,
+      "blank_slate_gate_effective_at": "2026-08-16T12:36:00+08:00",
+      "required_hard_constraints_after_blank_slate_gate": [
+        "target_platform",
+        "channel",
+        "minimum_word_count",
+        "forbidden_elements",
+        "success_definition"
+      ],
+      "creative_fields_may_be_undecided": [
+        "genre",
+        "main_line",
+        "romance_level"
+      ],
+      "undecided_literal": "UNDECIDED",
+      "target_platform_or_channel_may_be_undecided": false
     },
     {
       "id": "P2",
@@ -59,7 +74,11 @@
       "recent_public_news_window_days": 30,
       "news_seed_receipt_required_for_new_books": true,
       "news_lane_must_win_final_selection": false,
-      "existing_projects_retroactive_news_seed_gate": false
+      "existing_projects_retroactive_news_seed_gate": false,
+      "blank_slate_cross_genre_exploration": true,
+      "cross_genre_when": "PROJECT_BRIEF.genre == UNDECIDED",
+      "requires_concrete_platform_and_channel": true,
+      "existing_specific_genre_path_unchanged": true
     },
     {
       "id": "P3",
@@ -69,13 +88,23 @@
         "min": 2,
         "max": 3
       },
-      "human_decision": "BOOK_DIRECTION_CONFIRMATION"
+      "human_decision": "BOOK_DIRECTION_CONFIRMATION",
+      "selected_direction_locks_fields": [
+        "genre",
+        "subgenre",
+        "main_line",
+        "romance_level"
+      ],
+      "creative_core_is_post_p3_authority": true,
+      "project_brief_mutation_after_bootstrap_forbidden": true
     },
     {
       "id": "P4",
       "name": "全书与滚动卷规划",
       "owner": "EXECUTOR_THEN_USER",
-      "human_decision": "MASTER_PLAN_CONFIRMATION"
+      "human_decision": "MASTER_PLAN_CONFIRMATION",
+      "blank_slate_concrete_core_required": true,
+      "creative_core_unresolved_result": "FAIL_CLOSED"
     },
     {
       "id": "P5",
@@ -136,7 +165,9 @@
     "receipt_ref": "工程元数据/PROJECT_BOOTSTRAP_RECEIPT.json",
     "chat_only_research_direction_or_master_plan_is_noncanonical": true,
     "backfill_cannot_impersonate_original_phase_order": true,
-    "existing_projects_retroactive_requirement": false
+    "existing_projects_retroactive_requirement": false,
+    "project_brief_sha256_required_at_or_after": "2026-08-16T12:36:00+08:00",
+    "project_brief_immutable_after_bootstrap": true
   },
   "planning_lock": {
     "whole_book": "STRONG_CORE_LOCK",
@@ -157,6 +188,10 @@
   "creative_core": {
     "required_before_master_plan": true,
     "fields": [
+      "genre",
+      "subgenre",
+      "main_line",
+      "romance_level",
       "reader_promise",
       "story_engine",
       "unique_relationship_pressure",
@@ -164,6 +199,9 @@
       "distinct_win_condition",
       "replaceability_test"
     ],
+    "new_fields_required_for_projects_confirmed_at_or_after": "2026-08-16T12:36:00+08:00",
+    "unresolved_literal_forbidden_before_master_plan": "UNDECIDED",
+    "project_brief_remains_historical_authority_for_p1": true,
     "new_book_creative_source_diversification_required": true,
     "required_candidate_source_lanes": [
       "MODEL_NATIVE_BRAINSTORM",
@@ -343,7 +381,7 @@
     "project_phase_gate": "scripts/novel_quality_runtime/validate_project_phase_gate.py"
   },
   "publication_order": "MASTER_PLAN_LOCK_BEFORE_FINAL_TITLE_SYNOPSIS_TAGS_AND_COVER_DIRECTION;CONFIRMED_PUBLICATION_TEXT_PACKAGE_BEFORE_CHAPTER_PRODUCTION;FINAL_COVER_OPTIONAL_UNTIL_UPLOAD_OR_PUBLICATION",
-  "legacy_project_policy": "MIGRATE_ACTIVE_AUTHORITY_ON_NEXT_TOUCH;PRESERVE_COMMITTED_HISTORICAL_EVIDENCE;NO_RETROACTIVE_PROJECT_REQUIREMENTS_DIRECTORY;NO_RETROACTIVE_OPENING_BLOCK_AFTER_CH003;NO_RETROACTIVE_P1_BOOTSTRAP_FOR_PROJECTS_CONFIRMED_BEFORE_2026_08_12T18_51_PLUS08;DETERMINISTIC_SCAN_ON_NEXT_TOUCH;ISOLATED_REVIEW_AT_NEXT_FUTURE_BOUNDARY;FRESH_EXACT_NUMERIC_VALIDATION_REQUIRED_BEFORE_QUALITY_CLAIM;ENGLISH_NATIVE_REVIEW_APPLIES_ON_NEXT_TOUCHED_CHAPTER;RENAME_ACTIVE_PRODUCTION_BRANCH_TO_NOVEL_SLASH_CONFIRMED_BOOK_TITLE",
+  "legacy_project_policy": "MIGRATE_ACTIVE_AUTHORITY_ON_NEXT_TOUCH;PRESERVE_COMMITTED_HISTORICAL_EVIDENCE;NO_RETROACTIVE_PROJECT_REQUIREMENTS_DIRECTORY;NO_RETROACTIVE_OPENING_BLOCK_AFTER_CH003;NO_RETROACTIVE_P1_BOOTSTRAP_FOR_PROJECTS_CONFIRMED_BEFORE_2026_08_12T18_51_PLUS08;NO_RETROACTIVE_BLANK_SLATE_CORE_GATE_FOR_PROJECTS_CONFIRMED_BEFORE_2026_08_16T12_36_PLUS08;DETERMINISTIC_SCAN_ON_NEXT_TOUCH;ISOLATED_REVIEW_AT_NEXT_FUTURE_BOUNDARY;FRESH_EXACT_NUMERIC_VALIDATION_REQUIRED_BEFORE_QUALITY_CLAIM;ENGLISH_NATIVE_REVIEW_APPLIES_ON_NEXT_TOUCHED_CHAPTER;RENAME_ACTIVE_PRODUCTION_BRANCH_TO_NOVEL_SLASH_CONFIRMED_BOOK_TITLE",
   "creative_core_schema": "workflow/current/CREATIVE_CORE.schema.json",
   "book_voice_card_schema": "workflow/current/BOOK_VOICE_CARD.schema.json",
   "web_session_handoff_schema": "workflow/current/WEB_SESSION_HANDOFF.schema.json",
