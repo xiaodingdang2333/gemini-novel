@@ -3,280 +3,92 @@
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "project_path": "novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "input_commit": "4fbbdcf5f7c52af5359abce8cad7adad362e6bd8",
-  "source_commit": "4fbbdcf5f7c52af5359abce8cad7adad362e6bd8",
+  "input_commit": "60e29c5080d0493a0f3d7dbd6a15d1761c9b55a4",
+  "source_commit": "60e29c5080d0493a0f3d7dbd6a15d1761c9b55a4",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
   "validation_profile": "chinese-commercial-fiction",
-  "formal_until_before": 11,
+  "formal_until_before": 12,
   "formal_until_after": 12,
-  "discovered_range": "CH012-CH012",
-  "requested_range": "CH012-CH012",
-  "processed_range": "CH012-CH012",
-  "promoted_range": "CH012-CH012",
-  "status": "PASS",
-  "first_blocked_chapter": null,
-  "blocking_reasons": [],
-  "batch_first_blocked_chapter": null,
-  "batch_blocking_reasons": [],
-  "chapter_results": [
-    {
-      "chapter": "CH012",
-      "draft_path": "草稿/CH012_名字不能替事件作证.md",
-      "task_path": "章节合同/CH012_CONTRACT.json",
-      "authorization_path": "章节授权/CH012_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH012_CONTRACT.json",
-      "retrospective_import": false,
-      "prewrite_authorization_claimed": true,
-      "length_exception_applied": false,
-      "length": {
-        "measured": 2205,
-        "minimum": 2100,
-        "maximum": 2500,
-        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "result": "PASS",
-        "reasons": [],
-        "body_sha256": "4d4e2a6f61dd3e194153e6bbc2484e989a0d02f5e33180783321206cc6804f1f"
-      },
-      "observed_length": {
-        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2205,
-        "contract_bound": true,
-        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
-      },
-      "semantic_review": {
-        "status": "PASS",
-        "review_mode": "GIT_REVIEW_RECEIPT",
-        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "关键区分通过遮掉姓名字段、复制两列表格、填写可驳回调查申请和真实权限降级完成，没有把法理写成长段讲解；对话保持短促、程序化。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "直接承接CH011五类生活多数真实成立的结果，明确不推翻居住、医疗、社保、社会关系和工作事件真实性；R-4471、双方冻结及同源标准均未被改写。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "唐简宁坚持只写‘归属来源未核’而不先写‘系统错误’，并接受对自己不利的回避规则；第二争议主体则主动要求对称调查，双方都保持自身利益与证据边界。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "前半章快速完成证明对象拆分，后半章把新理论变成四项来源调阅申请和权限代价；末尾第一份历史身份链来源包进入队列，形成CH013直接行动入口。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "‘把姓名字段遮掉后事件仍然成立’把抽象的身份归属问题转成可见操作；‘少了五个字’让回避规则从制度条文变成人物真实失权。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "身份链来源核验、对称调阅和回避机制均由本项目既有证据链逻辑自然推出，没有引入来源基线保护专名、外部人物关系或近邻作品事件结构。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "剧情没有靠突然发现假证或幕后黑手推进，而是先承认对方生活真实，再把‘事件事实’与‘法律身份归属’拆成两个证明问题，并以主角自我回避作为代价。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "两列表格、四项申请、权限栏和待调阅状态都能被普通读者直接理解；专业词只在改变下一步操作时出现，没有工程流程或章节规划泄漏。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "第二主体的‘昨天说生活是真的，今天又说名字是假的？’把读者最自然的疑问提前提出，主角用行动回答；章尾待打开的历史来源包提供明确续读钩子。"
-            ]
-          }
-        },
-        "fact_delta": {
-          "facts_added": [
-            "唐简宁正式把‘现实事件是否发生’与‘事件为什么归属法律身份唐简宁’拆为两个不同待证命题，并把已验证生活记录的姓名字段遮掉后重新比较证明力。",
-            "居住、医疗、社保和工作等事件在去除姓名字段后仍保持独立证据支持，但这些现实来源本身并不负责证明最终法律身份归属。",
-            "唐简宁提交身份链来源核验申请，范围包括历史主体绑定原始来源、绑定变更前序记录与责任节点，以及迁移、合并、修复类操作是否改变主体和法律身份对应关系。",
-            "身份链来源调查对争议主体A和B同时适用，不允许只调查第二主体的来源链。",
-            "梁承岳准予来源调查，但唐简宁因同时是争议主体A而必须回避唯一身份归属的直接裁决；她仍可提交证据、提出核验请求、监督查看授权材料和提出异议。",
-            "唐简宁在当前案件中的角色从案件分析参与人调整为争议主体A/技术问题提交人，不能自行决定证据最终权重或唯一身份归属。",
-            "第一份历史身份链来源包已进入调阅队列，但尚未打开，当前没有获得其具体历史内容。"
-          ],
-          "debts_opened": [
-            "历史主体绑定、变更见证及迁移/合并/修复类记录中，究竟哪一处形成了第二争议主体与法律身份唐简宁的来源连接。",
-            "独立复核程序在唐简宁回避最终裁决后，将如何评价双方历史身份链的来源与证明力。"
-          ],
-          "debts_resolved": [
-            "CH011留下的‘真实事件为何都落在同一法律身份下’已转化为正式可执行的身份链来源调查，而不再只是待解释现象。"
-          ],
-          "character_state_changes": [
-            "唐简宁接受自己越接近案件核心、越不能亲手决定最终结论的程序代价；她保留技术调查和异议能力，但失去直接参与自己唯一身份归属裁决的权限。"
-          ],
-          "relationship_state_changes": [
-            "唐简宁与第二争议主体仍争夺同一姓名，但双方首次共同接受‘两边身份链都查、最终裁决都不由当事人自己完成’的对称程序边界；梁承岳继续保持程序责任人而非任何一方代理人。"
-          ]
-        },
-        "required_revisions": [],
-        "limitation": null,
-        "receipt_path": "章节审查/CH012_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "b9640a738d4742f56926cce9ce527d0e1910cb4e66e85a9aa365130c65ee6faf",
-        "draft_sha256": "4d4e2a6f61dd3e194153e6bbc2484e989a0d02f5e33180783321206cc6804f1f",
-        "owner_approval_status": "NOT_REQUIRED",
-        "owner_approval_scopes": [],
-        "approved_borderline_dimensions": []
-      },
-      "result": "PASS",
-      "reasons": []
-    }
+  "discovered_range": "CH013-CH013",
+  "requested_range": "CH013-CH013",
+  "processed_range": null,
+  "promoted_range": null,
+  "status": "BLOCKED",
+  "first_blocked_chapter": "CH013",
+  "blocking_reasons": [
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_RECEIPT_MISSING"
   ],
+  "batch_first_blocked_chapter": "CH013",
+  "batch_blocking_reasons": [
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+  ],
+  "chapter_results": [],
   "validation_results": [
     {
-      "chapter": "CH012",
-      "draft_path": "草稿/CH012_名字不能替事件作证.md",
-      "task_path": "章节合同/CH012_CONTRACT.json",
-      "authorization_path": "章节授权/CH012_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH012_CONTRACT.json",
+      "chapter": "CH013",
+      "draft_path": "草稿/CH013_八年前_它被修过一次.md",
+      "task_path": "章节合同/CH013_CONTRACT.json",
+      "authorization_path": "章节授权/CH013_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH013_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2205,
+        "measured": 2139,
         "minimum": 2100,
         "maximum": 2500,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "4d4e2a6f61dd3e194153e6bbc2484e989a0d02f5e33180783321206cc6804f1f"
+        "body_sha256": "91c35fa25f6fc529ce76067c064c65149cb96010c02f1ecb500f22094b1342ed"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2205,
+        "measured": 2139,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "关键区分通过遮掉姓名字段、复制两列表格、填写可驳回调查申请和真实权限降级完成，没有把法理写成长段讲解；对话保持短促、程序化。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "直接承接CH011五类生活多数真实成立的结果，明确不推翻居住、医疗、社保、社会关系和工作事件真实性；R-4471、双方冻结及同源标准均未被改写。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "唐简宁坚持只写‘归属来源未核’而不先写‘系统错误’，并接受对自己不利的回避规则；第二争议主体则主动要求对称调查，双方都保持自身利益与证据边界。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "前半章快速完成证明对象拆分，后半章把新理论变成四项来源调阅申请和权限代价；末尾第一份历史身份链来源包进入队列，形成CH013直接行动入口。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "‘把姓名字段遮掉后事件仍然成立’把抽象的身份归属问题转成可见操作；‘少了五个字’让回避规则从制度条文变成人物真实失权。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "身份链来源核验、对称调阅和回避机制均由本项目既有证据链逻辑自然推出，没有引入来源基线保护专名、外部人物关系或近邻作品事件结构。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "剧情没有靠突然发现假证或幕后黑手推进，而是先承认对方生活真实，再把‘事件事实’与‘法律身份归属’拆成两个证明问题，并以主角自我回避作为代价。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "两列表格、四项申请、权限栏和待调阅状态都能被普通读者直接理解；专业词只在改变下一步操作时出现，没有工程流程或章节规划泄漏。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "第二主体的‘昨天说生活是真的，今天又说名字是假的？’把读者最自然的疑问提前提出，主角用行动回答；章尾待打开的历史来源包提供明确续读钩子。"
-            ]
-          }
-        },
-        "fact_delta": {
-          "facts_added": [
-            "唐简宁正式把‘现实事件是否发生’与‘事件为什么归属法律身份唐简宁’拆为两个不同待证命题，并把已验证生活记录的姓名字段遮掉后重新比较证明力。",
-            "居住、医疗、社保和工作等事件在去除姓名字段后仍保持独立证据支持，但这些现实来源本身并不负责证明最终法律身份归属。",
-            "唐简宁提交身份链来源核验申请，范围包括历史主体绑定原始来源、绑定变更前序记录与责任节点，以及迁移、合并、修复类操作是否改变主体和法律身份对应关系。",
-            "身份链来源调查对争议主体A和B同时适用，不允许只调查第二主体的来源链。",
-            "梁承岳准予来源调查，但唐简宁因同时是争议主体A而必须回避唯一身份归属的直接裁决；她仍可提交证据、提出核验请求、监督查看授权材料和提出异议。",
-            "唐简宁在当前案件中的角色从案件分析参与人调整为争议主体A/技术问题提交人，不能自行决定证据最终权重或唯一身份归属。",
-            "第一份历史身份链来源包已进入调阅队列，但尚未打开，当前没有获得其具体历史内容。"
-          ],
-          "debts_opened": [
-            "历史主体绑定、变更见证及迁移/合并/修复类记录中，究竟哪一处形成了第二争议主体与法律身份唐简宁的来源连接。",
-            "独立复核程序在唐简宁回避最终裁决后，将如何评价双方历史身份链的来源与证明力。"
-          ],
-          "debts_resolved": [
-            "CH011留下的‘真实事件为何都落在同一法律身份下’已转化为正式可执行的身份链来源调查，而不再只是待解释现象。"
-          ],
-          "character_state_changes": [
-            "唐简宁接受自己越接近案件核心、越不能亲手决定最终结论的程序代价；她保留技术调查和异议能力，但失去直接参与自己唯一身份归属裁决的权限。"
-          ],
-          "relationship_state_changes": [
-            "唐简宁与第二争议主体仍争夺同一姓名，但双方首次共同接受‘两边身份链都查、最终裁决都不由当事人自己完成’的对称程序边界；梁承岳继续保持程序责任人而非任何一方代理人。"
-          ]
-        },
-        "required_revisions": [],
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH012_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "b9640a738d4742f56926cce9ce527d0e1910cb4e66e85a9aa365130c65ee6faf",
-        "draft_sha256": "4d4e2a6f61dd3e194153e6bbc2484e989a0d02f5e33180783321206cc6804f1f",
-        "owner_approval_status": "NOT_REQUIRED",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH013_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
     }
   ],
-  "fingerprint": "ac45e77ad76a768394df7b1bd4fa9e33010880a11ce0bb25dc260a72f4265b6d",
+  "fingerprint": "166b8fa7d632585b0711e5ef46e8791abc2e34131de5d70287e7934f19e69aa1",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-16T04:59:46.740997+00:00",
+  "checked_at": "2026-08-16T05:03:06.784645+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": null,
+  "project_state_sha256": "65d44e9441b96c75d8174a43c9287f39545202f9b483ddf4781dea71caa0bba8",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
     "status": "PASS",
-    "range": "CH012",
+    "range": "CH013",
     "legacy_default": false,
     "config": {
       "opening_review_required": true,
@@ -308,8 +120,8 @@
     "project_requirements_effective_sha256": "ddf1f9ec72a99cf28cd1be53b56f8930d13c645f7daab20f16a65b5a6a224565",
     "project_requirements_compliance": null,
     "ai_texture_scan": {
-      "ref": "audits/AI_TEXTURE_SCAN_CH012.json",
-      "sha256": "1fc0b27ff110261fbec6a940b6538e0f46016b722c27b7a2a9dfe0a2ad0aed16",
+      "ref": "audits/AI_TEXTURE_SCAN_CH013.json",
+      "sha256": "32eae88a3e73bd341523c6c1ed21bb03245b2c4d6f2c4434d3f8704ed0ded93f",
       "result": "PASS",
       "warning_count": 0
     },
@@ -322,9 +134,9 @@
     "blocking_reasons": [],
     "warnings": [],
     "chapter_sha256": {
-      "CH012": "4d4e2a6f61dd3e194153e6bbc2484e989a0d02f5e33180783321206cc6804f1f"
+      "CH013": "91c35fa25f6fc529ce76067c064c65149cb96010c02f1ecb500f22094b1342ed"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH012_a3c9f668640b09b1.json",
-    "receipt_sha256": "879b6407b98659be7a198ec5f51857cca139385fb10a7d293e9d8125094dad4a"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH013_b0fd586d6e243e07.json",
+    "receipt_sha256": "9928d683a32d2c25fb13273c4cb2d546e0937e7137680fe2085ea7661fd184ca"
   }
 }
