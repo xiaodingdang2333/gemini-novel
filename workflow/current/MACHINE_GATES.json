@@ -20,6 +20,8 @@
     "PROJECT_BRIEF": {
       "before": "RESEARCH",
       "requires": [
+        "workflow_version",
+        "channel",
         "genre",
         "target_platform",
         "minimum_word_count",
@@ -28,7 +30,11 @@
         "forbidden_elements",
         "success_definition",
         "human_confirmed"
-      ]
+      ],
+      "blank_slate_gate_effective_at": "2026-08-16T12:36:00+08:00",
+      "allowed_exact_undecided_fields": ["genre","main_line","romance_level"],
+      "hard_constraints_forbid_undecided": ["target_platform","channel"],
+      "legacy_missing_channel_retroactive_block": false
     },
     "PROJECT_BOOTSTRAP": {
       "before": "RESEARCH",
@@ -49,6 +55,8 @@
       ],
       "receipt_ref": "工程元数据/PROJECT_BOOTSTRAP_RECEIPT.json",
       "repository_materialization_gate_effective_at": "2026-08-12T18:51:00+08:00",
+      "project_brief_sha256_required_at_or_after": "2026-08-16T12:36:00+08:00",
+      "project_brief_mutation_after_bootstrap_result": "BLOCKED",
       "chat_only_confirmation_is_not_phase_evidence": true,
       "project_state_p2_before_bootstrap_result": "BLOCKED",
       "backfill_cannot_impersonate_original_phase_order": true,
@@ -79,7 +87,9 @@
       "news_search_window_days": 30,
       "news_candidate_must_be_selected": false,
       "existing_projects_beyond_p2_retroactive_block": false,
-      "news_one_to_one_adaptation_forbidden": true
+      "news_one_to_one_adaptation_forbidden": true,
+      "blank_slate_cross_genre_exploration_when": "PROJECT_BRIEF.genre == UNDECIDED",
+      "cross_genre_exploration_requires_concrete_platform_and_channel": true
     },
     "BOOK_DIRECTION": {
       "before": "SELECTED_DIRECTION_MASTER_PLAN",
@@ -89,6 +99,8 @@
         "replaceability_test_pass",
         "human_selection"
       ],
+      "new_project_direction_fields_after_2026_08_16T12_36_PLUS08": ["genre","subgenre","main_line","romance_level"],
+      "project_brief_rewrite_after_selection_forbidden": true,
       "repeat_second_option_round": false
     },
     "PROJECT_REQUIREMENTS_DIRECTORY": {
@@ -135,6 +147,7 @@
         "future_volume_directions",
         "human_confirmation"
       ],
+      "blank_slate_selected_core_must_be_concrete": true,
       "planning_policy_ref": "workflow/current/ROLLING_PLAN_POLICY.json"
     },
     "STORY_STAGE": {
@@ -302,7 +315,7 @@
         "native_narrative_rhythm_pass",
         "no_chinese_syntax_transfer",
         "no_sentence_by_sentence_translation_trace",
-        "pov_and_tense_consistency_pass",
+        "pov_and_tense_consistency",
         "genre_register_fit_pass",
         "mobile_serial_readability_pass",
         "character_voice_consistency_pass"
@@ -452,7 +465,12 @@
         "irreversible_cost",
         "distinct_win_condition",
         "replaceability_test_pass"
-      ]
+      ],
+      "new_direction_fields_required_for_projects_confirmed_at_or_after": "2026-08-16T12:36:00+08:00",
+      "new_direction_fields": ["genre","subgenre","main_line","romance_level"],
+      "undecided_literal_forbidden_in_new_direction_fields": true,
+      "project_brief_is_immutable_p1_history": true,
+      "legacy_missing_new_direction_fields_retroactive_block": false
     },
     "BOOK_VOICE_CARD": {
       "before": "CH004_WRITE_AUTHORIZATION",
