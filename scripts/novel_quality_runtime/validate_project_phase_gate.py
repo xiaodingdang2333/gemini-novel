@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from datetime import datetime
 from pathlib import Path
@@ -19,8 +20,10 @@ from workflow_common import (
 )
 
 PHASE_RANK = {
-    "P1_PROJECT_BRIEF": 1, "PROJECT_BRIEF": 1, "P2_RESEARCH": 2, "RESEARCH": 2,
-    "P3_BOOK_DIRECTION": 3, "BOOK_DIRECTION": 3, "P4_MASTER_PLAN": 4, "MASTER_PLAN": 4,
+    "P1_PROJECT_BRIEF": 1, "PROJECT_BRIEF": 1,
+    "P2_RESEARCH": 2, "RESEARCH": 2,
+    "P3_BOOK_DIRECTION": 3, "BOOK_DIRECTION": 3,
+    "P4_MASTER_PLAN": 4, "MASTER_PLAN": 4,
     "P5_STORY_STAGE": 5, "STORY_STAGE": 5, "P6_PUBLICATION_PACKAGE": 6, "PUBLICATION_PACKAGE": 6,
     "P6_CHAPTER_PRODUCTION": 7, "P7_CHAPTER_PRODUCTION": 7, "CURRENT_VOLUME_READY": 7,
     "CHAPTER_PRODUCTION": 7, "READY_TO_WRITE": 7, "PUBLICATION_READY": 7,
@@ -28,10 +31,12 @@ PHASE_RANK = {
 }
 
 PROJECT_BOOTSTRAP_GATE_EFFECTIVE_AT = datetime.fromisoformat("2026-08-12T18:51:00+08:00")
+BLANK_SLATE_P1_GATE_EFFECTIVE_AT = datetime.fromisoformat("2026-08-16T12:36:00+08:00")
 PROJECT_BOOTSTRAP_RECEIPT_REF = "工程元数据/PROJECT_BOOTSTRAP_RECEIPT.json"
 MARKET_KB_COVERAGE_GATE_REF = "workflow/current/MARKET_KB_COVERAGE_GATE.json"
 SAMPLE_COVERAGE_CHECK_REF = "工程元数据/SAMPLE_COVERAGE_CHECK.json"
 MARKET_KB_INCREMENTAL_RECEIPT_REF = "工程元数据/MARKET_KB_INCREMENTAL_RECEIPT.json"
+UNDECIDED = "UNDECIDED"
 
 
 def fail(code: str, detail: object = None) -> None:
@@ -51,6 +56,14 @@ def require_file(project: Path, ref: str, code: str) -> dict:
 
 def missing(value: object) -> bool:
     return value is None or value == "" or value == [] or value == {}
+
+
+def is_undecided(value: object) -> bool:
+    return str(value or "").strip().upper() == UNDECIDED
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def parse_confirmation_time(value: object) -> datetime | None:
@@ -126,6 +139,17 @@ def validate_project_bootstrap(
     materialized_at = parse_confirmation_time(receipt.get("materialized_at"))
     if materialized_at is None or materialized_at < confirmed_at:
         fail("PROJECT_BOOTSTRAP_MATERIALIZED_AT_INVALID", receipt.get("materialized_at"))
+
+    if confirmed_at >= BLANK_SLATE_P1_GATE_EFFECTIVE_AT:
+        brief_path = project / "工程元数据/PROJECT_BRIEF.json"
+        if not brief_path.is_file():
+            fail("PROJECT_BOOTSTRAP_REQUIRED_FILE_MISSING", "工程元数据/PROJECT_BRIEF.json")
+        actual_brief_sha = sha256_file(brief_path)
+        if receipt.get("project_brief_sha256") != actual_brief_sha:
+            fail(
+                "PROJECT_BOOTSTRAP_BRIEF_SHA_MISMATCH",
+                {"expected": receipt.get("project_brief_sha256"), "actual": actual_brief_sha},
+            )
 
     if static.get("project_id") != project_id:
         fail("PROJECT_BOOTSTRAP_STATIC_PROJECT_ID_MISMATCH", static.get("project_id"))
@@ -338,12 +362,19 @@ def validate_research_coverage(project: Path, project_id: str, project_version: 
     return {"selected_level": selected, "direction_counts": counts, "total_effective_materials": total}
 
 
-def validate_creative_core(project: Path, project_id: str) -> None:
+def validate_creative_core(project: Path, project_id: str, brief: dict | None = None) -> None:
     core = require_file(project, "工程元数据/CREATIVE_CORE.json", "CREATIVE_CORE_MISSING")
     required = ["reader_promise", "story_engine", "unique_relationship_pressure", "irreversible_cost", "distinct_win_condition"]
     replaceability = core.get("replaceability_test")
     if core.get("schema_version") != "1.0" or core.get("project_id") != project_id or core.get("status") != "HUMAN_CONFIRMED_LOCKED" or any(not str(core.get(k) or "").strip() for k in required) or not isinstance(replaceability, dict) or replaceability.get("result") != "PASS":
         fail("CREATIVE_CORE_INVALID")
+
+    confirmed_at = parse_confirmation_time((brief or {}).get("confirmed_at"))
+    if confirmed_at is not None and confirmed_at >= BLANK_SLATE_P1_GATE_EFFECTIVE_AT:
+        for field in ["genre", "subgenre", "main_line", "romance_level"]:
+            value = core.get(field)
+            if missing(value) or is_undecided(value):
+                fail("CREATIVE_CORE_DIRECTION_FIELD_UNRESOLVED", field)
 
 
 def main() -> None:
@@ -399,6 +430,14 @@ def main() -> None:
             if missing(brief.get(key_brief)):
                 fail("PROJECT_BRIEF_FIELD_MISSING", key_brief)
         confirmed_at = parse_confirmation_time(brief.get("confirmed_at"))
+        if confirmed_at is not None and confirmed_at >= BLANK_SLATE_P1_GATE_EFFECTIVE_AT:
+            if missing(brief.get("channel")) or is_undecided(brief.get("channel")):
+                fail("PROJECT_BRIEF_HARD_CONSTRAINT_UNRESOLVED", "channel")
+            if is_undecided(brief.get("target_platform")):
+                fail("PROJECT_BRIEF_HARD_CONSTRAINT_UNRESOLVED", "target_platform")
+            for field in ["genre", "main_line", "romance_level"]:
+                if missing(brief.get(field)):
+                    fail("PROJECT_BRIEF_FIELD_MISSING", field)
         project_bootstrap_required = confirmed_at is not None and confirmed_at >= PROJECT_BOOTSTRAP_GATE_EFFECTIVE_AT
         if project_bootstrap_required:
             project_bootstrap_pass = validate_project_bootstrap(
@@ -435,7 +474,7 @@ def main() -> None:
         if decision.get("project_id") != project_id or decision.get("workflow_version") != project_version or decision.get("human_confirmed") is not True or not (2 <= int(decision.get("option_count", 0)) <= 3) or len(ids) != int(decision.get("option_count", 0)) or decision.get("selected_option_id") not in ids:
             fail("BOOK_DIRECTION_DECISION_INVALID")
         if created_current:
-            validate_creative_core(project, project_id)
+            validate_creative_core(project, project_id, brief or {})
     stage = None
     if rank >= 4 and not migration:
         try:
