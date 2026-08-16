@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "source_commit": "f43a7b6786ed1b28027f00ce97b15dffaaa994ed",
-  "fingerprint": "e6ee5edcd39d8a69bbe996f42c6267e65a226ee18e46c9446f44516edaa2ac3f",
+  "source_commit": "e65af95791b771b7e6d5b8fd2f1f724f3ad58fdb",
+  "fingerprint": "f82f7c4508ffd93b7c5f5306111b27d38f788077c07d79bbe30cbe4a222fcfd3",
   "requested_range": "CH012-CH012",
   "promoted_range": null,
   "formal_until_before": 11,
@@ -11,8 +11,11 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH012",
   "blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+    "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+    "SEMANTIC_REVIEW_REVIEWED_AT_INVALID",
+    "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+    "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
   ],
   "chapter_results": [
     {
@@ -43,23 +46,85 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "关键区分通过遮掉姓名字段、复制两列表格、填写可驳回调查申请和真实权限降级完成，没有把法理写成长段讲解；对话保持短促、程序化。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH011五类生活多数真实成立的结果，明确不推翻居住、医疗、社保、社会关系和工作事件真实性；R-4471、双方冻结及同源标准均未被改写。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "唐简宁坚持只写‘归属来源未核’而不先写‘系统错误’，并接受对自己不利的回避规则；第二争议主体则主动要求对称调查，双方都保持自身利益与证据边界。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "前半章快速完成证明对象拆分，后半章把新理论变成四项来源调阅申请和权限代价；末尾第一份历史身份链来源包进入队列，形成CH013直接行动入口。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘把姓名字段遮掉后事件仍然成立’把抽象的身份归属问题转成可见操作；‘少了五个字’让回避规则从制度条文变成人物真实失权。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "身份链来源核验、对称调阅和回避机制均由本项目既有证据链逻辑自然推出，没有引入来源基线保护专名、外部人物关系或近邻作品事件结构。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "剧情没有靠突然发现假证或幕后黑手推进，而是先承认对方生活真实，再把‘事件事实’与‘法律身份归属’拆成两个证明问题，并以主角自我回避作为代价。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "两列表格、四项申请、权限栏和待调阅状态都能被普通读者直接理解；专业词只在改变下一步操作时出现，没有工程流程或章节规划泄漏。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "第二主体的‘昨天说生活是真的，今天又说名字是假的？’把读者最自然的疑问提前提出，主角用行动回答；章尾待打开的历史来源包提供明确续读钩子。"
+            ]
+          }
+        },
         "fact_delta": null,
         "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_REVIEWED_AT_INVALID",
+          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
         ],
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH012_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_sha256": "25b2d6182a6465ba8b32550ef68a134d0734f97abda4d5fc597b9f2dda6755f2",
+        "draft_sha256": "4d4e2a6f61dd3e194153e6bbc2484e989a0d02f5e33180783321206cc6804f1f",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_REVIEWED_AT_INVALID",
+        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH012_名字不能替事件作证.md",
@@ -70,7 +135,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-16T04:55:10.821911+00:00",
+  "checked_at": "2026-08-16T04:55:51.791875+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
