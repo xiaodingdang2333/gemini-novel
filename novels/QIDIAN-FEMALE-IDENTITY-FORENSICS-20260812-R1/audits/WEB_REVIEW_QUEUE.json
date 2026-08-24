@@ -2,39 +2,49 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH020-CH029",
   "context_range": "CH019-CH030",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "f7566f83339f43c0141fed622f13d043054f3576",
-    "fingerprint": "da6511438bdcf25bf0ce00e96b458f30d95d8d35f521775bbea12837724cda78",
-    "requested_range": "CH019-CH019",
-    "promoted_range": "CH019-CH019",
+    "source_commit": "4ffdb8ad79fffea1a93dcb2d4315c56ab76810d2",
+    "fingerprint": "4ffd9c9e98a8b793fbf9f6aa5aafb26cb9e834734e0f3eac9e8f6e9becbf350d",
+    "requested_range": "CH020-CH020",
+    "promoted_range": null,
     "formal_until": 19,
-    "first_blocked_chapter": null,
-    "blocking_reasons": []
+    "first_blocked_chapter": "CH020",
+    "blocking_reasons": [
+      "WEB_SESSION_HANDOFF_MISSING:CH020"
+    ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
-      "CH019": {
-        "draft_ref": "草稿/CH019_你查下去_我会先失去生活.md",
+      "CH020": {
+        "draft_ref": "草稿/CH020_换一个名字_就能结束吗.md",
         "status": "BOUND",
-        "raw_sha256": "ad577a93aa8dcbad75cb23277d9ac7e40fa70441cb960f3387c02fe27b53e78d",
-        "byte_count": 7377,
-        "line_count": 357
+        "raw_sha256": "d02448694a0b692d5a057d48f97bc7045dcbfb7cff8427b78de46def4e2f091a",
+        "byte_count": 7632,
+        "line_count": 274
       }
     },
     "chapter_sha256": {
-      "CH019": "ad577a93aa8dcbad75cb23277d9ac7e40fa70441cb960f3387c02fe27b53e78d"
+      "CH020": "d02448694a0b692d5a057d48f97bc7045dcbfb7cff8427b78de46def4e2f091a"
     },
-    "candidate_batch_sha256": "e81f2b7c1b1e7a352870430394467c67e2721cc0630c1671971a8542e37fbd71",
+    "candidate_batch_sha256": "b13cc3c21d73840699391edce243485824d25a285fc9d9e62f68b8256d117d09",
     "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "expected_project_requirements_compliance": null,
-    "expected_web_session_handoffs": [],
+    "expected_web_session_handoffs": [
+      {
+        "path": "检查点/WEB_SESSION_HANDOFF_CH020.json",
+        "through_chapter": "CH020",
+        "candidate_batch_sha256": "b13cc3c21d73840699391edce243485824d25a285fc9d9e62f68b8256d117d09",
+        "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "required_status": "READY_FOR_NEW_WEB_SESSION"
+      }
+    ],
     "repair_order": [
       "chapter_review_receipts",
       "project_requirements_compliance",
