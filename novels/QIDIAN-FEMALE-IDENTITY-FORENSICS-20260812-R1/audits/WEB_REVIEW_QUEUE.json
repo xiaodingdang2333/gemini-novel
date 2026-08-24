@@ -2,36 +2,38 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH019-CH028",
   "context_range": "CH018-CH029",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "ed63bd78e3645bd9e33214b8407923adae298c4a",
-    "fingerprint": "f51cf77016744e86434e1878b215a980449e39d8523b16b61a72c25bbed6556a",
-    "requested_range": "CH018-CH018",
-    "promoted_range": "CH018-CH018",
+    "source_commit": "e69b0dee8a6be84fdc2c6848b159c495e25606f3",
+    "fingerprint": "cc77ae601082e3a784d04c887d43a12647c4cdb2b430a969de5d745468070167",
+    "requested_range": "CH019-CH019",
+    "promoted_range": null,
     "formal_until": 18,
-    "first_blocked_chapter": null,
-    "blocking_reasons": []
+    "first_blocked_chapter": "CH019",
+    "blocking_reasons": [
+      "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
+    ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
-      "CH018": {
-        "draft_ref": "草稿/CH018_先把救命的权利拆出来.md",
+      "CH019": {
+        "draft_ref": "草稿/CH019_你查下去_我会先失去生活.md",
         "status": "BOUND",
-        "raw_sha256": "a4b3b1c7e68c58feada1120cfd105b7942459cfe0fe08a268146f2865e39f097",
-        "byte_count": 7913,
-        "line_count": 381
+        "raw_sha256": "ad577a93aa8dcbad75cb23277d9ac7e40fa70441cb960f3387c02fe27b53e78d",
+        "byte_count": 7377,
+        "line_count": 357
       }
     },
     "chapter_sha256": {
-      "CH018": "a4b3b1c7e68c58feada1120cfd105b7942459cfe0fe08a268146f2865e39f097"
+      "CH019": "ad577a93aa8dcbad75cb23277d9ac7e40fa70441cb960f3387c02fe27b53e78d"
     },
-    "candidate_batch_sha256": "69fca71f14c8c76bbf15690d4fdb8ca24f73c5b1db9f7e9ff8da05df49e137e3",
+    "candidate_batch_sha256": "e81f2b7c1b1e7a352870430394467c67e2721cc0630c1671971a8542e37fbd71",
     "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],

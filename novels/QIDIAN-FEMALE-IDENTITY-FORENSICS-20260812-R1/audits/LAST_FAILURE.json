@@ -3,58 +3,50 @@
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "project_path": "novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "input_commit": "c8d3ebee4e91744bb780430f771bd16e5c3e9fac",
-  "source_commit": "c8d3ebee4e91744bb780430f771bd16e5c3e9fac",
+  "input_commit": "e69b0dee8a6be84fdc2c6848b159c495e25606f3",
+  "source_commit": "e69b0dee8a6be84fdc2c6848b159c495e25606f3",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
   "validation_profile": "chinese-commercial-fiction",
-  "formal_until_before": 13,
-  "formal_until_after": 13,
-  "discovered_range": "CH014-CH014",
-  "requested_range": "CH014-CH014",
+  "formal_until_before": 18,
+  "formal_until_after": 18,
+  "discovered_range": "CH019-CH019",
+  "requested_range": "CH019-CH019",
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH014",
+  "first_blocked_chapter": "CH019",
   "blocking_reasons": [
-    "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-    "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-    "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-    "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH",
-    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:native_language_quality"
+    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
   ],
-  "batch_first_blocked_chapter": "CH014",
+  "batch_first_blocked_chapter": "CH019",
   "batch_blocking_reasons": [
-    "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-    "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-    "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-    "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH",
-    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:native_language_quality"
+    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
   ],
   "chapter_results": [],
   "validation_results": [
     {
-      "chapter": "CH014",
-      "draft_path": "草稿/CH014_断裂是真的.md",
-      "task_path": "章节合同/CH014_CONTRACT.json",
-      "authorization_path": "章节授权/CH014_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH014_CONTRACT.json",
+      "chapter": "CH019",
+      "draft_path": "草稿/CH019_你查下去_我会先失去生活.md",
+      "task_path": "章节合同/CH019_CONTRACT.json",
+      "authorization_path": "章节授权/CH019_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH019_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2242,
+        "measured": 2343,
         "minimum": 2100,
         "maximum": 2500,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "6cdab44d4fe7d176d6de005ce0030ffad8c817e77e5db9e2f45e51c3490caa59"
+        "body_sha256": "ad577a93aa8dcbad75cb23277d9ac7e40fa70441cb960f3387c02fe27b53e78d"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2242,
+        "measured": 2343,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -66,97 +58,89 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "连续性中断通过劳动、医保、居住、通信等独立来源逐层核验，专业信息都落在唐简宁寻找共同上游和倒造可能性的动作上，没有退化成规则说明。"
+              "“我用了八年，才把这些东西变成生活”把身份争议的制度成本落到工作、房子和医保，人物对话承担主要信息，没有堆叠抽象规则。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "直接承接CH013章末前序证据包和回避边界；唐简宁只做监督分析，不反查更早身份详情，也不审批唯一归属。"
+              "CH019直接承接CH018章末主体B会面申请，并把前章‘权利可拆’反过来成为第二唐简宁质问继续来源调查的依据，没有跳过既有状态。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "唐简宁在发现中断真实后没有为了取回姓名而忽略第二主体八年生活，而是主动做撤销影响预演并承认撤桥不等于自己自动恢复。"
+              "唐简宁面对“你查下去，我会先失去生活”没有用程序正确压过对方，而是承认调查伤害真实存在，同时坚持历史责任不能直接放弃。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "前半章快速确认断裂真实，中段把冲突升级为八年现实事件归属风险，章末用原始审计日志权限拒绝自然推入CH015。"
+              "三条风险通知开场快速立冲突，中段提出重分配身份和解方向，章末“明天下午两点”把修复机构正式说明会直接推到CH020。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "本章反转不是再发现新阴谋，而是让主角面对一个更难处理的真实事实：桥接可能有问题，但粗暴撤销本身也会制造新的制度伤害。"
+              "第二唐简宁用CH018刚证明的拆权逻辑反问唐简宁“为什么到了我们这里，你就非得把所有历史一次查到底”，让前章成长立即产生新的道德压力。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "独立来源中断、只读撤销影响预演和历史事件承接均沿本项目身份来源链机制展开，没有引入外部作品专名、人物关系或谜底结构。"
+              "职业账户变黄、住房长期授权重算和非对抗性重分配邀请都沿本项目连续身份信任网机制生成，没有引入外部作品专名或关系模板。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "剧情没有通过揭穿第二主体或一键撤销恢复女主，而是把身份归属与真实事件承载责任拆开，继续强化本项目核心命题。"
+              "对手并非阻止女主查真相的阴谋参与者，而是一个八年真实生活正在因调查被重新风险化的人，冲突来自双方都合理但不能同时满足的生存目标。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "系统提示与人物短句交替，关键制度后果被翻译成工作、病历、房子、钱和责任这些具体问题，阅读负担可控。"
+              "“住房还没冻结，不等于明天不会”“工作账户还能登录，不等于公司不会先停我的签署”等排比把风险升级直接写清，阅读路径明确。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "‘你过去八年做过的事还是真的，但系统会重新问一遍是谁做的’形成清晰情绪落点；最后权限拒绝提供下一章硬入口。"
+              "“他们准备怎么把你变成另一个人”把和解从抽象提议变成高概念钩子，既完成两女零和冲突，又自然引向CH020正式新身份方案。"
             ]
           }
         },
         "fact_delta": null,
         "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:native_language_quality"
+          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
         ],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH014_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "4d785f730ab579b74d510aaa79a527f379779bdfee73abceec095dcc21f61568",
-        "draft_sha256": "6cdab44d4fe7d176d6de005ce0030ffad8c817e77e5db9e2f45e51c3490caa59",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH019_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "c66f3087ed0a8349b78210babc742cfab5eee7876a9924c9b332fda63a800e73",
+        "draft_sha256": "ad577a93aa8dcbad75cb23277d9ac7e40fa70441cb960f3387c02fe27b53e78d",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:native_language_quality"
+        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
       ]
     }
   ],
-  "fingerprint": "e5cfa527bdf8edd71db52186b094622769563398f95a7c5a0bce87a78bf70d1c",
+  "fingerprint": "cc77ae601082e3a784d04c887d43a12647c4cdb2b430a969de5d745468070167",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-17T16:51:49.722974+00:00",
+  "checked_at": "2026-08-24T07:40:32.365712+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "d47c457abb306de616b2aac4e430928dd107c180217a5226efe8efd3c8912699",
+  "project_state_sha256": "9e9a71add01a9b971a332555d6cbed5361ac9f7bfc5bb0bf4227174a6daeb83d",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
     "status": "PASS",
-    "range": "CH014",
+    "range": "CH019",
     "legacy_default": false,
     "config": {
       "opening_review_required": true,
@@ -188,8 +172,8 @@
     "project_requirements_effective_sha256": "ddf1f9ec72a99cf28cd1be53b56f8930d13c645f7daab20f16a65b5a6a224565",
     "project_requirements_compliance": null,
     "ai_texture_scan": {
-      "ref": "audits/AI_TEXTURE_SCAN_CH014.json",
-      "sha256": "387ecfb393b620906253d0f3fcf66d8c409c9e2c1ba40181b9ce5cf1ce0a3c03",
+      "ref": "audits/AI_TEXTURE_SCAN_CH019.json",
+      "sha256": "efd17ba3edc099b93ed0bc70380fae549dcf323074485779d0d368345490aa82",
       "result": "PASS",
       "warning_count": 0
     },
@@ -202,9 +186,9 @@
     "blocking_reasons": [],
     "warnings": [],
     "chapter_sha256": {
-      "CH014": "6cdab44d4fe7d176d6de005ce0030ffad8c817e77e5db9e2f45e51c3490caa59"
+      "CH019": "ad577a93aa8dcbad75cb23277d9ac7e40fa70441cb960f3387c02fe27b53e78d"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH014_db6323fe24650309.json",
-    "receipt_sha256": "c30bb390abcb63c45669f6fd145714b098eaaa3b1626e3e1fb9de0539c9439a2"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH019_c587ee52f91f1a8f.json",
+    "receipt_sha256": "54c396cbcd9e7ecac61c61434597b6d93de1d5e32d994d307412199660ce584f"
   }
 }
