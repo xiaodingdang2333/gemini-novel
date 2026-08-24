@@ -2,17 +2,15 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "source_commit": "6abd8adeae30c167875a60d917cb6e0c0f585991",
-  "fingerprint": "5f5c6e7e4319ed552aea9a7a2f6cafaa8f0c2ee0c9ea6ee77f6861facef24221",
+  "source_commit": "ab37072dac7f566911d6f22e9e8534cab8448f9f",
+  "fingerprint": "8b2e04df04410fe61a125f349f886e88793f9536fb37f733d59aecc8a8f007db",
   "requested_range": "CH022-CH022",
-  "promoted_range": null,
+  "promoted_range": "CH022-CH022",
   "formal_until_before": 21,
-  "formal_until_after": 21,
-  "status": "BLOCKED",
-  "first_blocked_chapter": "CH022",
-  "blocking_reasons": [
-    "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-  ],
+  "formal_until_after": 22,
+  "status": "PASS",
+  "first_blocked_chapter": null,
+  "blocking_reasons": [],
   "chapter_results": [
     {
       "chapter": "CH022",
@@ -39,7 +37,7 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -98,22 +96,39 @@
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "唐简宁母亲在小区门口突然晕倒并被送入急诊，治疗不能等待身份争议终局。",
+            "医院识别母女关系仍有效，但唐简宁的临时身份仅显示为身份争议受保护主体，亲属代表权限不能自动确认。",
+            "医院唯一主亲属授权模型把母亲的主要女儿授权首先推送给第二唐简宁对应的当前可执行主体。",
+            "身份争议系统知道母女关系存在主体冲突，也知道唐简宁在医院，但为避免两个主体同时行使唯一授权，仍不自动把主授权交给唐简宁。",
+            "第二唐简宁收到医院的母亲急诊通知并通过姓名、身份号码和关系校验，但明确表示自己不认识患者、患者不是自己的母亲。",
+            "母亲的紧急抢救可按医疗必要原则先行，但病情知情、费用与部分非立即抢救处置仍会触发不同授权要求。"
+          ],
+          "debts_opened": [
+            "母亲急诊中唯一主亲属授权由谁实际承担，以及患者本人意愿、第二唐简宁拒绝承担陌生家庭责任后医院如何建立可执行授权。"
+          ],
+          "debts_resolved": [
+            "此前登记的母女关系主体冲突已首次产生直接现实后果：系统会把有效亲属关系的当前可执行授权推送给第二唐简宁，而非自动等待身份终局。"
+          ],
+          "character_state_changes": [
+            "唐简宁第一次在自己的母亲急诊中承受拆权制度的情绪成本，但仍坚持先区分不能等待的救治与需要代理确认的权限。"
+          ],
+          "relationship_state_changes": [
+            "第二唐简宁被动进入唐简宁家庭的医疗危机；双方暂时没有争夺名字，而是共同面对同一授权错误，但尚未形成合作。"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH022_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "53473ea4a732f271d56242c9e2d8440cd27e085147e166fd17f6a6ff19f1aa7a",
+        "receipt_path": "章节审查/CH022_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "b85de06dd3e3be168f68e1b806c1ee0d1f820a450a81f7f9c8a0a82225f9efe0",
         "draft_sha256": "9d12d7a1215fbbc570fe8e7e130507f3be648bdfafded74d2a420812db4af9ef",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH022_医院把女儿叫错了.md",
         "status": "BOUND",
@@ -123,11 +138,11 @@
       }
     }
   ],
-  "checked_at": "2026-08-24T10:09:27.823261+00:00",
+  "checked_at": "2026-08-24T10:23:56.159683+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": true,
+    "repair_required": false,
     "chapter_bindings": {
       "CH022": {
         "draft_ref": "草稿/CH022_医院把女儿叫错了.md",
