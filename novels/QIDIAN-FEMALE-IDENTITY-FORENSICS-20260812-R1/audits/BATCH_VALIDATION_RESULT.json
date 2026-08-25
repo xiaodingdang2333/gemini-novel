@@ -2,19 +2,15 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "source_commit": "332b3e87cb8334a15ba730043f37a0dc0f963d1a",
-  "fingerprint": "4451baa56ddd9d898c24b2bba14c5dade23fe7464bf2adc51658099b57e9fe92",
+  "source_commit": "0117493ee6b0a85235e8aef88b03b13bf7c25539",
+  "fingerprint": "5652278ddb3c9e344f7119abdc85b15c92ff52e8371f5e932bc84c9a11f0a44e",
   "requested_range": "CH027-CH027",
-  "promoted_range": null,
+  "promoted_range": "CH027-CH027",
   "formal_until_before": 26,
-  "formal_until_after": 26,
-  "status": "BLOCKED",
-  "first_blocked_chapter": "CH027",
-  "blocking_reasons": [
-    "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-    "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-    "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
-  ],
+  "formal_until_after": 27,
+  "status": "PASS",
+  "first_blocked_chapter": null,
+  "blocking_reasons": [],
   "chapter_results": [
     {
       "chapter": "CH027",
@@ -41,7 +37,7 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -100,26 +96,39 @@
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "当前防冒用模型把高权威机构记录与持续主体控制证据分开计权，高权威记录可以证明历史节点，但低频时不足以独立填补节点间的当前主体连续性。",
+            "第二唐简宁最近八年的门禁、租住、缴费、体检、社保、设备、工作等记录单项权威性不高，但因来源分散、时间间隔短且现实控制一致，形成高密度连续生活证据。",
+            "敏感性模拟显示，恢复唐简宁二十七项早期材料的迁移前等级会把当前判断从明显偏向第二主体降至高风险双主体未决，但不能消除第二唐简宁八年真实连续生活。",
+            "模型不存在‘新记录永远胜旧记录’规则；历史真实性问题仍更重高权威证据，当前持续控制问题则放大时间连续性、独立来源数与现实控制一致性。",
+            "唐简宁开始把不同证据回答不同问题视为核心制度问题，不再要求用单一‘谁更真’结论覆盖所有权利与责任。",
+            "连续性权重配置迁移来源、身份桥接证据责任包和关联历史修复服务记录中出现三个不同年份的服务责任编号，其中唐简宁早期迁移与第二唐简宁八年前修复共享同类责任前缀。"
+          ],
+          "debts_opened": [
+            "三个不同年份的同类服务责任编号具体对应哪一修复承包主体、其在唐简宁早期迁移和第二唐简宁八年前修复中承担何种责任，待CH028核验。"
+          ],
+          "debts_resolved": [
+            "高权威低频历史记录与高连续近年生活轨迹的模型权重差异已查明：防冒用目标下，持续控制证据会被放大，但不否认高权威历史记录真实性。"
+          ],
+          "character_state_changes": [
+            "唐简宁正式放弃‘只要恢复自己的历史证据就能删除另一条链’的零和想象，开始审计系统为何把不同证明问题压成唯一主体结论。"
+          ],
+          "relationship_state_changes": [
+            "唐简宁对第二唐简宁八年生活真实性的承认进一步明确，但这仍不构成唯一身份归属让步或双方完全合作。"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH027_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "547dab75d22d1f2bc5aaa1ea71fcf83c3ac2c043faaa76b3afe0aa306f656b0f",
+        "receipt_path": "章节审查/CH027_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "015c0810619758e9ad988a81fd645f30d653555bb65fdcb4fc9e1dc86c3fec6a",
         "draft_sha256": "aac9682f091bd0a7fcee3dfc6fb5cf31c8f0ae7e1f4464f75f885e3c461c4db2",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH027_系统更相信最近八年.md",
         "status": "BOUND",
@@ -129,11 +138,11 @@
       }
     }
   ],
-  "checked_at": "2026-08-25T15:52:04.644030+00:00",
+  "checked_at": "2026-08-25T15:56:43.659080+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": true,
+    "repair_required": false,
     "chapter_bindings": {
       "CH027": {
         "draft_ref": "草稿/CH027_系统更相信最近八年.md",
