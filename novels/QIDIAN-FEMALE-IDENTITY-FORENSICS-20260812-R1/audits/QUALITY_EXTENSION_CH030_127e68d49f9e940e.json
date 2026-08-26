@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "quality_extension_version": "quality-extension-1.0.0",
+  "status": "BLOCKED",
+  "range": "CH030",
+  "legacy_default": false,
+  "config": {
+    "opening_review_required": true,
+    "initial_boundaries": [
+      3,
+      10,
+      20,
+      30
+    ],
+    "stable_interval": 20,
+    "recent_formal_window": 20,
+    "hard_warning_codes": [],
+    "web_session_handoff_interval": 10
+  },
+  "project_requirements": {
+    "schema_version": "1.0",
+    "policy_version": "project-requirements-1.0.0",
+    "status": "PASS",
+    "enabled": true,
+    "is_empty": true,
+    "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "source_files": [],
+    "structured_overrides": {},
+    "blocking_reasons": [],
+    "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
+    "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1"
+  },
+  "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+  "project_requirements_effective_sha256": "ddf1f9ec72a99cf28cd1be53b56f8930d13c645f7daab20f16a65b5a6a224565",
+  "project_requirements_compliance": null,
+  "ai_texture_scan": {
+    "ref": "audits/AI_TEXTURE_SCAN_CH030.json",
+    "sha256": "55f00895569c3beaf0e1978153ce5322e8346f8df7735260690621c6eb270914",
+    "result": "PASS",
+    "warning_count": 0
+  },
+  "isolated_review": {
+    "required": true,
+    "reason": "BOUNDARY_CH030",
+    "deferred": false,
+    "evidence": null
+  },
+  "blocking_reasons": [
+    "ISOLATED_REVIEW_CIRCUIT_OPEN:ISOLATED_REVIEW_EXECUTOR_EXIT:2",
+    "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"
+  ],
+  "warnings": [],
+  "chapter_sha256": {
+    "CH030": "fc17dc68a829d1804bed44e489821bb98ec9a8ea913e51d761e466a87c74e09b"
+  }
+}
