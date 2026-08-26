@@ -3,280 +3,90 @@
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "project_path": "novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "input_commit": "48bc85b21adbfed121c5fde9b9e9877853c31f1d",
-  "source_commit": "48bc85b21adbfed121c5fde9b9e9877853c31f1d",
+  "input_commit": "c036991c09c2c5a8c3355d63f796ea6e3846e19e",
+  "source_commit": "c036991c09c2c5a8c3355d63f796ea6e3846e19e",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
   "validation_profile": "chinese-commercial-fiction",
-  "formal_until_before": 28,
+  "formal_until_before": 29,
   "formal_until_after": 29,
-  "discovered_range": "CH029-CH029",
-  "requested_range": "CH029-CH029",
-  "processed_range": "CH029-CH029",
-  "promoted_range": "CH029-CH029",
-  "status": "PASS",
-  "first_blocked_chapter": null,
-  "blocking_reasons": [],
-  "batch_first_blocked_chapter": null,
-  "batch_blocking_reasons": [],
-  "chapter_results": [
-    {
-      "chapter": "CH029",
-      "draft_path": "草稿/CH029_每一份材料都是真的.md",
-      "task_path": "章节合同/CH029_CONTRACT.json",
-      "authorization_path": "章节授权/CH029_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH029_CONTRACT.json",
-      "retrospective_import": false,
-      "prewrite_authorization_claimed": true,
-      "length_exception_applied": false,
-      "length": {
-        "measured": 2242,
-        "minimum": 2100,
-        "maximum": 2500,
-        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "result": "PASS",
-        "reasons": [],
-        "body_sha256": "02c6dd54f5327b106ec0b3e2fb2daef925d4d6e2adc25510ad0441a053d52a47"
-      },
-      "observed_length": {
-        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2242,
-        "contract_bound": true,
-        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
-      },
-      "semantic_review": {
-        "status": "PASS",
-        "review_mode": "GIT_REVIEW_RECEIPT",
-        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "核验材料以抽查动作、权限链和四层框架推进，制度信息落在人物判断与具体证据上，没有写成说明书。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "CH029直接兑现CH028完整材料调阅，保留二十七项早期材料降权、第二唐简宁八年真实生活、M-17/CX-R责任边界与唯一身份未决。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "唐简宁先主动验证最有利于自己的造假假设并接受其失败，再把方法升级到证据关系审计，符合其持续形成的可审计专业伦理。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "前半快速排除假证，中段用‘真实性/程序/关系/结论’完成认知升级，章末客户异常查询与陌生消息直接触发CH030公开职业战。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "核心反转不是隐藏反派，而是每个合法环节都可局部正确、最终仍可能形成错误唯一结论，使制度悬疑继续加深。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "材料核验、CX-R建议、M-17和7C19均来自本项目既有锁定事实与卷纲，没有引入外部作品机制或专名。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "把‘真材料’与‘证据归属关系’拆开审计，避免常见伪造证据破案结构，且没有把澄序简化为幕后黑手。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "四层框架短句清晰，‘不是没有，是没有被作为高置信冲突送到这一层’把复杂制度差异转化为可理解的因果。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "连续的真实性PASS标记、灰色连接线和章尾客户追问形成明确视觉与情绪增量，付费章钩子充分。"
-            ]
-          }
-        },
-        "fact_delta": {
-          "facts_added": [
-            "CH029调阅范围内，第二唐简宁八年前修复、唐简宁十五年前迁移及两宗脱敏旧案的材料来源、原件可追溯性、见证确认以及设备/机构核验均未发现伪造或不存在记录。",
-            "上述流程可见审批链均有责任编号，签署处于权限有效期内，未发现越级审批或明显程序权限异常。",
-            "唐简宁明确把身份结论拆为材料真实性、程序合规性、证据关系、唯一身份结论四层；前两层通过不代表后两层必然正确。",
-            "第二唐简宁八年前桥接建议依据当时呈现的连续生活材料，并以‘未发现足以否定的同期冲突证据’为重要条件；唐简宁早期记录当时已处低连续性辅助层。",
-            "调查新增关系审计对象：冲突证据未进入桥接视野的原因、二十七项早期材料降权与桥接审查的时间关系、M-17与7C19引用路径、CX-R选择连接材料的裁量标准。",
-            "争议事项外部查询量异常上升，来源包括多个企业合规端，其中至少三个是唐简宁过去客户；她收到询问其自身身份是否为假的陌生消息。"
-          ],
-          "debts_opened": [
-            "冲突证据为何未进入八年前桥接视野，以及二十七项早期材料降权与桥接审查之间的时间和责任关系待继续核验。",
-            "M-17封装与7C19连续性记录的引用路径、CX-R连接材料裁量标准仍待核验。",
-            "身份争议外泄来源、传播范围以及对唐简宁既往鉴证与职业资格的实际影响待CH030处理。"
-          ],
-          "debts_resolved": [
-            "澄序各次桥接建议材料是否真实、手续是否完整以及证据组合如何影响最终结论待CH029核验。"
-          ],
-          "character_state_changes": [
-            "唐简宁从以真假为主的证据审计升级为同时审查证据关系与唯一结论生成过程，并接受‘没有假材料’这一不利于自己的事实。"
-          ],
-          "relationship_state_changes": [
-            "唐简宁与梁承岳继续维持监督分析关系；外部客户开始因她自身身份争议反向质疑其专业权威。"
-          ]
-        },
-        "required_revisions": [],
-        "limitation": null,
-        "receipt_path": "章节审查/CH029_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "78235a06e8fb721f40e927bb3eb33724b341241c185fe2611632cb9b69c4a9af",
-        "draft_sha256": "5c18a20c428eb76d92378fa61abffc39ba7383f0d748cf43ad4967c1c0dc7b84",
-        "owner_approval_status": "NOT_REQUIRED",
-        "owner_approval_scopes": [],
-        "approved_borderline_dimensions": []
-      },
-      "result": "PASS",
-      "reasons": []
-    }
+  "discovered_range": "CH030-CH030",
+  "requested_range": "CH030-CH030",
+  "processed_range": null,
+  "promoted_range": null,
+  "status": "BLOCKED",
+  "first_blocked_chapter": "CH030",
+  "blocking_reasons": [
+    "WEB_SESSION_HANDOFF_MISSING:CH030"
   ],
+  "batch_first_blocked_chapter": "CH030",
+  "batch_blocking_reasons": [
+    "WEB_SESSION_HANDOFF_MISSING:CH030"
+  ],
+  "chapter_results": [],
   "validation_results": [
     {
-      "chapter": "CH029",
-      "draft_path": "草稿/CH029_每一份材料都是真的.md",
-      "task_path": "章节合同/CH029_CONTRACT.json",
-      "authorization_path": "章节授权/CH029_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH029_CONTRACT.json",
+      "chapter": "CH030",
+      "draft_path": "草稿/CH030_凭什么证明别人.md",
+      "task_path": "章节合同/CH030_CONTRACT.json",
+      "authorization_path": "章节授权/CH030_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH030_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2242,
-        "minimum": 2100,
-        "maximum": 2500,
+        "measured": 2442,
+        "minimum": 2300,
+        "maximum": 2700,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "02c6dd54f5327b106ec0b3e2fb2daef925d4d6e2adc25510ad0441a053d52a47"
+        "body_sha256": "142307eb39b542604661a7fd11bb0d12a0379b106b3401ebff931fec582040ee"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2242,
+        "measured": 2442,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "核验材料以抽查动作、权限链和四层框架推进，制度信息落在人物判断与具体证据上，没有写成说明书。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "CH029直接兑现CH028完整材料调阅，保留二十七项早期材料降权、第二唐简宁八年真实生活、M-17/CX-R责任边界与唯一身份未决。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "唐简宁先主动验证最有利于自己的造假假设并接受其失败，再把方法升级到证据关系审计，符合其持续形成的可审计专业伦理。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "前半快速排除假证，中段用‘真实性/程序/关系/结论’完成认知升级，章末客户异常查询与陌生消息直接触发CH030公开职业战。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "核心反转不是隐藏反派，而是每个合法环节都可局部正确、最终仍可能形成错误唯一结论，使制度悬疑继续加深。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "材料核验、CX-R建议、M-17和7C19均来自本项目既有锁定事实与卷纲，没有引入外部作品机制或专名。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "把‘真材料’与‘证据归属关系’拆开审计，避免常见伪造证据破案结构，且没有把澄序简化为幕后黑手。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "四层框架短句清晰，‘不是没有，是没有被作为高置信冲突送到这一层’把复杂制度差异转化为可理解的因果。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "连续的真实性PASS标记、灰色连接线和章尾客户追问形成明确视觉与情绪增量，付费章钩子充分。"
-            ]
-          }
-        },
-        "fact_delta": {
-          "facts_added": [
-            "CH029调阅范围内，第二唐简宁八年前修复、唐简宁十五年前迁移及两宗脱敏旧案的材料来源、原件可追溯性、见证确认以及设备/机构核验均未发现伪造或不存在记录。",
-            "上述流程可见审批链均有责任编号，签署处于权限有效期内，未发现越级审批或明显程序权限异常。",
-            "唐简宁明确把身份结论拆为材料真实性、程序合规性、证据关系、唯一身份结论四层；前两层通过不代表后两层必然正确。",
-            "第二唐简宁八年前桥接建议依据当时呈现的连续生活材料，并以‘未发现足以否定的同期冲突证据’为重要条件；唐简宁早期记录当时已处低连续性辅助层。",
-            "调查新增关系审计对象：冲突证据未进入桥接视野的原因、二十七项早期材料降权与桥接审查的时间关系、M-17与7C19引用路径、CX-R选择连接材料的裁量标准。",
-            "争议事项外部查询量异常上升，来源包括多个企业合规端，其中至少三个是唐简宁过去客户；她收到询问其自身身份是否为假的陌生消息。"
-          ],
-          "debts_opened": [
-            "冲突证据为何未进入八年前桥接视野，以及二十七项早期材料降权与桥接审查之间的时间和责任关系待继续核验。",
-            "M-17封装与7C19连续性记录的引用路径、CX-R连接材料裁量标准仍待核验。",
-            "身份争议外泄来源、传播范围以及对唐简宁既往鉴证与职业资格的实际影响待CH030处理。"
-          ],
-          "debts_resolved": [
-            "澄序各次桥接建议材料是否真实、手续是否完整以及证据组合如何影响最终结论待CH029核验。"
-          ],
-          "character_state_changes": [
-            "唐简宁从以真假为主的证据审计升级为同时审查证据关系与唯一结论生成过程，并接受‘没有假材料’这一不利于自己的事实。"
-          ],
-          "relationship_state_changes": [
-            "唐简宁与梁承岳继续维持监督分析关系；外部客户开始因她自身身份争议反向质疑其专业权威。"
-          ]
-        },
-        "required_revisions": [],
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH029_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "78235a06e8fb721f40e927bb3eb33724b341241c185fe2611632cb9b69c4a9af",
-        "draft_sha256": "5c18a20c428eb76d92378fa61abffc39ba7383f0d748cf43ad4967c1c0dc7b84",
-        "owner_approval_status": "NOT_REQUIRED",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH030_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
     }
   ],
-  "fingerprint": "162cbb45a18f8fbda65301700c0eaafd08d2141e06e112c8a7542875c87d2954",
+  "fingerprint": "b6c5ef598e1331be47404efacd145f5b93ef277970c405f25d7f57fb33e8f57a",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-26T15:57:21.608119+00:00",
+  "checked_at": "2026-08-26T16:07:19.546207+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": null,
+  "project_state_sha256": "9f3a05a5f69ba623603442f2103259990aef89e62d2acf709c29895c289ad916",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
-    "status": "PASS",
-    "range": "CH029",
+    "status": "BLOCKED",
+    "range": "CH030",
     "legacy_default": false,
     "config": {
       "opening_review_required": true,
@@ -308,23 +118,25 @@
     "project_requirements_effective_sha256": "ddf1f9ec72a99cf28cd1be53b56f8930d13c645f7daab20f16a65b5a6a224565",
     "project_requirements_compliance": null,
     "ai_texture_scan": {
-      "ref": "audits/AI_TEXTURE_SCAN_CH029.json",
-      "sha256": "1c3aa53916dd5d900f057056714c4c136a250198a0f94c2553abca5f1ef158b0",
+      "ref": "audits/AI_TEXTURE_SCAN_CH030.json",
+      "sha256": "55f00895569c3beaf0e1978153ce5322e8346f8df7735260690621c6eb270914",
       "result": "PASS",
       "warning_count": 0
     },
     "isolated_review": {
-      "required": false,
-      "reason": null,
+      "required": true,
+      "reason": "BOUNDARY_CH030",
       "deferred": false,
       "evidence": null
     },
-    "blocking_reasons": [],
+    "blocking_reasons": [
+      "WEB_SESSION_HANDOFF_MISSING:CH030"
+    ],
     "warnings": [],
     "chapter_sha256": {
-      "CH029": "5c18a20c428eb76d92378fa61abffc39ba7383f0d748cf43ad4967c1c0dc7b84"
+      "CH030": "fc17dc68a829d1804bed44e489821bb98ec9a8ea913e51d761e466a87c74e09b"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH029_0c304080e7997d2b.json",
-    "receipt_sha256": "dcbd8ac9ae11e22849067c6fe5859e9a1eb012183d5e9050582e7fc99f48b96e"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH030_e04f496400982f8f.json",
+    "receipt_sha256": "79e56d46eca5e2b9ab7237aa7be1a429b74de50465d4f63d00cc0dcb8e8cb782"
   }
 }

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "PASS",
-  "range": "CH029",
+  "status": "BLOCKED",
+  "range": "CH030",
   "legacy_default": false,
   "config": {
     "opening_review_required": true,
@@ -34,23 +34,25 @@
   "project_requirements_effective_sha256": "ddf1f9ec72a99cf28cd1be53b56f8930d13c645f7daab20f16a65b5a6a224565",
   "project_requirements_compliance": null,
   "ai_texture_scan": {
-    "ref": "audits/AI_TEXTURE_SCAN_CH029.json",
-    "sha256": "1c3aa53916dd5d900f057056714c4c136a250198a0f94c2553abca5f1ef158b0",
+    "ref": "audits/AI_TEXTURE_SCAN_CH030.json",
+    "sha256": "55f00895569c3beaf0e1978153ce5322e8346f8df7735260690621c6eb270914",
     "result": "PASS",
     "warning_count": 0
   },
   "isolated_review": {
-    "required": false,
-    "reason": null,
+    "required": true,
+    "reason": "BOUNDARY_CH030",
     "deferred": false,
     "evidence": null
   },
-  "blocking_reasons": [],
+  "blocking_reasons": [
+    "WEB_SESSION_HANDOFF_MISSING:CH030"
+  ],
   "warnings": [],
   "chapter_sha256": {
-    "CH029": "5c18a20c428eb76d92378fa61abffc39ba7383f0d748cf43ad4967c1c0dc7b84"
+    "CH030": "fc17dc68a829d1804bed44e489821bb98ec9a8ea913e51d761e466a87c74e09b"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH029_0c304080e7997d2b.json",
-  "receipt_sha256": "dcbd8ac9ae11e22849067c6fe5859e9a1eb012183d5e9050582e7fc99f48b96e",
-  "generated_at": "2026-08-26T15:57:21.632030+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH030_e04f496400982f8f.json",
+  "receipt_sha256": "79e56d46eca5e2b9ab7237aa7be1a429b74de50465d4f63d00cc0dcb8e8cb782",
+  "generated_at": "2026-08-26T16:07:19.545283+00:00"
 }
