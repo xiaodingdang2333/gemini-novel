@@ -3,292 +3,92 @@
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "project_path": "novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "input_commit": "5e8e0413c344ade7dae51086652dcafa07b3009f",
-  "source_commit": "5e8e0413c344ade7dae51086652dcafa07b3009f",
+  "input_commit": "7f7d8749d3907f0476a939508d5aef87b733f277",
+  "source_commit": "7f7d8749d3907f0476a939508d5aef87b733f277",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
   "validation_profile": "chinese-commercial-fiction",
-  "formal_until_before": 39,
+  "formal_until_before": 40,
   "formal_until_after": 40,
-  "discovered_range": "CH040-CH040",
-  "requested_range": "CH040-CH040",
-  "processed_range": "CH040-CH040",
-  "promoted_range": "CH040-CH040",
-  "status": "PASS",
-  "first_blocked_chapter": null,
-  "blocking_reasons": [],
-  "batch_first_blocked_chapter": null,
-  "batch_blocking_reasons": [],
-  "chapter_results": [
-    {
-      "chapter": "CH040",
-      "draft_path": "草稿/CH040_四十七条桥接链.md",
-      "task_path": "章节合同/CH040_CONTRACT.json",
-      "authorization_path": "章节授权/CH040_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH040_CONTRACT.json",
-      "retrospective_import": false,
-      "prewrite_authorization_claimed": true,
-      "length_exception_applied": false,
-      "length": {
-        "measured": 2479,
-        "minimum": 2300,
-        "maximum": 2700,
-        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "result": "PASS",
-        "reasons": [],
-        "body_sha256": "7040b6ca561e72da12f9df7976b566c25d16cc31b4d52d0a87922b989d8c2df8"
-      },
-      "observed_length": {
-        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2479,
-        "contract_bound": true,
-        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
-      },
-      "semantic_review": {
-        "status": "PASS",
-        "review_mode": "GIT_REVIEW_RECEIPT",
-        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "聚类条件、人工剔除、47条结果、关键证人元数据和卷末责任问题依次推进；制度信息持续落在筛选、标注、权限申请和程序动作上，没有变成纯说明。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "直接承接CH039已批准的独立审计数据入口与临时争议人格保护结构；唯一归属、独立签署、主要资产、排他亲属权限以及417、M-17/7C19等责任链仍按既有边界未决。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "唐简宁拒绝把相似直接写成错误，也不先查对自己最有利的第九位个人链，而按人身风险、程序失效、不可逆后果和责任错移排序，延续证据先于归责、责任先于自利的成长。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "193条到64条再经人工复核降至47条形成清晰升级，随后把第一高风险链落到重大案件关键证人，最后以三项待签责任动作把VOL01自然推入VOL02。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "卷末没有用47个‘真假反转’制造泛化爆点，而把异常限定为需审计的关系风险，并把真正的新问题转成身份未决时谁能替真实主体签字和承责。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "锚点筛选、连续性缺口、冲突证据弱呈现、二级引用、临时人格承接与关键程序责任均由本项目既有机制连续生成，没有引入外部作品专名、人物关系或既成事件构造。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "‘四十七条不是四十七个答案，而是四十七个必须重新问的问题’所承载的机制仍以责任连续性为核心；关键证人钩子进一步把身份争议扩展到签署资格而非传统真假身份揭底。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "‘像不够’、‘不确定错误，就不能写错误’等短对白压缩复杂审计原则，47条、关键证人、48小时程序到期等节点清楚，长段制度信息被动作切开。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "服务器机械实测2479个正文非空白字符，处于2300-2700合同区间；47条规模揭示、关键证人升级和卷末签字问题形成连续章节收益与强下一卷钩子。"
-            ]
-          }
-        },
-        "fact_delta": {
-          "facts_added": [
-            "独立审计第一轮使用锚点侧、桥接过程和桥接后果三类组合条件进行关系聚类，单纯同一修复机构、结果相似或发生过身份承接不构成异常。",
-            "自动初筛从193条记录降至64条；唐简宁逐条人工复核后移除字段缺失可解释、存在独立校正、重复归档及关键冲突证据已进入复核视图的样本。",
-            "首轮人工复核最终形成至少47条‘关系异常待进一步审计’的类似桥接链；该数字不等于47起伪造、违法或错误身份替换。",
-            "47条共同风险特征包括高稳定锚点、早期连续性缺口、关键冲突证据弱呈现以及桥接结果被后续流程继续引用等组合，需要逐条核验来源、关系、责任与后果。",
-            "按后果风险排序后，唐简宁自己的桥接链位列第九；她没有把自己的链优先置顶。",
-            "最高优先级链涉及某重大案件关键证人，当前仅开放必要元数据，不披露案件名称、证言内容或当事人身份。",
-            "该关键证人的原法律身份与现连续主体存在桥接关系，新的身份争议可能影响保护措施续期、程序送达、补充陈述资格和紧急医疗授权等后续程序。",
-            "关键证人链存在48小时内到期的关键程序动作，审计责任组要求在唯一身份未决条件下提出保护措施、通知送达和紧急医疗授权的责任承接建议。",
-            "唐简宁确立审计优先级：现实人身风险、证据灭失与程序失效风险、不可逆权利后果、责任链错误转移，最后才考虑对单一争议主体有利的证明价值。",
-            "47条记录被分为医疗授权、亲属/监护责任、诉讼送达与证据归属、长期职业责任承接等风险组，但每条仍需回到原始材料，不能统一定性。",
-            "独立审计范围由个人身份争议扩展为跨领域责任连续性审计。",
-            "唐简宁在关键证人记录上提出处理原则：不先替主体决定唯一身份，先确认谁有资格替当前真实主体签字并承担责任。"
-          ],
-          "debts_opened": [
-            "VOL02需处理重大案件关键证人在唯一身份未决时的保护续期、送达、补充陈述和紧急医疗授权等责任承接，首先回答谁有资格签字。",
-            "47条类似异常桥接链需逐条核验并区分合理桥接、历史制度能力不足与真正不当覆盖。"
-          ],
-          "debts_resolved": [
-            "CH040已完成CH039首批独立审计数据的关系聚类，确认至少47条需进一步审计的类似异常桥接链并严格限定异常含义。",
-            "CH040已从47条中识别某重大案件关键证人为最高优先级风险链，并以紧迫程序责任问题完成VOL01向VOL02的发动机切换。"
-          ],
-          "character_state_changes": [
-            "唐简宁将独立审计优先级从证明自身被针对转向优先保护现实主体的人身、程序和不可逆权利，第一卷人物转变完成。"
-          ],
-          "relationship_state_changes": [
-            "唐简宁与第二唐简宁继续在非删除、保留追溯的临时秩序下共同参与审计；双方未因47条发现重新回到零和真假对决。"
-          ]
-        },
-        "required_revisions": [],
-        "limitation": null,
-        "receipt_path": "章节审查/CH040_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "2d61194e4c81bfbe88550e72c9db081aa51655a39bb709ba4ae2b29cce232258",
-        "draft_sha256": "c29b40c0adf77de6fa256f1b766290166cbd506ff981c0800a54ae0178d08304",
-        "owner_approval_status": "NOT_REQUIRED",
-        "owner_approval_scopes": [],
-        "approved_borderline_dimensions": []
-      },
-      "result": "PASS",
-      "reasons": []
-    }
+  "discovered_range": "CH041-CH041",
+  "requested_range": "CH041-CH041",
+  "processed_range": null,
+  "promoted_range": null,
+  "status": "BLOCKED",
+  "first_blocked_chapter": "CH041",
+  "blocking_reasons": [
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_RECEIPT_MISSING"
   ],
+  "batch_first_blocked_chapter": "CH041",
+  "batch_blocking_reasons": [
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+  ],
+  "chapter_results": [],
   "validation_results": [
     {
-      "chapter": "CH040",
-      "draft_path": "草稿/CH040_四十七条桥接链.md",
-      "task_path": "章节合同/CH040_CONTRACT.json",
-      "authorization_path": "章节授权/CH040_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH040_CONTRACT.json",
+      "chapter": "CH041",
+      "draft_path": "草稿/CH041_保护令不是签字权.md",
+      "task_path": "章节合同/CH041_CONTRACT.json",
+      "authorization_path": "章节授权/CH041_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH041_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2479,
+        "measured": 2642,
         "minimum": 2300,
         "maximum": 2700,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "7040b6ca561e72da12f9df7976b566c25d16cc31b4d52d0a87922b989d8c2df8"
+        "body_sha256": "1b870a3aa58b42f00329109bc93757014b598b430d97486837cb3cbd04cc6019"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2479,
+        "measured": 2642,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "聚类条件、人工剔除、47条结果、关键证人元数据和卷末责任问题依次推进；制度信息持续落在筛选、标注、权限申请和程序动作上，没有变成纯说明。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "直接承接CH039已批准的独立审计数据入口与临时争议人格保护结构；唯一归属、独立签署、主要资产、排他亲属权限以及417、M-17/7C19等责任链仍按既有边界未决。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "唐简宁拒绝把相似直接写成错误，也不先查对自己最有利的第九位个人链，而按人身风险、程序失效、不可逆后果和责任错移排序，延续证据先于归责、责任先于自利的成长。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "193条到64条再经人工复核降至47条形成清晰升级，随后把第一高风险链落到重大案件关键证人，最后以三项待签责任动作把VOL01自然推入VOL02。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "卷末没有用47个‘真假反转’制造泛化爆点，而把异常限定为需审计的关系风险，并把真正的新问题转成身份未决时谁能替真实主体签字和承责。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "锚点筛选、连续性缺口、冲突证据弱呈现、二级引用、临时人格承接与关键程序责任均由本项目既有机制连续生成，没有引入外部作品专名、人物关系或既成事件构造。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "‘四十七条不是四十七个答案，而是四十七个必须重新问的问题’所承载的机制仍以责任连续性为核心；关键证人钩子进一步把身份争议扩展到签署资格而非传统真假身份揭底。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "‘像不够’、‘不确定错误，就不能写错误’等短对白压缩复杂审计原则，47条、关键证人、48小时程序到期等节点清楚，长段制度信息被动作切开。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "服务器机械实测2479个正文非空白字符，处于2300-2700合同区间；47条规模揭示、关键证人升级和卷末签字问题形成连续章节收益与强下一卷钩子。"
-            ]
-          }
-        },
-        "fact_delta": {
-          "facts_added": [
-            "独立审计第一轮使用锚点侧、桥接过程和桥接后果三类组合条件进行关系聚类，单纯同一修复机构、结果相似或发生过身份承接不构成异常。",
-            "自动初筛从193条记录降至64条；唐简宁逐条人工复核后移除字段缺失可解释、存在独立校正、重复归档及关键冲突证据已进入复核视图的样本。",
-            "首轮人工复核最终形成至少47条‘关系异常待进一步审计’的类似桥接链；该数字不等于47起伪造、违法或错误身份替换。",
-            "47条共同风险特征包括高稳定锚点、早期连续性缺口、关键冲突证据弱呈现以及桥接结果被后续流程继续引用等组合，需要逐条核验来源、关系、责任与后果。",
-            "按后果风险排序后，唐简宁自己的桥接链位列第九；她没有把自己的链优先置顶。",
-            "最高优先级链涉及某重大案件关键证人，当前仅开放必要元数据，不披露案件名称、证言内容或当事人身份。",
-            "该关键证人的原法律身份与现连续主体存在桥接关系，新的身份争议可能影响保护措施续期、程序送达、补充陈述资格和紧急医疗授权等后续程序。",
-            "关键证人链存在48小时内到期的关键程序动作，审计责任组要求在唯一身份未决条件下提出保护措施、通知送达和紧急医疗授权的责任承接建议。",
-            "唐简宁确立审计优先级：现实人身风险、证据灭失与程序失效风险、不可逆权利后果、责任链错误转移，最后才考虑对单一争议主体有利的证明价值。",
-            "47条记录被分为医疗授权、亲属/监护责任、诉讼送达与证据归属、长期职业责任承接等风险组，但每条仍需回到原始材料，不能统一定性。",
-            "独立审计范围由个人身份争议扩展为跨领域责任连续性审计。",
-            "唐简宁在关键证人记录上提出处理原则：不先替主体决定唯一身份，先确认谁有资格替当前真实主体签字并承担责任。"
-          ],
-          "debts_opened": [
-            "VOL02需处理重大案件关键证人在唯一身份未决时的保护续期、送达、补充陈述和紧急医疗授权等责任承接，首先回答谁有资格签字。",
-            "47条类似异常桥接链需逐条核验并区分合理桥接、历史制度能力不足与真正不当覆盖。"
-          ],
-          "debts_resolved": [
-            "CH040已完成CH039首批独立审计数据的关系聚类，确认至少47条需进一步审计的类似异常桥接链并严格限定异常含义。",
-            "CH040已从47条中识别某重大案件关键证人为最高优先级风险链，并以紧迫程序责任问题完成VOL01向VOL02的发动机切换。"
-          ],
-          "character_state_changes": [
-            "唐简宁将独立审计优先级从证明自身被针对转向优先保护现实主体的人身、程序和不可逆权利，第一卷人物转变完成。"
-          ],
-          "relationship_state_changes": [
-            "唐简宁与第二唐简宁继续在非删除、保留追溯的临时秩序下共同参与审计；双方未因47条发现重新回到零和真假对决。"
-          ]
-        },
-        "required_revisions": [],
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH040_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "2d61194e4c81bfbe88550e72c9db081aa51655a39bb709ba4ae2b29cce232258",
-        "draft_sha256": "c29b40c0adf77de6fa256f1b766290166cbd506ff981c0800a54ae0178d08304",
-        "owner_approval_status": "NOT_REQUIRED",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH041_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
     }
   ],
-  "fingerprint": "d0b383145a3a92142387a6a03406ca0c28404cbde45c68f1f920d9f109eb97cf",
+  "fingerprint": "a555637620a461f355f4d40c2ee1a357220657765933ef697e3bf9325674988c",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-27T09:51:54.580250+00:00",
+  "checked_at": "2026-08-27T13:42:11.470532+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": null,
+  "project_state_sha256": "8a4c0b69118df72321950e2750cc00e3fa5bcb09ffaeb7834904e2a43c3dc272",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
     "status": "PASS",
-    "range": "CH040",
+    "range": "CH041",
     "legacy_default": false,
     "config": {
       "opening_review_required": true,
@@ -320,8 +120,8 @@
     "project_requirements_effective_sha256": "ddf1f9ec72a99cf28cd1be53b56f8930d13c645f7daab20f16a65b5a6a224565",
     "project_requirements_compliance": null,
     "ai_texture_scan": {
-      "ref": "audits/AI_TEXTURE_SCAN_CH040.json",
-      "sha256": "a287fbbcc8757fb61d8d5c1f1cf1f79deaf5c58863866b4fe103db0c7c55f91f",
+      "ref": "audits/AI_TEXTURE_SCAN_CH041.json",
+      "sha256": "dc85afd11e3c63d9d42dbdfdcd6cce3e6703edb49a0442b7b1869130f756522a",
       "result": "PASS",
       "warning_count": 0
     },
@@ -334,9 +134,9 @@
     "blocking_reasons": [],
     "warnings": [],
     "chapter_sha256": {
-      "CH040": "c29b40c0adf77de6fa256f1b766290166cbd506ff981c0800a54ae0178d08304"
+      "CH041": "832b3ad75c95c7a50f17fdac67530f61fb5b3b396458d56ad8a100e143ea5220"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH040_f55c1b86637fd7c5.json",
-    "receipt_sha256": "f71e54045e1dd557cdc79136c52a0a677238619c6798b724574545394ff58b28"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH041_d4ee3590ffd0ef40.json",
+    "receipt_sha256": "0fbb1fc48e798bf6da118e246b42508c19590d55a93f16585f0fc76f3ed6b6ba"
   }
 }
