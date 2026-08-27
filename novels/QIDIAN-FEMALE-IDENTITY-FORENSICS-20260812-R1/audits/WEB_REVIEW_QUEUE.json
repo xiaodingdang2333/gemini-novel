@@ -2,36 +2,39 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH045-CH054",
   "context_range": "CH044-CH055",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "09dccdb13e3067dbb52422d4a13234c3f594dd83",
-    "fingerprint": "f80260f8498e63420a01d7c5b2b6b1df12e30e9f65e7dbcae5b05de28706a31c",
-    "requested_range": "CH044-CH044",
-    "promoted_range": "CH044-CH044",
+    "source_commit": "d33b847bd6b67f1571b7fcab2fa359f84537aef3",
+    "fingerprint": "a400686ab940f085dc1aa01987bacf13907b807c087cd27266893b0ae422bdb1",
+    "requested_range": "CH045-CH045",
+    "promoted_range": null,
     "formal_until": 44,
-    "first_blocked_chapter": null,
-    "blocking_reasons": []
+    "first_blocked_chapter": "CH045",
+    "blocking_reasons": [
+      "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+      "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
-      "CH044": {
-        "draft_ref": "草稿/CH044_新的话不能改写旧证言.md",
+      "CH045": {
+        "draft_ref": "草稿/CH045_突发时才生效.md",
         "status": "BOUND",
-        "raw_sha256": "68f8181fe8eee8996ed3a65d2974425ca9564835f405b33ee611c230bbbb4191",
-        "byte_count": 7836,
-        "line_count": 351
+        "raw_sha256": "d99e7a1ba0aa5798be9935cb28b48f85b8a27344a77a85b78c882b09d5d6bcc6",
+        "byte_count": 6902,
+        "line_count": 281
       }
     },
     "chapter_sha256": {
-      "CH044": "68f8181fe8eee8996ed3a65d2974425ca9564835f405b33ee611c230bbbb4191"
+      "CH045": "d99e7a1ba0aa5798be9935cb28b48f85b8a27344a77a85b78c882b09d5d6bcc6"
     },
-    "candidate_batch_sha256": "fe51e941f29ba268f88f6308ae20eca7ee6941251dccffa4b1c951fb8f530ba7",
+    "candidate_batch_sha256": "79dc86e4c8f18278ce837a46e80f7ec4b76c7d492d0abae83ae481ddc8731c4a",
     "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],
