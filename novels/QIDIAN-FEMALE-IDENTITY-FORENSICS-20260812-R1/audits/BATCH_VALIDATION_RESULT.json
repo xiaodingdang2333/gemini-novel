@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "source_commit": "630cf50b0d331921502279257451a741a349399f",
-  "fingerprint": "67e8dfa2ca2bfac3dfed4d0b11e86bfa843e4b238333d48d69cd0e566845462b",
+  "source_commit": "48f801a47ff987dca588dcb5e3d8299a8ad4116a",
+  "fingerprint": "7a8c93e7da449e46ddff5adef846c5e3efb6c18de27c408057b68f2438b43c75",
   "requested_range": "CH042-CH042",
   "promoted_range": null,
   "formal_until_before": 41,
@@ -11,8 +11,7 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH042",
   "blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
   ],
   "chapter_results": [
     {
@@ -43,23 +42,77 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "开章以送达规则、三十五小时倒计时和唯一接收人提示直接进入冲突；机制信息主要通过对话、状态栏、回执动作和责任表推进，长短句交替，没有把章节写成规则说明书。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "严格承接CH041结尾的补充陈述通知送达障碍、W-04受保护程序通道和唐简宁受监督职业参与边界；保护续期仍只是已受理，唯一身份、独立签署和其他高风险权限均未被静默恢复。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "唐简宁继续坚持证据只证明其真正能证明的范围，把‘收到通知’与‘唯一身份’、‘同意陈述’拆开；梁承岳只记录监督事实，不替W-04表达意思，延续双方既定责任关系。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "章节从无法送达推进到现实主体程序到达确认，形成明确阶段收益，同时保留法律身份全局送达效力；结尾保护机构立即提出身份后续改判时保护对象是否仍正确的问题，并给出二十九小时四十六分倒计时，直接牵引CH043。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "核心戏剧动作是拒绝让一次送达顺便证明十件事，并引入‘多送一个更保险也可能泄密’的反向风险，使身份未决与受保护案件保密义务发生具体碰撞，而非停留在抽象制度讨论。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "W-04、受保护通道、程序责任人、人工责任通道和身份—权限—责任分层均由CH041及VOL02_STAGE01连续发展，没有引入外部作品专名、人物关系、事件模板或可识别近邻表达。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "章节没有使用‘真假身份一锤定音’或万能系统破解，而是把送达拆成现实主体到达与法律身份全局效力两层，并以保密风险限制双重送达，保持本书既有但仍具变化的制度悬疑结构。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "‘收到，不等于同意。知道，不等于认可。’以及状态字段的递进让复杂程序边界易读；倒计时、系统提示与人工记录形成稳定视觉锚点，读者能明确知道本章解决了什么、仍保留什么。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器已绑定候选SHA256 3597f510…，正文非空白字符实测2560，处于2200-2600合同区间；AI Texture PASS且0 warning，开章有即时障碍、章中有可见执行结果、章末有下一倒计时问题。"
+            ]
+          }
+        },
         "fact_delta": null,
         "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
         ],
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH042_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_sha256": "011e6782f30e18ecffe3b43245b3367ca2483e93f487618a246a44bfd1eedb6e",
+        "draft_sha256": "3597f510464444177d45ad4221f585c513baccce2293368b0040cce9831411f4",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH042_送达给谁.md",
@@ -70,7 +123,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-27T15:03:27.194725+00:00",
+  "checked_at": "2026-08-27T15:04:49.711604+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
