@@ -3,30 +3,151 @@
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "project_path": "novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "input_commit": "ffb7702513885a1e6ee7bdfe45acc978c285a725",
-  "source_commit": "ffb7702513885a1e6ee7bdfe45acc978c285a725",
+  "input_commit": "5395caabbaa88b89bf8f9be5ce5b62be4cce1096",
+  "source_commit": "5395caabbaa88b89bf8f9be5ce5b62be4cce1096",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 37,
-  "formal_until_after": 37,
+  "formal_until_after": 38,
   "discovered_range": "CH038-CH038",
   "requested_range": "CH038-CH038",
-  "processed_range": null,
-  "promoted_range": null,
-  "status": "BLOCKED",
-  "first_blocked_chapter": "CH038",
-  "blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+  "processed_range": "CH038-CH038",
+  "promoted_range": "CH038-CH038",
+  "status": "PASS",
+  "first_blocked_chapter": null,
+  "blocking_reasons": [],
+  "batch_first_blocked_chapter": null,
+  "batch_blocking_reasons": [],
+  "chapter_results": [
+    {
+      "chapter": "CH038",
+      "draft_path": "草稿/CH038_先别判谁是真的.md",
+      "task_path": "章节合同/CH038_CONTRACT.json",
+      "authorization_path": "章节授权/CH038_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH038_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2664,
+        "minimum": 2300,
+        "maximum": 2700,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "f958d59a7e7fa1aef2dad7aa754dd3a62e2c0e671e0897aa4c412f98277e8f69"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2664,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "听证以旧申请撤回、四项新请求、逐项质询和程序状态刷新推进；价值判断始终落实为权限范围与证据边界，没有把关键转变写成长篇宣言。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH037的听证入口，并调回宋岚旧案、母亲医疗有限授权、第二唐简宁十二组真实生活证据和锚点筛选材料；417责任、最终匹配、M-17/7C19等未决链条继续保留。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "唐简宁主动撤回全量排他恢复请求，同时坚持自己的历史责任与身份主张仍存在；第二唐简宁支持停止删除式解决，却明确拒绝再次冻结自己的工作、住房和医疗，双方立场保持独立。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "从撤回旧请求到四项新请求，再到双方对临时边界的共同确认，最后以‘受理、合议中、待决定’收束，完整完成关键听证而把裁定收益留给CH039。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章的突破不是证明谁更真，而是把身份争议从单一排他人格拆成最低生活、可逆权限、高风险冻结和来源审计四层，使主角成长直接改变程序请求。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "最低人格保护、可逆权限拆分、桥接来源审计、宋岚和许知遥均由本项目此前章节累积产生，没有引入外部作品的专名、人物关系或现成制度结构。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "两名真实主体同时拒绝以对方失去生活能力换取自身恢复，并主动保留高风险冻结，使冲突从真假胜负转为可追责的临时人格结构，保持本项目机制特异性。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "‘撤回全量排他恢复请求’、‘我支持暂停删人’、‘今天只确认请求受理’等短句把复杂程序节点压缩得清楚，听证问答节奏稳定。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器机械实测2664个正文非空白字符，处于2300-2700合同区间；四项请求和章末合议状态形成明确付费章节收益与下一章裁定钩子。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "唐简宁在关键复核听证中正式撤回恢复唐简宁身份完整排他使用权的旧请求，不要求本次听证直接确认自己为唯一唐简宁，也不要求终止第二唐简宁现有全部身份承接。",
+            "唐简宁提出四项新的正式请求：暂停唯一人格归属裁决、分别保留双方最低人格权、拆分可逆权限、独立审计桥接来源。",
+            "唐简宁以宋岚冻结后连续性伤害、母亲医疗有限授权、第二唐简宁十二组真实生活证据及CH037锚点筛选材料支撑身份未决期间先保护基础权利的必要性。",
+            "最低人格权请求覆盖基础医疗身份、稳定居住登记、个人通信、诉讼与证据提交及必要劳动承接，并主张为两个真实生物主体建立可追责的临时承接标识，而非复制同一个排他身份。",
+            "唐简宁明确不申请恢复主要资产高风险处分、独立签署鉴定、唯一亲属代表权；职业参与仅申请监督下技术参与且保留全部留痕。",
+            "独立审计请求覆盖承接锚点筛选来源、最终匹配依据、许知遥旧索引与修复材料、十五年前历史档案降权、M-17材料封装和7C19二级引用，审计目标被限定为来源、关系和责任核验，不预设违法。",
+            "第二唐简宁支持不删除任何真实主体和最低权利保护，但明确反对以保护唐简宁为由再次冻结自己的工作、住房、医疗及既有责任。",
+            "第二唐简宁要求临时结构继续保留许知遥旧索引及当前八年生活的追溯关系；唐简宁把‘任何临时权限调整不得切断双方已核实历史责任与生活记录追溯关系’加入请求。",
+            "双方均接受合议期间主要资产、不可逆处分、排他亲属决定和无监督专业签署等高风险权限继续冻结。",
+            "复核机构确认本次不作唯一人格归属裁决；临时最低人格保护、可逆权限拆分及独立审计请求进入合议，高风险冻结继续，双方可补交必要性材料。",
+            "复核机构明确本章没有作出临时保护决定，只确认相关请求已受理；案件状态更新为唯一归属暂缓、临时人格保护请求合议中、桥接来源独立审计待决定。"
+          ],
+          "debts_opened": [
+            "临时最低人格保护与可逆权限拆分请求的合议结果待CH039裁定。",
+            "桥接来源独立审计是否批准及其具体范围待后续决定。"
+          ],
+          "debts_resolved": [
+            "CH038完成身份未决期间基础权利与唯一归属可拆分的正式程序主张，并明确了低风险可逆权限与高风险继续冻结的边界。",
+            "唐简宁已正式放弃以全量排他身份立即恢复作为当前复核目标，转为暂停唯一归属并保护双方最低人格权。"
+          ],
+          "character_state_changes": [
+            "唐简宁从争取系统立即承认‘我才是真的’转为主动承担暂不恢复高风险权利的代价，优先要求身份未决者仍能生活、诉讼和承担责任。",
+            "第二唐简宁在保护自身八年生活的前提下，首次在正式听证中支持双方共同获得非排他的最低人格保护。"
+          ],
+          "relationship_state_changes": [
+            "唐简宁与第二唐简宁从有限证据合作推进到在正式程序中对‘不删除真实主体、保留追溯关系、继续冻结高风险权限’形成有限共同立场，但双方仍保留各自最终身份利益。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH038_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "bd4a8741162ff67847ab17991e5ea70fe97e9ffac725da53c89ae243d1fc52e6",
+        "draft_sha256": "99fb06aa3794dd6cfd15a5d8c2967ceccfb73c2f94d83d7c31923c32bdb6ea08",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    }
   ],
-  "batch_first_blocked_chapter": "CH038",
-  "batch_blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_RECEIPT_MISSING"
-  ],
-  "chapter_results": [],
   "validation_results": [
     {
       "chapter": "CH038",
@@ -53,36 +174,115 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "听证以旧申请撤回、四项新请求、逐项质询和程序状态刷新推进；价值判断始终落实为权限范围与证据边界，没有把关键转变写成长篇宣言。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH037的听证入口，并调回宋岚旧案、母亲医疗有限授权、第二唐简宁十二组真实生活证据和锚点筛选材料；417责任、最终匹配、M-17/7C19等未决链条继续保留。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "唐简宁主动撤回全量排他恢复请求，同时坚持自己的历史责任与身份主张仍存在；第二唐简宁支持停止删除式解决，却明确拒绝再次冻结自己的工作、住房和医疗，双方立场保持独立。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "从撤回旧请求到四项新请求，再到双方对临时边界的共同确认，最后以‘受理、合议中、待决定’收束，完整完成关键听证而把裁定收益留给CH039。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章的突破不是证明谁更真，而是把身份争议从单一排他人格拆成最低生活、可逆权限、高风险冻结和来源审计四层，使主角成长直接改变程序请求。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "最低人格保护、可逆权限拆分、桥接来源审计、宋岚和许知遥均由本项目此前章节累积产生，没有引入外部作品的专名、人物关系或现成制度结构。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "两名真实主体同时拒绝以对方失去生活能力换取自身恢复，并主动保留高风险冻结，使冲突从真假胜负转为可追责的临时人格结构，保持本项目机制特异性。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "‘撤回全量排他恢复请求’、‘我支持暂停删人’、‘今天只确认请求受理’等短句把复杂程序节点压缩得清楚，听证问答节奏稳定。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器机械实测2664个正文非空白字符，处于2300-2700合同区间；四项请求和章末合议状态形成明确付费章节收益与下一章裁定钩子。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "唐简宁在关键复核听证中正式撤回恢复唐简宁身份完整排他使用权的旧请求，不要求本次听证直接确认自己为唯一唐简宁，也不要求终止第二唐简宁现有全部身份承接。",
+            "唐简宁提出四项新的正式请求：暂停唯一人格归属裁决、分别保留双方最低人格权、拆分可逆权限、独立审计桥接来源。",
+            "唐简宁以宋岚冻结后连续性伤害、母亲医疗有限授权、第二唐简宁十二组真实生活证据及CH037锚点筛选材料支撑身份未决期间先保护基础权利的必要性。",
+            "最低人格权请求覆盖基础医疗身份、稳定居住登记、个人通信、诉讼与证据提交及必要劳动承接，并主张为两个真实生物主体建立可追责的临时承接标识，而非复制同一个排他身份。",
+            "唐简宁明确不申请恢复主要资产高风险处分、独立签署鉴定、唯一亲属代表权；职业参与仅申请监督下技术参与且保留全部留痕。",
+            "独立审计请求覆盖承接锚点筛选来源、最终匹配依据、许知遥旧索引与修复材料、十五年前历史档案降权、M-17材料封装和7C19二级引用，审计目标被限定为来源、关系和责任核验，不预设违法。",
+            "第二唐简宁支持不删除任何真实主体和最低权利保护，但明确反对以保护唐简宁为由再次冻结自己的工作、住房、医疗及既有责任。",
+            "第二唐简宁要求临时结构继续保留许知遥旧索引及当前八年生活的追溯关系；唐简宁把‘任何临时权限调整不得切断双方已核实历史责任与生活记录追溯关系’加入请求。",
+            "双方均接受合议期间主要资产、不可逆处分、排他亲属决定和无监督专业签署等高风险权限继续冻结。",
+            "复核机构确认本次不作唯一人格归属裁决；临时最低人格保护、可逆权限拆分及独立审计请求进入合议，高风险冻结继续，双方可补交必要性材料。",
+            "复核机构明确本章没有作出临时保护决定，只确认相关请求已受理；案件状态更新为唯一归属暂缓、临时人格保护请求合议中、桥接来源独立审计待决定。"
+          ],
+          "debts_opened": [
+            "临时最低人格保护与可逆权限拆分请求的合议结果待CH039裁定。",
+            "桥接来源独立审计是否批准及其具体范围待后续决定。"
+          ],
+          "debts_resolved": [
+            "CH038完成身份未决期间基础权利与唯一归属可拆分的正式程序主张，并明确了低风险可逆权限与高风险继续冻结的边界。",
+            "唐简宁已正式放弃以全量排他身份立即恢复作为当前复核目标，转为暂停唯一归属并保护双方最低人格权。"
+          ],
+          "character_state_changes": [
+            "唐简宁从争取系统立即承认‘我才是真的’转为主动承担暂不恢复高风险权利的代价，优先要求身份未决者仍能生活、诉讼和承担责任。",
+            "第二唐简宁在保护自身八年生活的前提下，首次在正式听证中支持双方共同获得非排他的最低人格保护。"
+          ],
+          "relationship_state_changes": [
+            "唐简宁与第二唐简宁从有限证据合作推进到在正式程序中对‘不删除真实主体、保留追溯关系、继续冻结高风险权限’形成有限共同立场，但双方仍保留各自最终身份利益。"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH038_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH038_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "bd4a8741162ff67847ab17991e5ea70fe97e9ffac725da53c89ae243d1fc52e6",
+        "draft_sha256": "99fb06aa3794dd6cfd15a5d8c2967ceccfb73c2f94d83d7c31923c32bdb6ea08",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ]
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "7ba631b4ba1e226420d14d1162a60ae1bfdeaf7acb2630b688c0f0c7a66f2ae1",
+  "fingerprint": "c588acdbb7048d8fb1f76c6dbf4c509285e38bea8c864b6c459a1ee5bd0b7996",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-27T08:16:46.821861+00:00",
+  "checked_at": "2026-08-27T09:12:44.631850+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "1db6b69933a1376e17abb1aaccd487ec17ac0c95579bd365a90d1fb656f7f423",
+  "project_state_sha256": null,
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
