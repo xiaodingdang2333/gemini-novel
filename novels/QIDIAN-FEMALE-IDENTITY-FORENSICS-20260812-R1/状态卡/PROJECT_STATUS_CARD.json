@@ -6,18 +6,21 @@
     "CH001-CH040已正式完成并通过当前3.1.4证据链。",
     "VOL01 CH001-CH040深度复盘PASS。",
     "P8滚动细化完成：VOL02《谁有资格替你签字》升级为当前卷逐章强锁，VOL03升级为下一卷分组锁。",
-    "VOL02四个故事阶段锁定，CH041写作边界已可由VOL02_STAGE01构建。"
+    "VOL02四个故事阶段锁定。",
+    "CH041《保护令不是签字权》写前合同、状态快照与授权已完成。",
+    "CH041候选正文已绑定精确SHA256；服务器机械长度2642 PASS，AI_TEXTURE_SCAN PASS。",
+    "CH041 Web语义强审PASS，章节审查回执已绑定当前候选SHA256。"
   ],
-  "current_action": "构建CH041不可变章节合同、写前状态快照与独立写作授权。",
+  "current_action": "CH041全部现有Web与服务器质量证据已就绪，等待dispatcher重新消费最新生产分支并执行确定性晋升。",
   "current_owner": "WEB_CHATGPT_WITH_SERVER_QUALITY_DEPENDENCY",
-  "why_stopped": null,
+  "why_stopped": "服务器上一轮校验发生在CH041 Web语义审查回执提交之前，因此AUTOMATION_STATUS仍保留旧的SEMANTIC_REVIEW_RECEIPT_MISSING阻塞结果；当前生产分支已补齐该回执，需dispatcher按最新commit重新校验。",
   "user_action_required": false,
   "user_action": null,
-  "next_automatic_step": "完成CH041写前门禁后生成候选正文，并等待服务器dispatcher对精确正文哈希执行质量扩展；仅在全部必要证据PASS后正式晋升。",
+  "next_automatic_step": "dispatcher应以最新生产分支为source重新校验CH041；若Web语义回执、既有AI_TEXTURE质量扩展、长度和写前绑定全部PASS，则原子晋升CH041并把formal_until推进到41。",
   "internal_details_ref": "工程元数据/PROJECT_STATE.json",
-  "updated_at": "2026-08-27T21:20:00+08:00",
+  "updated_at": "2026-08-27T22:20:00+08:00",
   "phase": "P7_CHAPTER_PRODUCTION",
   "next_chapter": "CH041",
-  "next_action": "BUILD_CH041_TASK_FROM_CURRENT_STORY_STAGE",
-  "plain_status": "CH001-CH040已正式完成；VOL02滚动细化完成，当前准备CH041写前门禁。"
+  "next_action": "AWAIT_DISPATCHER_REVALIDATION_CH041",
+  "plain_status": "CH041候选正文与Web语义审查已完成；旧服务器阻塞结果仅因审查回执当时尚未提交，当前等待dispatcher对最新commit重新校验并晋升。"
 }
