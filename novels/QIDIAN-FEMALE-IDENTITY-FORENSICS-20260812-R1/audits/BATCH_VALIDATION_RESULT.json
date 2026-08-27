@@ -2,169 +2,102 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "source_commit": "3273038ebd4329006141dd8cbd8466a973142ef3",
-  "fingerprint": "001bd85e823bedd63eaeb95f50dc6f844a6ee1a0df83d0756cadacf31e388062",
-  "requested_range": "CH039-CH039",
-  "promoted_range": "CH039-CH039",
-  "formal_until_before": 38,
+  "source_commit": "be291a4b949685e848b8d1cca8b4b809be76728d",
+  "fingerprint": "35a13219d68da1940ac45f773e3c21a735df8ad0afed30115af83356891c5e4e",
+  "requested_range": "CH040-CH040",
+  "promoted_range": null,
+  "formal_until_before": 39,
   "formal_until_after": 39,
-  "status": "PASS",
-  "first_blocked_chapter": null,
-  "blocking_reasons": [],
+  "status": "BLOCKED",
+  "first_blocked_chapter": "CH040",
+  "blocking_reasons": [
+    "WEB_SESSION_HANDOFF_MISSING:CH040"
+  ],
   "chapter_results": [
     {
-      "chapter": "CH039",
-      "draft_path": "草稿/CH039_争议人格保护令.md",
-      "task_path": "章节合同/CH039_CONTRACT.json",
-      "authorization_path": "章节授权/CH039_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH039_CONTRACT.json",
+      "chapter": "CH040",
+      "draft_path": "草稿/CH040_四十七条桥接链.md",
+      "task_path": "章节合同/CH040_CONTRACT.json",
+      "authorization_path": "章节授权/CH040_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH040_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2526,
+        "measured": 2479,
         "minimum": 2300,
         "maximum": 2700,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "abf5cde64017177d21265b499548f242926aeefb36ae439e4092c0ae04271647"
+        "body_sha256": "7040b6ca561e72da12f9df7976b566c25d16cc31b4d52d0a87922b989d8c2df8"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2526,
+        "measured": 2479,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "裁定条款、双方即时反应、医疗入口、受监督职业参与和审计启动依次落地，复杂制度信息持续通过具体界面与动作呈现，没有退化成抽象政策说明。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "直接承接CH038四项请求进入合议的状态，保护令只恢复最低人格与受监督参与，高风险权限、唯一归属、417责任和M-17/7C19完整责任链仍按既有边界保留。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "唐简宁明确承认对独立签署仍暂停会失望，却接受不能以夺取第二唐简宁权限补偿自己；她首先检查操作责任是否被正确归到本人临时标识，延续其责任优先的人物核心。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "保护令标题即兑现上一章悬念，随后逐项给出可恢复与继续冻结边界，再用挂号和监督技术参与提供可感知收益，章末独立审计首批数据自然引向CH040。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "章节把‘保护人格’写成可追责的临时承接结构而非身份复制，让一次普通挂号和一条无独立签署效力的技术记录成为制度突破的实际重量。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "争议人格临时标识、有限权限拆分、许知遥追溯、桥接审计均由本书前序机制连续发展，没有引入外部作品专名、人物关系或现成事件构造。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "核心收益不是主角恢复全部身份，而是系统首次允许唯一归属未决的两个真实主体分别承接最低权利和本人责任，同时继续冻结排他高风险权限，保持项目特异性。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "‘唯一人格归属：未决’与‘临时人格承接：有效’等短信息承担关键转折，条款解释和人物对白交替，概念密度高但辨识清楚。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "服务器机械实测2526个正文非空白字符，处于2300-2700合同区间；保护令兑现、职业入口恢复和审计启动形成连续章节收益。"
-            ]
-          }
-        },
-        "fact_delta": {
-          "facts_added": [
-            "复核机构在唯一人格归属仍未决的前提下签发临时争议人格保护令，并明确该令不确认任何一方为唯一真实主体，也不否定已核实的现实生活事实。",
-            "两名争议主体分别获得临时人格承接标识，用于身份未决期间记录本人行为、承接最低权利和保存责任；该标识不复制唐简宁的排他身份，也不自动继承高风险权限。",
-            "保护令恢复基础医疗、稳定居住、诉讼与证据提交等最低人格入口，并允许唐简宁在责任主体明确、全程留痕、结果由具资格人员独立复核签署的条件下参与专业技术工作。",
-            "唐简宁独立签署资格仍由行业委员会暂停；主要资产处分、不可逆财产转移、排他/唯一亲属决定、无监督专业签署等继续冻结。",
-            "第二唐简宁现有工作、住房、医疗和已核实八年生活记录不因保护令被暂停；许知遥旧索引与八年生活追溯继续保留，不得重新解释为无主记录。",
-            "复核机构准予桥接来源独立审计立项，范围包括锚点候选规则、唐简宁最终匹配依据、许知遥旧索引、十五年前档案降权、M-17、7C19及直接关联审批和责任保存记录；立项不等于认定违法。",
-            "唐简宁的身份状态更新为唯一人格归属未决、临时人格承接有效，并以争议人格临时医疗入口成功完成一次本人门诊预约；既有争议身份病历不被自动合并。",
-            "唐简宁在单位获得监督技术参与入口，能够读材料、标注证据关系和提出技术意见，但最终意见必须由具备资格的责任人独立复核签署；其操作全部记在本人临时人格标识下。",
-            "第二唐简宁确认自己的临时标识同样可以正常使用，且许知遥旧索引仍被保留。",
-            "独立审计项目向唐简宁开放第一批去标识化只读材料，任务要求抽取锚点来源、原主体状态、冲突证据、二级引用、审批层级和后果反馈等字段；本章未给出聚类数量或审计结论。"
-          ],
-          "debts_opened": [
-            "CH040需对独立审计第一批桥接记录完成关系聚类并揭示异常链规模及重大案件关键证人钩子。",
-            "临时争议人格保护令在更长期执行中的边界与最终唯一归属仍待后续裁决。"
-          ],
-          "debts_resolved": [
-            "CH039已给出临时争议人格保护请求的合议裁定，并明确基本医疗、居住、诉讼和受监督职业参与恢复，高风险排他权限继续冻结。",
-            "桥接来源独立审计已被正式批准立项并获得首批数据入口，具体结果留待后续审计。"
-          ],
-          "character_state_changes": [
-            "唐简宁正式接受‘先恢复可追责的最低生活与职业参与、而非立即恢复全部身份’的阶段性结果，并把责任能否准确归到本人看得比身份标签是否完整更重要。"
-          ],
-          "relationship_state_changes": [
-            "唐简宁与第二唐简宁在临时保护结构下都获得独立的最低人格承接入口，双方合作从共同提出程序请求进入共同接受非零和临时秩序的阶段。"
-          ]
-        },
-        "required_revisions": [],
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH039_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "360e4f7f9dfedcbabdca14418a1c859207f0f791623981fc8ed1ab4c3019e301",
-        "draft_sha256": "21d80d8bc8b76511ce0009af036bebfc53ddfa939ce0b53d649bd65be38e3f5e",
-        "owner_approval_status": "NOT_REQUIRED",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH040_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ],
       "draft_binding": {
-        "draft_ref": "草稿/CH039_争议人格保护令.md",
+        "draft_ref": "草稿/CH040_四十七条桥接链.md",
         "status": "BOUND",
-        "raw_sha256": "21d80d8bc8b76511ce0009af036bebfc53ddfa939ce0b53d649bd65be38e3f5e",
-        "byte_count": 7798,
-        "line_count": 311
+        "raw_sha256": "c29b40c0adf77de6fa256f1b766290166cbd506ff981c0800a54ae0178d08304",
+        "byte_count": 7647,
+        "line_count": 313
       }
     }
   ],
-  "checked_at": "2026-08-27T09:28:45.593861+00:00",
+  "checked_at": "2026-08-27T09:42:00.544951+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
-      "CH039": {
-        "draft_ref": "草稿/CH039_争议人格保护令.md",
+      "CH040": {
+        "draft_ref": "草稿/CH040_四十七条桥接链.md",
         "status": "BOUND",
-        "raw_sha256": "21d80d8bc8b76511ce0009af036bebfc53ddfa939ce0b53d649bd65be38e3f5e",
-        "byte_count": 7798,
-        "line_count": 311
+        "raw_sha256": "c29b40c0adf77de6fa256f1b766290166cbd506ff981c0800a54ae0178d08304",
+        "byte_count": 7647,
+        "line_count": 313
       }
     },
     "chapter_sha256": {
-      "CH039": "21d80d8bc8b76511ce0009af036bebfc53ddfa939ce0b53d649bd65be38e3f5e"
+      "CH040": "c29b40c0adf77de6fa256f1b766290166cbd506ff981c0800a54ae0178d08304"
     },
-    "candidate_batch_sha256": "21b16d74e7a4564a71c9bec61fd0a13a4eb1e716a0c9942799341be2126cd3e3",
+    "candidate_batch_sha256": "49fcc84fcd49f7273fc9affbb10ed21161a09a02f9d84dc48f7591582b1e1896",
     "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "expected_project_requirements_compliance": null,
-    "expected_web_session_handoffs": [],
+    "expected_web_session_handoffs": [
+      {
+        "path": "检查点/WEB_SESSION_HANDOFF_CH040.json",
+        "through_chapter": "CH040",
+        "candidate_batch_sha256": "49fcc84fcd49f7273fc9affbb10ed21161a09a02f9d84dc48f7591582b1e1896",
+        "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "required_status": "READY_FOR_NEW_WEB_SESSION"
+      }
+    ],
     "repair_order": [
       "chapter_review_receipts",
       "project_requirements_compliance",
