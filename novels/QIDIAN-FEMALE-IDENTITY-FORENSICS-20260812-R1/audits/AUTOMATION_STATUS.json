@@ -3,30 +3,151 @@
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "project_path": "novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "input_commit": "73461825fc57c5530cf8a4798288f83e6792bff5",
-  "source_commit": "73461825fc57c5530cf8a4798288f83e6792bff5",
+  "input_commit": "40b9bf82716d40f5502beb72541409b241a37256",
+  "source_commit": "40b9bf82716d40f5502beb72541409b241a37256",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 35,
-  "formal_until_after": 35,
+  "formal_until_after": 36,
   "discovered_range": "CH036-CH036",
   "requested_range": "CH036-CH036",
-  "processed_range": null,
-  "promoted_range": null,
-  "status": "BLOCKED",
-  "first_blocked_chapter": "CH036",
-  "blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+  "processed_range": "CH036-CH036",
+  "promoted_range": "CH036-CH036",
+  "status": "PASS",
+  "first_blocked_chapter": null,
+  "blocking_reasons": [],
+  "batch_first_blocked_chapter": null,
+  "batch_blocking_reasons": [],
+  "chapter_results": [
+    {
+      "chapter": "CH036",
+      "draft_path": "草稿/CH036_在成为唐简宁之前.md",
+      "task_path": "章节合同/CH036_CONTRACT.json",
+      "authorization_path": "章节授权/CH036_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH036_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2334,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "0a4b4e62e8a6472f136390b80897074be453272ea65871300608f0014d5af869"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2334,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "原身份索引、失联节点、行政状态回执、本人异议和锚点筛选摘要依次展开，制度信息始终附着在文件核验与人物反应上。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH035本人授权与梁承岳用途确认，揭示修复前身份而不推翻第二唐简宁近八年真实生活；双方唯一身份、417责任、7C19等主线仍未决。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "唐简宁看到行政死亡记录后先区分法律状态与现实生物事实，并继续遵守不得删除真实主体的合作条件，没有借新信息抢夺唯一身份。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "许知遥姓名揭示、失踪后死亡行政链、连续性修复申请、本人异议、承接锚点候选摘要连续升级，章末自然转入CH037筛选规律调查。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章把‘死亡’处理为行政人格状态与现实活人并存的制度矛盾，同时保留当事人的记忆和异议，使身份悬疑不落入复活或纯冒用解释。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "失联流程、连续性修复、澄序CX-R和承接锚点均从本项目既有身份责任体系展开，没有引入外部作品专名、人物关系或现成事件结构。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "更早身份不是用来证明第二唐简宁虚假，而是解释她为何需要新的法律人格承接，并把调查转向桥接目标如何被筛选这一项目特异问题。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "关键概念通过‘原主体状态：死亡’与‘不等于现实主体曾实际死亡’的对照迅速澄清，短对白保持两名女性之间的戒备与有限合作。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器机械实测2334个正文非空白字符，处于2200-2600合同区间；中段身份揭示与章末锚点问题均提供明确阅读收益。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "梁承岳确认CH035既定调阅用途，允许在监督边界内读取第二唐简宁修复前主体来源材料，但不赋予身份变更或唯一归属裁决权限。",
+            "第二唐简宁在连续性修复前使用过原始姓名许知遥；出生登记、早期学籍、线下医疗和旧租住记录可追溯到该主体。",
+            "许知遥在八年前经历连续联系失败、原登记住址查找无结果、公共通知期结束和关联责任人长期失联说明等节点，随后原主体在行政身份处置链中被登记为死亡。",
+            "当前材料没有尸体记录或死亡医学证明；唐简宁明确记录该结论只确认原法律人格当时进入行政死亡状态，不代表现实主体曾实际死亡。",
+            "第二唐简宁仍记得许知遥这一名字及部分旧生活经历，但旧身份后来无法继续支持日常事务；本人记忆与现实经历存在和行政身份连续性中断被分别记录。",
+            "行政死亡状态生效十七天后，以许知遥旧索引号提出连续性修复申请，目的为恢复可持续承担居住、劳动、医疗及既有民事责任的法律人格。",
+            "澄序旧版CX-R参与后续材料接收、原身份不可恢复评估、连续生活证据采集和社会见证补充，但本章未确认其拥有最终身份裁决权。",
+            "当年存在第二唐简宁本人异议回执：她不同意把新承接身份理解为原人格被替代，并要求保留许知遥旧索引和追溯关系；异议被记录但未阻断修复评估。",
+            "第二唐简宁称自己并未主动要求成为唐简宁，第一次看到该名字是在修复流程接近结束时，并曾对此提出异议。",
+            "修复材料出现‘承接锚点候选’筛选摘要，开放的理由包括历史责任稳定、长期高权威记录可追溯、近年身份异动低、早期数字连续性存在可补足缺口。",
+            "唐简宁只把上述条件标记为待核验的候选筛选问题，并申请调阅筛选规则；尚未证明最终候选必然是她或形成CH037的一般规律。"
+          ],
+          "debts_opened": [
+            "澄序承接锚点筛选规则及唐简宁为何进入候选池待CH037核验。",
+            "许知遥行政失踪后死亡链与后续连续性修复之间的完整责任关系仍未定性。"
+          ],
+          "debts_resolved": [
+            "第二唐简宁修复前原始身份已确认存在，原姓名为许知遥；其八年前行政失踪后死亡状态及随后连续性修复入口已完成第一轮核验。",
+            "CH035修复前主体来源材料的本人授权已在梁承岳确认用途后实际进入核验。"
+          ],
+          "character_state_changes": [
+            "唐简宁面对足以在零和争夺中对自己有利的新信息，仍坚持行政旧身份不能自动删除第二唐简宁现有真实生活链。",
+            "第二唐简宁主动面对自己此前不知道的行政死亡状态，并继续参与筛选来源核验，而没有退出双方有限合作。"
+          ],
+          "relationship_state_changes": [
+            "唐简宁与第二唐简宁的有限合作从近八年生活证据交换推进到更敏感的修复前身份来源核验，双方仍以正式用途限制保护彼此边界。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH036_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "a0e93a54ee557cbc9abee4f30db6ff56e942b04d34e3fcb33b7fa620ef577090",
+        "draft_sha256": "65a3fcc577e314510d3a580c44e8ddb5c5fb25a41fa0cd68c31f03d09918ba83",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    }
   ],
-  "batch_first_blocked_chapter": "CH036",
-  "batch_blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_RECEIPT_MISSING"
-  ],
-  "chapter_results": [],
   "validation_results": [
     {
       "chapter": "CH036",
@@ -53,36 +174,115 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "原身份索引、失联节点、行政状态回执、本人异议和锚点筛选摘要依次展开，制度信息始终附着在文件核验与人物反应上。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH035本人授权与梁承岳用途确认，揭示修复前身份而不推翻第二唐简宁近八年真实生活；双方唯一身份、417责任、7C19等主线仍未决。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "唐简宁看到行政死亡记录后先区分法律状态与现实生物事实，并继续遵守不得删除真实主体的合作条件，没有借新信息抢夺唯一身份。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "许知遥姓名揭示、失踪后死亡行政链、连续性修复申请、本人异议、承接锚点候选摘要连续升级，章末自然转入CH037筛选规律调查。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章把‘死亡’处理为行政人格状态与现实活人并存的制度矛盾，同时保留当事人的记忆和异议，使身份悬疑不落入复活或纯冒用解释。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "失联流程、连续性修复、澄序CX-R和承接锚点均从本项目既有身份责任体系展开，没有引入外部作品专名、人物关系或现成事件结构。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "更早身份不是用来证明第二唐简宁虚假，而是解释她为何需要新的法律人格承接，并把调查转向桥接目标如何被筛选这一项目特异问题。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "关键概念通过‘原主体状态：死亡’与‘不等于现实主体曾实际死亡’的对照迅速澄清，短对白保持两名女性之间的戒备与有限合作。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器机械实测2334个正文非空白字符，处于2200-2600合同区间；中段身份揭示与章末锚点问题均提供明确阅读收益。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "梁承岳确认CH035既定调阅用途，允许在监督边界内读取第二唐简宁修复前主体来源材料，但不赋予身份变更或唯一归属裁决权限。",
+            "第二唐简宁在连续性修复前使用过原始姓名许知遥；出生登记、早期学籍、线下医疗和旧租住记录可追溯到该主体。",
+            "许知遥在八年前经历连续联系失败、原登记住址查找无结果、公共通知期结束和关联责任人长期失联说明等节点，随后原主体在行政身份处置链中被登记为死亡。",
+            "当前材料没有尸体记录或死亡医学证明；唐简宁明确记录该结论只确认原法律人格当时进入行政死亡状态，不代表现实主体曾实际死亡。",
+            "第二唐简宁仍记得许知遥这一名字及部分旧生活经历，但旧身份后来无法继续支持日常事务；本人记忆与现实经历存在和行政身份连续性中断被分别记录。",
+            "行政死亡状态生效十七天后，以许知遥旧索引号提出连续性修复申请，目的为恢复可持续承担居住、劳动、医疗及既有民事责任的法律人格。",
+            "澄序旧版CX-R参与后续材料接收、原身份不可恢复评估、连续生活证据采集和社会见证补充，但本章未确认其拥有最终身份裁决权。",
+            "当年存在第二唐简宁本人异议回执：她不同意把新承接身份理解为原人格被替代，并要求保留许知遥旧索引和追溯关系；异议被记录但未阻断修复评估。",
+            "第二唐简宁称自己并未主动要求成为唐简宁，第一次看到该名字是在修复流程接近结束时，并曾对此提出异议。",
+            "修复材料出现‘承接锚点候选’筛选摘要，开放的理由包括历史责任稳定、长期高权威记录可追溯、近年身份异动低、早期数字连续性存在可补足缺口。",
+            "唐简宁只把上述条件标记为待核验的候选筛选问题，并申请调阅筛选规则；尚未证明最终候选必然是她或形成CH037的一般规律。"
+          ],
+          "debts_opened": [
+            "澄序承接锚点筛选规则及唐简宁为何进入候选池待CH037核验。",
+            "许知遥行政失踪后死亡链与后续连续性修复之间的完整责任关系仍未定性。"
+          ],
+          "debts_resolved": [
+            "第二唐简宁修复前原始身份已确认存在，原姓名为许知遥；其八年前行政失踪后死亡状态及随后连续性修复入口已完成第一轮核验。",
+            "CH035修复前主体来源材料的本人授权已在梁承岳确认用途后实际进入核验。"
+          ],
+          "character_state_changes": [
+            "唐简宁面对足以在零和争夺中对自己有利的新信息，仍坚持行政旧身份不能自动删除第二唐简宁现有真实生活链。",
+            "第二唐简宁主动面对自己此前不知道的行政死亡状态，并继续参与筛选来源核验，而没有退出双方有限合作。"
+          ],
+          "relationship_state_changes": [
+            "唐简宁与第二唐简宁的有限合作从近八年生活证据交换推进到更敏感的修复前身份来源核验，双方仍以正式用途限制保护彼此边界。"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH036_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH036_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "a0e93a54ee557cbc9abee4f30db6ff56e942b04d34e3fcb33b7fa620ef577090",
+        "draft_sha256": "65a3fcc577e314510d3a580c44e8ddb5c5fb25a41fa0cd68c31f03d09918ba83",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ]
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "6995884fe3394e52ec6b8c12cf2fa85b96401bfe3db204b469e0521c7dba01fb",
+  "fingerprint": "3a6a424e431f9e453bce44843c1d824df73d919c7b8bee74cb6382dfa41a0e90",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-27T07:12:20.136746+00:00",
+  "checked_at": "2026-08-27T07:15:00.518664+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "df5dfc14f39c3ba2484311fea679398b419386e86fb02233d00b1c5b7c864549",
+  "project_state_sha256": null,
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
