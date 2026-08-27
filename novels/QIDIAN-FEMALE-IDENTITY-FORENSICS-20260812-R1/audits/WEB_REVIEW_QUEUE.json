@@ -2,45 +2,45 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "status": "BLOCKED_CHAPTER_REVIEW_REQUIRED",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH030-CH039",
   "context_range": "CH029-CH040",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "0b9f1171acebceac4635c8e73efaf493a547b622",
-    "fingerprint": "9984a749967494ad9cb951c7bc16f6e6d9f1f5061882ae7a9a5459315e710bee",
+    "source_commit": "227d6b0cee6598eded2db1d42c47da5babd721b5",
+    "fingerprint": "88b2aaeb702297ca1a42ef3e56a4c5e2babfb5c9f1f7c01e2a34f99fe98d0dc9",
     "requested_range": "CH030-CH030",
     "promoted_range": null,
     "formal_until": 29,
     "first_blocked_chapter": "CH030",
     "blocking_reasons": [
-      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+      "WEB_SESSION_HANDOFF_INVALID:CH030"
     ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
       "CH030": {
         "draft_ref": "草稿/CH030_凭什么证明别人.md",
         "status": "BOUND",
-        "raw_sha256": "2fa3e8f8c9e99fbfa5d8a523534ebf867a10d026c67ac1c0743e90c5714c8034",
-        "byte_count": 7535,
-        "line_count": 281
+        "raw_sha256": "8cee5726ccf716cde3720e074389c393d0b1d7d050f89fcebe2616c1158aa855",
+        "byte_count": 7243,
+        "line_count": 271
       }
     },
     "chapter_sha256": {
-      "CH030": "2fa3e8f8c9e99fbfa5d8a523534ebf867a10d026c67ac1c0743e90c5714c8034"
+      "CH030": "8cee5726ccf716cde3720e074389c393d0b1d7d050f89fcebe2616c1158aa855"
     },
-    "candidate_batch_sha256": "d1baa60476d0957ff2a4c9844fb763fd9db8d50f221996ed56cb8cf8277405bd",
+    "candidate_batch_sha256": "61ba287ab7396fff8006d6ff0885317584996cc5f2c510a1726a06e1271a7e10",
     "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [
       {
         "path": "检查点/WEB_SESSION_HANDOFF_CH030.json",
         "through_chapter": "CH030",
-        "candidate_batch_sha256": "d1baa60476d0957ff2a4c9844fb763fd9db8d50f221996ed56cb8cf8277405bd",
+        "candidate_batch_sha256": "61ba287ab7396fff8006d6ff0885317584996cc5f2c510a1726a06e1271a7e10",
         "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "required_status": "READY_FOR_NEW_WEB_SESSION"
       }
