@@ -2,36 +2,39 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH043-CH052",
   "context_range": "CH042-CH053",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "d0bd892120066b8b106924baee1de032feaf4724",
-    "fingerprint": "fa141f2b60ce6634e6ae69f617837f189a3fa2170260def76caa0021aec46689",
-    "requested_range": "CH042-CH042",
-    "promoted_range": "CH042-CH042",
+    "source_commit": "cd3dd2c704bf48a9208590b6cb35907efa597bfe",
+    "fingerprint": "6c5832fd3be278f68f3425b41980a55d2f530e4100e58b5e49485f4ff32c71fd",
+    "requested_range": "CH043-CH043",
+    "promoted_range": null,
     "formal_until": 42,
-    "first_blocked_chapter": null,
-    "blocking_reasons": []
+    "first_blocked_chapter": "CH043",
+    "blocking_reasons": [
+      "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+      "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
-      "CH042": {
-        "draft_ref": "草稿/CH042_送达给谁.md",
+      "CH043": {
+        "draft_ref": "草稿/CH043_保护的是谁.md",
         "status": "BOUND",
-        "raw_sha256": "3597f510464444177d45ad4221f585c513baccce2293368b0040cce9831411f4",
-        "byte_count": 7821,
-        "line_count": 345
+        "raw_sha256": "c4bad126a92fe081e21fe04dd6265651b76e05d029c39290d568552dd115377d",
+        "byte_count": 7456,
+        "line_count": 343
       }
     },
     "chapter_sha256": {
-      "CH042": "3597f510464444177d45ad4221f585c513baccce2293368b0040cce9831411f4"
+      "CH043": "c4bad126a92fe081e21fe04dd6265651b76e05d029c39290d568552dd115377d"
     },
-    "candidate_batch_sha256": "9158705246c83633718d3082882a0aa55b38f579467bec112f7ab24b14600ab1",
+    "candidate_batch_sha256": "5f75b2b3dd4d238bcf09ffe234cc773d849d75fc4a482095e2a4d3ecc7b46526",
     "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],
