@@ -3,29 +3,24 @@
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "project_path": "novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "input_commit": "48f801a47ff987dca588dcb5e3d8299a8ad4116a",
-  "source_commit": "48f801a47ff987dca588dcb5e3d8299a8ad4116a",
+  "input_commit": "d0bd892120066b8b106924baee1de032feaf4724",
+  "source_commit": "d0bd892120066b8b106924baee1de032feaf4724",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 41,
-  "formal_until_after": 41,
+  "formal_until_after": 42,
   "discovered_range": "CH042-CH042",
   "requested_range": "CH042-CH042",
-  "processed_range": null,
-  "promoted_range": null,
-  "status": "BLOCKED",
-  "first_blocked_chapter": "CH042",
-  "blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
-  ],
-  "batch_first_blocked_chapter": "CH042",
-  "batch_blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
-  ],
-  "chapter_results": [],
-  "validation_results": [
+  "processed_range": "CH042-CH042",
+  "promoted_range": "CH042-CH042",
+  "status": "PASS",
+  "first_blocked_chapter": null,
+  "blocking_reasons": [],
+  "batch_first_blocked_chapter": null,
+  "batch_blocking_reasons": [],
+  "chapter_results": [
     {
       "chapter": "CH042",
       "draft_path": "草稿/CH042_送达给谁.md",
@@ -51,7 +46,7 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -88,7 +83,7 @@
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "W-04、受保护通道、程序责任人、人工责任通道和身份—权限—责任分层均由CH041及VOL02_STAGE01连续发展，没有引入外部作品专名、人物关系、事件模板或可识别近邻表达。"
+              "W-04、受保护通道、程序责任人、人工责任通道和身份—权限—责任分层均由CH041及VOL02_STAGE01连续发展，没有引入外部作品专名、人物关系、既成事件结构或可识别近邻表达。"
             ]
           },
           "originality_risk": {
@@ -110,31 +105,176 @@
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "CH042开场补充陈述通知仍因同一法律身份关联两个现实主体而卡在唯一接收人要求，剩余时间约三十五小时十九分。",
+            "唐简宁将送达拆成‘当前现实主体的程序到达’与‘整个法律身份是否可标记为已送达’两层，并明确本章只处理前者。",
+            "W-04当前现实主体被确定为本次目的限定接收人，依据是其与原案件、既有保护接触和前序程序联系的现实连续性，不等于确认其为唯一法律身份。",
+            "另一关联主体是否享有本次程序中的独立知情权被保留为未证明；由于案件受保护，不能仅因身份关联就向其额外披露通知信息。",
+            "程序责任人通过既有受保护通道发送最小化通知，仅保留程序类型、生成时间、回应截止时间和受保护回执编号。",
+            "W-04确认既有受保护通道并复述下一步程序动作与期限；该确认仅证明程序事项知悉，不等于同意补充陈述、认可原证言或确认唯一身份。",
+            "梁承岳只记录受保护通道、现实主体连续性和监督过程，不判断唯一法律身份；程序责任人承担通知内容、发送时间、通道编号与回执保存责任。",
+            "人工责任通道最终记录现实主体程序到达和程序事项知悉为确认，同时将唯一法律身份归属列为未决、法律身份全局送达效力保留、受保护信息外扩为否。",
+            "补充陈述页面不再显示无法送达，程序通知被记为已到达当前责任主体，但明确不得据此推定唯一身份；倒计时继续但不再因未送达直接失效。",
+            "保护机构随后将已受理的续期申请转入复核，要求解释若唯一身份后续改判，为何今天保护的当前现实主体仍属于正确保护对象。"
+          ],
+          "debts_opened": [
+            "CH043需解决保护续期最终复核中的保护对象问题：把‘正确对象’从唯一身份标签拆成当前可识别现实主体与既有风险来源，并处理后续身份改判时的责任追溯。"
+          ],
+          "debts_resolved": [
+            "CH042完成补充陈述通知的目的限定送达路径：可以证明当前承担本案程序责任的现实主体已收到并知悉程序，但该回执不扩张为整个法律身份的全局送达或唯一身份裁决。"
+          ],
+          "character_state_changes": [
+            "唐简宁进一步形成‘一份证据只承担它真正能证明的结论’的执行方法，从拆分签字责任推进到拆分程序到达与身份效力。"
+          ],
+          "relationship_state_changes": [
+            "唐简宁与梁承岳继续保持监督边界：梁承岳只确认自己观察到的受保护通道与连续接触，不替W-04、程序机构或唐简宁承担超范围意思表示。"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH042_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "011e6782f30e18ecffe3b43245b3367ca2483e93f487618a246a44bfd1eedb6e",
+        "receipt_path": "章节审查/CH042_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "cd33082ca98bcfe2ea193452c8f8e707761170c32eeb60eba90938c2123f291e",
         "draft_sha256": "3597f510464444177d45ad4221f585c513baccce2293368b0040cce9831411f4",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
-      ]
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "7a8c93e7da449e46ddff5adef846c5e3efb6c18de27c408057b68f2438b43c75",
+  "validation_results": [
+    {
+      "chapter": "CH042",
+      "draft_path": "草稿/CH042_送达给谁.md",
+      "task_path": "章节合同/CH042_CONTRACT.json",
+      "authorization_path": "章节授权/CH042_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH042_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2560,
+        "minimum": 2200,
+        "maximum": 2600,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "b7b6fc4a95436de4c7367a26db5c24f7df9e50049648f919fa21a65afd313591"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2560,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "开章以送达规则、三十五小时倒计时和唯一接收人提示直接进入冲突；机制信息主要通过对话、状态栏、回执动作和责任表推进，长短句交替，没有把章节写成规则说明书。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "严格承接CH041结尾的补充陈述通知送达障碍、W-04受保护程序通道和唐简宁受监督职业参与边界；保护续期仍只是已受理，唯一身份、独立签署和其他高风险权限均未被静默恢复。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "唐简宁继续坚持证据只证明其真正能证明的范围，把‘收到通知’与‘唯一身份’、‘同意陈述’拆开；梁承岳只记录监督事实，不替W-04表达意思，延续双方既定责任关系。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "章节从无法送达推进到现实主体程序到达确认，形成明确阶段收益，同时保留法律身份全局送达效力；结尾保护机构立即提出身份后续改判时保护对象是否仍正确的问题，并给出二十九小时四十六分倒计时，直接牵引CH043。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "核心戏剧动作是拒绝让一次送达顺便证明十件事，并引入‘多送一个更保险也可能泄密’的反向风险，使身份未决与受保护案件保密义务发生具体碰撞，而非停留在抽象制度讨论。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "W-04、受保护通道、程序责任人、人工责任通道和身份—权限—责任分层均由CH041及VOL02_STAGE01连续发展，没有引入外部作品专名、人物关系、既成事件结构或可识别近邻表达。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "章节没有使用‘真假身份一锤定音’或万能系统破解，而是把送达拆成现实主体到达与法律身份全局效力两层，并以保密风险限制双重送达，保持本书既有但仍具变化的制度悬疑结构。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "‘收到，不等于同意。知道，不等于认可。’以及状态字段的递进让复杂程序边界易读；倒计时、系统提示与人工记录形成稳定视觉锚点，读者能明确知道本章解决了什么、仍保留什么。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器已绑定候选SHA256 3597f510…，正文非空白字符实测2560，处于2200-2600合同区间；AI Texture PASS且0 warning，开章有即时障碍、章中有可见执行结果、章末有下一倒计时问题。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "CH042开场补充陈述通知仍因同一法律身份关联两个现实主体而卡在唯一接收人要求，剩余时间约三十五小时十九分。",
+            "唐简宁将送达拆成‘当前现实主体的程序到达’与‘整个法律身份是否可标记为已送达’两层，并明确本章只处理前者。",
+            "W-04当前现实主体被确定为本次目的限定接收人，依据是其与原案件、既有保护接触和前序程序联系的现实连续性，不等于确认其为唯一法律身份。",
+            "另一关联主体是否享有本次程序中的独立知情权被保留为未证明；由于案件受保护，不能仅因身份关联就向其额外披露通知信息。",
+            "程序责任人通过既有受保护通道发送最小化通知，仅保留程序类型、生成时间、回应截止时间和受保护回执编号。",
+            "W-04确认既有受保护通道并复述下一步程序动作与期限；该确认仅证明程序事项知悉，不等于同意补充陈述、认可原证言或确认唯一身份。",
+            "梁承岳只记录受保护通道、现实主体连续性和监督过程，不判断唯一法律身份；程序责任人承担通知内容、发送时间、通道编号与回执保存责任。",
+            "人工责任通道最终记录现实主体程序到达和程序事项知悉为确认，同时将唯一法律身份归属列为未决、法律身份全局送达效力保留、受保护信息外扩为否。",
+            "补充陈述页面不再显示无法送达，程序通知被记为已到达当前责任主体，但明确不得据此推定唯一身份；倒计时继续但不再因未送达直接失效。",
+            "保护机构随后将已受理的续期申请转入复核，要求解释若唯一身份后续改判，为何今天保护的当前现实主体仍属于正确保护对象。"
+          ],
+          "debts_opened": [
+            "CH043需解决保护续期最终复核中的保护对象问题：把‘正确对象’从唯一身份标签拆成当前可识别现实主体与既有风险来源，并处理后续身份改判时的责任追溯。"
+          ],
+          "debts_resolved": [
+            "CH042完成补充陈述通知的目的限定送达路径：可以证明当前承担本案程序责任的现实主体已收到并知悉程序，但该回执不扩张为整个法律身份的全局送达或唯一身份裁决。"
+          ],
+          "character_state_changes": [
+            "唐简宁进一步形成‘一份证据只承担它真正能证明的结论’的执行方法，从拆分签字责任推进到拆分程序到达与身份效力。"
+          ],
+          "relationship_state_changes": [
+            "唐简宁与梁承岳继续保持监督边界：梁承岳只确认自己观察到的受保护通道与连续接触，不替W-04、程序机构或唐简宁承担超范围意思表示。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH042_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "cd33082ca98bcfe2ea193452c8f8e707761170c32eeb60eba90938c2123f291e",
+        "draft_sha256": "3597f510464444177d45ad4221f585c513baccce2293368b0040cce9831411f4",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    }
+  ],
+  "fingerprint": "fa141f2b60ce6634e6ae69f617837f189a3fa2170260def76caa0021aec46689",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-27T15:04:49.711604+00:00",
+  "checked_at": "2026-08-27T15:06:11.325974+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "ea1f957731051842ede4b81e1990510df3a507f692a5cc779ef2c1a601464bc5",
+  "project_state_sha256": null,
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
