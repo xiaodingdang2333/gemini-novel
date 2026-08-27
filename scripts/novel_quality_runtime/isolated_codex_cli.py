@@ -90,7 +90,7 @@ def judgment_schema() -> dict[str, Any]:
         "additionalProperties": False,
         "required": ["result", "findings"],
         "properties": {
-            "result": {"enum": ["PASS", "WARNING", "BLOCKED"]},
+            "result": {"type": "string", "enum": ["PASS", "WARNING", "BLOCKED"]},
             "findings": {"type": "array", "items": {"type": "string"}},
         },
     }
@@ -99,7 +99,7 @@ def judgment_schema() -> dict[str, Any]:
         "additionalProperties": False,
         "required": ["severity", "chapter", "location", "evidence", "reason", "minimal_revision", "preserve"],
         "properties": {
-            "severity": {"enum": ["WARNING", "HIGH", "HARD"]},
+            "severity": {"type": "string", "enum": ["WARNING", "HIGH", "HARD"]},
             "chapter": {"type": "string", "pattern": "^CH[0-9]{3}$"},
             "location": {"type": "string", "minLength": 1},
             "evidence": {"type": "string", "minLength": 1},
@@ -114,7 +114,7 @@ def judgment_schema() -> dict[str, Any]:
         "additionalProperties": False,
         "required": ["result", "dimensions", "findings"],
         "properties": {
-            "result": {"enum": ["PASS", "TARGETED_REVISION_REQUIRED", "BLOCKED"]},
+            "result": {"type": "string", "enum": ["PASS", "TARGETED_REVISION_REQUIRED", "BLOCKED"]},
             "dimensions": {
                 "type": "object",
                 "additionalProperties": False,
@@ -133,7 +133,7 @@ def calibration_schema() -> dict[str, Any]:
         "additionalProperties": False,
         "required": ["choice", "reason"],
         "properties": {
-            "choice": {"enum": ["A", "B"]},
+            "choice": {"type": "string", "enum": ["A", "B"]},
             "reason": {"type": "string", "minLength": 8},
         },
     }
