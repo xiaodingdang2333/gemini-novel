@@ -3,50 +3,52 @@
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "project_path": "novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "input_commit": "d53a6af0e6e93820962bbb9e8d005831c0f085b5",
-  "source_commit": "d53a6af0e6e93820962bbb9e8d005831c0f085b5",
+  "input_commit": "4faf845cfc15a41ff1bbff969f595a1118facc5c",
+  "source_commit": "4faf845cfc15a41ff1bbff969f595a1118facc5c",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
   "validation_profile": "chinese-commercial-fiction",
-  "formal_until_before": 29,
-  "formal_until_after": 29,
-  "discovered_range": "CH030-CH030",
-  "requested_range": "CH030-CH030",
+  "formal_until_before": 30,
+  "formal_until_after": 30,
+  "discovered_range": "CH031-CH031",
+  "requested_range": "CH031-CH031",
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH030",
+  "first_blocked_chapter": "CH031",
   "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH030"
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_RECEIPT_MISSING"
   ],
-  "batch_first_blocked_chapter": "CH030",
+  "batch_first_blocked_chapter": "CH031",
   "batch_blocking_reasons": [
-    "WEB_SESSION_HANDOFF_INVALID:CH030"
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_RECEIPT_MISSING"
   ],
   "chapter_results": [],
   "validation_results": [
     {
-      "chapter": "CH030",
-      "draft_path": "草稿/CH030_凭什么证明别人.md",
-      "task_path": "章节合同/CH030_CONTRACT.json",
-      "authorization_path": "章节授权/CH030_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH030_CONTRACT.json",
+      "chapter": "CH031",
+      "draft_path": "草稿/CH031_暂停独立签署.md",
+      "task_path": "章节合同/CH031_CONTRACT.json",
+      "authorization_path": "章节授权/CH031_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH031_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2321,
-        "minimum": 2300,
-        "maximum": 2700,
+        "measured": 2330,
+        "minimum": 2200,
+        "maximum": 2600,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "812228f31548c14864a43e8b27e6104593f773e89032b20f0a27fe9e084597a8"
+        "body_sha256": "93e5a1ee3cdea2a6100015079c72c5c8611d7c0d727bad412573343680dfa633"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2321,
+        "measured": 2330,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -54,99 +56,39 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "修订后梁承岳段落压缩为风险确认与单次追问，职业原则不再连续多轮复述；委员会立项依据以一处附注补足，信息更自然。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "CH030仍直接承接CH029企业合规端异常查询，十九份复核、集中保全、委员会程序审查及早年冻结案钩子均保持；仅补充临时程序登记阈值，不改变既有因果和角色状态。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "唐简宁继续拒绝以自我确信替代审计，并主动接受同一套可复核标准；压缩解释后人物立场更多由四栏复核、拒绝绝对保证和‘别先信我’这些行动承担。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "公开截图、客户复核、集中保全、媒体报道到委员会审查的升级链保持完整；十九份申请与单位集中保全报告达到临时登记阈值，使同日立项的程序速度更可信。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "修订保留唐简宁主动把自己置于历史鉴证复核标准下的核心反转，同时减少配角替主题发问和人物自我解释，场景张力更依赖行动。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "新增的临时程序登记阈值仅用于补足本项目内委员会立项因果，没有引入外部作品机制、人物、机构专名或现成桥段。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "‘凭什么证明别人’仍被转化为鉴证师本人接受方法复核和责任连续性审查的职业后果，未退化为单纯网络围攻。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "删去梁承岳问答后的大段原则性复述后，句式更松弛；保留‘别先信我’作为关键落点，不再用多组整齐短句重复同一结论。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "十九份复核、集中保全、媒体标题、委员会通知和章末417清单形成连续升级，修订未削弱章尾进入CH031的职业悬念。"
-            ]
-          }
-        },
+        "dimensions": {},
         "fact_delta": null,
         "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
         ],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH030_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "38a3a77f81be15d5865a0808c13429cf8373e1763b0a190542ce5e809cfc996d",
-        "draft_sha256": "8cee5726ccf716cde3720e074389c393d0b1d7d050f89fcebe2616c1158aa855",
-        "owner_approval_status": "NOT_REQUIRED",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH031_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
       ]
     }
   ],
-  "fingerprint": "92d1fa5a14afb5291ec78ece831853f7b9d0ca87dd038b34dea67420b97ce093",
+  "fingerprint": "82fce90e3f485f4073e44959172b3f9aec10d3188d122427dba2f83c424c5827",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-27T03:14:24.217946+00:00",
+  "checked_at": "2026-08-27T03:46:43.182940+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "1fc6a877334a7d3e897784e22818060a95e76f811fc19a85e9db9344a7ad27a8",
+  "project_state_sha256": "fe01fa17d0cb0d35d29823086ccd23dba6d4d0c7b0e8b478ede2d90b47948992",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
-    "status": "BLOCKED",
-    "range": "CH030",
+    "status": "PASS",
+    "range": "CH031",
     "legacy_default": false,
     "config": {
       "opening_review_required": true,
@@ -178,25 +120,23 @@
     "project_requirements_effective_sha256": "ddf1f9ec72a99cf28cd1be53b56f8930d13c645f7daab20f16a65b5a6a224565",
     "project_requirements_compliance": null,
     "ai_texture_scan": {
-      "ref": "audits/AI_TEXTURE_SCAN_CH030.json",
-      "sha256": "78691987404c94c76150282c0eb71465e59773fd8b47ebc0d684fe379f10fbb9",
+      "ref": "audits/AI_TEXTURE_SCAN_CH031.json",
+      "sha256": "b6eb17f944f76fdf46099b3220049c63ecc0bc85577738d615091471e0f5693f",
       "result": "PASS",
       "warning_count": 0
     },
     "isolated_review": {
-      "required": true,
-      "reason": "BOUNDARY_CH030",
+      "required": false,
+      "reason": null,
       "deferred": false,
       "evidence": null
     },
-    "blocking_reasons": [
-      "WEB_SESSION_HANDOFF_INVALID:CH030"
-    ],
+    "blocking_reasons": [],
     "warnings": [],
     "chapter_sha256": {
-      "CH030": "8cee5726ccf716cde3720e074389c393d0b1d7d050f89fcebe2616c1158aa855"
+      "CH031": "3820cb342ec523aa483c17317f0f673bc589b9edab7f9aa4cf5858b2a37be83d"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH030_3a276ab48bb4934e.json",
-    "receipt_sha256": "a1a9948b31b3ebf09ab2a5d95eaff8de1e6df55539be7854241390a0f75a4642"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH031_8c37f18b05fd66ac.json",
+    "receipt_sha256": "535da08a2c88edef4dd405894a461fae4dd1ead5db5dd61f91f8a02b25c72a7b"
   }
 }
