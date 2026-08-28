@@ -45,6 +45,12 @@ CURRENT_ADDITIONS = {
     "tests/novel_automation/test_prewrite_integrity_regressions.py": "test",
     "tests/novel_automation/test_promotion_preflight.py": "test",
     "tests/novel_automation/test_promotion_preflight_diagnostics.py": "test",
+
+    # Semantic receipt authority closure. This validator decides whether Web
+    # semantic evidence is admissible; its implementation and regression suite
+    # are production gates and must not drift outside the effective ruleset.
+    "scripts/novel_automation/git_review_receipt.py": "runtime",
+    "tests/novel_automation/test_git_review_receipt.py": "test",
 }
 HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")
 MUTABLE_OPERATIONAL_REFS = {"workflow/CHARACTER_NAME_REGISTRY.json"}
