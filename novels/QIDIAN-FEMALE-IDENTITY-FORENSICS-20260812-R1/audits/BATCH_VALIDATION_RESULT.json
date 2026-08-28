@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "source_commit": "459b5968e43a78226fe8598625a1a867f14aaf22",
-  "fingerprint": "0495d523e3ca121a4145af1a0a0499cba4505b6e211e345cf594d1066b16b0b1",
+  "source_commit": "b01d7881f512ae4d2d8f4fad642e6935d93c2aad",
+  "fingerprint": "a3687ed830e2898add938cf44cb3139cd68bce51fc584c8b979874b14d66bc92",
   "requested_range": "CH047-CH047",
   "promoted_range": null,
   "formal_until_before": 46,
@@ -11,8 +11,7 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH047",
   "blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
   ],
   "chapter_results": [
     {
@@ -43,23 +42,77 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "开章用“钱还能继续扣，但人不能改”直接把制度矛盾落到林茵和周远身上，后续规则拆分始终由对话、迟疑和具体选择推动；没有回到连续系统弹窗式说明，中文节奏自然。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "严格承接CH046末尾同一份七年长期保险与同一对伴侣，继续保持婚姻登记复核、共同生活事实已核验但保险和财产高风险权限未恢复的状态；结尾只开启CH048共同财产处分，没有提前完成后续五层总结。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "唐简宁没有替周远签字或为了公平感强行执行受益人变更，而是要求保险公司说明具体缺失门槛；周远持续担心局部承认扩大为完整身份承接，林茵则既希望关系被承认又拒绝趁身份争议获得过度利益，延续CH046已建立的两种风险偏好。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "冲突依次从扣款与变更的不对称、七年履行事实、四项处分门槛推进到暂缓本身也可能影响保险金归属，阶段结果明确但并未过度解决；章末房产中介的一条消息立即把同一矛盾升级为共同财产的大额不可逆处分。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "“能停掉钱却不能改受益人”形成易懂但不简单的矛盾，唐简宁随后把缴费、账户控制和未来权益处分拆成三种不同动作；林茵最后追问周远变更受益人的真实动机，使制度拆分后仍保留亲密关系内部的伦理张力。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "周远七年保单、林茵拟受益人、账户扣款与共同房产均从本项目CH046结尾及VOL02 G2规划自然展开，没有引入外部作品专名、人物链、独特事件模板或可识别近邻表达。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "章节没有采用保险公司突然放行、上级特批或身份真伪反转解决冲突，而是承认历史履行、保留申请意向并冻结高风险执行；推进仍围绕本书独有的事实、权限与责任分离逻辑。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "七年缴费、当前账户控制、受益人变更三行先把复杂问题压缩成清晰层次，随后用人物问答逐步增加门槛；“冻结不是没有决定，拖一天也可能改变结果”准确点出时间风险，信息密度高但可跟随。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "服务器精确绑定CH047候选SHA256 adebe4128eff…，正文非空白字符实测2486，处于2200-2600合同区间；AI Texture扫描PASS且0 warning，开章冲突明确，中段有可见制度推进，结尾共同财产处分形成下一章强钩子。"
+            ]
+          }
+        },
         "fact_delta": null,
         "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+          "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
         ],
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_我的身份被判给了另一个人/novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1/章节审查/CH047_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_sha256": "e687150733d298de2bf65fae824180d05bf3f437040b5672e325d426ee7bfe05",
+        "draft_sha256": "adebe4128effec174cd225fe8458fd66fc19d52c670ab9ad5b104790e1794328",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH047_缴费不是改人的权利.md",
@@ -70,7 +123,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-28T02:54:42.041935+00:00",
+  "checked_at": "2026-08-28T02:56:04.036303+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
