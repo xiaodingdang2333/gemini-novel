@@ -14,7 +14,7 @@ from .project_identity import (
 )
 from .promotion import apply_successful_promotion
 from .promotion_finalize import finalize_promoted_project, rollback_project_on_error
-from .promotion_preflight import preflight_successful_promotion
+from .promotion_preflight import PromotionPreflightError, preflight_successful_promotion
 from .quality_extensions import attach_quality_extension_to_status, run_quality_extensions
 from .receipts import same_fingerprint, write_receipts
 from .status import build_status
@@ -74,6 +74,31 @@ def _blocked_only_status(status: dict[str, Any]) -> dict[str, Any]:
         blocking_reasons=reasons, chapter_results=status.get("chapter_results", []),
         validation_results=status.get("validation_results"), batch_first_blocked_chapter=status.get("batch_first_blocked_chapter"),
         batch_blocking_reasons=status.get("batch_blocking_reasons", []), needs_owner_action=False, retryable=False,
+        project_state_sha256=status.get("project_state_sha256"),
+    )
+    quality = status.get("quality_extension_results")
+    return attach_quality_extension_to_status(blocked, quality) if isinstance(quality, dict) else blocked
+
+
+def _promotion_preflight_blocked_status(status: dict[str, Any], exc: PromotionPreflightError) -> dict[str, Any]:
+    """Persist promotion dry-run failures as ordinary project blockers.
+
+    Preflight is part of the project quality contract, not a dispatcher crash.
+    Keeping it in AUTOMATION_STATUS makes the exact failure visible without
+    requiring journal access and prevents unrelated branch noise from obscuring
+    the current project's blocker.
+    """
+    rows = list(status.get("validation_results") or status.get("chapter_results") or [])
+    first = str(rows[0].get("chapter")) if rows else status.get("first_blocked_chapter")
+    reason = str(exc)
+    blocked = build_status(
+        project_id=status["project_id"], project_path=status["project_path"], branch=status["branch"],
+        workflow_version=status["workflow_version"], validation_profile=status.get("validation_profile"),
+        formal_until_before=int(status["formal_until_before"]), formal_until_after=int(status["formal_until_before"]),
+        status="BLOCKED", input_commit=status.get("input_commit"), discovered_range=status.get("discovered_range"),
+        processed_range=None, first_blocked_chapter=first, blocking_reasons=(reason,),
+        chapter_results=(), validation_results=rows, batch_first_blocked_chapter=first,
+        batch_blocking_reasons=(reason,), needs_owner_action=False, retryable=True,
         project_state_sha256=status.get("project_state_sha256"),
     )
     quality = status.get("quality_extension_results")
@@ -153,33 +178,46 @@ def dispatch_checked_out_repository(*, repo_root: Path, branch: str, input_commi
             results.append({"project_id": project.identity.project_id, "status": "IDLE", "payload": status, "detail": "NO_MATERIAL_CHANGE"})
             continue
         if status["status"] == "PASS":
-            preflight_successful_promotion(
-                repo_root=repo_root,
-                project_root=project.root,
-                manifest=project.manifest,
-                project_state_path=state_path,
-                status_payload=status,
-            )
-            with rollback_project_on_error(project.root):
-                apply_successful_promotion(
-                    project_root=project.root,
-                    manifest=project.manifest,
-                    project_state_path=state_path,
-                    status_payload=status,
-                )
-                finalize_promoted_project(
+            try:
+                preflight_successful_promotion(
                     repo_root=repo_root,
                     project_root=project.root,
                     manifest=project.manifest,
                     project_state_path=state_path,
                     status_payload=status,
                 )
+            except PromotionPreflightError as exc:
+                status = _promotion_preflight_blocked_status(status, exc)
+                if same_fingerprint(status_path, status["fingerprint"]):
+                    results.append({"project_id": project.identity.project_id, "status": "UNCHANGED", "payload": status})
+                    continue
                 write_receipts(
                     receipt_dir=receipt_dir,
                     status_payload=status,
-                    run_payload=status,
-                    failure_payload=None,
+                    run_payload=None,
+                    failure_payload=status,
                 )
+            else:
+                with rollback_project_on_error(project.root):
+                    apply_successful_promotion(
+                        project_root=project.root,
+                        manifest=project.manifest,
+                        project_state_path=state_path,
+                        status_payload=status,
+                    )
+                    finalize_promoted_project(
+                        repo_root=repo_root,
+                        project_root=project.root,
+                        manifest=project.manifest,
+                        project_state_path=state_path,
+                        status_payload=status,
+                    )
+                    write_receipts(
+                        receipt_dir=receipt_dir,
+                        status_payload=status,
+                        run_payload=status,
+                        failure_payload=None,
+                    )
         else:
             failure = status if status["status"] in {"BLOCKED", "NEEDS_OWNER", "INTERNAL_ERROR"} else None
             write_receipts(

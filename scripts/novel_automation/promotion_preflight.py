@@ -3,6 +3,8 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
+import subprocess
+import sys
 import tempfile
 from contextlib import contextmanager
 from pathlib import Path
@@ -32,6 +34,59 @@ def _project_tree_fingerprint(project_root: Path) -> str:
             rows.append({"path": rel, "kind": "dir", "value": ""})
     payload = json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _structured_json_objects(text: str) -> list[dict[str, Any]]:
+    """Extract top-level JSON objects from mixed validator stdout/stderr."""
+    decoder = json.JSONDecoder()
+    objects: list[dict[str, Any]] = []
+    index = 0
+    while index < len(text):
+        start = text.find("{", index)
+        if start < 0:
+            break
+        try:
+            value, consumed = decoder.raw_decode(text[start:])
+        except json.JSONDecodeError:
+            index = start + 1
+            continue
+        if isinstance(value, dict):
+            objects.append(value)
+        index = start + consumed
+    return objects
+
+
+def _exact_post_validation_diagnostic(repo_root: Path) -> str | None:
+    """Re-run the canonical validator on the simulated promoted tree and capture its root blocker."""
+    command = [
+        sys.executable,
+        str(repo_root / "scripts/novel_quality_runtime/validate_workflow.py"),
+        str(repo_root),
+    ]
+    completed = subprocess.run(
+        command,
+        cwd=repo_root,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    mixed = "\n".join(part for part in (completed.stdout, completed.stderr) if part)
+    blocked = [
+        item for item in _structured_json_objects(mixed)
+        if item.get("result") == "BLOCKED" and isinstance(item.get("code"), str)
+    ]
+    if not blocked:
+        return None
+    root = blocked[0]
+    code = str(root["code"])
+    detail = root.get("detail")
+    if detail is None:
+        return code
+    if isinstance(detail, str):
+        compact = detail
+    else:
+        compact = json.dumps(detail, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return f"{code}:{compact}"
 
 
 @contextmanager
@@ -75,13 +130,20 @@ def preflight_successful_promotion(
                 project_state_path=project_state_path,
                 status_payload=status_payload,
             )
-            finalize_promoted_project(
-                repo_root=repo_root,
-                project_root=project_root,
-                manifest=manifest,
-                project_state_path=project_state_path,
-                status_payload=status_payload,
-            )
+            try:
+                finalize_promoted_project(
+                    repo_root=repo_root,
+                    project_root=project_root,
+                    manifest=manifest,
+                    project_state_path=project_state_path,
+                    status_payload=status_payload,
+                )
+            except Exception as exc:
+                exact = _exact_post_validation_diagnostic(repo_root)
+                detail = exact or str(exc)
+                raise PromotionPreflightError(
+                    f"PROMOTION_PREFLIGHT_FAILED:{type(exc).__name__}:{detail}"
+                ) from exc
             state = json.loads(project_state_path.read_text(encoding="utf-8-sig"))
             formal_rows = []
             formal_root = project_root / str(manifest["formal_directory"])
@@ -103,6 +165,8 @@ def preflight_successful_promotion(
                 "next_chapter": state.get("next_chapter"),
                 "formal_chapters": formal_rows,
             }
+    except PromotionPreflightError:
+        raise
     except Exception as exc:
         raise PromotionPreflightError(f"PROMOTION_PREFLIGHT_FAILED:{type(exc).__name__}:{exc}") from exc
 

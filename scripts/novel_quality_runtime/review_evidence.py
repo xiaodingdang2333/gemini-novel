@@ -32,13 +32,22 @@ def formal_path(project: Path, chapter: str) -> Path:
     return matches[0]
 
 
-def exact_chapter_sha_map(project: Path, start: int, end: int) -> dict[str, str]:
+def exact_chapter_sha_map(
+    project: Path,
+    start: int,
+    end: int,
+    *,
+    chapter_sha256_override: dict[str, str] | None = None,
+) -> dict[str, str]:
     if start < 1 or end < start:
         raise ReviewEvidenceError(f"REVIEW_RANGE_INVALID:{start}:{end}")
-    return {
-        f"CH{number:03d}": sha256_file(formal_path(project, f"CH{number:03d}"))
-        for number in range(start, end + 1)
-    }
+    overrides = chapter_sha256_override or {}
+    result: dict[str, str] = {}
+    for number in range(start, end + 1):
+        chapter = f"CH{number:03d}"
+        override = overrides.get(chapter)
+        result[chapter] = override if override is not None else sha256_file(formal_path(project, chapter))
+    return result
 
 
 def parse_range(value: object) -> tuple[int, int]:
@@ -65,6 +74,7 @@ def validate_range_review(
     expected_start: int | None = None,
     expected_end: int | None = None,
     formal_until: int | None = None,
+    chapter_sha256_override: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     if not path.is_file():
         raise ReviewEvidenceError(f"REVIEW_FILE_MISSING:{path}")
@@ -84,7 +94,12 @@ def validate_range_review(
         raise ReviewEvidenceError(f"REVIEW_RANGE_END_MISMATCH:{path.name}:{end}:{expected_end}")
     if formal_until is not None and end > formal_until:
         raise ReviewEvidenceError(f"REVIEW_RANGE_EXCEEDS_FORMAL:{path.name}:{end}:{formal_until}")
-    expected_sha = exact_chapter_sha_map(project, start, end)
+    expected_sha = exact_chapter_sha_map(
+        project,
+        start,
+        end,
+        chapter_sha256_override=chapter_sha256_override,
+    )
     if payload.get("chapter_sha256") != expected_sha:
         raise ReviewEvidenceError(f"REVIEW_CHAPTER_SHA_MISMATCH:{path.name}")
 
@@ -126,6 +141,18 @@ def _volume_range(project: Path, stage: dict[str, Any]) -> tuple[int, int]:
     if not ranges:
         raise ReviewEvidenceError(f"VOLUME_STAGE_RANGE_MISSING:{volume_id}")
     return min(row[0] for row in ranges), max(row[1] for row in ranges)
+
+
+def due_review_names(project: Path, *, number: int, stage: dict[str, Any]) -> tuple[str, ...]:
+    expected: list[str] = []
+    if number % 5 == 0:
+        expected.append("SMALL_REVIEW")
+    _, volume_end = _volume_range(project, stage)
+    if number == volume_end:
+        expected.append("VOLUME_DEEP_REVIEW")
+    if number % 100 == 0:
+        expected.append("GLOBAL_REVIEW")
+    return tuple(expected)
 
 
 def due_review_spec(project: Path, *, number: int, review_name: str, stage: dict[str, Any]) -> tuple[str, int, int]:
@@ -182,6 +209,7 @@ def find_due_review(
     number: int,
     stage: dict[str, Any],
     review_name: str,
+    chapter_sha256_override: dict[str, str] | None = None,
 ) -> tuple[Path, dict[str, Any]]:
     expected_type, start, end = due_review_spec(project, number=number, review_name=review_name, stage=stage)
     audits = project / "audits"
@@ -206,6 +234,7 @@ def find_due_review(
                 expected_type=expected_type,
                 expected_start=start,
                 expected_end=end,
+                chapter_sha256_override=chapter_sha256_override,
             )
         except ReviewEvidenceError:
             continue
