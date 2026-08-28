@@ -39,7 +39,10 @@ SPECIAL_OWNER_APPROVAL_SCOPES = {
 }
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _SESSION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{15,127}$")
-_PLACEHOLDER_RE = re.compile(r"(todo|tbd|placeholder|待补|无问题|全部通过|同上|模板)", re.IGNORECASE)
+_PLACEHOLDER_MARKER_RE = re.compile(
+    r"^(?:todo|tbd|placeholder|待补(?:充)?|无问题|全部通过|同上|模板)\s*(?:[:：,，。.!！]|$)",
+    re.IGNORECASE,
+)
 
 
 def raw_sha256(path: Path) -> str:
@@ -85,6 +88,19 @@ def _parse_timestamp(value: Any) -> datetime | None:
     return parsed
 
 
+def _is_placeholder_message(message: str) -> bool:
+    """Reject placeholder markers without banning ordinary words used inside real evidence.
+
+    The old substring regex rejected any finding containing Chinese words such as
+    ``模板`` or ``待补`` even when they appeared in a substantive sentence like
+    ``没有复制外部作品的事件模板``. Placeholder detection is now marker-oriented:
+    generic evidence such as ``全部通过，没有问题`` or ``模板：待补`` still fails
+    closed, while chapter-specific analysis may discuss templates or missing-item
+    concepts in normal prose.
+    """
+    return bool(_PLACEHOLDER_MARKER_RE.match(message.strip()))
+
+
 def _finding_messages(value: Any, *, require_nonempty: bool = True) -> list[str] | None:
     if not isinstance(value, list) or (require_nonempty and not value):
         return None
@@ -102,7 +118,7 @@ def _finding_messages(value: Any, *, require_nonempty: bool = True) -> list[str]
             message = finding["message"].strip()
         else:
             return None
-        if len(message) < 8 or _PLACEHOLDER_RE.search(message):
+        if len(message) < 8 or _is_placeholder_message(message):
             return None
         messages.append(message)
     return messages
