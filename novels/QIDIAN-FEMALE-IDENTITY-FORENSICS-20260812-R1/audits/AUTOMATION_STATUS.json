@@ -3,8 +3,8 @@
   "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "project_path": "novels/QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
   "branch": "novel/我的身份被判给了另一个人",
-  "input_commit": "f71b0455c08e6351eeed2a796dab45df16f0cef5",
-  "source_commit": "f71b0455c08e6351eeed2a796dab45df16f0cef5",
+  "input_commit": "03231b3cf2539917d749930bb9941bb9720cbd64",
+  "source_commit": "03231b3cf2539917d749930bb9941bb9720cbd64",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.0",
@@ -18,11 +18,13 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH050",
   "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_MISSING:CH050"
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_RECEIPT_MISSING"
   ],
   "batch_first_blocked_chapter": "CH050",
   "batch_blocking_reasons": [
-    "WEB_SESSION_HANDOFF_MISSING:CH050"
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_RECEIPT_MISSING"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -69,16 +71,15 @@
       },
       "result": "BLOCKED",
       "reasons": [
-        "DUE_CYCLE_REVIEW_MISSING_OR_INVALID:SMALL_REVIEW:DUE_REVIEW_EXACT_MATCH_COUNT:SMALL_REVIEW:CH050:0",
         "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
         "SEMANTIC_REVIEW_RECEIPT_MISSING"
       ]
     }
   ],
-  "fingerprint": "48320e849b79bdf8a45e31da794cf41afca86914ee635a8fa75216215a71f3a7",
+  "fingerprint": "e8c28ac8ddaded8c637e12eb8c80569efbd6f05496993e0bc6831754e3e5fd9c",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-28T03:42:30.027996+00:00",
+  "checked_at": "2026-08-28T03:44:30.449671+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "74f774c6060fdd29d8f6bb8751ae6c1d8a1ecbd5611bb256404be9d921377398",
@@ -86,7 +87,7 @@
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
-    "status": "BLOCKED",
+    "status": "PASS",
     "range": "CH050",
     "legacy_default": false,
     "config": {
@@ -127,17 +128,17 @@
     "isolated_review": {
       "required": true,
       "reason": "STABLE_BOUNDARY_CH050",
-      "deferred": false,
+      "deferred": true,
       "evidence": null
     },
-    "blocking_reasons": [
-      "WEB_SESSION_HANDOFF_MISSING:CH050"
+    "blocking_reasons": [],
+    "warnings": [
+      "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
     ],
-    "warnings": [],
     "chapter_sha256": {
       "CH050": "06b08c3bf9092cf1d28ac73118aca35e03cfd82dfca77680a4736d547b8ba252"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH050_4001193e35450ac7.json",
-    "receipt_sha256": "e5444b83d5eef6b1343fbceeb891a8d243ddada8f38585c9fa099140084dbcc9"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH050_3c6a67f08c82a686.json",
+    "receipt_sha256": "800bf629dbba6b6e390294bb83d0bea26145ffcc1d86ab3bf1d6dea3a26d6847"
   }
 }
