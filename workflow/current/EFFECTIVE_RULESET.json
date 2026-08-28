@@ -21,7 +21,7 @@
     "server-integration/schemas/server-write-request.schema.json",
     "server-integration/schemas/project-upload-fields.schema.json"
   ],
-  "required_rule_file_count": 161,
+  "required_rule_file_count": 163,
   "required_rule_files": [
     {
       "path": ".github/workflows/long-batch-execution-policy.yml",
@@ -117,6 +117,11 @@
       "path": "scripts/novel_automation/batch_artifacts.py",
       "role": "runtime",
       "git_blob_sha": "3bbf44fd350bc733455f880d25e7d1f1eb6b2fb6"
+    },
+    {
+      "path": "scripts/novel_automation/git_review_receipt.py",
+      "role": "runtime",
+      "git_blob_sha": "f39df96d8c5d632d8b38546fd89b93bf0371b9e9"
     },
     {
       "path": "scripts/novel_automation/isolated_review.py",
@@ -221,7 +226,7 @@
     {
       "path": "scripts/novel_quality_runtime/rebuild_effective_ruleset.py",
       "role": "runtime",
-      "git_blob_sha": "6f00c90e87ece8cb09f597cd3e0c9d2ec84c814e"
+      "git_blob_sha": "b088efa2a62b52c377f51f7b3a168d0724d74b73"
     },
     {
       "path": "scripts/novel_quality_runtime/review_evidence.py",
@@ -427,6 +432,11 @@
       "path": "tests/novel_automation/test_editorial_readiness.py",
       "role": "test",
       "git_blob_sha": "aaedb5bcc07a483761d120526b193dffceaf91b2"
+    },
+    {
+      "path": "tests/novel_automation/test_git_review_receipt.py",
+      "role": "test",
+      "git_blob_sha": "bc608a216d4070f7e87411ae337269abdda6ebdd"
     },
     {
       "path": "tests/novel_automation/test_isolated_codex_cli.py",
