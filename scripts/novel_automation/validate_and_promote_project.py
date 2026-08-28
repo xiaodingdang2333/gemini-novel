@@ -103,8 +103,12 @@ def _candidate_due_review_reasons(
     try:
         contract = read_review_json(plan.task_path)
         stage_ref = str(contract.get("story_stage_ref") or "")
+        if not stage_ref:
+            # Legacy/generic task artifacts do not claim the current story-stage
+            # due-review model. Preserve their compatibility path.
+            return []
         stage_path = project_root / stage_ref
-        if not stage_ref or not stage_path.is_file():
+        if not stage_path.is_file():
             return ["DUE_REVIEW_STAGE_BINDING_INVALID"]
         stage = read_review_json(stage_path)
         number = int(plan.chapter[2:])
@@ -358,6 +362,7 @@ def validate_project(
     return build_status(
         project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
         input_commit=input_commit, workflow_version=manifest["workflow_version"],
+        project_state_sha256=project_state_sha256,
         validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
         formal_until_after=chapters[-1].number, discovered_range=discovered_range,
         processed_range=discovered_range, status="PASS", first_blocked_chapter=None,
