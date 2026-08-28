@@ -31,6 +31,20 @@ CURRENT_ADDITIONS = {
     "workflow/current/CHARACTER_NAME_DECISION.schema.json": "schema",
     "scripts/novel_quality_runtime/validate_character_name_gate.py": "runtime",
     "tests/novel_automation/test_workflow_314_character_name_gate.py": "test",
+
+    # Systemic promotion-guard closure. These files directly decide whether a
+    # candidate chapter can advance, which review evidence is due, and whether a
+    # promotion failure is visible to operators. They must therefore remain
+    # cryptographically bound to the active 3.1.4 ruleset.
+    "scripts/novel_automation/novel_dispatcher.py": "runtime",
+    "scripts/novel_automation/prewrite_integrity.py": "runtime",
+    "scripts/novel_automation/promotion_preflight.py": "runtime",
+    "scripts/novel_automation/validate_and_promote_project.py": "runtime",
+    "tests/novel_automation/test_candidate_due_review_regressions.py": "test",
+    "tests/novel_automation/test_preflight_status_regression.py": "test",
+    "tests/novel_automation/test_prewrite_integrity_regressions.py": "test",
+    "tests/novel_automation/test_promotion_preflight.py": "test",
+    "tests/novel_automation/test_promotion_preflight_diagnostics.py": "test",
 }
 HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")
 MUTABLE_OPERATIONAL_REFS = {"workflow/CHARACTER_NAME_REGISTRY.json"}
