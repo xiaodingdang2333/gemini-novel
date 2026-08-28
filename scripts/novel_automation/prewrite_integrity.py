@@ -8,11 +8,29 @@ from typing import Any
 from scripts.novel_quality_runtime.workflow_common import canonical_sha256
 
 
+_CURRENT_CONTRACT_MARKERS = {
+    "contract_state",
+    "contract_content_sha256",
+    "chapter_id",
+    "planned_chapter_id",
+}
+
+
 def _read_json_object(path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text(encoding="utf-8-sig"))
     if not isinstance(payload, dict):
         raise ValueError(f"PREWRITE_JSON_OBJECT_REQUIRED:{path}")
     return payload
+
+
+def is_current_immutable_contract(contract: dict[str, Any]) -> bool:
+    """Distinguish current immutable chapter contracts from legacy/task fixtures.
+
+    Historical and generic task artifacts may be valid JSON objects without the
+    immutable-contract fields. They remain governed by their compatibility path.
+    Once any current-contract marker is present, validation is fail-closed.
+    """
+    return bool(_CURRENT_CONTRACT_MARKERS.intersection(contract))
 
 
 def canonical_contract_sha256(contract: dict[str, Any]) -> str:
@@ -48,11 +66,12 @@ def validate_prewrite_integrity(
     contract_path: Path,
     authorization_path: Path,
 ) -> list[str]:
-    """Validate immutable contract and authorization integrity before quality review.
+    """Validate current immutable contract and authorization integrity before quality review.
 
-    These are the same integrity facts later required by the formal chapter
-    pipeline, but they are checked while the chapter is still a candidate so a
-    bad derived hash can never survive until promotion preflight.
+    Current 3.1.x immutable contracts are checked with the same canonical digest
+    semantics later required by the formal chapter pipeline. Legacy/generic task
+    artifacts that do not claim this contract model stay on their compatibility
+    path rather than being retroactively rebound.
     """
     reasons: list[str] = []
     if not contract_path.is_file() or not authorization_path.is_file():
@@ -62,6 +81,9 @@ def validate_prewrite_integrity(
         authorization = _read_json_object(authorization_path)
     except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
         return ["PREWRITE_INTEGRITY_JSON_INVALID"]
+
+    if not is_current_immutable_contract(contract):
+        return reasons
 
     actual_contract_sha = canonical_contract_sha256(contract)
     if contract.get("contract_content_sha256") != actual_contract_sha:
