@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
   "status": "PASS",
-  "range": "CH027",
+  "range": "CH050",
   "legacy_default": false,
   "config": {
     "opening_review_required": true,
@@ -34,23 +34,29 @@
   "project_requirements_effective_sha256": "ddf1f9ec72a99cf28cd1be53b56f8930d13c645f7daab20f16a65b5a6a224565",
   "project_requirements_compliance": null,
   "ai_texture_scan": {
-    "ref": "audits/AI_TEXTURE_SCAN_CH027.json",
-    "sha256": "20397a4eb952b9aa056485998f7b3b57c029a4aac34f6e6b2b930a8c76a456fa",
+    "ref": "audits/AI_TEXTURE_SCAN_CH050.json",
+    "sha256": "15f53533d22d973c17efb59327ea64380a3b70a7007f70c6cbbbc3846a13e57e",
     "result": "PASS",
     "warning_count": 0
   },
   "isolated_review": {
-    "required": false,
-    "reason": null,
+    "required": true,
+    "reason": "STABLE_BOUNDARY_CH050",
     "deferred": false,
-    "evidence": null
+    "evidence": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH050.json",
+      "sha256": "70ddbfcc244d66639a947eb46295b8f84de653b8a1812f4033dd8fb37a57ce1e",
+      "result": "PASS",
+      "review_reason": "STABLE_BOUNDARY_CH050",
+      "executor": "codex-cli-0.146.0:configured-default-model"
+    }
   },
   "blocking_reasons": [],
   "warnings": [],
   "chapter_sha256": {
-    "CH027": "aac9682f091bd0a7fcee3dfc6fb5cf31c8f0ae7e1f4464f75f885e3c461c4db2"
+    "CH050": "96411a0816b69a77be30bf218b412d6857a9eea51dfdadfb347b4da03ff17dca"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH027_2735abdf50ee271d.json",
-  "receipt_sha256": "aed900fce8ecc89fd2e5c84b33dfec7705a4f6ed925f5ad82e5863f8e456efb2",
-  "generated_at": "2026-08-25T15:51:20.918164+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH050_ffd2f9a46351dc02.json",
+  "receipt_sha256": "93f4a60fb4ac744991ce958c791e40eada26afd7eaaae5bec2a2f85c200b7559",
+  "generated_at": "2026-08-28T03:53:29.009696+00:00"
 }

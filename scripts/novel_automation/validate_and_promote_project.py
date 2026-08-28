@@ -6,6 +6,13 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
+from scripts.novel_quality_runtime.review_evidence import (
+    ReviewEvidenceError,
+    due_review_names,
+    find_due_review,
+    read_json as read_review_json,
+)
+
 from .discovery import (
     continuous_draft_range,
     detect_gap_after_start,
@@ -22,6 +29,7 @@ from .length_contract import (
     load_length_contract,
     validate_length,
 )
+from .prewrite_integrity import validate_prewrite_integrity
 from .semantic_review import SemanticReviewer, UnavailableSemanticReviewer, validate_semantic_result
 from .status import build_status, validate_formal_state_consistency
 from .validation_plan import build_validation_plan, validate_prerequisites
@@ -83,14 +91,70 @@ def _retrospective_length_exception(
     )
 
 
+def _candidate_due_review_reasons(
+    *,
+    project_root: Path,
+    manifest: dict[str, Any],
+    plan: Any,
+    candidate_sha256: dict[str, str],
+) -> list[str]:
+    if plan.retrospective_import or not plan.task_path.is_file():
+        return []
+    try:
+        contract = read_review_json(plan.task_path)
+        stage_ref = str(contract.get("story_stage_ref") or "")
+        if not stage_ref:
+            # Legacy/generic task artifacts do not claim the current story-stage
+            # due-review model. Preserve their compatibility path.
+            return []
+        stage_path = project_root / stage_ref
+        if not stage_path.is_file():
+            return ["DUE_REVIEW_STAGE_BINDING_INVALID"]
+        stage = read_review_json(stage_path)
+        number = int(plan.chapter[2:])
+        expected = due_review_names(project_root, number=number, stage=stage)
+    except (ReviewEvidenceError, OSError, ValueError) as exc:
+        return [f"DUE_REVIEW_SCHEDULE_INVALID:{exc}"]
+
+    reasons: list[str] = []
+    for review_name in expected:
+        try:
+            find_due_review(
+                project=project_root,
+                project_id=str(manifest["project_id"]),
+                number=number,
+                stage=stage,
+                review_name=review_name,
+                chapter_sha256_override=candidate_sha256,
+            )
+        except ReviewEvidenceError as exc:
+            reasons.append(f"DUE_CYCLE_REVIEW_MISSING_OR_INVALID:{review_name}:{exc}")
+    return reasons
+
+
 def _validate_one_plan(
     *,
     project_root: Path,
     manifest: dict[str, Any],
     plan: Any,
     reviewer: SemanticReviewer,
+    candidate_sha256: dict[str, str],
 ) -> dict[str, Any]:
     reasons = list(validate_prerequisites(plan))
+    if not plan.retrospective_import:
+        reasons.extend(validate_prewrite_integrity(
+            project_root=project_root,
+            chapter=plan.chapter,
+            contract_path=plan.task_path,
+            authorization_path=plan.authorization_path,
+        ))
+        reasons.extend(_candidate_due_review_reasons(
+            project_root=project_root,
+            manifest=manifest,
+            plan=plan,
+            candidate_sha256=candidate_sha256,
+        ))
+
     try:
         text = plan.draft_path.read_text(encoding="utf-8-sig")
     except (OSError, UnicodeDecodeError):
@@ -258,8 +322,20 @@ def validate_project(
         )
 
     plans = build_validation_plan(project_root, manifest, [chapter.path for chapter in chapters])
+    candidate_sha256: dict[str, str] = {}
+    for plan in plans:
+        try:
+            candidate_sha256[plan.chapter] = hashlib.sha256(plan.draft_path.read_bytes()).hexdigest()
+        except OSError:
+            continue
     chapter_results = [
-        _validate_one_plan(project_root=project_root, manifest=manifest, plan=plan, reviewer=reviewer)
+        _validate_one_plan(
+            project_root=project_root,
+            manifest=manifest,
+            plan=plan,
+            reviewer=reviewer,
+            candidate_sha256=candidate_sha256,
+        )
         for plan in plans
     ]
     first_blocked_row = next((row for row in chapter_results if row["result"] != "PASS"), None)
@@ -286,6 +362,7 @@ def validate_project(
     return build_status(
         project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
         input_commit=input_commit, workflow_version=manifest["workflow_version"],
+        project_state_sha256=project_state_sha256,
         validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
         formal_until_after=chapters[-1].number, discovered_range=discovered_range,
         processed_range=discovered_range, status="PASS", first_blocked_chapter=None,

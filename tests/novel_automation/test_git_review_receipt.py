@@ -138,6 +138,27 @@ class GitReviewReceiptTests(unittest.TestCase):
         self._write_receipt(placeholder)
         self.assertIn("SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:continuity", self._validate().required_revisions)
 
+        explicit_template_placeholder = self._receipt()
+        explicit_template_placeholder["dimensions"]["source_contamination"]["findings"] = ["模板：待补具体来源污染证据"]
+        self._write_receipt(explicit_template_placeholder)
+        self.assertIn(
+            "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination",
+            self._validate().required_revisions,
+        )
+
+    def test_substantive_template_word_inside_finding_is_not_placeholder(self) -> None:
+        payload = self._receipt()
+        payload["dimensions"]["source_contamination"]["findings"] = [
+            "人物、保险事件与共同房产均由当前项目连续展开，没有复制外部作品专名、独特事件模板或近邻表达。"
+        ]
+        self._write_receipt(payload)
+        result = self._validate()
+        self.assertEqual(result.status, "PASS")
+        self.assertNotIn(
+            "SEMANTIC_REVIEW_DIMENSION_EVIDENCE_INVALID:source_contamination",
+            result.required_revisions,
+        )
+
     def test_full_text_execution_evidence_is_required(self) -> None:
         payload = self._receipt()
         payload["review_execution"]["full_text_read"] = False

@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "project_id": "QIDIAN-FEMALE-IDENTITY-FORENSICS-20260812-R1",
+  "workflow_version": "3.1.4",
+  "review_type": "P8_ROLLING_DETAIL",
+  "source_commit": "d0428288c362f8192d2ce95b34868b0264a60282",
+  "trigger": {
+    "chapter": "CH040",
+    "from_volume_id": "VOL01",
+    "to_volume_id": "VOL02",
+    "deep_review_ref": "audits/VOL01_CH001_CH040_DEEP_REVIEW.json",
+    "deep_review_result": "PASS"
+  },
+  "major_change_triggered": false,
+  "major_change_checks": {
+    "ending_change": false,
+    "core_character_route_change": false,
+    "main_route_change": false,
+    "current_volume_result_change": false,
+    "major_volume_count_change": false,
+    "important_character_entry_order_change": false
+  },
+  "inherited_constraints": [
+    "VOL02开头必须迅速落到重大案件关键证人的具体程序动作，不能连续数章解释47条统计。",
+    "唐简宁独立签署、主要资产处分与排他亲属权限仍冻结，不得随换卷静默恢复。",
+    "关键证人的身份连续性争议不得直接写成证言虚假或原重大案件错判。",
+    "47条桥接链必须逐条区分合理桥接、历史制度能力不足与真正不当覆盖，不得统一归罪澄序。",
+    "M-17、7C19、最终匹配、十五年前降权和417职业责任等长线债务随具体案件渐进推进。",
+    "继续保留第二唐简宁独立的八年生活与非删除合作前提。"
+  ],
+  "input_locks": {
+    "vol02_group_plan_ref": "L1_卷层/VOL02_谁有资格替你签字.md",
+    "vol02_group_plan_sha256": "4649b27ee979fa95bf56fd9eaf05a7f37a12115579d3bdba1c0d219ee8894875",
+    "vol03_direction_plan_ref": "L1_卷层/VOL03_这个人的债谁来还.md",
+    "vol03_direction_plan_sha256": "9c6571378385d3315a0d0740675456d918de8765f356bf63295af095cde84252"
+  },
+  "output_locks": {
+    "current_volume_plan_ref": "L1_卷层/VOL02_谁有资格替你签字.md",
+    "current_volume_plan_sha256": "d0ddeaf4e47ba5700b73beba095868d72784dc0fdc8973812408dcafa2b1215d",
+    "next_volume_plan_ref": "L1_卷层/VOL03_这个人的债谁来还.md",
+    "next_volume_plan_sha256": "93525a5bd206499f27c46505a6b4581513ed7a1d285ca15b94b2e1eaef0b4817",
+    "story_stage_refs": [
+      "L2_故事阶段/VOL02_STAGE01.json",
+      "L2_故事阶段/VOL02_STAGE02.json",
+      "L2_故事阶段/VOL02_STAGE03.json",
+      "L2_故事阶段/VOL02_STAGE04.json"
+    ],
+    "chapter_range": "CH041-CH080"
+  },
+  "result": "PASS",
+  "human_action_required": false,
+  "created_at": "2026-08-27T21:20:00+08:00"
+}

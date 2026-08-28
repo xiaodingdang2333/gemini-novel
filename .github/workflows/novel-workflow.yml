@@ -71,6 +71,11 @@ jobs:
           python tests/novel_automation/test_contiguous_pass_prefix.py
           python tests/novel_automation/test_promotion.py
           python tests/novel_automation/test_promotion_finalize.py
+          python tests/novel_automation/test_promotion_preflight.py
+          python tests/novel_automation/test_prewrite_integrity_regressions.py
+          python tests/novel_automation/test_candidate_due_review_regressions.py
+          python tests/novel_automation/test_preflight_status_regression.py
+          python tests/novel_automation/test_promotion_preflight_diagnostics.py
           python tests/novel_automation/test_formal_change_gate.py
       - name: Run 3.1.4 quality convergence regression tests
         run: python tests/novel_automation/test_workflow_314_quality_convergence.py
