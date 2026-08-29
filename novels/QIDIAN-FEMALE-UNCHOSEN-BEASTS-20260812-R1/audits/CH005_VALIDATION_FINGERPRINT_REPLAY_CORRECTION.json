@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "3.1.4",
+  "ruleset_id": "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260810_CONVERGENCE",
+  "project_id": "QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
+  "chapter": "CH005",
+  "audit_type": "VALIDATION_FINGERPRINT_DETERMINISTIC_REPLAY_CORRECTION",
+  "status": "CORRECTED_TO_CURRENT_3_1_4_ALGORITHM",
+  "recorded_fingerprint": "1be20cfe3924ca7d5805735032994ce159caf0b729f1bbcdcc163c0420c9ae04",
+  "replayed_base_fingerprint": "a3023e4cea1ea343809d861e31b7374a8d9dbeed85e859e0752d612d44a52ed0",
+  "corrected_fingerprint": "918a372784a29e743a7aaf42317b17f0468675a4d18a076c9ad6e227cb8d3bc5",
+  "input_commit": "24549a72f3cada295313f9384790588ab1b4fc15",
+  "project_state_sha256": "105e2f434ca93eb93ffde004e8903dbe8ba1ef420edd3e3140ae17ea522b3634",
+  "semantic_review": {
+    "ref": "章节审查/CH005_GIT_REVIEW_RECEIPT.json",
+    "sha256": "fa1e0ef415198e8132f624135f9c0ec284ca2f016e7f273c8a2b706473cc523d"
+  },
+  "quality_extension": {
+    "ref": "audits/QUALITY_EXTENSION_CH005_69583de2ec1f3e49.json",
+    "sha256": "8649e10e8ff5bc3d9c74bf8ecb8cfa665af9843ccefb070ef7b0f39b63b7b013"
+  },
+  "algorithm_sources": {
+    "scripts/novel_automation/status.py": "6816766f3f84148bbddcfbb855890472ffdcfd55",
+    "scripts/novel_automation/validate_and_promote_project.py": "57c0d949117471f1084a05c6414b95b043ec9950",
+    "scripts/novel_automation/quality_extensions.py": "d73ce5dedc1f98224750a0f1fb379b621baea6b6",
+    "scripts/novel_automation/server_git_backend.py": "3e9cbb4f5098d60418b4199aaeb8f72e3ac2668e"
+  },
+  "replay_confirmation": {
+    "independent_replay_count": 2,
+    "all_replays_identical": true,
+    "canonical_json": {
+      "ensure_ascii": false,
+      "sort_keys": true,
+      "separators": [
+        ",",
+        ":"
+      ]
+    },
+    "hash": "SHA-256"
+  },
+  "correction_scope": [
+    "evidence/CH005/CHAPTER_EVIDENCE_BUNDLE.json",
+    "状态快照/CH005_AFTER.json",
+    "工程元数据/PROJECT_STATE.json",
+    "提交事务/COMMIT_CH005_R1.json",
+    "工程元数据/EVIDENCE_INDEX.json",
+    "工程元数据/CONTINUITY_STATE.json"
+  ],
+  "prose_or_review_content_changed": false,
+  "corrected_at": "2026-08-29T07:42:00+00:00",
+  "note": "Recorded CH005 fingerprint came from the prior web deterministic reproduction path and did not reproduce under the unchanged current 3.1.4 dispatcher algorithm. This audit preserves the original value and binds the corrected deterministic replay."
+}
