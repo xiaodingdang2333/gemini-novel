@@ -18,7 +18,11 @@ class ServerPreflightTests(unittest.TestCase):
         subprocess.check_call(["git", "config", "user.email", "fixture@example.test"], cwd=repo)
         subprocess.check_call(["git", "config", "user.name", "Fixture"], cwd=repo)
         (repo / "README.md").write_text("fixture\n", encoding="utf-8")
-        subprocess.check_call(["git", "add", "README.md"], cwd=repo)
+        (repo / "workflow").mkdir()
+        (repo / "workflow/PROJECT_REGISTRY.json").write_text(
+            json.dumps({"projects": []}) + "\n", encoding="utf-8"
+        )
+        subprocess.check_call(["git", "add", "README.md", "workflow/PROJECT_REGISTRY.json"], cwd=repo)
         subprocess.check_call(["git", "commit", "-qm", "base"], cwd=repo)
         subprocess.check_call(["git", "branch", "-M", "main"], cwd=repo)
         head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()

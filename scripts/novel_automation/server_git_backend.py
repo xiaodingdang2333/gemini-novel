@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .git_backend import BranchSnapshot, GitBackendError, assert_safe_branch_name
 from .project_identity import is_batch_style_branch
+from .project_registry_lifecycle import validate_registry_snapshot
 
 
 class SubprocessGitBackend:
@@ -61,6 +62,11 @@ class SubprocessGitBackend:
             registry = json.loads(shown.stdout)
         except ValueError as exc:
             raise GitBackendError(f"REGISTRY_READ_FAILED:{registry_ref}:{exc}") from exc
+        try:
+            validate_registry_snapshot(registry)
+        except ValueError as exc:
+            raise GitBackendError(f"REGISTRY_CONTROL_PLANE_INVALID:{exc}") from exc
+        self.audit_registry_production_identity_drift(registry)
         branches: list[str] = []
         for project in registry.get("projects", []):
             if not isinstance(project, dict) or project.get("project_status") != "ACTIVE_PRODUCTION":
@@ -73,6 +79,68 @@ class SubprocessGitBackend:
             if self._git("rev-parse", "--verify", ref, check=False).returncode == 0:
                 branches.append(branch)
         return sorted(set(branches))
+
+    def audit_registry_production_identity_drift(self, registry: dict | None = None) -> None:
+        """Fail before discovery when a remote branch proves a hidden production identity."""
+        import json
+
+        if registry is None:
+            shown = self._git("show", f"{self.remote}/main:workflow/PROJECT_REGISTRY.json")
+            registry = json.loads(shown.stdout)
+        rows = {
+            row.get("project_id"): row for row in registry.get("projects", [])
+            if isinstance(row, dict) and isinstance(row.get("project_id"), str)
+        }
+        refs = self._git(
+            "for-each-ref", "--format=%(refname:strip=3)", f"refs/remotes/{self.remote}/novel/"
+        ).stdout.splitlines()
+        for branch in refs:
+            if not branch or is_batch_style_branch(branch):
+                continue
+            assert_safe_branch_name(branch)
+            tree = self._git(
+                "ls-tree", "-r", "--name-only", f"{self.remote}/{branch}", "--", "novels",
+                check=False,
+            )
+            if tree.returncode != 0:
+                continue
+            manifests = [path for path in tree.stdout.splitlines() if path.endswith("/工程元数据/AUTOMATION_MANIFEST.json")]
+            for manifest_path in manifests:
+                manifest_show = self._git("show", f"{self.remote}/{branch}:{manifest_path}", check=False)
+                if manifest_show.returncode != 0:
+                    continue
+                try:
+                    manifest = json.loads(manifest_show.stdout)
+                except ValueError:
+                    continue
+                if not isinstance(manifest, dict) or manifest.get("project_status") != "ACTIVE_PRODUCTION":
+                    continue
+                if manifest.get("branch_role") != "PRODUCTION" or manifest.get("production_branch") != branch:
+                    continue
+                project_id = manifest.get("project_id")
+                project_path = manifest.get("project_path")
+                if not isinstance(project_id, str) or not isinstance(project_path, str):
+                    continue
+                state_path = f"{project_path}/工程元数据/PROJECT_STATE.json"
+                state_show = self._git("show", f"{self.remote}/{branch}:{state_path}", check=False)
+                if state_show.returncode != 0:
+                    continue
+                try:
+                    state = json.loads(state_show.stdout)
+                except ValueError:
+                    continue
+                if state.get("project_id") != project_id or state.get("production_branch") != branch or state.get("branch") != branch:
+                    continue
+                row = rows.get(project_id)
+                if not row or row.get("project_status") != "ACTIVE_PRODUCTION" or row.get("production_branch") != branch:
+                    raise GitBackendError(f"REGISTRY_PRODUCTION_IDENTITY_DRIFT:{project_id}:{branch}")
+        # Registered active branches are checked here before per-project work starts.
+        for project_id, row in rows.items():
+            if row.get("project_status") != "ACTIVE_PRODUCTION":
+                continue
+            branch = row.get("production_branch")
+            if not isinstance(branch, str) or self._git("rev-parse", "--verify", f"{self.remote}/{branch}", check=False).returncode:
+                raise GitBackendError(f"ACTIVE_PRODUCTION_BRANCH_MISSING:{project_id}:{branch}")
 
     def candidate_project_id(self, branch: str) -> str | None:
         import json
