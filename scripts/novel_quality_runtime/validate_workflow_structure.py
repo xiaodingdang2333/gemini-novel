@@ -8,6 +8,39 @@ from pathlib import Path
 from workflow_common import active_project_record, git_blob_sha_file, load_version, read_json
 
 
+def _leaf_paths(value: object, prefix: str = "") -> dict[str, object]:
+    if isinstance(value, dict):
+        result: dict[str, object] = {}
+        for key, child in value.items():
+            path = f"{prefix}.{key}" if prefix else str(key)
+            result.update(_leaf_paths(child, path))
+        return result
+    return {prefix: value}
+
+
+def validate_current_policy(root: Path, current: dict[str, object]) -> None:
+    """Keep branch-local routing mutable while pinning every other CURRENT leaf."""
+    policy = read_json(root / "workflow/current/CURRENT_CANONICAL_POLICY.json")
+    if policy.get("workflow_version") != read_json(root / "VERSION.json").get("canonical_workflow_version"):
+        fail("CURRENT_CANONICAL_POLICY_VERSION_MISMATCH")
+    dynamic = set(policy.get("dynamic_leaf_allowlist") or [])
+    expected = _leaf_paths(policy.get("canonical_current_fields") or {})
+    actual = _leaf_paths(current)
+    unexpected = sorted(set(actual) - set(expected) - dynamic)
+    missing = sorted(set(expected) - set(actual))
+    mismatch = {
+        path: {"expected": expected[path], "actual": actual.get(path)}
+        for path in sorted(expected)
+        if actual.get(path) != expected[path]
+    }
+    if unexpected or missing or mismatch:
+        fail("CURRENT_CANONICAL_FIELDS_MISMATCH", {
+            "unexpected_non_allowlisted_fields": unexpected,
+            "missing_canonical_fields": missing,
+            "mismatched_canonical_fields": mismatch,
+        })
+
+
 def fail(code: str, detail: object = None) -> None:
     payload = {"result": "BLOCKED", "code": code}
     if detail is not None:
@@ -34,6 +67,7 @@ def main() -> None:
         fail("VERSION_ROUTING_MISMATCH", mismatched)
 
     current, registry, active = active_project_record(root)
+    validate_current_policy(root, current)
     system = current.get("system") or {}
     current_expected = {
         "workflow_version": workflow_version,
@@ -47,6 +81,11 @@ def main() -> None:
         fail("CURRENT_ROUTING_MISMATCH", current_mismatch)
     if (current.get("current_task") or {}).get("project_id") != system.get("active_project_id"):
         fail("CURRENT_TASK_ACTIVE_PROJECT_MISMATCH")
+    task = current.get("current_task") or {}
+    if task.get("project_path") != system.get("active_project_path"):
+        fail("CURRENT_TASK_ACTIVE_PATH_MISMATCH")
+    if task.get("project_state_ref") != system.get("project_state_ref"):
+        fail("CURRENT_TASK_ACTIVE_STATE_REF_MISMATCH")
     if active.get("project_path") != system.get("active_project_path"):
         fail("ACTIVE_PROJECT_PATH_MISMATCH", {"registry": active.get("project_path"), "current": system.get("active_project_path")})
     if active.get("project_state_ref") != system.get("project_state_ref"):
@@ -84,6 +123,7 @@ def main() -> None:
         "ai_texture_scan_policy": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
         "isolated_codex_review_policy": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
         "project_requirements_policy": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
+        "current_canonical_policy": "workflow/current/CURRENT_CANONICAL_POLICY.json",
         "quality_extension_result_schema": "workflow/current/QUALITY_EXTENSION_RESULT.schema.json",
     }
     missing_31_refs = {key: value for key, value in required_31_refs.items() if machine.get(key) != value}

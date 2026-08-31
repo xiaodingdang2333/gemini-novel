@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "3.1.4",
+  "status": "CANONICAL_ACTIVE",
+  "dynamic_leaf_allowlist": [
+    "system.active_project_id",
+    "system.active_project_path",
+    "system.project_state_ref",
+    "current_task.selected_title",
+    "current_task.project_id",
+    "current_task.project_path",
+    "current_task.project_state_ref",
+    "updated_at"
+  ],
+  "canonical_current_fields": {
+    "schema_version": "3.2",
+    "repository": "xiaodingdang2333/chatgpt-novel-production-system",
+    "system": {
+      "workflow_version": "3.1.4",
+      "workflow_path": "workflow/current",
+      "status": "CANONICAL_ACTIVE",
+      "human_entry": "workflow/current/WORKFLOW_CURRENT.md",
+      "machine_entry": "workflow/current/WORKFLOW_CURRENT.json",
+      "effective_ruleset_manifest": "workflow/current/EFFECTIVE_RULESET.json",
+      "project_registry": "workflow/PROJECT_REGISTRY.json",
+      "machine_gates": "workflow/current/MACHINE_GATES.json",
+      "layout_standard": "workflow/current/PROJECT_LAYOUT_STANDARD.json",
+      "synopsis_gate": "workflow/current/SYNOPSIS_GATE.json",
+      "sample_selection_5n_schema": "workflow/current/SAMPLE_SELECTION_5N_GATE.schema.json",
+      "ai_texture_scan_policy": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
+      "isolated_codex_review_policy": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
+      "project_requirements_policy": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
+      "reliability_hardening_policy": "workflow/current/RELIABILITY_HARDENING_POLICY.json",
+      "canonical_runtime": "scripts/novel_quality_runtime/validate_workflow.py",
+      "project_state_runtime": "scripts/novel_quality_runtime/validate_project_state.py",
+      "chapter_runtime": "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
+      "quality_extension_runtime": "scripts/novel_automation/quality_extensions.py",
+      "execution_ownership_mode": "ENTRY_SURFACE_SELECTS_SESSION_OWNER"
+    },
+    "current_task": {
+      "status": "ACTIVE",
+      "type": "CONTINUE_NOVEL",
+      "execution_origin": "web_chatgpt",
+      "execution_owner": "web_chatgpt",
+      "next_action_source": "PROJECT_STATE.next_action",
+      "session_rotation_required": false
+    },
+    "short_command_protocol": {
+      "command": "启动当前小说生产任务",
+      "mode": "EXECUTE_PROJECT_STATE_NEXT_ACTION_TO_TERMINAL_STATE",
+      "status_only_response_forbidden": true,
+      "current_required_terminal_state": "PROJECT_STATE_NEXT_ACTION_OR_EXPLICIT_GATE_FAILURE",
+      "stop_only_for": ["LOGIN_REQUIRED", "USER_EXCLUSIVE_AUTHORIZATION_REQUIRED", "PLATFORM_HARD_ERROR", "GIT_CONFLICT_REQUIRING_USER_DECISION", "MAJOR_STORY_CHANGE_REQUIRING_USER_DECISION"]
+    },
+    "execution_policy": {
+      "entrypoint": "VERSION.json",
+      "selection_rule": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
+      "web_origin_scope": "COMPLETE_NOVEL_PRODUCTION_WORKFLOW",
+      "server_listener_scope": ["market_sample_book_download", "sample_packet_upload", "fanqie_draft_box_upload", "deterministic_ai_texture_scan", "sparse_context_isolated_codex_review", "quality_evidence_promotion_binding"],
+      "cross_executor_takeover": "SAFE_CHECKPOINT_AND_EXPLICIT_USER_COMMAND_OR_ACCEPTED_HANDOFF_REQUIRED",
+      "draft_upload_policy": "READY_VALIDATED_EXACT_RANGE_DRAFT_ONLY_NEVER_AUTO_PUBLISH",
+      "fanqie_publish_policy": "DRAFT_UPLOAD_ONLY_NEVER_AUTO_PUBLISH"
+    },
+    "quality_extension": {
+      "deterministic_scan_every_candidate_batch": true,
+      "isolated_review_boundaries": [3, 10, 20, 30],
+      "stable_interval_after_ch030": 20,
+      "legacy_opening_retroactive_block": false,
+      "calibration_required": true,
+      "isolated_reviewer_may_modify_prose": false,
+      "probability_score_forbidden": true,
+      "human_reader_claim_forbidden": true,
+      "owner_approved_web_review_fallback": true,
+      "web_fallback_context_isolated": false,
+      "isolated_review_circuit_breaker": "MANUAL_RESET_AFTER_DEPENDENCY_FAILURE"
+    },
+    "project_requirements": {
+      "new_projects_directory": "项目级要求",
+      "default_empty": true,
+      "legacy_projects_retroactive_requirement": false,
+      "project_creative_rules_override_generic_creative_rules": true,
+      "non_degradable_baselines": ["no_plagiarism_or_protected_copying", "no_forged_human_platform_server_or_model_evidence", "exact_current_text_hash_binding", "git_remote_advance_and_atomic_promotion_safety", "no_force_push_or_destructive_overwrite", "explicit_publication_authorization_required", "no_backdated_project_requirements"]
+    },
+    "reliability_hardening": {
+      "active_dynamic_state_source": "PROJECT_STATE_ONLY",
+      "clean_diverged_dispatcher_worktree": "AUTO_REBUILD",
+      "dirty_diverged_dispatcher_worktree": "FAIL_CLOSED_PRESERVE",
+      "web_evidence_binding_source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
+      "post_incident_process_review": "REQUIRED_AFTER_RESOLUTION",
+      "workflow_change_requires_user_approval": true,
+      "policy_ref": "workflow/current/RELIABILITY_HARDENING_POLICY.json",
+      "production_maintenance_boundary": "FAIL_CLOSED_TO_MAINTENANCE_REQUIRED_STATUS",
+      "same_candidate_model_retry_after_dependency_failure": "FORBIDDEN_UNTIL_BREAKER_RESET",
+      "promotion_remote_atomicity": "REQUIRED",
+      "promotion_post_validation": "PROJECT_STATE_CHAPTER_PIPELINE_AND_INTEGRITY_REQUIRED",
+      "promotion_failure_cache_policy": "RESTORE_PROJECT_TREE_BEFORE_RETURNING_ERROR"
+    },
+    "incident_process_rule": {
+      "after_each_resolved_production_problem": "ASSESS_WORKFLOW_CAUSE_AND_RECURRENCE_PREVENTION",
+      "if_workflow_optimization_can_prevent_recurrence": "EXPLAIN_PROPOSAL_AND_REQUEST_USER_APPROVAL",
+      "canonical_workflow_mutation_before_user_approval": "FORBIDDEN",
+      "after_user_approval": "IMPLEMENT_WITH_REGRESSION_OR_E2E_TEST_BEFORE_RESUMING_NORMAL_PRODUCTION"
+    },
+    "market_kb": {
+      "path": "market-kb",
+      "book_asset_index_json": "market-kb/书目索引.json",
+      "book_asset_index_markdown": "market-kb/书目索引.md",
+      "operating_mode": "ON_DEMAND_INCREMENTAL_KB"
+    },
+    "source_contamination": {
+      "policy_ref": "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md",
+      "baseline_template_ref": "workflow/source-contamination/NEW_PROJECT_SOURCE_CONTAMINATION_BASELINE.template.json",
+      "audit_registry_template_ref": "workflow/source-contamination/SOURCE_CONTAMINATION_AUDIT_REGISTRY.template.json",
+      "range_review_schema_ref": "workflow/source-contamination/SOURCE_CONTAMINATION_REVIEW_SCHEMA.json",
+      "external_collision_discovery_required_before_chapter_1": true
+    }
+  }
+}

@@ -29,6 +29,7 @@ CURRENT_ADDITIONS = {
     "market-kb/13_INCREMENTAL_SAMPLE_REGISTRY.json": "market_kb_incremental_registry",
     "workflow/current/CHARACTER_NAME_GATE.json": "machine_gate",
     "workflow/current/CHARACTER_NAME_DECISION.schema.json": "schema",
+    "workflow/current/CURRENT_CANONICAL_POLICY.json": "machine_policy",
     "scripts/novel_quality_runtime/validate_character_name_gate.py": "runtime",
     "tests/novel_automation/test_workflow_314_character_name_gate.py": "test",
 
@@ -53,7 +54,10 @@ CURRENT_ADDITIONS = {
     "tests/novel_automation/test_git_review_receipt.py": "test",
 }
 HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")
-MUTABLE_OPERATIONAL_REFS = {"workflow/CHARACTER_NAME_REGISTRY.json"}
+MUTABLE_OPERATIONAL_REFS = {
+    "CURRENT.json",
+    "workflow/CHARACTER_NAME_REGISTRY.json",
+}
 
 
 def git_blob_sha(path: Path) -> str:
