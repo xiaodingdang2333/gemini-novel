@@ -377,6 +377,27 @@ def validate_creative_core(project: Path, project_id: str, brief: dict | None = 
                 fail("CREATIVE_CORE_DIRECTION_FIELD_UNRESOLVED", field)
 
 
+def validate_publication_package(
+    publication: dict,
+    *,
+    project_id: str,
+    compatible_versions: set[str],
+) -> None:
+    """Validate current publication approval without rewriting historical evidence.
+
+    VERSION.json is the authority for compatible 3.x evidence. A runtime patch
+    upgrade must not invalidate an otherwise immutable human confirmation merely
+    because its receipt records the workflow version under which it was made.
+    """
+    if publication.get("project_id") != project_id:
+        fail("PUBLICATION_PACKAGE_PROJECT_ID_MISMATCH", publication.get("project_id"))
+    package_version = str(publication.get("workflow_version") or "")
+    if package_version not in compatible_versions:
+        fail("PUBLICATION_PACKAGE_WORKFLOW_VERSION_INCOMPATIBLE", package_version or None)
+    if publication.get("human_confirmed") is not True:
+        fail("PUBLICATION_PACKAGE_NOT_HUMAN_CONFIRMED")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("root", nargs="?", default=".")
@@ -501,8 +522,11 @@ def main() -> None:
                 fail("MIGRATED_PROJECT_PUBLICATION_PROFILE_MISSING")
         else:
             publication = require_file(project, "工程元数据/PUBLICATION_PACKAGE.json", "PUBLICATION_PACKAGE_MISSING")
-            if publication.get("project_id") != project_id or publication.get("workflow_version") != project_version or publication.get("human_confirmed") is not True:
-                fail("PUBLICATION_PACKAGE_NOT_HUMAN_CONFIRMED")
+            validate_publication_package(
+                publication,
+                project_id=project_id,
+                compatible_versions=compatible,
+            )
     print(json.dumps({
         "result": "PASS",
         "workflow_version": workflow_version,
