@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import tempfile
 import unittest
 import subprocess
@@ -135,6 +136,12 @@ class PrewriteIntegrityRegressionTests(unittest.TestCase):
             self.assertEqual(validate_prewrite_integrity(
                 project_root=project, chapter="CH046", contract_path=contract_path,
                 authorization_path=auth_path,
+            ), [])
+            relative_project = Path(os.path.relpath(project, Path.cwd()))
+            self.assertEqual(validate_prewrite_integrity(
+                project_root=relative_project, chapter="CH046",
+                contract_path=relative_project / "章节合同/CH046_CONTRACT.json",
+                authorization_path=relative_project / "章节授权/CH046_PREWRITE_AUTHORIZATION.json",
             ), [])
             receipt["source_git_commit"] = "0" * 40
             receipt_path.write_text(json.dumps(receipt, ensure_ascii=False), encoding="utf-8")
