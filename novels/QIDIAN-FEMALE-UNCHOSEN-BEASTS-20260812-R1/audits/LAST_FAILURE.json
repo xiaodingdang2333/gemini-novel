@@ -3,8 +3,8 @@
   "project_id": "QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "project_path": "novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "branch": "novel/未选人生会长成兽",
-  "input_commit": "81b31e36c55cf7d9a0f3e469dc1591ef5a3fdf38",
-  "source_commit": "81b31e36c55cf7d9a0f3e469dc1591ef5a3fdf38",
+  "input_commit": "15318078eabafeb7c0c181b6dec7b1c509de5ae2",
+  "source_commit": "15318078eabafeb7c0c181b6dec7b1c509de5ae2",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.4",
@@ -18,11 +18,11 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH010",
   "blocking_reasons": [
-    "DUE_CYCLE_REVIEW_MISSING_OR_INVALID:SMALL_REVIEW:DUE_REVIEW_EXACT_MATCH_COUNT:SMALL_REVIEW:CH010:0"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "batch_first_blocked_chapter": "CH010",
   "batch_blocking_reasons": [
-    "DUE_CYCLE_REVIEW_MISSING_OR_INVALID:SMALL_REVIEW:DUE_REVIEW_EXACT_MATCH_COUNT:SMALL_REVIEW:CH010:0"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -143,16 +143,14 @@
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "DUE_CYCLE_REVIEW_MISSING_OR_INVALID:SMALL_REVIEW:DUE_REVIEW_EXACT_MATCH_COUNT:SMALL_REVIEW:CH010:0"
-      ]
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "b2a925706b0fc754708580dbaef97629c35a395d044c457f80070d75bd2f0d36",
+  "fingerprint": "bfb983d31390aff6e90aa35f2360426c803875aa147a116c4a15c8b7f847440c",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-08-31T02:57:16.980790+00:00",
+  "checked_at": "2026-08-31T03:08:52.184045+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "fc3a538061f8a77a6ff6220a57b317d75a9e35f084d70f30dc3573bd43eaf985",
@@ -160,7 +158,7 @@
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
-    "status": "PASS",
+    "status": "BLOCKED",
     "range": "CH010",
     "legacy_default": false,
     "config": {
@@ -200,17 +198,23 @@
     "isolated_review": {
       "required": true,
       "reason": "BOUNDARY_CH010",
-      "deferred": true,
-      "evidence": null
+      "deferred": false,
+      "evidence": {
+        "ref": "audits/ISOLATED_CODEX_REVIEW_CH010.json",
+        "sha256": "6c1e01e59c8785b07af278f15f6818a07b69abefe1cf394c01649f7a8c8ad4c7",
+        "result": "TARGETED_REVISION_REQUIRED",
+        "review_reason": "BOUNDARY_CH010",
+        "executor": "codex-cli-0.146.0:configured-default-model"
+      }
     },
-    "blocking_reasons": [],
-    "warnings": [
-      "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
+    "blocking_reasons": [
+      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
     ],
+    "warnings": [],
     "chapter_sha256": {
       "CH010": "84c751cf5f4c19e5fc0a0ac651947c46f93c8e7f005c8b99f95efbbf7131bcca"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH010_10a87185336f5559.json",
-    "receipt_sha256": "5020d032d13c8e03ffc5bdea6a73d21be8254c4bc526f4bb422758e8a62ad643"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH010_1cacf6b8d5f6f475.json",
+    "receipt_sha256": "7d9108be4763c10f9cc4e94de024af1cb667fbbeeb90b5897a356757307d8499"
   }
 }
