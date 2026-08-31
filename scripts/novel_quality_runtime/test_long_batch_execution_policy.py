@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import importlib.util
 import json
 import tempfile
@@ -81,6 +82,48 @@ def main() -> None:
     expect_state_blocked({"phase": "P3_BOOK_DIRECTION", "auto_upload_to_drafts": True}, "PREPRODUCTION_AUTO_UPLOAD_UNSAFE")
     expect_state_blocked({"phase": "P7_CHAPTER_PRODUCTION"}, "ACTIVE_PROJECT_NOT_MANUAL_UPLOAD_ONLY")
     module.validate_project_upload_defaults({"phase": "P7_CHAPTER_PRODUCTION", "publication_upload_status": "MANUAL_UPLOAD_ONLY", "auto_upload_to_drafts": False})
+
+    with tempfile.TemporaryDirectory() as temp_dir:
+        root = Path(temp_dir)
+        state_ref = "novels/demo/工程元数据/PROJECT_STATE.json"
+        receipt_ref = "novels/demo/audits/PROJECT_STATE_PUBLICATION_DEFAULT_MIGRATION_TEST.json"
+        state = {"project_id": "demo", "publication_upload_status": "MANUAL_UPLOAD_ONLY", "auto_upload_to_drafts": False,
+                 "publication_safety_default_migration_ref": receipt_ref}
+        state_path = root / state_ref
+        state_path.parent.mkdir(parents=True)
+        state_path.write_text(json.dumps(state), encoding="utf-8")
+        receipt = {"schema_version": "1.0", "receipt_type": "PROJECT_STATE_PUBLICATION_SAFE_DEFAULT_MIGRATION",
+                   "receipt_id": "TEST", "result": "PASS", "project_id": "demo",
+                   "project_path": "novels/demo", "production_branch": "novel/demo",
+                   "state_ref": state_ref, "reason": "legacy omission", "expected_branch_sha": "a" * 40,
+                   "state_before_sha256": "b" * 64, "canonical_policy_ref": module.POLICY_REF.as_posix(),
+                   "state_after_sha256": hashlib.sha256(state_path.read_bytes()).hexdigest(),
+                   "state_after_updated_at": "2026-08-31T00:00:00+00:00", "created_at": "2026-08-31T00:00:00+00:00",
+                   "before_fields": {"publication_upload_status": None, "auto_upload_to_drafts": None},
+                   "after_fields": {"publication_upload_status": "MANUAL_UPLOAD_ONLY", "auto_upload_to_drafts": False},
+                   "story_or_review_artifacts_modified": False}
+        projection = {key: state.get(key) for key in (
+            "project_id", "publication_safety_default_migration_ref",
+            "publication_upload_status", "auto_upload_to_drafts",
+        )}
+        receipt["state_after_projection_sha256"] = hashlib.sha256(json.dumps(
+            projection, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+        ).encode("utf-8")).hexdigest()
+        receipt_path = root / receipt_ref
+        receipt_path.parent.mkdir(parents=True)
+        receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+        module.validate_publication_default_migration(root, state)
+        state["formal_until"] = 10
+        state_path.write_text(json.dumps(state), encoding="utf-8")
+        module.validate_publication_default_migration(root, state)
+        receipt["state_after_projection_sha256"] = "0" * 64
+        receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+        try:
+            module.validate_publication_default_migration(root, state)
+        except module.PolicyError as exc:
+            assert str(exc) == "PUBLICATION_DEFAULT_MIGRATION_PROJECTION_MISMATCH"
+        else:
+            raise AssertionError("tampered migration receipt must fail closed")
 
     with tempfile.TemporaryDirectory() as temp_dir:
         root = Path(temp_dir)
