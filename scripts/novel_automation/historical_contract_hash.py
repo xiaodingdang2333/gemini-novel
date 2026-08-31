@@ -21,9 +21,9 @@ def accepts_historical_contract_hash(
     """Accept a creation-time bad 3.1.4 stamp only through an auditable receipt.
 
     The receipt is not a general legacy escape hatch.  Git must prove that the exact
-    current contract and authorization were introduced together, that the contract
-    was never modified, and that both artifacts carried the receipt's old digest at
-    creation time.  Any missing history, later edit, or receipt mismatch fails closed.
+    current contract was introduced at the cited commit and never modified, and
+    that every historical authorization revision carried the receipt's old digest.
+    Any missing history, digest edit, contract edit, or receipt mismatch fails closed.
     """
     try:
         if contract.get("workflow_version") != "3.1.4":
@@ -54,17 +54,25 @@ def accepts_historical_contract_hash(
         contract_rel = contract_path.relative_to(repo).as_posix()
         authorization_rel = authorization_path.relative_to(repo).as_posix()
         first_contract = _git(repo, "log", "--diff-filter=A", "--reverse", "--format=%H", "--", contract_rel).splitlines()
-        first_auth = _git(repo, "log", "--diff-filter=A", "--reverse", "--format=%H", "--", authorization_rel).splitlines()
         all_contract = _git(repo, "log", "--format=%H", "--", contract_rel).splitlines()
-        if first_contract != [source] or first_auth != [source] or all_contract != [source]:
+        if first_contract != [source] or all_contract != [source]:
             return False
         if _git(repo, "show", f"{source}:{contract_rel}").encode() + b"\n" != contract_path.read_bytes():
             # git show strips the final newline in text mode; tolerate a file with none.
             if _git(repo, "show", f"{source}:{contract_rel}").encode() != contract_path.read_bytes():
                 return False
-        historical_auth = json.loads(_git(repo, "show", f"{source}:{authorization_rel}"))
-        if historical_auth.get("authorized_contract_sha256") != claimed:
+        auth_revisions = _git(repo, "log", "--format=%H", "--", authorization_rel).splitlines()
+        if not auth_revisions:
             return False
+        # Pre-authorization existed in some early 3.1.4 production chains, and
+        # snapshot-fingerprint corrections could legitimately touch it later.
+        # Every committed authorization version, including the one visible when
+        # the contract was created, must preserve the same contract digest.
+        revisions = list(dict.fromkeys([source, *auth_revisions]))
+        for revision in revisions:
+            historical_auth = json.loads(_git(repo, "show", f"{revision}:{authorization_rel}"))
+            if historical_auth.get("authorized_contract_sha256") != claimed:
+                return False
         from scripts.novel_automation.prewrite_integrity import canonical_contract_sha256
 
         return receipt["after_canonical_contract_sha256"] == canonical_contract_sha256(contract)
