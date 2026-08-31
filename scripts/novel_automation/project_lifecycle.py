@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -48,6 +49,21 @@ def _write_immutable_receipt(path: Path, receipt: dict[str, Any]) -> None:
             raise ProjectIdentityError(f"IMMUTABLE_LIFECYCLE_RECEIPT_CONFLICT:{path}")
         return
     _write_json(path, receipt)
+
+
+def _rebuild_effective_ruleset(root: Path) -> str | None:
+    """Keep the registry blob binding current in repositories that define it."""
+    manifest = root / "workflow/current/EFFECTIVE_RULESET.json"
+    rebuild = root / "scripts/novel_quality_runtime/rebuild_effective_ruleset.py"
+    if not manifest.is_file() or not rebuild.is_file():
+        return None
+    completed = subprocess.run(
+        [sys.executable, str(rebuild), "--root", str(root)], cwd=root, text=True,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
+    )
+    if completed.returncode:
+        raise ProjectIdentityError(f"EFFECTIVE_RULESET_REBUILD_FAILED:{completed.stderr.strip()}")
+    return "workflow/current/EFFECTIVE_RULESET.json"
 
 
 def activate(*, root: Path, project_id: str, production_branch: str, reason: str,
@@ -133,7 +149,8 @@ def activate(*, root: Path, project_id: str, production_branch: str, reason: str
     _write_json(root / REGISTRY_PATH, registry)
     _write_immutable_receipt(root / receipt_ref, receipt)
     validate_registry_transition(base=base, candidate=registry, candidate_root=root, expected_base_main_sha=main_sha)
-    _run(root, "add", "--", REGISTRY_PATH, receipt_ref)
+    ruleset_ref = _rebuild_effective_ruleset(root)
+    _run(root, "add", "--", REGISTRY_PATH, receipt_ref, *([ruleset_ref] if ruleset_ref else []))
     _run(root, "commit", "-m", f"lifecycle({project_id}): activate production")
     commit = _run(root, "rev-parse", "HEAD").stdout.strip()
     if not push:
@@ -193,7 +210,8 @@ def archive(*, root: Path, project_id: str, reason: str, expected_main_sha: str,
                 "branch_role": "ARCHIVED_NON_PRODUCTION", "lifecycle_transition_receipt_ref": receipt_ref})
     _write_json(root / REGISTRY_PATH, registry); _write_immutable_receipt(root / receipt_ref, receipt)
     validate_registry_transition(base=base, candidate=registry, candidate_root=root, expected_base_main_sha=main_sha)
-    _run(root, "add", "--", REGISTRY_PATH, receipt_ref)
+    ruleset_ref = _rebuild_effective_ruleset(root)
+    _run(root, "add", "--", REGISTRY_PATH, receipt_ref, *([ruleset_ref] if ruleset_ref else []))
     _run(root, "commit", "-m", f"lifecycle({project_id}): archive production")
     commit = _run(root, "rev-parse", "HEAD").stdout.strip()
     if push:
