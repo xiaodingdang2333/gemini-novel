@@ -52,6 +52,12 @@ CURRENT_ADDITIONS = {
     # are production gates and must not drift outside the effective ruleset.
     "scripts/novel_automation/git_review_receipt.py": "runtime",
     "tests/novel_automation/test_git_review_receipt.py": "test",
+
+    # Explicit legacy-state safety migration. The transaction implementation,
+    # receipt schema and regressions are part of the production gate itself.
+    "scripts/novel_automation/project_state_publication_migration.py": "runtime",
+    "workflow/current/PROJECT_STATE_PUBLICATION_MIGRATION.schema.json": "schema",
+    "tests/novel_automation/test_project_state_publication_migration.py": "test",
 }
 HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")
 MUTABLE_OPERATIONAL_REFS = {
