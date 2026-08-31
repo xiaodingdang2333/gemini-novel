@@ -2,36 +2,40 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "branch": "novel/未选人生会长成兽",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH015-CH024",
   "context_range": "CH014-CH025",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "475956afe0f69f8f3e6c4e540779bd616b192e33",
-    "fingerprint": "bf0272b69537dd85ccde69186f90741e008288cf6cd3e28d31e8c35eeb08ae07",
-    "requested_range": "CH014-CH014",
-    "promoted_range": "CH014-CH014",
+    "source_commit": "e2e3d6280709c1d08bcc93282c3b263377b854ba",
+    "fingerprint": "28bb468b1a18a4dc91fd17d9bbefc9ab0029aa5c1784326916e94aac5cf5bdf5",
+    "requested_range": "CH015-CH015",
+    "promoted_range": null,
     "formal_until": 14,
-    "first_blocked_chapter": null,
-    "blocking_reasons": []
+    "first_blocked_chapter": "CH015",
+    "blocking_reasons": [
+      "DUE_CYCLE_REVIEW_MISSING_OR_INVALID:SMALL_REVIEW:DUE_REVIEW_EXACT_MATCH_COUNT:SMALL_REVIEW:CH015:0",
+      "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+      "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
-      "CH014": {
-        "draft_ref": "草稿/CH014_评估里不该有它.md",
+      "CH015": {
+        "draft_ref": "草稿/CH015_通过了，也失去了资格.md",
         "status": "BOUND",
-        "raw_sha256": "9b3c362aa127b82c644b03a34231357bdc854e0a89946d958095dabba3b3483f",
-        "byte_count": 6927,
-        "line_count": 351
+        "raw_sha256": "ace7929ec4628b20a9603c7afa95e6fd265e414a31a4768b761d3aa137d4e750",
+        "byte_count": 6655,
+        "line_count": 327
       }
     },
     "chapter_sha256": {
-      "CH014": "9b3c362aa127b82c644b03a34231357bdc854e0a89946d958095dabba3b3483f"
+      "CH015": "ace7929ec4628b20a9603c7afa95e6fd265e414a31a4768b761d3aa137d4e750"
     },
-    "candidate_batch_sha256": "7cbb930d7f84dceb8598021480d730e460c33ad627c20849d7e2b822aac73175",
+    "candidate_batch_sha256": "5eb5fbd6b3df718316895842db6305707b7c83f3c317281d99b83b8d49b25772",
     "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],
