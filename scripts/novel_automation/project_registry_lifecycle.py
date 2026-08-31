@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 from dataclasses import dataclass
@@ -13,6 +14,10 @@ REGISTRY_PATH = "workflow/PROJECT_REGISTRY.json"
 RECEIPT_ROOT = "workflow/project_lifecycle_receipts"
 ACTIVE_REQUIRED_REFS = ("publication_profile_ref", "master_plan_lock_ref", "manifest_ref", "production_branch")
 RETIREMENT_TYPES = {"ARCHIVE", "DEACTIVATE"}
+RECEIPT_IDENTITY_FIELDS = (
+    "schema_version", "transition_type", "project_id", "from_status", "to_status",
+    "expected_main_sha", "reason", "production_branch",
+)
 
 
 @dataclass(frozen=True)
@@ -79,6 +84,19 @@ def _receipt_for(candidate_root: Path, row: dict[str, Any], project_id: str) -> 
     return ref, receipt
 
 
+def lifecycle_transaction_id(receipt: dict[str, Any]) -> str:
+    identity = {field: receipt.get(field) for field in RECEIPT_IDENTITY_FIELDS}
+    encoded = json.dumps(identity, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()[:24]
+
+
+def lifecycle_receipt_ref(receipt: dict[str, Any]) -> str:
+    project_id = receipt.get("project_id")
+    transition_type = receipt.get("transition_type")
+    transaction_id = lifecycle_transaction_id(receipt)
+    return f"{RECEIPT_ROOT}/{project_id}/{transition_type}_{transaction_id}.json"
+
+
 def validate_registry_transition(*, base: dict[str, Any], candidate: dict[str, Any], candidate_root: Path,
                                  expected_base_main_sha: str | None = None) -> list[RegistryTransition]:
     """Compare snapshots. Valid JSON cannot hide a lifecycle rollback."""
@@ -99,7 +117,11 @@ def validate_registry_transition(*, base: dict[str, Any], candidate: dict[str, A
                 retirement_receipt = _receipt_for(candidate_root, new, project_id)
                 if retirement_receipt[1].get("transition_type") not in RETIREMENT_TYPES:
                     raise ProjectIdentityError(f"ACTIVE_PROJECT_ROLLBACK_FORBIDDEN:{project_id}:{old_status}:{new_status}")
-                _validate_receipt(retirement_receipt[1], project_id, old_status, new_status, expected_base_main_sha)
+                _validate_receipt(
+                    retirement_receipt[1], project_id, old_status, new_status, expected_base_main_sha,
+                    receipt_ref=retirement_receipt[0], transition_types=RETIREMENT_TYPES,
+                    production_branch=old.get("production_branch"),
+                )
             if retirement_receipt is None:
                 for field in ACTIVE_REQUIRED_REFS:
                     if old.get(field) and not new.get(field):
@@ -112,21 +134,31 @@ def validate_registry_transition(*, base: dict[str, Any], candidate: dict[str, A
                 transition_type = receipt.get("transition_type")
                 if transition_type not in RETIREMENT_TYPES:
                     raise ProjectIdentityError(f"ACTIVE_PROJECT_ROLLBACK_FORBIDDEN:{project_id}:{old_status}:{new_status}")
-                _validate_receipt(receipt, project_id, old_status, new_status, expected_base_main_sha)
+                _validate_receipt(
+                    receipt, project_id, old_status, new_status, expected_base_main_sha,
+                    receipt_ref=ref, transition_types=RETIREMENT_TYPES,
+                    production_branch=old.get("production_branch"),
+                )
                 transitions.append(RegistryTransition(project_id, str(transition_type), ref))
         elif old_status in {"PROVISIONAL_RESEARCH", "ACTIVE_PLANNING"} and new_status == "ACTIVE_PRODUCTION":
             ref, receipt = _receipt_for(candidate_root, new, project_id)
             if receipt.get("transition_type") != "ACTIVATE":
                 raise ProjectIdentityError(f"ACTIVATION_TRANSACTION_REQUIRED:{project_id}")
-            _validate_receipt(receipt, project_id, old_status, new_status, expected_base_main_sha)
+            _validate_receipt(
+                receipt, project_id, old_status, new_status, expected_base_main_sha,
+                receipt_ref=ref, transition_types={"ACTIVATE"},
+                production_branch=new.get("production_branch"),
+            )
             transitions.append(RegistryTransition(project_id, "ACTIVATE", ref))
         elif changed:
             raise ProjectIdentityError(f"UNSUPPORTED_LIFECYCLE_TRANSITION:{project_id}:{old_status}:{new_status}")
     return transitions
 
 
-def _validate_receipt(receipt: dict[str, Any], project_id: str, from_status: Any, to_status: Any,
-                      expected_base_main_sha: str | None) -> None:
+def validate_lifecycle_receipt(receipt: dict[str, Any], project_id: str, from_status: Any, to_status: Any,
+                               expected_base_main_sha: str | None, *, receipt_ref: str | None = None,
+                               transition_types: set[str] | None = None,
+                               production_branch: str | None = None) -> None:
     expected = {"schema_version": "1.0", "project_id": project_id, "from_status": from_status,
                 "to_status": to_status, "result": "COMMITTED"}
     for field, value in expected.items():
@@ -137,6 +169,25 @@ def _validate_receipt(receipt: dict[str, Any], project_id: str, from_status: Any
         raise ProjectIdentityError(f"LIFECYCLE_TRANSITION_REASON_REQUIRED:{project_id}")
     if expected_base_main_sha and receipt.get("expected_main_sha") != expected_base_main_sha:
         raise ProjectIdentityError(f"LIFECYCLE_EXPECTED_MAIN_SHA_MISMATCH:{project_id}")
+    transition_type = receipt.get("transition_type")
+    if transition_types is not None and transition_type not in transition_types:
+        raise ProjectIdentityError(f"LIFECYCLE_TRANSITION_TYPE_MISMATCH:{project_id}:{transition_type}")
+    if production_branch is not None and receipt.get("production_branch") != production_branch:
+        raise ProjectIdentityError(f"LIFECYCLE_PRODUCTION_BRANCH_MISMATCH:{project_id}")
+    transaction_id = lifecycle_transaction_id(receipt)
+    if receipt.get("transaction_id") != transaction_id:
+        raise ProjectIdentityError(f"LIFECYCLE_TRANSACTION_ID_MISMATCH:{project_id}")
+    if receipt_ref is not None and receipt_ref != lifecycle_receipt_ref(receipt):
+        raise ProjectIdentityError(f"LIFECYCLE_RECEIPT_REF_MISMATCH:{project_id}:{receipt_ref}")
+
+
+def _validate_receipt(receipt: dict[str, Any], project_id: str, from_status: Any, to_status: Any,
+                      expected_base_main_sha: str | None, *, receipt_ref: str,
+                      transition_types: set[str], production_branch: str | None = None) -> None:
+    validate_lifecycle_receipt(
+        receipt, project_id, from_status, to_status, expected_base_main_sha,
+        receipt_ref=receipt_ref, transition_types=transition_types, production_branch=production_branch,
+    )
 
 
 def _git(root: Path, *args: str) -> str:
@@ -153,15 +204,55 @@ def validate_refs(root: Path, base_ref: str, candidate_ref: str, candidate_branc
     candidate = json.loads(_git(root, "show", f"{candidate_ref}:{REGISTRY_PATH}"))
     changed = _git(root, "diff", "--name-only", base_ref, candidate_ref, "--", REGISTRY_PATH).strip()
     if changed and candidate_branch and candidate_branch.startswith("novel/"):
-        raise ProjectIdentityError(f"PROJECT_REGISTRY_MAIN_OWNERSHIP_VIOLATION:{candidate_branch}")
+        _validate_novel_registry_sync(root, candidate_ref, candidate_branch)
+        validate_registry_snapshot(candidate)
+        return
     # Materialize receipt files from candidate ref into a narrow temporary view is
     # unnecessary in CI: candidate_ref is checked out. Refuse a mismatched checkout.
     candidate_sha = _git(root, "rev-parse", candidate_ref).strip()
     head_sha = _git(root, "rev-parse", "HEAD").strip()
     if candidate_sha != head_sha:
         raise ProjectIdentityError("LIFECYCLE_VALIDATOR_CANDIDATE_MUST_BE_CHECKED_OUT")
-    validate_registry_transition(base=base, candidate=candidate, candidate_root=root,
-                                 expected_base_main_sha=base_sha)
+    transitions = validate_registry_transition(base=base, candidate=candidate, candidate_root=root,
+                                               expected_base_main_sha=base_sha)
+    receipt_changes = _git(
+        root, "diff", "--name-status", base_ref, candidate_ref, "--", RECEIPT_ROOT,
+    ).splitlines()
+    added: set[str] = set()
+    for change in receipt_changes:
+        status, _, path = change.partition("\t")
+        if status != "A":
+            raise ProjectIdentityError(f"IMMUTABLE_LIFECYCLE_RECEIPT_MUTATION:{path or change}")
+        added.add(path)
+    expected_added = {transition.receipt_ref for transition in transitions}
+    if added != expected_added:
+        raise ProjectIdentityError(
+            f"LIFECYCLE_RECEIPT_CHANGESET_MISMATCH:added={','.join(sorted(added))}:expected={','.join(sorted(expected_added))}"
+        )
+
+
+def _validate_novel_registry_sync(root: Path, candidate_ref: str, candidate_branch: str) -> None:
+    """Allow only registry blobs already present in incorporated main ancestry."""
+    authoritative_main = "refs/remotes/origin/main"
+    if _git(root, "rev-parse", "--verify", authoritative_main).strip() == "":
+        raise ProjectIdentityError("AUTHORITATIVE_MAIN_REF_MISSING")
+    candidate_blob = _git(root, "rev-parse", f"{candidate_ref}:{REGISTRY_PATH}").strip()
+    common = _git(root, "rev-list", candidate_ref, authoritative_main, "--", REGISTRY_PATH).splitlines()
+    for commit in common:
+        if subprocess.run(
+            ["git", "-C", str(root), "merge-base", "--is-ancestor", commit, candidate_ref],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False,
+        ).returncode:
+            continue
+        if subprocess.run(
+            ["git", "-C", str(root), "merge-base", "--is-ancestor", commit, authoritative_main],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False,
+        ).returncode:
+            continue
+        blob = _git(root, "rev-parse", f"{commit}:{REGISTRY_PATH}").strip()
+        if blob == candidate_blob:
+            return
+    raise ProjectIdentityError(f"PROJECT_REGISTRY_MAIN_OWNERSHIP_VIOLATION:{candidate_branch}")
 
 
 def main() -> int:

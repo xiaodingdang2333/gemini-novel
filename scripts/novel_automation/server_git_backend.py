@@ -6,8 +6,8 @@ import subprocess
 from pathlib import Path
 
 from .git_backend import BranchSnapshot, GitBackendError, assert_safe_branch_name
-from .project_identity import is_batch_style_branch
-from .project_registry_lifecycle import validate_registry_snapshot
+from .project_identity import ProjectIdentityError, is_batch_style_branch
+from .project_registry_lifecycle import RETIREMENT_TYPES, validate_lifecycle_receipt, validate_registry_snapshot
 
 
 class SubprocessGitBackend:
@@ -64,7 +64,7 @@ class SubprocessGitBackend:
             raise GitBackendError(f"REGISTRY_READ_FAILED:{registry_ref}:{exc}") from exc
         try:
             validate_registry_snapshot(registry)
-        except ValueError as exc:
+        except ProjectIdentityError as exc:
             raise GitBackendError(f"REGISTRY_CONTROL_PLANE_INVALID:{exc}") from exc
         self.audit_registry_production_identity_drift(registry)
         branches: list[str] = []
@@ -133,6 +133,8 @@ class SubprocessGitBackend:
                     continue
                 row = rows.get(project_id)
                 if not row or row.get("project_status") != "ACTIVE_PRODUCTION" or row.get("production_branch") != branch:
+                    if row and self._is_valid_retirement(row, project_id, branch):
+                        continue
                     raise GitBackendError(f"REGISTRY_PRODUCTION_IDENTITY_DRIFT:{project_id}:{branch}")
         # Registered active branches are checked here before per-project work starts.
         for project_id, row in rows.items():
@@ -141,6 +143,41 @@ class SubprocessGitBackend:
             branch = row.get("production_branch")
             if not isinstance(branch, str) or self._git("rev-parse", "--verify", f"{self.remote}/{branch}", check=False).returncode:
                 raise GitBackendError(f"ACTIVE_PRODUCTION_BRANCH_MISSING:{project_id}:{branch}")
+
+    def _is_valid_retirement(self, row: dict, project_id: str, branch: str) -> bool:
+        """Prove archive/deactivate against its immutable pre-transition main snapshot."""
+        import json
+
+        if row.get("project_status") != "INACTIVE_ARCHIVED_IN_MAIN" or row.get("production_branch") is not None:
+            return False
+        receipt_ref = row.get("lifecycle_transition_receipt_ref")
+        if not isinstance(receipt_ref, str):
+            return False
+        shown = self._git("show", f"{self.remote}/main:{receipt_ref}", check=False)
+        if shown.returncode:
+            return False
+        try:
+            receipt = json.loads(shown.stdout)
+            expected_sha = receipt.get("expected_main_sha") if isinstance(receipt, dict) else None
+            if not isinstance(expected_sha, str) or not expected_sha:
+                return False
+            validate_lifecycle_receipt(
+                receipt, project_id, "ACTIVE_PRODUCTION", "INACTIVE_ARCHIVED_IN_MAIN", expected_sha,
+                receipt_ref=receipt_ref, transition_types=RETIREMENT_TYPES, production_branch=branch,
+            )
+            if self._git("merge-base", "--is-ancestor", expected_sha, f"{self.remote}/main", check=False).returncode:
+                return False
+            old_registry_show = self._git("show", f"{expected_sha}:workflow/PROJECT_REGISTRY.json", check=False)
+            if old_registry_show.returncode:
+                return False
+            old_registry = json.loads(old_registry_show.stdout)
+            old_rows = [
+                old for old in old_registry.get("projects", []) if isinstance(old, dict)
+                and old.get("project_id") == project_id
+            ]
+            return len(old_rows) == 1 and old_rows[0].get("project_status") == "ACTIVE_PRODUCTION" and old_rows[0].get("production_branch") == branch
+        except (ValueError, ProjectIdentityError):
+            return False
 
     def candidate_project_id(self, branch: str) -> str | None:
         import json

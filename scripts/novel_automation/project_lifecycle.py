@@ -8,7 +8,10 @@ from pathlib import Path
 from typing import Any
 
 from .project_identity import ProjectIdentityError, expected_production_branch
-from .project_registry_lifecycle import RECEIPT_ROOT, REGISTRY_PATH, validate_registry_transition
+from .project_registry_lifecycle import (
+    REGISTRY_PATH, lifecycle_receipt_ref, lifecycle_transaction_id, validate_lifecycle_receipt,
+    validate_registry_transition,
+)
 
 
 def _run(root: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -35,6 +38,18 @@ def _write_json(path: Path, value: dict[str, Any]) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _write_immutable_receipt(path: Path, receipt: dict[str, Any]) -> None:
+    if path.exists():
+        try:
+            existing = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ProjectIdentityError(f"IMMUTABLE_LIFECYCLE_RECEIPT_INVALID:{path}") from exc
+        if not isinstance(existing, dict) or any(existing.get(field) != receipt.get(field) for field in receipt if field != "created_at"):
+            raise ProjectIdentityError(f"IMMUTABLE_LIFECYCLE_RECEIPT_CONFLICT:{path}")
+        return
+    _write_json(path, receipt)
+
+
 def activate(*, root: Path, project_id: str, production_branch: str, reason: str,
              expected_main_sha: str, remote: str = "origin", push: bool = False) -> str:
     """Create the only supported provisional -> active main transaction.
@@ -59,8 +74,21 @@ def activate(*, root: Path, project_id: str, production_branch: str, reason: str
     if row.get("project_status") == "ACTIVE_PRODUCTION":
         if row.get("production_branch") != production_branch:
             raise ProjectIdentityError(f"PRODUCTION_BRANCH_BINDING_IMMUTABLE:{project_id}")
+        receipt_ref = row.get("lifecycle_transition_receipt_ref")
+        if not isinstance(receipt_ref, str):
+            raise ProjectIdentityError(f"ACTIVATION_TRANSACTION_REQUIRED:{project_id}")
+        receipt = _show_json(root, main_ref, receipt_ref)
+        validate_lifecycle_receipt(
+            receipt, project_id, receipt.get("from_status"), "ACTIVE_PRODUCTION", None,
+            receipt_ref=receipt_ref, transition_types={"ACTIVATE"}, production_branch=production_branch,
+        )
         if push:
-            _sync_branch(root, remote, production_branch)
+            try:
+                _sync_branch(root, remote, production_branch)
+            except ProjectIdentityError as exc:
+                raise ProjectIdentityError(
+                    f"RECOVERABLE_SYNC_REQUIRED:{project_id}:{production_branch}:{main_sha}:{exc}"
+                ) from exc
         return "ALREADY_ACTIVE"
     if main_sha != expected_main_sha:
         raise ProjectIdentityError(f"MAIN_ADVANCED_RETRY_REQUIRED:{expected_main_sha}:{main_sha}")
@@ -91,8 +119,6 @@ def activate(*, root: Path, project_id: str, production_branch: str, reason: str
     base = json.loads(json.dumps(registry))
     row.update({"title": title, "title_status": "CONFIRMED", "project_status": "ACTIVE_PRODUCTION",
                 "production_branch": production_branch, "branch_role": "PRODUCTION", **refs})
-    receipt_ref = f"{RECEIPT_ROOT}/{project_id}.json"
-    row["lifecycle_transition_receipt_ref"] = receipt_ref
     receipt = {"schema_version": "1.0", "transition_type": "ACTIVATE", "project_id": project_id,
                "from_status": "PROVISIONAL_RESEARCH",
                "to_status": "ACTIVE_PRODUCTION", "expected_main_sha": main_sha, "reason": reason.strip(),
@@ -101,8 +127,11 @@ def activate(*, root: Path, project_id: str, production_branch: str, reason: str
     # Preserve ACTIVE_PLANNING as the audited source status.
     old_row = next(item for item in base["projects"] if item.get("project_id") == project_id)
     receipt["from_status"] = old_row.get("project_status")
+    receipt["transaction_id"] = lifecycle_transaction_id(receipt)
+    receipt_ref = lifecycle_receipt_ref(receipt)
+    row["lifecycle_transition_receipt_ref"] = receipt_ref
     _write_json(root / REGISTRY_PATH, registry)
-    _write_json(root / receipt_ref, receipt)
+    _write_immutable_receipt(root / receipt_ref, receipt)
     validate_registry_transition(base=base, candidate=registry, candidate_root=root, expected_base_main_sha=main_sha)
     _run(root, "add", "--", REGISTRY_PATH, receipt_ref)
     _run(root, "commit", "-m", f"lifecycle({project_id}): activate production")
@@ -152,14 +181,17 @@ def archive(*, root: Path, project_id: str, reason: str, expected_main_sha: str,
         return "ALREADY_ARCHIVED"
     if row.get("project_status") != "ACTIVE_PRODUCTION":
         raise ProjectIdentityError(f"ARCHIVE_NOT_ALLOWED:{project_id}:{row.get('project_status')}")
-    receipt_ref = f"{RECEIPT_ROOT}/{project_id}.json"
-    row.update({"project_status": "INACTIVE_ARCHIVED_IN_MAIN", "production_branch": None,
-                "branch_role": "ARCHIVED_NON_PRODUCTION", "lifecycle_transition_receipt_ref": receipt_ref})
+    retired_branch = row.get("production_branch")
     receipt = {"schema_version": "1.0", "transition_type": "ARCHIVE", "project_id": project_id,
                "from_status": "ACTIVE_PRODUCTION", "to_status": "INACTIVE_ARCHIVED_IN_MAIN",
                "expected_main_sha": main_sha, "reason": reason.strip(), "result": "COMMITTED",
+               "production_branch": retired_branch,
                "created_at": datetime.now(timezone.utc).isoformat()}
-    _write_json(root / REGISTRY_PATH, registry); _write_json(root / receipt_ref, receipt)
+    receipt["transaction_id"] = lifecycle_transaction_id(receipt)
+    receipt_ref = lifecycle_receipt_ref(receipt)
+    row.update({"project_status": "INACTIVE_ARCHIVED_IN_MAIN", "production_branch": None,
+                "branch_role": "ARCHIVED_NON_PRODUCTION", "lifecycle_transition_receipt_ref": receipt_ref})
+    _write_json(root / REGISTRY_PATH, registry); _write_immutable_receipt(root / receipt_ref, receipt)
     validate_registry_transition(base=base, candidate=registry, candidate_root=root, expected_base_main_sha=main_sha)
     _run(root, "add", "--", REGISTRY_PATH, receipt_ref)
     _run(root, "commit", "-m", f"lifecycle({project_id}): archive production")

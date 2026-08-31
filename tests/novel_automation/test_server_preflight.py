@@ -71,6 +71,30 @@ class ServerPreflightTests(unittest.TestCase):
             (Path(env["NOVEL_SOURCE_REPO"]) / "README.md").write_text("dirty\n", encoding="utf-8")
             self.assertIn("SERVER_SOURCE_REPO_DIRTY", validate_server_preflight(env))
 
+    def test_registry_preflight_preserves_specific_drift_code(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            env = self._fixture(Path(tmp)); repo = Path(env["NOVEL_SOURCE_REPO"])
+            registry = {"projects": [{"project_id": "book-1", "project_path": "novels/Book",
+                "title": "Temp", "title_status": "PROVISIONAL_NOT_PUBLICATION_TITLE",
+                "project_status": "PROVISIONAL_RESEARCH", "production_branch": None,
+                "branch_role": "PROVISIONAL_NON_PRODUCTION"}]}
+            (repo / "workflow/PROJECT_REGISTRY.json").write_text(json.dumps(registry))
+            subprocess.check_call(["git", "add", "."], cwd=repo); subprocess.check_call(["git", "commit", "-qm", "registry"], cwd=repo)
+            main = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+            subprocess.check_call(["git", "update-ref", "refs/remotes/origin/main", main], cwd=repo)
+            subprocess.check_call(["git", "checkout", "-qb", "novel/Book"], cwd=repo)
+            meta = repo / "novels/Book/工程元数据"; meta.mkdir(parents=True)
+            identity = {"project_id": "book-1", "project_path": "novels/Book", "project_status": "ACTIVE_PRODUCTION",
+                "branch_role": "PRODUCTION", "production_branch": "novel/Book"}
+            (meta / "AUTOMATION_MANIFEST.json").write_text(json.dumps(identity))
+            (meta / "PROJECT_STATE.json").write_text(json.dumps({**identity, "branch": "novel/Book"}))
+            subprocess.check_call(["git", "add", "."], cwd=repo); subprocess.check_call(["git", "commit", "-qm", "production"], cwd=repo)
+            branch = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+            subprocess.check_call(["git", "update-ref", "refs/remotes/origin/novel/Book", branch], cwd=repo)
+            subprocess.check_call(["git", "checkout", "-q", "main"], cwd=repo)
+            reasons = validate_server_preflight(env)
+            self.assertTrue(any("REGISTRY_CONTROL_PLANE_PREFLIGHT_FAILED:REGISTRY_PRODUCTION_IDENTITY_DRIFT:book-1:novel/Book" in reason for reason in reasons), reasons)
+
 
 if __name__ == "__main__":
     unittest.main()
