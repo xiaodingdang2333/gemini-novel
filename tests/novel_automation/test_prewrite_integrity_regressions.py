@@ -112,6 +112,10 @@ class PrewriteIntegrityRegressionTests(unittest.TestCase):
             subprocess.run(["git", "add", "."], cwd=root, check=True)
             subprocess.run(["git", "commit", "-qm", "historical creation"], cwd=root, check=True)
             source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            authorization["historical_note"] = "state binding reviewed"
+            auth_path.write_text(json.dumps(authorization, ensure_ascii=False), encoding="utf-8")
+            subprocess.run(["git", "add", str(auth_path)], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "later state binding correction"], cwd=root, check=True)
             receipt = {
                 "schema_version": "1.0",
                 "transaction_type": "HISTORICAL_CONTRACT_STAMP_REPAIR",
