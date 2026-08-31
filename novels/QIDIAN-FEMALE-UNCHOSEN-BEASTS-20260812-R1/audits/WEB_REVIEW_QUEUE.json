@@ -2,36 +2,39 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "branch": "novel/未选人生会长成兽",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH017-CH026",
   "context_range": "CH016-CH027",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "701665fb7389ac1368b61692485d9426aa31ec5b",
-    "fingerprint": "296abe88ec6d35c67138fb6a6e161328c45d3eb20ec38c3c8dab8e4736550bf5",
-    "requested_range": "CH016-CH016",
-    "promoted_range": "CH016-CH016",
+    "source_commit": "de7ca1f9a5e751e37437e92c62642c50ba64ffb3",
+    "fingerprint": "a849bc17224b5514a53e701b53e620389418592237f6c859ca147fea0c017824",
+    "requested_range": "CH017-CH017",
+    "promoted_range": null,
     "formal_until": 16,
-    "first_blocked_chapter": null,
-    "blocking_reasons": []
+    "first_blocked_chapter": "CH017",
+    "blocking_reasons": [
+      "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+      "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
-      "CH016": {
-        "draft_ref": "草稿/CH016_销毁它，也不能改写当年.md",
+      "CH017": {
+        "draft_ref": "草稿/CH017_它第一次不是被留下，而是被需要.md",
         "status": "BOUND",
-        "raw_sha256": "9f75c57f91001ed0cf74a32dc8153f310fedbad26ace725a356548e2d488bff8",
-        "byte_count": 7337,
-        "line_count": 369
+        "raw_sha256": "7ba921822fb291f87c21126f2e098b61d3ae6d2832071fcc8b526e72a4171643",
+        "byte_count": 7369,
+        "line_count": 367
       }
     },
     "chapter_sha256": {
-      "CH016": "9f75c57f91001ed0cf74a32dc8153f310fedbad26ace725a356548e2d488bff8"
+      "CH017": "7ba921822fb291f87c21126f2e098b61d3ae6d2832071fcc8b526e72a4171643"
     },
-    "candidate_batch_sha256": "66119f67aa943baad35749b5625641ae5a7c25b74d424217928e5c10fc7ed069",
+    "candidate_batch_sha256": "091268ce61ad247515f10682fd1b5d9b8a958de89136e34a0a67cca6543ba22e",
     "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],
