@@ -6,6 +6,8 @@ import subprocess
 from pathlib import Path
 from typing import Mapping
 
+from .server_git_backend import SubprocessGitBackend
+
 DISPATCHER_UNIT_CONTRACT = "novel-dispatcher-unit-v1"
 
 
@@ -42,6 +44,12 @@ def validate_server_preflight(env: Mapping[str, str] | None = None) -> list[str]
             reasons.append("SERVER_SOURCE_REPO_NOT_AT_ORIGIN_MAIN")
         if dirty:
             reasons.append("SERVER_SOURCE_REPO_DIRTY")
+        if remote is not None:
+            try:
+                backend = SubprocessGitBackend(source_repo=source_repo, runner_root=source_repo / ".preflight-state")
+                backend.list_candidate_branches()
+            except Exception as exc:
+                reasons.append(f"REGISTRY_CONTROL_PLANE_PREFLIGHT_FAILED:{exc}")
 
     command = values.get("NOVEL_ISOLATED_REVIEW_COMMAND", "").strip()
     if not command:

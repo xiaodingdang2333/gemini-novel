@@ -1,0 +1,51 @@
+name: Project Registry Lifecycle Integrity
+
+on:
+  pull_request:
+    paths:
+      - workflow/PROJECT_REGISTRY.json
+      - workflow/project_lifecycle_receipts/**
+      - scripts/novel_automation/project_lifecycle.py
+      - scripts/novel_automation/project_registry_lifecycle.py
+      - scripts/novel_automation/server_git_backend.py
+      - scripts/novel_automation/server_preflight.py
+      - tests/novel_automation/test_project_registry_lifecycle.py
+      - .github/workflows/project-registry-lifecycle.yml
+  push:
+    branches: [main, 'novel/**']
+    paths:
+      - workflow/PROJECT_REGISTRY.json
+      - workflow/project_lifecycle_receipts/**
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle-integrity:
+    runs-on: [self-hosted, linux, x64, novel-ci]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve authoritative base
+        id: refs
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "base=${{ github.event.pull_request.base.sha }}" >> "$GITHUB_OUTPUT"
+            echo "branch=${{ github.head_ref }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "base=${{ github.event.before }}" >> "$GITHUB_OUTPUT"
+            echo "branch=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validate registry lifecycle delta
+        run: >-
+          python -m scripts.novel_automation.project_registry_lifecycle
+          --base-ref "${{ steps.refs.outputs.base }}"
+          --candidate-ref HEAD
+          --candidate-branch "${{ steps.refs.outputs.branch }}"
+      - name: Run lifecycle regression suite
+        run: python -m unittest tests.novel_automation.test_project_registry_lifecycle -v
