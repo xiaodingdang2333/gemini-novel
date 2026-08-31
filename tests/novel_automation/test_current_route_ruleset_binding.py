@@ -82,12 +82,31 @@ class CurrentRouteRulesetBindingTests(unittest.TestCase):
         current["updated_at"] = "2026-08-31T00:00:00+08:00"
         dump(self.repo / "CURRENT.json", current)
 
+    def route_a(self) -> None:
+        current = load(self.repo / "CURRENT.json")
+        registry = load(self.repo / "workflow/PROJECT_REGISTRY.json")
+        row = next(row for row in registry["projects"] if row["project_id"] == PROJECT_A)
+        current["system"].update({
+            "active_project_id": PROJECT_A,
+            "active_project_path": row["project_path"],
+            "project_state_ref": row["project_state_ref"],
+        })
+        current["current_task"].update({
+            "selected_title": row["title"],
+            "project_id": PROJECT_A,
+            "project_path": row["project_path"],
+            "project_state_ref": row["project_state_ref"],
+        })
+        current["updated_at"] = "2026-08-31T00:00:00+08:00"
+        dump(self.repo / "CURRENT.json", current)
+
     def assert_blocked(self, code: str) -> None:
         result = self.validate()
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn(code, result.stdout)
 
     def test_main_route_a_and_production_route_b_share_ruleset(self) -> None:
+        self.route_a()
         self.assertEqual(self.validate().returncode, 0)
         self.route_b()
         result = self.validate()
@@ -106,7 +125,9 @@ class CurrentRouteRulesetBindingTests(unittest.TestCase):
                 self.assert_blocked("CURRENT_CANONICAL_FIELDS_MISMATCH")
 
     def test_current_task_project_must_match_system(self) -> None:
-        self.mutate("current_task.project_id", PROJECT_B)
+        active_project = load(self.repo / "CURRENT.json")["system"]["active_project_id"]
+        mismatched_project = PROJECT_B if active_project != PROJECT_B else PROJECT_A
+        self.mutate("current_task.project_id", mismatched_project)
         self.assert_blocked("CURRENT_TASK_ACTIVE_PROJECT_MISMATCH")
 
     def test_active_path_and_state_ref_must_match_registry(self) -> None:
@@ -154,6 +175,7 @@ class CurrentRouteRulesetBindingTests(unittest.TestCase):
         self.assertEqual(validated.returncode, 0, validated.stdout)
 
     def test_exact_latest_main_a_to_unchosen_beasts_b_structure_pass(self) -> None:
+        self.route_a()
         self.assertEqual(load(self.repo / "CURRENT.json")["system"]["active_project_id"], PROJECT_A)
         self.route_b()
         result = self.validate()
