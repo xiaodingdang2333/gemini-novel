@@ -58,6 +58,7 @@ CURRENT_ADDITIONS = {
     "scripts/novel_automation/project_state_publication_migration.py": "runtime",
     "workflow/current/PROJECT_STATE_PUBLICATION_MIGRATION.schema.json": "schema",
     "tests/novel_automation/test_project_state_publication_migration.py": "test",
+    "tests/novel_automation/test_publication_package_compatibility.py": "test",
 }
 HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")
 MUTABLE_OPERATIONAL_REFS = {
