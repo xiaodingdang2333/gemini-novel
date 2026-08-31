@@ -2,160 +2,92 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "branch": "novel/未选人生会长成兽",
-  "source_commit": "bf43c6c57dd5d6fd7b1e399fbbbb86934ece5db0",
-  "fingerprint": "f5bf7270080946e58075ea8cca6aca32d2e2df5f74d912bc0de5b9780626e64a",
-  "requested_range": "CH012-CH012",
-  "promoted_range": "CH012-CH012",
-  "formal_until_before": 11,
+  "source_commit": "e0cef1c65cc578bfb4d62c8407354cd558a50667",
+  "fingerprint": "67a1e2d379ac5fd1d667972029f214fbf98d1a0404b291740ecced4684d1c2ec",
+  "requested_range": "CH013-CH013",
+  "promoted_range": null,
+  "formal_until_before": 12,
   "formal_until_after": 12,
-  "status": "PASS",
-  "first_blocked_chapter": null,
-  "blocking_reasons": [],
+  "status": "BLOCKED",
+  "first_blocked_chapter": "CH013",
+  "blocking_reasons": [
+    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+  ],
   "chapter_results": [
     {
-      "chapter": "CH012",
-      "draft_path": "草稿/CH012_她判断，他执行.md",
-      "task_path": "章节合同/CH012_CONTRACT.json",
-      "authorization_path": "章节授权/CH012_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH012_CONTRACT.json",
+      "chapter": "CH013",
+      "draft_path": "草稿/CH013_它不肯跟他回去.md",
+      "task_path": "章节合同/CH013_CONTRACT.json",
+      "authorization_path": "章节授权/CH013_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH013_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2487,
+        "measured": 2425,
         "minimum": 2100,
         "maximum": 2500,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "d147ccb730fe2f69d4fe35ac2da9c84d366ef718550fa61b4a3f313e85340843"
+        "body_sha256": "00086b1431e33daa472e5d8935e390df8857195182e7622c99b5f1b4e55b1800"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2487,
+        "measured": 2425,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "物流园现场以广播、轨迹图、故障车窗口、人工门和阻断器等具体动作推进，技术信息均落在可观察事件里；写后自检已将不自然的距离表达改为‘八米/十六米’，并用署名记录替代章末抽象总结。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "准确承接VOL01_STAGE02要求的现场任务协作，并保留CH011建立的无来源幼兽真实环境验证入口；本章使用独立失控兽病例，没有把幼兽提前带入高风险现场。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "程令夏继续先看行为轨迹和任务冲突再下判断，并在闻竞野反馈人工门无法全开后主动调整执行方案；她没有把现场成功夸大为普遍理论，也没有追问闻竞野个人来源兽为零的原因。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "从三名工人被困、兽被误判攻击，到识别人流与故障车流冲突，再到闻竞野进入危险区逐人撤离，风险持续升级且每一步产生新信息；收尾将注意力重新接回幼兽真实环境验证。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "所谓‘攻击性阻拦’被重新解释为仓储调度来源道路在阻止高风险交叉，兽的稳定恢复由任务重定义和现场执行共同验证；程令夏判断、闻竞野执行的互补通过具体责任边界完成，而不是口头宣告关系升级。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "现场处置仍围绕来源道路、现实任务冲突和未选之兽功能展开，没有转入契约收服、战斗升级、血统、赛事或样本作品的连续事件结构。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "核心事件不是打败失控兽，而是识别它正在执行被现场错误封控放大的调度任务，再通过重新划分人流、车流和兽的职责完成处置，延续本书特有的‘未走道路能力仍在现实任务中起作用’机制。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "短段落、现场喊话和简单路线关系使人流/车流冲突容易理解；稳定度变化、人工门宽度和车辆窗口均服务剧情，不形成术语堆积。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "开章即进入失控现场，中段以闻竞野进入危险区和两台空车突然恢复制造即时压力，处置成功形成明确回报；章末闻竞野零个人来源兽的轻触与幼兽验证方案继续保留主线钩子。"
-            ]
-          }
-        },
-        "fact_delta": {
-          "facts_added": [
-            "程令夏与闻竞野首次以正式分工参加东港物流园失控兽现场处置，程令夏负责诊断与行动方案，闻竞野负责危险区执行",
-            "现场黑背短尾兽来源道路为七年前关闭的仓储调度道路，最初被误标为攻击性阻拦疏散",
-            "程令夏根据移动轨迹确认兽并未追人，而是在持续阻断三号故障轨道与人员疏散路线形成的高风险交叉",
-            "处置方案改为停止西侧疏散、清出南侧维护道并让兽守住交叉口；三名被困人员随后逐一安全通过",
-            "闻竞野发现人工门无法全开及后侧空车恢复等现场限制，程令夏据此调整为单人通行并保留兽的退位空间，两人的信息共同决定最终执行细节",
-            "任务重定义后短尾兽停止撞击西门，稳定度从低位逐步回升并在三号轨道停机后恢复黄色状态",
-            "程令夏再次观察到闻竞野现场处置完全依赖本人判断和制式装备，没有召出任何个人来源兽",
-            "方晴转来的状态显示无来源幼兽真实环境路径验证方案已进入拟定阶段"
-          ],
-          "debts_opened": [],
-          "debts_resolved": [
-            "程令夏与闻竞野能否在真实现场形成由她诊断、他执行且双方专业边界清晰的互补协作"
-          ],
-          "character_state_changes": [
-            "程令夏把诊疗判断第一次完整落到高风险现场行动链中，并继续坚持判断责任与执行责任分开记录，不把执行便利当成兽唯一正确动作"
-          ],
-          "relationship_state_changes": [
-            "程令夏与闻竞野从既有病例接触进入正式现场协作：她的诊断决定行动方向，他的现场信息反过来修正执行细节，两人在同一事件中分别留下责任记录"
-          ]
-        },
-        "required_revisions": [],
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH012_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "7090cd06c6c8ebbcd5c932c907a3fdcf19dd98ff61b4d35f9f59761d62648061",
-        "draft_sha256": "7f82daedbc4d7c679171a598e5455d7c1d5dbaf030ab6acd1b3e74c139d8d41a",
-        "owner_approval_status": "NOT_REQUIRED",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_未选人生会长成兽/novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1/章节审查/CH013_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ],
       "draft_binding": {
-        "draft_ref": "草稿/CH012_她判断，他执行.md",
+        "draft_ref": "草稿/CH013_它不肯跟他回去.md",
         "status": "BOUND",
-        "raw_sha256": "7f82daedbc4d7c679171a598e5455d7c1d5dbaf030ab6acd1b3e74c139d8d41a",
-        "byte_count": 7905,
-        "line_count": 415
+        "raw_sha256": "d90c0a4b835a3c9b1d04476249f1336930e93415315836d366bbfb5c62292809",
+        "byte_count": 7691,
+        "line_count": 395
       }
     }
   ],
-  "checked_at": "2026-08-31T14:04:39.194736+00:00",
+  "checked_at": "2026-08-31T14:14:05.124289+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
-      "CH012": {
-        "draft_ref": "草稿/CH012_她判断，他执行.md",
+      "CH013": {
+        "draft_ref": "草稿/CH013_它不肯跟他回去.md",
         "status": "BOUND",
-        "raw_sha256": "7f82daedbc4d7c679171a598e5455d7c1d5dbaf030ab6acd1b3e74c139d8d41a",
-        "byte_count": 7905,
-        "line_count": 415
+        "raw_sha256": "d90c0a4b835a3c9b1d04476249f1336930e93415315836d366bbfb5c62292809",
+        "byte_count": 7691,
+        "line_count": 395
       }
     },
     "chapter_sha256": {
-      "CH012": "7f82daedbc4d7c679171a598e5455d7c1d5dbaf030ab6acd1b3e74c139d8d41a"
+      "CH013": "d90c0a4b835a3c9b1d04476249f1336930e93415315836d366bbfb5c62292809"
     },
-    "candidate_batch_sha256": "358ede46029b754783583dbb0704849248ecf2479ad2a4a08f61761d2b1ee0b5",
+    "candidate_batch_sha256": "eba908bf42c9e17dfe72ed6c69f49c92360f8dcf7c58dc4b4c5b53dcc44fd61e",
     "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],
