@@ -2,36 +2,39 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "branch": "novel/未选人生会长成兽",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH018-CH027",
   "context_range": "CH017-CH028",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "f6b152dc973c7ecef1c0d3f68618ceb426c1f0cb",
-    "fingerprint": "47df11b09461ebb9ca567a935b977e4753916ac48cd8d73f11736d567dca3dbf",
-    "requested_range": "CH017-CH017",
-    "promoted_range": "CH017-CH017",
+    "source_commit": "2f36065aa56c6ac578e0c9c176c7400db68c5e7b",
+    "fingerprint": "1b7a4c4dc2c1d3fd3e72286d6a532dcfb0ce888ed352241069c029798e87b0d0",
+    "requested_range": "CH018-CH018",
+    "promoted_range": null,
     "formal_until": 17,
-    "first_blocked_chapter": null,
-    "blocking_reasons": []
+    "first_blocked_chapter": "CH018",
+    "blocking_reasons": [
+      "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+      "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
-      "CH017": {
-        "draft_ref": "草稿/CH017_它第一次不是被留下，而是被需要.md",
+      "CH018": {
+        "draft_ref": "草稿/CH018_她把自己也写进了病例.md",
         "status": "BOUND",
-        "raw_sha256": "7ba921822fb291f87c21126f2e098b61d3ae6d2832071fcc8b526e72a4171643",
-        "byte_count": 7369,
-        "line_count": 367
+        "raw_sha256": "38c32c9165fad07cb9e9d2faf176dc0ac3191005fd1bfda01dfafa1c036cee3b",
+        "byte_count": 7326,
+        "line_count": 381
       }
     },
     "chapter_sha256": {
-      "CH017": "7ba921822fb291f87c21126f2e098b61d3ae6d2832071fcc8b526e72a4171643"
+      "CH018": "38c32c9165fad07cb9e9d2faf176dc0ac3191005fd1bfda01dfafa1c036cee3b"
     },
-    "candidate_batch_sha256": "091268ce61ad247515f10682fd1b5d9b8a958de89136e34a0a67cca6543ba22e",
+    "candidate_batch_sha256": "4bb69a92ccd0a231ef5b265a36f330864a00174d553671ed26dcf033029596f1",
     "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],
