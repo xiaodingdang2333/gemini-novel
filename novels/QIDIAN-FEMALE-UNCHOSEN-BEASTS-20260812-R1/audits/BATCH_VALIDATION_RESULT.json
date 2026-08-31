@@ -3,7 +3,7 @@
   "project_id": "QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "branch": "novel/未选人生会长成兽",
   "source_commit": "cf5625741fbbec5c2fb6c3c9d9237f7e0c968c67",
-  "fingerprint": "7421e5bb4e523df19dc25b95953035e63d49b6d9e8cb2d11084eb873e66b0b97",
+  "fingerprint": "de058f8c3788942c08d2117535883c95f02f1c5b1abd6a36e04239fbad3c8a96",
   "requested_range": "CH015-CH015",
   "promoted_range": null,
   "formal_until_before": 14,
@@ -11,9 +11,7 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH015",
   "blocking_reasons": [
-    "DUE_CYCLE_REVIEW_MISSING_OR_INVALID:SMALL_REVIEW:DUE_REVIEW_EXACT_MATCH_COUNT:SMALL_REVIEW:CH015:0",
-    "SEMANTIC_REVIEW_REVIEWED_AT_INVALID",
-    "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
+    "DUE_CYCLE_REVIEW_MISSING_OR_INVALID:SMALL_REVIEW:DUE_REVIEW_EXACT_MATCH_COUNT:SMALL_REVIEW:CH015:0"
   ],
   "chapter_results": [
     {
@@ -41,7 +39,7 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
@@ -100,13 +98,35 @@
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_REVIEWED_AT_INVALID",
-          "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "诊疗委员会正式确认程令夏CH014阶段能力评估87分PASS有效，幼兽关联事件发生在评分锁定之后，因此评分不改",
+            "委员会基于无来源幼兽在无位置提示下对程令夏出现定向反应，将其临时执业边界扩大到来源不明兽和来源归属争议兽类别",
+            "程令夏仍可独立处理常规已登记来源兽，也可在条件允许下提交技术观察，但不得单独担任来源不明或归属争议病例最终主责",
+            "临时限制不是永久决定，解除条件被正式写为关联范围可稳定界定或有足够证据排除其他来源不明病例的同类冲突",
+            "本轮高级诊疗席位要求参评者具备常规来源、来源不明与归属争议病例的完整独立处置权限，程令夏因当前限制不再满足条件",
+            "程令夏本轮高级诊疗席位参评资格正式取消，取消原因明确记录为执业边界与岗位权限要求不兼容，而非能力评估失败",
+            "程令夏拒绝把完全退出无来源幼兽病例写成解除条件，因为退出不能抹掉已发生关联，也不能代替证据复核",
+            "程令夏仍保留常规诊疗排班，下一例系统摘要显示来源明确且申请事项为请求销毁来源兽"
+          ],
+          "debts_opened": [
+            "程令夏临时来源不明兽类别限制何时、依据何种证据才能解除",
+            "下一名来源人为什么要求销毁自己的来源兽"
+          ],
+          "debts_resolved": [
+            "委员会如何处理CH014公开暴露的程令夏与无来源幼兽利益冲突关联",
+            "CH014能力评估通过后该关联是否会影响本轮晋升资格"
+          ],
+          "character_state_changes": [
+            "程令夏保留专业能力PASS，却失去本轮晋升资格并被限制部分病例类别；她接受记录真实后果，同时坚持解除限制必须靠证据而不是通过退出病例规避"
+          ],
+          "relationship_state_changes": [
+            "程令夏与诊疗委员会形成明确的受限执业关系，方晴继续承担无来源幼兽独立主责；委员会没有否定程令夏能力，但正式限制其相关类别最终决定权"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_未选人生会长成兽/novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1/章节审查/CH015_GIT_REVIEW_RECEIPT.json",
+        "receipt_path": "章节审查/CH015_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "63bd437c4cd96ec440859402ec8f75c34b22fb4acd903f5c180215e552c0bfe2",
         "draft_sha256": "ace7929ec4628b20a9603c7afa95e6fd265e414a31a4768b761d3aa137d4e750",
         "owner_approval_status": "NOT_REQUIRED",
@@ -115,9 +135,7 @@
       },
       "result": "BLOCKED",
       "reasons": [
-        "DUE_CYCLE_REVIEW_MISSING_OR_INVALID:SMALL_REVIEW:DUE_REVIEW_EXACT_MATCH_COUNT:SMALL_REVIEW:CH015:0",
-        "SEMANTIC_REVIEW_REVIEWED_AT_INVALID",
-        "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
+        "DUE_CYCLE_REVIEW_MISSING_OR_INVALID:SMALL_REVIEW:DUE_REVIEW_EXACT_MATCH_COUNT:SMALL_REVIEW:CH015:0"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH015_通过了，也失去了资格.md",
@@ -128,11 +146,11 @@
       }
     }
   ],
-  "checked_at": "2026-08-31T15:36:54.122200+00:00",
+  "checked_at": "2026-08-31T15:40:25.958946+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": true,
+    "repair_required": false,
     "chapter_bindings": {
       "CH015": {
         "draft_ref": "草稿/CH015_通过了，也失去了资格.md",
