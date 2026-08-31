@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "branch": "novel/未选人生会长成兽",
-  "source_commit": "e2e3d6280709c1d08bcc93282c3b263377b854ba",
-  "fingerprint": "28bb468b1a18a4dc91fd17d9bbefc9ab0029aa5c1784326916e94aac5cf5bdf5",
+  "source_commit": "cf5625741fbbec5c2fb6c3c9d9237f7e0c968c67",
+  "fingerprint": "7421e5bb4e523df19dc25b95953035e63d49b6d9e8cb2d11084eb873e66b0b97",
   "requested_range": "CH015-CH015",
   "promoted_range": null,
   "formal_until_before": 14,
@@ -12,8 +12,8 @@
   "first_blocked_chapter": "CH015",
   "blocking_reasons": [
     "DUE_CYCLE_REVIEW_MISSING_OR_INVALID:SMALL_REVIEW:DUE_REVIEW_EXACT_MATCH_COUNT:SMALL_REVIEW:CH015:0",
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    "SEMANTIC_REVIEW_REVIEWED_AT_INVALID",
+    "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
   ],
   "chapter_results": [
     {
@@ -44,24 +44,80 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "委员会场景以评分记录、权限条目、岗位条件和正式签字推进，制度信息被拆成短对话与屏幕字段，没有形成长篇抽象说明。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "严格承接CH014的87分PASS与利益冲突复核：能力评分保留，限制来自幼兽关联边界未知；方晴继续作为独立主责，没有把病例权限交回程令夏。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程令夏质询限制范围和解除条件，但没有隐瞒关联或绕过制度保住晋升；她还主动拒绝把‘退出病例’当作解除条件，坚持用证据解决冲突。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开章先确认能力评估不改，随后逐条落下执业限制，再用岗位完整权限要求造成晋升资格取消，损失层层升级；结尾以‘请求销毁来源兽’直接引出下一章。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章没有用‘委员会打压主角’制造廉价冲突，而让同一页面同时保留绿色能力PASS与红色取消参评，清楚表现专业能力成立和制度资格丧失可以同时发生。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "剧情继续围绕来源不明兽、利益冲突、执业边界和岗位资格展开，没有转入契约、赛事、升级、血统或样本作品连续事件结构。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "职业代价不是考试失败或反派陷害，而是已通过的能力评估与新生效的病例类别权限发生制度冲突，符合本书强调责任链和证据边界的叙事机制。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "权限调整、晋升条件和解除条件均通过具体字段表达，读者容易理解为什么她还能正常上班，却不能继续本轮晋升。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "87分PASS先给正向回报，随后‘本轮取消参评资格’形成强反差；结尾下一例申请‘请求销毁来源兽’提供明确付费阅读钩子。"
+            ]
+          }
+        },
         "fact_delta": null,
         "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+          "SEMANTIC_REVIEW_REVIEWED_AT_INVALID",
+          "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
         ],
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_未选人生会长成兽/novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1/章节审查/CH015_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_sha256": "63bd437c4cd96ec440859402ec8f75c34b22fb4acd903f5c180215e552c0bfe2",
+        "draft_sha256": "ace7929ec4628b20a9603c7afa95e6fd265e414a31a4768b761d3aa137d4e750",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
         "DUE_CYCLE_REVIEW_MISSING_OR_INVALID:SMALL_REVIEW:DUE_REVIEW_EXACT_MATCH_COUNT:SMALL_REVIEW:CH015:0",
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        "SEMANTIC_REVIEW_REVIEWED_AT_INVALID",
+        "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH015_通过了，也失去了资格.md",
@@ -72,7 +128,7 @@
       }
     }
   ],
-  "checked_at": "2026-08-31T15:36:08.316015+00:00",
+  "checked_at": "2026-08-31T15:36:54.122200+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
