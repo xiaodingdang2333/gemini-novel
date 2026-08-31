@@ -10,6 +10,15 @@ from scripts.novel_automation.novel_dispatcher import dispatch_checked_out_repos
 
 
 class DryRunTests(unittest.TestCase):
+    def _write_activation_policy(self, root: Path) -> None:
+        policy = {
+            "status": "CANONICAL_ACTIVE",
+            "gate_effective_at": "2026-08-14T10:18:00+08:00",
+        }
+        path = root / "workflow/current/PRODUCTION_CONTROL_PLANE_ACTIVATION_POLICY.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(policy), encoding="utf-8")
+
     def test_dry_run_returns_mode_and_does_not_create_receipts(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -23,6 +32,7 @@ class DryRunTests(unittest.TestCase):
             (project / "工程元数据" / "AUTOMATION_MANIFEST.json").write_text(json.dumps(manifest), encoding="utf-8")
             (project / "工程元数据" / "PROJECT_STATE.json").write_text(json.dumps({"project_id": "book-1", "formal_until": 0, "branch": "novel/book"}), encoding="utf-8")
             (root / "workflow").mkdir(); (root / "workflow" / "PROJECT_REGISTRY.json").write_text(json.dumps({"projects": [manifest]}), encoding="utf-8")
+            self._write_activation_policy(root)
             before = sorted(p.relative_to(root).as_posix() for p in root.rglob("*"))
             result = dry_run_checked_out_repository(repo_root=root, branch="novel/book", input_commit="abc")
             after = sorted(p.relative_to(root).as_posix() for p in root.rglob("*"))
@@ -47,6 +57,7 @@ class DryRunTests(unittest.TestCase):
             (project / "工程元数据" / "PROJECT_STATE.json").write_text(json.dumps({"project_id": "book-1", "formal_until": 0, "branch": "novel/book"}), encoding="utf-8")
             (root / "workflow").mkdir()
             (root / "workflow" / "PROJECT_REGISTRY.json").write_text(json.dumps({"projects": [manifest]}), encoding="utf-8")
+            self._write_activation_policy(root)
             before = sorted(p.relative_to(root).as_posix() for p in root.rglob("*"))
             rows = dispatch_checked_out_repository(repo_root=root, branch="novel/book", input_commit="source-1")
             after = sorted(p.relative_to(root).as_posix() for p in root.rglob("*"))
