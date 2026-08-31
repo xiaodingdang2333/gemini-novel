@@ -39,6 +39,7 @@ CURRENT_ADDITIONS = {
     # cryptographically bound to the active 3.1.4 ruleset.
     "scripts/novel_automation/novel_dispatcher.py": "runtime",
     "scripts/novel_automation/prewrite_integrity.py": "runtime",
+    "scripts/novel_automation/historical_contract_hash.py": "runtime",
     "scripts/novel_automation/promotion_preflight.py": "runtime",
     "scripts/novel_automation/validate_and_promote_project.py": "runtime",
     "tests/novel_automation/test_candidate_due_review_regressions.py": "test",
