@@ -49,8 +49,8 @@ def accepts_historical_contract_hash(
             return False
         source = str(receipt["source_git_commit"])
         repo = Path(_git(project_root, "rev-parse", "--show-toplevel"))
-        contract_path = project_root / f"章节合同/{chapter}_CONTRACT.json"
-        authorization_path = project_root / f"章节授权/{chapter}_PREWRITE_AUTHORIZATION.json"
+        contract_path = (project_root / f"章节合同/{chapter}_CONTRACT.json").resolve()
+        authorization_path = (project_root / f"章节授权/{chapter}_PREWRITE_AUTHORIZATION.json").resolve()
         contract_rel = contract_path.relative_to(repo).as_posix()
         authorization_rel = authorization_path.relative_to(repo).as_posix()
         first_contract = _git(repo, "log", "--diff-filter=A", "--reverse", "--format=%H", "--", contract_rel).splitlines()
