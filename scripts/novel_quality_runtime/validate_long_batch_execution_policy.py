@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -77,6 +78,47 @@ def validate_project_upload_defaults(state: dict[str, Any]) -> None:
     if upload_status is not None: require(str(upload_status).startswith("MANUAL_UPLOAD_ONLY"), "PREPRODUCTION_UPLOAD_STATUS_UNSAFE")
     if auto_upload is not None: require(auto_upload is False, "PREPRODUCTION_AUTO_UPLOAD_UNSAFE")
 
+
+def validate_publication_default_migration(root: Path, state: dict[str, Any]) -> None:
+    ref = state.get("publication_safety_default_migration_ref")
+    if ref is None:
+        return
+    require(isinstance(ref, str) and ref.startswith("novels/") and "/audits/" in ref, "PUBLICATION_DEFAULT_MIGRATION_REF_INVALID")
+    path = root / ref
+    require(path.is_file(), "PUBLICATION_DEFAULT_MIGRATION_RECEIPT_MISSING")
+    receipt = read_json(path)
+    project_path = str(path.relative_to(root)).split("/audits/", 1)[0]
+    expected_state_ref = project_path + "/工程元数据/PROJECT_STATE.json"
+    require(receipt.get("schema_version") == "1.0", "PUBLICATION_DEFAULT_MIGRATION_SCHEMA_INVALID")
+    require(receipt.get("receipt_type") == "PROJECT_STATE_PUBLICATION_SAFE_DEFAULT_MIGRATION", "PUBLICATION_DEFAULT_MIGRATION_TYPE_INVALID")
+    receipt_id = receipt.get("receipt_id")
+    require(isinstance(receipt_id, str) and receipt_id and all(c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-" for c in receipt_id), "PUBLICATION_DEFAULT_MIGRATION_RECEIPT_ID_INVALID")
+    require(path.name == f"PROJECT_STATE_PUBLICATION_DEFAULT_MIGRATION_{receipt_id}.json", "PUBLICATION_DEFAULT_MIGRATION_RECEIPT_PATH_INVALID")
+    require(receipt.get("result") == "PASS" and receipt.get("project_id") == state.get("project_id"), "PUBLICATION_DEFAULT_MIGRATION_ID_INVALID")
+    require(receipt.get("project_path") == project_path, "PUBLICATION_DEFAULT_MIGRATION_PROJECT_PATH_INVALID")
+    require(receipt.get("state_ref") == expected_state_ref, "PUBLICATION_DEFAULT_MIGRATION_STATE_REF_INVALID")
+    require(isinstance(receipt.get("reason"), str) and receipt["reason"].strip(), "PUBLICATION_DEFAULT_MIGRATION_REASON_MISSING")
+    require(isinstance(receipt.get("production_branch"), str) and receipt["production_branch"].startswith("novel/"), "PUBLICATION_DEFAULT_MIGRATION_BRANCH_INVALID")
+    require(isinstance(receipt.get("expected_branch_sha"), str) and len(receipt["expected_branch_sha"]) == 40 and all(c in "0123456789abcdef" for c in receipt["expected_branch_sha"]), "PUBLICATION_DEFAULT_MIGRATION_BRANCH_SHA_INVALID")
+    require(isinstance(receipt.get("state_before_sha256"), str) and len(receipt["state_before_sha256"]) == 64 and all(c in "0123456789abcdef" for c in receipt["state_before_sha256"]), "PUBLICATION_DEFAULT_MIGRATION_BEFORE_SHA_INVALID")
+    require(isinstance(receipt.get("state_after_sha256"), str) and len(receipt["state_after_sha256"]) == 64 and all(c in "0123456789abcdef" for c in receipt["state_after_sha256"]), "PUBLICATION_DEFAULT_MIGRATION_AFTER_SHA_INVALID")
+    require(receipt.get("before_fields") == {"publication_upload_status": None, "auto_upload_to_drafts": None}, "PUBLICATION_DEFAULT_MIGRATION_BEFORE_VALUES_INVALID")
+    require(receipt.get("after_fields") == {"publication_upload_status": "MANUAL_UPLOAD_ONLY", "auto_upload_to_drafts": False}, "PUBLICATION_DEFAULT_MIGRATION_VALUES_INVALID")
+    require(receipt.get("canonical_policy_ref") == POLICY_REF.as_posix(), "PUBLICATION_DEFAULT_MIGRATION_POLICY_REF_INVALID")
+    require(receipt.get("story_or_review_artifacts_modified") is False, "PUBLICATION_DEFAULT_MIGRATION_SCOPE_INVALID")
+    require(isinstance(receipt.get("state_after_updated_at"), str) and receipt["state_after_updated_at"], "PUBLICATION_DEFAULT_MIGRATION_STATE_TIME_INVALID")
+    require(isinstance(receipt.get("created_at"), str) and receipt["created_at"], "PUBLICATION_DEFAULT_MIGRATION_CREATED_AT_INVALID")
+    projection = {
+        "project_id": state.get("project_id"),
+        "publication_safety_default_migration_ref": ref,
+        "publication_upload_status": state.get("publication_upload_status"),
+        "auto_upload_to_drafts": state.get("auto_upload_to_drafts"),
+    }
+    projection_sha = hashlib.sha256(json.dumps(
+        projection, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+    ).encode("utf-8")).hexdigest()
+    require(projection_sha == receipt.get("state_after_projection_sha256"), "PUBLICATION_DEFAULT_MIGRATION_PROJECTION_MISMATCH")
+
 def validate_repository(root: Path) -> dict[str, Any]:
     version = load_version(root); workflow_version = version["canonical_workflow_version"]
     policy_path = root / POLICY_REF; require(policy_path.is_file(), "POLICY_FILE_MISSING")
@@ -85,6 +127,7 @@ def validate_repository(root: Path) -> dict[str, Any]:
     require(not missing, f"REQUIRED_EXECUTION_FILES_MISSING:{','.join(missing)}")
     current, registry, active = active_project_record(root); active_project_id = (current.get("system") or {}).get("active_project_id")
     state = read_json(root / active["project_state_ref"]); require(state.get("project_id") == active_project_id, "ACTIVE_PROJECT_STATE_MISMATCH")
+    validate_publication_default_migration(root, state)
     registered = {
         row.get("production_branch") for row in registry.get("projects", [])
         if isinstance(row, dict) and row.get("project_status") == "ACTIVE_PRODUCTION" and row.get("production_branch")

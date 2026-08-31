@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project-state publication safe-default migration receipt",
+  "type": "object",
+  "required": [
+    "schema_version", "receipt_type", "receipt_id", "project_id", "project_path",
+    "production_branch", "expected_branch_sha", "state_ref", "state_before_sha256",
+    "state_after_sha256", "state_after_projection_sha256", "state_after_updated_at",
+    "reason", "before_fields", "after_fields",
+    "canonical_policy_ref", "story_or_review_artifacts_modified", "created_at", "result"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "receipt_type": {"const": "PROJECT_STATE_PUBLICATION_SAFE_DEFAULT_MIGRATION"},
+    "receipt_id": {"type": "string", "pattern": "^[A-Z0-9_-]+$"},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_path": {"type": "string", "pattern": "^novels/"},
+    "production_branch": {"type": "string", "pattern": "^novel/"},
+    "expected_branch_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "state_ref": {"type": "string", "pattern": "^novels/.+/工程元数据/PROJECT_STATE\\.json$"},
+    "state_before_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "state_after_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "state_after_projection_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "state_after_updated_at": {"type": "string", "minLength": 1},
+    "reason": {"type": "string", "minLength": 1},
+    "before_fields": {
+      "const": {"publication_upload_status": null, "auto_upload_to_drafts": null}
+    },
+    "after_fields": {
+      "const": {"publication_upload_status": "MANUAL_UPLOAD_ONLY", "auto_upload_to_drafts": false}
+    },
+    "canonical_policy_ref": {"const": "workflow/current/LONG_BATCH_EXECUTION_POLICY.json"},
+    "story_or_review_artifacts_modified": {"const": false},
+    "created_at": {"type": "string", "minLength": 1},
+    "result": {"const": "PASS"}
+  },
+  "additionalProperties": false
+}

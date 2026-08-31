@@ -121,6 +121,17 @@
     "current_origin_receipt_ref": {
       "type": "string"
     },
+    "publication_upload_status": {
+      "type": "string",
+      "pattern": "^MANUAL_UPLOAD_ONLY"
+    },
+    "auto_upload_to_drafts": {
+      "const": false
+    },
+    "publication_safety_default_migration_ref": {
+      "type": "string",
+      "pattern": "^novels/.+/audits/PROJECT_STATE_PUBLICATION_DEFAULT_MIGRATION_[A-Z0-9_-]+\\.json$"
+    },
     "updated_at": {
       "type": "string",
       "minLength": 1
