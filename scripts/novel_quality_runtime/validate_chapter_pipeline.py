@@ -27,6 +27,7 @@ from scripts.novel_quality_runtime.workflow_common import (
     read_json,
     sha256_file,
 )
+from scripts.novel_automation.historical_contract_hash import accepts_historical_contract_hash
 
 OLD_PATTERNS = [
     "P0_DIALOGUE_VISUAL_CH*.json", "P0_SEMANTIC_SURFACE_CH*.json",
@@ -640,8 +641,13 @@ def main() -> None:
         contract_copy = dict(contract)
         claimed_contract_sha = contract_copy.pop("contract_content_sha256", None)
         actual_contract_sha = canonical_sha256(contract_copy)
-        if claimed_contract_sha != actual_contract_sha:
+        historical_compat = accepts_historical_contract_hash(
+            project_root=project, chapter=chapter, contract=contract, authorization=authorization
+        )
+        if claimed_contract_sha != actual_contract_sha and not historical_compat:
             fail("IMMUTABLE_CONTRACT_HASH_MISMATCH", chapter)
+        if historical_compat:
+            actual_contract_sha = claimed_contract_sha
         if contract.get("contract_state") != "IMMUTABLE":
             fail("CONTRACT_NOT_IMMUTABLE", chapter)
         if authorization.get("authorized_contract_sha256") != actual_contract_sha or authorization.get("write_authorized") is not True:

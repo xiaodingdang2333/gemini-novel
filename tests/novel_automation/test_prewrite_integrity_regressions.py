@@ -4,6 +4,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+import subprocess
 from pathlib import Path
 
 from scripts.novel_automation.prewrite_integrity import (
@@ -93,6 +94,51 @@ class PrewriteIntegrityRegressionTests(unittest.TestCase):
                 authorization_path=auth_path,
             )
             self.assertIn("AUTHORIZATION_STATE_SNAPSHOT_MISMATCH", reasons)
+
+    def test_creation_time_314_stamp_requires_exact_git_backed_repair_receipt(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            project, contract_path, auth_path, _ = self._fixture(root)
+            contract = json.loads(contract_path.read_text(encoding="utf-8"))
+            contract["workflow_version"] = "3.1.4"
+            contract["contract_content_sha256"] = "a" * 64
+            contract_path.write_text(json.dumps(contract, ensure_ascii=False), encoding="utf-8")
+            authorization = json.loads(auth_path.read_text(encoding="utf-8"))
+            authorization["authorized_contract_sha256"] = "a" * 64
+            auth_path.write_text(json.dumps(authorization, ensure_ascii=False), encoding="utf-8")
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=root, check=True)
+            subprocess.run(["git", "add", "."], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "historical creation"], cwd=root, check=True)
+            source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            receipt = {
+                "schema_version": "1.0",
+                "transaction_type": "HISTORICAL_CONTRACT_STAMP_REPAIR",
+                "project_id": "fixture",
+                "chapter": "CH046",
+                "source_git_commit": source,
+                "contract_ref": "章节合同/CH046_CONTRACT.json",
+                "authorization_ref": "章节授权/CH046_PREWRITE_AUTHORIZATION.json",
+                "before_contract_content_sha256": "a" * 64,
+                "after_canonical_contract_sha256": canonical_contract_sha256(contract),
+                "repair_method": "PRESERVE_AUTHORIZED_BYTES_AND_ACCEPT_CREATION_TIME_STAMP",
+                "reason": "CREATION_TIME_DERIVED_STAMP_ERROR",
+            }
+            receipt_path = project / "提交事务/HISTORICAL_CONTRACT_STAMP_REPAIR_CH046.json"
+            receipt_path.parent.mkdir(parents=True)
+            receipt_path.write_text(json.dumps(receipt, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(validate_prewrite_integrity(
+                project_root=project, chapter="CH046", contract_path=contract_path,
+                authorization_path=auth_path,
+            ), [])
+            receipt["source_git_commit"] = "0" * 40
+            receipt_path.write_text(json.dumps(receipt, ensure_ascii=False), encoding="utf-8")
+            reasons = validate_prewrite_integrity(
+                project_root=project, chapter="CH046", contract_path=contract_path,
+                authorization_path=auth_path,
+            )
+            self.assertIn("IMMUTABLE_CONTRACT_HASH_MISMATCH", reasons)
 
 
 if __name__ == "__main__":

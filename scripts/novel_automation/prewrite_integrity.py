@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from scripts.novel_quality_runtime.workflow_common import canonical_sha256
+from scripts.novel_automation.historical_contract_hash import accepts_historical_contract_hash
 
 
 _CURRENT_CONTRACT_MARKERS = {
@@ -86,7 +87,10 @@ def validate_prewrite_integrity(
         return reasons
 
     actual_contract_sha = canonical_contract_sha256(contract)
-    if contract.get("contract_content_sha256") != actual_contract_sha:
+    historical_compat = accepts_historical_contract_hash(
+        project_root=project_root, chapter=chapter, contract=contract, authorization=authorization
+    )
+    if contract.get("contract_content_sha256") != actual_contract_sha and not historical_compat:
         reasons.append("IMMUTABLE_CONTRACT_HASH_MISMATCH")
     if contract.get("contract_state") != "IMMUTABLE":
         reasons.append("CONTRACT_NOT_IMMUTABLE")
@@ -94,7 +98,7 @@ def validate_prewrite_integrity(
     expected_ref = contract_path.relative_to(project_root).as_posix()
     if authorization.get("immutable_contract_ref") != expected_ref:
         reasons.append("AUTHORIZATION_CONTRACT_REF_MISMATCH")
-    if authorization.get("authorized_contract_sha256") != actual_contract_sha:
+    if authorization.get("authorized_contract_sha256") != actual_contract_sha and not historical_compat:
         reasons.append("AUTHORIZATION_CONTRACT_MISMATCH")
     if authorization.get("chapter") != chapter:
         reasons.append("AUTHORIZATION_CHAPTER_MISMATCH")
