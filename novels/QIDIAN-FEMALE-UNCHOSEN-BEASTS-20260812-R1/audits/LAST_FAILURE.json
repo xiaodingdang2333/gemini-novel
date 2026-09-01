@@ -3,16 +3,16 @@
   "project_id": "QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "project_path": "novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "branch": "novel/未选人生会长成兽",
-  "input_commit": "89af3e8e8ab57acf3016f1b97c6e0d2fada55cf7",
-  "source_commit": "89af3e8e8ab57acf3016f1b97c6e0d2fada55cf7",
+  "input_commit": "a34f78a34838c4fe8424cc7bfd89675a851cbcd8",
+  "source_commit": "a34f78a34838c4fe8424cc7bfd89675a851cbcd8",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.4",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 25,
   "formal_until_after": 25,
-  "discovered_range": "CH026-CH026",
-  "requested_range": "CH026-CH026",
+  "discovered_range": "CH026-CH027",
+  "requested_range": "CH026-CH027",
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
@@ -79,12 +79,59 @@
         "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
         "SEMANTIC_REVIEW_RECEIPT_MISSING"
       ]
+    },
+    {
+      "chapter": "CH027",
+      "draft_path": "草稿/CH027_他们说这是为了减少后悔.md",
+      "task_path": "章节合同/CH027_CONTRACT.json",
+      "authorization_path": "章节授权/CH027_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH027_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2294,
+        "minimum": 2100,
+        "maximum": 2500,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "52e51666108e8f1baebc714da816d0e6e99ede85e98d2714c77d60d7d1f9a0fd"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2294,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_未选人生会长成兽/novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1/章节审查/CH027_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
     }
   ],
-  "fingerprint": "725e7cf637364d7ae104b1b6a03c7cd5f816d292076036d0e8ccdbbde0a5ae7f",
+  "fingerprint": "2581ca6acddc696d7ab37f8d4fc0fcce6dcfcad7a509372dc35b5835d2de4a7a",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-01T03:36:16.064341+00:00",
+  "checked_at": "2026-09-01T03:36:55.520796+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "90e528d4d10f1faa647fbb3db79234cbe9f340c2a39bb18ce59bd930c579a867",
@@ -93,7 +140,7 @@
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
     "status": "PASS",
-    "range": "CH026",
+    "range": "CH026_CH027",
     "legacy_default": false,
     "config": {
       "opening_review_required": true,
@@ -124,8 +171,8 @@
     "project_requirements_effective_sha256": "448ef0edc513b70d70ab6aa221dded1ce4161d63f0ff99174e16efc2bbd85af3",
     "project_requirements_compliance": null,
     "ai_texture_scan": {
-      "ref": "audits/AI_TEXTURE_SCAN_CH026.json",
-      "sha256": "847f5657a142d317a0bdaad4b9c676cc199f0089c105af26e79e9e49d59ed555",
+      "ref": "audits/AI_TEXTURE_SCAN_CH026_CH027.json",
+      "sha256": "d7215f4d9e6ea4494f4b537721d2215d0327bf5047d9674b7c2f872205e5a6da",
       "result": "PASS",
       "warning_count": 0
     },
@@ -138,9 +185,10 @@
     "blocking_reasons": [],
     "warnings": [],
     "chapter_sha256": {
-      "CH026": "d29d8a33db2e936045a39ea264d6c871ac1ccd1f95705cd2c25cb56a784dc614"
+      "CH026": "d29d8a33db2e936045a39ea264d6c871ac1ccd1f95705cd2c25cb56a784dc614",
+      "CH027": "ff0f722138d60956f3deb3ca7f14ab6f66e62f8a048709c6f531626201a9eebb"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_ad8d9d33a6993efc.json",
-    "receipt_sha256": "de43c4bc2e35d90c40256d9bdff3b1de10eff94b25c15628e652653230fe5db7"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH027_4613d234193ab6d4.json",
+    "receipt_sha256": "c316668850929b650704501e5c7c78a544b642396a1e25264e87812ab3f73c8c"
   }
 }
