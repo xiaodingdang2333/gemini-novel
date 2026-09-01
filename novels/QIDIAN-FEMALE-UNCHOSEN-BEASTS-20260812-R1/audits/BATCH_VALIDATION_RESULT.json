@@ -2,17 +2,17 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "branch": "novel/未选人生会长成兽",
-  "source_commit": "82e5363987d0b645c06f27a8e850617ef9610600",
-  "fingerprint": "20a73374eab6e74cc3f7aa54d640eea860e67f29d99ea2d23a2daac3745f5857",
+  "source_commit": "d1d8068ce1c3a6fd2dfae35f879f803a506e402c",
+  "fingerprint": "4e553891898b20fb0e134aa9276878d9ba5f784f4079f635f977fdcb0491f557",
   "requested_range": "CH031-CH035",
   "promoted_range": null,
   "formal_until_before": 30,
   "formal_until_after": 30,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH031",
+  "first_blocked_chapter": "CH035",
   "blocking_reasons": [
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    "SEMANTIC_REVIEW_REVIEWED_AT_INVALID",
+    "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
   ],
   "chapter_results": [
     {
@@ -40,27 +40,97 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "听证场景以程序问题、个人材料公开和交叉质询推进，信息密度高但主要由人物选择和问答承载，没有退回成档案摘要。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH030听证申请受理、移交暂缓、幼兽退避路径证据和程令夏现有权限限制；方晴仍为病例主责，闻竞野仅作为证人与后续现场执行候选。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程令夏没有借听证恢复主责，而是主动披露与本案相关的职业和家庭材料，并承认未知安全性不能被包装成已证明安全，符合其证据边界。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "前半段以个人隐私和职业代价建立听证风险，后半段把争论转成跨环境功能证据缺口，章末地下通道坍塌任务直接打开下一章。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘听证先审她’不是口号，而落实为公开哪些材料、谁能发言、谁仍不能决定去留；最终把第一栏写成‘责任人’强化本阶段程序主题。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "内容只延续本书既有未选兽、路径归因、监管与诊疗责任链，没有引入外部作品式超能力、阴谋组织或万能法庭翻盘。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "主角为争一只来源有争议的兽，不是靠情感求情而是主动把自己最不利的职业与家庭材料纳入审查，冲突与本书‘谁承担选择后果’主题高度绑定。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "短句用于程序节点和确认动作，长句主要承载质询逻辑；听证三项边界和程令夏的反驳层次清楚，读者可快速理解争点。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "职业前途、幼兽去留和新救援任务同时压上来，结尾从抽象听证转向高风险现场，具备明确追读动力。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "正式听证当前只处理统一隔离是否相称、现病例环境是否有不可替代价值、争议未决期间采取何种风险最小化措施，不裁决整个历史项目或幼兽最终主体地位。",
+            "程令夏主动确认将与现案相关的晋升取消、回避决定、家庭监护与八岁路径历史纳入跨部门审查，无关健康、资产与第三方隐私继续遮蔽。",
+            "方晴支持程令夏以利益冲突已披露的技术证人继续参与，但明确她不能恢复病例主责、独立医嘱或幼兽最终去留决定。",
+            "听证方认为幼兽现有特殊路径反应主要来自诊疗环境，提出需要跨环境公共任务验证其真实功能价值。",
+            "城市应急协同平台出现旧地下综合通道坍塌任务，两名检修人员位置不明，现有探测无法确认安全支路。"
+          ],
+          "debts_opened": [
+            "紧急专项验证能否合法获批，以及幼兽在跨环境任务中是否具有不可替代价值。"
+          ],
+          "debts_resolved": [
+            "正式听证是否受理以及程令夏会不会把与现案相关的个人职业、家庭历史纳入可审计程序。"
+          ],
+          "character_state_changes": [
+            "程令夏主动接受职业隐私与家庭历史扩大审查，并承认即使幼兽获救也可能无法回到原晋升路径。"
+          ],
+          "relationship_state_changes": [
+            "方晴继续守住病例主责边界，同时用历史病例索引和技术证言资格支持程令夏在合法位置参与。"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-parallel/runners/1d01ca2abe80482f/worktrees/novel_未选人生会长成兽/novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1/章节审查/CH031_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH031_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "ae09ccc86eb960a08d741a03cc3697e79e9dc7f6b45db2aca0af4b113da51d87",
+        "draft_sha256": "1941fa212054532e158dd51e22b426753129ca27f75b937232b4a9714a56994a",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH031_听证会先审她.md",
         "status": "BOUND",
@@ -94,27 +164,98 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "特批申请、撤回条件和责任签名均由对话与即时修改动作推进，程序信息虽多但保持场景感，结尾‘从正门走’形成自然回声。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH031地下通道任务与听证提出的专项验证要求；方晴仍为病例主责，闻竞野现场执行但拒绝先带兽后补手续，程令夏只负责技术建议。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "闻竞野主动把‘不强制、不封退路’写进授权而不是临场靠个人判断，延续其执行型人物对责任边界的敏感；程令夏也接受验证失败的可能。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "两轮退回申请不断增加真实约束，‘谁能代表幼兽同意’把行政难点转成角色与主题冲突，最后以正式特批完成、现场尚未开始制造下一章钩子。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "不靠偷带幼兽制造爽点，而把‘所有人都留下名字’写成责任分配；无合法持有人时用‘自主参与观察’替代伪造代理同意，和本书选择主题同构。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "没有引入秘密特权、非法运兽或突发万能许可，所有突破都来自现有监管、病例主责、应急特批与幼兽已建立的退避行为。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "高风险救援前最重要的戏不是偷跑，而是谁可以替一只归属有争议的兽签字，责任程序和兽的自主参与结合具有本书特有辨识度。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "撤回条件、责任主体和参与开始条件均用短句分层，读者容易跟上复杂授权流程；没有连续大段制度条文压迫阅读。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "救援时间压力始终存在，闻竞野拒绝捷径反而提高可信度；最终特批落地，读者明确知道下一章将进入现场功能验证。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "紧急专项验证申请明确无名幼兽仍是来源程序争议中的病例对象，不改名为普通任务兽，验证可失败并立即退出。",
+            "撤回条件包括持续生理失稳、连续拒绝进入同一区域、无法保留退避路径以及任务指挥要求超授权强制利用幼兽。",
+            "闻竞野把不拖拽、不固定进入、不封闭退路写进现场执行授权，停止幼兽验证不等于停止其他救援。",
+            "联合监管办公室要求独立观察、原始视频时间戳、路线示意和其他任务兽表现同步留存。",
+            "因无合法持有人，特批不伪造代理同意，改为‘争议兽自主参与观察’，只有在可撤回环境下主动进入任务起点才视为参与开始。",
+            "病例主责、监管观察、任务指挥、现场执行和技术建议均完成签名，合规运输从正门开始。"
+          ],
+          "debts_opened": [
+            "无名幼兽在真实事故现场会选择参与还是拒绝，以及其路径能力是否能提供不可替代信息。"
+          ],
+          "debts_resolved": [
+            "闻竞野会不会违规偷带幼兽，以及无合法持有人情况下如何合法建立现场参与条件。"
+          ],
+          "character_state_changes": [
+            "闻竞野把拒绝强制使用幼兽从个人临场判断前移成正式任务边界；程令夏接受‘成功也不能自动证明来源合法’写入申请。"
+          ],
+          "relationship_state_changes": [
+            "程令夏、方晴、闻竞野与监管方形成可追责但彼此制衡的正式任务链，没有任何一方拥有单独决定权。"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-parallel/runners/1d01ca2abe80482f/worktrees/novel_未选人生会长成兽/novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1/章节审查/CH032_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH032_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "0f20779665e3cc3f8a2414a40a71ab86c25a1a725a4464b1276d07af4d883311",
+        "draft_sha256": "171864663743cc098ac7ab474f16c20f2b740aab5ed788ca8a518ca2f914124d",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH032_每个人都要留下名字.md",
         "status": "BOUND",
@@ -148,27 +289,98 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "救援段落以动作、路线切换和现场复核为主，短句形成紧张节奏；专业说明集中在必要节点，没有把整章写成技术报告。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "完全沿用CH030已建立的退避路径反应与CH032特批边界；幼兽没有新增心灵感应或万能嗅探能力，闻竞野、方晴、监管观察和任务指挥职责保持一致。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程令夏坚持‘先记录、不解释’和专业复核，不因想证明幼兽价值而夸大单次动作；任务结束后拒绝强迫重复下井，符合其持续的证据与伤害边界。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "A/B/C三线逐步筛选、旧横廊发现、右侧近声路线连续拒绝、左侧绕行救人形成连续升级，任务完成后又用监管记录收束到听证价值。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "幼兽的不可替代性不是‘知道答案’，而是持续做出人类最想去的路线以外的路径选择，且每次都需要专业设备复核；自主拒绝本身也成为有效证据。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "没有战斗升级、预知危险、直接定位失联者或神秘新能力；救援成功依赖既有动态路径判断与市政、消防、结构检测共同完成。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "‘能拒绝任务’与‘具有任务价值’同时成立，使兽的自主意愿和功能验证成为同一个救援事件的两面，强化本书未选道路与选择归属核心机制。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "三条入口、旧横廊和左右分叉的空间关系清楚，关键动作均配结果验证，读者不需理解复杂工程知识也能跟随路径选择。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章兑现了前两章铺垫的御兽功能爽点，同时没有无损翻盘；结尾明确‘有价值不等于来源合法’，为听证继续升级留足追读空间。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "无名幼兽在保留退避路径且无人牵引时自主离箱并进入地下综合通道验证区，现场记录其自主参与。",
+            "幼兽分别对A、B、C路线作出不同进入/退出选择，并在C线发现地图未完整记录的旧横向检修廊；所有路径信息均由微型设备、气体检测和结构探头再次验证。",
+            "在右侧有失联人员敲击声但下方积水承载下降的分叉处，幼兽三次接近三次拒绝右线，转而进入左线上行路线。",
+            "救援队据此从左侧废弃阀门室破拆进入右线检修夹层，两名失联检修员被安全转移，一人脚踝骨折、一人轻度吸入性损伤。",
+            "任务结束后没有强迫幼兽重复下井；任务过程本身已经形成多次自主进入、退出和拒绝记录。",
+            "监管记录确认幼兽现场功能具有独立任务价值，且自主参与与自主拒绝均可观察，同时明确这些结果不足以单独证明历史选择归属有效。"
+          ],
+          "debts_opened": [
+            "听证将如何把幼兽的独立任务价值与其来源程序争议放在同一风险框架中处理。"
+          ],
+          "debts_resolved": [
+            "幼兽在跨环境高风险任务中是否具有不可替代路径判断价值，以及其自主参与和自主拒绝能否被正式记录。"
+          ],
+          "character_state_changes": [
+            "程令夏获得支持幼兽公共任务价值的新证据，但仍坚持不把成功任务扩大成来源合法证明。"
+          ],
+          "relationship_state_changes": [
+            "闻竞野在现场执行中继续尊重幼兽退路与自主开始条件；方晴和监管观察共同把其行为记录成可审计证据。"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-parallel/runners/1d01ca2abe80482f/worktrees/novel_未选人生会长成兽/novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1/章节审查/CH033_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH033_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "3beb8d4c007482a3aae63508e767d24ae9b00167dd177b2c78fe30c51d5394d4",
+        "draft_sha256": "6a3ebed7b3da82deed48eea3b3a65bb9bf3d0c1fec0449795307371927f8338e",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH033_它自己走进去了.md",
         "status": "BOUND",
@@ -202,27 +414,98 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "录音播放、证据限制说明和家庭问答交替推进，解释性内容被听证程序切开；‘声音是真的，扩张出去的意思不一定属于她’收束准确。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "保持此前完整问答已依法缺失的硬边界，只使用独立质量抽检残片；鹤川道路、四天前监护关闭和二十一分钟后长期归属写入均与CH028-CH029一致。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程令夏没有否认不利证据，也不借父亲情绪把家人写成恶人；她承认八岁自己可能真想留在熟悉环境，只质疑该回答被扩大成完整长期选择。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "‘找到录音’先制造可能反证，再逐层揭示录音真正证明的只是当前生活接受，最后把悬念压缩到二十一分钟的无声转换，为CH035标准提出提供直接动力。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "最有力的反方证据不是伪造而是真实的‘我愿意留下’，使制度问题从黑幕转成语言与归属范围被扩大，灰度和冲突强度同时提升。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "没有恢复不存在的记忆、秘密录音全本或恶意组织；新增证据来自既有质量抽检与迁移链，严格限制在片段实际内容。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "一句真实儿童回答在程序中被扩张为关闭整条人生道路的长期选择，直接服务本书‘未走人生如何被记录’核心，不可替换成普通亲子误会。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "录音内容、技术限制和两种命题的左右对照非常清楚；虽为听证章，但关键争点由具体原话而非抽象术语承载。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "先给出看似支持旧制度的真实录音，再反转为‘回答范围与归属范围不一致’，信息回报明确，并自然引向下一章选择有效性标准。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "听证扩大历史程序审查后，从退役介质迁移索引中发现一段四十七秒鹤川北桥协作点质量抽检音频，完整原始问答仍然不存在。",
+            "技术说明确认该片段并非从已销毁主问答恢复，而是当年用于检查儿童确认环节异常停顿、哭闹或拒答的独立抽检样本。",
+            "八岁程令夏在片段中真实说过‘我愿意留下’‘是我自己愿意的’‘没有人逼我’，声纹和迁移链均支持真实性。",
+            "片段语境只说明继续父母监护、当前学校和熟悉生活，没有出现鹤川、三年培养、替代监护或永久关闭重大替代道路。",
+            "片段前后有截断标记，无法证明更早时段提过或没提过其他内容，任何一方都不能把缺失部分当成有利证词。",
+            "音频抽检标签为‘儿童端接受确认——通过’，完整本人长期归属字段是在二十一分钟后的系统记录中生成。"
+          ],
+          "debts_opened": [
+            "从真实儿童接受确认到二十一分钟后完整本人长期归属之间，旧制度究竟使用了什么有效性逻辑。"
+          ],
+          "debts_resolved": [
+            "八岁程令夏是否真的说过‘我愿意留下’，以及现存合法音频能证明到什么范围。"
+          ],
+          "character_state_changes": [
+            "程令夏接受自己确实说过不利于当前主张的话，同时把争议精确收缩到回答范围和长期归属范围的差异。"
+          ],
+          "relationship_state_changes": [
+            "程令夏没有要求父亲承认当年决定错误，父女冲突从‘你们害了我’转为‘谁做的决定应由谁承担归属’。"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-parallel/runners/1d01ca2abe80482f/worktrees/novel_未选人生会长成兽/novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1/章节审查/CH034_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH034_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "d52cbe5e791397c91cff92835cc18393bac1653d1bf8577bf6f019a435ec5d32",
+        "draft_sha256": "9c7a640ef2d2083712d8c04365046bfe92976d7805e167cf59cf7eb7b18a046d",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ],
+      "result": "PASS",
+      "reasons": [],
       "draft_binding": {
         "draft_ref": "草稿/CH034_她确实说过我愿意.md",
         "status": "BOUND",
@@ -259,24 +542,79 @@
         "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "标准框架通过问答逐层形成，并穿插父女对话和反方质疑，避免整章变成政策宣言；‘不要让我替你们签第二次字’把抽象归属问题重新落回人物。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "延续CH034真实录音、三层归属结构和旧项目公共稳定目标；没有推翻父母监护决定，也没有越权把程令夏的提议直接写成新法律。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程令夏坚持证据类型区分，主动承认成年人合理代决可能和成年后重新确认可能，没有为了自身个案把所有儿童确认定义为无效。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "四项最低框架、三层证据、后续重新确认依次增加复杂度，随后监管用多样本反向验证挑战她，章末自然打开CH036而非停在主角演讲胜利。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘真实拒绝空间’没有被写成无代价自由，而是具体化为说不后基本监护、教育医疗是否仍在；制度标准因此具有现实摩擦而非概念口号。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "没有引入百分比自愿度、新算法或全盘推翻历史项目的万能原则，仍在既有监护决定、儿童接受和长期本人归属框架内推进。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "把本人选择拆成‘知道选什么、知道失去什么、能真实拒绝、基本照护不被用作筹码’，并允许成年后重新认领而不回填历史，紧扣本书选择归属机制。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "四项要素、三层证据和三个拒绝空间操作问题均有清晰层级，复杂概念能被普通读者直接理解；人物对话有效缓解说明密度。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章给出阶段性思想回报，但监管立刻要求用其他参与者样本验证，避免理论胜利过早封口，并为后续更复杂案例与市场连接制造追读点。"
+            ]
+          }
+        },
         "fact_delta": null,
         "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+          "SEMANTIC_REVIEW_REVIEWED_AT_INVALID",
+          "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
         ],
         "limitation": null,
         "receipt_path": "/home/admin/.local/state/novel-production-parallel/runners/1d01ca2abe80482f/worktrees/novel_未选人生会长成兽/novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1/章节审查/CH035_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_sha256": "1f8e580339b6e2508da2b8e8d397d264d9e7ac13cdf8bde67e751a90061dccb8",
+        "draft_sha256": "f71a7c968d9e919353d80ca250d5ce90a6974c6f60f6d46ec5c7a9869a88a9d2",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
       "result": "BLOCKED",
       "reasons": [
-        "DUE_CYCLE_REVIEW_MISSING_OR_INVALID:SMALL_REVIEW:DUE_REVIEW_EXACT_MATCH_COUNT:SMALL_REVIEW:CH035:0",
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        "SEMANTIC_REVIEW_REVIEWED_AT_INVALID",
+        "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID"
       ],
       "draft_binding": {
         "draft_ref": "草稿/CH035_说愿意还不够.md",
@@ -287,7 +625,7 @@
       }
     }
   ],
-  "checked_at": "2026-09-01T09:39:55.087802+00:00",
+  "checked_at": "2026-09-01T09:44:44.355374+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
