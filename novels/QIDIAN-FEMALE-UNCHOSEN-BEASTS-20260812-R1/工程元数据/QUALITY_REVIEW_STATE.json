@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "PASS",
-  "range": "CH026_CH029",
+  "status": "BLOCKED",
+  "range": "CH026_CH030",
   "legacy_default": false,
   "config": {
     "opening_review_required": true,
@@ -33,26 +33,29 @@
   "project_requirements_effective_sha256": "448ef0edc513b70d70ab6aa221dded1ce4161d63f0ff99174e16efc2bbd85af3",
   "project_requirements_compliance": null,
   "ai_texture_scan": {
-    "ref": "audits/AI_TEXTURE_SCAN_CH026_CH029.json",
-    "sha256": "8be5db22525ccc94e3887209e50e844b55db837ef26c5a95baa33792f105d25f",
+    "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
+    "sha256": "fcd9f2ccf60cdfc4e1719854c124c2bc554e4a8a264f46bdbecc9ab9dc414ef2",
     "result": "PASS",
     "warning_count": 0
   },
   "isolated_review": {
-    "required": false,
-    "reason": null,
+    "required": true,
+    "reason": "BOUNDARY_CH030",
     "deferred": false,
     "evidence": null
   },
-  "blocking_reasons": [],
+  "blocking_reasons": [
+    "WEB_SESSION_HANDOFF_MISSING:CH030"
+  ],
   "warnings": [],
   "chapter_sha256": {
     "CH026": "d29d8a33db2e936045a39ea264d6c871ac1ccd1f95705cd2c25cb56a784dc614",
     "CH027": "ff0f722138d60956f3deb3ca7f14ab6f66e62f8a048709c6f531626201a9eebb",
     "CH028": "42449743e456bda25b5bac598d30345c9e0deca6f600b17593f770854500a917",
-    "CH029": "f6aa065ddf9ed379f92129cb9bc0e5547a2c68d5e65053970e474689bd911ff4"
+    "CH029": "f6aa065ddf9ed379f92129cb9bc0e5547a2c68d5e65053970e474689bd911ff4",
+    "CH030": "09be51c9b1c26185d2ee147d6c3036a61b048972680261963a1f52f629da7b0a"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH029_72abd7942182e022.json",
-  "receipt_sha256": "14d35ec24b8bafe898c3a0328d0af3781d577e8f2c5ddfdbd3f4f914bc5be09a",
-  "generated_at": "2026-09-01T03:38:19.725134+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_f0f46f755bf44bb8.json",
+  "receipt_sha256": "5cd8df1989d629254d30980358900f929679265b81811a3a80f5f910875990ee",
+  "generated_at": "2026-09-01T03:39:04.599076+00:00"
 }

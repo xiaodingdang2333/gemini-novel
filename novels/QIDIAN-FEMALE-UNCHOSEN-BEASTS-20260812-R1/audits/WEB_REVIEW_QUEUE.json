@@ -7,16 +7,14 @@
   "context_range": "CH025-CH036",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "0a26f8924f4b3e72d44be6fc3397730e53797f22",
-    "fingerprint": "eec7d7cf65bc9ddd53abb80c4a55949ae3ac647807efed8c0a117ad02949dd78",
-    "requested_range": "CH026-CH029",
+    "source_commit": "5d06f480122a41ba57729d403e345f8c1f768cbc",
+    "fingerprint": "c1d30b36cbec5bdbeb36cf0e108c4526766c4a1eb5dbf3845b94033fb0d53070",
+    "requested_range": "CH026-CH030",
     "promoted_range": null,
     "formal_until": 25,
     "first_blocked_chapter": "CH026",
     "blocking_reasons": [
-      "BELOW_MINIMUM",
-      "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-      "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      "WEB_SESSION_HANDOFF_MISSING:CH030"
     ]
   },
   "evidence_binding": {
@@ -51,18 +49,34 @@
         "raw_sha256": "f6aa065ddf9ed379f92129cb9bc0e5547a2c68d5e65053970e474689bd911ff4",
         "byte_count": 6942,
         "line_count": 313
+      },
+      "CH030": {
+        "draft_ref": "草稿/CH030_争议兽要被收走.md",
+        "status": "BOUND",
+        "raw_sha256": "09be51c9b1c26185d2ee147d6c3036a61b048972680261963a1f52f629da7b0a",
+        "byte_count": 8038,
+        "line_count": 317
       }
     },
     "chapter_sha256": {
       "CH026": "d29d8a33db2e936045a39ea264d6c871ac1ccd1f95705cd2c25cb56a784dc614",
       "CH027": "ff0f722138d60956f3deb3ca7f14ab6f66e62f8a048709c6f531626201a9eebb",
       "CH028": "42449743e456bda25b5bac598d30345c9e0deca6f600b17593f770854500a917",
-      "CH029": "f6aa065ddf9ed379f92129cb9bc0e5547a2c68d5e65053970e474689bd911ff4"
+      "CH029": "f6aa065ddf9ed379f92129cb9bc0e5547a2c68d5e65053970e474689bd911ff4",
+      "CH030": "09be51c9b1c26185d2ee147d6c3036a61b048972680261963a1f52f629da7b0a"
     },
-    "candidate_batch_sha256": "5ef1bd6e184e7a52d0daa2921f22a40926526c29db6b7015cf710cca7afc2844",
+    "candidate_batch_sha256": "9e910be253ff9c90aa63d6a94b91f88a6e7c7986226415833784b6a8b13aced9",
     "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "expected_project_requirements_compliance": null,
-    "expected_web_session_handoffs": [],
+    "expected_web_session_handoffs": [
+      {
+        "path": "检查点/WEB_SESSION_HANDOFF_CH030.json",
+        "through_chapter": "CH030",
+        "candidate_batch_sha256": "9e910be253ff9c90aa63d6a94b91f88a6e7c7986226415833784b6a8b13aced9",
+        "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "required_status": "READY_FOR_NEW_WEB_SESSION"
+      }
+    ],
     "repair_order": [
       "chapter_review_receipts",
       "project_requirements_compliance",

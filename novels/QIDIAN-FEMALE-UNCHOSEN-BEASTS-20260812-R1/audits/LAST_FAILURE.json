@@ -3,30 +3,26 @@
   "project_id": "QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "project_path": "novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "branch": "novel/未选人生会长成兽",
-  "input_commit": "0a26f8924f4b3e72d44be6fc3397730e53797f22",
-  "source_commit": "0a26f8924f4b3e72d44be6fc3397730e53797f22",
+  "input_commit": "5d06f480122a41ba57729d403e345f8c1f768cbc",
+  "source_commit": "5d06f480122a41ba57729d403e345f8c1f768cbc",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.4",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 25,
   "formal_until_after": 25,
-  "discovered_range": "CH026-CH029",
-  "requested_range": "CH026-CH029",
+  "discovered_range": "CH026-CH030",
+  "requested_range": "CH026-CH030",
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
   "first_blocked_chapter": "CH026",
   "blocking_reasons": [
-    "BELOW_MINIMUM",
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    "WEB_SESSION_HANDOFF_MISSING:CH030"
   ],
   "batch_first_blocked_chapter": "CH026",
   "batch_blocking_reasons": [
-    "BELOW_MINIMUM",
-    "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-    "SEMANTIC_REVIEW_RECEIPT_MISSING"
+    "WEB_SESSION_HANDOFF_MISSING:CH030"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -220,12 +216,60 @@
         "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
         "SEMANTIC_REVIEW_RECEIPT_MISSING"
       ]
+    },
+    {
+      "chapter": "CH030",
+      "draft_path": "草稿/CH030_争议兽要被收走.md",
+      "task_path": "章节合同/CH030_CONTRACT.json",
+      "authorization_path": "章节授权/CH030_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH030_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2564,
+        "minimum": 2300,
+        "maximum": 2700,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "8fee691c14cc78cf78098241663aec09a8085b82b9f6d38fcc2648661c4418f6"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2564,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_未选人生会长成兽/novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1/章节审查/CH030_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "DUE_CYCLE_REVIEW_MISSING_OR_INVALID:SMALL_REVIEW:DUE_REVIEW_EXACT_MATCH_COUNT:SMALL_REVIEW:CH030:0",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
     }
   ],
-  "fingerprint": "eec7d7cf65bc9ddd53abb80c4a55949ae3ac647807efed8c0a117ad02949dd78",
+  "fingerprint": "c1d30b36cbec5bdbeb36cf0e108c4526766c4a1eb5dbf3845b94033fb0d53070",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-01T03:38:19.696650+00:00",
+  "checked_at": "2026-09-01T03:39:04.599955+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "90e528d4d10f1faa647fbb3db79234cbe9f340c2a39bb18ce59bd930c579a867",
@@ -233,8 +277,8 @@
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
-    "status": "PASS",
-    "range": "CH026_CH029",
+    "status": "BLOCKED",
+    "range": "CH026_CH030",
     "legacy_default": false,
     "config": {
       "opening_review_required": true,
@@ -265,26 +309,29 @@
     "project_requirements_effective_sha256": "448ef0edc513b70d70ab6aa221dded1ce4161d63f0ff99174e16efc2bbd85af3",
     "project_requirements_compliance": null,
     "ai_texture_scan": {
-      "ref": "audits/AI_TEXTURE_SCAN_CH026_CH029.json",
-      "sha256": "8be5db22525ccc94e3887209e50e844b55db837ef26c5a95baa33792f105d25f",
+      "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
+      "sha256": "fcd9f2ccf60cdfc4e1719854c124c2bc554e4a8a264f46bdbecc9ab9dc414ef2",
       "result": "PASS",
       "warning_count": 0
     },
     "isolated_review": {
-      "required": false,
-      "reason": null,
+      "required": true,
+      "reason": "BOUNDARY_CH030",
       "deferred": false,
       "evidence": null
     },
-    "blocking_reasons": [],
+    "blocking_reasons": [
+      "WEB_SESSION_HANDOFF_MISSING:CH030"
+    ],
     "warnings": [],
     "chapter_sha256": {
       "CH026": "d29d8a33db2e936045a39ea264d6c871ac1ccd1f95705cd2c25cb56a784dc614",
       "CH027": "ff0f722138d60956f3deb3ca7f14ab6f66e62f8a048709c6f531626201a9eebb",
       "CH028": "42449743e456bda25b5bac598d30345c9e0deca6f600b17593f770854500a917",
-      "CH029": "f6aa065ddf9ed379f92129cb9bc0e5547a2c68d5e65053970e474689bd911ff4"
+      "CH029": "f6aa065ddf9ed379f92129cb9bc0e5547a2c68d5e65053970e474689bd911ff4",
+      "CH030": "09be51c9b1c26185d2ee147d6c3036a61b048972680261963a1f52f629da7b0a"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH029_72abd7942182e022.json",
-    "receipt_sha256": "14d35ec24b8bafe898c3a0328d0af3781d577e8f2c5ddfdbd3f4f914bc5be09a"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_f0f46f755bf44bb8.json",
+    "receipt_sha256": "5cd8df1989d629254d30980358900f929679265b81811a3a80f5f910875990ee"
   }
 }
