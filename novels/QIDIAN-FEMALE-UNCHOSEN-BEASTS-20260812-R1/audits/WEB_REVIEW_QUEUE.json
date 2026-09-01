@@ -2,45 +2,45 @@
   "schema_version": "1.1",
   "project_id": "QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "branch": "novel/未选人生会长成兽",
-  "status": "BLOCKED_CHAPTER_REVIEW_REQUIRED",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH020-CH029",
   "context_range": "CH019-CH030",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "eff27b698808d621bcd08c02eeb3b47b0bf8b2c1",
-    "fingerprint": "2fd9f765f602a5aa6db45febb5e6f571ce82fc5c3ed9f41c7150acb9dd16fdd1",
+    "source_commit": "4db1836a194d4f4154bece309a821e6f6ffe3d1b",
+    "fingerprint": "7b809cedbc54053b6a41d0aedebaf21c658a09b8e12f2043a09a30821b5c0f8a",
     "requested_range": "CH020-CH020",
     "promoted_range": null,
     "formal_until": 19,
     "first_blocked_chapter": "CH020",
     "blocking_reasons": [
-      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+      "WEB_SESSION_HANDOFF_INVALID:CH020"
     ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
       "CH020": {
         "draft_ref": "草稿/CH020_时间停在八岁.md",
         "status": "BOUND",
-        "raw_sha256": "2ff2a6ed557ce2c81b0dcaa213135f7f92b39a81b3fb5a5bb2622d98d45d3042",
-        "byte_count": 8010,
-        "line_count": 395
+        "raw_sha256": "b188d2780fcaf72d2be548c500142f9051991709115985e9f75efa180a395e17",
+        "byte_count": 7447,
+        "line_count": 319
       }
     },
     "chapter_sha256": {
-      "CH020": "2ff2a6ed557ce2c81b0dcaa213135f7f92b39a81b3fb5a5bb2622d98d45d3042"
+      "CH020": "b188d2780fcaf72d2be548c500142f9051991709115985e9f75efa180a395e17"
     },
-    "candidate_batch_sha256": "14775c0a35886acb858674bbca3ca5e870fccd0cedd29c1f0a2858b5aefe38fa",
+    "candidate_batch_sha256": "a17faa288dab48e5a4cd7e20bc5ace7a1bbbe8424559e19d1560295377c1dd9c",
     "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [
       {
         "path": "检查点/WEB_SESSION_HANDOFF_CH020.json",
         "through_chapter": "CH020",
-        "candidate_batch_sha256": "14775c0a35886acb858674bbca3ca5e870fccd0cedd29c1f0a2858b5aefe38fa",
+        "candidate_batch_sha256": "a17faa288dab48e5a4cd7e20bc5ace7a1bbbe8424559e19d1560295377c1dd9c",
         "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "required_status": "READY_FOR_NEW_WEB_SESSION"
       }
