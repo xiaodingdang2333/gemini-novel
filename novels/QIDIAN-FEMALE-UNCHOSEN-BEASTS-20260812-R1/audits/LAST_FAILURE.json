@@ -3,8 +3,8 @@
   "project_id": "QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "project_path": "novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "branch": "novel/未选人生会长成兽",
-  "input_commit": "5d06f480122a41ba57729d403e345f8c1f768cbc",
-  "source_commit": "5d06f480122a41ba57729d403e345f8c1f768cbc",
+  "input_commit": "1cd84dd92a825c97dc061295fc48e955612d4e0d",
+  "source_commit": "1cd84dd92a825c97dc061295fc48e955612d4e0d",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.4",
@@ -36,19 +36,17 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 2038,
+        "measured": 2239,
         "minimum": 2100,
         "maximum": 2500,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "result": "BLOCKED",
-        "reasons": [
-          "BELOW_MINIMUM"
-        ],
-        "body_sha256": "3554c40eb80636a8bfc8979587e9357eea8bedaa56c5cbb50085ac71d15219db"
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "aa29e5197480bc76d47577161d7ab6e3c6a5d16c802976edb072671ca61689d4"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2038,
+        "measured": 2239,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -71,7 +69,6 @@
       },
       "result": "BLOCKED",
       "reasons": [
-        "BELOW_MINIMUM",
         "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
         "SEMANTIC_REVIEW_RECEIPT_MISSING"
       ]
@@ -266,10 +263,10 @@
       ]
     }
   ],
-  "fingerprint": "c1d30b36cbec5bdbeb36cf0e108c4526766c4a1eb5dbf3845b94033fb0d53070",
+  "fingerprint": "b4d479090f28a8075daad14e42faf5aee1e08c1aff53ef69a3948371f073c7d1",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-01T03:39:04.599955+00:00",
+  "checked_at": "2026-09-01T03:40:34.908224+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "90e528d4d10f1faa647fbb3db79234cbe9f340c2a39bb18ce59bd930c579a867",
@@ -310,7 +307,7 @@
     "project_requirements_compliance": null,
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH026_CH030.json",
-      "sha256": "fcd9f2ccf60cdfc4e1719854c124c2bc554e4a8a264f46bdbecc9ab9dc414ef2",
+      "sha256": "434476cef0fb141776fb4eea0a85032986e3f0ce030236a8a8720ad7a192b07a",
       "result": "PASS",
       "warning_count": 0
     },
@@ -325,13 +322,13 @@
     ],
     "warnings": [],
     "chapter_sha256": {
-      "CH026": "d29d8a33db2e936045a39ea264d6c871ac1ccd1f95705cd2c25cb56a784dc614",
+      "CH026": "306f916bf8f88f1054ae46ae437ff91fbbc5870dfd73f09a4cb26dced8c7ceb4",
       "CH027": "ff0f722138d60956f3deb3ca7f14ab6f66e62f8a048709c6f531626201a9eebb",
       "CH028": "42449743e456bda25b5bac598d30345c9e0deca6f600b17593f770854500a917",
       "CH029": "f6aa065ddf9ed379f92129cb9bc0e5547a2c68d5e65053970e474689bd911ff4",
       "CH030": "09be51c9b1c26185d2ee147d6c3036a61b048972680261963a1f52f629da7b0a"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_f0f46f755bf44bb8.json",
-    "receipt_sha256": "5cd8df1989d629254d30980358900f929679265b81811a3a80f5f910875990ee"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH026_CH030_b25a9dbff740ec0b.json",
+    "receipt_sha256": "c2b507323b04c0fe7481694f8e8a54f908d87eb407867e9de2f3dbd035dbb793"
   }
 }
