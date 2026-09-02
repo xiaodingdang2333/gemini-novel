@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "PASS",
-  "range": "CH051_CH055",
+  "status": "BLOCKED",
+  "range": "CH056_CH060",
   "legacy_default": false,
   "config": {
     "opening_review_required": true,
@@ -33,8 +33,8 @@
   "project_requirements_effective_sha256": "448ef0edc513b70d70ab6aa221dded1ce4161d63f0ff99174e16efc2bbd85af3",
   "project_requirements_compliance": null,
   "ai_texture_scan": {
-    "ref": "audits/AI_TEXTURE_SCAN_CH051_CH055.json",
-    "sha256": "3929abf1f43a8193e658f72ac6265c6a3809bf6bd456e261726fcecaf58c5ecc",
+    "ref": "audits/AI_TEXTURE_SCAN_CH056_CH060.json",
+    "sha256": "8066c919b692f7a02e5b0bb946dafb7afb8a977d0879ccae7d93499d381e92e0",
     "result": "PASS",
     "warning_count": 0
   },
@@ -44,16 +44,18 @@
     "deferred": false,
     "evidence": null
   },
-  "blocking_reasons": [],
+  "blocking_reasons": [
+    "WEB_SESSION_HANDOFF_MISSING:CH060"
+  ],
   "warnings": [],
   "chapter_sha256": {
-    "CH051": "34449bc5a175aac3c476439b5da6e581d6eadd28721d916c3bc4c7f989c5c032",
-    "CH052": "393ce621a4706768efc52e3363f628c8f88afb0296e4d67e1bdea8c20ecf9745",
-    "CH053": "29151ac1deaabf744779fd2c8fb69074b90fbbdfdf5d2a2466c7c576b8dfa122",
-    "CH054": "2b159846739b27ed6594d40e616b4c1b25eabfaca3f6701cea992159d188b90c",
-    "CH055": "5d2b7b3ba497a6c02c194760ed91a503d7e9deae60c9e02c8f3e6fec4dc9f2a2"
+    "CH056": "9dc2bce7c0000cce499d5a6a11fabfb92c33d7ccd328bdc25bc83fdbaee885ab",
+    "CH057": "da79d896e7f192814894bbd9fdcd8522b7adc9372a4e4d35df49e22ef7808a4f",
+    "CH058": "839cad2c9a1385a1f033205c067f76b4f29236ed507f64fb333a715a5dea9f9e",
+    "CH059": "d242c5222e6693e7f32089456d3ffba67e933150001e973b2b85af42f1a841f4",
+    "CH060": "1fcc06ef86706a85e5b508da8e0e05688eca3695ea2149a54ddb8ebba8504dce"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH051_CH055_7afa51615dd76f65.json",
-  "receipt_sha256": "5470f707591c5a1032704f49989f4270aae4de2b7cc46421c5e3cc54c57c3ed3",
-  "generated_at": "2026-09-02T02:45:39.884522+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH056_CH060_9aa1593ea651d7ca.json",
+  "receipt_sha256": "c47e0cc65cccfc92d605f683956f20efd3db8b01d0dd3bb351a62145cf37cc16",
+  "generated_at": "2026-09-02T06:51:43.360719+00:00"
 }
