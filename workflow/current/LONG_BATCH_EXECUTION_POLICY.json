@@ -1,32 +1,39 @@
 {
-  "schema_version": "2.2",
-  "policy_id": "LONG_BATCH_EXECUTION_CURRENT_20260804",
+  "schema_version": "2.3",
+  "policy_id": "LONG_BATCH_EXECUTION_ONE_BOOK_ONE_BRANCH_20260902",
   "workflow_version": "3.1.4",
   "status": "CANONICAL_EXECUTION_POLICY",
   "applies_to": "ALL_CURRENT_AND_MIGRATED_NOVEL_PROJECTS",
   "quality_ruleset_relationship": "EXECUTION_TRANSPORT_ONLY_DOES_NOT_WEAKEN_CURRENT_QUALITY_GATES",
+  "branch_policy_ref": "workflow/current/UNIQUE_PRODUCTION_BRANCH_POLICY.json",
   "long_task": {
     "minimum_chapter_count": 6,
     "default_batch_size": 5,
-    "one_task_one_branch": true,
-    "one_task_one_pull_request": true,
-    "open_draft_pull_request_immediately": true,
-    "full_ci_only_when_pull_request_ready": true,
-    "auto_merge_after_required_ci_passes": true,
-    "delete_task_branch_after_pull_request_closed": true,
+    "one_book_one_production_branch": true,
+    "one_task_one_branch": false,
+    "one_task_one_pull_request": false,
+    "task_branch_creation": false,
+    "task_pull_request_creation": false,
+    "open_draft_pull_request_immediately": false,
+    "full_ci_on_registered_production_branch": true,
+    "full_ci_only_when_pull_request_ready": false,
+    "auto_merge_after_required_ci_passes": false,
+    "delete_task_branch_after_pull_request_closed": false,
     "each_chapter_keeps_independent_task_authorization_evidence_and_transaction": true,
     "batch_commit_does_not_merge_chapter_evidence": true
   },
   "git_transport": {
     "mode": "GITHUB_GIT_DATA_API",
+    "batch_target": "REGISTERED_ACTIVE_PRODUCTION_BRANCH",
     "per_batch_sequence": [
       "CREATE_BLOBS",
-      "CREATE_TREE_FROM_CURRENT_TASK_TREE",
+      "CREATE_TREE_FROM_CURRENT_PRODUCTION_TREE",
       "CREATE_ONE_COMMIT_FOR_BATCH",
-      "MOVE_TASK_BRANCH_REF"
+      "MOVE_REGISTERED_PRODUCTION_BRANCH_REF"
     ],
     "forbid_per_file_commits_for_long_tasks": true,
     "forbid_unrelated_third_party_file_transfer": true,
+    "forbid_task_branch_creation": true,
     "batch_commit_message_pattern": "<project-id>: CHxxx-CHyyy batch"
   },
   "context_window": {
@@ -55,13 +62,13 @@
   },
   "branch_lifecycle": {
     "default_branch": "main",
-    "active_task_definition": "OPEN_PULL_REQUEST_HEAD_OR_REGISTERED_ACTIVE_PRODUCTION_BRANCH",
+    "active_task_definition": "REGISTERED_ACTIVE_PRODUCTION_BRANCH",
     "registered_active_production_branches_source": "workflow/PROJECT_REGISTRY.json",
     "allowed_non_default_branches_when_idle": "REGISTERED_ACTIVE_PRODUCTION_BRANCHES_ONLY",
-    "allowed_non_default_branches_while_running": "REGISTERED_ACTIVE_PRODUCTION_BRANCHES_PLUS_OPEN_TASK_HEADS",
-    "closed_or_merged_pull_request_branch_action": "DELETE_UNLESS_REGISTERED_ACTIVE_PRODUCTION_BRANCH",
+    "allowed_non_default_branches_while_running": "REGISTERED_ACTIVE_PRODUCTION_BRANCHES_ONLY",
+    "temporary_task_branch_action": "FORBIDDEN_AND_DELETE_AFTER_SHA_VERIFIED_MIGRATION",
     "registered_active_production_branch_action": "KEEP_UNTIL_PROJECT_INACTIVE_OR_REBOUND",
-    "stale_branch_sweep": "KEEP_MAIN_REGISTERED_ACTIVE_PRODUCTION_BRANCHES_AND_OPEN_PULL_REQUEST_HEADS_ONLY",
+    "stale_branch_sweep": "KEEP_MAIN_REGISTERED_ACTIVE_PRODUCTION_BRANCHES_AND_OPEN_NON_NOVEL_PULL_REQUEST_HEADS_ONLY",
     "new_unregistered_branch_grace_minutes": 30
   },
   "publication": {

@@ -1,13 +1,14 @@
 {
-  "schema_version": "2.0",
-  "workflow_version": "3.0.1",
+  "schema_version": "2.1",
+  "workflow_version": "3.1.4",
   "status": "CANONICAL_ACTIVE",
-  "policy_id": "ONE_NOVEL_ONE_BOOK_TITLE_BRANCH_WITH_MAIN_SYNC_20260729",
+  "policy_id": "ONE_NOVEL_ONE_BOOK_TITLE_BRANCH_20260902",
   "rule": "ONE_NOVEL_AT_MOST_ONE_ACTIVE_PRODUCTION_BRANCH",
   "production_branch_prefix": "novel/",
   "production_branch_name_formula": "novel/<confirmed_book_title>",
   "branch_name_source": "PROJECT_REGISTRY.title",
   "branch_name_example": "novel/我能听见企业死亡前的声音",
+  "long_batch_execution_policy_ref": "workflow/current/LONG_BATCH_EXECUTION_POLICY.json",
   "required_identity_sources": [
     "workflow/PROJECT_REGISTRY.json",
     "novels/<project>/工程元数据/AUTOMATION_MANIFEST.json",
@@ -36,6 +37,8 @@
     "novel/<temporary_direction_name>",
     "novel/<date_or_revision_suffix>"
   ],
+  "forbidden_novel_task_branch_prefixes": ["work/", "task/", "review/", "fix/", "qa/"],
+  "forbidden_temporary_branch_categories": ["MULTI_VARIANT", "CHAPTER_RANGE", "BATCH", "REVIEW", "FIX", "QA_REVIEW", "VOLUME_DETAIL"],
   "allowed_non_production_roles": ["NON_PRODUCTION", "ARCHIVED_NON_PRODUCTION"],
   "conflict_status": "NEEDS_OWNER",
   "conflict_reason": "MULTIPLE_PRODUCTION_BRANCHES_FOR_PROJECT",
@@ -44,12 +47,21 @@
     "CURRENT_BRANCH_EQUALS_NOVEL_SLASH_CONFIRMED_BOOK_TITLE",
     "ORIGIN_MAIN_IS_ANCESTOR_OF_CURRENT_PRODUCTION_BRANCH"
   ],
+  "long_batch_invariants": {
+    "batch_branch_creation": "FORBIDDEN",
+    "task_branch_creation": "FORBIDDEN",
+    "task_pull_request_creation": "FORBIDDEN_FOR_NOVEL_PRODUCTION",
+    "batch_target": "REGISTERED_ACTIVE_PRODUCTION_BRANCH",
+    "batch_commit_scope": "SAME_BOOK_SAME_REGISTERED_PRODUCTION_BRANCH",
+    "temporary_review_fix_qa_branches": "FORBIDDEN"
+  },
   "web_chatgpt_rules": {
     "new_project": "CREATE_NOVEL_SLASH_CONFIRMED_BOOK_TITLE_FROM_LATEST_ORIGIN_MAIN",
     "existing_project": "CREATE_EXPLICITLY_FROM_LATEST_ORIGIN_MAIN_ONLY_WHEN_ACTIVE_WRITING_IS_REQUIRED",
     "before_writing": "SYNC_LATEST_MAIN_INTO_THE_BOOK_BRANCH_WITH_FF_ONLY_OR_EXPLICIT_CONFLICT_RESOLUTION",
     "batch_branch_creation": "FORBIDDEN",
-    "chapter_range_in_branch_name": "FORBIDDEN"
+    "chapter_range_in_branch_name": "FORBIDDEN",
+    "review_fix_qa_branch_creation": "FORBIDDEN"
   },
   "server_rules": {
     "scan_non_production": false,
@@ -60,6 +72,7 @@
     "main_integration_method": "FAST_FORWARD_ONLY",
     "archive_legacy_batch_branches_after_sha_verified_migration": true,
     "inactive_project_without_branch_allowed": true,
-    "deleted_branch_must_not_be_recreated_by_dispatcher": true
+    "deleted_branch_must_not_be_recreated_by_dispatcher": true,
+    "create_task_branch_for_long_batch": false
   }
 }
