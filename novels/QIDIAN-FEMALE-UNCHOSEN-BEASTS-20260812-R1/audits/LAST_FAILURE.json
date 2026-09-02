@@ -3,8 +3,8 @@
   "project_id": "QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "project_path": "novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1",
   "branch": "novel/未选人生会长成兽",
-  "input_commit": "e30dabfea32180add4ec4f4dac8ff7dfa90daaf1",
-  "source_commit": "e30dabfea32180add4ec4f4dac8ff7dfa90daaf1",
+  "input_commit": "59b7a823a773c4f571b714e818962a57c801dcc3",
+  "source_commit": "59b7a823a773c4f571b714e818962a57c801dcc3",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.4",
@@ -18,11 +18,11 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH046",
   "blocking_reasons": [
-    "WEB_SESSION_HANDOFF_MISSING:CH050"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "batch_first_blocked_chapter": "CH046",
   "batch_blocking_reasons": [
-    "WEB_SESSION_HANDOFF_MISSING:CH050"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -51,27 +51,91 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "问卷复盘通过跨部门盲测、旧系统接口和沈遥案件入口展开，制度信息均落在具体执行冲突中。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH041-CH045四栏矩阵，新增动作边界而未把历史归因扩张成现行医疗或资产裁决。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程令夏承认新问卷尚未完成，也接受未知和执行复杂度，不把自己方案写成万能解。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "前半完成第一阶段复盘，后半迅速转入沈遥真实家庭争议，章末以先看他们知道什么启动新案。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "把统一字段与多系统联动的风险转化为动作边界，让制度升级具有可视化的工程后果。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "未引入新阴谋或万能算法；旧系统问题仍来自历史设计便利与后续误用。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "选择归属字段与医疗、训练、资产、兽照护解耦，保持本书制度御兽机制辨识度。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "列表与对话交替，信息量大但每一项都对应明确操作问题，阅读清楚。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "沈遥同时具备真实风险与真实隐瞒，冲突不靠单方恶意，下一章追读动力强。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "选择归属诊断问卷新增动作边界页，历史归因不得单独决定现行医疗、训练、资产和兽的现实处置。",
+            "未知不自动等于高风险；受访者可查看系统如何记录本人回答；重新确认必须显示生效时间。",
+            "问卷第一阶段结论仅为可继续扩大试行。"
+          ],
+          "debts_opened": [
+            "沈遥家庭案需区分真实医疗保护、信息隐瞒、替代路径关闭和今天本人选择。"
+          ],
+          "debts_resolved": [],
+          "character_state_changes": [
+            "程令夏从证据矩阵设计进入跨系统动作边界设计。"
+          ],
+          "relationship_state_changes": []
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-parallel/runners/1d01ca2abe80482f/worktrees/novel_未选人生会长成兽/novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1/章节审查/CH046_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH046_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "a4dd08f72f44d50afcbb05d464f16080617eac3691cb6f41369702c3ef1a5e5c",
+        "draft_sha256": "15fca901048e5fc28099934a51b081a6abe53c2d4a8d4484bbff8958388ced02",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH047",
@@ -98,27 +162,91 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "三次风险事件、医疗建议和家庭对话逐层揭示，案件材料与人物情绪结合自然。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接兑现CH046章末沈遥案件，并严格区分历史归因修订与今天训练资格。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程令夏既记录父母虚假说明，也保留真实保护依据，不为沈遥的愤怒提前给出总判决。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "从父母控制表象推进到六个月暂停建议和未披露第三条路，信息升级连续。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "把淘汰谎言的长期系统扩写后果具体化为岗位匹配降权，使欺骗产生可验证制度代价。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "医疗风险由独立记录支持，未用兽或主角直觉替代证据。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "保护责任、系统归因和兽域职业道路三层冲突具有本书独有结构。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "时间线与三次事件清晰，读者容易区分暂停、永久退出与能力否定。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "第三条低风险外围监测路线在章末揭出，将家庭对错争执转成新的选择问题。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "沈遥十五岁时出现短时意识丧失、空间定向断裂和家庭环境短暂失向，医疗建议仅为暂停高负荷训练六个月后复评。",
+            "父母将监护退出虚假描述为预备队淘汰，旧系统又扩写为沈遥本人确认不适合高危环境。",
+            "当时存在低风险外围监测替代方向，但未正式提供给沈遥。"
+          ],
+          "debts_opened": [
+            "沈遥当前独立医疗复评与低风险替代道路需要继续验证。"
+          ],
+          "debts_resolved": [],
+          "character_state_changes": [],
+          "relationship_state_changes": [
+            "沈遥与父母的争议从单纯控制指控转向保护事实与隐瞒事实并存。"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-parallel/runners/1d01ca2abe80482f/worktrees/novel_未选人生会长成兽/novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1/章节审查/CH047_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH047_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "724b529c2f7df07a4da5edeab9aee5223630838a6887eca7f5d9abbf791764de",
+        "draft_sha256": "51f09e5f557903b37ec41d8e9975ffbbb26d1852cd0a23b54569a65038839811",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH048",
@@ -145,27 +273,95 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "医疗复评、家庭争执和三路模拟依次推进，制度判断始终由人物当场反应承载，没有退化成条款说明。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH047对沈遥旧案的风险核查，兑现‘高危风险真实但替代路径被隐瞒’，并保持程令夏不参与医疗判定的权限边界。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程令夏同时记录父母保护依据与扩大关闭范围的价值选择，不替沈遥或父母消除不利事实。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "三天复评快速建立当前风险，随后揭出父母明知外围监测仍未告知，最后转入沈遥主动申请低风险路径，推进明显。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘保护是真的，隐瞒也是真的’被拆成医疗风险、必要范围、披露内容和监护目的四层事实，避免二元化冲突。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "没有把父母写成阴谋性控制者，也没有新增超出既有设定的兽类能力或制度捷径。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "以兽域训练风险和选择归属矩阵同时审查保护边界与未走道路，保持本书独有制度御兽逻辑。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "A/B/C三路模拟与新增问卷字段清晰，复杂概念通过家庭对话和具体训练场景易于理解。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "沈遥发现缓坡也曾被父母替她关掉形成强情绪点，章末转入真实外围监测任务，追读动力明确。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "沈遥当前仍不适合直接恢复高危前哨侦察，但可进入低风险外围监测、固定区域观察和分级压力训练。",
+            "父母当年知道低风险外围监测方案却未告知沈遥，目标不仅是暂停高危训练，还包括让她彻底离开兽域方向。",
+            "问卷新增‘监护保护决定是否超出必要范围’审查项。"
+          ],
+          "debts_opened": [
+            "沈遥外围监测试训将验证她在当前风险边界内的真实能力与自主选择。"
+          ],
+          "debts_resolved": [
+            "确认沈遥父母当年保护依据真实，同时也存在超出医疗必要范围的信息隐瞒和路径关闭。"
+          ],
+          "character_state_changes": [
+            "沈遥第一次把今天的选择从单纯反抗父母中抽离，主动申请低风险外围监测。"
+          ],
+          "relationship_state_changes": [
+            "沈遥与父母冲突从‘保护或剥夺’二选一转为可同时承认保护与隐瞒。"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-parallel/runners/1d01ca2abe80482f/worktrees/novel_未选人生会长成兽/novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1/章节审查/CH048_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH048_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "cac1818b12ac8d267bbc7864e8307078bd02a3fb8a0933eaba45f4b07631c217",
+        "draft_sha256": "fc665e8f65e8bbd9f7e5f728701f28167bea8a25cd1a9a19fcaddb6b62a016ee",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH049",
@@ -192,27 +388,95 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "湿地监测试训、家庭复盘和记录修订交替推进，专业判断落在评分、字段和亲子对话中，节奏自然。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH048的低风险路径申请，实际验证沈遥能修正方向迟滞，同时保持高危限制，不把能力恢复写成医疗问题已解决。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程令夏拒绝用今天的风险证明父母过去所有做法都正确，也拒绝用信息隐瞒抹掉父母的保护依据。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "现场评分先给能力结果，后半转到历史记录五段式修订，章末风痕隼进入下一阶段，案件继续升级。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘能力不是资格的全部，风险也不是能力不存在’有效区分岗位能力、医疗边界和历史归因。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "风痕隼只作为已有公共训练兽线索出现，没有神秘回归、读心或命定证明。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "把同一家庭案拆成当前任务能力、监护事实记录和来源兽用途三条线，强化世界机制独特性。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "五段历史修订内容层级清楚，家庭对话降低制度信息密度，阅读顺畅。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "八十二分的非完美成绩保持现实感，父亲承认‘多知道一点就容易多决定一点’形成情绪推进，风痕隼钩住下一章。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "沈遥外围监测初评得82分，可进入低风险外围监测试训，但仍不适合瞬时独立方向决策的高危岗位。",
+            "沈遥旧退出记录被拆成监护风险决定、本人持续训练意愿、虚假淘汰说明、未披露替代路径和当前复评状态五类事实。",
+            "两年前高危训练留下的风痕隼在公共训练站出现稳定定向能力，训练机构申请纳入沈遥外围监测试训。"
+          ],
+          "debts_opened": [
+            "风痕隼的当前功能是否适配沈遥低风险任务，以及当前合作是否会被机构错误倒推为历史职业命定。"
+          ],
+          "debts_resolved": [
+            "沈遥当前能力和医疗边界得到独立实测，证实她可以在有复核窗口的低风险任务中有效工作。"
+          ],
+          "character_state_changes": [
+            "沈遥正式选择进入低风险外围监测试训，而不是回高危路线或彻底退出。"
+          ],
+          "relationship_state_changes": [
+            "父亲开始承认家长掌握更多信息容易滑向替孩子决定更多事项。"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-parallel/runners/1d01ca2abe80482f/worktrees/novel_未选人生会长成兽/novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1/章节审查/CH049_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH049_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "8007ceeb2b2be735b624656d09ff2d3e81c7d5598f3bc5ed972b222e18129e56",
+        "draft_sha256": "cc48b140ca7e929bd60de0df7484f9f17b879ac44539d560533f1eed4b4047c8",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH050",
@@ -239,34 +503,104 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "风痕隼独立评估、双阶段试训和家庭签署过程连贯，规则说明被实际训练动作和人物反应承载。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "完整收束沈遥案：高危限制仍在，低风险新路成立，历史归因已修订，长期兽归属仍未提前决定。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "程令夏继续拒绝用兽能力替沈遥决定职业，也不把临时协作扩写成长期归属，符合既有边界。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "试训先给公共兽协作爽点，再落到三个月试用和家庭第三条路，章末同时抛出稳定工作六年的来源兽争议与闻竞野岗位推荐。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "风痕隼第二次提示出错，使兽的能力既有价值又非神谕；‘够决定三个月’把可撤回选择具体化。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "没有把来源兽写成命定职业证明，公共训练和能力提示均服从既有世界规则。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "历史归因修订、公共任务兽协作与当前用途授权并存，继续强化本书选择归属制度辨识度。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "任务范围、风险上限、本人授权和长期归属被逐层区分，信息复杂但不混淆。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "沈遥获得第三条路完成阶段情绪回报，同时稳定来源兽新案和闻竞野96分岗位推荐形成双线钩子。"
+            ]
+          }
+        },
+        "fact_delta": {
+          "facts_added": [
+            "风痕隼作为公共任务兽与沈遥完成低风险外围监测试训，协作提升成绩但也存在误报，不能作为职业命定证明。",
+            "沈遥获得三个月低风险外围监测试用资格，未来是否继续、退出或申请高危均需按新的事实重新决定。",
+            "沈遥与风痕隼当前仅建立指定任务协作，长期独立持有未决定。",
+            "闻竞野收到评分96的高风险路径统筹平台主管候选推荐。",
+            "下一宗来源兽争议涉及一只稳定工作六年的兽，来源人允许其继续工作但拒绝把过去改写成本人自愿。"
+          ],
+          "debts_opened": [
+            "CH051起需处理来源兽稳定和现实功能是否会被错误当作历史同意证据。",
+            "闻竞野面对几乎全优岗位的真实态度仍未形成明确本人选择。"
+          ],
+          "debts_resolved": [
+            "沈遥家庭案完成阶段处置：保护依据保留、隐瞒记录保留、低风险第三条路由沈遥当前本人选择建立。"
+          ],
+          "character_state_changes": [
+            "沈遥从围绕父母旧方案反抗转为对当前具体任务作可撤回选择。"
+          ],
+          "relationship_state_changes": [
+            "沈遥父亲开始接受保护决定不自动获得替未来相邻道路决定的权力。"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-parallel/runners/1d01ca2abe80482f/worktrees/novel_未选人生会长成兽/novels/QIDIAN-FEMALE-UNCHOSEN-BEASTS-20260812-R1/章节审查/CH050_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH050_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "0b979e5054f473023b42108c1b054d83788da81ae7dc94814ab96b2a78b0e06b",
+        "draft_sha256": "4b002e911883a6e15d683887ede135c1705bd8296a6744f734821389b7cf7e34",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "DUE_CYCLE_REVIEW_MISSING_OR_INVALID:SMALL_REVIEW:DUE_REVIEW_EXACT_MATCH_COUNT:SMALL_REVIEW:CH050:0",
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ]
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "81ffa36f685f67e50093a4279de93c26b8d9a8d65272bc6c9604634ec66d32e3",
+  "fingerprint": "a08c68ada3721c7dcbc5071cf4db49248296dd0f326b7b2a881553f72d0f00ba",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-02T00:35:29.304454+00:00",
+  "checked_at": "2026-09-02T01:35:00.889579+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "e53d30f6343c6c9f6e017993a0c9d7e8558ac98a6980ebeda3397682f42c9189",
@@ -315,10 +649,16 @@
       "required": true,
       "reason": "STABLE_BOUNDARY_CH050",
       "deferred": false,
-      "evidence": null
+      "evidence": {
+        "ref": "audits/ISOLATED_CODEX_REVIEW_CH046_CH050.json",
+        "sha256": "94d017f493730bd6043e9eebe9d695c002721db34d1e5a300115c91208688402",
+        "result": "TARGETED_REVISION_REQUIRED",
+        "review_reason": "STABLE_BOUNDARY_CH050",
+        "executor": "codex-cli-0.146.0:configured-default-model"
+      }
     },
     "blocking_reasons": [
-      "WEB_SESSION_HANDOFF_MISSING:CH050"
+      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
     ],
     "warnings": [],
     "chapter_sha256": {
@@ -328,7 +668,7 @@
       "CH049": "cc48b140ca7e929bd60de0df7484f9f17b879ac44539d560533f1eed4b4047c8",
       "CH050": "4b002e911883a6e15d683887ede135c1705bd8296a6744f734821389b7cf7e34"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH046_CH050_c275863e705edae1.json",
-    "receipt_sha256": "ecfae9b8c810366fb488725208f90984ea8aa4978988698d39718a02e7b77681"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH046_CH050_4df43326a143fcaa.json",
+    "receipt_sha256": "b4ec8e02796bb86a921273eb3ce2ca21d35a857c28ab6834042837e697f228cf"
   }
 }
