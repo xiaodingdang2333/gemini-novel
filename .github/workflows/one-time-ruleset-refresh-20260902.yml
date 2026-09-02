@@ -1,0 +1,35 @@
+name: One-Time Effective Ruleset Refresh 20260902
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/one-time-ruleset-refresh-20260902.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild effective ruleset from current canonical files
+        run: python scripts/novel_quality_runtime/rebuild_effective_ruleset.py --root .
+      - name: Verify only manifest changed
+        run: |
+          git status --short
+          test "$(git status --short | wc -l)" -eq 1
+          git status --short | grep -F 'workflow/current/EFFECTIVE_RULESET.json'
+      - name: Commit refreshed manifest
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add workflow/current/EFFECTIVE_RULESET.json
+          git commit -m 'chore(ruleset): refresh canonical blob bindings'
+          git push origin HEAD:main
