@@ -1,0 +1,56 @@
+from __future__ import annotations
+
+import json
+import py_compile
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class ParallelControlPlaneContractTests(unittest.TestCase):
+    def test_managed_runtime_exists_and_python_compiles(self) -> None:
+        supervisor = ROOT / "server-integration/runtime/novel-parallel-supervisor.py"
+        verifier = ROOT / "server-integration/runtime/verify_parallel_control_plane.py"
+        self.assertTrue(supervisor.is_file())
+        self.assertTrue(verifier.is_file())
+        with tempfile.TemporaryDirectory() as td:
+            py_compile.compile(str(supervisor), cfile=str(Path(td) / "supervisor.pyc"), doraise=True)
+            py_compile.compile(str(verifier), cfile=str(Path(td) / "verifier.pyc"), doraise=True)
+
+    def test_policy_requires_parallel_validation_and_serial_promotion(self) -> None:
+        policy = json.loads((ROOT / "server-integration/PARALLEL_CONTROL_PLANE_POLICY.json").read_text(encoding="utf-8"))
+        self.assertEqual(policy["scheduler"]["authoritative_timer"], "novel-production-dispatcher-autowatch.timer")
+        self.assertEqual(policy["scheduler"]["promotion_concurrency"], 1)
+        self.assertEqual(policy["execution"]["validation_mode"], "BLOCKED_ONLY")
+        self.assertEqual(policy["execution"]["promotion_mode"], "FULL")
+        self.assertEqual(policy["runtime_governance"]["drift_behavior"], "FAIL_CLOSED_BEFORE_WATCH_OR_PROMOTION")
+
+    def test_direct_and_parallel_timers_are_mutually_exclusive_in_installer(self) -> None:
+        installer = (ROOT / "server-integration/install_parallel_control_plane.sh").read_text(encoding="utf-8")
+        self.assertIn("disable --now novel-production-dispatcher.timer", installer)
+        self.assertIn("enable --now novel-production-dispatcher-autowatch.timer", installer)
+        self.assertNotIn("enable --now novel-production-dispatcher.timer", installer)
+
+    def test_services_verify_runtime_before_execution(self) -> None:
+        for name in ("novel-production-dispatcher-autowatch.service", "novel-production-parallel-supervisor.service"):
+            text = (ROOT / "server-integration/systemd" / name).read_text(encoding="utf-8")
+            self.assertIn("verify_parallel_control_plane.py", text)
+        supervisor = (ROOT / "server-integration/systemd/novel-production-parallel-supervisor.service").read_text(encoding="utf-8")
+        self.assertNotIn("[Install]", supervisor)
+
+    def test_supervisor_reconciles_protocol_failure_only_from_exact_remote_pass(self) -> None:
+        text = (ROOT / "server-integration/runtime/novel-parallel-supervisor.py").read_text(encoding="utf-8")
+        for required in ("DISPATCHER_OUTPUT_INVALID_JSON", "reconcile_full_protocol_error", "expected_source_commit", "status.get('status') != 'PASS'", "remote_source != expected_source_commit", "after <= before", "fcntl.flock(promotion_fd.fileno(), fcntl.LOCK_EX)", "run_entry(branch, 'FULL')"):
+            self.assertIn(required, text)
+
+    def test_autowatch_ignores_automation_commits_and_runs_managed_verifier(self) -> None:
+        text = (ROOT / "server-integration/runtime/novel-dispatcher-autowatch").read_text(encoding="utf-8")
+        self.assertIn('case "$subject" in automation\\(*)', text)
+        self.assertIn("verify_parallel_control_plane.py", text)
+        self.assertIn('systemctl start "${SUPERVISOR}"', text)
+
+
+if __name__ == "__main__":
+    unittest.main()

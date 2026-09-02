@@ -1,0 +1,12 @@
+[Unit]
+Description=Novel Production GitHub Autowatch Timer
+
+[Timer]
+OnBootSec=20s
+OnUnitInactiveSec=30s
+AccuracySec=3s
+Persistent=true
+Unit=novel-production-dispatcher-autowatch.service
+
+[Install]
+WantedBy=timers.target

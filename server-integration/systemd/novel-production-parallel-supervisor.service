@@ -1,0 +1,19 @@
+[Unit]
+Description=Novel Production Parallel Validation and Serial Promotion Supervisor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=admin
+Group=admin
+WorkingDirectory=/home/admin/chatgpt-novel-production-system
+Environment=HOME=/home/admin
+Environment=CODEX_HOME=/home/admin/.codex
+Environment=GIT_TERMINAL_PROMPT=0
+Environment=PYTHONUNBUFFERED=1
+Environment=NOVEL_MAX_PARALLEL_PROJECTS=3
+Environment=NOVEL_PARALLEL_CONTROL_PLANE_CONTRACT=parallel-validate-serial-promote-v1
+ExecStartPre=/usr/bin/python3 /home/admin/chatgpt-novel-production-system/server-integration/runtime/verify_parallel_control_plane.py
+ExecStart=/usr/local/sbin/novel-parallel-supervisor
+TimeoutStartSec=7200

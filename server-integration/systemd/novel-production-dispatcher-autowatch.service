@@ -1,0 +1,13 @@
+[Unit]
+Description=Novel Production GitHub Autowatch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStartPre=/usr/bin/sudo -u admin -H /usr/bin/git -C /home/admin/chatgpt-novel-production-system fetch --prune origin
+ExecStartPre=/usr/bin/sudo -u admin -H /usr/bin/git -C /home/admin/chatgpt-novel-production-system merge --ff-only origin/main
+ExecStartPre=/usr/bin/python3 /home/admin/chatgpt-novel-production-system/server-integration/runtime/verify_parallel_control_plane.py
+ExecStart=/usr/local/sbin/novel-dispatcher-autowatch
+TimeoutStartSec=7300

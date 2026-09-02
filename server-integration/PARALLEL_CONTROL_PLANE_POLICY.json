@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "3.1.4",
+  "status": "CANONICAL_ACTIVE",
+  "policy_id": "PARALLEL_VALIDATE_SERIAL_PROMOTE_CONTROL_PLANE_20260902",
+  "purpose": "Keep multi-book deterministic validation parallel while serializing all remote promotion writes.",
+  "scheduler": {
+    "authoritative_timer": "novel-production-dispatcher-autowatch.timer",
+    "direct_dispatcher_timer_role": "FALLBACK_ONLY_DISABLED_WHEN_PARALLEL_CONTROL_PLANE_ACTIVE",
+    "parallel_supervisor_boot_enable": "FORBIDDEN",
+    "validation_concurrency": "UP_TO_N_ACTIVE_PROJECTS",
+    "promotion_concurrency": 1
+  },
+  "execution": {
+    "validation_mode": "BLOCKED_ONLY",
+    "promotion_readiness": "REMOTE_AUTOMATION_STATUS_BLOCKED_ONLY_BY_PROMOTION_DISABLED_BY_MODE",
+    "promotion_mode": "FULL",
+    "promotion_serial_lock_required": true,
+    "main_sync_before_promotion": "FF_OR_SAFE_MERGE_WITH_CURRENT_JSON_PRESERVED_ONLY",
+    "force_push": "FORBIDDEN"
+  },
+  "web_origin_boundary": {
+    "allowed_server_role": "DETERMINISTIC_QUALITY_EVIDENCE_PROMOTION_BINDING",
+    "server_may_generate_or_revise_prose": false,
+    "server_may_synthesize_web_semantic_pass": false,
+    "exact_web_receipt_binding_required": true
+  },
+  "machine_output_protocol": {
+    "server_entrypoint_stdout": "SINGLE_JSON_DOCUMENT_ONLY",
+    "child_human_output": "QUARANTINE_TO_STDERR",
+    "invalid_json_default": "INFRASTRUCTURE_FAILURE",
+    "post_side_effect_reconciliation": {
+      "allowed": true,
+      "requires_remote_status": "PASS",
+      "requires_exact_source_commit_match": true,
+      "requires_no_blocking_reasons": true,
+      "requires_formal_until_advance": true,
+      "stale_or_unbound_pass": "FORBIDDEN"
+    }
+  },
+  "runtime_governance": {
+    "canonical_runtime_dir": "server-integration/runtime",
+    "canonical_systemd_dir": "server-integration/systemd",
+    "installer": "server-integration/install_parallel_control_plane.sh",
+    "verifier": "server-integration/runtime/verify_parallel_control_plane.py",
+    "installed_drift_result": "INFRASTRUCTURE_CONFIG_DRIFT",
+    "drift_behavior": "FAIL_CLOSED_BEFORE_WATCH_OR_PROMOTION"
+  }
+}
