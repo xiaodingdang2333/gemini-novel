@@ -1,0 +1,29 @@
+name: One-time rebuild effective ruleset 20260902
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rebuild effective ruleset
+        run: python3 scripts/novel_quality_runtime/rebuild_effective_ruleset.py
+      - name: Commit rebuilt manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add workflow/current/EFFECTIVE_RULESET.json
+          if git diff --cached --quiet; then
+            echo "ruleset already current"
+            exit 0
+          fi
+          git commit -m "chore(ruleset): refresh dispatcher stdout contract binding"
+          git push origin HEAD:main
