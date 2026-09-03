@@ -5,10 +5,16 @@
   "released_at": "2026-08-05",
   "version_authority": "VERSION.json",
   "workflow_storage_path": "workflow/current",
-  "human_entry": "workflow/current/WORKFLOW_CURRENT.md",
+  "human_entry": "workflow/current/当前流程.md",
   "machine_entry": "workflow/current/WORKFLOW_CURRENT.json",
+  "machine_entry_中文说明": "当前流程机器定义，仅供程序兼容；用户默认阅读 workflow/current/当前流程.md",
   "effective_ruleset_manifest": "workflow/current/EFFECTIVE_RULESET.json",
   "effective_ruleset_id": "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260810_CONVERGENCE",
+  "chinese_first_policy": "workflow/current/中文优先规范.json",
+  "chinese_first_policy_human": "workflow/current/中文优先规范.md",
+  "chinese_first_policy_effective_at": "2026-09-03T09:51:00+08:00",
+  "chinese_first_policy_future_inheritance_required": true,
+  "legacy_or_historical_artifact_rename_for_localization_forbidden": true,
   "canonical_runtime_entry": "scripts/novel_quality_runtime/validate_workflow.py",
   "canonical_chapter_runtime": "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
   "canonical_project_state_runtime": "scripts/novel_quality_runtime/validate_project_state.py",
@@ -18,7 +24,8 @@
     "long_novel": {
       "workflow_version": "3.1.4",
       "pointer": "CURRENT.json",
-      "status": "CANONICAL_ACTIVE"
+      "status": "CANONICAL_ACTIVE",
+      "status_中文": "当前正式启用"
     },
     "short_story": {
       "workflow_version": "1.0",
@@ -27,7 +34,8 @@
       "machine_entry": "workflow/short-story/current/WORKFLOW_CURRENT.json",
       "validator": "scripts/short_story_quality_runtime/validate_short_story_project.py",
       "trigger_policy": "AUTO_ROUTE_WHEN_USER_INTENT_IS_SHORT_STORY",
-      "status": "CANONICAL_ACTIVE"
+      "status": "CANONICAL_ACTIVE",
+      "status_中文": "当前正式启用"
     }
   },
   "minor_features": [
@@ -62,9 +70,11 @@
     "remove historical one-off release patch scripts from the active ruleset and repository tree",
     "preserve the prior isolated-review finding set across candidate SHA revisions and use targeted recheck instead of duplicate full audit",
     "reject unrelated newly discovered findings on unchanged chapters during targeted recheck unless the current revision directly caused the regression",
-    "stop isolated semantic revision churn after three targeted rechecks and require manual adjudication instead of reinvoking the model indefinitely"
+    "stop isolated semantic revision churn after three targeted rechecks and require manual adjudication instead of reinvoking the model indefinitely",
+    "make Chinese the default human-facing language for workflow files, new-project readable artifacts and user-visible statuses while preserving English only where machine compatibility requires it",
+    "require all future workflow updates to inherit the Chinese-first policy unless the user explicitly approves changing that policy"
   ],
-  "historical_records_policy": "Existing project receipts, past audit filenames and committed chapter evidence are immutable historical records and are not renamed.",
+  "historical_records_policy": "Existing project receipts, past audit filenames and committed chapter evidence are immutable historical records and are not renamed, including for localization.",
   "completed_task_workflow_policy": "Completed project-specific, chapter-range, batch, migration, export and hotfix workflows are archived by Git history and do not remain active GitHub Actions.",
   "forbidden_parallel_versioning": true,
   "workflow_family_rule": "Only one active version is allowed inside each workflow family. Long-novel 3.1.4 and short-story 1.0 are separate intent-routed workflow families.",
@@ -93,5 +103,5 @@
     "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260805",
     "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260810_CONVERGENCE"
   ],
-  "project_compatibility_policy": "Compatible 3.x project authorities and immutable historical evidence remain valid under 3.1.4. Runtime PATCH upgrades do not require no-op project migration receipts; project-local mutation still requires explicit migration evidence."
+  "project_compatibility_policy": "Compatible 3.x project authorities and immutable historical evidence remain valid under 3.1.4. Runtime PATCH upgrades do not require no-op project migration receipts; project-local mutation still requires explicit migration evidence. Chinese-first localization is forward-only and must not rewrite historical project evidence."
 }
