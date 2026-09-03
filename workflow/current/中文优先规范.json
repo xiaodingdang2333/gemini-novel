@@ -1,0 +1,77 @@
+{
+  "规范版本": "1.0",
+  "规范名称": "中文优先规范",
+  "生效时间": "2026-09-03T09:51:00+08:00",
+  "适用范围": [
+    "当前长篇小说生产流程",
+    "未来长篇小说流程更新",
+    "本规范生效后新创建的小说项目"
+  ],
+  "旧项目追溯改名": false,
+  "历史证据允许改名": false,
+  "新项目中文优先": true,
+  "未来流程必须继承": true,
+  "用户可见英文必须有中文解释": true,
+  "用户状态汇报不得只输出英文代号": true,
+  "人类流程入口": "workflow/current/当前流程.md",
+  "机器兼容入口": "workflow/current/WORKFLOW_CURRENT.json",
+  "机器兼容入口中文含义": "当前流程机器定义",
+  "新项目中文阅读入口": "00_中文阅读入口.md",
+  "新项目中文核心文件": {
+    "项目状态": "工程元数据/项目状态.json",
+    "项目立项说明": "工程元数据/项目立项说明.json",
+    "项目状态卡": "状态卡/项目状态卡.json",
+    "项目创建回执": "工程元数据/项目创建回执.json",
+    "创意核心": "工程元数据/创意核心.json",
+    "总纲锁": "工程元数据/总纲锁.json",
+    "发布资料包": "工程元数据/发布资料包.json",
+    "发布资料锁": "工程元数据/发布资料锁.json",
+    "项目目录": "工程元数据/项目目录.json",
+    "作品声纹卡": "工程元数据/作品声纹卡.json",
+    "当前卷": "L1_卷层/当前卷.json"
+  },
+  "机器兼容旧名称": {
+    "工程元数据/PROJECT_STATE.json": "项目状态（机器兼容文件）",
+    "工程元数据/PROJECT_BRIEF.json": "项目立项说明（机器兼容文件）",
+    "状态卡/PROJECT_STATUS_CARD.json": "项目状态卡（机器兼容文件）",
+    "工程元数据/PROJECT_BOOTSTRAP_RECEIPT.json": "项目创建回执（机器兼容文件）",
+    "工程元数据/CREATIVE_CORE.json": "创意核心（机器兼容文件）",
+    "工程元数据/MASTER_PLAN_LOCK.json": "总纲锁（机器兼容文件）",
+    "工程元数据/PUBLICATION_PACKAGE.json": "发布资料包（机器兼容文件）",
+    "工程元数据/PUBLICATION_PACKAGE_LOCK.json": "发布资料锁（机器兼容文件）",
+    "工程元数据/PROJECT_LAYOUT.json": "项目目录（机器兼容文件）",
+    "工程元数据/BOOK_VOICE_CARD.json": "作品声纹卡（机器兼容文件）",
+    "L1_卷层/CURRENT_VOLUME.json": "当前卷（机器兼容文件）"
+  },
+  "常用状态中文": {
+    "PASS": "已通过",
+    "BLOCKED": "已阻塞",
+    "FAIL_CLOSED": "失败关闭，不继续执行",
+    "INTERNAL_ERROR": "内部错误",
+    "MAINTENANCE_REQUIRED": "需要维护流程或基础设施",
+    "TARGETED_REVISION_REQUIRED": "需要定点修改",
+    "ACTIVE": "进行中",
+    "COMPLETE": "已完成",
+    "UNDECIDED": "尚未决定",
+    "PROVISIONAL_RESEARCH": "临时立项，处于研究阶段",
+    "ACTIVE_PLANNING": "正在规划",
+    "ACTIVE_PRODUCTION": "正在正式写作",
+    "INACTIVE_ARCHIVED_IN_MAIN": "已归档到主分支"
+  },
+  "常用阶段中文": {
+    "P1_PROJECT_BRIEF": "P1 立项",
+    "P2_RESEARCH": "P2 研究与创意种子",
+    "P3_BOOK_DIRECTION": "P3 整书方向与创意核心",
+    "P4_MASTER_PLAN": "P4 总纲与滚动规划",
+    "P5_STORY_STAGE": "P5 故事阶段与开局",
+    "P6_PUBLICATION_PACKAGE": "P6 发布资料",
+    "P7_CHAPTER_PRODUCTION": "P7 章节生产",
+    "P8_ROLLING_DETAIL": "P8 滚动细化与变更",
+    "P9_UPLOAD_AND_FINISH": "P9 上传与完结"
+  },
+  "未来更新约束": {
+    "允许静默取消本规范": false,
+    "允许因开发方便改回英文默认入口": false,
+    "取消或弱化规范需要用户明确批准": true
+  }
+}
