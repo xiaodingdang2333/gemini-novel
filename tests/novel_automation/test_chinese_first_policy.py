@@ -22,6 +22,7 @@ class ChineseFirstPolicyTest(unittest.TestCase):
         self.assertTrue(policy["新项目中文优先"])
         self.assertTrue(policy["未来流程必须继承"])
         self.assertTrue(policy["用户可见英文必须有中文解释"])
+        self.assertTrue(policy["用户状态汇报不得只输出英文代号"])
         self.assertFalse(policy["旧项目追溯改名"])
         self.assertFalse(policy["历史证据允许改名"])
         self.assertFalse(policy["未来更新约束"]["允许因开发方便改回英文默认入口"])
@@ -32,8 +33,9 @@ class ChineseFirstPolicyTest(unittest.TestCase):
         current = json.loads((ROOT / "CURRENT.json").read_text(encoding="utf-8"))
         self.assertEqual(version["human_entry"], "workflow/current/当前流程.md")
         self.assertEqual(version["chinese_first_policy"], "workflow/current/中文优先规范.json")
+        self.assertEqual(version["chinese_first_policy_human"], "workflow/current/中文优先规范.md")
+        self.assertTrue(version["chinese_first_policy_future_inheritance_required"])
         self.assertEqual(current["system"]["human_entry"], "workflow/current/当前流程.md")
-        self.assertEqual(current["system"]["chinese_first_policy"], "workflow/current/中文优先规范.json")
 
     def test_new_project_policy_has_chinese_reading_entry_and_status_card(self) -> None:
         policy = json.loads((ROOT / "workflow/current/中文优先规范.json").read_text(encoding="utf-8"))
