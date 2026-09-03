@@ -10,15 +10,15 @@
     "P2三路独立创意种子",
     "P2结构撞题矩阵"
   ],
-  "current_action": "等待用户选择整书方向A/B/C。",
+  "current_action": "PAUSED_BY_USER",
   "current_owner": "USER",
-  "why_stopped": "P3为规定的人类整书方向确认点，不能由执行器替用户锁定。",
-  "user_action_required": true,
-  "user_action": "请从A、B、C三个整书方向中选择一个，或明确要求调整方向。",
-  "next_automatic_step": "AFTER_USER_DIRECTION_CONFIRMATION_CREATE_CREATIVE_CORE_AND_RUN_NAME_GATE",
+  "why_stopped": "USER_PAUSED_PROJECT_TO_START_NEW_FANTASY_PROJECT",
+  "user_action_required": false,
+  "user_action": "",
+  "next_automatic_step": "NONE_UNTIL_EXPLICIT_RESUME",
   "internal_details_ref": "工程元数据/PROJECT_STATE.json",
-  "updated_at": "2026-09-03T11:50:20+08:00",
+  "updated_at": "2026-09-03T16:56:00+08:00",
   "phase": "P3_BOOK_DIRECTION",
-  "next_action": "等待用户从A/B/C三个整书方向中确认一个；确认前不得生成CREATIVE_CORE或进入P4总纲",
-  "plain_status": "P2研究已完成；当前停在P3整书方向的人类确认点。模型推荐A，其次B，再次C。"
+  "next_action": "只有收到用户明确恢复年代项目的指令后，才重新等待A/B/C方向确认",
+  "plain_status": "年代项目已由用户主动暂停。P1/P2全部研究成果和A/B/C候选方向完整保留，不删除、不归档。"
 }
