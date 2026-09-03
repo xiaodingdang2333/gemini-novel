@@ -19,7 +19,7 @@ def _leaf_paths(value: object, prefix: str = "") -> dict[str, object]:
 
 
 def validate_current_policy(root: Path, current: dict[str, object]) -> None:
-    """Keep branch-local routing mutable while pinning every other CURRENT leaf."""
+    """保持分支内动态路由可变，其余 CURRENT 字段必须与当前权威一致。"""
     policy = read_json(root / "workflow/current/CURRENT_CANONICAL_POLICY.json")
     if policy.get("workflow_version") != read_json(root / "VERSION.json").get("canonical_workflow_version"):
         fail("CURRENT_CANONICAL_POLICY_VERSION_MISMATCH")
@@ -49,6 +49,42 @@ def fail(code: str, detail: object = None) -> None:
     raise SystemExit(1)
 
 
+def validate_chinese_first_policy(root: Path, version: dict[str, object]) -> None:
+    """中文优先是长期流程约束；英文值仅保留为机器兼容代号。"""
+    expected_human = "workflow/current/当前流程.md"
+    expected_policy = "workflow/current/中文优先规范.json"
+    expected_policy_human = "workflow/current/中文优先规范.md"
+
+    if version.get("human_entry") != expected_human:
+        fail("CHINESE_FIRST_HUMAN_ENTRY_MISMATCH", {"expected": expected_human, "actual": version.get("human_entry")})
+    if version.get("chinese_first_policy") != expected_policy:
+        fail("CHINESE_FIRST_POLICY_ROUTE_MISMATCH", {"expected": expected_policy, "actual": version.get("chinese_first_policy")})
+    if version.get("chinese_first_policy_human") != expected_policy_human:
+        fail("CHINESE_FIRST_POLICY_HUMAN_ROUTE_MISMATCH", {"expected": expected_policy_human, "actual": version.get("chinese_first_policy_human")})
+
+    for ref in [expected_human, expected_policy, expected_policy_human]:
+        if not (root / ref).is_file():
+            fail("CHINESE_FIRST_REQUIRED_FILE_MISSING", ref)
+
+    policy = read_json(root / expected_policy)
+    required_true = [
+        "新项目中文优先",
+        "未来流程必须继承",
+        "用户可见英文必须有中文解释",
+        "用户状态汇报不得只输出英文代号",
+    ]
+    for key in required_true:
+        if policy.get(key) is not True:
+            fail("CHINESE_FIRST_REQUIRED_RULE_DISABLED", key)
+    if policy.get("旧项目追溯改名") is not False or policy.get("历史证据允许改名") is not False:
+        fail("CHINESE_FIRST_HISTORICAL_RENAME_PROTECTION_MISSING")
+    future = policy.get("未来更新约束") or {}
+    if future.get("允许因开发方便改回英文默认入口") is not False:
+        fail("CHINESE_FIRST_FUTURE_REGRESSION_PROTECTION_MISSING")
+    if future.get("取消或弱化规范需要用户明确批准") is not True:
+        fail("CHINESE_FIRST_USER_APPROVAL_GUARD_MISSING")
+
+
 def main() -> None:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     version = load_version(root)
@@ -58,13 +94,14 @@ def main() -> None:
 
     expected = {
         "workflow_storage_path": "workflow/current",
-        "human_entry": "workflow/current/WORKFLOW_CURRENT.md",
         "machine_entry": "workflow/current/WORKFLOW_CURRENT.json",
         "effective_ruleset_manifest": "workflow/current/EFFECTIVE_RULESET.json",
     }
     mismatched = {key: {"expected": value, "actual": version.get(key)} for key, value in expected.items() if version.get(key) != value}
     if mismatched:
         fail("VERSION_ROUTING_MISMATCH", mismatched)
+
+    validate_chinese_first_policy(root, version)
 
     current, registry, active = active_project_record(root)
     validate_current_policy(root, current)
@@ -198,7 +235,7 @@ def main() -> None:
         "result": "PASS", "workflow_version": workflow_version, "ruleset_id": ruleset.get("ruleset_id"),
         "required_rule_files_checked": len(required), "active_project_id": system.get("active_project_id"),
         "active_project_authorities_scanned": 6, "quality_extension": "BOUND_AND_ACTIVE",
-        "reliability_hardening": f"{workflow_version}_ACTIVE",
+        "reliability_hardening": f"{workflow_version}_ACTIVE", "中文优先规范": "已启用",
     }, ensure_ascii=False, indent=2))
 
 
