@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import base64
-import hashlib
 import json
 import subprocess
 import sys
@@ -61,26 +59,6 @@ def test_machine_entry_exposes_current_execution_policies() -> None:
     assert machine["production_branch_policy"]["main_integration_method"] == "FAST_FORWARD_ONLY"
 
 
-def _git_blob_sha(path: Path) -> str:
-    raw = path.read_bytes()
-    return hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
-
-
-def _print_rebound_ruleset_diagnostic() -> None:
-    manifest_path = ROOT / "workflow/current/EFFECTIVE_RULESET.json"
-    payload = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
-    version = read_json(ROOT / "VERSION.json")
-    payload["human_entry"] = version["human_entry"]
-    for row in payload.get("required_rule_files", []):
-        if not isinstance(row, dict) or not isinstance(row.get("path"), str):
-            continue
-        target = ROOT / row["path"]
-        if target.is_file():
-            row["git_blob_sha"] = _git_blob_sha(target)
-    raw = (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    print("CHINESE_RULESET_BASE64=" + base64.b64encode(raw).decode("ascii"))
-
-
 def _run(command: list[str]) -> None:
     completed = subprocess.run(command, cwd=ROOT)
     if completed.returncode != 0:
@@ -95,7 +73,6 @@ def main() -> None:
     test_machine_entry_exposes_current_execution_policies()
     _run([sys.executable, "tests/novel_automation/test_promotion_preflight.py"])
     _run([sys.executable, "scripts/novel_automation/ci_pending_promotion_preflight.py", "."])
-    _print_rebound_ruleset_diagnostic()
     print("workflow regression tests passed")
 
 
