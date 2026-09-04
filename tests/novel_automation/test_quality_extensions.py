@@ -47,6 +47,57 @@ class TextureTests(unittest.TestCase):
             self.assertEqual(soft["result"], "PASS")
             self.assertEqual(hard["result"], "BLOCKED")
 
+    def test_eight_consecutive_short_dialogue_paragraphs_block(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            body = "\n\n".join([f"“第{i}句。”" for i in range(8)])
+            path = write_chapter(root, "草稿", 1, body)
+            report = scan_ai_texture(project_root=root, candidate_chapters=[chapter(path)])
+            codes = {row["code"] for row in report["hard_findings"]}
+            self.assertIn("DIALOGUE_FRAGMENTATION", codes)
+            self.assertEqual(report["prose_structure_metrics"]["CH001"]["max_dialogue_only_short_run"], 8)
+
+    def test_short_qa_chain_blocks_before_eight_turns(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            body = "\n\n".join([
+                "“你去吗？”", "“不去。”", "“为什么？”", "“不想去。”", "“真的不去？”", "“真的。”",
+            ])
+            path = write_chapter(root, "草稿", 1, body)
+            report = scan_ai_texture(project_root=root, candidate_chapters=[chapter(path)])
+            codes = {row["code"] for row in report["hard_findings"]}
+            self.assertIn("SHORT_QA_CHAIN", codes)
+
+    def test_action_breaks_dialogue_chain(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            body = "\n\n".join([
+                "“你去吗？”", "他把门卡压在桌角，没有马上回答。", "“不去。”",
+                "她把已经签好的表格收回抽屉。", "“为什么？”", "“今天还有别的事。”",
+                "他起身去关窗，谈话到这里已经改变了两个人的下一步安排。",
+            ])
+            path = write_chapter(root, "草稿", 1, body)
+            report = scan_ai_texture(project_root=root, candidate_chapters=[chapter(path)])
+            codes = {row["code"] for row in report["hard_findings"]}
+            self.assertNotIn("DIALOGUE_FRAGMENTATION", codes)
+            self.assertNotIn("SHORT_QA_CHAIN", codes)
+
+    def test_high_dialogue_ratio_is_warning_not_standalone_block(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            body = "\n\n".join([
+                "“第一句对白比较长，用来确认当前场景中的真实选择和后果，不是短问短答。”",
+                "场景中的动作承担了空间和结果。",
+                "“第二句对白同样较长，而且与上一句之间有叙事载体隔开，不形成纯对白链。”",
+                "人物把文件交到对方手里，关系状态发生变化。",
+                "“第三句对白继续推进决定，但不会因为对白比例本身被机器直接判死。”",
+            ])
+            path = write_chapter(root, "草稿", 1, body)
+            report = scan_ai_texture(project_root=root, candidate_chapters=[chapter(path)])
+            self.assertEqual(report["result"], "PASS")
+            warning_codes = {row["code"] for row in report["warnings"]}
+            self.assertIn("DIALOGUE_DENSITY_HIGH", warning_codes)
+
 
 class RequirementTests(unittest.TestCase):
     def test_legacy_is_not_applicable_and_empty_new_directory_passes(self) -> None:
