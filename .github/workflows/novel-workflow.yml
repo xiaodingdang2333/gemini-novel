@@ -46,42 +46,13 @@ on:
       - '.github/workflows/**'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: novel-workflow-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  repair-effective-ruleset:
-    runs-on: [self-hosted, linux, x64, novel-ci]
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Rebuild effective ruleset and restore canonical workflow
-        shell: bash
-        run: |
-          set -euo pipefail
-          git checkout HEAD^ -- .github/workflows/novel-workflow.yml
-          python scripts/novel_quality_runtime/rebuild_effective_ruleset.py --root .
-          python scripts/novel_quality_runtime/validate_workflow_structure.py .
-          git diff --check
-          unexpected="$(git status --porcelain | awk '{print $2}' | grep -v -E '^(\.github/workflows/novel-workflow\.yml|workflow/current/EFFECTIVE_RULESET\.json)$' || true)"
-          if [ -n "$unexpected" ]; then
-            echo "Unexpected files changed during ruleset rebuild:"
-            echo "$unexpected"
-            exit 1
-          fi
-          git config user.name "novel-workflow-maintenance"
-          git config user.email "novel-workflow-maintenance@localhost"
-          git add .github/workflows/novel-workflow.yml workflow/current/EFFECTIVE_RULESET.json
-          git commit -m "fix(workflow): rebuild effective ruleset blob bindings"
-          git push origin HEAD:main
-
   validate:
     runs-on: [self-hosted, linux, x64, novel-ci]
     steps:
