@@ -12,6 +12,7 @@ from .project_identity import ProjectIdentityError
 POLICY_REF = "workflow/current/PRODUCTION_CONTROL_PLANE_ACTIVATION_POLICY.json"
 RECEIPT_REF = "工程元数据/PRODUCTION_CONTROL_PLANE_ACTIVATION.json"
 PRODUCTION_ARTIFACT_DIRS = ("草稿", "章节合同", "章节授权", "章节审查")
+NON_PRODUCTION_PLACEHOLDER_BASENAMES = {".gitkeep"}
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 
 
@@ -81,10 +82,39 @@ def _assert_ancestor(repo_root: Path, ancestor: str, descendant: str, code: str)
 
 
 def _first_added_commit(repo_root: Path, pathspec: str) -> str | None:
+    """Return the first commit that adds a real production artifact under pathspec.
+
+    Repository bootstrap may create empty directory placeholders such as `.gitkeep`
+    before P7 activation. Those placeholders are layout metadata, not chapter-production
+    artifacts, and therefore must not participate in activation ordering checks.
+    """
     result = _git(repo_root, "log", "--reverse", "--format=%H", "--diff-filter=A", "--", pathspec)
     for line in result.stdout.splitlines():
         sha = line.strip()
-        if HEX40.fullmatch(sha):
+        if not HEX40.fullmatch(sha):
+            continue
+        added_paths = [
+            path.strip()
+            for path in _git(
+                repo_root,
+                "diff-tree",
+                "--root",
+                "--no-commit-id",
+                "--name-only",
+                "--diff-filter=A",
+                "-r",
+                sha,
+                "--",
+                pathspec,
+            ).stdout.splitlines()
+            if path.strip()
+        ]
+        real_paths = [
+            path
+            for path in added_paths
+            if Path(path).name not in NON_PRODUCTION_PLACEHOLDER_BASENAMES
+        ]
+        if real_paths:
             return sha
     return None
 

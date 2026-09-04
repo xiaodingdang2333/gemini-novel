@@ -64,8 +64,12 @@ class ProductionControlPlaneActivationTests(unittest.TestCase):
             },
         )
         self._write_json(project / "00_PROJECT.json", {"project_id": "book-001"})
+        for directory in ("草稿", "章节合同", "章节授权", "章节审查"):
+            placeholder = project / directory / ".gitkeep"
+            placeholder.parent.mkdir(parents=True, exist_ok=True)
+            placeholder.write_text("", encoding="utf-8")
         self._git(root, "add", ".")
-        self._git(root, "commit", "-m", "bootstrap provisional project")
+        self._git(root, "commit", "-m", "bootstrap provisional project with layout placeholders")
         bootstrap = self._git(root, "rev-parse", "HEAD")
         return project, project_path, bootstrap
 
@@ -125,6 +129,24 @@ class ProductionControlPlaneActivationTests(unittest.TestCase):
             )
             self.assertEqual(result["result"], "GRANDFATHERED")
 
+    def test_future_project_ignores_layout_gitkeep_before_activation(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            project, project_path, _ = self._init(root, confirmed_at="2026-08-14T10:18:01+08:00")
+            activation = self._activation_commit(root, project)
+            self._receipt(root, project, activation)
+            result = validate_production_control_plane_activation(
+                repo_root=root,
+                project_root=project,
+                registry=self._registry(root),
+                project_id="book-001",
+                project_path=project_path,
+                production_branch="novel/Book",
+            )
+            self.assertEqual(result["result"], "PASS")
+            self.assertEqual(result["activation_main_commit"], activation)
+            self.assertEqual(result["first_production_artifact_commits"], {})
+
     def test_future_project_passes_when_activation_precedes_production_artifacts(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -146,6 +168,7 @@ class ProductionControlPlaneActivationTests(unittest.TestCase):
             )
             self.assertEqual(result["result"], "PASS")
             self.assertEqual(result["activation_main_commit"], activation)
+            self.assertIn("草稿", result["first_production_artifact_commits"])
 
     def test_future_project_cannot_backfill_activation_after_first_prose(self) -> None:
         with tempfile.TemporaryDirectory() as td:
