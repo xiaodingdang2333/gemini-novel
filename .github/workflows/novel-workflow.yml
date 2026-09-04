@@ -79,6 +79,8 @@ jobs:
           python tests/novel_automation/test_formal_change_gate.py
           python tests/novel_automation/test_server_entrypoint_stdout_contract.py
           python tests/novel_automation/test_parallel_control_plane_contract.py
+      - name: Run quality-extension and prose-authenticity regression tests
+        run: python tests/novel_automation/test_quality_extensions.py
       - name: Run 3.1.4 quality convergence regression tests
         run: python tests/novel_automation/test_workflow_314_quality_convergence.py
       - name: Run market-KB hard-gate regression tests
