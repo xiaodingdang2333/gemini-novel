@@ -24,11 +24,114 @@ def _normalized_paragraphs(text: str) -> list[tuple[int, str, str]]:
     return paragraphs
 
 
+def _all_paragraphs(text: str) -> list[tuple[int, str]]:
+    rows: list[tuple[int, str]] = []
+    for index, raw in enumerate(re.split(r"\n\s*\n", text), start=1):
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        rows.append((index, stripped))
+    return rows
+
+
 def _body_without_title(text: str) -> str:
     lines = text.splitlines()
     if lines and lines[0].lstrip().startswith("#"):
         lines = lines[1:]
     return "\n".join(lines)
+
+
+def _non_ws_len(text: str) -> int:
+    return len(re.sub(r"\s+", "", text))
+
+
+def _dialogue_only(text: str) -> bool:
+    stripped = text.strip()
+    return bool(re.fullmatch(r'[“\"].+[”\"]', stripped, flags=re.S))
+
+
+def _prose_structure_metrics(chapter: ChapterInput) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
+    body = _body_without_title(chapter.text)
+    paragraphs = _all_paragraphs(body)
+    dialogue_count = 0
+    max_dialogue_run = 0
+    dialogue_run = 0
+    max_short_run = 0
+    short_run = 0
+    qa_run: list[tuple[int, str]] = []
+    max_qa_run = 0
+    max_qa_questions = 0
+    max_qa_start = None
+    findings: list[dict[str, Any]] = []
+    warnings: list[dict[str, Any]] = []
+
+    for paragraph_no, paragraph in paragraphs:
+        plen = _non_ws_len(paragraph)
+        is_dialogue = _dialogue_only(paragraph)
+        if is_dialogue:
+            dialogue_count += 1
+
+        if is_dialogue and plen <= 30:
+            dialogue_run += 1
+            if dialogue_run > max_dialogue_run:
+                max_dialogue_run = dialogue_run
+        else:
+            dialogue_run = 0
+
+        if plen <= 20:
+            short_run += 1
+            if short_run > max_short_run:
+                max_short_run = short_run
+        else:
+            short_run = 0
+
+        if is_dialogue and plen <= 30:
+            qa_run.append((paragraph_no, paragraph))
+            questions = sum(1 for _, item in qa_run if "？" in item or "?" in item)
+            if len(qa_run) > max_qa_run or (len(qa_run) == max_qa_run and questions > max_qa_questions):
+                max_qa_run = len(qa_run)
+                max_qa_questions = questions
+                max_qa_start = qa_run[0][0]
+        else:
+            qa_run = []
+
+    ratio = dialogue_count / max(len(paragraphs), 1)
+    if max_dialogue_run >= 8:
+        findings.append({
+            "code": "DIALOGUE_FRAGMENTATION", "severity": "HARD", "chapter": chapter.chapter,
+            "location": "paragraph_run", "evidence": f"max_dialogue_only_short_run={max_dialogue_run}",
+            "message": "连续短纯对白达到8段及以上，形成对白锯齿/字幕稿式页面。",
+        })
+    if max_short_run >= 12:
+        findings.append({
+            "code": "VISUAL_PAGE_FRAGMENTATION", "severity": "HARD", "chapter": chapter.chapter,
+            "location": "paragraph_run", "evidence": f"max_all_short_paragraph_run={max_short_run}",
+            "message": "连续短段达到12段及以上，页面视觉碎片化。",
+        })
+    if max_qa_run >= 6 and max_qa_questions >= 3:
+        findings.append({
+            "code": "SHORT_QA_CHAIN", "severity": "HARD", "chapter": chapter.chapter,
+            "location": f"paragraph:{max_qa_start or 1}",
+            "evidence": f"short_dialogue_run={max_qa_run};question_turns={max_qa_questions}",
+            "message": "连续短纯对白中出现机械问答链，缺少动作、场景、认知或后果载体。",
+        })
+    if ratio > 0.45:
+        warnings.append({
+            "code": "DIALOGUE_DENSITY_HIGH", "severity": "WARNING", "chapter": chapter.chapter,
+            "location": "chapter", "evidence": f"dialogue_paragraph_ratio={ratio:.4f}",
+            "message": "对白段落占比超过45%；该指标不单独阻塞，但必须结合对白记录稿与叙事承重做语义复核。",
+        })
+
+    metrics = {
+        "paragraphs": len(paragraphs),
+        "dialogue_only_paragraphs": dialogue_count,
+        "dialogue_paragraph_ratio": round(ratio, 4),
+        "max_dialogue_only_short_run": max_dialogue_run,
+        "max_all_short_paragraph_run": max_short_run,
+        "max_short_qa_run": max_qa_run,
+        "max_short_qa_question_turns": max_qa_questions,
+    }
+    return metrics, findings, warnings
 
 
 def scan_ai_texture(
@@ -42,6 +145,7 @@ def scan_ai_texture(
     findings: list[dict[str, Any]] = []
     warnings: list[dict[str, Any]] = []
     formal_chapters = _load_chapters(recent_formal_paths)
+    prose_metrics: dict[str, dict[str, Any]] = {}
 
     paragraph_index: dict[str, list[tuple[str, int, str]]] = {}
     candidate_names = {chapter.chapter for chapter in candidate_chapters}
@@ -64,6 +168,11 @@ def scan_ai_texture(
                     "chapter": chapter.chapter, "location": f"offset:{matches[0].start()}",
                     "evidence": matches[0].group(0)[:160], "message": "检测到可能造成机械感或过度解释的表达。",
                 })
+        if chapter.chapter in candidate_names:
+            metrics, structural_findings, structural_warnings = _prose_structure_metrics(chapter)
+            prose_metrics[chapter.chapter] = metrics
+            findings.extend(structural_findings)
+            warnings.extend(structural_warnings)
         for paragraph_no, raw, normalized in _normalized_paragraphs(body):
             paragraph_index.setdefault(normalized, []).append((chapter.chapter, paragraph_no, raw))
 
@@ -133,9 +242,11 @@ def scan_ai_texture(
     findings = deduped
     result = "BLOCKED" if findings else "PASS"
     return {
-        "schema_version": "1.0", "scanner_version": AI_TEXTURE_SCANNER_VERSION, "result": result,
+        "schema_version": "1.1", "scanner_version": AI_TEXTURE_SCANNER_VERSION, "result": result,
         "range": _chapter_range_name(candidate_chapters), "generated_at": _utc_now(),
         "chapter_sha256": {chapter.chapter: chapter.raw_sha256 for chapter in candidate_chapters},
         "recent_formal_sha256": {chapter.chapter: chapter.raw_sha256 for chapter in formal_chapters},
+        "prose_structure_metrics": prose_metrics,
         "hard_findings": findings, "warnings": warnings, "hard_warning_codes": sorted(hard_warning_set),
+        "external_ai_detector_authority": "OBSERVATION_ONLY_NOT_A_PASS_BLOCK_GATE",
     }
