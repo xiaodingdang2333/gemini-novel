@@ -1,48 +1,110 @@
-name: Novel Workflow Diagnostic
+name: Novel Workflow Pipeline
 
 on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'VERSION.json'
+      - 'CURRENT.json'
+      - 'README.md'
+      - 'workflow/**'
+      - 'market-kb/**'
+      - 'server-integration/**'
+      - 'server-write-requests/**'
+      - 'sample-requests/**'
+      - 'sample-results/**'
+      - 'scripts/market_kb_retrieval.py'
+      - 'scripts/novel_quality_runtime/**'
+      - 'scripts/novel_automation/**'
+      - 'tests/novel_automation/**'
+      - 'scripts/maintenance/cleanup_remote_branches.py'
+      - 'scripts/validate_novel_project_layout.py'
+      - 'scripts/validate_server_integration_contracts.py'
+      - 'novels/**'
+      - '.github/workflows/**'
   push:
     branches: [main]
     paths:
-      - '.github/workflows/novel-workflow.yml'
+      - 'VERSION.json'
+      - 'CURRENT.json'
+      - 'README.md'
+      - 'workflow/**'
+      - 'market-kb/**'
+      - 'server-integration/**'
+      - 'server-write-requests/**'
+      - 'sample-requests/**'
+      - 'sample-results/**'
+      - 'scripts/market_kb_retrieval.py'
+      - 'scripts/novel_quality_runtime/**'
+      - 'scripts/novel_automation/**'
+      - 'tests/novel_automation/**'
+      - 'scripts/maintenance/cleanup_remote_branches.py'
+      - 'scripts/validate_novel_project_layout.py'
+      - 'scripts/validate_server_integration_contracts.py'
+      - 'novels/**'
+      - '.github/workflows/**'
 
 permissions:
   contents: read
 
 concurrency:
-  group: novel-workflow-diagnostic-${{ github.sha }}
-  cancel-in-progress: false
+  group: novel-workflow-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  diagnose-production-control-plane:
+  validate:
     runs-on: [self-hosted, linux, x64, novel-ci]
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Diagnose autowatch and supervisor without privilege changes
-        shell: bash
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile current runtimes
+        run: python -m compileall -q scripts/market_kb_retrieval.py scripts/novel_quality_runtime scripts/novel_automation scripts/validate_novel_project_layout.py scripts/validate_server_integration_contracts.py
+      - name: Run fail-closed promotion regression tests
         run: |
-          set +e
-          echo '=== identity ==='
-          id
-          echo '=== current repo ==='
-          git -C /home/admin/chatgpt-novel-production-system status --short --branch 2>&1
-          git -C /home/admin/chatgpt-novel-production-system rev-parse HEAD 2>&1
-          git -C /home/admin/chatgpt-novel-production-system rev-parse origin/main 2>&1
-          echo '=== services ==='
-          systemctl is-active novel-production-dispatcher-autowatch.timer 2>&1
-          systemctl is-active novel-production-dispatcher-autowatch.service 2>&1
-          systemctl is-active novel-production-parallel-supervisor.service 2>&1
-          systemctl --no-pager --full status novel-production-dispatcher-autowatch.timer 2>&1 | tail -80
-          systemctl --no-pager --full status novel-production-dispatcher-autowatch.service 2>&1 | tail -120
-          systemctl --no-pager --full status novel-production-parallel-supervisor.service 2>&1 | tail -120
-          echo '=== checkpoints ==='
-          ls -la /var/lib/novel-dispatcher-autowatch 2>&1
-          cat /var/lib/novel-dispatcher-autowatch/remote-heads-v2.tsv 2>&1
-          echo '=== recent journals ==='
-          journalctl -u novel-production-dispatcher-autowatch.service -n 180 --no-pager 2>&1
-          journalctl -u novel-production-parallel-supervisor.service -n 220 --no-pager 2>&1
-          echo '=== verification ==='
-          python3 /home/admin/chatgpt-novel-production-system/server-integration/runtime/verify_parallel_control_plane.py 2>&1
-          exit 0
+          python tests/novel_automation/test_git_review_receipt.py
+          python tests/novel_automation/test_retrospective_import.py
+          python tests/novel_automation/test_contiguous_pass_prefix.py
+          python tests/novel_automation/test_promotion.py
+          python tests/novel_automation/test_promotion_finalize.py
+          python tests/novel_automation/test_promotion_preflight.py
+          python tests/novel_automation/test_prewrite_integrity_regressions.py
+          python tests/novel_automation/test_candidate_due_review_regressions.py
+          python tests/novel_automation/test_preflight_status_regression.py
+          python tests/novel_automation/test_promotion_preflight_diagnostics.py
+          python tests/novel_automation/test_formal_change_gate.py
+          python tests/novel_automation/test_server_entrypoint_stdout_contract.py
+          python tests/novel_automation/test_parallel_control_plane_contract.py
+      - name: Run 3.1.4 quality convergence regression tests
+        run: python tests/novel_automation/test_workflow_314_quality_convergence.py
+      - name: Run market-KB hard-gate regression tests
+        run: python tests/novel_automation/test_workflow_314_market_kb_retrieval_reuse_gate.py
+      - name: Run character-name hard-gate regression tests
+        run: python tests/novel_automation/test_workflow_314_character_name_gate.py
+      - name: Enforce formal text change integrity
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: python scripts/novel_automation/formal_change_gate.py "$BASE_SHA" "$HEAD_SHA"
+      - name: Validate active GitHub Actions allowlist
+        run: python scripts/novel_quality_runtime/validate_active_workflow_allowlist.py .
+      - name: Run workflow regression tests
+        run: python scripts/novel_quality_runtime/test_workflow_pipeline.py
+      - name: Run current workflow negative selftests
+        run: python scripts/novel_quality_runtime/selftest_canonical.py
+      - name: Run synopsis gate selftest
+        run: python scripts/novel_quality_runtime/selftest_synopsis_gate.py
+      - name: Run enhanced research gate tests
+        run: python scripts/novel_quality_runtime/test_sample_selection_5n_gate.py
+      - name: Run long-batch execution policy tests
+        run: python scripts/novel_quality_runtime/test_long_batch_execution_policy.py
+      - name: Validate structured market-KB teardown packages
+        run: python scripts/novel_quality_runtime/validate_market_kb_structured_teardowns.py
+      - name: Validate full market-KB retrieval, reuse and consumption gate
+        run: python scripts/novel_quality_runtime/validate_market_kb_reuse_gate.py .
+      - name: Validate workflow, server contracts, project state and chapter evidence chain
+        run: python scripts/novel_quality_runtime/validate_workflow.py .
