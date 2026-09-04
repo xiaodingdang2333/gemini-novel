@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "workflow_version": "3.1.4",
   "policy_id": "AI_TEXTURE_SCAN",
-  "purpose": "Use deterministic, non-model checks to find prompt leakage, long paragraph reuse, repeated chapter-end structures and configurable AI-texture warnings before formal promotion.",
+  "purpose": "Use deterministic, non-model checks to find prompt leakage, long paragraph reuse, repeated chapter-end structures, dialogue fragmentation, visual fragmentation and mechanical short-QA chains before formal promotion. External AI-detector percentages are observation-only and never a standalone pass/block authority.",
   "execution": {
     "server_side": true,
     "model_tokens_required": false,
@@ -14,17 +14,27 @@
     "prompt_or_workflow_metadata_leakage",
     "exact_long_paragraph_reuse",
     "high_confidence_near_long_paragraph_reuse",
+    "dialogue_fragmentation_max_short_pure_dialogue_run_gte_8",
+    "visual_page_fragmentation_max_short_paragraph_run_gte_12",
+    "mechanical_short_qa_chain_run_gte_6_with_at_least_3_questions",
     "project_escalated_warning_code"
   ],
   "warnings": [
     "overexplained_emotion",
     "generic_emotion_label",
     "mechanical_chapter_hook",
-    "repeated_chapter_end_skeleton"
+    "repeated_chapter_end_skeleton",
+    "dialogue_paragraph_ratio_over_45_percent"
+  ],
+  "semantic_companion_checks_required_in_web_review": [
+    "DIALOGUE_TRANSCRIPT_MODE: mentally remove quotation marks; the scene must still retain spatial, temporal, action, relationship or consequence carriers",
+    "NARRATIVE_CARRIER_DEFICIT: non-dialogue paragraphs must carry action, consequence, cognition, relationship, necessary world mechanics, effective foreshadowing or necessary atmosphere",
+    "PADDING_ONLY_CONTENT: delete decoration added only to look human, feel realistic or satisfy length when it changes no meaningful story function"
   ],
   "claims_forbidden": [
     "this scanner proves text was written by AI",
-    "this scanner guarantees a human editor cannot detect AI assistance"
+    "this scanner guarantees a human editor cannot detect AI assistance",
+    "a third-party AI detector score alone proves prose quality or authorship"
   ],
   "binding": {
     "exact_candidate_sha256_required": true,
