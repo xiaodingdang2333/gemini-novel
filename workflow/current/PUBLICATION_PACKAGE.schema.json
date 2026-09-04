@@ -3,49 +3,81 @@
   "title": "最终发布资料确认包",
   "type": "object",
   "required": [
-    "project_id","workflow_version","master_plan_lock_ref","status","title","synopsis","tags",
-    "lead_display","cover_direction","publication_directory_ref","human_files",
-    "synopsis_gate_receipt_ref","human_confirmed","confirmed_at"
+    "project_id",
+    "workflow_version",
+    "master_plan_lock_ref",
+    "status",
+    "title",
+    "synopsis",
+    "tags",
+    "lead_display",
+    "cover_direction",
+    "publication_directory_ref",
+    "human_files",
+    "synopsis_gate_receipt_ref",
+    "human_confirmed",
+    "confirmed_at"
   ],
   "properties": {
-    "project_id": {"type":"string","minLength":1},
-    "workflow_version": {"const":"3.0.1"},
-    "master_plan_lock_ref": {"type":"string","minLength":1},
-    "status": {"enum":["HUMAN_CONFIRMED_LOCKED","LOCKED"]},
-    "title": {"type":"string","minLength":1},
-    "synopsis": {"type":"string","minLength":1},
-    "tags": {"type":"array","minItems":1,"items":{"type":"string","minLength":1}},
-    "lead_display": {
-      "oneOf": [
-        {"type":"string","minLength":1},
-        {"type":"array","minItems":1,"items":{"type":"string","minLength":1}}
-      ]
+    "project_id": {"type": "string", "minLength": 1},
+    "workflow_version": {"const": "3.0.1"},
+    "master_plan_lock_ref": {"type": "string", "minLength": 1},
+    "status": {"enum": ["HUMAN_CONFIRMED_LOCKED", "LOCKED"]},
+    "title": {"type": "string", "minLength": 1},
+    "synopsis": {"type": "string", "minLength": 1},
+    "tags": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "content_tags_policy_ref": {"type": "string", "minLength": 1},
+    "content_tags": {
+      "type": "object",
+      "required": ["情节", "情感", "人设", "世界观"],
+      "properties": {
+        "情节": {"type": "array", "maxItems": 4, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "情感": {"type": "array", "maxItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "人设": {"type": "array", "maxItems": 4, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "世界观": {"type": "array", "maxItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      },
+      "additionalProperties": false
     },
-    "cover_direction": {
-      "oneOf": [
-        {"type":"string","minLength":1},
-        {"type":"object","minProperties":1}
-      ]
-    },
-    "publication_directory_ref": {"const":"发布资料"},
+    "lead_display": {"oneOf": [{"type": "string", "minLength": 1}, {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}]},
+    "cover_direction": {"oneOf": [{"type": "string", "minLength": 1}, {"type": "object", "minProperties": 1}]},
+    "publication_directory_ref": {"const": "发布资料"},
     "human_files": {
-      "type":"array",
-      "minItems":6,
-      "allOf":[{"contains":{"const":"发布资料/README.md"}},{"contains":{"const":"发布资料/书名与作者.md"}},{"contains":{"const":"发布资料/简介.md"}},{"contains":{"const":"发布资料/标签.json"}},{"contains":{"const":"发布资料/主角展示位.json"}},{"contains":{"const":"发布资料/封面要求.md"}}],
-      "items":{"type":"string","minLength":1}
+      "type": "array",
+      "minItems": 6,
+      "allOf": [
+        {"contains": {"const": "发布资料/README.md"}},
+        {"contains": {"const": "发布资料/书名与作者.md"}},
+        {"contains": {"const": "发布资料/简介.md"}},
+        {"contains": {"const": "发布资料/标签.json"}},
+        {"contains": {"const": "发布资料/主角展示位.json"}},
+        {"contains": {"const": "发布资料/封面要求.md"}}
+      ],
+      "items": {"type": "string", "minLength": 1}
     },
-    "cover_prompt_ref": {"type":"string"},
-    "cover_file_ref": {"type":"string","pattern":"^发布资料/.+\\.(png|jpg|jpeg|webp)$"},
-    "cover_sha256": {"type":"string","pattern":"^[0-9a-f]{64}$"},
-    "cover_management_mode": {"enum":["REPOSITORY_MANAGED","PLATFORM_MANAGED"]},
-    "cover_storage": {"enum":["REPOSITORY","EXTERNAL_PLATFORM"]},
-    "cover_upload_status": {"enum":["COMPLETED_BY_OWNER","PENDING","NOT_STARTED"]},
-    "platform": {"type":"string","minLength":1},
-    "local_cover_required": {"type":"boolean"},
-    "owner_confirmation_date": {"type":"string","minLength":1},
-    "synopsis_gate_receipt_ref": {"type":"string","minLength":1},
-    "human_confirmed": {"const":true},
-    "confirmed_at": {"type":"string","minLength":1}
+    "cover_prompt_ref": {"type": "string"},
+    "cover_file_ref": {"type": "string", "pattern": "^发布资料/.+\\.(png|jpg|jpeg|webp)$"},
+    "cover_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "cover_management_mode": {"enum": ["REPOSITORY_MANAGED", "PLATFORM_MANAGED"]},
+    "cover_storage": {"enum": ["REPOSITORY", "EXTERNAL_PLATFORM"]},
+    "cover_upload_status": {"enum": ["COMPLETED_BY_OWNER", "PENDING", "NOT_STARTED"]},
+    "platform": {"type": "string", "minLength": 1},
+    "local_cover_required": {"type": "boolean"},
+    "owner_confirmation_date": {"type": "string", "minLength": 1},
+    "synopsis_gate_receipt_ref": {"type": "string", "minLength": 1},
+    "human_confirmed": {"const": true},
+    "confirmed_at": {"type": "string", "minLength": 1}
   },
+  "allOf": [
+    {
+      "if": {"properties": {"platform": {"const": "番茄小说"}}, "required": ["platform"]},
+      "then": {
+        "required": ["content_tags", "content_tags_policy_ref"],
+        "properties": {
+          "content_tags_policy_ref": {"const": "workflow/current/番茄内容标签选项.json"},
+          "human_files": {"contains": {"const": "发布资料/内容标签.json"}}
+        }
+      }
+    }
+  ],
   "additionalProperties": true
 }
