@@ -3,33 +3,160 @@
   "project_id": "FANQIE-MALE-DORAEMON-TIME-20260904-R1",
   "project_path": "novels/FANQIE-MALE-DORAEMON-TIME-20260904-R1",
   "branch": "novel/哆啦A梦：未来禁止调查野比大雄",
-  "input_commit": "32ca46cc619c2166708421a549917ff12780a7dd",
-  "source_commit": "32ca46cc619c2166708421a549917ff12780a7dd",
+  "input_commit": "d640c32b0763ee3c7b5555c2002181faffe97609",
+  "source_commit": "d640c32b0763ee3c7b5555c2002181faffe97609",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.4",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 0,
   "formal_until_after": 0,
-  "discovered_range": null,
-  "requested_range": null,
+  "discovered_range": "CH001-CH001",
+  "requested_range": "CH001-CH001",
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
-  "first_blocked_chapter": null,
+  "first_blocked_chapter": "CH001",
   "blocking_reasons": [
-    "PRODUCTION_CONTROL_PLANE_ACTIVATION_AFTER_FIRST_ARTIFACT:草稿:edc235be6afd897464ad5c8049a99a3f39461c82:f9efa02e521edb53206def18fb876aa9f6a774ec"
+    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING",
+    "OPENING_FIRST_BATCH_MUST_BE_EXACTLY_CH001_CH003"
   ],
-  "batch_first_blocked_chapter": null,
-  "batch_blocking_reasons": [],
+  "batch_first_blocked_chapter": "CH001",
+  "batch_blocking_reasons": [
+    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING",
+    "OPENING_FIRST_BATCH_MUST_BE_EXACTLY_CH001_CH003"
+  ],
   "chapter_results": [],
-  "validation_results": [],
-  "fingerprint": "997732ee63548e4870f82dc502a23c856809275e5a26064a152161670cf30cbe",
+  "validation_results": [
+    {
+      "chapter": "CH001",
+      "draft_path": "草稿/CH001_榜首叫野比大雄.md",
+      "task_path": "章节任务/CH001_TASK.json",
+      "authorization_path": "写作授权/CH001_WRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH001_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "length": {
+        "measured": 2930,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "162616cc888cc7f6dab297c32816663ef35d82166e5991873312afb8099abf13"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2930,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-parallel/runners/c49bd9026e976f35/worktrees/novel_哆啦A梦_未来禁止调查野比大雄/novels/FANQIE-MALE-DORAEMON-TIME-20260904-R1/章节审查/CH001_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "CHAPTER_TASK_MISSING",
+        "WRITE_AUTHORIZATION_MISSING",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ]
+    }
+  ],
+  "fingerprint": "fe30a1c5ef901c66775a6cdb43ba53d863badc9f5825d44954dcb95283d4abf9",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-04T02:23:42.022409+00:00",
+  "checked_at": "2026-09-04T02:43:10.861952+00:00",
   "needs_owner_action": false,
-  "retryable": false,
-  "project_state_sha256": null,
-  "runner_version": "unified-novel-dispatcher-0.2.0"
+  "retryable": true,
+  "project_state_sha256": "dc6788f8f62be1ca9d53535a33f471403ff636f63d05c923b1587e8f61de385b",
+  "runner_version": "unified-novel-dispatcher-0.2.0",
+  "quality_extension_results": {
+    "schema_version": "1.0",
+    "quality_extension_version": "quality-extension-1.0.0",
+    "status": "BLOCKED",
+    "range": "CH001",
+    "legacy_default": false,
+    "config": {
+      "opening_review_required": true,
+      "initial_boundaries": [
+        10,
+        20,
+        30
+      ],
+      "stable_interval": 20,
+      "recent_formal_window": 20,
+      "hard_warning_codes": [],
+      "web_session_handoff_interval": 10
+    },
+    "project_requirements": {
+      "schema_version": "1.0",
+      "policy_version": "project-requirements-1.0.0",
+      "status": "PASS",
+      "enabled": true,
+      "is_empty": false,
+      "requirements_sha256": "55af47a3f8e8fc30354d075e3e98e1244e6d1ba3d5295f44c712498a10908a99",
+      "source_files": [
+        {
+          "path": "项目级要求/同人创作约束.md",
+          "sha256": "d7a82cc825c904968c6ae30e6f7181e5a5f29399ae4ca46c9415a3fabca84d39",
+          "byte_count": 1471
+        },
+        {
+          "path": "项目级要求/同人版权与角色一致性要求.md",
+          "sha256": "d1dc80d4969757fb4f00b601d8c60ee618f2d9011b61c974f3128335a523c61a",
+          "byte_count": 959
+        },
+        {
+          "path": "项目级要求/时间线一致性要求.md",
+          "sha256": "6cd95272d234a941adb10300afcd64a5c940aeb188adfbb77a9cadd5ba517597",
+          "byte_count": 1200
+        }
+      ],
+      "structured_overrides": {},
+      "blocking_reasons": [],
+      "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
+      "project_id": "FANQIE-MALE-DORAEMON-TIME-20260904-R1"
+    },
+    "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+    "project_requirements_effective_sha256": "c4e67c2f776eb4a0d3c46830fdf105ebc2869aaece277d20a2e8b57e7aa49ee1",
+    "project_requirements_compliance": null,
+    "ai_texture_scan": {
+      "ref": "audits/AI_TEXTURE_SCAN_CH001.json",
+      "sha256": "0a0901a4d998d1dfc0b562095b9d786cf867b0d47aaf6c018b02d10373f01430",
+      "result": "PASS",
+      "warning_count": 0
+    },
+    "isolated_review": {
+      "required": false,
+      "reason": null,
+      "deferred": false,
+      "evidence": null
+    },
+    "blocking_reasons": [
+      "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING",
+      "OPENING_FIRST_BATCH_MUST_BE_EXACTLY_CH001_CH003"
+    ],
+    "warnings": [],
+    "chapter_sha256": {
+      "CH001": "162616cc888cc7f6dab297c32816663ef35d82166e5991873312afb8099abf13"
+    },
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_6c10d5a1c9b5cbbe.json",
+    "receipt_sha256": "8301d633015d7a15c34f29d0e42b3eb50eb9ebfd169c4bae7a2cf43d93ba6f65"
+  }
 }
