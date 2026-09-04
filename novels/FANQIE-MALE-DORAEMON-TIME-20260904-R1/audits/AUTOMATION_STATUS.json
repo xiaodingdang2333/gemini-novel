@@ -3,8 +3,8 @@
   "project_id": "FANQIE-MALE-DORAEMON-TIME-20260904-R1",
   "project_path": "novels/FANQIE-MALE-DORAEMON-TIME-20260904-R1",
   "branch": "novel/哆啦A梦：未来禁止调查野比大雄",
-  "input_commit": "79f961c8c4f27555d7d1b54158e71c1cdb9fe99e",
-  "source_commit": "79f961c8c4f27555d7d1b54158e71c1cdb9fe99e",
+  "input_commit": "d7054527e4c32e5685eee05ab076bbcba3b16498",
+  "source_commit": "d7054527e4c32e5685eee05ab076bbcba3b16498",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.4",
@@ -18,11 +18,11 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH001",
   "blocking_reasons": [
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "batch_first_blocked_chapter": "CH001",
   "batch_blocking_reasons": [
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -51,87 +51,96 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "调查动作、终端反馈和人物判断均以自然中文推进，没有翻译腔或设定讲义式堆砌。"
+              "修订后查询动作、同组学员对照和终端反馈以场景推进，较旧稿减少了连续清单式解释。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "作为首章从零建立公开统计、身份交叉核验和最高限制标识，全部与已锁CH001计划一致。"
+              "新增M-46/M-47索引迁移只解释榜首为何今日才进入新人可见层，不改变野比大雄既有异常、N-0A-2112或后续制度豁免事实。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "星野澈先排除同名、串档、缓存与许可解释，再决定深入访问，符合证据优先的专业调查员定位。"
+              "星野澈没有因异常结论直接脑补，而是让另一名学员以同一检索式复核不同客户端版本，保持证据优先。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "开头立即给出野比大雄登顶时间干涉榜却零犯罪评级的反常事实，章末升级到禁止调查与禁止修正，下一章牵引明确。"
+              "开头仍立即给出榜首与零犯罪评级，新增跨终端差异提供中段实证，结尾保留禁止调查与主动点击受限编号的强钩子。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "把观众熟悉的时间冒险转译成未来审计数据，通过三路交叉核验制造新视角，而不是复述原作桥段。"
+              "M-47无新增对象却重建索引后出现榜首，把‘为何以前没人发现’转化为可继续追查的数据迁移疑点。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "正文没有采用已登记竞品的重生亲属、多女主、平行大雄救援或逐剧场版通关事件链。"
+              "新增索引迁移、葛城慎平和训练终端对照均为本项目原创表层，没有借用竞品事件链或官方连续剧情。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "共享IP专名仅承担必要识别功能，原创故事发动机是时间豁免调查、证据链与制度矛盾。"
+              "大雄零分、闯祸与关键时刻回头找同伴只承担角色辨识和反差功能，核心事件仍是原创时序审计调查。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "短段落与终端信息穿插清楚，专业词语都由现场查询动作解释，手机端阅读负担可控。"
+              "同组学员短对话打断数据库说明，段落节奏更接近日常训练现场，手机阅读清楚。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "首章核心冲突兑现快、信息增量连续，结尾主动点击受限编号形成明确追读钩子。"
+              "首章同时兑现IP辨识、异常谜面和可验证的新证据，不再只靠抽象权限逐层升级。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "M-47训练索引于当日08:00迁移后野比大雄才进入新人公开排序榜首，而M-46客户端仍无法检出该对象",
+            "迁移说明显示新增对象和新增事件均为0，变化来自索引可见性而非新增历史数据",
+            "公开摘要显示野比大雄既有考试低分与在多人失散时返回寻找同伴的生活化记录",
+            "野比大雄仍为历史干涉频次榜首、零犯罪评级且受到禁止调查和禁止强行修正限制"
+          ],
+          "debts_opened": [
+            "为何M-47在无新增对象事件的情况下首次公开野比大雄",
+            "谁或什么机制决定野比大雄的可见性",
+            "为何普通小学生级人物拥有制度级时间结果保护"
+          ],
+          "debts_resolved": [
+            "给出历届新人此前没有追查野比大雄的可验证初步解释：旧索引版本不可见"
+          ],
+          "character_state_changes": [
+            "星野澈从怀疑统计错误转为确认当天索引迁移与对象可见性本身就是调查线索"
+          ],
+          "relationship_state_changes": []
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-parallel/runners/c49bd9026e976f35/worktrees/novel_哆啦A梦_未来禁止调查野比大雄/novels/FANQIE-MALE-DORAEMON-TIME-20260904-R1/章节审查/CH001_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "612901674126837d5955c538eaceb30eddf99edf0d26341a36ed5c216b34d056",
+        "receipt_path": "章节审查/CH001_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "34e3c7009e92e7b97923a6ae3c452b1f8497f70fb2320313922d6f91e4f27041",
         "draft_sha256": "bc518a03d8d9f29b8ab702bed033a2840bdf3f52d622b8998b8dcab3fe337b41",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ]
+      "result": "PASS",
+      "reasons": []
     },
     {
       "chapter": "CH002",
@@ -275,93 +284,109 @@
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "编号查询、账户冻结、导师应急处置与时间通道场景语言自然，紧张感来自事件而非夸张形容。"
+              "修订后迁移证据、现场保全倒计时和离线信标使用均通过动作与对话呈现，制度说明不再反复逐字段翻译。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "严格承接CH002记住编号和审计追踪，新增规则继承历史后再触发权限回收，因果顺序完整。"
+              "严格承接N-0A-2112、导师旧调查经历和东京目的地；新增现场保全与G-17离线证书只补足既有转折的触发条件和权限来源。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "星野澈继续用规则迁移和历史版本调查而非无代价黑入；神原律帮助逃离建立在自己曾查过相似异常的个人经历上。"
+              "星野澈仍以可验证复核票数和制度反应推进判断；神原律的逃离选择建立在记忆镜像迫近及自己预留的一次性救援资格上。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "前半得到规则比现行系统更老的新证据，中段账户权限被连续收回，后半导师开时间通道，章末抵达二十世纪的目标明确。"
+              "九十秒现场保全倒计时把后半章从一般权限受阻升级为即时危机，一次性信标熔断与门禁接管持续压缩决策时间。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "‘首次登记未知却自动继承’和‘不能靠删除验证规则必要性’让制度谜题具备历史沉积感，同时完成从查档到实地调查的场景切换。"
+              "复核票数提供制度历史的可观察反应，G-17实体离线证书把未来技术限制转化为具体代价而非万能权限。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "本章没有套用已登记竞品的未来机构召唤、平行世界关卡或重生事件链，导师、编号和审计迁移均为本项目原创表层。"
+              "现场保全、记忆镜像、G-17离线救援证书和旧东京安全节点均为本项目原创机制，没有采用竞品未来组织表层。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "共享IP信息仅用于确定二十世纪目标，大部分情节由原创调查制度、导师关系和证据迁移链驱动。"
+              "共享IP仅确定现场调查目标，高潮因果由原创制度追踪、导师旧证书和一次性代价驱动。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "虽然信息量高，但每项新规则都紧接具体后果，账户冻结和权限门变红提供清晰视觉锚点。"
+              "关键规则解释被压缩，倒计时、门禁和实体钥匙形成连续视觉锚点，信息量高但行动线清楚。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "前三章终于发生不可逆局势变化：主角失去22世纪权限并被送往大雄时代，核心承诺从档案悬疑转入IP现场。"
+              "第三章形成明确不可逆变化：主角面临记忆镜像和隔离问询，导师烧掉唯一离线救援资格，把他送入大雄时代。"
             ]
           }
         },
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-        ],
+        "fact_delta": {
+          "facts_added": [
+            "N-0A-2112至少四十七年前已因原始签发字段缺失接受人工复核，十二名复核人最终未补签来源而维持规则",
+            "星野澈查询后处置升级为九十秒现场保全，包括设备封存、个人时序记忆镜像和隔离问询",
+            "神原律持有十七年前淘汰的G-17离线救援证书，可在个人账户被停后调用最后登记安全回收坐标",
+            "G-17仅剩一次使用次数，启用后永久熔断并提交责任记录",
+            "神原律旧安全节点位于二十世纪东京，证明他过去确曾留下跨时代调查路径",
+            "星野澈通过该一次性通道前往大雄时代并被要求先找蓝色育儿机器人"
+          ],
+          "debts_opened": [
+            "神原律当年在东京调查了什么历史差异",
+            "N-0A-2112为何无原始签发者却被长期保留",
+            "M-47可见性变化与N-0A-2112之间是否存在因果",
+            "蓝色育儿机器人在时间豁免机制中承担什么角色"
+          ],
+          "debts_resolved": [
+            "补足神原律为何必须立刻送走星野澈：现场保全和记忆镜像在九十秒内执行",
+            "补足个人跨时代权限被暂停后为何仍能开通道：导师使用独立于个人账户的一次性离线救援证书和既存安全坐标"
+          ],
+          "character_state_changes": [
+            "星野澈从权限受限新人变为遭现场保全并进入过去的调查者",
+            "神原律以永久熔断个人离线救援资格的代价公开站到学生一边"
+          ],
+          "relationship_state_changes": [
+            "师生关系从隐性知情同盟升级为神原律承担可追责实际代价帮助星野澈继续调查"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-parallel/runners/c49bd9026e976f35/worktrees/novel_哆啦A梦_未来禁止调查野比大雄/novels/FANQIE-MALE-DORAEMON-TIME-20260904-R1/章节审查/CH003_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "a30564cda8436c95bb49f74df8e411f0fef59ccfff50a43796c8ed50bcbd492c",
+        "receipt_path": "章节审查/CH003_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "4204234e365307faa9e44a647b306b70ba4956571fedc24cc3e1531ed14221b8",
         "draft_sha256": "accc30c5440ab83e309a5b88f995af5fd90e8f2ab805c903d18e22b06e1a30e3",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
-        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
-        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
-      ]
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "65493c2f379314bec74c4dfac9cd00e970f83d7f673de33833b7339a341e2928",
+  "fingerprint": "817154964a5b4997234d837f5d802473137fd2123e60ec1ef5f01ebdfe35b932",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-04T03:04:02.952439+00:00",
+  "checked_at": "2026-09-04T03:07:59.652986+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "dc6788f8f62be1ca9d53535a33f471403ff636f63d05c923b1587e8f61de385b",
@@ -416,26 +441,14 @@
     "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
     "project_requirements_effective_sha256": "c4e67c2f776eb4a0d3c46830fdf105ebc2869aaece277d20a2e8b57e7aa49ee1",
     "project_requirements_compliance": {
-      "schema_version": "1.0",
-      "project_id": "FANQIE-MALE-DORAEMON-TIME-20260904-R1",
-      "range": "CH001_CH003",
+      "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH003.json",
+      "sha256": "dc6d5902dc5f2ad6fcb79b55458ba5df530f1149d642fbaf1a42fbbed3e03a10",
       "requirements_sha256": "55af47a3f8e8fc30354d075e3e98e1244e6d1ba3d5295f44c712498a10908a99",
       "chapter_sha256": {
-        "CH001": "162616cc888cc7f6dab297c32816663ef35d82166e5991873312afb8099abf13",
+        "CH001": "bc518a03d8d9f29b8ab702bed033a2840bdf3f52d622b8998b8dcab3fe337b41",
         "CH002": "777af81774351a77903c6e21d48d9a42bffa6b92b5511638ef8ed6986ec111e3",
-        "CH003": "cebaa7721fb2b9d37c0cdbce9dbaee97df01eb2b48f319b6caab839f2cf8a8f0"
-      },
-      "reviewed_by": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW",
-      "reviewed_at": "2026-09-04T10:52:30+08:00",
-      "result": "PASS",
-      "findings": [
-        "三章只使用必要共享IP专名，没有复制原作连续剧情、长段对白、剧场版脚本或现有同人原创事件链。",
-        "星野澈始终依靠调查训练、公开规则、证据交叉验证和有限权限推进，没有系统、签到、无敌战力或无限道具能力。",
-        "前三章没有拆大雄与静香关系、没有多女主收集，也没有对未成年原作角色进行成人化或性化描写。",
-        "哆啦A梦尚未正式登场且未被写成幕后反派；大雄作为调查对象仍保持普通小学生身份，没有被改写成隐藏战神或时间之神。",
-        "时间谜题按可验证证据递进：统计异常、三层制度豁免、跨版本自动继承和账户追踪均与已锁作者侧真相兼容。",
-        "新增N-0A-2112、神原律和时序调查制度均为本项目原创命名与机制，没有采用竞品未来机构、原创道具或平行世界救援表层。"
-      ]
+        "CH003": "accc30c5440ab83e309a5b88f995af5fd90e8f2ab805c903d18e22b06e1a30e3"
+      }
     },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH001_CH003.json",
@@ -447,10 +460,16 @@
       "required": true,
       "reason": "OPENING_CH001_CH003",
       "deferred": false,
-      "evidence": null
+      "evidence": {
+        "ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH003.json",
+        "sha256": "d3e01c35a1522cd880605148d5f39304efffa0c46647d655b2f34b40ee5d769c",
+        "result": "TARGETED_REVISION_REQUIRED",
+        "review_reason": "OPENING_CH001_CH003",
+        "executor": "codex-cli-0.146.0:configured-default-model"
+      }
     },
     "blocking_reasons": [
-      "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
     ],
     "warnings": [],
     "chapter_sha256": {
@@ -458,7 +477,7 @@
       "CH002": "777af81774351a77903c6e21d48d9a42bffa6b92b5511638ef8ed6986ec111e3",
       "CH003": "accc30c5440ab83e309a5b88f995af5fd90e8f2ab805c903d18e22b06e1a30e3"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH003_98fe7b134b6fd9ec.json",
-    "receipt_sha256": "c42a2f239882ef19bc4d186aaa8efcbe8739888b983ec887d2ace8b156dffd58"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH003_e63edfa1a7f6ce45.json",
+    "receipt_sha256": "db5c89d1f7fe8effefd3df7b090682225bd5ee2c0360f2d82a369f0669bc37d0"
   }
 }
