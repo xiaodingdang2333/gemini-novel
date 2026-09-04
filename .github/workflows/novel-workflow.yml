@@ -46,52 +46,13 @@ on:
       - '.github/workflows/**'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: novel-workflow-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  restart-production-supervisor:
-    runs-on: [self-hosted, linux, x64, novel-ci]
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Restore canonical workflow and start production supervisor
-        shell: bash
-        run: |
-          set -euo pipefail
-          git checkout HEAD^ -- .github/workflows/novel-workflow.yml
-          python scripts/novel_quality_runtime/rebuild_effective_ruleset.py --root .
-          python scripts/novel_quality_runtime/validate_workflow_structure.py .
-          git diff --check
-          unexpected="$(git status --porcelain | awk '{print $2}' | grep -v -E '^(\.github/workflows/novel-workflow\.yml|workflow/current/EFFECTIVE_RULESET\.json)$' || true)"
-          if [ -n "$unexpected" ]; then
-            echo "Unexpected files changed before supervisor restart:"
-            echo "$unexpected"
-            exit 1
-          fi
-          git config user.name "novel-workflow-maintenance"
-          git config user.email "novel-workflow-maintenance@localhost"
-          git add .github/workflows/novel-workflow.yml workflow/current/EFFECTIVE_RULESET.json
-          if ! git diff --cached --quiet; then
-            git commit -m "maintenance: restore canonical workflow before supervisor retry"
-            git push origin HEAD:main
-          fi
-          if sudo -n systemctl is-active --quiet novel-production-parallel-supervisor.service; then
-            echo "parallel supervisor already active"
-          else
-            sudo -n systemctl reset-failed novel-production-parallel-supervisor.service || true
-            sudo -n systemctl start novel-production-parallel-supervisor.service
-          fi
-          sudo -n systemctl --no-pager --full status novel-production-parallel-supervisor.service || true
-          sudo -n journalctl -u novel-production-parallel-supervisor.service -n 160 --no-pager || true
-
   validate:
     runs-on: [self-hosted, linux, x64, novel-ci]
     steps:
