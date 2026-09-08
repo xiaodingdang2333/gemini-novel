@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7",
+  "schema_version": "1.8",
   "pipeline_id": "SOURCE_RECEIPT_COMPACT_BUNDLE_ATOMIC_PROMOTION",
   "workflow_version": "3.1.4",
   "integrity_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
@@ -7,6 +7,14 @@
   "prose_authenticity_policy_ref": "workflow/current/CORE_POLICIES.md#正文真实感硬门禁",
   "isolated_review_policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
   "project_requirements_policy_ref": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
+  "candidate_fact_packet": {
+    "user_visible_name": "候选正文事实包",
+    "machine_ref": "audits/WEB_REVIEW_QUEUE.json",
+    "binding_field": "evidence_binding",
+    "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
+    "contains": ["raw_sha256", "byte_count", "line_count", "candidate_batch_sha256"],
+    "rule": "网页最终语义审稿必须绑定这一事实包；正文一旦再改，旧事实包和下游正文证据失效。"
+  },
   "steps": [
     "LOAD_PROJECT_STATE",
     "LOAD_LOCKED_MASTER_PLAN_AND_CURRENT_VOLUME",
@@ -16,10 +24,12 @@
     "CREATE_IMMUTABLE_CHAPTER_TASK_WITH_LENGTH_CONTRACT",
     "ISSUE_SEPARATE_WRITE_AUTHORIZATION",
     "DRAFT_PROSE",
-    "WEB_CHATGPT_SEMANTIC_PROSE_AUTHENTICITY_AND_PROJECT_REQUIREMENTS_REVIEW",
+    "WEB_CHATGPT_LOCAL_DRAFT_REVIEW_NO_HASH_BOUND_PASS_CLAIM",
+    "COMMIT_FINAL_CANDIDATE_BATCH_TO_PRODUCTION_BRANCH",
+    "SERVER_AUTOWATCH_BUILD_EXACT_CANDIDATE_FACT_PACKET_AND_RUN_DETERMINISTIC_SCAN",
+    "WEB_CHATGPT_FINAL_SEMANTIC_REVIEW_BOUND_TO_EXACT_FACT_PACKET",
     "WEB_CHATGPT_WRITE_SESSION_HANDOFF_WHEN_DUE",
-    "COMMIT_CANDIDATE_BATCH_TO_PRODUCTION_BRANCH",
-    "RUN_SERVER_DETERMINISTIC_AI_TEXTURE_AND_PROSE_STRUCTURE_SCAN",
+    "SERVER_AUTOWATCH_RESUME_VALIDATION_ON_HASH_BOUND_EVIDENCE_COMMIT",
     "RUN_CALIBRATED_CONTEXT_ISOLATED_REVIEW_WHEN_DUE",
     "MEASURE_EXACT_BODY_NON_WHITESPACE_CHARACTERS",
     "RUN_EXISTING_CHAPTER_FAST_CHECK_AND_ALL_HARD_GATES",
@@ -27,9 +37,17 @@
     "BUILD_SINGLE_EVIDENCE_BUNDLE_AND_FACT_DELTA",
     "VERIFY_DUE_CYCLE_REVIEW_WHEN_DUE",
     "ATOMIC_PROMOTION_WITH_POST_VALIDATION",
-    "UPDATE_PLAIN_STATUS_CARD"
+    "UPDATE_DERIVED_PLAIN_STATUS_CARD"
   ],
+  "normal_user_visible_sequence": [
+    "网页写",
+    "服务器检查",
+    "有问题则网页定点修改后重新检查",
+    "全部通过后服务器正式入库"
+  ],
+  "normal_user_intervention_between_machine_steps": false,
   "single_dynamic_state": "工程元数据/PROJECT_STATE.json",
+  "human_status_card_role": "DERIVED_DISPLAY_ONLY",
   "single_evidence_bundle_pattern": "evidence/CHxxx/CHAPTER_EVIDENCE_BUNDLE.json",
   "quality_extension_state": "工程元数据/QUALITY_REVIEW_STATE.json",
   "historical_chapter_policy": "3.0.1 historical evidence remains immutable and valid. Quality extension applies prospectively to the next candidate batch; no retroactive opening block or project-requirements directory is imposed.",
@@ -37,7 +55,7 @@
     "工程元数据/CREATIVE_CORE.json",
     "项目级要求/",
     "工程元数据/BOOK_VOICE_CARD.json before CH004",
-    "检查点/WEB_SESSION_HANDOFF_CHxxx.json in the web-authored boundary batch before server validation"
+    "检查点/WEB_SESSION_HANDOFF_CHxxx.json in the web-authored boundary batch before final promotion when due"
   ],
   "current_chapter_task_required_fields": [
     "workflow_version",
@@ -83,7 +101,7 @@
     "evidence_binds_exact_formal_blob_and_current_task",
     "evidence_exact_metrics_equal_runtime_metrics",
     "length_contract_passes_or_exact_blob_human_exception_passes",
-    "web_semantic_review_passes_before_promotion",
+    "web_final_semantic_review_binds_server_exact_candidate_fact_packet_before_promotion",
     "prose_authenticity_semantic_review_rejects_dialogue_transcript_mode_narrative_carrier_deficit_and_padding_only_content",
     "server_scan_blocks_dialogue_fragmentation_visual_page_fragmentation_and_mechanical_short_qa_chain",
     "third_party_ai_detector_score_is_observation_only_not_promotion_authority",
@@ -98,6 +116,7 @@
   ],
   "writing_upload_separation": true,
   "candidate_validation_never_authorizes_prose": true,
+  "server_quality_autowatch_never_owns_story_or_prose_in_web_origin": true,
   "public_publish_requires_separate_user_authorization": true,
   "numeric_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
   "quality_cycle_policy_ref": "workflow/current/QUALITY_CYCLE_POLICY.json",
