@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,133 @@ class ReceiptError(ValueError):
 def _write_json(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _evidence_rebind_blocker(reason: object) -> bool:
+    value = str(reason)
+    prefixes = (
+        "SEMANTIC_REVIEW_",
+        "PROJECT_REQUIREMENTS_COMPLIANCE_",
+        "WEB_SESSION_HANDOFF_",
+        "QUALITY_EXTENSION_CHAPTER_SHA_MISMATCH",
+    )
+    return any(value.startswith(prefix) for prefix in prefixes)
+
+
+def _build_public_status_card(
+    *,
+    receipt_dir: Path,
+    status_payload: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Build a derived user-facing status card without creating another state authority.
+
+    PROJECT_STATE remains the only dynamic project-state authority.  Machine
+    codes and raw blocker lists stay in audits/AUTOMATION_STATUS.json; this card
+    only answers what the user needs to know: where the batch is, who handles
+    the next step, and whether the user must act.
+    """
+    project_root = receipt_dir.parent
+    state_path = project_root / "工程元数据/PROJECT_STATE.json"
+    if not state_path.is_file():
+        return None
+    try:
+        state = json.loads(state_path.read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(state, dict):
+        return None
+
+    status = str(status_payload.get("status") or "")
+    reasons = [str(item) for item in (
+        status_payload.get("batch_blocking_reasons")
+        or status_payload.get("blocking_reasons")
+        or []
+    )]
+    reason_set = set(reasons)
+    needs_owner = bool(status_payload.get("needs_owner_action")) or status == "NEEDS_OWNER"
+    formal_until = int(state.get("formal_until", status_payload.get("formal_until_after", 0)) or 0)
+    next_chapter = str(state.get("next_chapter") or f"CH{formal_until + 1:03d}")
+    affected_range = status_payload.get("processed_range") or status_payload.get("discovered_range")
+
+    if status == "PASS":
+        display = "已正式入库"
+        handler = "网页ChatGPT"
+        user_required = False
+        user_action = ""
+        plain = f"CH001-CH{formal_until:03d}已正式入库；下一章为{next_chapter}。当前没有需要你处理的事项。"
+    elif status in {"WAITING"}:
+        display = "正在检查"
+        handler = "服务器"
+        user_required = False
+        user_action = ""
+        plain = "候选正文已经交给服务器，正在进行确定性检查；正文尚未正式入库。"
+    elif status == "IDLE":
+        display = "已正式入库"
+        handler = "网页ChatGPT"
+        user_required = False
+        user_action = ""
+        plain = f"当前没有新的候选正文等待检查；已正式到CH{formal_until:03d}，下一章为{next_chapter}。"
+    elif needs_owner:
+        display = "已阻塞"
+        handler = "用户"
+        user_required = True
+        user_action = "需要你对当前阻塞事项作出决定；机器细节保存在内部审计文件中。"
+        plain = "检查停在需要你决定的节点；当前候选正文没有正式入库。"
+    elif reason_set and reason_set <= {"PROMOTION_DISABLED_BY_MODE"}:
+        display = "正在检查"
+        handler = "服务器"
+        user_required = False
+        user_action = ""
+        plain = "机器检查已经通过，服务器正在进入正式入库步骤；你不需要操作。"
+    elif reasons and all(_evidence_rebind_blocker(reason) for reason in reasons):
+        display = "正在检查"
+        handler = "网页ChatGPT"
+        user_required = False
+        user_action = ""
+        plain = "服务器已经锁定最终候选正文版本；网页端正在完成绑定这一版本的最终审稿证据。"
+    elif status == "INTERNAL_ERROR":
+        display = "已阻塞"
+        handler = "服务器"
+        user_required = False
+        user_action = ""
+        plain = "服务器检查发生内部错误；正文没有正式入库，服务器维护完成后再继续。"
+    else:
+        display = "已阻塞"
+        handler = "网页ChatGPT"
+        user_required = False
+        user_action = ""
+        plain = "检查发现需要修复的问题；正文没有正式入库，网页端修复后会重新交给服务器检查。"
+
+    return {
+        "schema_version": "2.0",
+        "project_id": str(state.get("project_id") or status_payload.get("project_id") or ""),
+        "workflow_version": str(state.get("workflow_version") or status_payload.get("workflow_version") or ""),
+        "display_status": display,
+        "formal_until": formal_until,
+        "next_chapter": next_chapter,
+        "affected_range": affected_range,
+        "plain_status": plain,
+        "next_handler": handler,
+        "user_action_required": user_required,
+        "user_action": user_action,
+        "details_ref": "工程元数据/PROJECT_STATE.json",
+        "machine_details_ref": "audits/AUTOMATION_STATUS.json",
+        "derived_from_project_state_sha256": _sha256(state_path),
+        "phase": state.get("phase"),
+        "next_action": state.get("next_action"),
+        "updated_at": str(status_payload.get("checked_at") or state.get("updated_at") or "UNKNOWN"),
+    }
+
+
+def _write_public_status_card(*, receipt_dir: Path, status_payload: dict[str, Any]) -> None:
+    payload = _build_public_status_card(receipt_dir=receipt_dir, status_payload=status_payload)
+    if payload is None:
+        return
+    _write_json(receipt_dir.parent / "状态卡/PROJECT_STATUS_CARD.json", payload)
 
 
 def _validate_status_payload(payload: dict[str, Any]) -> None:
@@ -73,6 +201,7 @@ def write_receipts(
     status = str(status_payload["status"])
     _write_json(receipt_dir / "AUTOMATION_STATUS.json", status_payload)
     write_batch_artifacts(receipt_dir=receipt_dir, status_payload=status_payload, batch_size=10)
+    _write_public_status_card(receipt_dir=receipt_dir, status_payload=status_payload)
     if status == "PASS":
         if run_payload is None:
             raise ReceiptError("PASS requires LAST_RUN payload")
