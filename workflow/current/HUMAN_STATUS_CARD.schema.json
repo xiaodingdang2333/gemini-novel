@@ -1,25 +1,85 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "通俗项目状态卡",
-  "type": "object",
-  "required": ["project_id","workflow_version","current_phase","completed","current_action","current_owner","why_stopped","user_action_required","next_automatic_step","updated_at"],
-  "properties": {
-    "project_id": {"type":"string","minLength":1},
-    "workflow_version": {"type":"string","minLength":1},
-    "current_phase": {"type":"string","minLength":1},
-    "completed": {"type":"array","items":{"type":"string","minLength":1}},
-    "current_action": {"type":"string","minLength":1},
-    "current_owner": {"enum":["USER","EXECUTOR","MACHINE","SERVER","NONE"]},
-    "why_stopped": {"type":"string"},
-    "user_action_required": {"type":"boolean"},
-    "user_action": {"type":"string"},
-    "next_automatic_step": {"type":"string","minLength":1},
-    "internal_details_ref": {"type":"string"},
-    "updated_at": {"type":"string","minLength":1}
-  },
-  "allOf": [
-    {"if":{"properties":{"user_action_required":{"const":true}}},"then":{"required":["user_action"],"properties":{"user_action":{"minLength":1}}}},
-    {"if":{"properties":{"user_action_required":{"const":false}}},"then":{"properties":{"user_action":{"maxLength":0}}}}
-  ],
-  "additionalProperties": false
+  "description": "状态卡只做用户可读的派生展示；工程元数据/PROJECT_STATE.json 才是动态项目状态唯一权威。新卡只显示正在写、正在检查、已正式入库和异常状态已阻塞。旧卡继续兼容历史项目。",
+  "oneOf": [
+    {
+      "title": "2.0简化派生状态卡",
+      "type": "object",
+      "required": [
+        "schema_version",
+        "project_id",
+        "workflow_version",
+        "display_status",
+        "plain_status",
+        "next_handler",
+        "user_action_required",
+        "updated_at"
+      ],
+      "properties": {
+        "schema_version": {"const": "2.0"},
+        "project_id": {"type": "string", "minLength": 1},
+        "workflow_version": {"type": "string", "minLength": 1},
+        "display_status": {"enum": ["正在写", "正在检查", "已正式入库", "已阻塞"]},
+        "formal_until": {"type": "integer", "minimum": 0},
+        "next_chapter": {"type": ["string", "null"]},
+        "affected_range": {"type": ["string", "null"]},
+        "plain_status": {"type": "string", "minLength": 1},
+        "next_handler": {"enum": ["网页ChatGPT", "服务器", "用户", "无"]},
+        "user_action_required": {"type": "boolean"},
+        "user_action": {"type": "string"},
+        "details_ref": {"type": "string", "minLength": 1},
+        "machine_details_ref": {"type": "string", "minLength": 1},
+        "derived_from_project_state_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "phase": {"type": ["string", "null"]},
+        "next_action": {"type": ["string", "null"]},
+        "updated_at": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"user_action_required": {"const": true}}},
+          "then": {"required": ["user_action"], "properties": {"user_action": {"minLength": 1}}}
+        },
+        {
+          "if": {"properties": {"user_action_required": {"const": false}}},
+          "then": {"properties": {"user_action": {"maxLength": 0}}}
+        }
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "历史兼容状态卡",
+      "type": "object",
+      "required": ["project_id", "workflow_version", "current_phase", "completed", "current_action", "current_owner", "why_stopped", "user_action_required", "next_automatic_step", "updated_at"],
+      "properties": {
+        "project_id": {"type": "string", "minLength": 1},
+        "workflow_version": {"type": "string", "minLength": 1},
+        "current_phase": {"type": "string", "minLength": 1},
+        "completed": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "current_action": {"type": "string", "minLength": 1},
+        "current_owner": {"type": "string", "minLength": 1},
+        "why_stopped": {"type": ["string", "null"]},
+        "user_action_required": {"type": "boolean"},
+        "user_action": {"type": "string"},
+        "next_automatic_step": {"type": "string", "minLength": 1},
+        "internal_details_ref": {"type": "string"},
+        "updated_at": {"type": "string", "minLength": 1},
+        "phase": {"type": "string"},
+        "next_chapter": {"type": "string"},
+        "next_action": {"type": "string"},
+        "plain_status": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"user_action_required": {"const": true}}},
+          "then": {"required": ["user_action"], "properties": {"user_action": {"minLength": 1}}}
+        },
+        {
+          "if": {"properties": {"user_action_required": {"const": false}}},
+          "then": {"properties": {"user_action": {"maxLength": 0}}}
+        }
+      ],
+      "additionalProperties": false
+    }
+  ]
 }
