@@ -60,6 +60,15 @@ CURRENT_ADDITIONS = {
     "workflow/current/PROJECT_STATE_PUBLICATION_MIGRATION.schema.json": "schema",
     "tests/novel_automation/test_project_state_publication_migration.py": "test",
     "tests/novel_automation/test_publication_package_compatibility.py": "test",
+
+    # Complexity-convergence contract. These files define the Web/server split,
+    # the derived user-visible state and the receipt writer that materializes it.
+    # They are production authority and must never drift outside exact ruleset
+    # closure simply because they are human-facing or orchestration helpers.
+    "scripts/novel_automation/receipts.py": "runtime",
+    "workflow/current/当前流程.md": "human_workflow_entry",
+    "server-integration/README.md": "server_contract_human",
+    "server-integration/SERVER_WORKER_RUNBOOK.md": "server_runbook",
 }
 HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")
 MUTABLE_OPERATIONAL_REFS = {
