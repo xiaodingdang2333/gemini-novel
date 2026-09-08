@@ -12,11 +12,28 @@ The user chooses the complete workflow owner by where the new-book or continuati
 
 When the user starts or resumes a book in Web ChatGPT:
 
-- Web ChatGPT owns the complete novel-production workflow, including prose, P0, QA, READY, ledgers, state, recovery and continuation.
-- The server acts as a repository listener only for:
-  1. eligible sample-book acquisition and Packet upload;
-  2. exact READY-authorized Fanqie draft-box upload.
-- The server must not silently take over writing, quality gates or state transactions.
+- Web ChatGPT owns story planning, prose generation/revision and semantic editorial decisions.
+- The project's `工程元数据/PROJECT_STATE.json` is the single dynamic project-state authority.
+- The server has no story-decision authority and must not generate or revise prose unless the user explicitly hands over that scope.
+
+A registered production branch may use the repository-managed **quality autowatch**. A non-automation business commit on that branch may automatically trigger only this quality path:
+
+1. bind the exact committed candidate bytes and emit the candidate fact packet;
+2. run deterministic quality/structure/numeric checks;
+3. run calibrated context-isolated Codex review when the current boundary requires it;
+4. validate exact hash-bound evidence;
+5. atomically promote the candidate after every applicable gate passes, including rollback/post-validation safety.
+
+Quality autowatch may write machine receipts, derived ledgers/state artifacts and the derived human status card needed by promotion. It may not create story content, choose story direction, rewrite prose, broaden the candidate range or infer user publication authorization.
+
+Automation-authored receipt commits must not retrigger the quality autowatch.
+
+Separate listener workers may also perform:
+
+- eligible sample-book acquisition and Packet upload;
+- exact READY-authorized Fanqie draft-box upload.
+
+Any other Web-to-server write task requires an explicit named handoff with current-conversation authorization.
 
 ### Server-origin session
 
@@ -29,6 +46,16 @@ When the user starts or resumes a book directly in the server Codex session:
 Every active handoff must persist `execution_origin`, `execution_owner`, `ownership_started_at` and the entry command/event.
 
 Ownership may change only at a safe checkpoint through an explicit user command or an accepted handoff. Neither side may silently take over an unfinished transaction.
+
+## Candidate fact packet and Web semantic review
+
+For Web-origin chapter production, the server derives exact candidate bindings from committed draft bytes. The current machine surface is:
+
+`audits/WEB_REVIEW_QUEUE.json` → `evidence_binding`
+
+It records the exact candidate SHA256, byte count, line count and batch binding. Web semantic review must bind to this packet. Any later body edit invalidates downstream body-bound evidence and returns the batch to candidate validation.
+
+This internal two-pass machine exchange is automatic. The user should experience it simply as **正在检查** unless an actual blocker requires attention.
 
 ## Sample requests and Packet handoff
 
@@ -59,27 +86,33 @@ Draft upload is transport only. The server must never publish, release, schedule
 
 ## Server write requests
 
-`server-write-requests/pending/` is used only when a web-origin session explicitly hands a named non-listener task to the server.
+`server-write-requests/pending/` is used only when a Web-origin session explicitly hands a named non-quality task to the server.
 
 Such a request must satisfy schema version 1.3 and include current-conversation explicit authorization fields.
+
+Normal quality autowatch is not a server-write-request queue task; its authority is limited by the registered production branch, committed candidate/evidence state and the canonical quality policy above.
 
 A server-origin session does not require this queue for its normal end-to-end work. When a server-origin request record is used, it must identify `execution_origin: server_codex`, `session_owner: server_codex` and the recorded server-side user entry command.
 
 ## Quality evidence
 
-A prose-only or model-written PASS is not machine evidence. The active execution owner—web or server—must actually run the canonical scripts and bind P0/READY and Creative Craft evidence to the exact current Git blob. Body edits invalidate prior body-bound evidence.
+A prose-only or model-written PASS is not machine evidence. The quality executor must actually run the canonical scripts and bind machine evidence to the exact current Git bytes. Semantic PASS remains a reviewer judgment and deterministic code must never synthesize it.
 
-## Polling
+## User-visible status
 
-Recommended listener intervals:
+Machine receipts keep detailed internal codes. The human status card is derived display only and must not become another state authority.
 
-- sample queue: every 5 minutes;
-- draft-upload readiness: every 1 minute;
-- explicitly delegated web-to-server requests: every 2 minutes.
+Normal user-facing states are:
 
-In a web-origin session, polling must not turn repository detection into writing or quality-gate takeover.
+- 正在写
+- 正在检查
+- 已正式入库
 
-Operational commands are documented in `server-integration/SERVER_WORKER_RUNBOOK.md`.
+Exception state:
+
+- 已阻塞
+
+When blocked, user-facing reporting states what happened, the affected chapter/range, who handles the next step and whether user action is required. Raw machine codes remain available for technical diagnosis but are hidden by default.
 
 ## Safety
 
@@ -90,4 +123,5 @@ Server tools must not:
 - overwrite the other executor's active transaction;
 - upload without account, identity, range and READY verification;
 - publish or schedule publication;
-- infer execution ownership from convenience rather than the recorded entry surface.
+- infer story/prose ownership from convenience or from a Git change;
+- treat status cards, receipts or the project registry as a parallel dynamic project-state authority.
