@@ -54,18 +54,39 @@
   "execution_policy": {
     "entrypoint": "VERSION.json",
     "selection_rule": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
-    "web_origin_scope": "COMPLETE_NOVEL_PRODUCTION_WORKFLOW",
-    "server_listener_scope": [
+    "web_origin_scope": "STORY_PLANNING_PROSE_AND_SEMANTIC_DECISION_OWNER",
+    "server_capabilities": [
       "market_sample_book_download",
       "sample_packet_upload",
-      "fanqie_draft_box_upload",
-      "deterministic_ai_texture_scan",
+      "candidate_exact_byte_binding",
+      "deterministic_quality_validation",
       "sparse_context_isolated_codex_review",
-      "quality_evidence_promotion_binding"
+      "atomic_promotion",
+      "fanqie_draft_box_upload"
     ],
+    "server_quality_autowatch_scope_web_origin": [
+      "candidate_exact_byte_binding",
+      "deterministic_quality_validation",
+      "sparse_context_isolated_codex_review_when_due",
+      "evidence_validation",
+      "atomic_promotion_after_all_exact_receipts_pass"
+    ],
+    "server_quality_autowatch_trigger": "REGISTERED_PRODUCTION_BRANCH_NON_AUTOMATION_BUSINESS_COMMIT",
+    "server_story_decision_authority_web_origin": "NONE",
+    "server_prose_generation_web_origin": "FORBIDDEN_WITHOUT_EXPLICIT_OWNER_HANDOFF",
+    "server_other_write_scope_web_origin": "EXPLICIT_NAMED_HANDOFF_REQUIRED",
     "cross_executor_takeover": "SAFE_CHECKPOINT_AND_EXPLICIT_USER_COMMAND_OR_ACCEPTED_HANDOFF_REQUIRED",
     "draft_upload_policy": "READY_VALIDATED_EXACT_RANGE_DRAFT_ONLY_NEVER_AUTO_PUBLISH",
     "fanqie_publish_policy": "DRAFT_UPLOAD_ONLY_NEVER_AUTO_PUBLISH"
+  },
+  "user_visible_execution": {
+    "normal_statuses": ["正在写", "正在检查", "已正式入库"],
+    "exception_status": "已阻塞",
+    "dynamic_state_authority": "工程元数据/PROJECT_STATE.json",
+    "status_card_role": "DERIVED_DISPLAY_ONLY",
+    "machine_receipts_role": "EVIDENCE_ONLY_NOT_STORY_STATE",
+    "machine_codes_hidden_by_default": true,
+    "blocked_report_required_fields": ["发生了什么", "影响到哪一章", "下一步谁处理", "是否需要用户操作"]
   },
   "quality_extension": {
     "deterministic_scan_every_candidate_batch": true,
@@ -128,5 +149,5 @@
     "range_review_schema_ref": "workflow/source-contamination/SOURCE_CONTAMINATION_REVIEW_SCHEMA.json",
     "external_collision_discovery_required_before_chapter_1": true
   },
-  "updated_at": "2026-09-03T02:25:00Z"
+  "updated_at": "2026-09-08T02:30:00Z"
 }
