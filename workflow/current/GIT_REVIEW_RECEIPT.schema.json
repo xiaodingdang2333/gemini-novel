@@ -25,7 +25,7 @@
     "chapter": {"type": "string", "pattern": "^CH[0-9]{3}$"},
     "draft_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "draft_byte_count": {"type": "integer", "minimum": 1},
-    "reviewer_type": {"const": "WEB_CHATGPT_CHAPTER_REVIEW"},
+    "reviewer_type": {"enum": ["WEB_CHATGPT_CHAPTER_REVIEW", "SERVER_CODEX_CHAPTER_REVIEW"]},
     "review_result": {"enum": ["PASS", "PASS_WITH_OWNER_APPROVAL", "BLOCKED"]},
     "reviewed_at": {"type": "string", "format": "date-time"},
     "review_execution": {"$ref": "#/$defs/review_execution"},

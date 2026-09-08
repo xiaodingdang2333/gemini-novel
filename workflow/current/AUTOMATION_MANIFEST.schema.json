@@ -25,6 +25,7 @@
     "length_contract_ref": {"type": "string", "minLength": 1},
     "semantic_review_profile_ref": {"type": "string", "minLength": 1},
     "semantic_review_mode": {"enum": ["GIT_REVIEW_RECEIPT"]},
+    "semantic_review_executor": {"enum": ["WEB_CHATGPT", "SERVER_CODEX"]},
     "quality_extension": {
       "type": "object",
       "additionalProperties": false,

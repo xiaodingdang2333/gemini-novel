@@ -14,6 +14,7 @@ from .validation_plan import ValidationPlanError, resolve_chapter_artifact
 
 GIT_REVIEW_RECEIPT = "GIT_REVIEW_RECEIPT"
 REVIEWER_TYPE = "WEB_CHATGPT_CHAPTER_REVIEW"
+SERVER_REVIEWER_TYPE = "SERVER_CODEX_CHAPTER_REVIEW"
 REQUIRED_DIMENSIONS = (
     "native_language_quality",
     "continuity",
@@ -280,7 +281,12 @@ def load_and_validate_receipt(
         reasons.append("SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH")
     if payload.get("draft_byte_count") != len(draft_bytes):
         reasons.append("SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH")
-    if payload.get("reviewer_type") != REVIEWER_TYPE:
+    expected_reviewer_type = (
+        SERVER_REVIEWER_TYPE
+        if manifest.get("semantic_review_executor") == "SERVER_CODEX"
+        else REVIEWER_TYPE
+    )
+    if payload.get("reviewer_type") != expected_reviewer_type:
         reasons.append("SEMANTIC_REVIEW_REVIEWER_TYPE_INVALID")
 
     reviewed_at = _parse_timestamp(payload.get("reviewed_at"))
@@ -369,7 +375,7 @@ def load_and_validate_receipt(
     return SemanticReviewResult(
         status="PASS",
         review_mode=GIT_REVIEW_RECEIPT,
-        executor=REVIEWER_TYPE,
+        executor=expected_reviewer_type,
         dimensions=dimensions,
         fact_delta=dict(payload["fact_delta"]) if schema_version == "2.1" else None,
         receipt_path=str(path.relative_to(project_root).as_posix()),

@@ -26,7 +26,7 @@ NON_DEGRADABLE_DIRECTIVES = {
 }
 
 _HARD_LEAK_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("PROMPT_LEAK_WEB_REVIEWER", re.compile(r'"reviewer_type"\s*:\s*"WEB_CHATGPT_CHAPTER_REVIEW"', re.I)),
+    ("PROMPT_LEAK_WEB_REVIEWER", re.compile(r'"reviewer_type"\s*:\s*"(?:WEB_CHATGPT|SERVER_CODEX)_CHAPTER_REVIEW"', re.I)),
     ("PROMPT_LEAK_PROJECT_STATE", re.compile(r'"formal_until"\s*:\s*\d+.*"next_action"', re.I | re.S)),
     ("PROMPT_LEAK_TASK_CARD", re.compile(r'CHAPTER_TASK|WRITE_AUTHORIZATION|GIT_REVIEW_RECEIPT', re.I)),
     ("PROMPT_LEAK_ASSISTANT_PREFACE", re.compile(r'(?:根据你的要求|下面是(?:第|本批)|我将继续(?:创作|写作)).{0,40}(?:章节|正文)', re.I)),

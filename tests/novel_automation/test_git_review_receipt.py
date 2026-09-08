@@ -127,6 +127,21 @@ class GitReviewReceiptTests(unittest.TestCase):
         self.assertIn("SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH", result.required_revisions)
         self.assertIn("SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH", result.required_revisions)
 
+    def test_server_receipt_requires_server_project_and_keeps_real_identity(self) -> None:
+        self._write_receipt(self._receipt(reviewer_type="SERVER_CODEX_CHAPTER_REVIEW"))
+        self.assertIn("SEMANTIC_REVIEW_REVIEWER_TYPE_INVALID", self._validate().required_revisions)
+        self.manifest["semantic_review_executor"] = "SERVER_CODEX"
+        result = self._validate()
+        self.assertEqual(result.status, "PASS")
+        self.assertEqual(result.executor, "SERVER_CODEX_CHAPTER_REVIEW")
+        self.draft.write_bytes(self.draft.read_bytes() + b"\nchanged")
+        self.assertIn("SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH", self._validate().required_revisions)
+
+    def test_server_project_rejects_web_identity(self) -> None:
+        self.manifest["semantic_review_executor"] = "SERVER_CODEX"
+        self._write_receipt()
+        self.assertIn("SEMANTIC_REVIEW_REVIEWER_TYPE_INVALID", self._validate().required_revisions)
+
     def test_empty_or_placeholder_findings_fail_closed(self) -> None:
         empty = self._receipt()
         empty["dimensions"]["continuity"]["findings"] = []

@@ -119,7 +119,14 @@ def _validate_requirements_compliance(
     expected_chapters = {chapter.chapter: chapter.raw_sha256 for chapter in chapters}
     if payload.get("chapter_sha256") != expected_chapters:
         reasons.append("PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH")
-    if payload.get("reviewed_by") != "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW":
+    manifest_path = project_root / "工程元数据/AUTOMATION_MANIFEST.json"
+    local_manifest = _load_json(manifest_path) if manifest_path.is_file() else {}
+    expected_reviewer = (
+        "SERVER_CODEX_PROJECT_REQUIREMENTS_REVIEW"
+        if local_manifest.get("semantic_review_executor") == "SERVER_CODEX"
+        else "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW"
+    )
+    if payload.get("reviewed_by") != expected_reviewer:
         reasons.append("PROJECT_REQUIREMENTS_COMPLIANCE_REVIEWER_INVALID")
     if payload.get("result") != "PASS":
         reasons.append("PROJECT_REQUIREMENTS_COMPLIANCE_NOT_PASS")
