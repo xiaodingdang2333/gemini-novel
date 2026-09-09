@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.2",
+  "ledger_id": "CHLEDGER-CH002",
+  "chapter": "CH002",
+  "formal_path": "正文/CH002_先把鞋脱了.md",
+  "formal_utf8_sha256": "4232334ab45251f74744d1bf0c20614b9980b1269c97da37334d874e11804e3c",
+  "fact_delta": {
+    "facts_added": [
+      "哆啦A梦核验救援签，允许受监督使用离线记录仪，禁止访客碰抽屉与口袋。",
+      "公共地图卡中当日傍晚照片显示17号绿伞在未取物箱内；白线三结及伞柄磕口与实物对应。",
+      "大雄弄坏借伞且迟到，原定今日合照明日搬家。"
+    ],
+    "debts_opened": [
+      "大雄需要亲自归还17号伞并说明损坏。",
+      "照片参照与即将归还的实际过程能否不同，尚待观察。"
+    ],
+    "debts_resolved": [],
+    "character_state_changes": [
+      "星野获临时救助和拖鞋，承认不能立即证明谁对。"
+    ],
+    "relationship_state_changes": [
+      "哆啦A梦对访客保持审慎保护边界，尚未成为无条件同盟。"
+    ]
+  },
+  "open_debts": [
+    "为什么大雄不能调查",
+    "禁止强修保护的究竟是什么",
+    "大雄需要亲自归还17号伞并说明损坏。",
+    "照片参照与即将归还的实际过程能否不同，尚待观察。"
+  ],
+  "semantic_review_ref": "章节审查/CH002_GIT_REVIEW_RECEIPT.json",
+  "semantic_review_sha256": "97d0b67761c86199f2506ac0b2f24609757c9763c7e64be78cf25a522c20ada4",
+  "semantic_fact_delta_mode": "SERVER_CODEX_REVIEW_SOURCE_OF_TRUTH_MACHINE_BOUND_ONLY",
+  "time_anomalies": [
+    {
+      "anomaly_id": "TIME-002-UMBRELLA-REFERENCE",
+      "trigger": "星野在离线公共地理卡内查看接应点附近照片。",
+      "pre_state": "今天傍晚的旧档照片有17号绿伞在未取物箱；当前绿伞仍由大雄持有。",
+      "observed_delta": "白线三结与磕口对应同一物件，当前尚未发生归还改变。",
+      "divergence_peak": 0,
+      "convergence_behavior": "本章尚无收束事件，仅建立可验证参照。",
+      "memory_effect": "未观察到记忆改写。",
+      "record_effect": "星野锁定照片并关闭自动替换，离线无远端档案更新。",
+      "irreversible_delta": "暂无已证实不可逆时间变化。",
+      "clue_link": "日常选择是否可以偏离已归档的历史照片。",
+      "resolved_status": "未解释"
+    }
+  ],
+  "status": "COMMITTED"
+}
