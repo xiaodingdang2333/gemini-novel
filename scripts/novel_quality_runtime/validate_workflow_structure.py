@@ -33,8 +33,12 @@ def validate_current_policy(root: Path, current: dict[str, object]) -> None:
         project = (root / project_ref).resolve()
         if not project_ref or not project.is_relative_to((root / "novels").resolve()):
             fail("SERVER_EXECUTION_PROJECT_PATH_INVALID")
-        state = read_json(project / "工程元数据/PROJECT_STATE.json")
-        manifest = read_json(project / "工程元数据/AUTOMATION_MANIFEST.json")
+        state_path = project / "工程元数据/PROJECT_STATE.json"
+        manifest_path = project / "工程元数据/AUTOMATION_MANIFEST.json"
+        if not state_path.is_file() or not manifest_path.is_file():
+            fail("SERVER_EXECUTION_PROJECT_METADATA_MISSING")
+        state = read_json(state_path)
+        manifest = read_json(manifest_path)
         ref = str(state.get("execution_authorization_ref") or "")
         receipt = (project / ref).resolve()
         if not ref or not receipt.is_relative_to(project) or not receipt.is_file():

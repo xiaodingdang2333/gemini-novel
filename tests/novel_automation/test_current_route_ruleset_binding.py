@@ -48,6 +48,11 @@ class CurrentRouteRulesetBindingTests(unittest.TestCase):
 
     def setUp(self) -> None:
         (self.repo / "CURRENT.json").write_bytes(self.current_bytes)
+        # These fixtures model the two web-owned books, regardless of which
+        # executor owns the real workspace's currently selected book.
+        current = load(self.repo / "CURRENT.json")
+        current["current_task"].update(execution_origin="web_chatgpt", execution_owner="web_chatgpt")
+        dump(self.repo / "CURRENT.json", current)
 
     def validate(self) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
