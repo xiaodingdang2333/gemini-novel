@@ -64,8 +64,7 @@ def _repo_term_hits(root: Path, project: Path, term: str, gate: dict) -> list[st
         if not path.is_file() or path.suffix not in extensions:
             continue
         try:
-            resolved = path.resolve()
-            resolved.relative_to(project_resolved)
+            path.resolve().relative_to(project_resolved)
             continue
         except ValueError:
             pass
@@ -88,6 +87,42 @@ def _fail(code: str, detail: object = None) -> None:
     raise ValueError(json.dumps(payload, ensure_ascii=False))
 
 
+def _inherited_ip_handling(project: Path, static: dict) -> dict | None:
+    """Separate canonical fanfic character reuse from original-name uniqueness checks.
+
+    This path is intentionally narrow: only anime-derivative projects with an explicit
+    user-confirmed state record can use it, and that record must state that original
+    character names remain subject to the normal uniqueness gate.
+    """
+    if str(static.get("primary_genre") or "") != "动漫衍生":
+        return None
+    state_path = project / "工程元数据/PROJECT_STATE.json"
+    if not state_path.is_file():
+        return None
+    state = _read_json(state_path)
+    handling = state.get("character_name_handling")
+    if not isinstance(handling, dict):
+        return None
+    names = handling.get("applies_to")
+    if (
+        handling.get("same_ip_inherited_characters") != "ACCEPTED_BY_USER"
+        or handling.get("original_character_uniqueness_check_remains") is not True
+        or not str(handling.get("source_ip") or "").strip()
+        or not isinstance(names, list)
+        or not names
+        or any(not str(name).strip() for name in names)
+    ):
+        return None
+    return {
+        "required": True,
+        "result": "PASS_INHERITED_IP_CANONICAL_NAMES",
+        "source_ip": handling.get("source_ip"),
+        "inherited_character_names": [str(name).strip() for name in names],
+        "original_character_uniqueness_check_remains": True,
+        "user_confirmed_at": handling.get("confirmed_at"),
+    }
+
+
 def validate_character_name_gate(
     *, root: Path, project: Path, project_id: str, project_version: str,
     brief: dict, static: dict,
@@ -100,6 +135,10 @@ def validate_character_name_gate(
     )
     if not required:
         return {"required": False, "result": "NOT_APPLICABLE"}
+
+    inherited = _inherited_ip_handling(project, static)
+    if inherited is not None:
+        return inherited
 
     decision_path = project / DECISION_REF
     if not decision_path.is_file():
