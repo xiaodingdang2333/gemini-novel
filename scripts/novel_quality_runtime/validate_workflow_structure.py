@@ -26,6 +26,30 @@ def validate_current_policy(root: Path, current: dict[str, object]) -> None:
     dynamic = set(policy.get("dynamic_leaf_allowlist") or [])
     expected = _leaf_paths(policy.get("canonical_current_fields") or {})
     actual = _leaf_paths(current)
+    # A server-origin task needs explicit project-bound owner handoff evidence;
+    # the ordinary web-origin default remains unchanged for all other projects.
+    if actual.get("current_task.execution_owner") == "server_codex":
+        project_ref = str(actual.get("current_task.project_path") or "")
+        project = (root / project_ref).resolve()
+        if not project_ref or not project.is_relative_to((root / "novels").resolve()):
+            fail("SERVER_EXECUTION_PROJECT_PATH_INVALID")
+        state = read_json(project / "工程元数据/PROJECT_STATE.json")
+        manifest = read_json(project / "工程元数据/AUTOMATION_MANIFEST.json")
+        ref = str(state.get("execution_authorization_ref") or "")
+        receipt = (project / ref).resolve()
+        if not ref or not receipt.is_relative_to(project) or not receipt.is_file():
+            fail("SERVER_EXECUTION_AUTHORIZATION_MISSING")
+        auth = read_json(receipt)
+        if (auth.get("project_id") != actual.get("current_task.project_id")
+                or auth.get("authorized_executor") != "server_codex"
+                or auth.get("status") != "USER_AUTHORIZED"
+                or not str(auth.get("user_instruction") or "").strip()
+                or manifest.get("semantic_review_executor") != "SERVER_CODEX"
+                or state.get("execution_origin") != "server_codex"
+                or state.get("execution_owner") != "server_codex"):
+            fail("SERVER_EXECUTION_AUTHORIZATION_INVALID")
+        expected["current_task.execution_origin"] = "server_codex"
+        expected["current_task.execution_owner"] = "server_codex"
     unexpected = sorted(set(actual) - set(expected) - dynamic)
     missing = sorted(set(expected) - set(actual))
     mismatch = {

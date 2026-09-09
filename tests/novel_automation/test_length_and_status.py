@@ -29,6 +29,11 @@ class LengthAndStatusTests(unittest.TestCase):
         curly_text = "# CH001 Chapter One\nShe didn’t accept the six-figure offer."
         self.assertEqual(count_english_words(curly_text), 7)
 
+    def test_chinese_numbered_heading_is_not_body(self) -> None:
+        for heading in ("# 第一章 这个名字不能写", "# 第003章 归还以后"):
+            self.assertEqual(count_non_whitespace_characters(heading + "\n你 好\n世界"), 4)
+        self.assertEqual(count_non_whitespace_characters("第一章里的人\n你好"), 8)
+
     def test_missing_contract_blocks(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             with self.assertRaisesRegex(LengthContractError, "LENGTH_CONTRACT_MISSING"):

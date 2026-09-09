@@ -34,7 +34,7 @@ class LengthResult:
 
 def chapter_body(text: str) -> str:
     lines = text.splitlines()
-    if lines and re.match(r"^\s*#\s+CH\d{3}\b", lines[0], re.IGNORECASE):
+    if lines and re.match(r"^\s*#\s+(?:CH\d{3}\b|第[零〇一二三四五六七八九十百千万两0-9]+章)", lines[0], re.IGNORECASE):
         return "\n".join(lines[1:])
     return text
 

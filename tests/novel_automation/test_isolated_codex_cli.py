@@ -38,6 +38,8 @@ class IsolatedCodexCliTests(unittest.TestCase):
             if 'choice' in props:
                 payload = {'choice': 'A', 'reason': 'A段更具体，动作和因果关系更清楚。'}
             else:
+                if 'ANONYMIZED_TEXT.md' not in prompt or '正文。' not in prompt:
+                    raise SystemExit(19)
                 dims = {
                     key: {'result': 'PASS', 'findings': ['该维度未发现需要阻断的具体问题。']}
                     for key in props['dimensions']['properties']
@@ -52,6 +54,7 @@ class IsolatedCodexCliTests(unittest.TestCase):
 
     def run_wrapper(self, packet: Path, request: dict, fake: Path) -> subprocess.CompletedProcess[str]:
         env = os.environ.copy()
+        env.pop('NOVEL_ISOLATED_REVIEW_MODEL', None)
         env['NOVEL_CODEX_BIN'] = str(fake)
         env['NOVEL_ISOLATED_PACKET_DIR'] = str(packet)
         env['NOVEL_SECRET_SENTINEL'] = 'must-not-reach-codex'
