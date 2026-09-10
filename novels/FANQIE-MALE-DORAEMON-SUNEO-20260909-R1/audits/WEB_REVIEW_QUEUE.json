@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.1",
+  "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
+  "branch": "novel/哆啦A梦：小夫把道具玩明白了",
+  "status": "EVIDENCE_REBIND_REQUIRED",
+  "review_range": "CH001-CH010",
+  "context_range": "CH001-CH011",
+  "batch_size": 10,
+  "previous_batch_result": {
+    "source_commit": "95d0e336ac9a2c8420b6e0798dfb2894c4754544",
+    "fingerprint": "768137038a5cb9399a7df145ff7777472604c433d4a1829862d85df2f332bfd0",
+    "requested_range": "CH001-CH003",
+    "promoted_range": null,
+    "formal_until": 0,
+    "first_blocked_chapter": "CH001",
+    "blocking_reasons": [
+      "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+    ]
+  },
+  "evidence_binding": {
+    "schema_version": "1.0",
+    "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
+    "repair_required": true,
+    "chapter_bindings": {
+      "CH001": {
+        "draft_ref": "草稿/CH001_这么好的东西为什么只能拿来玩.md",
+        "status": "BOUND",
+        "raw_sha256": "332010efb33273017a2ddde58f005bc621e9275b5c6817aac3c1869709405209",
+        "byte_count": 9715,
+        "line_count": 317
+      },
+      "CH002": {
+        "draft_ref": "草稿/CH002_道具不能卖那就卖结果.md",
+        "status": "BOUND",
+        "raw_sha256": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
+        "byte_count": 9099,
+        "line_count": 331
+      },
+      "CH003": {
+        "draft_ref": "草稿/CH003_六个人先吵成了一团.md",
+        "status": "BOUND",
+        "raw_sha256": "e6c29536e98a269c377839527211f107fadad281e9a13492a93c006929e14469",
+        "byte_count": 10558,
+        "line_count": 343
+      }
+    },
+    "chapter_sha256": {
+      "CH001": "332010efb33273017a2ddde58f005bc621e9275b5c6817aac3c1869709405209",
+      "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
+      "CH003": "e6c29536e98a269c377839527211f107fadad281e9a13492a93c006929e14469"
+    },
+    "candidate_batch_sha256": "7b2ab704882281ca80cc11fe2ced930a15cf990bd11ae893fbe3c2b1e6d31e29",
+    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "expected_project_requirements_compliance": {
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH003.json",
+      "range": "CH001_CH003",
+      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+      "chapter_sha256": {
+        "CH001": "332010efb33273017a2ddde58f005bc621e9275b5c6817aac3c1869709405209",
+        "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
+        "CH003": "e6c29536e98a269c377839527211f107fadad281e9a13492a93c006929e14469"
+      },
+      "required_result": "PASS"
+    },
+    "expected_web_session_handoffs": [],
+    "repair_order": [
+      "chapter_review_receipts",
+      "project_requirements_compliance",
+      "web_session_handoff",
+      "isolated_review"
+    ],
+    "rule": "Bind web evidence only after the final candidate draft bytes are committed; any later draft change invalidates downstream evidence."
+  }
+}
