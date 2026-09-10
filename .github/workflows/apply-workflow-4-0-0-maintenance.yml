@@ -6,6 +6,7 @@ on:
       - maintenance/novel-workflow-4.0.0
     paths:
       - scripts/maintenance/apply_workflow_4_0_0_branch.py
+      - scripts/maintenance/apply_workflow_4_0_0_hardening.py
       - .github/workflows/apply-workflow-4-0-0-maintenance.yml
   workflow_dispatch:
 
@@ -29,6 +30,8 @@ jobs:
           python-version: '3.12'
       - name: Apply 4.0.0 migration
         run: python scripts/maintenance/apply_workflow_4_0_0_branch.py
+      - name: Apply 4.0.0 hardening
+        run: python scripts/maintenance/apply_workflow_4_0_0_hardening.py
       - name: Rebuild exact ruleset closure
         run: python scripts/novel_quality_runtime/rebuild_effective_ruleset.py --root .
       - name: Compile changed runtimes
