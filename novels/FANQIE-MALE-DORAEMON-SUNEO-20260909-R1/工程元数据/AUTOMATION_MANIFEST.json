@@ -21,7 +21,11 @@
   "quality_extension": {
     "enabled": true,
     "opening_review_required": true,
-    "initial_boundaries": [10, 20, 30],
+    "initial_boundaries": [
+      10,
+      20,
+      30
+    ],
     "stable_interval": 20,
     "recent_formal_window": 20,
     "web_session_handoff_interval": 10,
@@ -34,9 +38,37 @@
     "legacy_exempt": false
   },
   "artifact_layout": {
-    "task": {"directories": ["章节合同"], "patterns": ["{chapter}_CONTRACT.json"]},
-    "authorization": {"directories": ["章节授权"], "patterns": ["{chapter}_PREWRITE_AUTHORIZATION.json"]},
-    "length_contract": {"directories": ["章节合同"], "patterns": ["{chapter}_LENGTH_CONTRACT.json", "{chapter}_CONTRACT.json"]},
-    "review_receipt": {"directories": ["章节审查"], "patterns": ["{chapter}_GIT_REVIEW_RECEIPT.json"]}
+    "task": {
+      "directories": [
+        "章节合同"
+      ],
+      "patterns": [
+        "{chapter}_CONTRACT.json"
+      ]
+    },
+    "authorization": {
+      "directories": [
+        "章节授权"
+      ],
+      "patterns": [
+        "{chapter}_PREWRITE_AUTHORIZATION.json"
+      ]
+    },
+    "length_contract": {
+      "directories": [
+        "章节合同"
+      ],
+      "patterns": [
+        "{chapter}_LENGTH_CONTRACT.json"
+      ]
+    },
+    "review_receipt": {
+      "directories": [
+        "章节审查"
+      ],
+      "patterns": [
+        "{chapter}_GIT_REVIEW_RECEIPT.json"
+      ]
+    }
   }
 }
