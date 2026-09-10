@@ -2,32 +2,32 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "status": "BLOCKED_CHAPTER_REVIEW_REQUIRED",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH001-CH010",
   "context_range": "CH001-CH011",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "628a30c446a817ccdded6ef2087b7679820b1178",
-    "fingerprint": "28601f70c5c1ef4b49ccd585854b1d902df8bf1af200cc46d606f1233f972f33",
+    "source_commit": "296d029c163b6f8104d2e958799e3a10d8b8cd68",
+    "fingerprint": "8990fea9d80d5541c109873a24f683bbaf62fd0d0f0f9cff2944deef2ecd8ff7",
     "requested_range": "CH001-CH003",
     "promoted_range": null,
     "formal_until": 0,
     "first_blocked_chapter": "CH001",
     "blocking_reasons": [
-      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+      "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
     ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
       "CH001": {
         "draft_ref": "草稿/CH001_这么好的东西为什么只能拿来玩.md",
         "status": "BOUND",
-        "raw_sha256": "332010efb33273017a2ddde58f005bc621e9275b5c6817aac3c1869709405209",
-        "byte_count": 9715,
-        "line_count": 317
+        "raw_sha256": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
+        "byte_count": 8924,
+        "line_count": 285
       },
       "CH002": {
         "draft_ref": "草稿/CH002_道具不能卖那就卖结果.md",
@@ -39,26 +39,26 @@
       "CH003": {
         "draft_ref": "草稿/CH003_六个人先吵成了一团.md",
         "status": "BOUND",
-        "raw_sha256": "e6c29536e98a269c377839527211f107fadad281e9a13492a93c006929e14469",
-        "byte_count": 10558,
-        "line_count": 343
+        "raw_sha256": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d",
+        "byte_count": 10239,
+        "line_count": 315
       }
     },
     "chapter_sha256": {
-      "CH001": "332010efb33273017a2ddde58f005bc621e9275b5c6817aac3c1869709405209",
+      "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
       "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
-      "CH003": "e6c29536e98a269c377839527211f107fadad281e9a13492a93c006929e14469"
+      "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d"
     },
-    "candidate_batch_sha256": "7b2ab704882281ca80cc11fe2ced930a15cf990bd11ae893fbe3c2b1e6d31e29",
+    "candidate_batch_sha256": "87621def273797c4c3688cb8b4d94e65128b6a9e6071144d037fc24ff91a29cf",
     "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
     "expected_project_requirements_compliance": {
       "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH003.json",
       "range": "CH001_CH003",
       "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
       "chapter_sha256": {
-        "CH001": "332010efb33273017a2ddde58f005bc621e9275b5c6817aac3c1869709405209",
+        "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
         "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
-        "CH003": "e6c29536e98a269c377839527211f107fadad281e9a13492a93c006929e14469"
+        "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d"
       },
       "required_result": "PASS"
     },

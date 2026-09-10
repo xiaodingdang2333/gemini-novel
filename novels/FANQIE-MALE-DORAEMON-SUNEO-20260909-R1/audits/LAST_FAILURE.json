@@ -3,8 +3,8 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "628a30c446a817ccdded6ef2087b7679820b1178",
-  "source_commit": "628a30c446a817ccdded6ef2087b7679820b1178",
+  "input_commit": "296d029c163b6f8104d2e958799e3a10d8b8cd68",
+  "source_commit": "296d029c163b6f8104d2e958799e3a10d8b8cd68",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "3.1.4",
@@ -18,11 +18,11 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH001",
   "blocking_reasons": [
-    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
   ],
   "batch_first_blocked_chapter": "CH001",
   "batch_blocking_reasons": [
-    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -36,24 +36,24 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 3128,
+        "measured": 2875,
         "minimum": 2800,
         "maximum": 3400,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "db7664c235d110734c2bbd7c837faac67477f2c2aba4bfea99d2ddb99d7e3d97"
+        "body_sha256": "27bbc3be95ddf615ab05dab1cf1e87e76bd4724d70fccc85f8594ebd53bc26a5"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 3128,
+        "measured": 2875,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
-        "executor": "SERVER_CODEX_CHAPTER_REVIEW",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
@@ -120,35 +120,28 @@
             ]
           }
         },
-        "fact_delta": {
-          "facts_added": [
-            "小夫家有父亲从国外带回的最新款家庭录像机。",
-            "哆啦A梦持有一只可按描述指出最近目标位置的黄色找物盒，并坚持由自己操作。",
-            "小夫形成了道具不交给用户、只向用户交付解决结果的初步服务构想。"
-          ],
-          "debts_opened": [
-            "哆啦A梦是否允许用未来道具向外部人员交付结果尚待明确。",
-            "结果服务的风险、收费方式和适用场景尚未形成规则。"
-          ],
-          "debts_resolved": [],
-          "character_state_changes": [
-            "小夫从炫耀高价设备转为关注用户真正需要的结果，并开始思考隐藏复杂操作。"
-          ],
-          "relationship_state_changes": [
-            "小夫与哆啦A梦围绕道具控制权形成首次明确的服务边界试探。"
-          ]
-        },
-        "required_revisions": [],
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH001_GIT_REVIEW_RECEIPT.json",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_哆啦A梦_小夫把道具玩明白了/novels/FANQIE-MALE-DORAEMON-SUNEO-20260909-R1/章节审查/CH001_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "f0bed0777fec0e7fef2ddb1390240d51b26ff4dcecedc6982e2c4282f84e9d8c",
-        "draft_sha256": "332010efb33273017a2ddde58f005bc621e9275b5c6817aac3c1869709405209",
+        "draft_sha256": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+      ]
     },
     {
       "chapter": "CH002",
@@ -288,24 +281,24 @@
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "length": {
-        "measured": 3400,
+        "measured": 3303,
         "minimum": 2800,
         "maximum": 3400,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "a28a76e70132f9e7b668bfe038c9fc88adde0859c2b2c0e8b02d054ed70caedf"
+        "body_sha256": "b6c707ba07c2f0dc1a1376d123a57de21bb4ecfea68956c7bfcf5e8993ff6aa9"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 3400,
+        "measured": 3303,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "PASS",
+        "status": "BLOCKED",
         "review_mode": "GIT_REVIEW_RECEIPT",
-        "executor": "SERVER_CODEX_CHAPTER_REVIEW",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
         "dimensions": {
           "native_language_quality": {
             "result": "PASS",
@@ -372,46 +365,34 @@
             ]
           }
         },
-        "fact_delta": {
-          "facts_added": [
-            "六人明确各自关注点：小夫管需求成本与重复交付，出木杉管稳定验证，静香管同意与责任，胖虎管现场，大雄管真实需求与临场判断，哆啦A梦管道具安全与停止。",
-            "团队发现社区旧物交换会的登记物品整理可作为首次低风险实验候选。",
-            "候选实验暂限十来名自愿参与者、已登记物品、低额或不收费、可退回人工处理，并允许任何成员喊停。"
-          ],
-          "debts_opened": [
-            "团队需先取得旧物交换会参与者同意并登记、测试现场、收集担忧。",
-            "哆啦A梦尚未确认具体可用于辅助分类的安全道具，首次实验仍未正式启动。"
-          ],
-          "debts_resolved": [
-            "CH002提出的制衡成员已集齐，六人各自的判断职责初步明确。",
-            "首次实验缺少具体场景的问题获得候选答案：社区旧物交换会的登记物品整理。"
-          ],
-          "character_state_changes": [
-            "小夫接受自己只能组织而不能独断，并把任何成员可喊停写入实验规则。",
-            "大雄确认自己的真实需求与临场判断能够为团队提供独立价值。"
-          ],
-          "relationship_state_changes": [
-            "六人由临时争论者形成互相拥有修正权和停止权的初步实验团队。",
-            "小夫对大雄的态度从习惯性嘲弄转为虽不坦率但实际承认其团队作用。"
-          ]
-        },
-        "required_revisions": [],
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+          "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+          "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+        ],
         "limitation": null,
-        "receipt_path": "章节审查/CH003_GIT_REVIEW_RECEIPT.json",
+        "receipt_path": "/home/admin/.local/state/novel-production-dispatcher/worktrees/novel_哆啦A梦_小夫把道具玩明白了/novels/FANQIE-MALE-DORAEMON-SUNEO-20260909-R1/章节审查/CH003_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "0512d0c0b4a6050c8a1cbff3b6d4132ed0135ee3881204791afef6ad83fcb0fd",
-        "draft_sha256": "e6c29536e98a269c377839527211f107fadad281e9a13492a93c006929e14469",
+        "draft_sha256": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH",
+        "SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH",
+        "SEMANTIC_REVIEW_SOURCE_LINE_COUNT_MISMATCH"
+      ]
     }
   ],
-  "fingerprint": "28601f70c5c1ef4b49ccd585854b1d902df8bf1af200cc46d606f1233f972f33",
+  "fingerprint": "8990fea9d80d5541c109873a24f683bbaf62fd0d0f0f9cff2944deef2ecd8ff7",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-10T13:43:22.129847+00:00",
+  "checked_at": "2026-09-10T14:05:36.493078+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "31ad708d12dd5e8b7dfa2b82d6ad544216fe957f5ce17d2f925fabb3e5ac8ebf",
@@ -461,18 +442,35 @@
     "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
     "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
     "project_requirements_compliance": {
-      "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH003.json",
-      "sha256": "3eb99101473c87136ac90b8d65e4e1fdaad3129a30d8be3c66f6a27aa0ede356",
+      "schema_version": "1.0",
+      "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
+      "range": "CH001_CH003",
       "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
       "chapter_sha256": {
         "CH001": "332010efb33273017a2ddde58f005bc621e9275b5c6817aac3c1869709405209",
         "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
         "CH003": "e6c29536e98a269c377839527211f107fadad281e9a13492a93c006929e14469"
-      }
+      },
+      "reviewed_by": "SERVER_CODEX_PROJECT_REQUIREMENTS_REVIEW",
+      "reviewed_at": "2026-09-10T17:47:20+08:00",
+      "result": "PASS",
+      "findings": [
+        "原作版权边界：批次只使用公开角色名、基础关系及泛化道具功能，主要矛盾由录像机体验、结果服务谈判和旧物整理实验原创推进，未发现原作连续事件链、长对白、章节文本或镜头顺序复现。",
+        "小夫角色一致性：他持续爱面子、炫耀、会计算重复交付并怕免费吃亏，也会擅自定标题、急于扩张且屡遭伙伴纠正，没有被塑造成无缺点商业神童。",
+        "群像角色边界：大雄以借录像、所有权漏洞、真实需求和急迫感判断推动方案；哆啦A梦善意帮助但掌握道具；静香、出木杉、胖虎分别对同意责任、稳定验证和现场停损作出独立贡献，没有角色被工具化或恶意降智。",
+        "道具权属与授权：三章始终由哆啦A梦保管和操作道具，小夫明确接受不交付设备、不泄露技术、由哆啦A梦安全确认及随时停止，未默认占有四次元口袋。",
+        "有限并发与停止权：首次实验被压缩到十来名自愿者、固定场地和有限登记物品，任何成员均可喊停，文本没有让单件道具同时服务无限用户。",
+        "禁止直接销售未来道具：CH002明确否定在当代出售未来道具，商业构想仅研究在授权下交付一次问题解决结果，设备与未来技术均不过线。",
+        "禁止无限复制：批次没有使用复制类能力，也没有批量生产或出售未来设备；可重复性的讨论指向流程与结果服务，而非设备无限增殖。",
+        "团队制衡：小夫负责需求、成本和交付但不能独断，大雄、出木杉、静香、胖虎及哆啦A梦均拥有独立修正方案的依据，CH003进一步写明任何人可以停止实验。",
+        "事故、责任与监管边界：开局已检查隐私、冒领、失败补救、现场事故、参与者同意和责任问题，并设置人工复核、人工回退、停止及不得连续换强力道具补救；当前小规模候选尚未触发实际事故或监管介入。",
+        "万亿财阀路线硬分离：批次没有穿越者夺舍、系统、财富数字升级或万亿财阀标题承诺，并明确禁止借小夫父亲公司资源立即扩大，第三章还判断开公司为时过早。",
+        "本回执仅确认CH001至CH003对仓库创作约束的符合情况，不表示取得《哆啦A梦》官方授权，不构成法律意见，也不声称完成全网版权排重；发布前仍须另行复核当期平台规则与版权风险。"
+      ]
     },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH001_CH003.json",
-      "sha256": "44ec58e205fd79d30f82c4962de0efc415a16af9be74bd7c57b811cdf826a408",
+      "sha256": "ae8ecbabb74e0f690804dd4f8a21577cf8eefa5ff470c94b7da812995d1b2209",
       "result": "PASS",
       "warning_count": 0
     },
@@ -480,24 +478,18 @@
       "required": true,
       "reason": "OPENING_CH001_CH003",
       "deferred": false,
-      "evidence": {
-        "ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH003.json",
-        "sha256": "79747c98e902dd5aad1cf7a9fb1f8c438bf2c610cbeac404a060070bad7fd675",
-        "result": "TARGETED_REVISION_REQUIRED",
-        "review_reason": "OPENING_CH001_CH003",
-        "executor": "codex-cli-0.153.4:configured-default-model"
-      }
+      "evidence": null
     },
     "blocking_reasons": [
-      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+      "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
     ],
     "warnings": [],
     "chapter_sha256": {
-      "CH001": "332010efb33273017a2ddde58f005bc621e9275b5c6817aac3c1869709405209",
+      "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
       "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
-      "CH003": "e6c29536e98a269c377839527211f107fadad281e9a13492a93c006929e14469"
+      "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH003_55c54e88823f037a.json",
-    "receipt_sha256": "4d854720b57ef2c6c904e1a68e3e2f46910a2bdcdc639b6b417896e02114fc4c"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH003_291773485a5b165e.json",
+    "receipt_sha256": "850ddad7ccd60670a434e2dff218f946d155e26fe466013364b5d655afc471e9"
   }
 }
