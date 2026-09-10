@@ -32,6 +32,8 @@ jobs:
         run: python scripts/maintenance/apply_workflow_4_0_0_branch.py
       - name: Apply 4.0.0 hardening
         run: python scripts/maintenance/apply_workflow_4_0_0_hardening.py
+      - name: Keep canonical CI workflow unchanged in generated commit
+        run: git restore --source=HEAD -- .github/workflows/novel-workflow.yml
       - name: Rebuild exact ruleset closure
         run: python scripts/novel_quality_runtime/rebuild_effective_ruleset.py --root .
       - name: Compile changed runtimes
