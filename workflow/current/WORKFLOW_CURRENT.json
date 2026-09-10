@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1",
-  "workflow_version": "3.1.4",
+  "workflow_version": "4.0.0",
   "status": "CANONICAL_ACTIVE",
   "version_authority": "VERSION.json",
   "human_entry": "workflow/current/WORKFLOW_CURRENT.md",
@@ -250,7 +250,8 @@
     "existing_projects_after_ch003_retroactive_block": false,
     "next_volume_light_gate": true,
     "new_project_first_server_batch_exact_range": "CH001_CH003",
-    "isolated_opening_review_required_before_ch004": true
+    "isolated_opening_review_required_before_ch004": false,
+    "opening_deterministic_machine_checkpoint_required_before_ch004": true
   },
   "quality_extension": {
     "runtime": "scripts/novel_automation/quality_extensions.py",
@@ -258,19 +259,27 @@
     "ai_texture_policy_ref": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
     "isolated_review_policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
     "project_requirements_policy_ref": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
-    "promotion_binding": "IMMUTABLE_BATCH_RECEIPT_BY_EXACT_SHA"
+    "four_zero_cycle_runtime": "scripts/novel_automation/workflow_400_cycle.py",
+    "machine_checkpoint_every_chapters": 5,
+    "server_codex_review_every_chapters": 10,
+    "opening_ch001_ch003_codex_review_required": false,
+    "formal_quality_cycle_size": 10,
+    "volume_end_extra_server_codex_call": false,
+    "hundred_chapter_global_scope_folded_into_due_ten_chapter_review": true,
+    "promotion_binding": "EXACT_BYTES_AND_COMPLETE_TEN_CHAPTER_QUALITY_CYCLE"
   },
   "evidence_binding": {
-    "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "bind_after_final_candidate_commit": true,
+    "source": "COMMITTED_CANDIDATE_BYTES_VERIFIED_BY_SERVER",
+    "web_self_review_committed_with_candidate_batch": true,
+    "server_recomputes_exact_sha_byte_and_line_metrics": true,
     "draft_change_invalidates_downstream_evidence": true,
+    "manual_hash_guessing_forbidden": true,
     "repair_order": [
-      "chapter_review_receipts",
-      "project_requirements_compliance",
-      "web_session_handoff",
-      "isolated_review"
-    ],
-    "manual_hash_guessing_forbidden": true
+      "web_chapter_self_review",
+      "batch_working_memory",
+      "deterministic_machine_checkpoint",
+      "ten_chapter_codex_review_when_due"
+    ]
   },
   "english_native_review": {
     "auto_enable_for_english_projects": true,
@@ -293,7 +302,8 @@
     "new_project_opening_batch": {
       "min": 3,
       "max": 3,
-      "range": "CH001_CH003"
+      "range": "CH001_CH003",
+      "server_codex_due": false
     },
     "long_task_chapters": {
       "min": 6,
@@ -303,6 +313,15 @@
       "new_batch_production_branch_forbidden": true,
       "default_commit_batch_size": 5,
       "batch_scope_recorded_in_commit_and_receipt": true
+    },
+    "machine_checkpoint": {
+      "every_chapters": 5,
+      "model_calls": 0
+    },
+    "ten_chapter_quality_cycle": {
+      "every_chapters": 10,
+      "server_codex_calls_normal": 1,
+      "formal_promotion_boundary": true
     }
   },
   "production_branch_policy": {

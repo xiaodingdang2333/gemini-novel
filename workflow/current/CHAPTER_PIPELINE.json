@@ -1,49 +1,42 @@
 {
-  "schema_version": "1.8",
-  "pipeline_id": "SOURCE_RECEIPT_COMPACT_BUNDLE_ATOMIC_PROMOTION",
-  "workflow_version": "3.1.4",
+  "schema_version": "2.0",
+  "pipeline_id": "DUAL_ENDPOINT_WORKING_MEMORY_TEN_CHAPTER_ATOMIC_PROMOTION",
+  "workflow_version": "4.0.0",
   "integrity_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
   "ai_texture_scan_policy_ref": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
   "prose_authenticity_policy_ref": "workflow/current/CORE_POLICIES.md#正文真实感硬门禁",
   "isolated_review_policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
   "project_requirements_policy_ref": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
   "candidate_fact_packet": {
-    "user_visible_name": "候选正文事实包",
-    "machine_ref": "audits/WEB_REVIEW_QUEUE.json",
-    "binding_field": "evidence_binding",
-    "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "contains": ["raw_sha256", "byte_count", "line_count", "candidate_batch_sha256"],
-    "rule": "网页最终语义审稿必须绑定这一事实包；正文一旦再改，旧事实包和下游正文证据失效。"
+    "user_visible_name": "服务器机器检查结果",
+    "source": "SERVER_RECOMPUTED_COMMITTED_CANDIDATE_BYTES",
+    "rule": "网页正文、自审回执和批次工作记忆同批提交；服务器只重新计算客观事实并验证绑定，不再要求一次服务器到网页再回服务器的中间人工交接。"
   },
   "steps": [
-    "LOAD_PROJECT_STATE",
-    "LOAD_LOCKED_MASTER_PLAN_AND_CURRENT_VOLUME",
-    "LOAD_CURRENT_STORY_STAGE",
+    "LOAD_PROJECT_STATE_AND_LATEST_LONG_TERM_MEMORY",
+    "LOAD_CURRENT_BATCH_WORKING_MEMORY",
+    "LOAD_LOCKED_MASTER_PLAN_CURRENT_VOLUME_AND_STORY_STAGE",
     "LOAD_PROJECT_REQUIREMENTS_WHEN_ENABLED",
-    "VERIFY_PUBLICATION_PACKAGE_COMPLETE",
-    "CREATE_IMMUTABLE_CHAPTER_TASK_WITH_LENGTH_CONTRACT",
-    "ISSUE_SEPARATE_WRITE_AUTHORIZATION",
-    "DRAFT_PROSE",
-    "WEB_CHATGPT_LOCAL_DRAFT_REVIEW_NO_HASH_BOUND_PASS_CLAIM",
-    "COMMIT_FINAL_CANDIDATE_BATCH_TO_PRODUCTION_BRANCH",
-    "SERVER_AUTOWATCH_BUILD_EXACT_CANDIDATE_FACT_PACKET_AND_RUN_DETERMINISTIC_SCAN",
-    "WEB_CHATGPT_FINAL_SEMANTIC_REVIEW_BOUND_TO_EXACT_FACT_PACKET",
-    "WEB_CHATGPT_WRITE_SESSION_HANDOFF_WHEN_DUE",
-    "SERVER_AUTOWATCH_RESUME_VALIDATION_ON_HASH_BOUND_EVIDENCE_COMMIT",
-    "RUN_CALIBRATED_CONTEXT_ISOLATED_REVIEW_WHEN_DUE",
-    "MEASURE_EXACT_BODY_NON_WHITESPACE_CHARACTERS",
-    "RUN_EXISTING_CHAPTER_FAST_CHECK_AND_ALL_HARD_GATES",
-    "BIND_QUALITY_EXTENSION_EVIDENCE",
-    "BUILD_SINGLE_EVIDENCE_BUNDLE_AND_FACT_DELTA",
-    "VERIFY_DUE_CYCLE_REVIEW_WHEN_DUE",
-    "ATOMIC_PROMOTION_WITH_POST_VALIDATION",
+    "CREATE_IMMUTABLE_CHAPTER_TASK_AND_WRITE_AUTHORIZATION",
+    "WEB_READ_LONG_TERM_AND_WORKING_MEMORY_BEFORE_EACH_CHAPTER",
+    "WEB_DRAFT_PROSE",
+    "WEB_SELF_REVIEW_AND_EXTRACT_FACT_DELTA",
+    "WEB_APPEND_BATCH_WORKING_MEMORY_BEFORE_NEXT_CHAPTER",
+    "COMMIT_CANDIDATE_PROSE_WEB_SELF_REVIEW_AND_WORKING_MEMORY_TO_PRODUCTION_BRANCH",
+    "SERVER_RECOMPUTE_EXACT_BYTES_AND_RUN_ALL_DETERMINISTIC_CHECKS",
+    "SERVER_WRITE_MACHINE_CHECKPOINT_AT_CH003_AND_EVERY_FIVE_CHAPTER_BOUNDARY",
+    "RUN_CALIBRATED_CONTEXT_ISOLATED_CODEX_REVIEW_ONLY_AT_TEN_CHAPTER_BOUNDARY",
+    "IF_CODEX_TARGETED_REVISION_WEB_EDITS_AND_SERVER_RECHECKS_AFFECTED_DEPENDENCIES",
+    "RUN_SINGLE_PROMOTION_CLOSURE_PREFLIGHT",
+    "ATOMIC_PROMOTION_ONLY_AFTER_COMPLETE_TEN_CHAPTER_QUALITY_CYCLE",
+    "MERGE_BATCH_WORKING_MEMORY_INTO_FORMAL_LONG_TERM_MEMORY",
     "UPDATE_DERIVED_PLAIN_STATUS_CARD"
   ],
   "normal_user_visible_sequence": [
-    "网页写",
-    "服务器检查",
-    "有问题则网页定点修改后重新检查",
-    "全部通过后服务器正式入库"
+    "网页逐章写并自审",
+    "每五章服务器机器检查",
+    "每十章服务器智能强审",
+    "通过后十章质量周期正式入库"
   ],
   "normal_user_intervention_between_machine_steps": false,
   "single_dynamic_state": "工程元数据/PROJECT_STATE.json",
@@ -213,5 +206,19 @@
       ]
     }
   },
-  "source_evidence_rule": "FORMAL_PASS_MUST_BE_REDERIVED_FROM_ORIGINAL_HASH_BOUND_RECEIPTS"
+  "source_evidence_rule": "FORMAL_PASS_MUST_BE_REDERIVED_FROM_ORIGINAL_HASH_BOUND_RECEIPTS",
+  "four_zero_memory_model": {
+    "formal_long_term_memory_ref": "工程元数据/长期记忆.json",
+    "batch_working_memory_ref": "工程元数据/批次工作记忆.json",
+    "web_self_review_updates_working_memory_each_chapter": true,
+    "server_promotion_merges_working_memory_into_formal_memory": true,
+    "selective_old_chapter_reread_on_conflict": true
+  },
+  "formal_quality_cycle": {
+    "size": 10,
+    "machine_checkpoint_every": 5,
+    "codex_review_every": 10,
+    "opening_machine_checkpoint": 3,
+    "promotion_only_at_cycle_end": true
+  }
 }

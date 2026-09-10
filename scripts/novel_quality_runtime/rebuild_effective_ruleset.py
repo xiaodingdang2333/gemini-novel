@@ -8,6 +8,9 @@ import re
 from pathlib import Path
 
 CURRENT_ADDITIONS = {
+    "workflow/current/DUAL_ENDPOINT_TEN_CHAPTER_POLICY.json": "machine_policy",
+    "scripts/novel_automation/workflow_400_cycle.py": "runtime",
+    "tests/novel_automation/test_workflow_400_dual_endpoint.py": "test",
     "scripts/novel_quality_runtime/review_evidence.py": "runtime",
     "scripts/novel_quality_runtime/validate_quality_authority.py": "runtime",
     "scripts/novel_automation/semantic_evidence.py": "runtime",

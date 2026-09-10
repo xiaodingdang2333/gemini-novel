@@ -98,6 +98,8 @@ def _candidate_due_review_reasons(
     plan: Any,
     candidate_sha256: dict[str, str],
 ) -> list[str]:
+    if str(manifest.get("workflow_version") or "") == "4.0.0":
+        return []
     if plan.retrospective_import or not plan.task_path.is_file():
         return []
     try:

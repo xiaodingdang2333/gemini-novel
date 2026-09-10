@@ -104,7 +104,9 @@ def _find_optional_context(project_root: Path) -> list[Path]:
     candidates = [
         project_root / "工程元数据/CREATIVE_CORE.json", project_root / "工程元数据/BOOK_PROMISE.json",
         project_root / "工程元数据/BOOK_VOICE_CARD.json", project_root / "工程元数据/PUBLICATION_PACKAGE.json",
-        project_root / "工程元数据/CONTINUITY_STATE.json",
+        project_root / "工程元数据/CONTINUITY_STATE.json", project_root / "工程元数据/长期记忆.json",
+        project_root / "工程元数据/批次工作记忆.json", project_root / "全书总纲.md",
+        project_root / "L1_卷层/CURRENT_VOLUME.json",
         project_root / "发布资料/简介.md", project_root / "发布资料/书名与作者.md",
     ]
     return [path for path in candidates if path.is_file() and path.stat().st_size <= 300_000]
@@ -118,7 +120,7 @@ def _review_instruction(
     priority = "项目级要求是本书的最高创作与质量要求；与通用创作建议冲突时，以项目级要求为准。" if requirements_present else "本项目没有额外项目级要求。"
     base = f"""# 隔离式商业小说审稿任务
 
-你只能依据本目录中的匿名正文和白名单上下文审稿。不得假设你知道总纲、章节任务、作者意图、历史对话或其他仓库内容。
+你只能依据本目录中的匿名正文和白名单上下文审稿。四点零零版的白名单可以包含长期记忆、批次工作记忆、总纲、当前卷与当前故事阶段；它们用于检查几十章跨度的设定、伏笔、任务、人物关系和知识边界。发现长期记忆中的历史疑点时，只能根据白名单提供的相关旧章定向复核，不得自由浏览仓库或其他小说。
 
 触发原因：{review_reason}
 

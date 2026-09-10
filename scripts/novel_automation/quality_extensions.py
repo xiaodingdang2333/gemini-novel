@@ -13,6 +13,7 @@ from .ai_texture import scan_ai_texture
 from .project_requirements import collect_project_requirements, _validate_requirements_compliance
 from .isolated_review import _combined_batch_sha, _review_trigger, isolated_review_due
 from .isolated_review_resilience import run_resilient_isolated_review
+from .workflow_400_cycle import validate_four_zero_project_memory
 
 
 def _quality_config(manifest: dict[str, Any], project_state: dict[str, Any]) -> dict[str, Any]:
@@ -20,6 +21,15 @@ def _quality_config(manifest: dict[str, Any], project_state: dict[str, Any]) -> 
     if isinstance(raw, dict):
         config = dict(raw)
         config.setdefault("enabled", True)
+        if str(manifest.get("workflow_version") or "") == "4.0.0":
+            config["opening_review_required"] = False
+            config["initial_boundaries"] = [10]
+            config["stable_interval"] = 10
+            config.setdefault("recent_formal_window", 20)
+            config.setdefault("hard_warning_codes", [])
+            config["web_session_handoff_interval"] = 0
+            config["legacy_default"] = False
+            return config
         config.setdefault("opening_review_required", True)
         config.setdefault("initial_boundaries", [10, 20, 30])
         config.setdefault("stable_interval", 20)
@@ -146,6 +156,14 @@ def run_quality_extensions(
         chapters=chapters, requirements=requirements, config=config,
     ))
 
+    if str(manifest.get("workflow_version") or "") == "4.0.0":
+        blockers.extend(validate_four_zero_project_memory(
+            project_root=project_root,
+            project_id=str(manifest.get("project_id") or ""),
+            formal_until=int(project_state.get("formal_until", 0) or 0),
+            candidate_numbers=[chapter.number for chapter in chapters],
+        ))
+
     formal_root = project_root / str(manifest["formal_directory"])
     formal_until = int(project_state.get("formal_until", 0))
     recent_window = max(0, int(config.get("recent_formal_window", 20)))
@@ -171,7 +189,10 @@ def run_quality_extensions(
     )
     blockers.extend(compliance_reasons)
 
-    forced, forced_reason, trigger_reasons = _review_trigger(project_root, chapters)
+    if str(manifest.get("workflow_version") or "") == "4.0.0":
+        forced, forced_reason, trigger_reasons = False, None, []
+    else:
+        forced, forced_reason, trigger_reasons = _review_trigger(project_root, chapters)
     blockers.extend(trigger_reasons)
     due, review_reason, due_reasons = isolated_review_due(
         formal_until=formal_until, candidate_chapters=chapters, config=config,

@@ -1,84 +1,104 @@
 {
-  "schema_version": "1.4",
-  "workflow_version": "3.1.4",
-  "english_native_review_policy_ref": "workflow/current/ENGLISH_NATIVE_REVIEW_POLICY.json",
-  "ai_texture_scan_policy_ref": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
-  "isolated_codex_review_policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
-  "every_candidate_batch_server_check": [
-    "deterministic_ai_texture_scan",
+  "schema_version": "2.0",
+  "workflow_version": "4.0.0",
+  "status": "CANONICAL_ACTIVE",
+  "policy_id": "DUAL_ENDPOINT_TEN_CHAPTER_QUALITY_CYCLE_4_0_0",
+  "every_chapter_web_write_cycle": [
+    "read_latest_formal_long_term_memory",
+    "read_current_batch_working_memory",
+    "read_recent_full_chapters_and_current_plans",
+    "write_prose",
+    "web_self_review",
+    "extract_fact_delta",
+    "append_batch_working_memory_before_next_chapter"
+  ],
+  "opening": {
+    "ch001_ch003_exact_first_batch": true,
+    "server_machine_checkpoint_after_ch003": true,
+    "server_codex_review_after_ch003": false,
+    "ch004_may_start_after_opening_machine_checkpoint_pass": true
+  },
+  "every_candidate_batch_server_deterministic_check": [
+    "exact_candidate_hash_binding",
+    "chapter_contract_and_authorization",
+    "length_contract",
+    "schema_and_artifact_completeness",
     "prompt_or_metadata_leakage",
-    "long_paragraph_reuse_against_batch_and_recent_20_formal_chapters",
-    "project_escalated_warning_codes",
-    "exact_candidate_hash_binding"
+    "long_paragraph_reuse_against_batch_and_recent_formal_chapters",
+    "batch_working_memory_continuity",
+    "long_term_memory_base_binding",
+    "production_branch_safety",
+    "stale_evidence_detection"
   ],
-  "every_5_chapters_small_review": [
-    "pace",
-    "repeated_conflict",
-    "unresolved_information",
-    "next_group_adjustment",
-    "length_exception_impact",
-    "when_english_cross_chapter_voice_consistency",
-    "when_english_terminology_consistency",
-    "when_english_register_drift",
-    "when_english_repeated_non_native_patterns"
-  ],
-  "isolated_server_review": {
-    "new_project_boundaries": [
-      3,
-      10,
-      20,
-      30
-    ],
-    "stable_interval_after_ch030": 20,
-    "extra_triggers": [
-      "STORY_STAGE_END",
-      "MAJOR_REWRITE"
-    ],
-    "legacy_opening_retroactive_block": false,
-    "legacy_next_future_boundary": true,
-    "calibration_required": true,
-    "no_direct_prose_rewrite": true
+  "five_chapter_machine_checkpoint": {
+    "interval": 5,
+    "server_codex_calls": 0,
+    "semantic_small_review_required": false,
+    "formal_promotion": false,
+    "status_after_pass": "MACHINE_CHECKED"
   },
-  "isolated_review_convergence": {
-    "initial_mode": "FULL_REVIEW",
-    "after_targeted_revision": "TARGETED_RECHECK",
-    "prior_isolated_review_context_required": true,
-    "changed_chapter_sha_diff_required": true,
-    "previous_findings_are_recheck_scope": true,
-    "unrelated_preexisting_new_findings_forbidden": true,
+  "ten_chapter_server_codex_review": {
+    "interval": 10,
+    "server_codex_calls_normal": 1,
+    "deterministic_preflight_must_pass_first": true,
+    "review_scope": [
+      "current_ten_chapter_full_prose",
+      "whole_book_long_term_memory",
+      "current_batch_working_memory",
+      "locked_master_plan",
+      "current_volume_plan",
+      "current_story_stage",
+      "project_requirements",
+      "prior_ten_chapter_review_conclusions"
+    ],
+    "semantic_dimensions": [
+      "promise_delivery",
+      "causality_progression",
+      "character_agency",
+      "subtext_and_reality",
+      "ai_texture",
+      "non_replaceability",
+      "long_range_continuity",
+      "foreshadowing_and_open_tasks",
+      "character_relationship_and_knowledge_consistency"
+    ],
+    "selective_historical_prose_reread": true,
+    "formal_promotion_after_pass": true
+  },
+  "targeted_recheck": {
+    "after_targeted_revision": true,
+    "previous_findings_are_closed_scope": true,
+    "unchanged_unrelated_new_findings_forbidden": true,
     "direct_revision_regressions_may_be_added": true,
-    "passed_dimensions_may_reopen_only_for_direct_regression": true,
-    "retroactive_fact_training_qualification_or_history_invention_as_fix_forbidden": true,
-    "max_targeted_rechecks": 3,
-    "after_limit": "MANUAL_ADJUDICATION_REQUIRED",
-    "convergence_state_artifact": "audits/ISOLATED_REVIEW_CONVERGENCE_<RANGE>.json"
+    "max_rounds": 3,
+    "after_limit": "MANUAL_ADJUDICATION_REQUIRED"
   },
-  "volume_end_deep_review": [
-    "volume_goal_completed",
-    "character_growth",
-    "resource_and_relationship_change",
-    "genre_promise_delivery",
-    "repetition_patterns",
-    "open_debts_inherited",
-    "next_volume_detailing",
-    "isolated_review_trigger",
-    "when_english_volume_level_native_register_consistency"
-  ],
-  "every_100_chapters_global_review": [
-    "main_line_drift",
-    "early_promises",
-    "relationship_balance",
-    "assembly_line_repetition",
-    "ending_reachability",
-    "when_english_long_range_voice_and_terminology_drift"
-  ],
-  "due_review_missing_result": "BLOCK_NEXT_FORMAL_PROMOTION",
-  "english_native_review_missing_or_failed_result": "BLOCK_FORMAL_PROMOTION",
-  "quality_extension_missing_or_failed_result": "BLOCK_FORMAL_PROMOTION",
-  "no_duplicate_full_audit": true,
-  "writing_upload_separation_required": true,
-  "due_review_timing": "WEB_OR_HUMAN_RECEIPT_REQUIRED_BEFORE_REMOTE_PROMOTION_COMMIT",
-  "deterministic_promotion_may_fabricate_due_review": false,
+  "volume_end": {
+    "owner": "WEB_CHATGPT",
+    "extra_server_codex_call": false,
+    "if_also_ten_chapter_boundary_expand_same_codex_review": true,
+    "checks": [
+      "volume_goal_completed",
+      "character_growth",
+      "resource_and_relationship_change",
+      "genre_promise_delivery",
+      "repetition_patterns",
+      "open_debts_inherited",
+      "next_volume_detailing"
+    ]
+  },
+  "hundred_chapter_global_review": {
+    "extra_server_codex_call": false,
+    "fold_into_due_ten_chapter_review": true,
+    "checks": [
+      "main_line_drift",
+      "early_promises",
+      "relationship_balance",
+      "assembly_line_repetition",
+      "ending_reachability",
+      "long_range_foreshadowing_debt"
+    ]
+  },
   "per_chapter_semantic_review": [
     "native_language_quality",
     "continuity",
@@ -90,8 +110,10 @@
     "chinese_readability",
     "platform_readability"
   ],
-  "objective_truth_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
+  "per_chapter_semantic_owner": "WEB_CHATGPT",
+  "server_codex_per_chapter_review_forbidden": true,
   "semantic_review_must_not_repeat_objective_machine_facts": true,
   "fact_delta_required_for_new_chapter_reviews": true,
-  "due_cycle_review_exact_chapter_sha_map_required": true
+  "ten_chapter_review_exact_chapter_sha_map_required": true,
+  "unknown_pipeline_defect_result": "MAINTENANCE_REQUIRED"
 }

@@ -19,6 +19,7 @@ from .quality_extensions import attach_quality_extension_to_status, run_quality_
 from .receipts import same_fingerprint, write_receipts
 from .status import build_status
 from .validate_and_promote_project import validate_project
+from .workflow_400_cycle import decide_cycle, is_four_zero
 
 
 @dataclass(frozen=True)
@@ -157,6 +158,23 @@ def dispatch_checked_out_repository(*, repo_root: Path, branch: str, input_commi
                 execute_isolated_review=status.get("status") == "PASS",
             )
             status = _with_quality_block(status, quality) if quality.status != "PASS" else attach_quality_extension_to_status(status, quality.payload)
+            if status.get("status") == "PASS" and is_four_zero(project.manifest, state):
+                numbers = [row.number for row in candidate_rows]
+                decision = decide_cycle(formal_until=formal_until, candidate_numbers=numbers)
+                if not decision.promotion_allowed:
+                    status = build_status(
+                        project_id=status["project_id"], project_path=status["project_path"], branch=status["branch"],
+                        workflow_version=status["workflow_version"], validation_profile=status.get("validation_profile"),
+                        formal_until_before=formal_until, formal_until_after=formal_until, status="MACHINE_CHECKED",
+                        input_commit=status.get("input_commit"), discovered_range=status.get("discovered_range"),
+                        processed_range=status.get("processed_range"), first_blocked_chapter=None, blocking_reasons=(),
+                        chapter_results=status.get("chapter_results", []), validation_results=status.get("validation_results", []),
+                        batch_first_blocked_chapter=None, batch_blocking_reasons=(), needs_owner_action=False, retryable=True,
+                        project_state_sha256=status.get("project_state_sha256"),
+                    )
+                    status["machine_checkpoint_kind"] = decision.checkpoint_kind
+                    status["server_codex_due"] = False
+                    status["formal_promotion_deferred"] = True
             if not allow_promotion:
                 status = _blocked_only_status(status)
         except ProjectIdentityError as exc:
@@ -177,7 +195,14 @@ def dispatch_checked_out_repository(*, repo_root: Path, branch: str, input_commi
         if status["status"] == "IDLE":
             results.append({"project_id": project.identity.project_id, "status": "IDLE", "payload": status, "detail": "NO_MATERIAL_CHANGE"})
             continue
-        if status["status"] == "PASS":
+        if status["status"] == "MACHINE_CHECKED":
+            write_receipts(
+                receipt_dir=receipt_dir,
+                status_payload=status,
+                run_payload=status,
+                failure_payload=None,
+            )
+        elif status["status"] == "PASS":
             try:
                 preflight_successful_promotion(
                     repo_root=repo_root,

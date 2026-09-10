@@ -604,6 +604,7 @@ def main() -> None:
     index = read_json(index_path)
     index_entries = {entry["chapter"]: entry for entry in index.get("chapters", [])}
     formal_until = int(state.get("formal_until", 0) or 0)
+    four_zero = str(state.get("workflow_version") or "") == "4.0.0"
     if int(index.get("formal_until", -1)) != formal_until or len(index_entries) != formal_until:
         fail("EVIDENCE_INDEX_FORMAL_RANGE_MISMATCH", {"state": formal_until, "index": index.get("formal_until"), "entries": len(index_entries)})
 
@@ -744,6 +745,8 @@ def main() -> None:
 
     content_ref = str(continuity.get("last_full_range_review_ref") or "")
     source_ref = str(index.get("latest_source_review_ref") or "")
+    if four_zero:
+        source_ref = ""
     try:
         content_payload = validate_range_review(
             project=project,

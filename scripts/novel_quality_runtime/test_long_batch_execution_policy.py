@@ -63,6 +63,10 @@ def main() -> None:
     version = canonical_version()
     module.validate_config(policy, version)
     module.validate_unique_branch_alignment(unique, policy, version)
+    assert policy["context_window"]["machine_checkpoint_every_chapters"] == 5
+    assert policy["context_window"]["server_codex_review_every_chapters"] == 10
+    assert policy["server_codex"]["ordinary_chapter_review_forbidden"] is True
+    assert policy["server_codex"]["opening_ch001_ch003_review_forbidden"] is True
 
     changed = copy.deepcopy(policy)
     changed["workflow_version"] = "0.0.0"

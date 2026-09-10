@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "4.0.0",
+  "status": "CANONICAL_ACTIVE",
+  "policy_id": "DUAL_ENDPOINT_LONG_MEMORY_TEN_CHAPTER_4_0_0",
+  "roles": {
+    "web": [
+      "planning",
+      "prose",
+      "per_chapter_self_review",
+      "fact_delta",
+      "batch_working_memory",
+      "targeted_prose_revision"
+    ],
+    "server_deterministic": [
+      "git",
+      "schema",
+      "length",
+      "hash",
+      "artifact",
+      "memory_continuity",
+      "checkpoint",
+      "promotion"
+    ],
+    "server_codex": [
+      "one_strong_review_per_ten_chapter_boundary",
+      "targeted_recheck_only_after_findings"
+    ]
+  },
+  "memory": {
+    "formal_ref": "工程元数据/长期记忆.json",
+    "working_ref": "工程元数据/批次工作记忆.json",
+    "required_long_term_sections": [
+      "facts",
+      "character_states",
+      "relationships",
+      "knowledge_boundaries",
+      "open_tasks",
+      "foreshadowing",
+      "promises",
+      "causal_chains"
+    ],
+    "working_memory_must_be_contiguous": true,
+    "read_before_every_chapter": true,
+    "update_after_every_chapter": true
+  },
+  "cadence": {
+    "opening_machine_checkpoint": 3,
+    "machine_checkpoint_interval": 5,
+    "server_codex_review_interval": 10,
+    "formal_promotion_interval": 10,
+    "volume_end_extra_codex": false,
+    "hundred_chapter_extra_codex": false
+  }
+}

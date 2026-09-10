@@ -1,9 +1,9 @@
 {
   "schema_version": "1.1",
-  "policy_id": "WORKFLOW_MIGRATION_POLICY_CURRENT_20260806_314",
-  "workflow_version": "3.1.4",
+  "policy_id": "WORKFLOW_MIGRATION_POLICY_4_0_0",
+  "workflow_version": "4.0.0",
   "status": "CANONICAL_ACTIVE",
-  "purpose": "Prevent compatible active projects from failing only because a patch release introduced new runtime, reliability or layout requirements.",
+  "purpose": "Preserve 3.x historical evidence and require explicit project-local opt-in before activating the 4.0.0 ten-chapter cycle and long-term-memory model.",
   "authority": {
     "project_registry": "workflow/PROJECT_REGISTRY.json",
     "dynamic_state": "project_state_ref from PROJECT_REGISTRY",
@@ -26,7 +26,10 @@
     },
     "receipt_is_evidence_not_trigger": true,
     "failed_receipt_blocks_only_when_corresponding_obligation_still_exists": true,
-    "patch_version_difference_alone_never_creates_migration_obligation": true
+    "patch_version_difference_alone_never_creates_migration_obligation": true,
+    "four_zero_major_upgrade_is_opt_in": true,
+    "three_x_project_may_remain_legacy_without_block": true,
+    "four_zero_migration_must_not_modify_prose": true
   },
   "migration_catalog": [
     {
@@ -157,6 +160,27 @@
         "publication_lock"
       ],
       "receipt_policy": "WRITE_ONLY_WHEN_NON_RECEIPT_ACTION_OR_NEW_ATTESTATION_IS_REQUIRED"
+    },
+    {
+      "from": "3.1.4",
+      "to": "4.0.0",
+      "scope": "EXPLICIT_PROJECT_MIGRATION_ONLY",
+      "actions": [
+        "preserve_all_prose_and_historical_review_evidence",
+        "initialize_formal_long_term_memory_from_verified_existing_material",
+        "initialize_empty_or_current_batch_working_memory",
+        "switch_default_chapter_semantic_owner_to_web_chatgpt",
+        "activate_five_chapter_machine_and_ten_chapter_codex_cadence",
+        "validate_project_under_4_0_0_before_resuming_writing"
+      ],
+      "preserve": [
+        "all_existing_prose",
+        "immutable_prewrite_contracts_and_authorizations",
+        "historical_review_receipts",
+        "master_plan_lock",
+        "publication_lock"
+      ],
+      "receipt_policy": "REQUIRED_BECAUSE_PROJECT_LOCAL_STATE_MODEL_CHANGES"
     }
   ]
 }

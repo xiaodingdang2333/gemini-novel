@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
-  "workflow_version": "3.1.4",
+  "workflow_version": "4.0.0",
   "status": "CANONICAL_ACTIVE",
-  "中文说明": "CURRENT.json 的机器权威字段策略。网页端负责故事、正文和语义判断；服务器质量自动化只负责精确事实、确定性检查、到期隔离审稿和原子晋升。通俗状态卡只做派生展示，不拥有项目状态。",
+  "中文说明": "网页负责故事、正文、逐章自审和逐章工作记忆；服务器负责确定性机器检查、每十章一次独立智能强审和十章质量周期后的原子正式入库。",
   "dynamic_leaf_allowlist": [
     "system.active_project_id",
     "system.active_project_path",
@@ -17,7 +17,7 @@
     "schema_version": "3.2",
     "repository": "xiaodingdang2333/chatgpt-novel-production-system",
     "system": {
-      "workflow_version": "3.1.4",
+      "workflow_version": "4.0.0",
       "workflow_path": "workflow/current",
       "status": "CANONICAL_ACTIVE",
       "human_entry": "workflow/current/当前流程.md",
@@ -51,7 +51,13 @@
       "mode": "EXECUTE_PROJECT_STATE_NEXT_ACTION_TO_TERMINAL_STATE",
       "status_only_response_forbidden": true,
       "current_required_terminal_state": "PROJECT_STATE_NEXT_ACTION_OR_EXPLICIT_GATE_FAILURE",
-      "stop_only_for": ["LOGIN_REQUIRED", "USER_EXCLUSIVE_AUTHORIZATION_REQUIRED", "PLATFORM_HARD_ERROR", "GIT_CONFLICT_REQUIRING_USER_DECISION", "MAJOR_STORY_CHANGE_REQUIRING_USER_DECISION"]
+      "stop_only_for": [
+        "LOGIN_REQUIRED",
+        "USER_EXCLUSIVE_AUTHORIZATION_REQUIRED",
+        "PLATFORM_HARD_ERROR",
+        "GIT_CONFLICT_REQUIRING_USER_DECISION",
+        "MAJOR_STORY_CHANGE_REQUIRING_USER_DECISION"
+      ]
     },
     "execution_policy": {
       "entrypoint": "VERSION.json",
@@ -69,9 +75,10 @@
       "server_quality_autowatch_scope_web_origin": [
         "candidate_exact_byte_binding",
         "deterministic_quality_validation",
-        "sparse_context_isolated_codex_review_when_due",
+        "five_chapter_machine_checkpoint",
+        "ten_chapter_context_isolated_codex_review_when_due",
         "evidence_validation",
-        "atomic_promotion_after_all_exact_receipts_pass"
+        "atomic_promotion_only_after_complete_ten_chapter_quality_cycle"
       ],
       "server_quality_autowatch_trigger": "REGISTERED_PRODUCTION_BRANCH_NON_AUTOMATION_BUSINESS_COMMIT",
       "server_story_decision_authority_web_origin": "NONE",
@@ -82,18 +89,28 @@
       "fanqie_publish_policy": "DRAFT_UPLOAD_ONLY_NEVER_AUTO_PUBLISH"
     },
     "user_visible_execution": {
-      "normal_statuses": ["正在写", "正在检查", "已正式入库"],
+      "normal_statuses": [
+        "正在写",
+        "正在检查",
+        "已正式入库"
+      ],
       "exception_status": "已阻塞",
       "dynamic_state_authority": "工程元数据/PROJECT_STATE.json",
       "status_card_role": "DERIVED_DISPLAY_ONLY",
       "machine_receipts_role": "EVIDENCE_ONLY_NOT_STORY_STATE",
       "machine_codes_hidden_by_default": true,
-      "blocked_report_required_fields": ["发生了什么", "影响到哪一章", "下一步谁处理", "是否需要用户操作"]
+      "blocked_report_required_fields": [
+        "发生了什么",
+        "影响到哪一章",
+        "下一步谁处理",
+        "是否需要用户操作"
+      ]
     },
     "quality_extension": {
       "deterministic_scan_every_candidate_batch": true,
-      "isolated_review_boundaries": [3, 10, 20, 30],
-      "stable_interval_after_ch030": 20,
+      "isolated_review_boundaries": [
+        10
+      ],
       "legacy_opening_retroactive_block": false,
       "calibration_required": true,
       "isolated_reviewer_may_modify_prose": false,
@@ -101,14 +118,29 @@
       "human_reader_claim_forbidden": true,
       "owner_approved_web_review_fallback": true,
       "web_fallback_context_isolated": false,
-      "isolated_review_circuit_breaker": "MANUAL_RESET_AFTER_DEPENDENCY_FAILURE"
+      "isolated_review_circuit_breaker": "MANUAL_RESET_AFTER_DEPENDENCY_FAILURE",
+      "opening_codex_review_required": false,
+      "machine_checkpoint_every_chapters": 5,
+      "stable_interval_after_ch010": 10,
+      "volume_end_extra_codex_call": false,
+      "hundred_chapter_global_scope_folded_into_ten_chapter_review": true,
+      "long_term_memory_required_before_each_chapter": true,
+      "batch_working_memory_refresh_every_chapter": true
     },
     "project_requirements": {
       "new_projects_directory": "项目级要求",
       "default_empty": true,
       "legacy_projects_retroactive_requirement": false,
       "project_creative_rules_override_generic_creative_rules": true,
-      "non_degradable_baselines": ["no_plagiarism_or_protected_copying", "no_forged_human_platform_server_or_model_evidence", "exact_current_text_hash_binding", "git_remote_advance_and_atomic_promotion_safety", "no_force_push_or_destructive_overwrite", "explicit_publication_authorization_required", "no_backdated_project_requirements"]
+      "non_degradable_baselines": [
+        "no_plagiarism_or_protected_copying",
+        "no_forged_human_platform_server_or_model_evidence",
+        "exact_current_text_hash_binding",
+        "git_remote_advance_and_atomic_promotion_safety",
+        "no_force_push_or_destructive_overwrite",
+        "explicit_publication_authorization_required",
+        "no_backdated_project_requirements"
+      ]
     },
     "reliability_hardening": {
       "active_dynamic_state_source": "PROJECT_STATE_ONLY",

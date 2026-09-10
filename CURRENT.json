@@ -2,7 +2,7 @@
   "schema_version": "3.2",
   "repository": "xiaodingdang2333/chatgpt-novel-production-system",
   "system": {
-    "workflow_version": "3.1.4",
+    "workflow_version": "4.0.0",
     "workflow_path": "workflow/current",
     "status": "CANONICAL_ACTIVE",
     "human_entry": "workflow/current/当前流程.md",
@@ -67,9 +67,10 @@
     "server_quality_autowatch_scope_web_origin": [
       "candidate_exact_byte_binding",
       "deterministic_quality_validation",
-      "sparse_context_isolated_codex_review_when_due",
+      "five_chapter_machine_checkpoint",
+      "ten_chapter_context_isolated_codex_review_when_due",
       "evidence_validation",
-      "atomic_promotion_after_all_exact_receipts_pass"
+      "atomic_promotion_only_after_complete_ten_chapter_quality_cycle"
     ],
     "server_quality_autowatch_trigger": "REGISTERED_PRODUCTION_BRANCH_NON_AUTOMATION_BUSINESS_COMMIT",
     "server_story_decision_authority_web_origin": "NONE",
@@ -100,12 +101,8 @@
   "quality_extension": {
     "deterministic_scan_every_candidate_batch": true,
     "isolated_review_boundaries": [
-      3,
-      10,
-      20,
-      30
+      10
     ],
-    "stable_interval_after_ch030": 20,
     "legacy_opening_retroactive_block": false,
     "calibration_required": true,
     "isolated_reviewer_may_modify_prose": false,
@@ -113,7 +110,14 @@
     "human_reader_claim_forbidden": true,
     "owner_approved_web_review_fallback": true,
     "web_fallback_context_isolated": false,
-    "isolated_review_circuit_breaker": "MANUAL_RESET_AFTER_DEPENDENCY_FAILURE"
+    "isolated_review_circuit_breaker": "MANUAL_RESET_AFTER_DEPENDENCY_FAILURE",
+    "opening_codex_review_required": false,
+    "machine_checkpoint_every_chapters": 5,
+    "stable_interval_after_ch010": 10,
+    "volume_end_extra_codex_call": false,
+    "hundred_chapter_global_scope_folded_into_ten_chapter_review": true,
+    "long_term_memory_required_before_each_chapter": true,
+    "batch_working_memory_refresh_every_chapter": true
   },
   "project_requirements": {
     "new_projects_directory": "项目级要求",
