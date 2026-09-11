@@ -47,6 +47,8 @@ def update_version():
     data["previous_canonical_version"] = "3.1.4"
     data["effective_ruleset_id"] = RULESET
     data["compatibility"] = "OPT_IN_PROJECT_MIGRATION_WITH_3_X_HISTORY_PRESERVED"
+    data.setdefault("intent_routing", {}).setdefault("long_novel", {})["workflow_version"] = VERSION
+    data["workflow_family_rule"] = "Only one active version is allowed inside each workflow family. Long-novel 4.0.0 and short-story 1.0 are separate intent-routed workflow families."
     versions = list(data.get("compatible_project_workflow_versions") or [])
     if VERSION not in versions:
         versions.append(VERSION)
