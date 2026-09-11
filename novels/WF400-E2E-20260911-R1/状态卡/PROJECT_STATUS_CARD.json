@@ -1,7 +1,7 @@
 {
   "project_id": "WF400-E2E-20260911-R1",
   "workflow_version": "4.0.0",
-  "current_phase": "P3_BOOK_DIRECTION",
+  "current_phase": "P4_MASTER_PLAN",
   "completed": [
     "P1用户立项确认",
     "P1仓库物化",
@@ -9,17 +9,19 @@
     "P2市场知识库覆盖检查",
     "P2完整结构化知识检索",
     "P2外部撞题筛查",
-    "P2三方向研究"
+    "P3用户选择A「零号用水户」",
+    "P3创意核心锁定",
+    "P3角色命名门通过"
   ],
-  "current_action": "WAITING_FOR_HUMAN_BOOK_DIRECTION_CONFIRMATION",
-  "current_owner": "USER",
-  "why_stopped": "P3_BOOK_DIRECTION_CONFIRMATION_IS_HUMAN_ONLY",
-  "user_action_required": true,
-  "user_action": "选择 A「零号用水户」、B「注销充电桩还在扣费」或 C「工厂停产前十天」",
-  "next_automatic_step": "用户确认后锁定CREATIVE_CORE并执行角色命名门，然后进入P4总纲。",
+  "current_action": "BUILD_MASTER_PLAN_OPTIONS",
+  "current_owner": "WEB_CHATGPT",
+  "why_stopped": "P3_COMPLETE_ENTERING_P4",
+  "user_action_required": false,
+  "user_action": "",
+  "next_automatic_step": "生成P4总纲与卷规划候选；到总纲人工确认门再停止。",
   "internal_details_ref": "工程元数据/PROJECT_STATE.json",
-  "updated_at": "2026-09-11T22:08:00+08:00",
-  "phase": "P3_BOOK_DIRECTION",
-  "next_action": "等待用户选择A/B/C",
-  "plain_status": "P2研究完成，旧的未来故障工单方向因公开高相似撞题已淘汰。现在只等待用户在A/B/C三个新方向中选择一个。生产调度仍停止。"
+  "updated_at": "2026-09-11T22:22:00+08:00",
+  "phase": "P4_MASTER_PLAN",
+  "next_action": "生成P4总纲方案",
+  "plain_status": "你已经选择A「零号用水户」。方向、创意核心和男主沈泊川已锁定，角色命名门通过。项目现在进入P4总纲设计，生产调度仍停止。"
 }
