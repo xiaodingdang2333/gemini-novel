@@ -4,16 +4,28 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.novel_automation.git_review_receipt import (
+    REQUIRED_DIMENSIONS,
+    load_and_validate_receipt,
+)
 from scripts.novel_automation.semantic_evidence import (
     FOUR_ZERO_FACT_DELTA_KEYS,
     validate_four_zero_fact_delta,
     validate_legacy_fact_delta,
 )
-from scripts.novel_automation.validation_plan import resolve_chapter_artifact
+from scripts.novel_automation.validation_plan import (
+    required_gates_for_profile,
+    resolve_chapter_artifact,
+)
 from scripts.novel_automation.workflow_400_cycle import (
     BATCH_WORKING_MEMORY_REF,
     LONG_TERM_MEMORY_REF,
@@ -214,22 +226,39 @@ def build_four_zero_migration_payloads(
             raise FourZeroMigrationError(f"MIGRATION_REVIEW_RESOLUTION_FAILED:{chapter}:{exc}") from exc
         if not review_path.is_file():
             raise FourZeroMigrationError(f"MIGRATION_REVIEW_MISSING:{chapter}")
+        try:
+            profile_gates = tuple(
+                gate for gate in required_gates_for_profile(str(manifest.get("validation_profile") or ""))
+                if gate not in {"chapter_task", "write_authorization", "length_contract"}
+            )
+        except Exception as exc:
+            raise FourZeroMigrationError(f"MIGRATION_VALIDATION_PROFILE_INVALID:{exc}") from exc
+        semantic_gates = tuple(dict.fromkeys((*REQUIRED_DIMENSIONS, *profile_gates)))
+        semantic = load_and_validate_receipt(
+            project_root=project,
+            manifest=manifest,
+            chapter=chapter,
+            draft_path=draft,
+            required_dimensions=semantic_gates,
+            receipt_path=review_path,
+            semantic_review_executor=str(manifest.get("semantic_review_executor") or ""),
+        )
+        if semantic.status != "PASS" or semantic.fact_delta is None:
+            raise FourZeroMigrationError(
+                f"MIGRATION_REVIEW_INVALID:{chapter}:{','.join(semantic.required_revisions)}"
+            )
+        schema_version = str(semantic.receipt_schema_version or "")
+        delta = _normalize_fact_delta(semantic.fact_delta, schema_version=schema_version)
         review = _read_json(review_path)
-        schema_version = str(review.get("schema_version") or "")
-        if (
-            review.get("project_id") != project_id
-            or review.get("chapter") != chapter
-            or review.get("draft_sha256") != draft_sha
-            or review.get("review_result") not in {"PASS", "PASS_WITH_OWNER_APPROVAL"}
-        ):
-            raise FourZeroMigrationError(f"MIGRATION_REVIEW_BINDING_INVALID:{chapter}")
-        delta = _normalize_fact_delta(review.get("fact_delta"), schema_version=schema_version)
+        review_result = str(review.get("review_result") or "")
+        if review_result not in {"PASS", "PASS_WITH_OWNER_APPROVAL"}:
+            raise FourZeroMigrationError(f"MIGRATION_REVIEW_RESULT_INVALID:{chapter}:{review_result}")
         working_rows.append({
             "chapter": chapter,
             "draft_sha256": draft_sha,
             "review_ref": review_path.relative_to(project).as_posix(),
-            "review_sha256": _sha256(review_path),
-            "review_result": review["review_result"],
+            "review_sha256": str(semantic.receipt_sha256 or ""),
+            "review_result": review_result,
             "review_origin": "HISTORICAL_PRESERVED",
             "fact_delta": delta,
         })
