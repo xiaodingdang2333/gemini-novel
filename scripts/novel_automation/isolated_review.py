@@ -15,6 +15,7 @@ from .quality_extension_common import (
     _atomic_write_json, _canonical_sha256, _chapter_range_name, _load_json, _safe_relative,
     _sha256_bytes, _sha256_text,
 )
+from .workflow_400_cycle import LONG_TERM_MEMORY_REF, REQUIRED_LONG_TERM_SECTIONS
 
 DEFAULT_MAX_TARGETED_RECHECKS = 3
 _CONVERGENCE_STATUSES = {"TARGETED_RECHECK_REQUIRED", "PASS", "MANUAL_ADJUDICATION_REQUIRED"}
@@ -135,6 +136,7 @@ def _find_optional_context(
     chapters: list[ChapterInput],
     receipt_directory: str,
     four_zero_project: bool,
+    formal_directory: str = "正文",
 ) -> list[Path]:
     candidates = [
         project_root / "工程元数据/CREATIVE_CORE.json", project_root / "工程元数据/BOOK_PROMISE.json",
@@ -145,6 +147,27 @@ def _find_optional_context(
         project_root / "发布资料/简介.md", project_root / "发布资料/书名与作者.md",
     ]
     if four_zero_project:
+        long_memory_path = project_root / LONG_TERM_MEMORY_REF
+        if long_memory_path.is_file():
+            try:
+                long_memory = _load_json(long_memory_path)
+            except (OSError, ValueError, json.JSONDecodeError):
+                long_memory = {}
+            history = long_memory.get("history_index") if isinstance(long_memory, dict) else None
+            if isinstance(history, list):
+                refs = {
+                    str(ref)
+                    for row in history if isinstance(row, dict)
+                    and str(row.get("section") or "") in REQUIRED_LONG_TERM_SECTIONS
+                    for ref in (row.get("chapter_refs") or [])
+                    if isinstance(ref, str)
+                }
+                formal_root = project_root / formal_directory
+                for chapter in sorted(refs):
+                    matches = sorted(formal_root.glob(f"{chapter}_*.md"))
+                    if len(matches) == 1:
+                        candidates.append(matches[0])
+
         state_path = project_root / "工程元数据/PROJECT_STATE.json"
         if state_path.is_file():
             candidates.append(state_path)
@@ -250,7 +273,7 @@ def _build_review_packet(
     receipt_directory: str, temp_root: Path, review_mode: str = "FULL_REVIEW",
     prior_review: dict[str, Any] | None = None, targeted_round: int | None = None,
     max_targeted_rechecks: int | None = None, changed_chapters: list[str] | None = None,
-    four_zero_project: bool = False,
+    four_zero_project: bool = False, formal_directory: str = "正文",
 ) -> dict[str, Any]:
     text_parts = [f"\n\n<!-- {chapter.chapter} -->\n\n{chapter.text.strip()}\n" for chapter in chapters]
     (temp_root / "ANONYMIZED_TEXT.md").write_text("".join(text_parts), encoding="utf-8")
@@ -269,6 +292,7 @@ def _build_review_packet(
         chapters=chapters,
         receipt_directory=receipt_directory,
         four_zero_project=four_zero_project,
+        formal_directory=formal_directory,
     ):
         target_name = "CONTEXT_" + re.sub(r"[^A-Za-z0-9._-]", "_", _safe_relative(project_root, source))
         target = temp_root / target_name
@@ -287,6 +311,10 @@ def _build_review_packet(
         "schema_version": "1.0", "policy_version": ISOLATED_REVIEW_POLICY_VERSION,
         **_current_metadata(chapters=chapters, requirements=requirements, review_reason=review_reason),
         "requirements_present": not requirements.get("is_empty", True), "context_files": context_files,
+        "historical_prose_refs": [
+            row["source_ref"] for row in context_files
+            if str(row.get("source_ref") or "").startswith(f"{formal_directory.rstrip('/')}/CH")
+        ],
         "review_profile": "FOUR_ZERO_TEN_CHAPTER" if four_zero_project else "LEGACY",
         "review_mode": review_mode,
         "targeted_recheck_round": targeted_round if review_mode == "TARGETED_RECHECK" else None,
@@ -517,6 +545,7 @@ def _evidence(*, project_root: Path, receipt_path: Path, payload: dict[str, Any]
 def run_isolated_review(
     *, project_root: Path, chapters: list[ChapterInput], requirements: dict[str, Any],
     receipt_directory: str, review_reason: str, four_zero_project: bool = False,
+    formal_directory: str = "正文",
 ) -> tuple[list[str], dict[str, Any] | None]:
     command = os.environ.get("NOVEL_ISOLATED_REVIEW_COMMAND", "").strip()
     if not command:
@@ -619,7 +648,7 @@ def run_isolated_review(
             review_reason=review_reason, receipt_directory=receipt_directory, temp_root=temp_root,
             review_mode=review_mode, prior_review=prior_review, targeted_round=targeted_round,
             max_targeted_rechecks=maximum, changed_chapters=changed_chapters,
-            four_zero_project=four_zero_project,
+            four_zero_project=four_zero_project, formal_directory=formal_directory,
         )
         timeout = int(os.environ.get("NOVEL_ISOLATED_REVIEW_TIMEOUT_SECONDS", "900"))
         try:
