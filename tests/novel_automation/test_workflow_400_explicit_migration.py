@@ -4,6 +4,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from scripts.novel_quality_runtime.apply_four_zero_project_migration import (
@@ -44,6 +45,8 @@ class ExplicitFourZeroMigrationTests(unittest.TestCase):
             "workflow_version": "3.1.4",
             "draft_directory": "草稿",
             "formal_directory": "正文",
+            "language": "zh-CN",
+            "validation_profile": "chinese-commercial-fiction",
             "semantic_review_executor": "SERVER_CODEX",
             "artifact_layout": {
                 "review_receipt": {
@@ -61,12 +64,43 @@ class ExplicitFourZeroMigrationTests(unittest.TestCase):
                 encoding="utf-8",
             )
             draft_sha = hashlib.sha256(draft.read_bytes()).hexdigest()
+            now = datetime(2026, 9, 1, 12, number, tzinfo=timezone.utc)
+            started = now - timedelta(minutes=2)
+            dimensions = {}
+            for index, name in enumerate((
+                "native_language_quality",
+                "continuity",
+                "character_consistency",
+                "pacing_and_paid_hook",
+                "creative_craft",
+                "source_contamination",
+                "originality_risk",
+                "chinese_readability",
+                "platform_readability",
+            )):
+                dimensions[name] = {
+                    "result": "PASS",
+                    "findings": [f"维度{name}已完整检查，第{number}章证据编号{index}明确且不重复。"],
+                }
+            draft_bytes = draft.read_bytes()
             write_json(project / "章节审查" / f"{chapter}_GIT_REVIEW_RECEIPT.json", {
                 "schema_version": "2.1",
                 "project_id": "demo",
                 "chapter": chapter,
                 "draft_sha256": draft_sha,
+                "draft_byte_count": len(draft_bytes),
+                "reviewer_type": "SERVER_CODEX_CHAPTER_REVIEW",
                 "review_result": "PASS",
+                "reviewed_at": now.isoformat(),
+                "review_execution": {
+                    "full_text_read": True,
+                    "started_at": started.isoformat(),
+                    "completed_at": now.isoformat(),
+                    "source_byte_count": len(draft_bytes),
+                    "source_line_count": len(draft_bytes.decode("utf-8").splitlines()),
+                    "review_session_id": f"migration-history-review-{number:04d}",
+                },
+                "dimensions": dimensions,
                 "fact_delta": {
                     "facts_added": [f"第{number}章已经建立历史事实"],
                     "debts_opened": [],
@@ -74,6 +108,8 @@ class ExplicitFourZeroMigrationTests(unittest.TestCase):
                     "character_state_changes": [],
                     "relationship_state_changes": [],
                 },
+                "findings": [f"第{number}章历史审核已经逐项核对正文、连续性与原创风险。"],
+                "owner_approval": {"status": "NOT_REQUIRED"},
             })
         return project, project_path
 
