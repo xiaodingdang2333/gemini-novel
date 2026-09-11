@@ -14,7 +14,11 @@ from .project_identity import (
 )
 from .promotion import apply_successful_promotion
 from .promotion_finalize import finalize_promoted_project, rollback_project_on_error
-from .promotion_preflight import PromotionPreflightError, preflight_successful_promotion
+from .promotion_preflight import (
+    PromotionPreflightError,
+    preflight_promotion_closure_inputs,
+    preflight_successful_promotion,
+)
 from .quality_extensions import attach_quality_extension_to_status, run_quality_extensions
 from .receipts import same_fingerprint, write_receipts
 from .status import build_status
@@ -171,6 +175,23 @@ def dispatch_checked_out_repository(*, repo_root: Path, branch: str, input_commi
                         needs_owner_action=False, retryable=True,
                         project_state_sha256=status.get("project_state_sha256"),
                     )
+
+            if (
+                cycle_error is None
+                and status.get("status") == "PASS"
+                and decision is not None
+                and decision.codex_review_due
+            ):
+                try:
+                    preflight_promotion_closure_inputs(
+                        repo_root=repo_root,
+                        project_root=project.root,
+                        manifest=project.manifest,
+                        project_state_path=state_path,
+                        status_payload=status,
+                    )
+                except PromotionPreflightError as exc:
+                    status = _promotion_preflight_blocked_status(status, exc)
 
             if cycle_error is None:
                 execute_isolated_review = status.get("status") == "PASS"
