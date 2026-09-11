@@ -36,13 +36,15 @@ def decide_cycle(*, formal_until: int, candidate_numbers: list[int]) -> CycleDec
         raise ValueError("FOUR_ZERO_CANDIDATE_RANGE_NOT_CONTIGUOUS")
     end = candidate_numbers[-1]
     offset = end - formal_until
+    if offset > 10:
+        raise ValueError(f"FOUR_ZERO_QUALITY_BOUNDARY_EXCEEDED:{formal_until}:{end}")
     if formal_until == 0 and end == 3:
         return CycleDecision(end, True, False, False, "OPENING_THREE")
     if offset == 5:
         return CycleDecision(end, True, False, False, "FIVE_CHAPTER")
     if offset == 10:
         return CycleDecision(end, True, True, True, "TEN_CHAPTER")
-    raise ValueError(f"FOUR_ZERO_UNSUPPORTED_CANDIDATE_ENDPOINT:{formal_until}:{end}")
+    return CycleDecision(end, False, False, False, "IN_PROGRESS")
 
 
 def validate_long_term_memory(payload: dict[str, Any], *, project_id: str, formal_until: int) -> list[str]:
