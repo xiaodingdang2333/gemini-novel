@@ -65,6 +65,44 @@ def bind_authorization_to_contract(
     return bound
 
 
+def _chapter_sha_map(directory: Path, numbers: range) -> dict[str, str]:
+    result: dict[str, str] = {}
+    for number in numbers:
+        chapter = f"CH{number:03d}"
+        matches = sorted(directory.glob(f"{chapter}_*.md"))
+        if len(matches) != 1:
+            raise ValueError(f"PREWRITE_PROSE_INPUT_INVALID:{chapter}:{len(matches)}")
+        result[chapter] = hashlib.sha256(matches[0].read_bytes()).hexdigest()
+    return result
+
+
+def prewrite_prose_input_hashes(
+    *,
+    project_root: Path,
+    formal_directory: str,
+    draft_directory: str,
+    formal_until: int,
+    chapter_number: int,
+    recent_formal_window: int = 10,
+) -> tuple[str, str]:
+    if formal_until < 0 or chapter_number <= formal_until:
+        raise ValueError("PREWRITE_PROSE_INPUT_RANGE_INVALID")
+    if recent_formal_window < 1:
+        raise ValueError("PREWRITE_RECENT_FORMAL_WINDOW_INVALID")
+    formal_start = max(1, formal_until - recent_formal_window + 1)
+    formal_map = (
+        _chapter_sha_map(project_root / formal_directory, range(formal_start, formal_until + 1))
+        if formal_until >= 1
+        else {}
+    )
+    candidate_map = (
+        _chapter_sha_map(project_root / draft_directory, range(formal_until + 1, chapter_number))
+        if chapter_number > formal_until + 1
+        else {}
+    )
+    return canonical_sha256(formal_map), canonical_sha256(candidate_map)
+
+
 def validate_prewrite_integrity(
     *,
     project_root: Path,
@@ -73,6 +111,8 @@ def validate_prewrite_integrity(
     authorization_path: Path,
     project_state: dict[str, Any] | None = None,
     four_zero_project: bool = False,
+    formal_directory: str = "正文",
+    draft_directory: str = "草稿",
 ) -> list[str]:
     """Validate current immutable contract and authorization integrity before quality review.
 
@@ -154,5 +194,21 @@ def validate_prewrite_integrity(
                     reasons.append("AUTHORIZATION_MEMORY_READ_ATTESTATION_MISSING")
             except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
                 reasons.append("AUTHORIZATION_BATCH_WORKING_MEMORY_PREFIX_INVALID")
+
+        try:
+            number = int(chapter[2:])
+            expected_formal_sha, expected_candidate_sha = prewrite_prose_input_hashes(
+                project_root=project_root,
+                formal_directory=formal_directory,
+                draft_directory=draft_directory,
+                formal_until=int(state.get("formal_until", 0) or 0),
+                chapter_number=number,
+            )
+            if authorization.get("recent_formal_prose_sha256") != expected_formal_sha:
+                reasons.append("AUTHORIZATION_RECENT_FORMAL_PROSE_SHA_MISMATCH")
+            if authorization.get("prior_candidate_prose_sha256") != expected_candidate_sha:
+                reasons.append("AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH")
+        except (OSError, ValueError):
+            reasons.append("AUTHORIZATION_PROSE_INPUT_BINDING_INVALID")
 
     return list(dict.fromkeys(reasons))
