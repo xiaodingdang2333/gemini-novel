@@ -39,7 +39,7 @@ def main():
     assert validate_long_term_memory(long_memory, project_id="demo", formal_until=0) == []
     working = {"schema_version":"1.0","project_id":"demo","base_formal_until":0,"chapters":[]}
     for n in range(1,4):
-        working["chapters"].append({"chapter":f"CH{n:03d}","web_self_review_result":"PASS","fact_delta":{key:[] for key in ("facts_added","debts_opened","debts_resolved","character_state_changes","relationship_changes","knowledge_changes","tasks_opened","tasks_resolved","foreshadowing_opened","foreshadowing_resolved","promises_opened","promises_resolved","causal_links_added")}})
+        working["chapters"].append({"chapter":f"CH{n:03d}","web_self_review_result":"PASS","fact_delta":{key:[] for key in ("facts_added","debts_opened","debts_resolved","character_state_changes","relationship_state_changes","knowledge_changes","tasks_opened","tasks_resolved","foreshadowing_opened","foreshadowing_resolved","promises_opened","promises_resolved","causal_links_added")}})
     assert validate_batch_working_memory(working, project_id="demo", base_formal_until=0, candidate_numbers=[1,2,3]) == []
     template = json.loads((ROOT / "workflow/current/NEW_PROJECT_AUTOMATION_MANIFEST.template.json").read_text(encoding="utf-8"))
     assert template["workflow_version"] == "4.0.0"
@@ -59,6 +59,13 @@ def main():
 
     upload_schema = json.loads((ROOT / "server-integration/schemas/project-upload-fields.schema.json").read_text(encoding="utf-8"))
     assert "enum" not in upload_schema["properties"]["workflow_version"]
+
+    long_schema = json.loads((ROOT / "workflow/current/LONG_TERM_MEMORY.schema.json").read_text(encoding="utf-8"))
+    batch_schema = json.loads((ROOT / "workflow/current/BATCH_WORKING_MEMORY.schema.json").read_text(encoding="utf-8"))
+    assert "open_debts" in long_schema["required"]
+    batch_delta_required = batch_schema["properties"]["chapters"]["items"]["properties"]["fact_delta"]["required"]
+    assert "relationship_state_changes" in batch_delta_required
+    assert "relationship_changes" not in batch_delta_required
 
     standard = json.loads((ROOT / "workflow/current/PROJECT_LAYOUT_STANDARD.json").read_text(encoding="utf-8"))
     profile = standard["profiles"]["CURRENT"]
