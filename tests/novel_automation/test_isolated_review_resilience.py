@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
+from scripts.novel_automation.isolated_review import _build_review_packet
 from scripts.novel_automation.isolated_review_resilience import (
     _metadata,
     run_resilient_isolated_review,
@@ -36,6 +37,62 @@ def write_json(path: Path, payload: dict) -> None:
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+class FourZeroHistoricalContextTests(unittest.TestCase):
+    def test_only_history_indexed_formal_prose_enters_review_packet(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            formal = root / "正文"
+            formal.mkdir()
+            indexed = formal / "CH001_旧章.md"
+            unindexed = formal / "CH002_无关旧章.md"
+            indexed.write_text("# 第一章\n\n被索引的旧章事实。\n", encoding="utf-8")
+            unindexed.write_text("# 第二章\n\n不应进入资料包。\n", encoding="utf-8")
+            metadata_dir = root / "工程元数据"
+            metadata_dir.mkdir()
+            write_json(metadata_dir / "长期记忆.json", {
+                "schema_version": "1.0",
+                "project_id": "book",
+                "formal_until": 10,
+                "facts": ["第一章的重要事实"],
+                "character_states": [],
+                "relationships": [],
+                "knowledge_boundaries": [],
+                "open_tasks": [],
+                "open_debts": [],
+                "foreshadowing": [],
+                "promises": [],
+                "causal_chains": [],
+                "history_index": [{
+                    "section": "facts",
+                    "memory_item": "第一章的重要事实",
+                    "chapter_refs": ["CH001"],
+                }],
+            })
+            write_json(metadata_dir / "批次工作记忆.json", {
+                "schema_version": "1.0",
+                "project_id": "book",
+                "base_formal_until": 10,
+                "chapters": [],
+            })
+            chapter = make_chapter(root, 20, "第二十章候选正文")
+            packet = root / "packet"
+            packet.mkdir()
+            packet_metadata = _build_review_packet(
+                project_root=root,
+                chapters=[chapter],
+                requirements={"is_empty": True, "source_files": [], "requirements_sha256": "b" * 64},
+                review_reason="BOUNDARY_CH020",
+                receipt_directory="audits",
+                temp_root=packet,
+                four_zero_project=True,
+                formal_directory="正文",
+            )
+            self.assertEqual(packet_metadata["historical_prose_refs"], ["正文/CH001_旧章.md"])
+            refs = {row["source_ref"] for row in packet_metadata["context_files"]}
+            self.assertIn("正文/CH001_旧章.md", refs)
+            self.assertNotIn("正文/CH002_无关旧章.md", refs)
 
 
 class CircuitBreakerTests(unittest.TestCase):
