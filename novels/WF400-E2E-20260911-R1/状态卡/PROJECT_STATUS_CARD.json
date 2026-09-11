@@ -1,22 +1,25 @@
 {
   "project_id": "WF400-E2E-20260911-R1",
   "workflow_version": "4.0.0",
-  "current_phase": "P1_PROJECT_BRIEF",
+  "current_phase": "P3_BOOK_DIRECTION",
   "completed": [
     "P1用户立项确认",
-    "P1仓库项目物化",
-    "P1项目注册",
-    "P1立项卡哈希绑定"
+    "P1仓库物化",
+    "P2三路创意种子",
+    "P2市场知识库覆盖检查",
+    "P2完整结构化知识检索",
+    "P2外部撞题筛查",
+    "P2三方向研究"
   ],
-  "current_action": "READY_FOR_P2_RESEARCH",
-  "current_owner": "WEB_CHATGPT",
-  "why_stopped": "P1_MATERIALIZED_BEFORE_P2",
-  "user_action_required": false,
-  "user_action": "",
-  "next_automatic_step": "执行P2研究与创意种子",
+  "current_action": "WAITING_FOR_HUMAN_BOOK_DIRECTION_CONFIRMATION",
+  "current_owner": "USER",
+  "why_stopped": "P3_BOOK_DIRECTION_CONFIRMATION_IS_HUMAN_ONLY",
+  "user_action_required": true,
+  "user_action": "选择 A「零号用水户」、B「注销充电桩还在扣费」或 C「工厂停产前十天」",
+  "next_automatic_step": "用户确认后锁定CREATIVE_CORE并执行角色命名门，然后进入P4总纲。",
   "internal_details_ref": "工程元数据/PROJECT_STATE.json",
-  "updated_at": "2026-09-11T21:58:00+08:00",
-  "phase": "P1_PROJECT_BRIEF",
-  "next_action": "进入P2研究与创意种子",
-  "plain_status": "4.0.0专用验收小说已经完成P1立项和仓库创建。尚未开始写正文，生产调度继续保持停止。"
+  "updated_at": "2026-09-11T22:08:00+08:00",
+  "phase": "P3_BOOK_DIRECTION",
+  "next_action": "等待用户选择A/B/C",
+  "plain_status": "P2研究完成，旧的未来故障工单方向因公开高相似撞题已淘汰。现在只等待用户在A/B/C三个新方向中选择一个。生产调度仍停止。"
 }
