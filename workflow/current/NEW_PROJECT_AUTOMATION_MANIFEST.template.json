@@ -19,15 +19,13 @@
   "chapter_naming_pattern": "CH{number:03d}_*.md",
   "quality_extension": {
     "enabled": true,
-    "opening_review_required": true,
+    "opening_review_required": false,
     "initial_boundaries": [
-      10,
-      20,
-      30
+      10
     ],
-    "stable_interval": 20,
+    "stable_interval": 10,
     "recent_formal_window": 20,
-    "web_session_handoff_interval": 10,
+    "web_session_handoff_interval": 0,
     "hard_warning_codes": []
   },
   "project_requirements": {
@@ -74,5 +72,6 @@
         "{chapter}_GIT_REVIEW_RECEIPT.json"
       ]
     }
-  }
+  },
+  "semantic_review_executor": "WEB_CHATGPT"
 }
