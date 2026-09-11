@@ -9,7 +9,15 @@ from pathlib import Path
 
 CURRENT_ADDITIONS = {
     "workflow/current/DUAL_ENDPOINT_TEN_CHAPTER_POLICY.json": "machine_policy",
+    "workflow/current/LONG_TERM_MEMORY.schema.json": "schema",
+    "workflow/current/BATCH_WORKING_MEMORY.schema.json": "schema",
+    "workflow/current/GIT_REVIEW_RECEIPT.schema.json": "schema",
+    "workflow/current/AUTOMATION_MANIFEST.schema.json": "schema",
+    "workflow/current/AUTOMATION_STATUS.schema.json": "schema",
     "scripts/novel_automation/workflow_400_cycle.py": "runtime",
+    "scripts/novel_automation/promotion.py": "runtime",
+    "scripts/novel_quality_runtime/apply_four_zero_project_migration.py": "runtime",
+    "tests/novel_automation/test_workflow_400_explicit_migration.py": "test",
     "tests/novel_automation/test_workflow_400_dual_endpoint.py": "test",
     "scripts/novel_quality_runtime/review_evidence.py": "runtime",
     "scripts/novel_quality_runtime/validate_quality_authority.py": "runtime",
