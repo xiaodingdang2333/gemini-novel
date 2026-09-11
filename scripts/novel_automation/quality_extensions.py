@@ -13,7 +13,7 @@ from .ai_texture import scan_ai_texture
 from .project_requirements import collect_project_requirements, _validate_requirements_compliance
 from .isolated_review import _combined_batch_sha, _review_trigger, isolated_review_due
 from .isolated_review_resilience import run_resilient_isolated_review
-from .workflow_400_cycle import validate_four_zero_project_memory
+from .workflow_400_cycle import is_four_zero, validate_four_zero_project_memory
 
 
 def _quality_config(manifest: dict[str, Any], project_state: dict[str, Any]) -> dict[str, Any]:
@@ -21,7 +21,7 @@ def _quality_config(manifest: dict[str, Any], project_state: dict[str, Any]) -> 
     if isinstance(raw, dict):
         config = dict(raw)
         config.setdefault("enabled", True)
-        if str(manifest.get("workflow_version") or "") == "4.0.0":
+        if is_four_zero(manifest, project_state):
             config["enabled"] = True
             config["opening_review_required"] = False
             config["initial_boundaries"] = [10]
@@ -148,7 +148,7 @@ def run_quality_extensions(
     overrides = requirements.get("structured_overrides") or {}
     if isinstance(overrides.get("quality_extension"), dict):
         merged = dict(config); merged.update(overrides["quality_extension"]); config = merged
-    if str(manifest.get("workflow_version") or "") == "4.0.0":
+    if is_four_zero(manifest, project_state):
         # The 4.0 model-call budget and promotion cadence are non-degradable.
         # Project creative requirements may strengthen content checks, but may
         # not disable quality extension or create extra/missing Codex boundaries.
@@ -166,7 +166,7 @@ def run_quality_extensions(
         chapters=chapters, requirements=requirements, config=config,
     ))
 
-    if str(manifest.get("workflow_version") or "") == "4.0.0":
+    if is_four_zero(manifest, project_state):
         blockers.extend(validate_four_zero_project_memory(
             project_root=project_root,
             project_id=str(manifest.get("project_id") or ""),
@@ -199,7 +199,7 @@ def run_quality_extensions(
     )
     blockers.extend(compliance_reasons)
 
-    if str(manifest.get("workflow_version") or "") == "4.0.0":
+    if is_four_zero(manifest, project_state):
         forced, forced_reason, trigger_reasons = False, None, []
     else:
         forced, forced_reason, trigger_reasons = _review_trigger(project_root, chapters)
