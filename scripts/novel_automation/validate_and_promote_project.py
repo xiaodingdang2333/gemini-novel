@@ -219,6 +219,10 @@ def _validate_one_plan(
             chapter=plan.chapter,
             draft_path=plan.draft_path,
             required_dimensions=semantic_gates,
+            semantic_review_executor=(
+                "WEB_CHATGPT" if is_four_zero(manifest, project_state)
+                else str(manifest.get("semantic_review_executor") or "")
+            ),
         )
     elif review_mode is not None:
         from .semantic_review import SemanticReviewResult
