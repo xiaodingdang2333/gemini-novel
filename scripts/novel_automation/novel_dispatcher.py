@@ -152,29 +152,52 @@ def dispatch_checked_out_repository(*, repo_root: Path, branch: str, input_commi
                 project_root=project.root, manifest=project.manifest, project_state=state,
                 branch=branch, input_commit=input_commit, reviewer=reviewer,
             )
-            quality = run_quality_extensions(
-                project_root=project.root, manifest=project.manifest, project_state=state,
-                candidate_paths=[row.path for row in candidate_rows],
-                execute_isolated_review=status.get("status") == "PASS",
-            )
-            status = _with_quality_block(status, quality) if quality.status != "PASS" else attach_quality_extension_to_status(status, quality.payload)
+            decision = None
+            cycle_error = None
             if status.get("status") == "PASS" and is_four_zero(project.manifest, state):
                 numbers = [row.number for row in candidate_rows]
-                decision = decide_cycle(formal_until=formal_until, candidate_numbers=numbers)
-                if not decision.promotion_allowed:
+                try:
+                    decision = decide_cycle(formal_until=formal_until, candidate_numbers=numbers)
+                except ValueError as exc:
+                    cycle_error = str(exc)
                     status = build_status(
                         project_id=status["project_id"], project_path=status["project_path"], branch=status["branch"],
                         workflow_version=status["workflow_version"], validation_profile=status.get("validation_profile"),
-                        formal_until_before=formal_until, formal_until_after=formal_until, status="MACHINE_CHECKED",
+                        formal_until_before=formal_until, formal_until_after=formal_until, status="BLOCKED",
                         input_commit=status.get("input_commit"), discovered_range=status.get("discovered_range"),
-                        processed_range=status.get("processed_range"), first_blocked_chapter=None, blocking_reasons=(),
-                        chapter_results=status.get("chapter_results", []), validation_results=status.get("validation_results", []),
-                        batch_first_blocked_chapter=None, batch_blocking_reasons=(), needs_owner_action=False, retryable=True,
+                        processed_range=None, first_blocked_chapter=None, blocking_reasons=(cycle_error,),
+                        chapter_results=(), validation_results=status.get("validation_results", []),
+                        batch_first_blocked_chapter=None, batch_blocking_reasons=(cycle_error,),
+                        needs_owner_action=False, retryable=True,
                         project_state_sha256=status.get("project_state_sha256"),
                     )
-                    status["machine_checkpoint_kind"] = decision.checkpoint_kind
-                    status["server_codex_due"] = False
-                    status["formal_promotion_deferred"] = True
+
+            if cycle_error is None:
+                execute_isolated_review = status.get("status") == "PASS"
+                if decision is not None:
+                    execute_isolated_review = execute_isolated_review and decision.codex_review_due
+                quality = run_quality_extensions(
+                    project_root=project.root, manifest=project.manifest, project_state=state,
+                    candidate_paths=[row.path for row in candidate_rows],
+                    execute_isolated_review=execute_isolated_review,
+                )
+                status = _with_quality_block(status, quality) if quality.status != "PASS" else attach_quality_extension_to_status(status, quality.payload)
+
+            if status.get("status") == "PASS" and decision is not None and not decision.promotion_allowed:
+                status = build_status(
+                    project_id=status["project_id"], project_path=status["project_path"], branch=status["branch"],
+                    workflow_version=status["workflow_version"], validation_profile=status.get("validation_profile"),
+                    formal_until_before=formal_until, formal_until_after=formal_until, status="MACHINE_CHECKED",
+                    input_commit=status.get("input_commit"), discovered_range=status.get("discovered_range"),
+                    processed_range=status.get("processed_range"), first_blocked_chapter=None, blocking_reasons=(),
+                    chapter_results=status.get("chapter_results", []), validation_results=status.get("validation_results", []),
+                    batch_first_blocked_chapter=None, batch_blocking_reasons=(), needs_owner_action=False, retryable=True,
+                    project_state_sha256=status.get("project_state_sha256"),
+                )
+                status["machine_checkpoint_kind"] = decision.checkpoint_kind
+                status["machine_checkpoint_due"] = decision.machine_checkpoint_due
+                status["server_codex_due"] = decision.codex_review_due
+                status["formal_promotion_deferred"] = True
             if not allow_promotion:
                 status = _blocked_only_status(status)
         except ProjectIdentityError as exc:
