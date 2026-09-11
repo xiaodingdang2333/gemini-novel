@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/current/BATCH_WORKING_MEMORY.schema.json",
+  "title": "Workflow 4.0.0 Candidate Batch Working Memory",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "project_id",
+    "base_formal_until",
+    "chapters"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base_formal_until": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "chapter",
+          "web_self_review_result",
+          "fact_delta"
+        ],
+        "properties": {
+          "chapter": {
+            "type": "string",
+            "pattern": "^CH[0-9]{3}$"
+          },
+          "web_self_review_result": {
+            "const": "PASS"
+          },
+          "fact_delta": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "facts_added",
+              "debts_opened",
+              "debts_resolved",
+              "character_state_changes",
+              "relationship_state_changes",
+              "knowledge_changes",
+              "tasks_opened",
+              "tasks_resolved",
+              "foreshadowing_opened",
+              "foreshadowing_resolved",
+              "promises_opened",
+              "promises_resolved",
+              "causal_links_added"
+            ],
+            "properties": {
+              "facts_added": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "debts_opened": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "debts_resolved": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "character_state_changes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "relationship_state_changes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "knowledge_changes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "tasks_opened": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "tasks_resolved": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "foreshadowing_opened": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "foreshadowing_resolved": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "promises_opened": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "promises_resolved": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "causal_links_added": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
