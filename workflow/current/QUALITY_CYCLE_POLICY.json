@@ -6,11 +6,13 @@
   "every_chapter_web_write_cycle": [
     "read_latest_formal_long_term_memory",
     "read_current_batch_working_memory",
-    "read_recent_full_chapters_and_current_plans",
+    "read_recent_formal_and_current_batch_full_prose",
+    "read_locked_master_plan_current_volume_and_story_stage",
     "write_prose",
     "web_self_review",
-    "extract_fact_delta",
-    "append_batch_working_memory_before_next_chapter"
+    "extract_full_thirteen_field_fact_delta",
+    "bind_review_to_exact_prose_bytes",
+    "append_hash_bound_batch_working_memory_before_next_chapter"
   ],
   "opening": {
     "ch001_ch003_exact_first_batch": true,
@@ -28,7 +30,12 @@
     "batch_working_memory_continuity",
     "long_term_memory_base_binding",
     "production_branch_safety",
-    "stale_evidence_detection"
+    "stale_evidence_detection",
+    "exact_web_review_receipt_binding",
+    "full_thirteen_field_fact_delta_binding",
+    "working_memory_exact_prose_and_review_hash_binding",
+    "prewrite_recent_formal_prose_binding",
+    "prewrite_prior_candidate_prose_binding"
   ],
   "five_chapter_machine_checkpoint": {
     "interval": 5,
@@ -124,5 +131,12 @@
   "semantic_review_must_not_repeat_objective_machine_facts": true,
   "fact_delta_required_for_new_chapter_reviews": true,
   "ten_chapter_review_exact_chapter_sha_map_required": true,
-  "unknown_pipeline_defect_result": "MAINTENANCE_REQUIRED"
+  "unknown_pipeline_defect_result": "MAINTENANCE_REQUIRED",
+  "four_zero_new_chapter_review_receipt_schema": "2.2",
+  "historical_migration_receipts_may_keep_legacy_fact_delta_schema": true,
+  "dependency_invalidation": {
+    "changed_prose_invalidates_own_prose_review_working_memory_and_downstream_prewrite_prose_bindings": true,
+    "changed_fact_delta_invalidates_downstream_working_memory_prefix_bindings": true,
+    "unchanged_fact_delta_does_not_invalidate_semantic_memory_prefix": true
+  }
 }
