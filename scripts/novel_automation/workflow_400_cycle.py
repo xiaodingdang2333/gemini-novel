@@ -21,9 +21,13 @@ class CycleDecision:
     checkpoint_kind: str
 
 
-def is_four_zero(manifest: dict[str, Any], project_state: dict[str, Any] | None = None) -> bool:
+def effective_workflow_version(manifest: dict[str, Any], project_state: dict[str, Any] | None = None) -> str:
     state = project_state or {}
-    return str(state.get("workflow_migration_version") or state.get("workflow_version") or manifest.get("workflow_version") or "") == WORKFLOW_VERSION
+    return str(state.get("workflow_migration_version") or state.get("workflow_version") or manifest.get("workflow_version") or "")
+
+
+def is_four_zero(manifest: dict[str, Any], project_state: dict[str, Any] | None = None) -> bool:
+    return effective_workflow_version(manifest, project_state) == WORKFLOW_VERSION
 
 
 def decide_cycle(*, formal_until: int, candidate_numbers: list[int]) -> CycleDecision:
