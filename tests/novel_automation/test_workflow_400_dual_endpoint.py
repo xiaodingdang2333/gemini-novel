@@ -1,6 +1,13 @@
 from __future__ import annotations
 
+import json
+import tempfile
+from pathlib import Path
+
 from scripts.novel_automation.workflow_400_cycle import decide_cycle, validate_batch_working_memory, validate_long_term_memory
+from scripts.validate_novel_project_layout import phase_required_files
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def main():
@@ -34,6 +41,31 @@ def main():
     for n in range(1,4):
         working["chapters"].append({"chapter":f"CH{n:03d}","web_self_review_result":"PASS","fact_delta":{key:[] for key in ("facts_added","debts_opened","debts_resolved","character_state_changes","relationship_changes","knowledge_changes","tasks_opened","tasks_resolved","foreshadowing_opened","foreshadowing_resolved","promises_opened","promises_resolved","causal_links_added")}})
     assert validate_batch_working_memory(working, project_id="demo", base_formal_until=0, candidate_numbers=[1,2,3]) == []
+    template = json.loads((ROOT / "workflow/current/NEW_PROJECT_AUTOMATION_MANIFEST.template.json").read_text(encoding="utf-8"))
+    assert template["workflow_version"] == "4.0.0"
+    assert template["semantic_review_executor"] == "WEB_CHATGPT"
+    assert template["quality_extension"]["opening_review_required"] is False
+    assert template["quality_extension"]["initial_boundaries"] == [10]
+    assert template["quality_extension"]["stable_interval"] == 10
+    assert template["quality_extension"]["web_session_handoff_interval"] == 0
+
+    schema = json.loads((ROOT / "workflow/current/AUTOMATION_MANIFEST.schema.json").read_text(encoding="utf-8"))
+    assert "enum" not in schema["properties"]["workflow_version"]
+    assert schema["properties"]["semantic_review_executor"]["default"] == "WEB_CHATGPT"
+
+    standard = json.loads((ROOT / "workflow/current/PROJECT_LAYOUT_STANDARD.json").read_text(encoding="utf-8"))
+    profile = standard["profiles"]["CURRENT"]
+    with tempfile.TemporaryDirectory() as td:
+        project = Path(td)
+        state = {"phase": "P7_CHAPTER_PRODUCTION", "formal_until": 0}
+        issues: list[str] = []
+        four_zero_missing = phase_required_files(project, profile, state, issues, four_zero_project=True)
+        assert "工程元数据/长期记忆.json" in four_zero_missing
+        assert "工程元数据/批次工作记忆.json" in four_zero_missing
+        legacy_missing = phase_required_files(project, profile, state, [], four_zero_project=False)
+        assert "工程元数据/长期记忆.json" not in legacy_missing
+        assert "工程元数据/批次工作记忆.json" not in legacy_missing
+
     print("WORKFLOW_400_DUAL_ENDPOINT_TESTS_PASS")
 
 
