@@ -1,7 +1,7 @@
 {
   "project_id": "WF400-E2E-20260911-R1",
   "workflow_version": "4.0.0",
-  "current_phase": "P4_MASTER_PLAN",
+  "current_phase": "P6_PUBLICATION_PACKAGE",
   "completed": [
     "P1用户立项确认",
     "P1仓库物化",
@@ -9,17 +9,20 @@
     "P3用户选择A「零号用水户」",
     "P3创意核心锁定",
     "P3角色命名门通过",
-    "P4总纲草案完成"
+    "P4用户确认十章总纲",
+    "P4正式总纲与总纲锁",
+    "P5当前卷锁定",
+    "P5十章故事阶段锁定"
   ],
-  "current_action": "WAITING_FOR_HUMAN_MASTER_PLAN_CONFIRMATION",
+  "current_action": "WAITING_FOR_HUMAN_PUBLICATION_PACKAGE_CONFIRMATION",
   "current_owner": "USER",
-  "why_stopped": "P4_MASTER_PLAN_CONFIRMATION_IS_HUMAN_ONLY",
+  "why_stopped": "P6_PUBLICATION_PACKAGE_CONFIRMATION_IS_HUMAN_ONLY",
   "user_action_required": true,
-  "user_action": "确认P4总纲草案，或指出需要修改的部分。",
-  "next_automatic_step": "用户确认后生成正式全书总纲、MASTER_PLAN_LOCK、当前卷并进入P5。",
+  "user_action": "确认P6发布资料提案，或提出书名/作者/简介/标签/封面方向修改。",
+  "next_automatic_step": "确认后生成正式PUBLICATION_PACKAGE及发布资料文件，再进入P7章节生产准备；仍不会获得上传或公开发布授权。",
   "internal_details_ref": "工程元数据/PROJECT_STATE.json",
-  "updated_at": "2026-09-11T22:40:00+08:00",
-  "phase": "P4_MASTER_PLAN",
-  "next_action": "等待用户确认总纲",
-  "plain_status": "A「零号用水户」的10章完整总纲草案已经生成。当前停在P4人工确认门，尚未写正文，生产调度仍停止。"
+  "updated_at": "2026-09-11T22:49:00+08:00",
+  "phase": "P6_PUBLICATION_PACKAGE",
+  "next_action": "等待P6发布资料确认",
+  "plain_status": "P4总纲已锁定，P5十章故事阶段已完成。现在停在P6发布资料人工确认门；CH001尚未写，生产调度仍停止。"
 }
