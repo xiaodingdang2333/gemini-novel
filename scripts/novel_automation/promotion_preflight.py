@@ -11,7 +11,8 @@ from pathlib import Path
 from typing import Any, Iterator
 
 from .promotion import apply_successful_promotion
-from .promotion_finalize import finalize_promoted_project
+from .promotion_finalize import _state_after_chapter, finalize_promoted_project
+from .workflow_400_cycle import BATCH_WORKING_MEMORY_REF, LONG_TERM_MEMORY_REF, is_four_zero
 
 
 class PromotionPreflightError(RuntimeError):
@@ -104,6 +105,113 @@ def restore_project_always(project_root: Path) -> Iterator[None]:
             shutil.copytree(backup, project_root, symlinks=True)
         finally:
             shutil.rmtree(backup_parent, ignore_errors=True)
+
+
+def preflight_promotion_closure_inputs(
+    *,
+    repo_root: Path,
+    project_root: Path,
+    manifest: dict[str, Any],
+    project_state_path: Path,
+    status_payload: dict[str, Any],
+) -> dict[str, Any]:
+    """Fail closed on deterministic 4.0 promotion inputs before any server model call.
+
+    This does not fabricate semantic evidence and does not mutate the project. It
+    exercises the same volume/stage transition resolver used by finalization and
+    verifies every pre-existing file that final promotion can require.
+    """
+    try:
+        state = json.loads(project_state_path.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise PromotionPreflightError(f"PROMOTION_CLOSURE_PROJECT_STATE_INVALID:{exc}") from exc
+    if not isinstance(state, dict):
+        raise PromotionPreflightError("PROMOTION_CLOSURE_PROJECT_STATE_NOT_OBJECT")
+    if not is_four_zero(manifest, state):
+        return {"result": "NOT_APPLICABLE", "workflow": "LEGACY"}
+
+    try:
+        version = json.loads((repo_root / "VERSION.json").read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise PromotionPreflightError(f"PROMOTION_CLOSURE_RUNTIME_VERSION_INVALID:{exc}") from exc
+    if version.get("canonical_workflow_version") != "4.0.0":
+        raise PromotionPreflightError("PROMOTION_CLOSURE_FOUR_ZERO_RUNTIME_NOT_CANONICAL")
+
+    rows = list(status_payload.get("validation_results") or status_payload.get("chapter_results") or [])
+    if not rows:
+        raise PromotionPreflightError("PROMOTION_CLOSURE_ROWS_MISSING")
+    before = int(status_payload.get("formal_until_before", state.get("formal_until", 0)) or 0)
+    if int(state.get("formal_until", 0) or 0) != before:
+        raise PromotionPreflightError("PROMOTION_CLOSURE_STATE_BOUNDARY_CHANGED")
+    numbers = [int(str(row.get("chapter") or "")[2:]) for row in rows]
+    if numbers != list(range(before + 1, before + 1 + len(rows))):
+        raise PromotionPreflightError("PROMOTION_CLOSURE_CANDIDATE_RANGE_NOT_CONTIGUOUS")
+    after = before + len(rows)
+    declared_after = status_payload.get("formal_until_after")
+    if declared_after is not None and int(declared_after) != after:
+        raise PromotionPreflightError("PROMOTION_CLOSURE_DECLARED_RANGE_MISMATCH")
+
+    for ref, code in (
+        (LONG_TERM_MEMORY_REF, "PROMOTION_CLOSURE_LONG_TERM_MEMORY_MISSING"),
+        (BATCH_WORKING_MEMORY_REF, "PROMOTION_CLOSURE_BATCH_WORKING_MEMORY_MISSING"),
+    ):
+        path = project_root / ref
+        if not path.is_file():
+            raise PromotionPreflightError(code)
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8-sig"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise PromotionPreflightError(f"{code}:INVALID_JSON:{exc}") from exc
+        if not isinstance(payload, dict):
+            raise PromotionPreflightError(f"{code}:NOT_OBJECT")
+
+    formal_root = project_root / str(manifest["formal_directory"])
+    for number in range(1, before + 1):
+        chapter = f"CH{number:03d}"
+        matches = sorted(formal_root.glob(f"{chapter}_*.md"))
+        if len(matches) != 1:
+            raise PromotionPreflightError(f"PROMOTION_CLOSURE_HISTORICAL_FORMAL_INVALID:{chapter}:{len(matches)}")
+        for ref in (
+            f"evidence/{chapter}/CHAPTER_EVIDENCE_BUNDLE.json",
+            f"章节合同/{chapter}_CONTRACT.json",
+            f"章节授权/{chapter}_PREWRITE_AUTHORIZATION.json",
+        ):
+            if not (project_root / ref).is_file():
+                raise PromotionPreflightError(f"PROMOTION_CLOSURE_HISTORICAL_INPUT_MISSING:{ref}")
+
+    for row in rows:
+        chapter = str(row.get("chapter") or "")
+        for key, code in (
+            ("draft_path", "DRAFT"),
+            ("task_path", "CONTRACT"),
+            ("authorization_path", "AUTHORIZATION"),
+        ):
+            ref = str(row.get(key) or "")
+            if not ref or Path(ref).is_absolute() or ".." in Path(ref).parts:
+                raise PromotionPreflightError(f"PROMOTION_CLOSURE_{code}_REF_INVALID:{chapter}")
+            path = project_root / ref
+            if not path.is_file():
+                raise PromotionPreflightError(f"PROMOTION_CLOSURE_{code}_MISSING:{chapter}:{ref}")
+        draft = project_root / str(row["draft_path"])
+        if (formal_root / draft.name).exists():
+            raise PromotionPreflightError(f"PROMOTION_CLOSURE_FORMAL_TARGET_EXISTS:{chapter}")
+
+    rolling_state = json.loads(json.dumps(state, ensure_ascii=False))
+    try:
+        for number in numbers:
+            rolling_state = _state_after_chapter(project_root, rolling_state, number)
+    except Exception as exc:
+        raise PromotionPreflightError(f"PROMOTION_CLOSURE_STATE_TRANSITION_INVALID:{exc}") from exc
+
+    return {
+        "result": "PASS",
+        "workflow": "4.0.0",
+        "formal_until_before": before,
+        "formal_until_after": after,
+        "chapters": [f"CH{number:03d}" for number in numbers],
+        "next_action": rolling_state.get("next_action"),
+        "phase": rolling_state.get("phase"),
+    }
 
 
 def preflight_successful_promotion(
