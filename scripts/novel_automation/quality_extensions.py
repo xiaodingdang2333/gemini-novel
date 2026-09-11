@@ -39,6 +39,12 @@ def _quality_config(manifest: dict[str, Any], project_state: dict[str, Any]) -> 
         config.setdefault("web_session_handoff_interval", 10)
         config["legacy_default"] = False
         return config
+    if is_four_zero(manifest, project_state):
+        return {
+            "enabled": True, "opening_review_required": False, "initial_boundaries": [10],
+            "stable_interval": 10, "recent_formal_window": 20, "hard_warning_codes": [],
+            "web_session_handoff_interval": 0, "legacy_default": False,
+        }
     return {
         "enabled": True, "opening_review_required": False, "initial_boundaries": [10, 20, 30],
         "stable_interval": 20, "recent_formal_window": 20, "hard_warning_codes": [],
