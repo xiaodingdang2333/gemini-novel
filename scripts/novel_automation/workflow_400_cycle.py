@@ -79,7 +79,7 @@ def merge_working_memory(long_term: dict[str, Any], working: dict[str, Any], *, 
         delta = row.get("fact_delta") or {}
         add_unique("facts", list(delta.get("facts_added") or []))
         add_unique("character_states", list(delta.get("character_state_changes") or []))
-        add_unique("relationships", list(delta.get("relationship_changes") or []))
+        add_unique("relationships", list(delta.get("relationship_state_changes") or []))
         add_unique("knowledge_boundaries", list(delta.get("knowledge_changes") or []))
         add_unique("open_tasks", list(delta.get("tasks_opened") or []))
         resolve("open_tasks", list(delta.get("tasks_resolved") or []))
@@ -128,7 +128,7 @@ def validate_batch_working_memory(payload: dict[str, Any], *, project_id: str, b
     expected_ids = [f"CH{number:03d}" for number in candidate_numbers]
     actual_ids = [str(row.get("chapter") or "") for row in entries if isinstance(row, dict)]
     if actual_ids != expected_ids: errors.append("BATCH_WORKING_MEMORY_NOT_CONTIGUOUS")
-    required_delta = ("facts_added", "debts_opened", "debts_resolved", "character_state_changes", "relationship_changes", "knowledge_changes", "tasks_opened", "tasks_resolved", "foreshadowing_opened", "foreshadowing_resolved", "promises_opened", "promises_resolved", "causal_links_added")
+    required_delta = ("facts_added", "debts_opened", "debts_resolved", "character_state_changes", "relationship_state_changes", "knowledge_changes", "tasks_opened", "tasks_resolved", "foreshadowing_opened", "foreshadowing_resolved", "promises_opened", "promises_resolved", "causal_links_added")
     for row in entries:
         if not isinstance(row, dict): continue
         delta = row.get("fact_delta")
