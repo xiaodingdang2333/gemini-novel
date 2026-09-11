@@ -241,7 +241,10 @@
         "target_length_max",
         "effective_project_requirements_read_when_enabled",
         "latest_long_term_memory_read",
-        "current_batch_working_memory_read"
+        "current_batch_working_memory_read",
+        "long_term_memory_exact_sha_bound_in_write_authorization",
+        "batch_working_memory_prefix_sha_bound_in_write_authorization",
+        "memory_inputs_read_before_write_attested"
       ],
       "next_chapter_requires_previous_chapter_working_memory_delta": true
     },
@@ -282,6 +285,7 @@
         "cross_any_ten_chapter_boundary"
       ],
       "requires": [
+        "promotion_closure_preflight_pass_before_model_call",
         "all_deterministic_preflight_pass",
         "exact_current_ten_chapter_hash_binding",
         "long_term_memory_binding",
@@ -310,7 +314,8 @@
         "repository_access_true",
         "context_isolation_claim_NOT_CONTEXT_ISOLATED",
         "may_impersonate_codex_false"
-      ]
+      ],
+      "post_review_promotion_dry_run_may_not_introduce_new_file_requirements": true
     },
     "ENGLISH_NATIVE_REVIEW": {
       "before": "FORMAL_PROMOTION",
