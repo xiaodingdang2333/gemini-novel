@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.1",
+  "project_id": "WF400-E2E-20260911-R1",
+  "branch": "novel/零号用水户",
+  "status": "READY_FOR_WEB_REVIEW",
+  "review_range": "CH001-CH010",
+  "context_range": "CH001-CH011",
+  "batch_size": 10,
+  "previous_batch_result": {
+    "source_commit": "28ed1902c079402be8e729929126bdace628d0d8",
+    "fingerprint": "1aa5e302acf8189bcb0cbca287562db45b51bd335dc4cb196947810674b465e6",
+    "requested_range": null,
+    "promoted_range": null,
+    "formal_until": 0,
+    "first_blocked_chapter": null,
+    "blocking_reasons": [
+      "PRODUCTION_CONTROL_PLANE_ACTIVATION_RECEIPT_MISSING_OR_INVALID:/home/admin/.local/state/novel-production-parallel/runners/a0876c629e7bb02e/worktrees/novel_零号用水户/novels/WF400-E2E-20260911-R1/工程元数据/PRODUCTION_CONTROL_PLANE_ACTIVATION.json"
+    ]
+  },
+  "evidence_binding": {
+    "schema_version": "1.0",
+    "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
+    "repair_required": false,
+    "chapter_bindings": {},
+    "chapter_sha256": {},
+    "candidate_batch_sha256": null,
+    "requirements_sha256": null,
+    "expected_project_requirements_compliance": null,
+    "expected_web_session_handoffs": [],
+    "repair_order": [
+      "chapter_review_receipts",
+      "project_requirements_compliance",
+      "web_session_handoff",
+      "isolated_review"
+    ],
+    "rule": "Bind web evidence only after the final candidate draft bytes are committed; any later draft change invalidates downstream evidence."
+  }
+}
