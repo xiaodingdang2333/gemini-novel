@@ -33,7 +33,7 @@ from .prewrite_integrity import validate_prewrite_integrity
 from .semantic_review import SemanticReviewer, UnavailableSemanticReviewer, validate_semantic_result
 from .status import build_status, validate_formal_state_consistency
 from .validation_plan import build_validation_plan, validate_prerequisites
-from .workflow_400_cycle import is_four_zero
+from .workflow_400_cycle import effective_workflow_version, is_four_zero
 
 
 class ProjectValidationError(ValueError):
@@ -287,6 +287,7 @@ def validate_project(
     """
     reviewer = reviewer or UnavailableSemanticReviewer()
     formal_until = int(project_state.get("formal_until", 0))
+    status_workflow_version = effective_workflow_version(manifest, project_state) or str(manifest["workflow_version"])
     project_state_sha256 = hashlib.sha256(
         json.dumps(project_state, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     ).hexdigest()
@@ -296,7 +297,7 @@ def validate_project(
     if formal_errors:
         return build_status(
             project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
-            input_commit=input_commit, workflow_version=manifest["workflow_version"],
+            input_commit=input_commit, workflow_version=status_workflow_version,
             project_state_sha256=project_state_sha256,
             validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
             formal_until_after=formal_until, status="BLOCKED", chapter_results=(), validation_results=(),
@@ -313,7 +314,7 @@ def validate_project(
         blocked_chapter = f"CH{expected:03d}"
         return build_status(
             project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
-            input_commit=input_commit, workflow_version=manifest["workflow_version"],
+            input_commit=input_commit, workflow_version=status_workflow_version,
             project_state_sha256=project_state_sha256,
             validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
             formal_until_after=formal_until, discovered_range=discovered_range, processed_range=None,
@@ -326,7 +327,7 @@ def validate_project(
     if not chapters:
         return build_status(
             project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
-            input_commit=input_commit, workflow_version=manifest["workflow_version"],
+            input_commit=input_commit, workflow_version=status_workflow_version,
             project_state_sha256=project_state_sha256,
             validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
             formal_until_after=formal_until, status="IDLE", chapter_results=(), validation_results=(),
@@ -361,7 +362,7 @@ def validate_project(
         )
         return build_status(
             project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
-            input_commit=input_commit, workflow_version=manifest["workflow_version"],
+            input_commit=input_commit, workflow_version=status_workflow_version,
             project_state_sha256=project_state_sha256,
             validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
             formal_until_after=formal_until, discovered_range=discovered_range, processed_range=None,
@@ -374,7 +375,7 @@ def validate_project(
 
     return build_status(
         project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
-        input_commit=input_commit, workflow_version=manifest["workflow_version"],
+        input_commit=input_commit, workflow_version=status_workflow_version,
         project_state_sha256=project_state_sha256,
         validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
         formal_until_after=chapters[-1].number, discovered_range=discovered_range,
