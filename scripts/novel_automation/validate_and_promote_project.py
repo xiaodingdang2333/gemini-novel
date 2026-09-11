@@ -136,6 +136,34 @@ def _candidate_due_review_reasons(
     return reasons
 
 
+def _is_four_zero_migration_preserved_candidate(
+    manifest: dict[str, Any],
+    project_state: dict[str, Any],
+    chapter: str,
+) -> bool:
+    if not is_four_zero(manifest, project_state):
+        return False
+    if str(project_state.get("workflow_migration_version") or "") != "4.0.0":
+        return False
+    if str(project_state.get("workflow_version") or "") == "4.0.0":
+        return False
+    boundary = project_state.get("migration_boundary") or {}
+    last = str(boundary.get("last_historical_chapter") or "")
+    first = str(boundary.get("first_current_workflow_chapter") or "")
+    if not (last.startswith("CH") and first.startswith("CH") and chapter.startswith("CH")):
+        return False
+    try:
+        last_number = int(last[2:])
+        first_number = int(first[2:])
+        chapter_number = int(chapter[2:])
+        formal_until = int(project_state.get("formal_until", 0) or 0)
+    except ValueError:
+        return False
+    if first_number != last_number + 1:
+        return False
+    return formal_until < chapter_number <= last_number
+
+
 def _validate_one_plan(
     *,
     project_root: Path,
@@ -146,6 +174,9 @@ def _validate_one_plan(
     project_state: dict[str, Any],
 ) -> dict[str, Any]:
     reasons = list(validate_prerequisites(plan))
+    migration_preserved = _is_four_zero_migration_preserved_candidate(
+        manifest, project_state, plan.chapter
+    )
     if not plan.retrospective_import:
         reasons.extend(validate_prewrite_integrity(
             project_root=project_root,
@@ -153,7 +184,7 @@ def _validate_one_plan(
             contract_path=plan.task_path,
             authorization_path=plan.authorization_path,
             project_state=project_state,
-            four_zero_project=is_four_zero(manifest, project_state),
+            four_zero_project=is_four_zero(manifest, project_state) and not migration_preserved,
         ))
         reasons.extend(_candidate_due_review_reasons(
             project_root=project_root,
@@ -220,8 +251,12 @@ def _validate_one_plan(
             draft_path=plan.draft_path,
             required_dimensions=semantic_gates,
             semantic_review_executor=(
-                "WEB_CHATGPT" if is_four_zero(manifest, project_state)
-                else str(manifest.get("semantic_review_executor") or "")
+                str(manifest.get("semantic_review_executor") or "")
+                if migration_preserved
+                else (
+                    "WEB_CHATGPT" if is_four_zero(manifest, project_state)
+                    else str(manifest.get("semantic_review_executor") or "")
+                )
             ),
         )
     elif review_mode is not None:
@@ -262,6 +297,7 @@ def _validate_one_plan(
         "retrospective_import": plan.retrospective_import,
         "prewrite_authorization_claimed": False if plan.retrospective_import else True,
         "length_exception_applied": exception_applied,
+        "migration_preserved_historical_candidate": migration_preserved,
         "length": asdict(length_result) if length_result is not None else None,
         "observed_length": observed_length,
         "semantic_review": asdict(semantic),
