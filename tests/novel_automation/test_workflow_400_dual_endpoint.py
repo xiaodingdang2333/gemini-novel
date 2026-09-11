@@ -199,6 +199,15 @@ def main():
     assert migrated_config["stable_interval"] == 10
     assert migrated_config["web_session_handoff_interval"] == 0
 
+    migrated_without_quality_block = _quality_config(
+        {"workflow_version": "3.1.4"},
+        migrated_state,
+    )
+    assert migrated_without_quality_block["opening_review_required"] is False
+    assert migrated_without_quality_block["initial_boundaries"] == [10]
+    assert migrated_without_quality_block["stable_interval"] == 10
+    assert migrated_without_quality_block["web_session_handoff_interval"] == 0
+
     with tempfile.TemporaryDirectory() as td:
         project = Path(td)
         task = project / "CH004_CONTRACT.json"
