@@ -185,6 +185,8 @@ def _validate_one_plan(
             authorization_path=plan.authorization_path,
             project_state=project_state,
             four_zero_project=is_four_zero(manifest, project_state) and not migration_preserved,
+            formal_directory=str(manifest["formal_directory"]),
+            draft_directory=str(manifest["draft_directory"]),
         ))
         reasons.extend(_candidate_due_review_reasons(
             project_root=project_root,
