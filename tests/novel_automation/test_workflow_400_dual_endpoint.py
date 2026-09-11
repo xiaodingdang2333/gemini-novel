@@ -12,6 +12,7 @@ from scripts.novel_automation.validate_and_promote_project import (
     _is_four_zero_migration_preserved_candidate,
 )
 from scripts.novel_automation.workflow_400_cycle import (
+    batch_working_memory_prefix_sha256,
     decide_cycle,
     effective_workflow_version,
     is_four_zero,
