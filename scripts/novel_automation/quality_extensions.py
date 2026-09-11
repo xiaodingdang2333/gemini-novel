@@ -13,6 +13,7 @@ from .ai_texture import scan_ai_texture
 from .project_requirements import collect_project_requirements, _validate_requirements_compliance
 from .isolated_review import _combined_batch_sha, _review_trigger, isolated_review_due
 from .isolated_review_resilience import run_resilient_isolated_review
+from .workflow_400_cycle import is_four_zero, validate_four_zero_project_memory
 
 
 def _quality_config(manifest: dict[str, Any], project_state: dict[str, Any]) -> dict[str, Any]:
@@ -20,6 +21,16 @@ def _quality_config(manifest: dict[str, Any], project_state: dict[str, Any]) -> 
     if isinstance(raw, dict):
         config = dict(raw)
         config.setdefault("enabled", True)
+        if is_four_zero(manifest, project_state):
+            config["enabled"] = True
+            config["opening_review_required"] = False
+            config["initial_boundaries"] = [10]
+            config["stable_interval"] = 10
+            config.setdefault("recent_formal_window", 20)
+            config.setdefault("hard_warning_codes", [])
+            config["web_session_handoff_interval"] = 0
+            config["legacy_default"] = False
+            return config
         config.setdefault("opening_review_required", True)
         config.setdefault("initial_boundaries", [10, 20, 30])
         config.setdefault("stable_interval", 20)
@@ -28,6 +39,12 @@ def _quality_config(manifest: dict[str, Any], project_state: dict[str, Any]) -> 
         config.setdefault("web_session_handoff_interval", 10)
         config["legacy_default"] = False
         return config
+    if is_four_zero(manifest, project_state):
+        return {
+            "enabled": True, "opening_review_required": False, "initial_boundaries": [10],
+            "stable_interval": 10, "recent_formal_window": 20, "hard_warning_codes": [],
+            "web_session_handoff_interval": 0, "legacy_default": False,
+        }
     return {
         "enabled": True, "opening_review_required": False, "initial_boundaries": [10, 20, 30],
         "stable_interval": 20, "recent_formal_window": 20, "hard_warning_codes": [],
@@ -119,6 +136,7 @@ def run_quality_extensions(
             "schema_version": "1.0", "quality_extension_version": QUALITY_EXTENSION_VERSION,
             "status": "NOT_APPLICABLE", "range": None,
         })
+    four_zero_project = is_four_zero(manifest, project_state)
     config = _quality_config(manifest, project_state)
     if not config.get("enabled", True):
         return QualityExtensionResult("PASS", (), (), {
@@ -137,6 +155,15 @@ def run_quality_extensions(
     overrides = requirements.get("structured_overrides") or {}
     if isinstance(overrides.get("quality_extension"), dict):
         merged = dict(config); merged.update(overrides["quality_extension"]); config = merged
+    if four_zero_project:
+        # The 4.0 model-call budget and promotion cadence are non-degradable.
+        # Project creative requirements may strengthen content checks, but may
+        # not disable quality extension or create extra/missing Codex boundaries.
+        config["enabled"] = True
+        config["opening_review_required"] = False
+        config["initial_boundaries"] = [10]
+        config["stable_interval"] = 10
+        config["web_session_handoff_interval"] = 0
     hard_warning_codes = list(config.get("hard_warning_codes", []))
     if isinstance(overrides.get("hard_warning_codes"), list):
         hard_warning_codes.extend(str(item) for item in overrides["hard_warning_codes"])
@@ -145,6 +172,17 @@ def run_quality_extensions(
         project_root=project_root, manifest=manifest, project_state=project_state,
         chapters=chapters, requirements=requirements, config=config,
     ))
+
+    if four_zero_project:
+        blockers.extend(validate_four_zero_project_memory(
+            project_root=project_root,
+            project_id=str(manifest.get("project_id") or ""),
+            formal_until=int(project_state.get("formal_until", 0) or 0),
+            candidate_numbers=[chapter.number for chapter in chapters],
+            formal_directory=str(manifest["formal_directory"]),
+            draft_directory=str(manifest["draft_directory"]),
+            project_state=project_state,
+        ))
 
     formal_root = project_root / str(manifest["formal_directory"])
     formal_until = int(project_state.get("formal_until", 0))
@@ -168,10 +206,17 @@ def run_quality_extensions(
     compliance_reasons, compliance_evidence = _validate_requirements_compliance(
         project_root=project_root, requirements=requirements, chapters=chapters,
         receipt_directory=str(manifest["receipt_directory"]),
+        semantic_review_executor=(
+            "WEB_CHATGPT" if four_zero_project
+            else str(manifest.get("semantic_review_executor") or "")
+        ),
     )
     blockers.extend(compliance_reasons)
 
-    forced, forced_reason, trigger_reasons = _review_trigger(project_root, chapters)
+    if four_zero_project:
+        forced, forced_reason, trigger_reasons = False, None, []
+    else:
+        forced, forced_reason, trigger_reasons = _review_trigger(project_root, chapters)
     blockers.extend(trigger_reasons)
     due, review_reason, due_reasons = isolated_review_due(
         formal_until=formal_until, candidate_chapters=chapters, config=config,
@@ -185,6 +230,8 @@ def run_quality_extensions(
             isolated_reasons, isolated_evidence = run_resilient_isolated_review(
                 project_root=project_root, chapters=chapters, requirements=requirements,
                 receipt_directory=str(manifest["receipt_directory"]), review_reason=str(review_reason),
+                four_zero_project=four_zero_project,
+                formal_directory=str(manifest["formal_directory"]),
             )
             blockers.extend(isolated_reasons)
         else:

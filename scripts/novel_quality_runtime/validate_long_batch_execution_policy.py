@@ -79,8 +79,9 @@ def validate_config(data: dict[str, Any], workflow_version: str) -> None:
     context = data.get("context_window", {})
     require(context.get("recent_full_chapter_count") == 5, "RECENT_FULL_CHAPTER_COUNT_MUST_BE_5")
     require(context.get("hot_state_refresh_every_chapters") == 5, "HOT_STATE_REFRESH_MUST_BE_5")
-    require(context.get("small_review_every_chapters") == 5, "SMALL_REVIEW_MUST_BE_5")
-    require(context.get("web_session_handoff_every_chapters_for_new_projects") == 10, "WEB_SESSION_HANDOFF_MUST_BE_10")
+    require(context.get("machine_checkpoint_every_chapters") == 5, "MACHINE_CHECKPOINT_MUST_BE_5")
+    require(context.get("server_codex_review_every_chapters") == 10, "SERVER_CODEX_REVIEW_MUST_BE_10")
+    require(context.get("web_session_handoff_every_chapters_for_new_projects") == 0, "MID_CYCLE_WEB_HANDOFF_MUST_BE_DISABLED")
     require(context.get("volume_deep_review_at_volume_end") is True, "VOLUME_DEEP_REVIEW_REQUIRED")
     require(context.get("full_book_review_every_chapters") == 100, "FULL_BOOK_REVIEW_MUST_BE_100")
     require(context.get("reload_all_historical_prose_for_normal_continuation") is False, "FULL_HISTORY_RELOAD_MUST_BE_DISABLED")
@@ -89,7 +90,7 @@ def validate_config(data: dict[str, Any], workflow_version: str) -> None:
         "CURRENT_VOLUME_PLAN", "CURRENT_STORY_STAGE", "PROJECT_REQUIREMENTS_WHEN_ENABLED",
         "BOOK_VOICE_CARD_WHEN_AVAILABLE", "HOT_STATE", "PREVIOUS_FORMAL_CHAPTER",
         "FACT_LEDGER", "OPEN_DEBTS", "CHARACTER_KNOWLEDGE_BOUNDARIES",
-        "FORESHADOWING_REGISTRY",
+        "FORESHADOWING_REGISTRY", "LONG_TERM_MEMORY", "BATCH_WORKING_MEMORY",
     }
     require(expected_context.issubset(set(context.get("required_current_context") or [])), "LONG_BATCH_CONTEXT_INCOMPLETE")
 
@@ -115,6 +116,10 @@ def validate_config(data: dict[str, Any], workflow_version: str) -> None:
     require(codex.get("isolated_quality_review_may_modify_prose") is False, "ISOLATED_REVIEW_PROSE_EDIT_FORBIDDEN")
     require(codex.get("isolated_quality_review_requires_calibration") is True, "ISOLATED_REVIEW_CALIBRATION_REQUIRED")
     require(codex.get("isolated_quality_review_uses_whitelist_packet_only") is True, "ISOLATED_REVIEW_WHITELIST_REQUIRED")
+    require(codex.get("review_every_chapters") == 10, "SERVER_CODEX_REVIEW_INTERVAL_MUST_BE_10")
+    require(codex.get("ordinary_chapter_review_forbidden") is True, "SERVER_CODEX_ORDINARY_CHAPTER_REVIEW_NOT_FORBIDDEN")
+    require(codex.get("opening_ch001_ch003_review_forbidden") is True, "SERVER_CODEX_OPENING_REVIEW_NOT_FORBIDDEN")
+    require(codex.get("five_chapter_review_forbidden") is True, "SERVER_CODEX_FIVE_CHAPTER_REVIEW_NOT_FORBIDDEN")
     require(data.get("fallback", {}).get("small_task_max_chapters") == 5, "SMALL_TASK_MAX_MUST_BE_5")
 
 

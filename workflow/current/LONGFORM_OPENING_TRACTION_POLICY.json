@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "policy_id": "LONGFORM_OPENING_TRACTION_1_0",
-  "workflow_version": "3.1.4",
+  "workflow_version": "4.0.0",
   "status": "CANONICAL_ACTIVE",
   "purpose": "Adapt the short-story three-reversal craft principle to long-form openings without forcing every chapter or genre into repeated reversals.",
   "applicability": {
@@ -126,5 +126,11 @@
       "new_cost_or_opportunity"
     ],
     "hard_score_required": false
+  },
+  "first_three_chapter_server_gate": {
+    "type": "DETERMINISTIC_MACHINE_CHECKPOINT",
+    "server_codex_required": false,
+    "before_ch004": true,
+    "web_three_chapter_payoff_self_review_required": true
   }
 }

@@ -11,8 +11,14 @@ from pathlib import Path
 from scripts.novel_automation.prewrite_integrity import (
     bind_authorization_to_contract,
     canonical_contract_sha256,
+    prewrite_prose_input_hashes,
     stamp_contract_hash,
     validate_prewrite_integrity,
+)
+from scripts.novel_automation.workflow_400_cycle import (
+    BATCH_WORKING_MEMORY_REF,
+    LONG_TERM_MEMORY_REF,
+    batch_working_memory_prefix_sha256,
 )
 
 
@@ -95,6 +101,106 @@ class PrewriteIntegrityRegressionTests(unittest.TestCase):
                 authorization_path=auth_path,
             )
             self.assertIn("AUTHORIZATION_STATE_SNAPSHOT_MISMATCH", reasons)
+
+    def test_four_zero_next_chapter_binds_latest_working_memory_and_prose_inputs(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            project = Path(td) / "novels" / "Book"
+            contract_path = project / "章节合同/CH042_CONTRACT.json"
+            auth_path = project / "章节授权/CH042_PREWRITE_AUTHORIZATION.json"
+            state_path = project / "状态快照/CH042_BEFORE.json"
+            long_path = project / LONG_TERM_MEMORY_REF
+            working_path = project / BATCH_WORKING_MEMORY_REF
+            for path in (contract_path, auth_path, state_path, long_path, working_path):
+                path.parent.mkdir(parents=True, exist_ok=True)
+            (project / "正文").mkdir(parents=True, exist_ok=True)
+            (project / "草稿").mkdir(parents=True, exist_ok=True)
+            for number in range(31, 41):
+                (project / "正文" / f"CH{number:03d}_正式.md").write_text(
+                    f"# 第{number}章\n\n正式正文{number}\n", encoding="utf-8"
+                )
+            prior_draft = project / "草稿/CH041_候选.md"
+            prior_draft.write_text("# 第41章\n\n第四十一章候选正文。\n", encoding="utf-8")
+
+            state_path.write_text(json.dumps({"formal_until": 40}), encoding="utf-8")
+            long_path.write_text(json.dumps({
+                "schema_version": "1.0", "project_id": "fixture", "formal_until": 40,
+                "facts": [], "character_states": [], "relationships": [], "knowledge_boundaries": [],
+                "open_tasks": [], "open_debts": [], "foreshadowing": [], "promises": [], "causal_chains": [],
+                "history_index": [],
+            }, ensure_ascii=False), encoding="utf-8")
+            full_delta = {
+                key: [] for key in (
+                    "facts_added","debts_opened","debts_resolved","character_state_changes",
+                    "relationship_state_changes","knowledge_changes","tasks_opened","tasks_resolved",
+                    "foreshadowing_opened","foreshadowing_resolved","promises_opened",
+                    "promises_resolved","causal_links_added"
+                )
+            }
+            full_delta["facts_added"] = ["第四十一章变化"]
+            working = {
+                "schema_version": "1.0", "project_id": "fixture", "base_formal_until": 40,
+                "chapters": [
+                    {"chapter": "CH041", "fact_delta": full_delta},
+                    {"chapter": "CH042", "fact_delta": {
+                        key: [] for key in full_delta
+                    }},
+                ],
+            }
+            working_path.write_text(json.dumps(working, ensure_ascii=False), encoding="utf-8")
+            contract = stamp_contract_hash({
+                "schema_version": "2.1", "project_id": "fixture", "chapter_id": "CH042",
+                "contract_state": "IMMUTABLE", "planned_target_length": {"min": 2200, "max": 2600},
+            })
+            contract_path.write_text(json.dumps(contract, ensure_ascii=False), encoding="utf-8")
+            formal_sha, prior_candidate_sha = prewrite_prose_input_hashes(
+                project_root=project,
+                formal_directory="正文",
+                draft_directory="草稿",
+                formal_until=40,
+                chapter_number=42,
+            )
+            authorization = bind_authorization_to_contract({
+                "chapter": "CH042",
+                "immutable_contract_ref": "章节合同/CH042_CONTRACT.json",
+                "authorized_state_ref": "状态快照/CH042_BEFORE.json",
+                "authorized_state_fingerprint": hashlib.sha256(state_path.read_bytes()).hexdigest(),
+                "long_term_memory_ref": LONG_TERM_MEMORY_REF,
+                "long_term_memory_sha256": hashlib.sha256(long_path.read_bytes()).hexdigest(),
+                "batch_working_memory_ref": BATCH_WORKING_MEMORY_REF,
+                "batch_working_memory_prefix_sha256": batch_working_memory_prefix_sha256(working, prior_count=1),
+                "batch_working_memory_read_through": "CH041",
+                "memory_inputs_read_before_write": True,
+                "recent_formal_prose_sha256": formal_sha,
+                "prior_candidate_prose_sha256": prior_candidate_sha,
+                "write_authorized": True,
+                "result": "AUTHORIZED",
+            }, contract)
+            auth_path.write_text(json.dumps(authorization, ensure_ascii=False), encoding="utf-8")
+
+            self.assertEqual(validate_prewrite_integrity(
+                project_root=project, chapter="CH042", contract_path=contract_path,
+                authorization_path=auth_path, project_state={"formal_until": 40},
+                four_zero_project=True, formal_directory="正文", draft_directory="草稿",
+            ), [])
+
+            original_prior = prior_draft.read_bytes()
+            prior_draft.write_text("# 第41章\n\n第四十一章候选正文已经修改。\n", encoding="utf-8")
+            reasons = validate_prewrite_integrity(
+                project_root=project, chapter="CH042", contract_path=contract_path,
+                authorization_path=auth_path, project_state={"formal_until": 40},
+                four_zero_project=True, formal_directory="正文", draft_directory="草稿",
+            )
+            self.assertIn("AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH", reasons)
+
+            prior_draft.write_bytes(original_prior)
+            working["chapters"][0]["fact_delta"]["facts_added"] = ["第四十一章事实变化已经改变"]
+            working_path.write_text(json.dumps(working, ensure_ascii=False), encoding="utf-8")
+            reasons = validate_prewrite_integrity(
+                project_root=project, chapter="CH042", contract_path=contract_path,
+                authorization_path=auth_path, project_state={"formal_until": 40},
+                four_zero_project=True, formal_directory="正文", draft_directory="草稿",
+            )
+            self.assertIn("AUTHORIZATION_BATCH_WORKING_MEMORY_PREFIX_MISMATCH", reasons)
 
     def test_creation_time_314_stamp_requires_exact_git_backed_repair_receipt(self) -> None:
         with tempfile.TemporaryDirectory() as td:

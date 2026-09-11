@@ -51,54 +51,7 @@ def validate_server_preflight(env: Mapping[str, str] | None = None) -> list[str]
             except Exception as exc:
                 reasons.append(f"REGISTRY_CONTROL_PLANE_PREFLIGHT_FAILED:{exc}")
 
-    command = values.get("NOVEL_ISOLATED_REVIEW_COMMAND", "").strip()
-    if not command:
-        reasons.append("ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED")
-    else:
-        try:
-            parts = shlex.split(command)
-        except ValueError:
-            parts = []
-        if not parts:
-            reasons.append("ISOLATED_REVIEW_COMMAND_INVALID")
-        else:
-            executable = Path(parts[0])
-            if executable.is_absolute() and not executable.is_file():
-                reasons.append("ISOLATED_REVIEW_EXECUTABLE_MISSING")
-            for part in parts[1:]:
-                candidate = Path(part)
-                if candidate.is_absolute() and candidate.suffix == ".py" and not candidate.is_file():
-                    reasons.append("ISOLATED_REVIEW_SCRIPT_MISSING")
-                    break
-
-    codex_value = values.get("NOVEL_CODEX_BIN", "").strip()
-    if not codex_value:
-        reasons.append("NOVEL_CODEX_BIN_NOT_CONFIGURED")
-    else:
-        codex = Path(codex_value)
-        if not codex.is_file() or not os.access(codex, os.X_OK):
-            reasons.append("NOVEL_CODEX_BIN_NOT_EXECUTABLE")
-
-    calibration_value = values.get("NOVEL_ISOLATED_REVIEW_CALIBRATION_RECEIPT", "").strip()
-    if not calibration_value:
-        reasons.append("ISOLATED_REVIEW_CALIBRATION_RECEIPT_NOT_CONFIGURED")
-    elif not Path(calibration_value).is_file():
-        reasons.append("ISOLATED_REVIEW_CALIBRATION_RECEIPT_MISSING")
-
-    breaker_value = values.get("NOVEL_ISOLATED_REVIEW_BREAKER_STATE", "").strip()
-    if not breaker_value:
-        reasons.append("ISOLATED_REVIEW_BREAKER_STATE_NOT_CONFIGURED")
-    else:
-        breaker_parent = Path(breaker_value).parent
-        if not breaker_parent.exists():
-            reasons.append("ISOLATED_REVIEW_BREAKER_PARENT_MISSING")
-
-    timeout_value = values.get("NOVEL_ISOLATED_REVIEW_TIMEOUT_SECONDS", "900").strip()
-    try:
-        timeout = int(timeout_value)
-        if timeout < 60:
-            raise ValueError
-    except ValueError:
-        reasons.append("ISOLATED_REVIEW_TIMEOUT_INVALID")
-
+    # 4.0 ordinary machine checkpoints must not depend on Codex availability.
+    # Isolated-review command, executable, calibration, breaker and timeout are checked
+    # by the isolated-review runtime itself only when a ten-chapter review is actually due.
     return list(dict.fromkeys(reasons))

@@ -12,6 +12,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.novel_automation.git_review_receipt import REQUIRED_DIMENSIONS, load_and_validate_receipt
 from scripts.novel_automation.quality_extensions import validate_quality_extension_evidence
+from scripts.novel_automation.workflow_400_cycle import effective_workflow_version
 from scripts.novel_automation.semantic_evidence import validate_fact_delta
 from scripts.novel_quality_runtime.review_evidence import (
     ReviewEvidenceError,
@@ -140,9 +141,14 @@ def validate_due_reviews(
     stage: dict[str, Any],
     transaction: dict[str, Any],
     chapter: str,
+    project_workflow_version: str,
 ) -> None:
-    expected = expected_due_reviews(project, number, stage)
     recorded = transaction.get("due_cycle_reviews")
+    if project_workflow_version == "4.0.0":
+        if recorded != {}:
+            fail("FOUR_ZERO_LEGACY_DUE_CYCLE_REVIEW_FORBIDDEN", chapter)
+        return
+    expected = expected_due_reviews(project, number, stage)
     if not isinstance(recorded, dict):
         fail("DUE_CYCLE_REVIEWS_INVALID", chapter)
     unexpected = sorted(set(recorded) - set(expected))
@@ -252,6 +258,13 @@ def validate_contract_and_authorization(
 ) -> dict[str, Any]:
     require_fields(contract, pipeline["current_chapter_task_required_fields"], "CURRENT_TASK_FIELDS_MISSING", chapter)
     require_fields(authorization, pipeline["current_write_authorization_required_fields"], "CURRENT_AUTHORIZATION_FIELDS_MISSING", chapter)
+    if project_workflow_version == "4.0.0":
+        require_fields(
+            authorization,
+            pipeline["four_zero_write_authorization_required_fields"],
+            "FOUR_ZERO_AUTHORIZATION_MEMORY_FIELDS_MISSING",
+            chapter,
+        )
     if contract.get("workflow_version") != project_workflow_version or contract.get("effective_ruleset_id") != project_ruleset_id:
         fail("CURRENT_TASK_WORKFLOW_OR_RULESET_MISMATCH", chapter)
     if contract.get("project_id") != state.get("project_id") or contract.get("chapter_id") != chapter or contract.get("planned_chapter_id") != chapter:
@@ -515,7 +528,7 @@ def validate_modern_artifacts(
         chapter=chapter,
         project_id=str(state.get("project_id") or ""),
     )
-    validate_due_reviews(project, str(state.get("project_id") or ""), number, stage, transaction, chapter)
+    validate_due_reviews(project, str(state.get("project_id") or ""), number, stage, transaction, chapter, project_workflow_version)
 
     bundle_path = project / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json"
     authorization_path = project / "章节授权" / f"{chapter}_PREWRITE_AUTHORIZATION.json"
@@ -574,7 +587,7 @@ def validate_legacy_artifacts(
         chapter=chapter,
         project_id=str(state.get("project_id") or ""),
     )
-    validate_due_reviews(project, str(state.get("project_id") or ""), number, stage, transaction, chapter)
+    validate_due_reviews(project, str(state.get("project_id") or ""), number, stage, transaction, chapter, project_workflow_version)
 
 
 def main() -> None:
@@ -590,7 +603,7 @@ def main() -> None:
     state = read_json(root / active["project_state_ref"])
     project = root / active["project_path"]
     manifest = read_json(project / "工程元数据/AUTOMATION_MANIFEST.json")
-    project_workflow_version = str(state.get("workflow_version") or active.get("workflow_version") or "")
+    project_workflow_version = effective_workflow_version(manifest, state) or str(active.get("workflow_version") or "")
     project_ruleset_id = str(state.get("ruleset_id") or "")
     if project_workflow_version not in compatible_versions:
         fail("PROJECT_ARTIFACT_WORKFLOW_VERSION_INCOMPATIBLE", project_workflow_version)
@@ -604,6 +617,7 @@ def main() -> None:
     index = read_json(index_path)
     index_entries = {entry["chapter"]: entry for entry in index.get("chapters", [])}
     formal_until = int(state.get("formal_until", 0) or 0)
+    four_zero = project_workflow_version == "4.0.0"
     if int(index.get("formal_until", -1)) != formal_until or len(index_entries) != formal_until:
         fail("EVIDENCE_INDEX_FORMAL_RANGE_MISMATCH", {"state": formal_until, "index": index.get("formal_until"), "entries": len(index_entries)})
 
@@ -744,35 +758,53 @@ def main() -> None:
 
     content_ref = str(continuity.get("last_full_range_review_ref") or "")
     source_ref = str(index.get("latest_source_review_ref") or "")
-    try:
-        content_payload = validate_range_review(
-            project=project,
-            path=project / content_ref,
-            project_id=str(state.get("project_id") or ""),
-            expected_type="FULL_RANGE_CONTENT_CONTINUITY_REVIEW",
-            expected_start=1,
-            formal_until=formal_until,
-        )
-        source_payload = validate_range_review(
-            project=project,
-            path=project / source_ref,
-            project_id=str(state.get("project_id") or ""),
-            expected_type="FULL_RANGE_SOURCE_CONTAMINATION_REVIEW",
-            expected_start=1,
-            formal_until=formal_until,
-        )
-    except ReviewEvidenceError as exc:
-        fail("FULL_RANGE_REVIEW_INVALID", str(exc))
-    _, content_until = parse_range(content_payload["chapter_range"])
-    _, source_until = parse_range(source_payload["chapter_range"])
-    if inputs.get("content_review_sha256") != sha256_file(project / content_ref):
-        fail("CONTINUITY_CONTENT_REVIEW_SHA_MISMATCH")
-    if inputs.get("source_review_sha256") != sha256_file(project / source_ref):
-        fail("CONTINUITY_SOURCE_REVIEW_SHA_MISMATCH")
-    if continuity.get("last_full_range_review_until") is not None and continuity.get("last_full_range_review_until") != content_until:
-        fail("CONTINUITY_CONTENT_REVIEW_COVERAGE_MISMATCH")
-    if index.get("latest_source_review_until") is not None and index.get("latest_source_review_until") != source_until:
-        fail("CONTINUITY_SOURCE_REVIEW_COVERAGE_MISMATCH")
+    if four_zero:
+        content_until = formal_until
+        source_until = formal_until
+        if content_ref or source_ref:
+            fail("FOUR_ZERO_LEGACY_FULL_RANGE_REVIEW_REF_FORBIDDEN")
+        if continuity.get("content_review_model") != "LONG_TERM_MEMORY_PLUS_TEN_CHAPTER_CODEX_REVIEW":
+            fail("FOUR_ZERO_CONTENT_REVIEW_MODEL_INVALID")
+        if index.get("source_review_model") != "TEN_CHAPTER_CODEX_REVIEW":
+            fail("FOUR_ZERO_SOURCE_REVIEW_MODEL_INVALID")
+        if inputs.get("content_review_sha256") is not None or inputs.get("source_review_sha256") is not None:
+            fail("FOUR_ZERO_LEGACY_FULL_RANGE_REVIEW_SHA_FORBIDDEN")
+        if inputs.get("content_review_until") != formal_until or inputs.get("source_review_until") != formal_until:
+            fail("FOUR_ZERO_REVIEW_COVERAGE_INPUT_MISMATCH")
+        if continuity.get("last_full_range_review_until") != formal_until:
+            fail("FOUR_ZERO_CONTENT_COVERAGE_MISMATCH")
+        if index.get("latest_source_review_until") != formal_until:
+            fail("FOUR_ZERO_SOURCE_COVERAGE_MISMATCH")
+    else:
+        try:
+            content_payload = validate_range_review(
+                project=project,
+                path=project / content_ref,
+                project_id=str(state.get("project_id") or ""),
+                expected_type="FULL_RANGE_CONTENT_CONTINUITY_REVIEW",
+                expected_start=1,
+                formal_until=formal_until,
+            )
+            source_payload = validate_range_review(
+                project=project,
+                path=project / source_ref,
+                project_id=str(state.get("project_id") or ""),
+                expected_type="FULL_RANGE_SOURCE_CONTAMINATION_REVIEW",
+                expected_start=1,
+                formal_until=formal_until,
+            )
+        except ReviewEvidenceError as exc:
+            fail("FULL_RANGE_REVIEW_INVALID", str(exc))
+        _, content_until = parse_range(content_payload["chapter_range"])
+        _, source_until = parse_range(source_payload["chapter_range"])
+        if inputs.get("content_review_sha256") != sha256_file(project / content_ref):
+            fail("CONTINUITY_CONTENT_REVIEW_SHA_MISMATCH")
+        if inputs.get("source_review_sha256") != sha256_file(project / source_ref):
+            fail("CONTINUITY_SOURCE_REVIEW_SHA_MISMATCH")
+        if continuity.get("last_full_range_review_until") is not None and continuity.get("last_full_range_review_until") != content_until:
+            fail("CONTINUITY_CONTENT_REVIEW_COVERAGE_MISMATCH")
+        if index.get("latest_source_review_until") is not None and index.get("latest_source_review_until") != source_until:
+            fail("CONTINUITY_SOURCE_REVIEW_COVERAGE_MISMATCH")
 
     pending_refs = continuity.get("pending_fact_delta_refs")
     if pending_refs is not None:

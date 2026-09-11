@@ -111,6 +111,37 @@ class IsolatedCodexCliTests(unittest.TestCase):
                 'subtext_and_reality', 'ai_texture', 'non_replaceability',
             })
 
+    def test_four_zero_profile_requires_expanded_dimensions(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fake = self.make_fake_codex(root)
+            packet = root / 'packet'; packet.mkdir()
+            metadata = {
+                'schema_version': '1.0', 'review_reason': 'BOUNDARY_CH010', 'range': 'CH001_CH010',
+                'batch_sha256': 'a' * 64, 'chapter_sha256': {'CH001': 'b' * 64},
+                'requirements_sha256': 'c' * 64, 'review_profile': 'FOUR_ZERO_TEN_CHAPTER',
+            }
+            (packet / 'PACKET_METADATA.json').write_text(json.dumps(metadata), encoding='utf-8')
+            (packet / 'REVIEW_INSTRUCTION.md').write_text('执行四点零零十章强审。', encoding='utf-8')
+            (packet / 'ANONYMIZED_TEXT.md').write_text('正文。', encoding='utf-8')
+            (packet / 'PROJECT_REQUIREMENTS.md').write_text('', encoding='utf-8')
+            request = {
+                'schema_version': '1.0',
+                'packet_files': sorted(path.name for path in packet.iterdir() if path.is_file()),
+                'output_contract': 'STRICT_JSON_STDOUT',
+            }
+            completed = self.run_wrapper(packet, request, fake)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            payload = json.loads(completed.stdout)
+            self.assertEqual(set(payload['dimensions']), {
+                'promise_delivery', 'causality_progression', 'character_agency',
+                'subtext_and_reality', 'ai_texture', 'non_replaceability',
+                'long_range_continuity', 'foreshadowing_and_open_tasks',
+                'character_relationship_and_knowledge_consistency',
+                'pacing_and_repetition', 'originality_and_source_contamination',
+                'fandom_character_fidelity',
+            })
+
     def test_isolation_attestation_does_not_claim_os_read_confinement(self) -> None:
         policy = json.loads(POLICY.read_text(encoding='utf-8'))
         boundary = policy['isolation_boundary']

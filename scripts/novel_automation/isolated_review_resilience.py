@@ -6,7 +6,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .isolated_review import _combined_batch_sha, _walk_forbidden_output, run_isolated_review
+from .isolated_review import (
+    _combined_batch_sha,
+    _required_review_dimensions,
+    _walk_forbidden_output,
+    run_isolated_review,
+)
 from .quality_extension_common import (
     ChapterInput,
     _atomic_write_json,
@@ -24,6 +29,28 @@ DEPENDENCY_FAILURE_PREFIXES = (
     "ISOLATED_REVIEW_EXECUTOR_EXIT:",
     "ISOLATED_REVIEW_EXECUTOR_ERROR:",
 )
+DEPENDENCY_FAILURE_EXACT = {
+    "ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED",
+    "ISOLATED_REVIEW_CALIBRATION_RECEIPT_NOT_CONFIGURED",
+    "ISOLATED_REVIEW_CALIBRATION_RECEIPT_MISSING",
+    "ISOLATED_REVIEW_CALIBRATION_RECEIPT_INVALID",
+    "ISOLATED_REVIEW_CALIBRATION_NOT_PASS",
+    "ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH",
+    "ISOLATED_REVIEW_CALIBRATION_CASES_INSUFFICIENT",
+    "ISOLATED_REVIEW_CALIBRATION_ORDER_UNSTABLE",
+    "ISOLATED_REVIEW_CALIBRATION_EXECUTOR_MISSING",
+}
+
+
+def _dependency_failure(reasons: list[str]) -> str | None:
+    return next(
+        (
+            reason for reason in reasons
+            if reason in DEPENDENCY_FAILURE_EXACT
+            or reason.startswith(DEPENDENCY_FAILURE_PREFIXES)
+        ),
+        None,
+    )
 
 
 def _now() -> datetime:
@@ -104,16 +131,9 @@ def _active_breaker(path: Path, key: str) -> dict[str, Any] | None:
     return row if isinstance(row, dict) else None
 
 
-def _validate_dimension_payload(payload: dict[str, Any]) -> list[str]:
+def _validate_dimension_payload(payload: dict[str, Any], *, four_zero_project: bool = False) -> list[str]:
     reasons: list[str] = []
-    required_dimensions = {
-        "promise_delivery",
-        "causality_progression",
-        "character_agency",
-        "subtext_and_reality",
-        "ai_texture",
-        "non_replaceability",
-    }
+    required_dimensions = set(_required_review_dimensions(four_zero_project))
     dimensions = payload.get("dimensions")
     if not isinstance(dimensions, dict) or set(dimensions) != required_dimensions:
         reasons.append("WEB_ISOLATED_REVIEW_DIMENSIONS_INVALID")
@@ -192,7 +212,7 @@ def _validate_authorization(payload: dict[str, Any], metadata: dict[str, Any]) -
 
 def _validate_web_receipt(
     *, payload: dict[str, Any], metadata: dict[str, Any], authorization_ref: str,
-    authorization_sha256: str, fallback_reason: str,
+    authorization_sha256: str, fallback_reason: str, four_zero_project: bool = False,
 ) -> list[str]:
     reasons: list[str] = []
     allowed = {
@@ -233,7 +253,7 @@ def _validate_web_receipt(
     for key, expected in metadata.items():
         if payload.get(key) != expected:
             reasons.append(f"WEB_ISOLATED_REVIEW_{key.upper()}_MISMATCH")
-    reasons.extend(_validate_dimension_payload(payload))
+    reasons.extend(_validate_dimension_payload(payload, four_zero_project=four_zero_project))
     completed_at = _parse_time(payload.get("completed_at"))
     if completed_at is None or completed_at > _now():
         reasons.append("WEB_ISOLATED_REVIEW_COMPLETED_AT_INVALID")
@@ -241,7 +261,8 @@ def _validate_web_receipt(
 
 
 def _existing_web_fallback(
-    *, project_root: Path, receipt_directory: str, chapters: list[ChapterInput], requirements: dict[str, Any], review_reason: str,
+    *, project_root: Path, receipt_directory: str, chapters: list[ChapterInput],
+    requirements: dict[str, Any], review_reason: str, four_zero_project: bool = False,
 ) -> tuple[list[str], dict[str, Any] | None]:
     metadata = _metadata(chapters=chapters, requirements=requirements, review_reason=review_reason)
     range_name = metadata["range"]
@@ -269,6 +290,7 @@ def _existing_web_fallback(
             authorization_ref=authorization_ref,
             authorization_sha256=authorization_sha256,
             fallback_reason=str(authorization.get("fallback_reason")),
+            four_zero_project=four_zero_project,
         ))
     if reasons:
         return reasons, None
@@ -289,7 +311,9 @@ def _existing_web_fallback(
 
 
 def run_resilient_isolated_review(
-    *, project_root: Path, chapters: list[ChapterInput], requirements: dict[str, Any], receipt_directory: str, review_reason: str,
+    *, project_root: Path, chapters: list[ChapterInput], requirements: dict[str, Any],
+    receipt_directory: str, review_reason: str, four_zero_project: bool = False,
+    formal_directory: str = "正文",
 ) -> tuple[list[str], dict[str, Any] | None]:
     fallback_reasons, fallback_evidence = _existing_web_fallback(
         project_root=project_root,
@@ -297,6 +321,7 @@ def run_resilient_isolated_review(
         chapters=chapters,
         requirements=requirements,
         review_reason=review_reason,
+        four_zero_project=four_zero_project,
     )
     if fallback_evidence is not None or fallback_reasons:
         return fallback_reasons, fallback_evidence
@@ -317,8 +342,10 @@ def run_resilient_isolated_review(
         requirements=requirements,
         receipt_directory=receipt_directory,
         review_reason=review_reason,
+        four_zero_project=four_zero_project,
+        formal_directory=formal_directory,
     )
-    dependency_reason = next((reason for reason in reasons if reason.startswith(DEPENDENCY_FAILURE_PREFIXES)), None)
+    dependency_reason = _dependency_failure(reasons)
     if dependency_reason is not None:
         _open_breaker(breaker_path, key, dependency_reason, metadata)
         return [*reasons, "ISOLATED_REVIEW_CIRCUIT_OPENED", "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"], evidence

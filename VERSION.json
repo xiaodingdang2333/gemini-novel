@@ -1,15 +1,15 @@
 {
-  "schema_version": "2.6",
-  "canonical_workflow_version": "3.1.4",
-  "release_type": "PATCH",
-  "released_at": "2026-08-05",
+  "schema_version": "3.0",
+  "canonical_workflow_version": "4.0.0",
+  "release_type": "MAJOR",
+  "released_at": "2026-09-11",
   "version_authority": "VERSION.json",
   "workflow_storage_path": "workflow/current",
   "human_entry": "workflow/current/当前流程.md",
   "machine_entry": "workflow/current/WORKFLOW_CURRENT.json",
   "machine_entry_中文说明": "当前流程机器定义，仅供程序兼容；用户默认阅读 workflow/current/当前流程.md",
   "effective_ruleset_manifest": "workflow/current/EFFECTIVE_RULESET.json",
-  "effective_ruleset_id": "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260810_CONVERGENCE",
+  "effective_ruleset_id": "NOVEL_WORKFLOW_4_0_0_EFFECTIVE_RULESET_20260911_DUAL_ENDPOINT_TEN_CHAPTER",
   "chinese_first_policy": "workflow/current/中文优先规范.json",
   "chinese_first_policy_human": "workflow/current/中文优先规范.md",
   "chinese_first_policy_effective_at": "2026-09-03T09:51:00+08:00",
@@ -18,11 +18,11 @@
   "canonical_runtime_entry": "scripts/novel_quality_runtime/validate_workflow.py",
   "canonical_chapter_runtime": "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
   "canonical_project_state_runtime": "scripts/novel_quality_runtime/validate_project_state.py",
-  "previous_canonical_version": "3.1.3",
-  "compatibility": "BACKWARD_COMPATIBLE_QUALITY_CONVERGENCE",
+  "previous_canonical_version": "3.1.4",
+  "compatibility": "OPT_IN_PROJECT_MIGRATION_WITH_3_X_HISTORY_PRESERVED",
   "intent_routing": {
     "long_novel": {
-      "workflow_version": "3.1.4",
+      "workflow_version": "4.0.0",
       "pointer": "CURRENT.json",
       "status": "CANONICAL_ACTIVE",
       "status_中文": "当前正式启用"
@@ -40,7 +40,7 @@
   },
   "minor_features": [
     "run deterministic AI-texture and cross-chapter repetition scans on every candidate batch",
-    "run calibrated context-isolated server Codex review at sparse opening and periodic boundaries",
+    "preserve calibrated context-isolated server Codex sparse-review behavior only for compatible unmigrated 3.x projects; 4.0.0 server Codex runs only at ten-chapter quality boundaries",
     "bind all quality-extension evidence to exact candidate hashes and atomic formal promotion",
     "add project-specific requirement directories for novels created under the 3.1.x new-project quality family",
     "allow project creative rules to override generic creative defaults while preserving seven non-degradable truth and safety baselines",
@@ -77,21 +77,23 @@
   "historical_records_policy": "Existing project receipts, past audit filenames and committed chapter evidence are immutable historical records and are not renamed, including for localization.",
   "completed_task_workflow_policy": "Completed project-specific, chapter-range, batch, migration, export and hotfix workflows are archived by Git history and do not remain active GitHub Actions.",
   "forbidden_parallel_versioning": true,
-  "workflow_family_rule": "Only one active version is allowed inside each workflow family. Long-novel 3.1.4 and short-story 1.0 are separate intent-routed workflow families.",
+  "workflow_family_rule": "Only one active version is allowed inside each workflow family. Long-novel 4.0.0 and short-story 1.0 are separate intent-routed workflow families.",
   "compatible_project_workflow_versions": [
     "3.0.1",
     "3.1.0",
     "3.1.1",
     "3.1.2",
     "3.1.3",
-    "3.1.4"
+    "3.1.4",
+    "4.0.0"
   ],
   "new_project_quality_workflow_versions": [
     "3.1.0",
     "3.1.1",
     "3.1.2",
     "3.1.3",
-    "3.1.4"
+    "3.1.4",
+    "4.0.0"
   ],
   "compatible_project_ruleset_ids": [
     "NOVEL_WORKFLOW_3_0_1_EFFECTIVE_RULESET_20260724",
@@ -101,7 +103,23 @@
     "NOVEL_WORKFLOW_3_1_2_EFFECTIVE_RULESET_20260805",
     "NOVEL_WORKFLOW_3_1_3_EFFECTIVE_RULESET_20260805",
     "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260805",
-    "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260810_CONVERGENCE"
+    "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260810_CONVERGENCE",
+    "NOVEL_WORKFLOW_4_0_0_EFFECTIVE_RULESET_20260911_DUAL_ENDPOINT_TEN_CHAPTER"
   ],
-  "project_compatibility_policy": "Compatible 3.x project authorities and immutable historical evidence remain valid under 3.1.4. Runtime PATCH upgrades do not require no-op project migration receipts; project-local mutation still requires explicit migration evidence. Chinese-first localization is forward-only and must not rewrite historical project evidence."
+  "project_compatibility_policy": "3.x projects and immutable historical evidence remain valid. 4.0.0 behavior is activated only for new 4.0.0 projects or an explicit project migration; prose and historical review evidence must never be rewritten merely to adopt 4.0.0.",
+  "major_features": [
+    "web_writer_owns_prose_and_per_chapter_semantic_self_review",
+    "server_deterministic_machine_checkpoint_every_five_chapters",
+    "server_codex_strong_review_only_at_each_ten_chapter_quality_boundary",
+    "opening_ch001_ch003_uses_deterministic_checkpoint_without_codex",
+    "formal_promotion_occurs_only_after_ten_chapter_quality_cycle_pass",
+    "every_chapter_reads_long_term_memory_before_writing",
+    "every_chapter_updates_batch_working_memory_after_web_self_review",
+    "ten_chapter_review_reads_recent_ten_plus_whole_book_long_term_memory_and_selectively_reopens_old_prose",
+    "volume_end_long_range_review_is_web_owned_and_hundred_chapter_global_scope_is_folded_into_the_due_ten_chapter_codex_review",
+    "all_objective_checks_run_before_any_codex_invocation",
+    "single_promotion_closure_preflight_forbids_finalize_only_surprise_requirements",
+    "project_failures_are_isolated_and_unknown_runtime_defects_fail_closed_to_maintenance",
+    "existing_3_x_projects_preserve_historical_evidence_until_explicitly_migrated"
+  ]
 }

@@ -7,7 +7,7 @@ from typing import Any, Iterable
 from pathlib import Path
 
 RUNNER_VERSION = "unified-novel-dispatcher-0.2.0"
-ALLOWED_STATUSES = {"IDLE", "WAITING", "PASS", "BLOCKED", "NEEDS_OWNER", "INTERNAL_ERROR"}
+ALLOWED_STATUSES = {"IDLE", "WAITING", "PASS", "MACHINE_CHECKED", "BLOCKED", "NEEDS_OWNER", "INTERNAL_ERROR"}
 
 
 def canonical_fingerprint(payload: dict[str, Any]) -> str:
