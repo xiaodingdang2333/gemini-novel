@@ -173,6 +173,7 @@ def run_quality_extensions(
             project_id=str(manifest.get("project_id") or ""),
             formal_until=int(project_state.get("formal_until", 0) or 0),
             candidate_numbers=[chapter.number for chapter in chapters],
+            formal_directory=str(manifest["formal_directory"]),
         ))
 
     formal_root = project_root / str(manifest["formal_directory"])
@@ -222,6 +223,7 @@ def run_quality_extensions(
                 project_root=project_root, chapters=chapters, requirements=requirements,
                 receipt_directory=str(manifest["receipt_directory"]), review_reason=str(review_reason),
                 four_zero_project=four_zero_project,
+                formal_directory=str(manifest["formal_directory"]),
             )
             blockers.extend(isolated_reasons)
         else:
