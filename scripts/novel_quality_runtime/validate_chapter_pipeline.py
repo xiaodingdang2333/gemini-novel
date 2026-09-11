@@ -746,36 +746,52 @@ def main() -> None:
     content_ref = str(continuity.get("last_full_range_review_ref") or "")
     source_ref = str(index.get("latest_source_review_ref") or "")
     if four_zero:
-        source_ref = ""
-    try:
-        content_payload = validate_range_review(
-            project=project,
-            path=project / content_ref,
-            project_id=str(state.get("project_id") or ""),
-            expected_type="FULL_RANGE_CONTENT_CONTINUITY_REVIEW",
-            expected_start=1,
-            formal_until=formal_until,
-        )
-        source_payload = validate_range_review(
-            project=project,
-            path=project / source_ref,
-            project_id=str(state.get("project_id") or ""),
-            expected_type="FULL_RANGE_SOURCE_CONTAMINATION_REVIEW",
-            expected_start=1,
-            formal_until=formal_until,
-        )
-    except ReviewEvidenceError as exc:
-        fail("FULL_RANGE_REVIEW_INVALID", str(exc))
-    _, content_until = parse_range(content_payload["chapter_range"])
-    _, source_until = parse_range(source_payload["chapter_range"])
-    if inputs.get("content_review_sha256") != sha256_file(project / content_ref):
-        fail("CONTINUITY_CONTENT_REVIEW_SHA_MISMATCH")
-    if inputs.get("source_review_sha256") != sha256_file(project / source_ref):
-        fail("CONTINUITY_SOURCE_REVIEW_SHA_MISMATCH")
-    if continuity.get("last_full_range_review_until") is not None and continuity.get("last_full_range_review_until") != content_until:
-        fail("CONTINUITY_CONTENT_REVIEW_COVERAGE_MISMATCH")
-    if index.get("latest_source_review_until") is not None and index.get("latest_source_review_until") != source_until:
-        fail("CONTINUITY_SOURCE_REVIEW_COVERAGE_MISMATCH")
+        content_until = formal_until
+        source_until = formal_until
+        if content_ref or source_ref:
+            fail("FOUR_ZERO_LEGACY_FULL_RANGE_REVIEW_REF_FORBIDDEN")
+        if continuity.get("content_review_model") != "LONG_TERM_MEMORY_PLUS_TEN_CHAPTER_CODEX_REVIEW":
+            fail("FOUR_ZERO_CONTENT_REVIEW_MODEL_INVALID")
+        if index.get("source_review_model") != "TEN_CHAPTER_CODEX_REVIEW":
+            fail("FOUR_ZERO_SOURCE_REVIEW_MODEL_INVALID")
+        if inputs.get("content_review_sha256") is not None or inputs.get("source_review_sha256") is not None:
+            fail("FOUR_ZERO_LEGACY_FULL_RANGE_REVIEW_SHA_FORBIDDEN")
+        if inputs.get("content_review_until") != formal_until or inputs.get("source_review_until") != formal_until:
+            fail("FOUR_ZERO_REVIEW_COVERAGE_INPUT_MISMATCH")
+        if continuity.get("last_full_range_review_until") != formal_until:
+            fail("FOUR_ZERO_CONTENT_COVERAGE_MISMATCH")
+        if index.get("latest_source_review_until") != formal_until:
+            fail("FOUR_ZERO_SOURCE_COVERAGE_MISMATCH")
+    else:
+        try:
+            content_payload = validate_range_review(
+                project=project,
+                path=project / content_ref,
+                project_id=str(state.get("project_id") or ""),
+                expected_type="FULL_RANGE_CONTENT_CONTINUITY_REVIEW",
+                expected_start=1,
+                formal_until=formal_until,
+            )
+            source_payload = validate_range_review(
+                project=project,
+                path=project / source_ref,
+                project_id=str(state.get("project_id") or ""),
+                expected_type="FULL_RANGE_SOURCE_CONTAMINATION_REVIEW",
+                expected_start=1,
+                formal_until=formal_until,
+            )
+        except ReviewEvidenceError as exc:
+            fail("FULL_RANGE_REVIEW_INVALID", str(exc))
+        _, content_until = parse_range(content_payload["chapter_range"])
+        _, source_until = parse_range(source_payload["chapter_range"])
+        if inputs.get("content_review_sha256") != sha256_file(project / content_ref):
+            fail("CONTINUITY_CONTENT_REVIEW_SHA_MISMATCH")
+        if inputs.get("source_review_sha256") != sha256_file(project / source_ref):
+            fail("CONTINUITY_SOURCE_REVIEW_SHA_MISMATCH")
+        if continuity.get("last_full_range_review_until") is not None and continuity.get("last_full_range_review_until") != content_until:
+            fail("CONTINUITY_CONTENT_REVIEW_COVERAGE_MISMATCH")
+        if index.get("latest_source_review_until") is not None and index.get("latest_source_review_until") != source_until:
+            fail("CONTINUITY_SOURCE_REVIEW_COVERAGE_MISMATCH")
 
     pending_refs = continuity.get("pending_fact_delta_refs")
     if pending_refs is not None:
