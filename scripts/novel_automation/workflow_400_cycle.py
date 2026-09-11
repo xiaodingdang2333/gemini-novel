@@ -12,6 +12,10 @@ REQUIRED_LONG_TERM_SECTIONS = (
     "facts", "character_states", "relationships", "knowledge_boundaries",
     "open_tasks", "open_debts", "foreshadowing", "promises", "causal_chains",
 )
+HISTORICAL_REREAD_SECTIONS = (
+    "character_states", "relationships", "knowledge_boundaries",
+    "open_tasks", "open_debts", "foreshadowing", "promises", "causal_chains",
+)
 
 
 @dataclass(frozen=True)
@@ -59,7 +63,45 @@ def validate_long_term_memory(payload: dict[str, Any], *, project_id: str, forma
     if payload.get("project_id") != project_id: errors.append("LONG_TERM_MEMORY_PROJECT_MISMATCH")
     if int(payload.get("formal_until", -1)) != formal_until: errors.append("LONG_TERM_MEMORY_FORMAL_BOUNDARY_MISMATCH")
     for key in REQUIRED_LONG_TERM_SECTIONS:
-        if not isinstance(payload.get(key), list): errors.append(f"LONG_TERM_MEMORY_SECTION_INVALID:{key}")
+        if not isinstance(payload.get(key), list):
+            errors.append(f"LONG_TERM_MEMORY_SECTION_INVALID:{key}")
+    history = payload.get("history_index")
+    if not isinstance(history, list):
+        errors.append("LONG_TERM_MEMORY_HISTORY_INDEX_INVALID")
+        return errors
+    seen: set[tuple[str, str]] = set()
+    covered: set[tuple[str, str]] = set()
+    for row in history:
+        if not isinstance(row, dict):
+            errors.append("LONG_TERM_MEMORY_HISTORY_INDEX_ROW_INVALID")
+            continue
+        section = str(row.get("section") or "")
+        item = str(row.get("memory_item") or "")
+        refs = row.get("chapter_refs")
+        key = (section, item)
+        if section not in REQUIRED_LONG_TERM_SECTIONS or not item:
+            errors.append("LONG_TERM_MEMORY_HISTORY_INDEX_KEY_INVALID")
+            continue
+        if key in seen:
+            errors.append(f"LONG_TERM_MEMORY_HISTORY_INDEX_DUPLICATE:{section}:{item}")
+        seen.add(key)
+        if item not in (payload.get(section) or []):
+            errors.append(f"LONG_TERM_MEMORY_HISTORY_INDEX_STALE:{section}:{item}")
+        if not isinstance(refs, list) or not refs or len(set(refs)) != len(refs):
+            errors.append(f"LONG_TERM_MEMORY_HISTORY_INDEX_REFS_INVALID:{section}:{item}")
+            continue
+        for ref in refs:
+            text = str(ref)
+            if len(text) != 5 or not text.startswith("CH") or not text[2:].isdigit():
+                errors.append(f"LONG_TERM_MEMORY_HISTORY_INDEX_CHAPTER_INVALID:{section}:{item}")
+                continue
+            if int(text[2:]) < 1 or int(text[2:]) > formal_until:
+                errors.append(f"LONG_TERM_MEMORY_HISTORY_INDEX_CHAPTER_OUT_OF_RANGE:{section}:{item}:{text}")
+        covered.add(key)
+    for section in REQUIRED_LONG_TERM_SECTIONS:
+        for item in payload.get(section) or []:
+            if (section, str(item)) not in covered:
+                errors.append(f"LONG_TERM_MEMORY_HISTORY_INDEX_MISSING:{section}:{item}")
     return errors
 
 
@@ -68,40 +110,65 @@ def merge_working_memory(long_term: dict[str, Any], working: dict[str, Any], *, 
     result = {key: value for key, value in long_term.items()}
     for key in REQUIRED_LONG_TERM_SECTIONS:
         result[key] = list(result.get(key) or [])
+    history_rows = [dict(row) for row in (result.get("history_index") or []) if isinstance(row, dict)]
+    history: dict[tuple[str, str], list[str]] = {}
+    for row in history_rows:
+        section = str(row.get("section") or "")
+        item = str(row.get("memory_item") or "")
+        refs = [str(ref) for ref in (row.get("chapter_refs") or [])]
+        if section in REQUIRED_LONG_TERM_SECTIONS and item:
+            history[(section, item)] = list(dict.fromkeys(refs))
 
-    def add_unique(section: str, rows: list[Any]) -> None:
+    def index_add(section: str, item: Any, chapter: str) -> None:
+        text = str(item)
+        refs = history.setdefault((section, text), [])
+        if chapter not in refs:
+            refs.append(chapter)
+
+    def add_unique(section: str, rows: list[Any], chapter: str) -> None:
         for item in rows:
             if item not in result[section]:
                 result[section].append(item)
+            index_add(section, item, chapter)
 
     def resolve(section: str, rows: list[Any]) -> None:
         for item in rows:
             while item in result[section]:
                 result[section].remove(item)
+            history.pop((section, str(item)), None)
 
     for row in working.get("chapters") or []:
         if not isinstance(row, dict):
             continue
+        chapter = str(row.get("chapter") or "")
         delta = row.get("fact_delta") or {}
-        add_unique("facts", list(delta.get("facts_added") or []))
-        add_unique("character_states", list(delta.get("character_state_changes") or []))
-        add_unique("relationships", list(delta.get("relationship_state_changes") or []))
-        add_unique("knowledge_boundaries", list(delta.get("knowledge_changes") or []))
-        add_unique("open_tasks", list(delta.get("tasks_opened") or []))
+        add_unique("facts", list(delta.get("facts_added") or []), chapter)
+        add_unique("character_states", list(delta.get("character_state_changes") or []), chapter)
+        add_unique("relationships", list(delta.get("relationship_state_changes") or []), chapter)
+        add_unique("knowledge_boundaries", list(delta.get("knowledge_changes") or []), chapter)
+        add_unique("open_tasks", list(delta.get("tasks_opened") or []), chapter)
         resolve("open_tasks", list(delta.get("tasks_resolved") or []))
-        add_unique("open_debts", list(delta.get("debts_opened") or []))
+        add_unique("open_debts", list(delta.get("debts_opened") or []), chapter)
         resolve("open_debts", list(delta.get("debts_resolved") or []))
-        add_unique("foreshadowing", list(delta.get("foreshadowing_opened") or []))
+        add_unique("foreshadowing", list(delta.get("foreshadowing_opened") or []), chapter)
         resolve("foreshadowing", list(delta.get("foreshadowing_resolved") or []))
-        add_unique("promises", list(delta.get("promises_opened") or []))
+        add_unique("promises", list(delta.get("promises_opened") or []), chapter)
         resolve("promises", list(delta.get("promises_resolved") or []))
-        add_unique("causal_chains", list(delta.get("causal_links_added") or []))
+        add_unique("causal_chains", list(delta.get("causal_links_added") or []), chapter)
+
+    result["history_index"] = [
+        {"section": section, "memory_item": item, "chapter_refs": refs}
+        for (section, item), refs in sorted(history.items())
+        if item in result.get(section, [])
+    ]
     result["formal_until"] = new_formal_until
     result["working_memory_merged_through"] = f"CH{new_formal_until:03d}"
     return result
 
-
-def validate_four_zero_project_memory(*, project_root, project_id: str, formal_until: int, candidate_numbers: list[int]) -> list[str]:
+def validate_four_zero_project_memory(
+    *, project_root, project_id: str, formal_until: int, candidate_numbers: list[int],
+    formal_directory: str = "正文",
+) -> list[str]:
     import json
     from pathlib import Path
     project_root = Path(project_root)
@@ -112,7 +179,21 @@ def validate_four_zero_project_memory(*, project_root, project_id: str, formal_u
         errors.append("LONG_TERM_MEMORY_MISSING")
     else:
         try:
-            errors.extend(validate_long_term_memory(json.loads(long_path.read_text(encoding="utf-8-sig")), project_id=project_id, formal_until=formal_until))
+            long_term = json.loads(long_path.read_text(encoding="utf-8-sig"))
+            errors.extend(validate_long_term_memory(long_term, project_id=project_id, formal_until=formal_until))
+            history = long_term.get("history_index") if isinstance(long_term, dict) else None
+            if isinstance(history, list):
+                refs = {
+                    str(ref)
+                    for row in history if isinstance(row, dict)
+                    for ref in (row.get("chapter_refs") or [])
+                    if isinstance(ref, str)
+                }
+                formal_root = project_root / formal_directory
+                for chapter in sorted(refs):
+                    matches = sorted(formal_root.glob(f"{chapter}_*.md"))
+                    if len(matches) != 1:
+                        errors.append(f"LONG_TERM_MEMORY_HISTORY_PROSE_BINDING_INVALID:{chapter}:{len(matches)}")
         except Exception:
             errors.append("LONG_TERM_MEMORY_INVALID")
     if not working_path.is_file():
