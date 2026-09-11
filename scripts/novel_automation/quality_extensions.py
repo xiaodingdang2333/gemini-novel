@@ -22,6 +22,7 @@ def _quality_config(manifest: dict[str, Any], project_state: dict[str, Any]) -> 
         config = dict(raw)
         config.setdefault("enabled", True)
         if str(manifest.get("workflow_version") or "") == "4.0.0":
+            config["enabled"] = True
             config["opening_review_required"] = False
             config["initial_boundaries"] = [10]
             config["stable_interval"] = 10
@@ -147,6 +148,15 @@ def run_quality_extensions(
     overrides = requirements.get("structured_overrides") or {}
     if isinstance(overrides.get("quality_extension"), dict):
         merged = dict(config); merged.update(overrides["quality_extension"]); config = merged
+    if str(manifest.get("workflow_version") or "") == "4.0.0":
+        # The 4.0 model-call budget and promotion cadence are non-degradable.
+        # Project creative requirements may strengthen content checks, but may
+        # not disable quality extension or create extra/missing Codex boundaries.
+        config["enabled"] = True
+        config["opening_review_required"] = False
+        config["initial_boundaries"] = [10]
+        config["stable_interval"] = 10
+        config["web_session_handoff_interval"] = 0
     hard_warning_codes = list(config.get("hard_warning_codes", []))
     if isinstance(overrides.get("hard_warning_codes"), list):
         hard_warning_codes.extend(str(item) for item in overrides["hard_warning_codes"])
