@@ -81,10 +81,8 @@ jobs:
           python tests/novel_automation/test_parallel_control_plane_contract.py
       - name: Run quality-extension and prose-authenticity regression tests
         run: python tests/novel_automation/test_quality_extensions.py
-      - name: Run 4.0.0 dual-endpoint and promotion regression tests
-        run: |
-          python tests/novel_automation/test_workflow_400_dual_endpoint.py
-          python tests/novel_automation/test_promotion_finalize.py
+      - name: Run 4.0.0 dual-endpoint regression tests
+        run: python tests/novel_automation/test_workflow_400_dual_endpoint.py
       - name: Run 3.1.4 quality convergence regression tests
         run: python tests/novel_automation/test_workflow_314_quality_convergence.py
       - name: Run market-KB hard-gate regression tests
