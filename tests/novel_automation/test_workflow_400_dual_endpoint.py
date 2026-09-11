@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import tempfile
 from pathlib import Path
@@ -52,7 +53,15 @@ def main():
     assert validate_long_term_memory(long_memory, project_id="demo", formal_until=0) == []
     working = {"schema_version":"1.0","project_id":"demo","base_formal_until":0,"chapters":[]}
     for n in range(1,4):
-        working["chapters"].append({"chapter":f"CH{n:03d}","web_self_review_result":"PASS","fact_delta":{key:[] for key in ("facts_added","debts_opened","debts_resolved","character_state_changes","relationship_state_changes","knowledge_changes","tasks_opened","tasks_resolved","foreshadowing_opened","foreshadowing_resolved","promises_opened","promises_resolved","causal_links_added")}})
+        working["chapters"].append({
+            "chapter": f"CH{n:03d}",
+            "draft_sha256": "a" * 64,
+            "review_ref": f"章节审查/CH{n:03d}_GIT_REVIEW_RECEIPT.json",
+            "review_sha256": "b" * 64,
+            "review_result": "PASS",
+            "review_origin": "WEB_CHATGPT",
+            "fact_delta": {key:[] for key in ("facts_added","debts_opened","debts_resolved","character_state_changes","relationship_state_changes","knowledge_changes","tasks_opened","tasks_resolved","foreshadowing_opened","foreshadowing_resolved","promises_opened","promises_resolved","causal_links_added")},
+        })
     assert validate_batch_working_memory(working, project_id="demo", base_formal_until=0, candidate_numbers=[1,2,3]) == []
     working["chapters"][0]["fact_delta"]["facts_added"] = ["第一章建立的重要事实"]
     working["chapters"][0]["fact_delta"]["promises_opened"] = ["第一章留下的重要承诺"]
@@ -61,6 +70,66 @@ def main():
     assert {"section":"facts","memory_item":"第一章建立的重要事实","chapter_refs":["CH001"]} in merged["history_index"]
     assert {"section":"promises","memory_item":"第一章留下的重要承诺","chapter_refs":["CH001"]} in merged["history_index"]
     assert validate_long_term_memory(merged, project_id="demo", formal_until=3) == []
+    with tempfile.TemporaryDirectory() as td:
+        project = Path(td)
+        (project / "草稿").mkdir()
+        (project / "章节审查").mkdir()
+        draft = project / "草稿/CH001_Test.md"
+        draft.write_text("# 第一章\n\n新的正文内容产生了明确变化。\n", encoding="utf-8")
+        draft_sha = hashlib.sha256(draft.read_bytes()).hexdigest()
+        delta = {
+            "facts_added": ["新的事实已经建立"],
+            "debts_opened": [], "debts_resolved": [],
+            "character_state_changes": [], "relationship_state_changes": [],
+            "knowledge_changes": [], "tasks_opened": [], "tasks_resolved": [],
+            "foreshadowing_opened": [], "foreshadowing_resolved": [],
+            "promises_opened": [], "promises_resolved": [], "causal_links_added": [],
+        }
+        review = {
+            "schema_version": "2.2",
+            "project_id": "demo",
+            "chapter": "CH001",
+            "draft_sha256": draft_sha,
+            "review_result": "PASS",
+            "fact_delta": delta,
+        }
+        review_path = project / "章节审查/CH001_GIT_REVIEW_RECEIPT.json"
+        review_path.write_text(json.dumps(review, ensure_ascii=False), encoding="utf-8")
+        bound = {
+            "schema_version": "1.0",
+            "project_id": "demo",
+            "base_formal_until": 0,
+            "chapters": [{
+                "chapter": "CH001",
+                "draft_sha256": draft_sha,
+                "review_ref": "章节审查/CH001_GIT_REVIEW_RECEIPT.json",
+                "review_sha256": hashlib.sha256(review_path.read_bytes()).hexdigest(),
+                "review_result": "PASS",
+                "review_origin": "WEB_CHATGPT",
+                "fact_delta": delta,
+            }],
+        }
+        assert validate_batch_working_memory(
+            bound,
+            project_id="demo",
+            base_formal_until=0,
+            candidate_numbers=[1],
+            project_root=project,
+            draft_directory="草稿",
+            project_state={"workflow_version": "4.0.0"},
+        ) == []
+        draft.write_text("# 第一章\n\n正文已经被修改。\n", encoding="utf-8")
+        stale = validate_batch_working_memory(
+            bound,
+            project_id="demo",
+            base_formal_until=0,
+            candidate_numbers=[1],
+            project_root=project,
+            draft_directory="草稿",
+            project_state={"workflow_version": "4.0.0"},
+        )
+        assert "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH001" in stale
+
     template = json.loads((ROOT / "workflow/current/NEW_PROJECT_AUTOMATION_MANIFEST.template.json").read_text(encoding="utf-8"))
     assert template["workflow_version"] == "4.0.0"
     assert template["semantic_review_executor"] == "WEB_CHATGPT"
@@ -136,9 +205,16 @@ def main():
     batch_schema = json.loads((ROOT / "workflow/current/BATCH_WORKING_MEMORY.schema.json").read_text(encoding="utf-8"))
     assert "open_debts" in long_schema["required"]
     assert "history_index" in long_schema["required"]
-    batch_delta_required = batch_schema["properties"]["chapters"]["items"]["properties"]["fact_delta"]["required"]
+    batch_item = batch_schema["properties"]["chapters"]["items"]
+    for field in ("draft_sha256", "review_ref", "review_sha256", "review_result", "review_origin"):
+        assert field in batch_item["required"]
+    batch_delta_required = batch_item["properties"]["fact_delta"]["required"]
     assert "relationship_state_changes" in batch_delta_required
     assert "relationship_changes" not in batch_delta_required
+
+    review_schema = json.loads((ROOT / "workflow/current/GIT_REVIEW_RECEIPT.schema.json").read_text(encoding="utf-8"))
+    assert "2.2" in review_schema["properties"]["schema_version"]["enum"]
+    assert "causal_links_added" in review_schema["$defs"]["fact_delta_4_0"]["required"]
 
     standard = json.loads((ROOT / "workflow/current/PROJECT_LAYOUT_STANDARD.json").read_text(encoding="utf-8"))
     profile = standard["profiles"]["CURRENT"]
