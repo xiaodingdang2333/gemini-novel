@@ -579,7 +579,7 @@ def validate_legacy_artifacts(
         chapter=chapter,
         project_id=str(state.get("project_id") or ""),
     )
-    validate_due_reviews(project, str(state.get("project_id") or ""), number, stage, transaction, chapter)
+    validate_due_reviews(project, str(state.get("project_id") or ""), number, stage, transaction, chapter, project_workflow_version)
 
 
 def main() -> None:
