@@ -19,6 +19,26 @@ from .quality_extension_common import (
 DEFAULT_MAX_TARGETED_RECHECKS = 3
 _CONVERGENCE_STATUSES = {"TARGETED_RECHECK_REQUIRED", "PASS", "MANUAL_ADJUDICATION_REQUIRED"}
 _METADATA_BINDING_KEYS = ("review_reason", "range", "batch_sha256", "chapter_sha256", "requirements_sha256")
+LEGACY_REVIEW_DIMENSIONS = (
+    "promise_delivery",
+    "causality_progression",
+    "character_agency",
+    "subtext_and_reality",
+    "ai_texture",
+    "non_replaceability",
+)
+FOUR_ZERO_REVIEW_DIMENSIONS = LEGACY_REVIEW_DIMENSIONS + (
+    "long_range_continuity",
+    "foreshadowing_and_open_tasks",
+    "character_relationship_and_knowledge_consistency",
+    "pacing_and_repetition",
+    "originality_and_source_contamination",
+    "fandom_character_fidelity",
+)
+
+
+def _required_review_dimensions(four_zero_project: bool) -> tuple[str, ...]:
+    return FOUR_ZERO_REVIEW_DIMENSIONS if four_zero_project else LEGACY_REVIEW_DIMENSIONS
 
 
 def _review_trigger(project_root: Path, chapters: list[ChapterInput]) -> tuple[bool, str | None, list[str]]:
@@ -100,7 +120,22 @@ def _combined_batch_sha(chapters: list[ChapterInput]) -> str:
     return _canonical_sha256({chapter.chapter: chapter.raw_sha256 for chapter in chapters})
 
 
-def _find_optional_context(project_root: Path) -> list[Path]:
+def _safe_context_ref(project_root: Path, ref: str) -> Path | None:
+    if not ref or Path(ref).is_absolute() or ".." in Path(ref).parts:
+        return None
+    candidate = (project_root / ref).resolve()
+    if project_root.resolve() not in candidate.parents:
+        return None
+    return candidate if candidate.is_file() else None
+
+
+def _find_optional_context(
+    project_root: Path,
+    *,
+    chapters: list[ChapterInput],
+    receipt_directory: str,
+    four_zero_project: bool,
+) -> list[Path]:
     candidates = [
         project_root / "工程元数据/CREATIVE_CORE.json", project_root / "工程元数据/BOOK_PROMISE.json",
         project_root / "工程元数据/BOOK_VOICE_CARD.json", project_root / "工程元数据/PUBLICATION_PACKAGE.json",
@@ -109,15 +144,49 @@ def _find_optional_context(project_root: Path) -> list[Path]:
         project_root / "L1_卷层/CURRENT_VOLUME.json",
         project_root / "发布资料/简介.md", project_root / "发布资料/书名与作者.md",
     ]
-    return [path for path in candidates if path.is_file() and path.stat().st_size <= 300_000]
+    if four_zero_project:
+        state_path = project_root / "工程元数据/PROJECT_STATE.json"
+        if state_path.is_file():
+            candidates.append(state_path)
+            try:
+                state = _load_json(state_path)
+            except (OSError, ValueError, json.JSONDecodeError):
+                state = {}
+            for key in ("current_volume_ref", "current_story_stage_ref"):
+                resolved = _safe_context_ref(project_root, str(state.get(key) or ""))
+                if resolved is not None:
+                    candidates.append(resolved)
+        candidates.append(project_root / "工程元数据/QUALITY_REVIEW_STATE.json")
+        if chapters:
+            previous_end = chapters[0].number - 1
+            if previous_end >= 10:
+                previous_start = previous_end - 9
+                previous_range = f"CH{previous_start:03d}_CH{previous_end:03d}"
+                audit_root = project_root / receipt_directory
+                candidates.extend([
+                    audit_root / f"ISOLATED_CODEX_REVIEW_{previous_range}.json",
+                    audit_root / f"ISOLATED_WEB_REVIEW_{previous_range}.json",
+                ])
+    result: list[Path] = []
+    seen: set[str] = set()
+    for candidate in candidates:
+        if not candidate.is_file() or candidate.stat().st_size > 300_000:
+            continue
+        ref = _safe_relative(project_root, candidate)
+        if ref in seen:
+            continue
+        seen.add(ref)
+        result.append(candidate)
+    return result
 
 
 def _review_instruction(
     *, review_reason: str, requirements_present: bool, review_mode: str = "FULL_REVIEW",
     changed_chapters: list[str] | None = None, targeted_round: int | None = None,
-    max_targeted_rechecks: int | None = None,
+    max_targeted_rechecks: int | None = None, four_zero_project: bool = False,
 ) -> str:
     priority = "项目级要求是本书的最高创作与质量要求；与通用创作建议冲突时，以项目级要求为准。" if requirements_present else "本项目没有额外项目级要求。"
+    dimensions = "、".join(_required_review_dimensions(four_zero_project))
     base = f"""# 隔离式商业小说审稿任务
 
 你只能依据本目录中的匿名正文和白名单上下文审稿。四点零零版的白名单可以包含长期记忆、批次工作记忆、总纲、当前卷与当前故事阶段；它们用于检查几十章跨度的设定、伏笔、任务、人物关系和知识边界。发现长期记忆中的历史疑点时，只能根据白名单提供的相关旧章定向复核，不得自由浏览仓库或其他小说。
@@ -128,7 +197,18 @@ def _review_instruction(
 
 不可被项目要求覆盖的底线：不得抄袭或复制受保护内容；不得伪造真人、平台、服务器或模型执行结果；回执必须绑定当前正文哈希；不得绕过Git并发、远端前进、原子晋升、强推限制或公开发布授权。
 
-请检查六个维度：promise_delivery、causality_progression、character_agency、subtext_and_reality、ai_texture、non_replaceability。
+必须完整检查以下维度：{dimensions}。
+"""
+    if four_zero_project:
+        base += """
+
+## 四点零零十章强审附加要求
+
+当前资料包中的十章完整正文是本轮直接审查对象。长期记忆、批次工作记忆、总纲、当前卷、当前故事阶段和上一轮十章审核结论是长程一致性依据。
+必须同时检查人物状态和关系、人物知识边界、未完成任务、未回收伏笔、重要承诺、重大因果链、节奏拖沓或冲刺失衡、重复套路、爽点与承诺兑现、原创风险、来源污染、机械化文字，以及同人项目适用时的人物还原度。
+若当前节点同时是卷末，不得请求新增服务器智能审核，应把卷末深审范围并入本次审核。
+若当前节点是第一百章、第二百章等百章边界，不得请求新增服务器智能审核，应把本次升级为全书级审计，重点检查主线漂移、开篇承诺、长期伏笔、人物关系、世界规则、重大任务、重复套路和结局可达性。
+只允许依据白名单资料形成结论；如果白名单中包含由长期记忆索引选出的旧章节原文，可用它们做定向历史复核，不得自行扩大读取范围。
 """
     if review_mode == "TARGETED_RECHECK":
         changed = "、".join(changed_chapters or []) or "（无）"
@@ -167,9 +247,10 @@ def _current_metadata(*, chapters: list[ChapterInput], requirements: dict[str, A
 
 def _build_review_packet(
     *, project_root: Path, chapters: list[ChapterInput], requirements: dict[str, Any], review_reason: str,
-    temp_root: Path, review_mode: str = "FULL_REVIEW", prior_review: dict[str, Any] | None = None,
-    targeted_round: int | None = None, max_targeted_rechecks: int | None = None,
-    changed_chapters: list[str] | None = None,
+    receipt_directory: str, temp_root: Path, review_mode: str = "FULL_REVIEW",
+    prior_review: dict[str, Any] | None = None, targeted_round: int | None = None,
+    max_targeted_rechecks: int | None = None, changed_chapters: list[str] | None = None,
+    four_zero_project: bool = False,
 ) -> dict[str, Any]:
     text_parts = [f"\n\n<!-- {chapter.chapter} -->\n\n{chapter.text.strip()}\n" for chapter in chapters]
     (temp_root / "ANONYMIZED_TEXT.md").write_text("".join(text_parts), encoding="utf-8")
@@ -180,10 +261,16 @@ def _build_review_packet(
         changed_chapters=changed_chapters,
         targeted_round=targeted_round,
         max_targeted_rechecks=max_targeted_rechecks,
+        four_zero_project=four_zero_project,
     ), encoding="utf-8")
     context_files: list[dict[str, str]] = []
-    for source in _find_optional_context(project_root):
-        target_name = "CONTEXT_" + re.sub(r"[^A-Za-z0-9._-]", "_", source.name)
+    for source in _find_optional_context(
+        project_root,
+        chapters=chapters,
+        receipt_directory=receipt_directory,
+        four_zero_project=four_zero_project,
+    ):
+        target_name = "CONTEXT_" + re.sub(r"[^A-Za-z0-9._-]", "_", _safe_relative(project_root, source))
         target = temp_root / target_name
         target.write_bytes(source.read_bytes())
         context_files.append({"source_ref": _safe_relative(project_root, source), "packet_file": target_name, "sha256": _sha256_bytes(target.read_bytes())})
@@ -200,12 +287,13 @@ def _build_review_packet(
         "schema_version": "1.0", "policy_version": ISOLATED_REVIEW_POLICY_VERSION,
         **_current_metadata(chapters=chapters, requirements=requirements, review_reason=review_reason),
         "requirements_present": not requirements.get("is_empty", True), "context_files": context_files,
+        "review_profile": "FOUR_ZERO_TEN_CHAPTER" if four_zero_project else "LEGACY",
         "review_mode": review_mode,
         "targeted_recheck_round": targeted_round if review_mode == "TARGETED_RECHECK" else None,
         "max_targeted_rechecks": max_targeted_rechecks if review_mode == "TARGETED_RECHECK" else None,
         "changed_chapters": list(changed_chapters or []) if review_mode == "TARGETED_RECHECK" else [],
         "prior_batch_sha256": prior_review.get("batch_sha256") if prior_review is not None else None,
-        "repository_material_excluded": ["full_master_plan", "chapter_task_cards", "write_authorizations", "web_review_receipts", "market_sample_text", "git_history", "other_novels", "author_explanations"],
+        "repository_material_excluded": ["chapter_task_cards", "write_authorizations", "web_review_receipts", "market_sample_text", "git_history", "other_novels", "author_explanations"],
     }
     _atomic_write_json(temp_root / "PACKET_METADATA.json", metadata)
     return metadata
@@ -226,7 +314,10 @@ def _walk_forbidden_output(value: Any, path: str = "$") -> list[str]:
     return reasons
 
 
-def _validate_isolated_payload(*, payload: dict[str, Any], metadata: dict[str, Any], calibration: dict[str, Any]) -> list[str]:
+def _validate_isolated_payload(
+    *, payload: dict[str, Any], metadata: dict[str, Any], calibration: dict[str, Any],
+    four_zero_project: bool = False,
+) -> list[str]:
     reasons: list[str] = []
     allowed = {"schema_version", "reviewer_type", "executor", "context_isolation", "repository_access", "review_reason", "range", "batch_sha256", "chapter_sha256", "requirements_sha256", "result", "dimensions", "findings", "completed_at"}
     if set(payload) - allowed or payload.get("schema_version") != "1.0": reasons.append("ISOLATED_REVIEW_SCHEMA_INVALID")
@@ -237,7 +328,7 @@ def _validate_isolated_payload(*, payload: dict[str, Any], metadata: dict[str, A
         if payload.get(key) != metadata.get(key): reasons.append(f"ISOLATED_REVIEW_{key.upper()}_MISMATCH")
     result = payload.get("result")
     if result not in {"PASS", "TARGETED_REVISION_REQUIRED", "BLOCKED"}: reasons.append("ISOLATED_REVIEW_RESULT_INVALID")
-    required_dimensions = {"promise_delivery", "causality_progression", "character_agency", "subtext_and_reality", "ai_texture", "non_replaceability"}
+    required_dimensions = set(_required_review_dimensions(four_zero_project))
     dimensions = payload.get("dimensions")
     if not isinstance(dimensions, dict) or set(dimensions) != required_dimensions:
         reasons.append("ISOLATED_REVIEW_DIMENSIONS_INVALID"); dimensions = {}
@@ -276,20 +367,29 @@ def _load_receipt(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
     return payload, []
 
 
-def _existing_isolated_review(*, path: Path, metadata: dict[str, Any], calibration: dict[str, Any]) -> tuple[dict[str, Any] | None, list[str]]:
+def _existing_isolated_review(
+    *, path: Path, metadata: dict[str, Any], calibration: dict[str, Any], four_zero_project: bool = False,
+) -> tuple[dict[str, Any] | None, list[str]]:
     payload, reasons = _load_receipt(path)
     if payload is None:
         return None, reasons
-    reasons = _validate_isolated_payload(payload=payload, metadata=metadata, calibration=calibration)
+    reasons = _validate_isolated_payload(
+        payload=payload, metadata=metadata, calibration=calibration, four_zero_project=four_zero_project,
+    )
     return (None, reasons) if reasons else (payload, [])
 
 
-def _prior_review_for_recheck(*, path: Path, current_metadata: dict[str, Any], calibration: dict[str, Any]) -> tuple[dict[str, Any] | None, list[str]]:
+def _prior_review_for_recheck(
+    *, path: Path, current_metadata: dict[str, Any], calibration: dict[str, Any],
+    four_zero_project: bool = False,
+) -> tuple[dict[str, Any] | None, list[str]]:
     payload, reasons = _load_receipt(path)
     if payload is None:
         return None, reasons
     prior_metadata = {key: payload.get(key) for key in _METADATA_BINDING_KEYS}
-    validation = _validate_isolated_payload(payload=payload, metadata=prior_metadata, calibration=calibration)
+    validation = _validate_isolated_payload(
+        payload=payload, metadata=prior_metadata, calibration=calibration, four_zero_project=four_zero_project,
+    )
     if validation:
         return None, ["ISOLATED_REVIEW_PRIOR_RECEIPT_INVALID", *validation]
     stable_keys = ("review_reason", "range", "requirements_sha256")
@@ -414,7 +514,10 @@ def _evidence(*, project_root: Path, receipt_path: Path, payload: dict[str, Any]
     }
 
 
-def run_isolated_review(*, project_root: Path, chapters: list[ChapterInput], requirements: dict[str, Any], receipt_directory: str, review_reason: str) -> tuple[list[str], dict[str, Any] | None]:
+def run_isolated_review(
+    *, project_root: Path, chapters: list[ChapterInput], requirements: dict[str, Any],
+    receipt_directory: str, review_reason: str, four_zero_project: bool = False,
+) -> tuple[list[str], dict[str, Any] | None]:
     command = os.environ.get("NOVEL_ISOLATED_REVIEW_COMMAND", "").strip()
     if not command:
         return ["ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED"], None
@@ -428,7 +531,9 @@ def run_isolated_review(*, project_root: Path, chapters: list[ChapterInput], req
     convergence_path = _convergence_path(project_root=project_root, receipt_directory=receipt_directory, range_name=range_name)
     maximum = _max_targeted_rechecks()
 
-    existing, exact_reasons = _existing_isolated_review(path=receipt_path, metadata=metadata, calibration=calibration)
+    existing, exact_reasons = _existing_isolated_review(
+        path=receipt_path, metadata=metadata, calibration=calibration, four_zero_project=four_zero_project,
+    )
     if existing is not None:
         evidence = _evidence(project_root=project_root, receipt_path=receipt_path, payload=existing, review_reason=review_reason)
         if existing.get("result") == "PASS":
@@ -463,11 +568,17 @@ def run_isolated_review(*, project_root: Path, chapters: list[ChapterInput], req
     }
     unexpected_exact_errors = [reason for reason in exact_reasons if reason not in non_binding_exact_errors]
     if unexpected_exact_errors and receipt_path.is_file():
-        prior_probe, prior_probe_reasons = _prior_review_for_recheck(path=receipt_path, current_metadata=metadata, calibration=calibration)
+        prior_probe, prior_probe_reasons = _prior_review_for_recheck(
+            path=receipt_path, current_metadata=metadata, calibration=calibration,
+            four_zero_project=four_zero_project,
+        )
         if prior_probe is None and prior_probe_reasons:
             return prior_probe_reasons, None
 
-    prior_review, prior_reasons = _prior_review_for_recheck(path=receipt_path, current_metadata=metadata, calibration=calibration)
+    prior_review, prior_reasons = _prior_review_for_recheck(
+        path=receipt_path, current_metadata=metadata, calibration=calibration,
+        four_zero_project=four_zero_project,
+    )
     if prior_reasons:
         return prior_reasons, None
 
@@ -505,9 +616,10 @@ def run_isolated_review(*, project_root: Path, chapters: list[ChapterInput], req
         temp_root = Path(temp)
         packet_metadata = _build_review_packet(
             project_root=project_root, chapters=chapters, requirements=requirements,
-            review_reason=review_reason, temp_root=temp_root, review_mode=review_mode,
-            prior_review=prior_review, targeted_round=targeted_round,
+            review_reason=review_reason, receipt_directory=receipt_directory, temp_root=temp_root,
+            review_mode=review_mode, prior_review=prior_review, targeted_round=targeted_round,
             max_targeted_rechecks=maximum, changed_chapters=changed_chapters,
+            four_zero_project=four_zero_project,
         )
         timeout = int(os.environ.get("NOVEL_ISOLATED_REVIEW_TIMEOUT_SECONDS", "900"))
         try:
@@ -527,7 +639,10 @@ def run_isolated_review(*, project_root: Path, chapters: list[ChapterInput], req
                 raise ValueError
         except (json.JSONDecodeError, ValueError):
             return ["ISOLATED_REVIEW_EXECUTOR_INVALID_JSON"], None
-        validation_reasons = _validate_isolated_payload(payload=payload, metadata=packet_metadata, calibration=calibration)
+        validation_reasons = _validate_isolated_payload(
+            payload=payload, metadata=packet_metadata, calibration=calibration,
+            four_zero_project=four_zero_project,
+        )
         if review_mode == "TARGETED_RECHECK":
             validation_reasons.extend(_validate_targeted_output(payload, changed_chapters, prior_review or {}))
         if validation_reasons:
