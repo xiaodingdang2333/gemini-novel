@@ -15,7 +15,7 @@ from .quality_extension_common import (
     _atomic_write_json, _canonical_sha256, _chapter_range_name, _load_json, _safe_relative,
     _sha256_bytes, _sha256_text,
 )
-from .workflow_400_cycle import LONG_TERM_MEMORY_REF, REQUIRED_LONG_TERM_SECTIONS
+from .workflow_400_cycle import HISTORICAL_REREAD_SECTIONS, LONG_TERM_MEMORY_REF
 
 DEFAULT_MAX_TARGETED_RECHECKS = 3
 _CONVERGENCE_STATUSES = {"TARGETED_RECHECK_REQUIRED", "PASS", "MANUAL_ADJUDICATION_REQUIRED"}
@@ -158,7 +158,7 @@ def _find_optional_context(
                 refs = {
                     str(ref)
                     for row in history if isinstance(row, dict)
-                    and str(row.get("section") or "") in REQUIRED_LONG_TERM_SECTIONS
+                    and str(row.get("section") or "") in HISTORICAL_REREAD_SECTIONS
                     for ref in (row.get("chapter_refs") or [])
                     if isinstance(ref, str)
                 }
