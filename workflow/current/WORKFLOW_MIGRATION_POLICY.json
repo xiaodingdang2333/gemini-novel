@@ -29,7 +29,12 @@
     "patch_version_difference_alone_never_creates_migration_obligation": true,
     "four_zero_major_upgrade_is_opt_in": true,
     "three_x_project_may_remain_legacy_without_block": true,
-    "four_zero_migration_must_not_modify_prose": true
+    "four_zero_migration_must_not_modify_prose": true,
+    "explicit_four_zero_migration_runtime": "scripts/novel_quality_runtime/apply_four_zero_project_migration.py",
+    "explicit_four_zero_migration_requires_confirmation": true,
+    "explicit_four_zero_migration_server_intelligent_review_calls": 0,
+    "explicit_four_zero_migration_formal_boundary": "FORMAL_UNTIL_MUST_BE_MULTIPLE_OF_TEN",
+    "explicit_four_zero_migration_quality_claim": "MIGRATION_PASS_IS_NOT_CHAPTER_QUALITY_PASS; RESUME_REQUIRES_NORMAL_MACHINE_GATES"
   },
   "migration_catalog": [
     {
@@ -180,7 +185,26 @@
         "master_plan_lock",
         "publication_lock"
       ],
-      "receipt_policy": "REQUIRED_BECAUSE_PROJECT_LOCAL_STATE_MODEL_CHANGES"
+      "receipt_policy": "REQUIRED_BECAUSE_PROJECT_LOCAL_STATE_MODEL_CHANGES",
+      "runtime_ref": "scripts/novel_quality_runtime/apply_four_zero_project_migration.py",
+      "explicit_confirmation_flag": "--confirm-explicit-four-zero-migration",
+      "preconditions": [
+        "canonical_runtime_is_4_0_0",
+        "source_project_is_3_1_4",
+        "formal_until_is_clean_ten_chapter_boundary",
+        "historical_candidate_range_is_contiguous_and_does_not_cross_next_ten_chapter_boundary",
+        "historical_candidate_review_receipts_revalidate_against_current_draft_bytes"
+      ],
+      "postconditions": [
+        "project_manifest_workflow_version_preserved",
+        "project_state_workflow_migration_version_is_4_0_0",
+        "historical_prose_hashes_unchanged",
+        "historical_review_receipts_unchanged",
+        "formal_long_term_memory_initialized",
+        "batch_working_memory_initialized",
+        "server_intelligent_review_calls_equal_zero",
+        "normal_four_zero_machine_gates_required_before_writing_resumes"
+      ]
     }
   ]
 }
