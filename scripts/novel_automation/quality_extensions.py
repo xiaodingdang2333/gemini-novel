@@ -197,6 +197,10 @@ def run_quality_extensions(
     compliance_reasons, compliance_evidence = _validate_requirements_compliance(
         project_root=project_root, requirements=requirements, chapters=chapters,
         receipt_directory=str(manifest["receipt_directory"]),
+        semantic_review_executor=(
+            "WEB_CHATGPT" if four_zero_project
+            else str(manifest.get("semantic_review_executor") or "")
+        ),
     )
     blockers.extend(compliance_reasons)
 
