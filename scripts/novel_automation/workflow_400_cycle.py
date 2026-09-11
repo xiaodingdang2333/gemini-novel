@@ -167,7 +167,8 @@ def merge_working_memory(long_term: dict[str, Any], working: dict[str, Any], *, 
 
 def validate_four_zero_project_memory(
     *, project_root, project_id: str, formal_until: int, candidate_numbers: list[int],
-    formal_directory: str = "正文",
+    formal_directory: str = "正文", draft_directory: str = "草稿",
+    project_state: dict[str, Any] | None = None,
 ) -> list[str]:
     import json
     from pathlib import Path
@@ -200,7 +201,15 @@ def validate_four_zero_project_memory(
         errors.append("BATCH_WORKING_MEMORY_MISSING")
     else:
         try:
-            errors.extend(validate_batch_working_memory(json.loads(working_path.read_text(encoding="utf-8-sig")), project_id=project_id, base_formal_until=formal_until, candidate_numbers=candidate_numbers))
+            errors.extend(validate_batch_working_memory(
+                json.loads(working_path.read_text(encoding="utf-8-sig")),
+                project_id=project_id,
+                base_formal_until=formal_until,
+                candidate_numbers=candidate_numbers,
+                project_root=project_root,
+                draft_directory=draft_directory,
+                project_state=project_state,
+            ))
         except Exception:
             errors.append("BATCH_WORKING_MEMORY_INVALID")
     return list(dict.fromkeys(errors))
@@ -218,24 +227,133 @@ def batch_working_memory_prefix_sha256(payload: dict[str, Any], *, prior_count: 
     return canonical_sha256(prefix)
 
 
-def validate_batch_working_memory(payload: dict[str, Any], *, project_id: str, base_formal_until: int, candidate_numbers: list[int]) -> list[str]:
+def validate_batch_working_memory(
+    payload: dict[str, Any],
+    *,
+    project_id: str,
+    base_formal_until: int,
+    candidate_numbers: list[int],
+    project_root=None,
+    draft_directory: str = "草稿",
+    project_state: dict[str, Any] | None = None,
+) -> list[str]:
+    import hashlib
+    import json
+    from pathlib import Path
+
     errors: list[str] = []
-    if payload.get("schema_version") != "1.0": errors.append("BATCH_WORKING_MEMORY_SCHEMA_INVALID")
-    if payload.get("project_id") != project_id: errors.append("BATCH_WORKING_MEMORY_PROJECT_MISMATCH")
-    if int(payload.get("base_formal_until", -1)) != base_formal_until: errors.append("BATCH_WORKING_MEMORY_BASE_MISMATCH")
+    if payload.get("schema_version") != "1.0":
+        errors.append("BATCH_WORKING_MEMORY_SCHEMA_INVALID")
+    if payload.get("project_id") != project_id:
+        errors.append("BATCH_WORKING_MEMORY_PROJECT_MISMATCH")
+    if int(payload.get("base_formal_until", -1)) != base_formal_until:
+        errors.append("BATCH_WORKING_MEMORY_BASE_MISMATCH")
     entries = payload.get("chapters")
-    if not isinstance(entries, list): return errors + ["BATCH_WORKING_MEMORY_CHAPTERS_INVALID"]
+    if not isinstance(entries, list):
+        return errors + ["BATCH_WORKING_MEMORY_CHAPTERS_INVALID"]
+
     expected_ids = [f"CH{number:03d}" for number in candidate_numbers]
     actual_ids = [str(row.get("chapter") or "") for row in entries if isinstance(row, dict)]
-    if actual_ids != expected_ids: errors.append("BATCH_WORKING_MEMORY_NOT_CONTIGUOUS")
-    required_delta = ("facts_added", "debts_opened", "debts_resolved", "character_state_changes", "relationship_state_changes", "knowledge_changes", "tasks_opened", "tasks_resolved", "foreshadowing_opened", "foreshadowing_resolved", "promises_opened", "promises_resolved", "causal_links_added")
+    if actual_ids != expected_ids:
+        errors.append("BATCH_WORKING_MEMORY_NOT_CONTIGUOUS")
+
+    state = project_state or {}
+    boundary = state.get("migration_boundary") or {}
+    preserved_through = 0
+    if str(state.get("workflow_migration_version") or "") == "4.0.0":
+        last = str(boundary.get("last_historical_chapter") or "")
+        first = str(boundary.get("first_current_workflow_chapter") or "")
+        try:
+            last_number = int(last[2:]) if last.startswith("CH") else 0
+            first_number = int(first[2:]) if first.startswith("CH") else 0
+            if first_number == last_number + 1:
+                preserved_through = last_number
+        except ValueError:
+            preserved_through = 0
+
+    required_delta = (
+        "facts_added", "debts_opened", "debts_resolved", "character_state_changes",
+        "relationship_state_changes", "knowledge_changes", "tasks_opened", "tasks_resolved",
+        "foreshadowing_opened", "foreshadowing_resolved", "promises_opened",
+        "promises_resolved", "causal_links_added",
+    )
+    root = Path(project_root) if project_root is not None else None
     for row in entries:
-        if not isinstance(row, dict): continue
+        if not isinstance(row, dict):
+            errors.append("BATCH_WORKING_MEMORY_ROW_INVALID")
+            continue
+        chapter = str(row.get("chapter") or "")
         delta = row.get("fact_delta")
         if not isinstance(delta, dict):
-            errors.append(f"BATCH_WORKING_MEMORY_FACT_DELTA_MISSING:{row.get('chapter')}")
+            errors.append(f"BATCH_WORKING_MEMORY_FACT_DELTA_MISSING:{chapter}")
             continue
         for key in required_delta:
-            if key not in delta or not isinstance(delta[key], list): errors.append(f"BATCH_WORKING_MEMORY_FACT_DELTA_FIELD_INVALID:{row.get('chapter')}:{key}")
-        if row.get("web_self_review_result") != "PASS": errors.append(f"BATCH_WORKING_MEMORY_WEB_REVIEW_NOT_PASS:{row.get('chapter')}")
-    return errors
+            if key not in delta or not isinstance(delta[key], list):
+                errors.append(f"BATCH_WORKING_MEMORY_FACT_DELTA_FIELD_INVALID:{chapter}:{key}")
+
+        for field in ("draft_sha256", "review_ref", "review_sha256", "review_result", "review_origin"):
+            if not row.get(field):
+                errors.append(f"BATCH_WORKING_MEMORY_BINDING_FIELD_MISSING:{chapter}:{field}")
+        if row.get("review_result") not in {"PASS", "PASS_WITH_OWNER_APPROVAL"}:
+            errors.append(f"BATCH_WORKING_MEMORY_REVIEW_NOT_PASS:{chapter}")
+
+        try:
+            number = int(chapter[2:])
+        except ValueError:
+            number = 0
+        expected_origin = "HISTORICAL_PRESERVED" if number and number <= preserved_through and number > base_formal_until else "WEB_CHATGPT"
+        if row.get("review_origin") != expected_origin:
+            errors.append(f"BATCH_WORKING_MEMORY_REVIEW_ORIGIN_INVALID:{chapter}:{expected_origin}")
+
+        if root is None:
+            continue
+        draft_matches = sorted((root / draft_directory).glob(f"{chapter}_*.md"))
+        if len(draft_matches) != 1:
+            errors.append(f"BATCH_WORKING_MEMORY_DRAFT_BINDING_INVALID:{chapter}:{len(draft_matches)}")
+            continue
+        draft = draft_matches[0]
+        draft_sha = hashlib.sha256(draft.read_bytes()).hexdigest()
+        if row.get("draft_sha256") != draft_sha:
+            errors.append(f"BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:{chapter}")
+
+        review_ref = str(row.get("review_ref") or "")
+        if not review_ref or Path(review_ref).is_absolute() or ".." in Path(review_ref).parts:
+            errors.append(f"BATCH_WORKING_MEMORY_REVIEW_REF_INVALID:{chapter}")
+            continue
+        review_path = root / review_ref
+        if not review_path.is_file():
+            errors.append(f"BATCH_WORKING_MEMORY_REVIEW_MISSING:{chapter}")
+            continue
+        review_sha = hashlib.sha256(review_path.read_bytes()).hexdigest()
+        if row.get("review_sha256") != review_sha:
+            errors.append(f"BATCH_WORKING_MEMORY_REVIEW_SHA_MISMATCH:{chapter}")
+        try:
+            review = json.loads(review_path.read_text(encoding="utf-8-sig"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            errors.append(f"BATCH_WORKING_MEMORY_REVIEW_INVALID_JSON:{chapter}")
+            continue
+        if (
+            not isinstance(review, dict)
+            or review.get("project_id") != project_id
+            or review.get("chapter") != chapter
+            or review.get("draft_sha256") != draft_sha
+            or review.get("review_result") != row.get("review_result")
+        ):
+            errors.append(f"BATCH_WORKING_MEMORY_REVIEW_BINDING_MISMATCH:{chapter}")
+            continue
+        schema_version = str(review.get("schema_version") or "")
+        review_delta = review.get("fact_delta")
+        if schema_version == "2.2":
+            if review_delta != delta:
+                errors.append(f"BATCH_WORKING_MEMORY_FACT_DELTA_REVIEW_MISMATCH:{chapter}")
+        elif schema_version == "2.1" and expected_origin == "HISTORICAL_PRESERVED":
+            legacy_keys = (
+                "facts_added", "debts_opened", "debts_resolved",
+                "character_state_changes", "relationship_state_changes",
+            )
+            if not isinstance(review_delta, dict) or any(review_delta.get(key) != delta.get(key) for key in legacy_keys):
+                errors.append(f"BATCH_WORKING_MEMORY_LEGACY_FACT_DELTA_MISMATCH:{chapter}")
+        else:
+            errors.append(f"BATCH_WORKING_MEMORY_REVIEW_SCHEMA_INVALID:{chapter}:{schema_version}")
+
+    return list(dict.fromkeys(errors))
