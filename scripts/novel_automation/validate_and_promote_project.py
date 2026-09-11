@@ -33,6 +33,7 @@ from .prewrite_integrity import validate_prewrite_integrity
 from .semantic_review import SemanticReviewer, UnavailableSemanticReviewer, validate_semantic_result
 from .status import build_status, validate_formal_state_consistency
 from .validation_plan import build_validation_plan, validate_prerequisites
+from .workflow_400_cycle import is_four_zero
 
 
 class ProjectValidationError(ValueError):
@@ -97,8 +98,9 @@ def _candidate_due_review_reasons(
     manifest: dict[str, Any],
     plan: Any,
     candidate_sha256: dict[str, str],
+    project_state: dict[str, Any],
 ) -> list[str]:
-    if str(manifest.get("workflow_version") or "") == "4.0.0":
+    if is_four_zero(manifest, project_state):
         return []
     if plan.retrospective_import or not plan.task_path.is_file():
         return []
@@ -141,6 +143,7 @@ def _validate_one_plan(
     plan: Any,
     reviewer: SemanticReviewer,
     candidate_sha256: dict[str, str],
+    project_state: dict[str, Any],
 ) -> dict[str, Any]:
     reasons = list(validate_prerequisites(plan))
     if not plan.retrospective_import:
@@ -155,6 +158,7 @@ def _validate_one_plan(
             manifest=manifest,
             plan=plan,
             candidate_sha256=candidate_sha256,
+            project_state=project_state,
         ))
 
     try:
@@ -337,6 +341,7 @@ def validate_project(
             plan=plan,
             reviewer=reviewer,
             candidate_sha256=candidate_sha256,
+            project_state=project_state,
         )
         for plan in plans
     ]
