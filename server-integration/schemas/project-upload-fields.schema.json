@@ -135,6 +135,10 @@
           "const": true
         }
       }
+    },
+    "workflow_migration_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
     }
   },
   "allOf": [
@@ -209,17 +213,41 @@
     },
     {
       "if": {
-        "properties": {
-          "workflow_version": {
-            "const": "4.0.0"
+        "allOf": [
+          {
+            "properties": {
+              "upload_status": {
+                "const": "ready_for_draft_upload"
+              }
+            },
+            "required": [
+              "upload_status"
+            ]
           },
-          "upload_status": {
-            "const": "ready_for_draft_upload"
+          {
+            "anyOf": [
+              {
+                "properties": {
+                  "workflow_version": {
+                    "const": "4.0.0"
+                  }
+                },
+                "required": [
+                  "workflow_version"
+                ]
+              },
+              {
+                "properties": {
+                  "workflow_migration_version": {
+                    "const": "4.0.0"
+                  }
+                },
+                "required": [
+                  "workflow_migration_version"
+                ]
+              }
+            ]
           }
-        },
-        "required": [
-          "workflow_version",
-          "upload_status"
         ]
       },
       "then": {
