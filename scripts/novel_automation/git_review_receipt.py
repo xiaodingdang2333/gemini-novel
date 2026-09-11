@@ -221,6 +221,7 @@ def load_and_validate_receipt(
     draft_path: Path,
     required_dimensions: tuple[str, ...],
     receipt_path: Path | None = None,
+    semantic_review_executor: str | None = None,
 ) -> SemanticReviewResult:
     """Fail-closed validation of a chapter-specific semantic review receipt."""
     try:
@@ -281,11 +282,8 @@ def load_and_validate_receipt(
         reasons.append("SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH")
     if payload.get("draft_byte_count") != len(draft_bytes):
         reasons.append("SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH")
-    expected_reviewer_type = (
-        SERVER_REVIEWER_TYPE
-        if manifest.get("semantic_review_executor") == "SERVER_CODEX"
-        else REVIEWER_TYPE
-    )
+    effective_executor = semantic_review_executor or manifest.get("semantic_review_executor")
+    expected_reviewer_type = SERVER_REVIEWER_TYPE if effective_executor == "SERVER_CODEX" else REVIEWER_TYPE
     if payload.get("reviewer_type") != expected_reviewer_type:
         reasons.append("SEMANTIC_REVIEW_REVIEWER_TYPE_INVALID")
 
