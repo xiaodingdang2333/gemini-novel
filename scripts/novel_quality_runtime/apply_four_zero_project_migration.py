@@ -310,6 +310,7 @@ def apply_four_zero_migration(
         payloads["receipt_path"],
     ]
     before = {path: path.read_bytes() if path.is_file() else None for path in paths}
+    manifest_before = payloads["manifest_path"].read_bytes()
     project = payloads["state_path"].parents[1]
     try:
         for path, payload in (
@@ -327,7 +328,7 @@ def apply_four_zero_migration(
         }
         if after_hashes != payloads["prose_hashes"]:
             raise FourZeroMigrationError("MIGRATION_PROSE_HASH_CHANGED")
-        if payloads["manifest_path"].read_bytes() != _read_bytes_or_fail(payloads["manifest_path"]):
+        if _read_bytes_or_fail(payloads["manifest_path"]) != manifest_before:
             raise FourZeroMigrationError("MIGRATION_MANIFEST_CHANGED")
     except Exception:
         for path, raw in before.items():
