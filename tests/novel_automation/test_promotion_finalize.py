@@ -173,7 +173,7 @@ class PromotionFinalizeTests(unittest.TestCase):
                 "current_volume_id": "VOL01",
                 "current_story_stage_id": "VOL01_STAGE01",
             }
-            _rebuild_index_and_continuity(project, state, runtime_version="4.0.0")
+            _rebuild_index_and_continuity(project, state, four_zero_project=True)
             index = json.loads((project / "工程元数据/EVIDENCE_INDEX.json").read_text(encoding="utf-8"))
             continuity = json.loads((project / "工程元数据/CONTINUITY_STATE.json").read_text(encoding="utf-8"))
             self.assertIsNone(index["latest_source_review_ref"])
