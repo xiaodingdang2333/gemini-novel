@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from scripts.novel_quality_runtime.workflow_common import canonical_sha256
+
 WORKFLOW_VERSION = "4.0.0"
 LONG_TERM_MEMORY_REF = "工程元数据/长期记忆.json"
 BATCH_WORKING_MEMORY_REF = "工程元数据/批次工作记忆.json"
@@ -121,6 +123,19 @@ def validate_four_zero_project_memory(*, project_root, project_id: str, formal_u
         except Exception:
             errors.append("BATCH_WORKING_MEMORY_INVALID")
     return list(dict.fromkeys(errors))
+
+def batch_working_memory_prefix_sha256(payload: dict[str, Any], *, prior_count: int) -> str:
+    entries = payload.get("chapters")
+    if not isinstance(entries, list) or prior_count < 0 or prior_count > len(entries):
+        raise ValueError("BATCH_WORKING_MEMORY_PREFIX_RANGE_INVALID")
+    prefix = {
+        "schema_version": payload.get("schema_version"),
+        "project_id": payload.get("project_id"),
+        "base_formal_until": payload.get("base_formal_until"),
+        "chapters": entries[:prior_count],
+    }
+    return canonical_sha256(prefix)
+
 
 def validate_batch_working_memory(payload: dict[str, Any], *, project_id: str, base_formal_until: int, candidate_numbers: list[int]) -> list[str]:
     errors: list[str] = []
