@@ -130,6 +130,41 @@ class CircuitBreakerTests(unittest.TestCase):
             self.assertIn("ISOLATED_REVIEW_MAINTENANCE_REQUIRED", second_reasons)
 
 
+class StaticDependencyCircuitBreakerTests(unittest.TestCase):
+    def test_missing_review_command_opens_maintenance_breaker(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            breaker = root / "breaker.json"
+            chapter = make_chapter(root, 10)
+            requirements = {"requirements_sha256": "a" * 64}
+            env = {
+                "NOVEL_ISOLATED_REVIEW_COMMAND": "",
+                "NOVEL_ISOLATED_REVIEW_BREAKER_STATE": str(breaker),
+            }
+            with patch.dict("os.environ", env, clear=False):
+                first_reasons, _ = run_resilient_isolated_review(
+                    project_root=root,
+                    chapters=[chapter],
+                    requirements=requirements,
+                    receipt_directory="audits",
+                    review_reason="BOUNDARY_CH010",
+                    four_zero_project=True,
+                )
+                second_reasons, _ = run_resilient_isolated_review(
+                    project_root=root,
+                    chapters=[chapter],
+                    requirements=requirements,
+                    receipt_directory="audits",
+                    review_reason="BOUNDARY_CH010",
+                    four_zero_project=True,
+                )
+            self.assertIn("ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED", first_reasons)
+            self.assertIn("ISOLATED_REVIEW_CIRCUIT_OPENED", first_reasons)
+            self.assertIn("ISOLATED_REVIEW_MAINTENANCE_REQUIRED", first_reasons)
+            self.assertTrue(any(reason.startswith("ISOLATED_REVIEW_CIRCUIT_OPEN:") for reason in second_reasons))
+            self.assertIn("ISOLATED_REVIEW_MAINTENANCE_REQUIRED", second_reasons)
+
+
 class WebFallbackTests(unittest.TestCase):
     def _artifacts(self, root: Path, chapter: ChapterInput, *, four_zero_project: bool = False) -> tuple[Path, Path]:
         requirements = {"requirements_sha256": "b" * 64}
