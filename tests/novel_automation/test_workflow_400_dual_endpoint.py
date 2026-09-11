@@ -6,7 +6,10 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from scripts.novel_automation.quality_extensions import _quality_config
-from scripts.novel_automation.validate_and_promote_project import _candidate_due_review_reasons
+from scripts.novel_automation.validate_and_promote_project import (
+    _candidate_due_review_reasons,
+    _is_four_zero_migration_preserved_candidate,
+)
 from scripts.novel_automation.workflow_400_cycle import (
     decide_cycle,
     effective_workflow_version,
@@ -83,6 +86,14 @@ def main():
     }
     assert effective_workflow_version(legacy_manifest, migrated_state) == "4.0.0"
     assert is_four_zero(legacy_manifest, migrated_state)
+    migrated_state["migration_boundary"] = {
+        "last_historical_chapter": "CH003",
+        "first_current_workflow_chapter": "CH004",
+        "historical_body_mutation_forbidden": True,
+    }
+    assert _is_four_zero_migration_preserved_candidate(legacy_manifest, migrated_state, "CH001")
+    assert _is_four_zero_migration_preserved_candidate(legacy_manifest, migrated_state, "CH003")
+    assert not _is_four_zero_migration_preserved_candidate(legacy_manifest, migrated_state, "CH004")
     migrated_config = _quality_config(legacy_manifest, migrated_state)
     assert migrated_config["opening_review_required"] is False
     assert migrated_config["initial_boundaries"] == [10]
