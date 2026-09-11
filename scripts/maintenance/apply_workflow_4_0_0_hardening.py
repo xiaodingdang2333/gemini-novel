@@ -81,22 +81,99 @@ def patch_promotion_finalize() -> None:
 
 def patch_chapter_pipeline_full_review_compat() -> None:
     path = "scripts/novel_quality_runtime/validate_chapter_pipeline.py"
-    # The exact source/content review refs remain mandatory for historical 3.x evidence,
-    # but 4.0 uses the exact ten-chapter review plus long-term memory instead.
     target = ROOT / path
     text = target.read_text(encoding="utf-8")
-    needle = 'expected_type="FULL_RANGE_SOURCE_CONTAMINATION_REVIEW"'
-    if needle not in text:
-        raise RuntimeError("PATCH_CHAPTER_PIPELINE_SOURCE_ANCHOR_MISSING")
-    # Add a local flag near the main state/version resolution; later validator code can branch on it.
     marker = '    formal_until = int(state.get("formal_until", 0) or 0)\n'
-    if marker not in text:
-        raise RuntimeError("PATCH_CHAPTER_PIPELINE_FORMAL_ANCHOR_MISSING")
-    text = text.replace(marker, marker + '    four_zero = str(state.get("workflow_version") or "") == "4.0.0"\n', 1)
-    # Full-range review validation is enclosed in a single existing conditional block in the active validator.
-    source_marker = '    source_ref = str(index.get("latest_source_review_ref") or "")\n'
-    if source_marker in text:
-        text = text.replace(source_marker, '    source_ref = str(index.get("latest_source_review_ref") or "")\n    if four_zero:\n        source_ref = ""\n', 1)
+    if '    four_zero = str(state.get("workflow_version") or "") == "4.0.0"\n' not in text:
+        if marker not in text:
+            raise RuntimeError("PATCH_CHAPTER_PIPELINE_FORMAL_ANCHOR_MISSING")
+        text = text.replace(marker, marker + '    four_zero = str(state.get("workflow_version") or "") == "4.0.0"\n', 1)
+    old = '''    content_ref = str(continuity.get("last_full_range_review_ref") or "")
+    source_ref = str(index.get("latest_source_review_ref") or "")
+    try:
+        content_payload = validate_range_review(
+            project=project,
+            path=project / content_ref,
+            project_id=str(state.get("project_id") or ""),
+            expected_type="FULL_RANGE_CONTENT_CONTINUITY_REVIEW",
+            expected_start=1,
+            formal_until=formal_until,
+        )
+        source_payload = validate_range_review(
+            project=project,
+            path=project / source_ref,
+            project_id=str(state.get("project_id") or ""),
+            expected_type="FULL_RANGE_SOURCE_CONTAMINATION_REVIEW",
+            expected_start=1,
+            formal_until=formal_until,
+        )
+    except ReviewEvidenceError as exc:
+        fail("FULL_RANGE_REVIEW_INVALID", str(exc))
+    _, content_until = parse_range(content_payload["chapter_range"])
+    _, source_until = parse_range(source_payload["chapter_range"])
+    if inputs.get("content_review_sha256") != sha256_file(project / content_ref):
+        fail("CONTINUITY_CONTENT_REVIEW_SHA_MISMATCH")
+    if inputs.get("source_review_sha256") != sha256_file(project / source_ref):
+        fail("CONTINUITY_SOURCE_REVIEW_SHA_MISMATCH")
+    if continuity.get("last_full_range_review_until") is not None and continuity.get("last_full_range_review_until") != content_until:
+        fail("CONTINUITY_CONTENT_REVIEW_COVERAGE_MISMATCH")
+    if index.get("latest_source_review_until") is not None and index.get("latest_source_review_until") != source_until:
+        fail("CONTINUITY_SOURCE_REVIEW_COVERAGE_MISMATCH")
+'''
+    new = '''    content_ref = str(continuity.get("last_full_range_review_ref") or "")
+    source_ref = str(index.get("latest_source_review_ref") or "")
+    if four_zero:
+        content_until = formal_until
+        source_until = formal_until
+        if content_ref or source_ref:
+            fail("FOUR_ZERO_LEGACY_FULL_RANGE_REVIEW_REF_FORBIDDEN")
+        if continuity.get("content_review_model") != "LONG_TERM_MEMORY_PLUS_TEN_CHAPTER_CODEX_REVIEW":
+            fail("FOUR_ZERO_CONTENT_REVIEW_MODEL_INVALID")
+        if index.get("source_review_model") != "TEN_CHAPTER_CODEX_REVIEW":
+            fail("FOUR_ZERO_SOURCE_REVIEW_MODEL_INVALID")
+        if inputs.get("content_review_sha256") is not None or inputs.get("source_review_sha256") is not None:
+            fail("FOUR_ZERO_LEGACY_FULL_RANGE_REVIEW_SHA_FORBIDDEN")
+        if inputs.get("content_review_until") != formal_until or inputs.get("source_review_until") != formal_until:
+            fail("FOUR_ZERO_REVIEW_COVERAGE_INPUT_MISMATCH")
+        if continuity.get("last_full_range_review_until") != formal_until:
+            fail("FOUR_ZERO_CONTENT_COVERAGE_MISMATCH")
+        if index.get("latest_source_review_until") != formal_until:
+            fail("FOUR_ZERO_SOURCE_COVERAGE_MISMATCH")
+    else:
+        try:
+            content_payload = validate_range_review(
+                project=project,
+                path=project / content_ref,
+                project_id=str(state.get("project_id") or ""),
+                expected_type="FULL_RANGE_CONTENT_CONTINUITY_REVIEW",
+                expected_start=1,
+                formal_until=formal_until,
+            )
+            source_payload = validate_range_review(
+                project=project,
+                path=project / source_ref,
+                project_id=str(state.get("project_id") or ""),
+                expected_type="FULL_RANGE_SOURCE_CONTAMINATION_REVIEW",
+                expected_start=1,
+                formal_until=formal_until,
+            )
+        except ReviewEvidenceError as exc:
+            fail("FULL_RANGE_REVIEW_INVALID", str(exc))
+        _, content_until = parse_range(content_payload["chapter_range"])
+        _, source_until = parse_range(source_payload["chapter_range"])
+        if inputs.get("content_review_sha256") != sha256_file(project / content_ref):
+            fail("CONTINUITY_CONTENT_REVIEW_SHA_MISMATCH")
+        if inputs.get("source_review_sha256") != sha256_file(project / source_ref):
+            fail("CONTINUITY_SOURCE_REVIEW_SHA_MISMATCH")
+        if continuity.get("last_full_range_review_until") is not None and continuity.get("last_full_range_review_until") != content_until:
+            fail("CONTINUITY_CONTENT_REVIEW_COVERAGE_MISMATCH")
+        if index.get("latest_source_review_until") is not None and index.get("latest_source_review_until") != source_until:
+            fail("CONTINUITY_SOURCE_REVIEW_COVERAGE_MISMATCH")
+'''
+    if old in text:
+        text = text.replace(old, new, 1)
+    elif "FOUR_ZERO_LEGACY_FULL_RANGE_REVIEW_REF_FORBIDDEN" not in text:
+        raise RuntimeError("PATCH_CHAPTER_PIPELINE_FULL_REVIEW_BLOCK_MISSING")
     target.write_text(text, encoding="utf-8")
 
 
