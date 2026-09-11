@@ -12,6 +12,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.novel_automation.git_review_receipt import REQUIRED_DIMENSIONS, load_and_validate_receipt
 from scripts.novel_automation.quality_extensions import validate_quality_extension_evidence
+from scripts.novel_automation.workflow_400_cycle import effective_workflow_version
 from scripts.novel_automation.semantic_evidence import validate_fact_delta
 from scripts.novel_quality_runtime.review_evidence import (
     ReviewEvidenceError,
@@ -595,7 +596,7 @@ def main() -> None:
     state = read_json(root / active["project_state_ref"])
     project = root / active["project_path"]
     manifest = read_json(project / "工程元数据/AUTOMATION_MANIFEST.json")
-    project_workflow_version = str(state.get("workflow_version") or active.get("workflow_version") or "")
+    project_workflow_version = effective_workflow_version(manifest, state) or str(active.get("workflow_version") or "")
     project_ruleset_id = str(state.get("ruleset_id") or "")
     if project_workflow_version not in compatible_versions:
         fail("PROJECT_ARTIFACT_WORKFLOW_VERSION_INCOMPATIBLE", project_workflow_version)
@@ -609,7 +610,7 @@ def main() -> None:
     index = read_json(index_path)
     index_entries = {entry["chapter"]: entry for entry in index.get("chapters", [])}
     formal_until = int(state.get("formal_until", 0) or 0)
-    four_zero = str(state.get("workflow_migration_version") or state.get("workflow_version") or active.get("workflow_version") or "") == "4.0.0"
+    four_zero = project_workflow_version == "4.0.0"
     if int(index.get("formal_until", -1)) != formal_until or len(index_entries) != formal_until:
         fail("EVIDENCE_INDEX_FORMAL_RANGE_MISMATCH", {"state": formal_until, "index": index.get("formal_until"), "entries": len(index_entries)})
 
