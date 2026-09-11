@@ -74,7 +74,7 @@ class CircuitBreakerTests(unittest.TestCase):
 
 
 class WebFallbackTests(unittest.TestCase):
-    def _artifacts(self, root: Path, chapter: ChapterInput) -> tuple[Path, Path]:
+    def _artifacts(self, root: Path, chapter: ChapterInput, *, four_zero_project: bool = False) -> tuple[Path, Path]:
         requirements = {"requirements_sha256": "b" * 64}
         metadata = _metadata(chapters=[chapter], requirements=requirements, review_reason="BOUNDARY_CH010")
         auth_path = root / "audits/WEB_ISOLATED_REVIEW_AUTHORIZATION_CH010.json"
@@ -91,16 +91,26 @@ class WebFallbackTests(unittest.TestCase):
             **metadata,
         }
         write_json(auth_path, authorization)
+        dimension_names = [
+            "promise_delivery",
+            "causality_progression",
+            "character_agency",
+            "subtext_and_reality",
+            "ai_texture",
+            "non_replaceability",
+        ]
+        if four_zero_project:
+            dimension_names.extend([
+                "long_range_continuity",
+                "foreshadowing_and_open_tasks",
+                "character_relationship_and_knowledge_consistency",
+                "pacing_and_repetition",
+                "originality_and_source_contamination",
+                "fandom_character_fidelity",
+            ])
         dimensions = {
             name: {"result": "PASS", "findings": [f"{name} checked"]}
-            for name in (
-                "promise_delivery",
-                "causality_progression",
-                "character_agency",
-                "subtext_and_reality",
-                "ai_texture",
-                "non_replaceability",
-            )
+            for name in dimension_names
         }
         receipt = {
             "schema_version": "1.0",
@@ -141,6 +151,35 @@ class WebFallbackTests(unittest.TestCase):
             self.assertTrue(evidence["fallback"])
             self.assertEqual(evidence["reviewer_type"], "WEB_CHATGPT_APPROVED_FALLBACK")
             self.assertEqual(evidence["owner_authorization_sha256"], sha256(root / "audits/WEB_ISOLATED_REVIEW_AUTHORIZATION_CH010.json"))
+
+    def test_four_zero_web_fallback_requires_expanded_dimensions(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            chapter = make_chapter(root, 10)
+            requirements = {"requirements_sha256": "b" * 64}
+            self._artifacts(root, chapter, four_zero_project=True)
+            reasons, evidence = run_resilient_isolated_review(
+                project_root=root,
+                chapters=[chapter],
+                requirements=requirements,
+                receipt_directory="audits",
+                review_reason="BOUNDARY_CH010",
+                four_zero_project=True,
+            )
+            self.assertEqual(reasons, [])
+            self.assertIsNotNone(evidence)
+
+            _, receipt_path = self._artifacts(root, chapter, four_zero_project=False)
+            reasons, evidence = run_resilient_isolated_review(
+                project_root=root,
+                chapters=[chapter],
+                requirements=requirements,
+                receipt_directory="audits",
+                review_reason="BOUNDARY_CH010",
+                four_zero_project=True,
+            )
+            self.assertIsNone(evidence)
+            self.assertIn("WEB_ISOLATED_REVIEW_DIMENSIONS_INVALID", reasons)
 
     def test_web_fallback_cannot_claim_context_isolation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
