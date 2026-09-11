@@ -140,9 +140,14 @@ def validate_due_reviews(
     stage: dict[str, Any],
     transaction: dict[str, Any],
     chapter: str,
+    project_workflow_version: str,
 ) -> None:
-    expected = expected_due_reviews(project, number, stage)
     recorded = transaction.get("due_cycle_reviews")
+    if project_workflow_version == "4.0.0":
+        if recorded != {}:
+            fail("FOUR_ZERO_LEGACY_DUE_CYCLE_REVIEW_FORBIDDEN", chapter)
+        return
+    expected = expected_due_reviews(project, number, stage)
     if not isinstance(recorded, dict):
         fail("DUE_CYCLE_REVIEWS_INVALID", chapter)
     unexpected = sorted(set(recorded) - set(expected))
@@ -515,7 +520,7 @@ def validate_modern_artifacts(
         chapter=chapter,
         project_id=str(state.get("project_id") or ""),
     )
-    validate_due_reviews(project, str(state.get("project_id") or ""), number, stage, transaction, chapter)
+    validate_due_reviews(project, str(state.get("project_id") or ""), number, stage, transaction, chapter, project_workflow_version)
 
     bundle_path = project / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json"
     authorization_path = project / "章节授权" / f"{chapter}_PREWRITE_AUTHORIZATION.json"
@@ -604,7 +609,7 @@ def main() -> None:
     index = read_json(index_path)
     index_entries = {entry["chapter"]: entry for entry in index.get("chapters", [])}
     formal_until = int(state.get("formal_until", 0) or 0)
-    four_zero = str(state.get("workflow_version") or "") == "4.0.0"
+    four_zero = str(state.get("workflow_migration_version") or state.get("workflow_version") or active.get("workflow_version") or "") == "4.0.0"
     if int(index.get("formal_until", -1)) != formal_until or len(index_entries) != formal_until:
         fail("EVIDENCE_INDEX_FORMAL_RANGE_MISMATCH", {"state": formal_until, "index": index.get("formal_until"), "entries": len(index_entries)})
 
