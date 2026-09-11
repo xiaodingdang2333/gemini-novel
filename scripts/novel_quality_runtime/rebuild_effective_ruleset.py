@@ -39,7 +39,7 @@ CURRENT_ADDITIONS = {
     # Systemic promotion-guard closure. These files directly decide whether a
     # candidate chapter can advance, which review evidence is due, and whether a
     # promotion failure is visible to operators. They must therefore remain
-    # cryptographically bound to the active 3.1.4 ruleset.
+    # cryptographically bound to the active canonical ruleset.
     "scripts/novel_automation/novel_dispatcher.py": "runtime",
     "scripts/novel_automation/prewrite_integrity.py": "runtime",
     "scripts/novel_automation/historical_contract_hash.py": "runtime",
