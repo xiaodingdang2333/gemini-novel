@@ -17,6 +17,7 @@ class SemanticReviewResult:
     review_mode: str
     executor: str | None
     dimensions: dict[str, dict[str, Any]]
+    receipt_schema_version: str | None = None
     fact_delta: dict[str, list[str]] | None = None
     required_revisions: tuple[str, ...] = ()
     limitation: str | None = None
