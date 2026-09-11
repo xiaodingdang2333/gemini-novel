@@ -219,7 +219,8 @@
     "formal_long_term_memory_schema_ref": "workflow/current/LONG_TERM_MEMORY.schema.json",
     "batch_working_memory_schema_ref": "workflow/current/BATCH_WORKING_MEMORY.schema.json",
     "prewrite_authorization_binds_memory_inputs": true,
-    "batch_prefix_binding_rule": "CHxxx authorization binds the batch-working-memory prefix through CH(xxx-1); the next chapter cannot validate against stale working memory."
+    "batch_prefix_binding_rule": "CHxxx authorization binds the semantic working-memory prefix through CH(xxx-1), using only chapter id plus fact_delta. Draft/review provenance is validated independently for each chapter, so unchanged fact_delta does not invalidate later authorizations while changed fact_delta does.",
+    "dependency_invalidation_rule": "A changed chapter always invalidates its own draft/review/working-memory evidence. Later chapter authorizations are invalidated only when the prior semantic memory projection (chapter plus fact_delta) changes."
   },
   "formal_quality_cycle": {
     "size": 10,
