@@ -3,8 +3,17 @@ from __future__ import annotations
 import json
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace
 
-from scripts.novel_automation.workflow_400_cycle import decide_cycle, validate_batch_working_memory, validate_long_term_memory
+from scripts.novel_automation.quality_extensions import _quality_config
+from scripts.novel_automation.validate_and_promote_project import _candidate_due_review_reasons
+from scripts.novel_automation.workflow_400_cycle import (
+    decide_cycle,
+    effective_workflow_version,
+    is_four_zero,
+    validate_batch_working_memory,
+    validate_long_term_memory,
+)
 from scripts.validate_novel_project_layout import phase_required_files
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -48,6 +57,50 @@ def main():
     assert template["quality_extension"]["initial_boundaries"] == [10]
     assert template["quality_extension"]["stable_interval"] == 10
     assert template["quality_extension"]["web_session_handoff_interval"] == 0
+
+    legacy_manifest = {
+        "workflow_version": "3.1.4",
+        "quality_extension": {
+            "enabled": True,
+            "opening_review_required": True,
+            "initial_boundaries": [10, 20, 30],
+            "stable_interval": 20,
+            "web_session_handoff_interval": 10,
+        },
+    }
+    migrated_state = {
+        "workflow_version": "3.1.4",
+        "workflow_migration_version": "4.0.0",
+        "formal_until": 0,
+    }
+    assert effective_workflow_version(legacy_manifest, migrated_state) == "4.0.0"
+    assert is_four_zero(legacy_manifest, migrated_state)
+    migrated_config = _quality_config(legacy_manifest, migrated_state)
+    assert migrated_config["opening_review_required"] is False
+    assert migrated_config["initial_boundaries"] == [10]
+    assert migrated_config["stable_interval"] == 10
+    assert migrated_config["web_session_handoff_interval"] == 0
+
+    with tempfile.TemporaryDirectory() as td:
+        project = Path(td)
+        task = project / "CH004_CONTRACT.json"
+        task.write_text(json.dumps({"story_stage_ref": "L2_故事阶段/MISSING.json"}), encoding="utf-8")
+        plan = SimpleNamespace(retrospective_import=False, task_path=task)
+        assert _candidate_due_review_reasons(
+            project_root=project,
+            manifest=legacy_manifest,
+            plan=plan,
+            candidate_sha256={},
+            project_state=migrated_state,
+        ) == []
+        legacy_reasons = _candidate_due_review_reasons(
+            project_root=project,
+            manifest=legacy_manifest,
+            plan=plan,
+            candidate_sha256={},
+            project_state={"workflow_version": "3.1.4"},
+        )
+        assert "DUE_REVIEW_STAGE_BINDING_INVALID" in legacy_reasons
 
     schema = json.loads((ROOT / "workflow/current/AUTOMATION_MANIFEST.schema.json").read_text(encoding="utf-8"))
     assert "enum" not in schema["properties"]["workflow_version"]
