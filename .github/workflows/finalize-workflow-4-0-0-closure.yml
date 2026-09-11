@@ -1,0 +1,45 @@
+name: Finalize Workflow 4.0.0 Closure
+
+on:
+  push:
+    branches:
+      - maintenance/novel-workflow-4.0.0
+    paths:
+      - .github/workflows/finalize-workflow-4-0-0-closure.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: maintenance/novel-workflow-4.0.0
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild exact ruleset closure
+        run: python scripts/novel_quality_runtime/rebuild_effective_ruleset.py --root .
+      - name: Compile runtimes
+        run: python -m compileall -q scripts/novel_automation scripts/novel_quality_runtime
+      - name: Run 4.0.0 cycle regression
+        run: python tests/novel_automation/test_workflow_400_dual_endpoint.py
+      - name: Run promotion finalization regression
+        run: python tests/novel_automation/test_promotion_finalize.py
+      - name: Commit rebuilt closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "workflow-maintenance-bot"
+          git config user.email "workflow-maintenance-bot@users.noreply.github.com"
+          git add workflow/current/EFFECTIVE_RULESET.json
+          if git diff --cached --quiet; then
+            echo "Ruleset closure already current."
+            exit 0
+          fi
+          git commit -m "流程：刷新四点零零最终规则闭包"
+          git push origin HEAD:maintenance/novel-workflow-4.0.0
