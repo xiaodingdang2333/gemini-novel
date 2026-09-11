@@ -8,17 +8,20 @@
     "P3方向A确认",
     "P4总纲确认",
     "P5故事阶段",
-    "P6发布资料确认"
+    "P6发布资料确认",
+    "生产分支激活",
+    "CH001—CH003网页写作与逐章自审",
+    "CH001—CH003批次工作记忆连续更新"
   ],
-  "current_action": "CREATE_AND_ACTIVATE_PRODUCTION_BRANCH",
-  "current_owner": "WEB_CHATGPT",
-  "why_stopped": "PRODUCTION_BRANCH_NOT_YET_ACTIVATED",
+  "current_action": "SERVER_OPENING_MACHINE_CHECK_CH001_CH003",
+  "current_owner": "SERVER_DETERMINISTIC",
+  "why_stopped": "WAITING_FOR_REAL_SERVER_OPENING_MACHINE_CHECK",
   "user_action_required": false,
   "user_action": "",
-  "next_automatic_step": "创建novel/零号用水户并执行项目激活事务，然后生成CH001—CH003候选批次。",
+  "next_automatic_step": "服务器对CH001—CH003运行4.0.0开篇纯机器检查；PASS后才能生成开篇声纹卡并继续CH004。此检查不得调用Codex。",
   "internal_details_ref": "工程元数据/PROJECT_STATE.json",
-  "updated_at": "2026-09-11T23:04:00+08:00",
+  "updated_at": "2026-09-11T23:22:00+08:00",
   "phase": "P7_CHAPTER_PRODUCTION",
-  "next_action": "激活正式生产分支后开始CH001—CH003",
-  "plain_status": "P6已确认，正文授权已进入P7；当前先完成正式生产分支激活。CH001尚未写，生产调度仍保持停止。"
+  "next_action": "等待CH003开篇纯机器检查",
+  "plain_status": "前三章候选正文、自审和工作记忆已齐全。正式正文仍为0章，当前停在真实服务器CH003机器检查门；没有调用Codex，生产调度仍停止。"
 }
