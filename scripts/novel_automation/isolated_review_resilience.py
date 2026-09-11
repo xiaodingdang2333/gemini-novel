@@ -291,6 +291,7 @@ def _existing_web_fallback(
 def run_resilient_isolated_review(
     *, project_root: Path, chapters: list[ChapterInput], requirements: dict[str, Any],
     receipt_directory: str, review_reason: str, four_zero_project: bool = False,
+    formal_directory: str = "正文",
 ) -> tuple[list[str], dict[str, Any] | None]:
     fallback_reasons, fallback_evidence = _existing_web_fallback(
         project_root=project_root,
@@ -320,6 +321,7 @@ def run_resilient_isolated_review(
         receipt_directory=receipt_directory,
         review_reason=review_reason,
         four_zero_project=four_zero_project,
+        formal_directory=formal_directory,
     )
     dependency_reason = next((reason for reason in reasons if reason.startswith(DEPENDENCY_FAILURE_PREFIXES)), None)
     if dependency_reason is not None:
