@@ -53,6 +53,13 @@ def main():
     assert "enum" not in schema["properties"]["workflow_version"]
     assert schema["properties"]["semantic_review_executor"]["default"] == "WEB_CHATGPT"
 
+    status_schema = json.loads((ROOT / "workflow/current/AUTOMATION_STATUS.schema.json").read_text(encoding="utf-8"))
+    assert "enum" not in status_schema["properties"]["workflow_version"]
+    assert "MACHINE_CHECKED" in status_schema["properties"]["status"]["enum"]
+
+    upload_schema = json.loads((ROOT / "server-integration/schemas/project-upload-fields.schema.json").read_text(encoding="utf-8"))
+    assert "enum" not in upload_schema["properties"]["workflow_version"]
+
     standard = json.loads((ROOT / "workflow/current/PROJECT_LAYOUT_STANDARD.json").read_text(encoding="utf-8"))
     profile = standard["profiles"]["CURRENT"]
     with tempfile.TemporaryDirectory() as td:
