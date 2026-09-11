@@ -174,6 +174,8 @@ def run_quality_extensions(
             formal_until=int(project_state.get("formal_until", 0) or 0),
             candidate_numbers=[chapter.number for chapter in chapters],
             formal_directory=str(manifest["formal_directory"]),
+            draft_directory=str(manifest["draft_directory"]),
+            project_state=project_state,
         ))
 
     formal_root = project_root / str(manifest["formal_directory"])
