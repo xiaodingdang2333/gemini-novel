@@ -258,6 +258,13 @@ def validate_contract_and_authorization(
 ) -> dict[str, Any]:
     require_fields(contract, pipeline["current_chapter_task_required_fields"], "CURRENT_TASK_FIELDS_MISSING", chapter)
     require_fields(authorization, pipeline["current_write_authorization_required_fields"], "CURRENT_AUTHORIZATION_FIELDS_MISSING", chapter)
+    if project_workflow_version == "4.0.0":
+        require_fields(
+            authorization,
+            pipeline["four_zero_write_authorization_required_fields"],
+            "FOUR_ZERO_AUTHORIZATION_MEMORY_FIELDS_MISSING",
+            chapter,
+        )
     if contract.get("workflow_version") != project_workflow_version or contract.get("effective_ruleset_id") != project_ruleset_id:
         fail("CURRENT_TASK_WORKFLOW_OR_RULESET_MISMATCH", chapter)
     if contract.get("project_id") != state.get("project_id") or contract.get("chapter_id") != chapter or contract.get("planned_chapter_id") != chapter:
