@@ -222,7 +222,14 @@ def batch_working_memory_prefix_sha256(payload: dict[str, Any], *, prior_count: 
         "schema_version": payload.get("schema_version"),
         "project_id": payload.get("project_id"),
         "base_formal_until": payload.get("base_formal_until"),
-        "chapters": entries[:prior_count],
+        "chapters": [
+            {
+                "chapter": row.get("chapter"),
+                "fact_delta": row.get("fact_delta"),
+            }
+            for row in entries[:prior_count]
+            if isinstance(row, dict)
+        ],
     }
     return canonical_sha256(prefix)
 
