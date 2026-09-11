@@ -7,6 +7,11 @@ from typing import Any
 
 from scripts.novel_quality_runtime.workflow_common import canonical_sha256
 from scripts.novel_automation.historical_contract_hash import accepts_historical_contract_hash
+from scripts.novel_automation.workflow_400_cycle import (
+    BATCH_WORKING_MEMORY_REF,
+    LONG_TERM_MEMORY_REF,
+    batch_working_memory_prefix_sha256,
+)
 
 
 _CURRENT_CONTRACT_MARKERS = {
@@ -66,6 +71,8 @@ def validate_prewrite_integrity(
     chapter: str,
     contract_path: Path,
     authorization_path: Path,
+    project_state: dict[str, Any] | None = None,
+    four_zero_project: bool = False,
 ) -> list[str]:
     """Validate current immutable contract and authorization integrity before quality review.
 
@@ -115,5 +122,37 @@ def validate_prewrite_integrity(
         state_sha = hashlib.sha256(state_path.read_bytes()).hexdigest()
         if authorization.get("authorized_state_fingerprint") != state_sha:
             reasons.append("AUTHORIZATION_STATE_SNAPSHOT_MISMATCH")
+
+    if four_zero_project:
+        state = project_state or {}
+        long_path = project_root / LONG_TERM_MEMORY_REF
+        working_path = project_root / BATCH_WORKING_MEMORY_REF
+        if not long_path.is_file():
+            reasons.append("AUTHORIZATION_LONG_TERM_MEMORY_MISSING")
+        else:
+            if authorization.get("long_term_memory_ref") != LONG_TERM_MEMORY_REF:
+                reasons.append("AUTHORIZATION_LONG_TERM_MEMORY_REF_MISMATCH")
+            if authorization.get("long_term_memory_sha256") != hashlib.sha256(long_path.read_bytes()).hexdigest():
+                reasons.append("AUTHORIZATION_LONG_TERM_MEMORY_SHA_MISMATCH")
+        if not working_path.is_file():
+            reasons.append("AUTHORIZATION_BATCH_WORKING_MEMORY_MISSING")
+        else:
+            if authorization.get("batch_working_memory_ref") != BATCH_WORKING_MEMORY_REF:
+                reasons.append("AUTHORIZATION_BATCH_WORKING_MEMORY_REF_MISMATCH")
+            try:
+                working = _read_json_object(working_path)
+                base = int(state.get("formal_until", 0) or 0)
+                number = int(chapter[2:])
+                prior_count = number - base - 1
+                expected_prefix = batch_working_memory_prefix_sha256(working, prior_count=prior_count)
+                expected_through = f"CH{number - 1:03d}"
+                if authorization.get("batch_working_memory_prefix_sha256") != expected_prefix:
+                    reasons.append("AUTHORIZATION_BATCH_WORKING_MEMORY_PREFIX_MISMATCH")
+                if authorization.get("batch_working_memory_read_through") != expected_through:
+                    reasons.append("AUTHORIZATION_BATCH_WORKING_MEMORY_THROUGH_MISMATCH")
+                if authorization.get("memory_inputs_read_before_write") is not True:
+                    reasons.append("AUTHORIZATION_MEMORY_READ_ATTESTATION_MISSING")
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
+                reasons.append("AUTHORIZATION_BATCH_WORKING_MEMORY_PREFIX_INVALID")
 
     return list(dict.fromkeys(reasons))
