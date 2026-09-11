@@ -30,19 +30,20 @@
       "type": "array",
       "items": {
         "type": "object",
-        "additionalProperties": true,
+        "additionalProperties": false,
         "required": [
           "chapter",
-          "web_self_review_result",
+          "draft_sha256",
+          "review_ref",
+          "review_sha256",
+          "review_result",
+          "review_origin",
           "fact_delta"
         ],
         "properties": {
           "chapter": {
             "type": "string",
             "pattern": "^CH[0-9]{3}$"
-          },
-          "web_self_review_result": {
-            "const": "PASS"
           },
           "fact_delta": {
             "type": "object",
@@ -155,6 +156,30 @@
                 }
               }
             }
+          },
+          "draft_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "review_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "review_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "review_result": {
+            "enum": [
+              "PASS",
+              "PASS_WITH_OWNER_APPROVAL"
+            ]
+          },
+          "review_origin": {
+            "enum": [
+              "WEB_CHATGPT",
+              "HISTORICAL_PRESERVED"
+            ]
           }
         }
       }
