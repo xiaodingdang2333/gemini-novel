@@ -59,11 +59,18 @@ class ServerPreflightTests(unittest.TestCase):
                 validate_server_preflight(env),
             )
 
-    def test_missing_breaker_state_configuration_fails_explicitly(self) -> None:
+    def test_missing_isolated_review_configuration_does_not_block_ordinary_preflight(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             env = self._fixture(Path(tmp))
-            env.pop("NOVEL_ISOLATED_REVIEW_BREAKER_STATE")
-            self.assertIn("ISOLATED_REVIEW_BREAKER_STATE_NOT_CONFIGURED", validate_server_preflight(env))
+            for key in (
+                "NOVEL_ISOLATED_REVIEW_COMMAND",
+                "NOVEL_CODEX_BIN",
+                "NOVEL_ISOLATED_REVIEW_CALIBRATION_RECEIPT",
+                "NOVEL_ISOLATED_REVIEW_BREAKER_STATE",
+                "NOVEL_ISOLATED_REVIEW_TIMEOUT_SECONDS",
+            ):
+                env.pop(key, None)
+            self.assertEqual(validate_server_preflight(env), [])
 
     def test_dirty_source_repo_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
