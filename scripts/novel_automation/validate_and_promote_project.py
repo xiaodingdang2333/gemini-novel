@@ -152,6 +152,8 @@ def _validate_one_plan(
             chapter=plan.chapter,
             contract_path=plan.task_path,
             authorization_path=plan.authorization_path,
+            project_state=project_state,
+            four_zero_project=is_four_zero(manifest, project_state),
         ))
         reasons.extend(_candidate_due_review_reasons(
             project_root=project_root,
