@@ -220,7 +220,9 @@
     "batch_working_memory_schema_ref": "workflow/current/BATCH_WORKING_MEMORY.schema.json",
     "prewrite_authorization_binds_memory_inputs": true,
     "batch_prefix_binding_rule": "CHxxx authorization binds the semantic working-memory prefix through CH(xxx-1), using only chapter id plus fact_delta. Draft/review provenance is validated independently for each chapter, so unchanged fact_delta does not invalidate later authorizations while changed fact_delta does.",
-    "dependency_invalidation_rule": "A changed chapter always invalidates its own draft/review/working-memory evidence. Later chapter authorizations are invalidated only when the prior semantic memory projection (chapter plus fact_delta) changes."
+    "dependency_invalidation_rule": "A changed chapter always invalidates its own draft/review/working-memory evidence. Later chapter authorizations are invalidated only when the prior semantic memory projection (chapter plus fact_delta) changes.",
+    "prewrite_recent_prose_binding": "Every 4.0.0 write authorization binds the exact last up-to-10 formal chapter blob set and every prior candidate prose blob in the current ten-chapter cycle.",
+    "prose_dependency_invalidation_rule": "If prior prose bytes change, later prewrite authorizations that read those bytes become stale even when fact_delta is unchanged; semantic-memory hashes remain valid when their fact_delta projection is unchanged."
   },
   "formal_quality_cycle": {
     "size": 10,
@@ -237,6 +239,8 @@
     "batch_working_memory_ref",
     "batch_working_memory_prefix_sha256",
     "batch_working_memory_read_through",
-    "memory_inputs_read_before_write"
+    "memory_inputs_read_before_write",
+    "recent_formal_prose_sha256",
+    "prior_candidate_prose_sha256"
   ]
 }
