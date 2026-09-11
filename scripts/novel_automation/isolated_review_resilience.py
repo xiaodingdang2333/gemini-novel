@@ -29,6 +29,28 @@ DEPENDENCY_FAILURE_PREFIXES = (
     "ISOLATED_REVIEW_EXECUTOR_EXIT:",
     "ISOLATED_REVIEW_EXECUTOR_ERROR:",
 )
+DEPENDENCY_FAILURE_EXACT = {
+    "ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED",
+    "ISOLATED_REVIEW_CALIBRATION_RECEIPT_NOT_CONFIGURED",
+    "ISOLATED_REVIEW_CALIBRATION_RECEIPT_MISSING",
+    "ISOLATED_REVIEW_CALIBRATION_RECEIPT_INVALID",
+    "ISOLATED_REVIEW_CALIBRATION_NOT_PASS",
+    "ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH",
+    "ISOLATED_REVIEW_CALIBRATION_CASES_INSUFFICIENT",
+    "ISOLATED_REVIEW_CALIBRATION_ORDER_UNSTABLE",
+    "ISOLATED_REVIEW_CALIBRATION_EXECUTOR_MISSING",
+}
+
+
+def _dependency_failure(reasons: list[str]) -> str | None:
+    return next(
+        (
+            reason for reason in reasons
+            if reason in DEPENDENCY_FAILURE_EXACT
+            or reason.startswith(DEPENDENCY_FAILURE_PREFIXES)
+        ),
+        None,
+    )
 
 
 def _now() -> datetime:
@@ -323,7 +345,7 @@ def run_resilient_isolated_review(
         four_zero_project=four_zero_project,
         formal_directory=formal_directory,
     )
-    dependency_reason = next((reason for reason in reasons if reason.startswith(DEPENDENCY_FAILURE_PREFIXES)), None)
+    dependency_reason = _dependency_failure(reasons)
     if dependency_reason is not None:
         _open_breaker(breaker_path, key, dependency_reason, metadata)
         return [*reasons, "ISOLATED_REVIEW_CIRCUIT_OPENED", "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"], evidence
