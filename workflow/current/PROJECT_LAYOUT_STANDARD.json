@@ -21,8 +21,8 @@
   },
   "profiles": {
     "CURRENT": {
-      "selection": "Projects created under the 3.1.x new-project quality family or compatible 3.0.1 current/migrated projects; 3.1.0, 3.1.1 and 3.1.2-created projects receive new-project-only artifacts.",
-      "selection_中文": "3.1.x 新建项目以及兼容迁移后的 3.0.1 当前项目。",
+      "selection": "Projects in the compatible 3.1.x quality family, native 4.0.0 projects, explicit 4.0.0 migrations, or compatible 3.0.1 current/migrated projects.",
+      "selection_中文": "兼容的 3.1.x 质量家族项目、原生 4.0.0 项目、明确迁移到 4.0.0 的项目，以及兼容迁移后的 3.0.1 当前项目。",
       "required_root_files": [
         "00_PROJECT.json",
         "00_作品总控.md"
@@ -51,7 +51,7 @@
       "new_project_required_root_directories": [
         "项目级要求"
       ],
-      "new_project_directory_condition": "00_PROJECT.workflow_version is in the 3.1.x new-project quality family; migrated 3.0.1 projects are exempt",
+      "new_project_directory_condition": "00_PROJECT.workflow_version is in VERSION.json.new_project_quality_workflow_versions; compatible historical projects are not retroactively rewritten.",
       "required_files": [
         "工程元数据/PROJECT_STATE.json",
         "工程元数据/PROJECT_LAYOUT.json",
