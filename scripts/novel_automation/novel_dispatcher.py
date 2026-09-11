@@ -23,7 +23,7 @@ from .quality_extensions import attach_quality_extension_to_status, run_quality_
 from .receipts import same_fingerprint, write_receipts
 from .status import build_status
 from .validate_and_promote_project import validate_project
-from .workflow_400_cycle import decide_cycle, is_four_zero
+from .workflow_400_cycle import decide_cycle, effective_workflow_version, is_four_zero
 
 
 @dataclass(frozen=True)
@@ -225,7 +225,8 @@ def dispatch_checked_out_repository(*, repo_root: Path, branch: str, input_commi
             mapped = status_for_identity_error(exc)
             status = build_status(
                 project_id=project.identity.project_id, project_path=project.identity.project_path, branch=branch,
-                input_commit=input_commit, workflow_version=project.manifest["workflow_version"],
+                input_commit=input_commit,
+                workflow_version=effective_workflow_version(project.manifest, state) or str(project.manifest["workflow_version"]),
                 validation_profile=project.manifest.get("validation_profile"),
                 formal_until_before=int(state.get("formal_until", 0)), formal_until_after=int(state.get("formal_until", 0)),
                 status=mapped["status"], blocking_reasons=mapped["blocking_reasons"],
