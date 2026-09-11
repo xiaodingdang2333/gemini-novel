@@ -70,6 +70,35 @@ def main():
     assert {"section":"facts","memory_item":"第一章建立的重要事实","chapter_refs":["CH001"]} in merged["history_index"]
     assert {"section":"promises","memory_item":"第一章留下的重要承诺","chapter_refs":["CH001"]} in merged["history_index"]
     assert validate_long_term_memory(merged, project_id="demo", formal_until=3) == []
+    dependency_probe = {
+        "schema_version": "1.0",
+        "project_id": "demo",
+        "base_formal_until": 0,
+        "chapters": [{
+            "chapter": "CH001",
+            "draft_sha256": "a" * 64,
+            "review_ref": "章节审查/CH001.json",
+            "review_sha256": "b" * 64,
+            "review_result": "PASS",
+            "review_origin": "WEB_CHATGPT",
+            "fact_delta": {key: [] for key in (
+                "facts_added","debts_opened","debts_resolved","character_state_changes",
+                "relationship_state_changes","knowledge_changes","tasks_opened","tasks_resolved",
+                "foreshadowing_opened","foreshadowing_resolved","promises_opened",
+                "promises_resolved","causal_links_added"
+            )},
+        }],
+    }
+    prefix_before = batch_working_memory_prefix_sha256(dependency_probe, prior_count=1)
+    dependency_probe["chapters"][0]["draft_sha256"] = "c" * 64
+    dependency_probe["chapters"][0]["review_sha256"] = "d" * 64
+    dependency_probe["chapters"][0]["review_ref"] = "章节审查/CH001_RECHECK.json"
+    prefix_same_semantics = batch_working_memory_prefix_sha256(dependency_probe, prior_count=1)
+    assert prefix_same_semantics == prefix_before
+    dependency_probe["chapters"][0]["fact_delta"]["facts_added"] = ["事实状态已经改变"]
+    prefix_after_semantic_change = batch_working_memory_prefix_sha256(dependency_probe, prior_count=1)
+    assert prefix_after_semantic_change != prefix_before
+
     with tempfile.TemporaryDirectory() as td:
         project = Path(td)
         (project / "草稿").mkdir()
