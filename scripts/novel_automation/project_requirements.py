@@ -94,7 +94,8 @@ def collect_project_requirements(*, project_root: Path, manifest: dict[str, Any]
 
 
 def _validate_requirements_compliance(
-    *, project_root: Path, requirements: dict[str, Any], chapters: list[ChapterInput], receipt_directory: str,
+    *, project_root: Path, requirements: dict[str, Any], chapters: list[ChapterInput],
+    receipt_directory: str, semantic_review_executor: str | None = None,
 ) -> tuple[list[str], dict[str, Any] | None]:
     if not requirements.get("enabled") or requirements.get("is_empty"):
         return [], None
@@ -121,9 +122,10 @@ def _validate_requirements_compliance(
         reasons.append("PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH")
     manifest_path = project_root / "工程元数据/AUTOMATION_MANIFEST.json"
     local_manifest = _load_json(manifest_path) if manifest_path.is_file() else {}
+    effective_executor = semantic_review_executor or local_manifest.get("semantic_review_executor")
     expected_reviewer = (
         "SERVER_CODEX_PROJECT_REQUIREMENTS_REVIEW"
-        if local_manifest.get("semantic_review_executor") == "SERVER_CODEX"
+        if effective_executor == "SERVER_CODEX"
         else "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW"
     )
     if payload.get("reviewed_by") != expected_reviewer:
