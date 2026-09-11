@@ -83,12 +83,6 @@
     "authorized_state_fingerprint",
     "volume_plan_ref",
     "story_stage_ref",
-    "long_term_memory_ref",
-    "long_term_memory_sha256",
-    "batch_working_memory_ref",
-    "batch_working_memory_prefix_sha256",
-    "batch_working_memory_read_through",
-    "memory_inputs_read_before_write",
     "write_authorized",
     "result",
     "created_at"
@@ -235,5 +229,13 @@
     "promotion_only_at_cycle_end": true,
     "deterministic_promotion_closure_preflight_before_codex": true,
     "post_review_dry_run_may_not_introduce_new_requirements": true
-  }
+  },
+  "four_zero_write_authorization_required_fields": [
+    "long_term_memory_ref",
+    "long_term_memory_sha256",
+    "batch_working_memory_ref",
+    "batch_working_memory_prefix_sha256",
+    "batch_working_memory_read_through",
+    "memory_inputs_read_before_write"
+  ]
 }
