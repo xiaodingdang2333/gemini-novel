@@ -9,6 +9,7 @@ from pathlib import Path
 from scripts.novel_automation.promotion_finalize import (
     PromotionFinalizeError,
     _state_after_chapter,
+    _rebuild_index_and_continuity,
     rollback_project_on_error,
 )
 
@@ -150,6 +151,40 @@ class PromotionFinalizeTests(unittest.TestCase):
         self.assertFalse(_next_chapter_within_scope(
             phase="P8_ROLLING_DETAIL", formal_until=39, first=1, last=38,
         ))
+
+    def test_four_zero_rebuild_needs_no_legacy_full_range_reviews(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            project = Path(td) / "novels" / "Book"
+            for name in ("正文", "evidence", "章节合同", "章节授权", "章节事实账本", "提交事务", "工程元数据"):
+                (project / name).mkdir(parents=True, exist_ok=True)
+            for number in range(1, 11):
+                chapter = f"CH{number:03d}"
+                (project / "正文" / f"{chapter}_测试.md").write_text(f"第{number}章正文", encoding="utf-8")
+                (project / "evidence" / chapter).mkdir(parents=True, exist_ok=True)
+                (project / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json").write_text("{}", encoding="utf-8")
+                (project / "章节合同" / f"{chapter}_CONTRACT.json").write_text("{}", encoding="utf-8")
+                (project / "章节授权" / f"{chapter}_PREWRITE_AUTHORIZATION.json").write_text("{}", encoding="utf-8")
+                (project / "章节事实账本" / f"{chapter}.json").write_text("{}", encoding="utf-8")
+                (project / "提交事务" / f"COMMIT_{chapter}_R1.json").write_text("{}", encoding="utf-8")
+            state = {
+                "project_id": "demo",
+                "workflow_version": "4.0.0",
+                "formal_until": 10,
+                "current_volume_id": "VOL01",
+                "current_story_stage_id": "VOL01_STAGE01",
+            }
+            _rebuild_index_and_continuity(project, state, runtime_version="4.0.0")
+            index = json.loads((project / "工程元数据/EVIDENCE_INDEX.json").read_text(encoding="utf-8"))
+            continuity = json.loads((project / "工程元数据/CONTINUITY_STATE.json").read_text(encoding="utf-8"))
+            self.assertIsNone(index["latest_source_review_ref"])
+            self.assertEqual(index["latest_source_review_until"], 10)
+            self.assertEqual(index["source_review_model"], "TEN_CHAPTER_CODEX_REVIEW")
+            self.assertIsNone(continuity["last_full_range_review_ref"])
+            self.assertEqual(continuity["last_full_range_review_until"], 10)
+            self.assertEqual(continuity["content_review_model"], "LONG_TERM_MEMORY_PLUS_TEN_CHAPTER_CODEX_REVIEW")
+            self.assertIsNone(continuity["continuity_inputs"]["content_review_sha256"])
+            self.assertIsNone(continuity["continuity_inputs"]["source_review_sha256"])
+            self.assertEqual(continuity["pending_fact_delta_refs"], [])
 
     def test_project_tree_rolls_back_on_finalize_failure(self) -> None:
         with tempfile.TemporaryDirectory() as td:
