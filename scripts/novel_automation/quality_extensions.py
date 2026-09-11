@@ -130,6 +130,7 @@ def run_quality_extensions(
             "schema_version": "1.0", "quality_extension_version": QUALITY_EXTENSION_VERSION,
             "status": "NOT_APPLICABLE", "range": None,
         })
+    four_zero_project = is_four_zero(manifest, project_state)
     config = _quality_config(manifest, project_state)
     if not config.get("enabled", True):
         return QualityExtensionResult("PASS", (), (), {
@@ -148,7 +149,7 @@ def run_quality_extensions(
     overrides = requirements.get("structured_overrides") or {}
     if isinstance(overrides.get("quality_extension"), dict):
         merged = dict(config); merged.update(overrides["quality_extension"]); config = merged
-    if is_four_zero(manifest, project_state):
+    if four_zero_project:
         # The 4.0 model-call budget and promotion cadence are non-degradable.
         # Project creative requirements may strengthen content checks, but may
         # not disable quality extension or create extra/missing Codex boundaries.
@@ -166,7 +167,7 @@ def run_quality_extensions(
         chapters=chapters, requirements=requirements, config=config,
     ))
 
-    if is_four_zero(manifest, project_state):
+    if four_zero_project:
         blockers.extend(validate_four_zero_project_memory(
             project_root=project_root,
             project_id=str(manifest.get("project_id") or ""),
@@ -199,7 +200,7 @@ def run_quality_extensions(
     )
     blockers.extend(compliance_reasons)
 
-    if is_four_zero(manifest, project_state):
+    if four_zero_project:
         forced, forced_reason, trigger_reasons = False, None, []
     else:
         forced, forced_reason, trigger_reasons = _review_trigger(project_root, chapters)
@@ -216,6 +217,7 @@ def run_quality_extensions(
             isolated_reasons, isolated_evidence = run_resilient_isolated_review(
                 project_root=project_root, chapters=chapters, requirements=requirements,
                 receipt_directory=str(manifest["receipt_directory"]), review_reason=str(review_reason),
+                four_zero_project=four_zero_project,
             )
             blockers.extend(isolated_reasons)
         else:
