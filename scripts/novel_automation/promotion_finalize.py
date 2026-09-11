@@ -20,7 +20,7 @@ from scripts.novel_quality_runtime.review_evidence import (
     validate_range_review,
 )
 from scripts.novel_quality_runtime.workflow_common import canonical_sha256, compute_metrics
-from scripts.novel_automation.workflow_400_cycle import merge_working_memory, LONG_TERM_MEMORY_REF, BATCH_WORKING_MEMORY_REF
+from scripts.novel_automation.workflow_400_cycle import merge_working_memory, LONG_TERM_MEMORY_REF, BATCH_WORKING_MEMORY_REF, is_four_zero
 
 
 class PromotionFinalizeError(RuntimeError):
@@ -258,8 +258,8 @@ def _stage_volume_end(project_root: Path, stage_ref: str) -> int:
     return max(endings) if endings else 0
 
 
-def _due_reviews(project_root: Path, *, project_id: str, number: int, stage_ref: str, runtime_version: str) -> dict[str, dict[str, Any]]:
-    if runtime_version == "4.0.0":
+def _due_reviews(project_root: Path, *, project_id: str, number: int, stage_ref: str, four_zero_project: bool) -> dict[str, dict[str, Any]]:
+    if four_zero_project:
         return {}
     expected: list[str] = []
     if number % 5 == 0:
@@ -299,8 +299,9 @@ def _write_ledger_and_transaction(
     *,
     project_root: Path,
     chapter: str,
-    runtime_version: str,
-    runtime_ruleset_id: str,
+    workflow_version: str,
+    effective_ruleset_id: str,
+    four_zero_project: bool,
     after_state: dict[str, Any],
 ) -> None:
     number = int(chapter[2:])
@@ -347,7 +348,7 @@ def _write_ledger_and_transaction(
         project_id=str(bundle.get("project_id") or ""),
         number=number,
         stage_ref=stage_ref,
-        runtime_version=runtime_version,
+        four_zero_project=four_zero_project,
     )
     transaction = {
         "schema_version": "3.2",
@@ -368,8 +369,8 @@ def _write_ledger_and_transaction(
         "ledger_ref": ledger_ref,
         "ledger_sha256": _sha256(ledger_path),
         "project_state_ref": "工程元数据/PROJECT_STATE.json",
-        "workflow_version": runtime_version,
-        "ruleset_id": runtime_ruleset_id,
+        "workflow_version": workflow_version,
+        "ruleset_id": effective_ruleset_id,
         "due_cycle_reviews": due,
     }
     _write_json(project_root / "提交事务" / f"COMMIT_{chapter}_R1.json", transaction)
@@ -408,7 +409,7 @@ def _select_full_review(
     return path.relative_to(project_root).as_posix(), review_until, _sha256(path)
 
 
-def _rebuild_index_and_continuity(project_root: Path, state: dict[str, Any], *, runtime_version: str) -> None:
+def _rebuild_index_and_continuity(project_root: Path, state: dict[str, Any], *, four_zero_project: bool) -> None:
     formal_until = int(state.get("formal_until", 0) or 0)
     project_id = str(state.get("project_id") or "")
     index_path = project_root / "工程元数据/EVIDENCE_INDEX.json"
@@ -437,7 +438,7 @@ def _rebuild_index_and_continuity(project_root: Path, state: dict[str, Any], *, 
             "result": "PASS",
         })
 
-    if runtime_version == "4.0.0":
+    if four_zero_project:
         source_ref, source_until, source_sha = None, formal_until, None
     else:
         source_ref, source_until, source_sha = _select_full_review(
@@ -456,14 +457,14 @@ def _rebuild_index_and_continuity(project_root: Path, state: dict[str, Any], *, 
         "chapters": entries,
         "latest_source_review_ref": source_ref,
         "latest_source_review_until": source_until,
-        "source_review_model": "TEN_CHAPTER_CODEX_REVIEW" if runtime_version == "4.0.0" else "FULL_RANGE_SOURCE_REVIEW",
+        "source_review_model": "TEN_CHAPTER_CODEX_REVIEW" if four_zero_project else "FULL_RANGE_SOURCE_REVIEW",
         "status": "CURRENT",
     }
     _write_json(index_path, index)
 
     continuity_path = project_root / "工程元数据/CONTINUITY_STATE.json"
     continuity = _read_json(continuity_path) if continuity_path.is_file() else {}
-    if runtime_version == "4.0.0":
+    if four_zero_project:
         content_ref, content_until, content_sha = None, formal_until, None
         content_review = {}
     else:
@@ -481,7 +482,7 @@ def _rebuild_index_and_continuity(project_root: Path, state: dict[str, Any], *, 
     continuity["current_story_stage"] = state.get("current_story_stage_id")
     continuity["last_full_range_review_ref"] = content_ref
     continuity["last_full_range_review_until"] = content_until
-    continuity["content_review_model"] = "LONG_TERM_MEMORY_PLUS_TEN_CHAPTER_CODEX_REVIEW" if runtime_version == "4.0.0" else "FULL_RANGE_CONTENT_REVIEW"
+    continuity["content_review_model"] = "LONG_TERM_MEMORY_PLUS_TEN_CHAPTER_CODEX_REVIEW" if four_zero_project else "FULL_RANGE_CONTENT_REVIEW"
     if isinstance(content_review.get("open_facts"), list):
         continuity["open_facts"] = content_review["open_facts"]
     if isinstance(content_review.get("open_debts"), list):
@@ -576,13 +577,24 @@ def finalize_promoted_project(
     project_state_path: Path,
     status_payload: dict[str, Any],
 ) -> list[str]:
-    runtime_version, runtime_ruleset_id = _runtime_authority(repo_root)
+    canonical_version, canonical_ruleset_id = _runtime_authority(repo_root)
     after = int(status_payload["formal_until_after"])
     rows = list(status_payload.get("chapter_results") or [])
     if not rows:
         raise PromotionFinalizeError("PROMOTION_FINALIZER_ROWS_MISSING")
 
     state = _read_json(project_state_path)
+    four_zero_project = is_four_zero(manifest, state)
+    if four_zero_project:
+        if canonical_version != "4.0.0":
+            raise PromotionFinalizeError("PROMOTION_FOUR_ZERO_RUNTIME_NOT_CANONICAL")
+        effective_workflow_version = "4.0.0"
+        effective_ruleset_id = canonical_ruleset_id
+    else:
+        effective_workflow_version = str(state.get("workflow_version") or manifest.get("workflow_version") or "")
+        effective_ruleset_id = str(state.get("ruleset_id") or manifest.get("effective_ruleset_id") or manifest.get("ruleset_id") or "")
+        if not effective_workflow_version or not effective_ruleset_id:
+            raise PromotionFinalizeError("PROMOTION_PROJECT_WORKFLOW_AUTHORITY_MISSING")
     if int(state.get("formal_until", 0) or 0) != after:
         raise PromotionFinalizeError("PROMOTION_FINALIZER_STATE_NOT_ADVANCED")
 
@@ -590,7 +602,7 @@ def finalize_promoted_project(
         _finalize_bundle(
             project_root=project_root,
             chapter=str(row["chapter"]),
-            runtime_ruleset_id=runtime_ruleset_id,
+            runtime_ruleset_id=effective_ruleset_id,
         )
 
     rolling_state = dict(state)
@@ -620,12 +632,13 @@ def finalize_promoted_project(
         _write_ledger_and_transaction(
             project_root=project_root,
             chapter=chapter,
-            runtime_version=runtime_version,
-            runtime_ruleset_id=runtime_ruleset_id,
+            workflow_version=effective_workflow_version,
+            effective_ruleset_id=effective_ruleset_id,
+            four_zero_project=four_zero_project,
             after_state=per_chapter_states[chapter],
         )
 
-    if runtime_version == "4.0.0":
+    if four_zero_project:
         long_path = project_root / LONG_TERM_MEMORY_REF
         working_path = project_root / BATCH_WORKING_MEMORY_REF
         if not long_path.is_file() or not working_path.is_file():
@@ -645,7 +658,7 @@ def finalize_promoted_project(
         final_state["batch_working_memory_ref"] = BATCH_WORKING_MEMORY_REF
         final_state["long_term_memory_formal_until"] = after
     _write_json(project_state_path, final_state)
-    _rebuild_index_and_continuity(project_root, final_state, runtime_version=runtime_version)
+    _rebuild_index_and_continuity(project_root, final_state, four_zero_project=four_zero_project)
     _refresh_status_card(project_root, final_state)
     _generate_integrity(repo_root, project_root)
 
