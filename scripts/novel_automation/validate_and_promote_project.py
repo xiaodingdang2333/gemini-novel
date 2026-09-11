@@ -277,6 +277,12 @@ def _validate_one_plan(
         )
 
     reasons.extend(validate_semantic_result(semantic, semantic_gates))
+    if (
+        is_four_zero(manifest, project_state)
+        and not migration_preserved
+        and semantic.receipt_schema_version != "2.2"
+    ):
+        reasons.append("FOUR_ZERO_FULL_FACT_DELTA_RECEIPT_REQUIRED")
     if semantic.status != "PASS":
         reasons.extend(item for item in semantic.required_revisions if item not in reasons)
 
