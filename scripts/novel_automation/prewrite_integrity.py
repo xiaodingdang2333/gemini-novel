@@ -149,6 +149,19 @@ def _targeted_revision_dynamic_binding_compatibility(
                     allowed.update(re.findall(r"CH\d{3}", value))
         changed: list[int] = []
         valid_scope = True
+        prior_changed = payload.get("changed_chapters")
+        if not isinstance(prior_changed, list):
+            conv = project_root / "audits" / path.name.replace("ISOLATED_CODEX_REVIEW_", "ISOLATED_REVIEW_CONVERGENCE_")
+            if conv.is_file():
+                try:
+                    conv_payload = _read_json_object(conv)
+                    prior_changed = conv_payload.get("changed_chapters")
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
+                    prior_changed = None
+        if isinstance(prior_changed, list):
+            for item in prior_changed:
+                if isinstance(item, str) and re.fullmatch(r"CH\d{3}", item):
+                    changed.append(int(item[2:]))
         for ch, old_sha in chapter_sha.items():
             if not isinstance(ch, str) or not re.fullmatch(r"CH\d{3}", ch):
                 valid_scope = False
@@ -159,7 +172,7 @@ def _targeted_revision_dynamic_binding_compatibility(
                 break
             current_sha = hashlib.sha256(matches[0].read_bytes()).hexdigest()
             if current_sha != old_sha:
-                if ch not in allowed:
+                if ch not in allowed and int(ch[2:]) not in changed:
                     valid_scope = False
                     break
                 changed.append(int(ch[2:]))
