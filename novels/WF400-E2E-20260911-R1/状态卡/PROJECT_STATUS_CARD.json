@@ -2,12 +2,12 @@
   "schema_version": "2.0",
   "project_id": "WF400-E2E-20260911-R1",
   "workflow_version": "4.0.0",
-  "display_status": "正在检查",
+  "display_status": "已阻塞",
   "formal_until": 0,
   "next_chapter": "CH001",
   "affected_range": "CH001-CH010",
-  "plain_status": "机器检查已经通过，服务器正在进入正式入库步骤；你不需要操作。",
-  "next_handler": "服务器",
+  "plain_status": "检查发现需要修复的问题；正文没有正式入库，网页端修复后会重新交给服务器检查。",
+  "next_handler": "网页ChatGPT",
   "user_action_required": false,
   "user_action": "",
   "details_ref": "工程元数据/PROJECT_STATE.json",
@@ -15,5 +15,5 @@
   "derived_from_project_state_sha256": "805571e631ece34720bdc8ea8048f03f9681c35eb23bda307b2076f0410233cf",
   "phase": "P7_CHAPTER_PRODUCTION",
   "next_action": "服务器第1次定向复核仅剩时间线连续性问题；网页端已完成第2轮最小时间锚点修订，并重新绑定CH002—CH010授权、审查、13字段事实增量、工作记忆和十章项目级要求哈希。下一步由服务器自动执行第2次定向复核；未PASS前不得正式晋升。",
-  "updated_at": "2026-09-12T10:29:04.379312+00:00"
+  "updated_at": "2026-09-12T10:29:21.691210+00:00"
 }
