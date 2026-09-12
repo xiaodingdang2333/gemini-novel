@@ -205,6 +205,7 @@ def build_four_zero_migration_payloads(
         "workflow_migration_version": "4.0.0",
         "workflow_migration_ref": receipt_ref,
         "migration_boundary": migration_boundary,
+        "draft_until": max(int(state.get("draft_until", 0) or 0), last_historical),
         "ruleset_id": ruleset_id,
         "long_term_memory_ref": LONG_TERM_MEMORY_REF,
         "batch_working_memory_ref": BATCH_WORKING_MEMORY_REF,

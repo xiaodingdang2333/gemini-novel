@@ -53,7 +53,7 @@ def new_project_quality_workflow_versions(version: dict[str, Any]) -> set[str]:
 def project_workflow_version(*, static: dict[str, Any] | None = None, state: dict[str, Any] | None = None) -> str | None:
     static = static or {}
     state = state or {}
-    value = state.get("workflow_version") or state.get("workflow_migration_version") or static.get("workflow_version")
+    value = state.get("workflow_migration_version") or state.get("workflow_version") or static.get("workflow_version")
     return str(value) if value else None
 
 

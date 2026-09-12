@@ -72,7 +72,7 @@ def main() -> None:
     phase = str(state.get("phase") or ""); rank = PHASE_RANK.get(phase)
     if rank is None: fail("UNKNOWN_PROJECT_PHASE", phase)
     book_complete = state.get("book_complete") is True
-    formal_until = int(state.get("formal_until", 0) or 0); next_chapter = str(state.get("next_chapter") or "")
+    formal_until = int(state.get("formal_until", 0) or 0); draft_until = int(state.get("draft_until", formal_until) or 0); next_chapter = str(state.get("next_chapter") or "")
     expected_next = f"CH{formal_until + 1:03d}"
     if rank >= 7 and next_chapter != expected_next: fail("NEXT_CHAPTER_NOT_CONTIGUOUS", {"expected": expected_next, "actual": next_chapter})
     if rank < 7 and next_chapter not in {"", expected_next}: fail("PREPRODUCTION_NEXT_CHAPTER_INVALID", {"allowed": ["", expected_next], "actual": next_chapter})
@@ -184,7 +184,7 @@ def main() -> None:
         last_match = re.fullmatch(r"CH(\d{3})", str(boundary.get("last_historical_chapter") or "")); first_match = re.fullmatch(r"CH(\d{3})", str(boundary.get("first_current_workflow_chapter") or ""))
         if not last_match or not first_match: fail("WORKFLOW_MIGRATION_BOUNDARY_FORMAT_INVALID", boundary)
         last_historical = int(last_match.group(1)); first_current = int(first_match.group(1))
-        if first_current != last_historical + 1 or last_historical > formal_until: fail("WORKFLOW_MIGRATION_BOUNDARY_MISMATCH", boundary)
+        if first_current != last_historical + 1 or last_historical > max(formal_until, draft_until): fail("WORKFLOW_MIGRATION_BOUNDARY_MISMATCH", {"boundary": boundary, "formal_until": formal_until, "draft_until": draft_until})
         migration_ref = state.get("workflow_migration_ref")
         if not migration_ref or not (project / migration_ref).is_file(): fail("WORKFLOW_MIGRATION_RECEIPT_MISSING", migration_ref)
         receipt = read_json(project / migration_ref)
