@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
   "status": "PASS",
-  "range": "CH001_CH009",
+  "range": "CH001_CH010",
   "legacy_default": false,
   "config": {
     "opening_review_required": false,
@@ -41,8 +41,8 @@
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
   "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
   "project_requirements_compliance": {
-    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH009.json",
-    "sha256": "ee7d4c7c0da9575f59093d6a8ee8670fd2cc6d9a17aca3a00e648bc446bbe8e3",
+    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH010.json",
+    "sha256": "4d9a15c9aec95798132191be743a5047a2fcf1d1cce11d3484a5eef29153478e",
     "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
     "chapter_sha256": {
       "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
@@ -53,23 +53,26 @@
       "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
       "CH007": "778d6b59d0410227126669f42c45ac5878c11fc4e13583bb27b2e661eb4c28ab",
       "CH008": "23d66d8103ba7ae499d64211946bf21e5e9f4db1dba54938dbb30b9522ed0a3c",
-      "CH009": "7d978a6d037214f2820caff284a6fab56699c5d1f0d7fa5248e859557d8fea1c"
+      "CH009": "7d978a6d037214f2820caff284a6fab56699c5d1f0d7fa5248e859557d8fea1c",
+      "CH010": "803ee7156f6aea38785e71e2261e7138879fa299d0ad1a26c275658dafba07a4"
     }
   },
   "ai_texture_scan": {
-    "ref": "audits/AI_TEXTURE_SCAN_CH001_CH009.json",
-    "sha256": "e9ddbea51b63cc454b12bcd2df65e2194be430a009e080911da0288fbe7763c4",
+    "ref": "audits/AI_TEXTURE_SCAN_CH001_CH010.json",
+    "sha256": "4ee0fe52d616c3ea53b204a5771ee08057b33ab1a56d3fc1a080e7924a4ac8aa",
     "result": "PASS",
     "warning_count": 0
   },
   "isolated_review": {
-    "required": false,
-    "reason": null,
-    "deferred": false,
+    "required": true,
+    "reason": "BOUNDARY_CH010",
+    "deferred": true,
     "evidence": null
   },
   "blocking_reasons": [],
-  "warnings": [],
+  "warnings": [
+    "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
+  ],
   "chapter_sha256": {
     "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
     "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
@@ -79,9 +82,10 @@
     "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
     "CH007": "778d6b59d0410227126669f42c45ac5878c11fc4e13583bb27b2e661eb4c28ab",
     "CH008": "23d66d8103ba7ae499d64211946bf21e5e9f4db1dba54938dbb30b9522ed0a3c",
-    "CH009": "7d978a6d037214f2820caff284a6fab56699c5d1f0d7fa5248e859557d8fea1c"
+    "CH009": "7d978a6d037214f2820caff284a6fab56699c5d1f0d7fa5248e859557d8fea1c",
+    "CH010": "803ee7156f6aea38785e71e2261e7138879fa299d0ad1a26c275658dafba07a4"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH009_505473196bfbc434.json",
-  "receipt_sha256": "b89a808289ba5b49f51f2afe5acefafbbd535bd67f2af7f3c1e26836ed0cfea8",
-  "generated_at": "2026-09-12T16:58:39.995409+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH010_e598bc3018b75f8e.json",
+  "receipt_sha256": "40f3f8fa370180e80acb26c2fe9c0b87b87052445ab9bb4d241bfd580a1950b6",
+  "generated_at": "2026-09-12T17:04:13.608527+00:00"
 }
