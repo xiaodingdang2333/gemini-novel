@@ -3,8 +3,8 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/哆啦A梦：小夫把道具玩明白了",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "a7474161a1b83df064d6096a1aa2bf77bfa6ec79",
-  "source_commit": "a7474161a1b83df064d6096a1aa2bf77bfa6ec79",
+  "input_commit": "c1dacc8b2fc736d2decfaa8a2cb2b8c5fe669368",
+  "source_commit": "c1dacc8b2fc736d2decfaa8a2cb2b8c5fe669368",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
@@ -16,13 +16,15 @@
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH001",
+  "first_blocked_chapter": "CH005",
   "blocking_reasons": [
-    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "AUTHORIZATION_BATCH_WORKING_MEMORY_PREFIX_MISMATCH",
+    "AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH"
   ],
-  "batch_first_blocked_chapter": "CH001",
+  "batch_first_blocked_chapter": "CH005",
   "batch_blocking_reasons": [
-    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "AUTHORIZATION_BATCH_WORKING_MEMORY_PREFIX_MISMATCH",
+    "AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -708,8 +710,11 @@
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "AUTHORIZATION_BATCH_WORKING_MEMORY_PREFIX_MISMATCH",
+        "AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH"
+      ]
     },
     {
       "chapter": "CH006",
@@ -856,8 +861,11 @@
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "AUTHORIZATION_BATCH_WORKING_MEMORY_PREFIX_MISMATCH",
+        "AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH"
+      ]
     },
     {
       "chapter": "CH007",
@@ -1004,8 +1012,11 @@
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "AUTHORIZATION_BATCH_WORKING_MEMORY_PREFIX_MISMATCH",
+        "AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH"
+      ]
     },
     {
       "chapter": "CH008",
@@ -1151,8 +1162,11 @@
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "AUTHORIZATION_BATCH_WORKING_MEMORY_PREFIX_MISMATCH",
+        "AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH"
+      ]
     },
     {
       "chapter": "CH009",
@@ -1295,8 +1309,11 @@
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "AUTHORIZATION_BATCH_WORKING_MEMORY_PREFIX_MISMATCH",
+        "AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH"
+      ]
     },
     {
       "chapter": "CH010",
@@ -1309,17 +1326,17 @@
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 3000,
+        "measured": 3003,
         "minimum": 2800,
         "maximum": 3400,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "995c047a55106da8b2ffcfb4a597bbb7e34f594e603a6fc501add374895d268e"
+        "body_sha256": "4763a08db416108d758ade65b770e04801ac75d86c65ebd8465bde953844cc03"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 3000,
+        "measured": 3003,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -1437,28 +1454,31 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH010_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "35644a919390110a8d349fdda16d9e7b17454399fb531376e6da9ad35b64eb89",
-        "draft_sha256": "8c073114fe22f21f0f44dfa857e399265caa140ab99d992477073040815e45fa",
+        "receipt_sha256": "faed5df6d7bfc5ac7450780d404b51e7f9fb6d8db4bb8a2aba346d0f105f3f15",
+        "draft_sha256": "2af66531c388b14d08c23eea80e54ff3ad459e259f3bf517eddcf01a503ca7a9",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": []
+      "result": "BLOCKED",
+      "reasons": [
+        "AUTHORIZATION_BATCH_WORKING_MEMORY_PREFIX_MISMATCH",
+        "AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH"
+      ]
     }
   ],
-  "fingerprint": "976eebbc759ee2bd2f2c10d6d12ad9367412542321dda756f6b8e8e8bf34149a",
+  "fingerprint": "f124553b23392cb0e35023176353829752c04fe395ebe6c060a8d578bc7c3ec3",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-12T17:42:03.110769+00:00",
+  "checked_at": "2026-09-12T17:49:52.301409+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "a88de1bde124bc33a4a271c4633190bd6974e7a49bce509a12be7d94c5776ea7",
+  "project_state_sha256": "8a6f13c3929ef1435358a2ddb016e8547ae26c2f28fb9e0e3910e32fbcb4cc9c",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
-    "status": "BLOCKED",
+    "status": "PASS",
     "range": "CH001_CH010",
     "legacy_default": false,
     "config": {
@@ -1499,7 +1519,7 @@
     "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
     "project_requirements_compliance": {
       "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH010.json",
-      "sha256": "b47e66dcf9cde9c4441f3ce1d9e6fe03e401808dcbca2feacf7439dda76d3e09",
+      "sha256": "d3c4657e9c1c0d857783cd0c96291b5042cecacc0a66a52c8b77bfefb6074fb6",
       "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
       "chapter_sha256": {
         "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
@@ -1511,31 +1531,25 @@
         "CH007": "71b5c05a1ccf0c3a559cd3598eace1757eba1f98ef17e0d4c0a488447dcd47de",
         "CH008": "817546b1a6a8bdc5be575fc930298d79435ec2a8db34fc8ffdf2d384279307c1",
         "CH009": "c75c2ba3a9b8156c52c473ef4dccc1f9f408e52e1d7ff39b91aca7d573245792",
-        "CH010": "8c073114fe22f21f0f44dfa857e399265caa140ab99d992477073040815e45fa"
+        "CH010": "2af66531c388b14d08c23eea80e54ff3ad459e259f3bf517eddcf01a503ca7a9"
       }
     },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH001_CH010.json",
-      "sha256": "9f09a52048eee7fa511221bf7b830b10e89b8b41aaf5a3812240a2b2bcda8b34",
+      "sha256": "f90cc515b6070f9abf8119dcbd02bb20a1926bfc961d7c442fc3786b99418cc0",
       "result": "PASS",
       "warning_count": 0
     },
     "isolated_review": {
       "required": true,
       "reason": "BOUNDARY_CH010",
-      "deferred": false,
-      "evidence": {
-        "ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH010.json",
-        "sha256": "a1d6b4db6158672ade4caf032db94e8cb971885d813e850d2f88f56374fdf974",
-        "result": "TARGETED_REVISION_REQUIRED",
-        "review_reason": "BOUNDARY_CH010",
-        "executor": "codex-cli-0.153.4:configured-default-model"
-      }
+      "deferred": true,
+      "evidence": null
     },
-    "blocking_reasons": [
-      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "blocking_reasons": [],
+    "warnings": [
+      "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
     ],
-    "warnings": [],
     "chapter_sha256": {
       "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
       "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
@@ -1546,9 +1560,9 @@
       "CH007": "71b5c05a1ccf0c3a559cd3598eace1757eba1f98ef17e0d4c0a488447dcd47de",
       "CH008": "817546b1a6a8bdc5be575fc930298d79435ec2a8db34fc8ffdf2d384279307c1",
       "CH009": "c75c2ba3a9b8156c52c473ef4dccc1f9f408e52e1d7ff39b91aca7d573245792",
-      "CH010": "8c073114fe22f21f0f44dfa857e399265caa140ab99d992477073040815e45fa"
+      "CH010": "2af66531c388b14d08c23eea80e54ff3ad459e259f3bf517eddcf01a503ca7a9"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH010_b523866b91d789e1.json",
-    "receipt_sha256": "4ffb5e57efeb4cb7dc48bc010cf68cb97275ccdea819c71c36710c706e4ca580"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH010_991e1cd6fb6988ee.json",
+    "receipt_sha256": "d148a190b82919fbbcfe1517b92338172beb0785a3295ef4f8b85406ac83dfe5"
   }
 }
