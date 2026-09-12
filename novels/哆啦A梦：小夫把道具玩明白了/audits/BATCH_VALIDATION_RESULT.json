@@ -2,9 +2,9 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "source_commit": "ab2429157fe0f230d92f561ee60c22b940f936f0",
-  "fingerprint": "0ca9d8f4f70d47a27773ea576c619da81e8831bd16298b2c9c766e368604944f",
-  "requested_range": "CH011-CH013",
+  "source_commit": "5027d92e400e1a085f4df4a73529934edd3acada",
+  "fingerprint": "b757144e99f00ca46ec47bbc50b447cf06c00214b4fb7ad1a5a49b5cce429979",
+  "requested_range": "CH011-CH014",
   "promoted_range": null,
   "formal_until_before": 10,
   "formal_until_after": 10,
@@ -457,9 +457,156 @@
         "byte_count": 8785,
         "line_count": 247
       }
+    },
+    {
+      "chapter": "CH014",
+      "draft_path": "草稿/CH014_大雄提出了最不赚钱的用户.md",
+      "task_path": "章节合同/CH014_CONTRACT.json",
+      "authorization_path": "章节授权/CH014_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH014_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2868,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "24e1332e661ddb05a248822eeee2d238e38686b666b4da4b473d36876bf37226"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2868,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "对白保持孩子之间的争执和现场反应，没有把低支付能力问题写成成人公益政策讨论。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH013章末老人和耗材费问题；公司三件样品与未来维护异常均未越级处理。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫仍计较成本并追问免费边界，大雄坚持先帮人，静香从具体用户问题推进访谈，人物选择一致。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "收费争执、需求澄清、低成本方法、次日找到钥匙依次推进，章末自然引出CH015。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "用收费盘、废标签背面、木夹子和麻绳承载成本与门槛，不靠抽象说教完成主题。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "未复制原作连续事件链或外部同人桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "问题通过受限资源、用户需求和普通方法解决，没有万能未来道具或财富碾压。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "关键规则都通过人物动作说明，避免工程术语和成熟公益制度表达。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符2868，位于2800—3400合同范围，冲突和章末钩子完整。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "大雄带来的松本老人确实需要寻找车站旧储物柜的黄铜钥匙，但连当代耗材费也付不起。",
+            "团队没有启动找物盒，也没有建立临时慈善制度，而是先问清老人真正困难是信息混乱、视力不好且怕反复翻乱旧物。",
+            "出木杉提出使用作废但无个人信息的标签纸背面和可重复木夹子，把可能位置缩成玄关碗、木盒、两件外套和工具袋五处。",
+            "小夫拒绝未经授权上门，要求由老人自己检查，大雄只负责教会他如何按清单逐项排除。",
+            "老人第二天按清单在工具袋内层找到钥匙，证明一次有价值的帮助可以主要来自整理方法而非未来能力。",
+            "松本自愿留下旧麻绳，经活动负责人确认其不是收费或交换条件后进入公共材料箱。",
+            "静香决定继续访谈老人、家长和小学生，追问不同人所说的“方便”到底是不是同一件事，推进CH015。"
+          ],
+          "debts_opened": [
+            "CH015需要由静香访谈不同年龄和处境的用户，拆分“方便”的不同含义。",
+            "父亲公司三件样品的场地观察尚未实际执行。"
+          ],
+          "debts_resolved": [
+            "CH013留下的低支付能力老人是否能获得帮助的问题已完成一次具体实验。"
+          ],
+          "character_state_changes": [
+            "小夫没有突然接受无条件免费，但开始意识到收费盘之前还存在“用户能不能进入问题定义”的门槛。"
+          ],
+          "relationship_state_changes": [
+            "大雄坚持先听需求而不是按支付能力拒绝，与小夫形成真实争执；小夫最终保留经营边界同时接受先问清需求。"
+          ],
+          "knowledge_changes": [
+            "团队发现部分用户需要的首先不是更快找回，而是把混乱信息变成自己能够执行的检查步骤。",
+            "团队确认低成本服务不能靠重复使用含个人信息的废纸，也不能把自愿留下的旧物当成变相收费。"
+          ],
+          "tasks_opened": [
+            "CH015完成老人、家长和小学生需求访谈。"
+          ],
+          "tasks_resolved": [
+            "帮助松本在不调用未来道具的情况下建立可执行查找方法并找回钥匙。"
+          ],
+          "foreshadowing_opened": [],
+          "foreshadowing_resolved": [],
+          "promises_opened": [],
+          "promises_resolved": [],
+          "causal_links_added": [
+            "耗材费门槛引发小夫与大雄争执，迫使团队先拆解真实需求，再发现可以用可重复材料和方法指导降低服务成本。",
+            "松本靠自己执行清单找到钥匙，使静香进一步怀疑“方便”对不同用户并不是同一件事，直接触发CH015访谈。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH014_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "9cba7205e179ff3aeda4103abf96fb005636cf0f1d65df3f43b262226469dce3",
+        "draft_sha256": "1b9c767f922c3102053183ee1d0c2ab897c3b3c880c9ecf3d517c8a97dcae67b",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": [],
+      "draft_binding": {
+        "draft_ref": "草稿/CH014_大雄提出了最不赚钱的用户.md",
+        "status": "BOUND",
+        "raw_sha256": "1b9c767f922c3102053183ee1d0c2ab897c3b3c880c9ecf3d517c8a97dcae67b",
+        "byte_count": 8873,
+        "line_count": 225
+      }
     }
   ],
-  "checked_at": "2026-09-12T22:59:07.553249+00:00",
+  "checked_at": "2026-09-12T23:49:42.317447+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
@@ -485,14 +632,22 @@
         "raw_sha256": "18318466957d115c795de3e914a1e475b3169aec9560bb7d44340f95fce2a9bf",
         "byte_count": 8785,
         "line_count": 247
+      },
+      "CH014": {
+        "draft_ref": "草稿/CH014_大雄提出了最不赚钱的用户.md",
+        "status": "BOUND",
+        "raw_sha256": "1b9c767f922c3102053183ee1d0c2ab897c3b3c880c9ecf3d517c8a97dcae67b",
+        "byte_count": 8873,
+        "line_count": 225
       }
     },
     "chapter_sha256": {
       "CH011": "9c5aa3b9ff030c31a8b3684e40d3dfbc68a2bb18bee08878c41b3a5aad40c1c9",
       "CH012": "4abaaf1db400fa368a6775197e2568dc029b8b5b8a7d589f45115b1ccecd4419",
-      "CH013": "18318466957d115c795de3e914a1e475b3169aec9560bb7d44340f95fce2a9bf"
+      "CH013": "18318466957d115c795de3e914a1e475b3169aec9560bb7d44340f95fce2a9bf",
+      "CH014": "1b9c767f922c3102053183ee1d0c2ab897c3b3c880c9ecf3d517c8a97dcae67b"
     },
-    "candidate_batch_sha256": "aca6a8cb97761066799854494ecb3b4afc89b1bfae88291ba64f125146f84c99",
+    "candidate_batch_sha256": "8c4b5ab06640a198417370acb9daa9bcf121e8aee1edd719f6e7a35566271cb9",
     "requirements_sha256": null,
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],
