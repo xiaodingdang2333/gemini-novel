@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -105,6 +106,41 @@ def prewrite_prose_input_hashes(
 
 
 
+def _historical_targeted_changed_chapters(project_root: Path, review_path: Path) -> set[int]:
+    """Recover server-approved targeted revision ancestry from immutable git history."""
+    try:
+        repo = subprocess.check_output(
+            ["git", "-C", str(project_root), "rev-parse", "--show-toplevel"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+        rel = review_path.resolve().relative_to(Path(repo).resolve()).as_posix()
+        commits = subprocess.check_output(
+            ["git", "-C", repo, "log", "--format=%H", "--", rel], text=True, stderr=subprocess.DEVNULL
+        ).splitlines()
+    except (OSError, subprocess.CalledProcessError, ValueError):
+        return set()
+    changed: set[int] = set()
+    for commit in commits[:32]:
+        try:
+            raw = subprocess.check_output(
+                ["git", "-C", repo, "show", f"{commit}:{rel}"], text=True, stderr=subprocess.DEVNULL
+            )
+            payload = json.loads(raw)
+        except (OSError, subprocess.CalledProcessError, json.JSONDecodeError):
+            continue
+        if not isinstance(payload, dict) or payload.get("reviewer_type") != "SERVER_CODEX_CONTEXT_ISOLATED" or payload.get("context_isolation") is not True:
+            continue
+        if payload.get("result") != "TARGETED_REVISION_REQUIRED":
+            continue
+        for finding in payload.get("findings") or []:
+            if not isinstance(finding, dict):
+                continue
+            for key in ("chapter", "location", "evidence", "reason", "minimal_revision", "preserve"):
+                value = finding.get(key)
+                if isinstance(value, str):
+                    changed.update(int(ch[2:]) for ch in re.findall(r"CH\d{3}", value))
+    return changed
+
+
 def _targeted_revision_dynamic_binding_compatibility(
     *, project_root: Path, chapter: str, draft_directory: str
 ) -> bool:
@@ -130,7 +166,7 @@ def _targeted_revision_dynamic_binding_compatibility(
         if (
             payload.get("reviewer_type") != "SERVER_CODEX_CONTEXT_ISOLATED"
             or payload.get("context_isolation") is not True
-            or payload.get("result") != "TARGETED_REVISION_REQUIRED"
+            or payload.get("result") not in {"TARGETED_REVISION_REQUIRED", "PASS"}
         ):
             continue
         chapter_sha = payload.get("chapter_sha256")
@@ -147,7 +183,7 @@ def _targeted_revision_dynamic_binding_compatibility(
                 value = finding.get(key)
                 if isinstance(value, str):
                     allowed.update(re.findall(r"CH\d{3}", value))
-        changed: list[int] = []
+        changed: list[int] = sorted(_historical_targeted_changed_chapters(project_root, path))
         valid_scope = True
         prior_changed = payload.get("changed_chapters")
         if not isinstance(prior_changed, list):
