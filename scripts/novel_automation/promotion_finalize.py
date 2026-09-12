@@ -225,6 +225,66 @@ def _state_after_chapter(project_root: Path, base: dict[str, Any], number: int) 
     return state
 
 
+def _materialize_four_zero_canonical_artifacts(*, project_root: Path, row: dict[str, Any]) -> None:
+    """Bridge validated 4.0 candidate artifacts into the canonical formal evidence layout.
+
+    Chapter production validates the current human-facing task/write-authorization
+    artifacts under 章节任务 and 写作授权. Formal evidence remains normalized to
+    the long-lived 章节合同 and 章节授权 paths consumed by the evidence index and
+    integrity validators. The bridge is deterministic: contract bytes/content must
+    match, and the authorization changes only its equivalent contract reference.
+    """
+    chapter = str(row.get("chapter") or "")
+    if not chapter.startswith("CH"):
+        raise PromotionFinalizeError(f"PROMOTION_CANONICAL_CHAPTER_INVALID:{chapter}")
+
+    source_contract_ref = str(row.get("task_path") or "")
+    source_authorization_ref = str(row.get("authorization_path") or "")
+    source_contract = project_root / source_contract_ref
+    source_authorization = project_root / source_authorization_ref
+    if not source_contract_ref or not source_contract.is_file():
+        raise PromotionFinalizeError(f"PROMOTION_CANONICAL_SOURCE_CONTRACT_MISSING:{chapter}:{source_contract_ref}")
+    if not source_authorization_ref or not source_authorization.is_file():
+        raise PromotionFinalizeError(f"PROMOTION_CANONICAL_SOURCE_AUTHORIZATION_MISSING:{chapter}:{source_authorization_ref}")
+
+    contract_payload = _read_json(source_contract)
+    authorization_payload = _read_json(source_authorization)
+    target_contract_ref = f"章节合同/{chapter}_CONTRACT.json"
+    target_authorization_ref = f"章节授权/{chapter}_PREWRITE_AUTHORIZATION.json"
+    target_contract = project_root / target_contract_ref
+    target_authorization = project_root / target_authorization_ref
+
+    if target_contract.is_file():
+        if _read_json(target_contract) != contract_payload:
+            raise PromotionFinalizeError(f"PROMOTION_CANONICAL_CONTRACT_MISMATCH:{chapter}")
+    else:
+        target_contract.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source_contract, target_contract)
+
+    expected_source_refs = {source_contract_ref, target_contract_ref}
+    if authorization_payload.get("immutable_contract_ref") not in expected_source_refs:
+        raise PromotionFinalizeError(f"PROMOTION_CANONICAL_AUTHORIZATION_CONTRACT_REF_INVALID:{chapter}")
+    if authorization_payload.get("authorized_contract_sha256") != contract_payload.get("contract_content_sha256"):
+        raise PromotionFinalizeError(f"PROMOTION_CANONICAL_AUTHORIZATION_CONTRACT_SHA_MISMATCH:{chapter}")
+    canonical_authorization = dict(authorization_payload)
+    canonical_authorization["immutable_contract_ref"] = target_contract_ref
+    if target_authorization.is_file():
+        if _read_json(target_authorization) != canonical_authorization:
+            raise PromotionFinalizeError(f"PROMOTION_CANONICAL_AUTHORIZATION_MISMATCH:{chapter}")
+    else:
+        _write_json(target_authorization, canonical_authorization)
+
+    bundle_path = project_root / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json"
+    bundle = _read_json(bundle_path)
+    if bundle.get("contract_ref") not in expected_source_refs:
+        raise PromotionFinalizeError(f"PROMOTION_CANONICAL_BUNDLE_CONTRACT_REF_INVALID:{chapter}")
+    if bundle.get("authorization_ref") not in {source_authorization_ref, target_authorization_ref}:
+        raise PromotionFinalizeError(f"PROMOTION_CANONICAL_BUNDLE_AUTHORIZATION_REF_INVALID:{chapter}")
+    bundle["contract_ref"] = target_contract_ref
+    bundle["authorization_ref"] = target_authorization_ref
+    _write_json(bundle_path, bundle)
+
+
 def _finalize_bundle(*, project_root: Path, chapter: str, runtime_ruleset_id: str) -> None:
     path = project_root / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json"
     bundle = _read_json(path)
@@ -649,6 +709,8 @@ def finalize_promoted_project(
         raise PromotionFinalizeError("PROMOTION_FINALIZER_STATE_NOT_ADVANCED")
 
     for row in rows:
+        if four_zero_project:
+            _materialize_four_zero_canonical_artifacts(project_root=project_root, row=row)
         _finalize_bundle(
             project_root=project_root,
             chapter=str(row["chapter"]),
