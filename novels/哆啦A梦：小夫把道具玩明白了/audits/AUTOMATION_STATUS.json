@@ -3,8 +3,8 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/哆啦A梦：小夫把道具玩明白了",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "53ddd2dca17e0ece4fa89b9a31ca5535cf113d28",
-  "source_commit": "53ddd2dca17e0ece4fa89b9a31ca5535cf113d28",
+  "input_commit": "f36f12230ebb4b1e4708e5fbc306f20a82274b4c",
+  "source_commit": "f36f12230ebb4b1e4708e5fbc306f20a82274b4c",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
@@ -13,18 +13,153 @@
   "formal_until_after": 10,
   "discovered_range": "CH011-CH011",
   "requested_range": "CH011-CH011",
-  "processed_range": null,
+  "processed_range": "CH011-CH011",
   "promoted_range": null,
-  "status": "BLOCKED",
-  "first_blocked_chapter": "CH011",
-  "blocking_reasons": [
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+  "status": "MACHINE_CHECKED",
+  "first_blocked_chapter": null,
+  "blocking_reasons": [],
+  "batch_first_blocked_chapter": null,
+  "batch_blocking_reasons": [],
+  "chapter_results": [
+    {
+      "chapter": "CH011",
+      "draft_path": "草稿/CH011_父亲说这件事可以做大.md",
+      "task_path": "章节合同/CH011_CONTRACT.json",
+      "authorization_path": "章节授权/CH011_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH011_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 3042,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "bd0bd3648ec3ff32014b9bef463f86332fe53f44bb908f7b3744064462bce54a"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 3042,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "父子对话、伙伴讨论均以儿童可理解的口语推进，没有把商业判断写成报告腔。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "准确承接CH010父亲询问、维护异常和CH004—CH010高峰混乱经验，没有改写已正式入库事件。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫先因父亲认可和资源兴奋，再因规模追问收缩；爱面子与成长同时保留。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "父亲资源诱惑在前半章建立，百件五百件追问形成转折，章末落到CH012授权表任务。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "用宣传单背面的三个方框、父亲的数字追问和两栏空白纸承载规模与权限冲突。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "本章只使用哆啦A梦既有人物关系与本项目原创经营线，没有复刻原作连续事件。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "冲突来自资源扩张与授权边界，不依靠更强未来道具解决，也没有一章暴富或公司收编成功。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "信息通过父子问答和六人现场讨论逐层出现，关键权限差异无需英文术语即可理解。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文3042有效非空白字符，单章目标完整并以明确的下一章行动任务收束。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "小夫父亲从社区负责人处得知服务已经稳定运行，主动提出用公司会议室、货架、行政人员和预算扩大项目。",
+            "父亲用一百件、五百件和三个场地同时运行追问规模，小夫意识到资源放大会同步放大流程失控与未来技术暴露风险。",
+            "小夫没有接受立即配置人手，提出先明确哪些动作能交给别人、哪些承诺和未来能力必须保留批准边界。",
+            "六人把登记、贴签、留痕搬运等普通执行动作与改编号、承诺加急、恢复服务、未来能力调用等批准动作初步分开。",
+            "哆啦A梦重申未来道具由他保管和决定实际操作，团队只能提出需要，不能承诺一定获得未来结果。"
+          ],
+          "debts_opened": [
+            "需要在CH012建立第一版正式授权表，明确不同动作和结果的批准权限。",
+            "父亲提供的公司资源是否以及如何接入仍未决定。"
+          ],
+          "debts_resolved": [
+            "CH010留下的父亲询问伏笔已经兑现为一次真实的家庭商业谈话。"
+          ],
+          "character_state_changes": [
+            "小夫第一次主动把父亲提供的大量资源视为潜在失控源，而不是无条件优势。"
+          ],
+          "relationship_state_changes": [
+            "小夫与父亲第一次围绕他自己的项目谈资源与边界，父亲同意先让他写清规则再决定投入。"
+          ],
+          "knowledge_changes": [
+            "团队确认规模扩大前必须把执行动作与批准动作分开，否则增加人手只会扩大混乱。"
+          ],
+          "tasks_opened": [
+            "CH012完成第一版授权表。"
+          ],
+          "tasks_resolved": [],
+          "foreshadowing_opened": [],
+          "foreshadowing_resolved": [
+            "小夫父亲开始关注社区实验。"
+          ],
+          "promises_opened": [
+            "小夫承诺先把谁能答应什么写清楚，再讨论使用父亲公司的人手。"
+          ],
+          "promises_resolved": [],
+          "causal_links_added": [
+            "父亲提出快速规模化资源，使小夫把社区高峰期的混乱经验外推到更大规模，从而主动要求先做权限划分。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH011_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "31e15a667a6300e2c6ef9706564bda9a66ae55452880499546b731dec3b83fb9",
+        "draft_sha256": "9c5aa3b9ff030c31a8b3684e40d3dfbc68a2bb18bee08878c41b3a5aad40c1c9",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    }
   ],
-  "batch_first_blocked_chapter": "CH011",
-  "batch_blocking_reasons": [
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
-  ],
-  "chapter_results": [],
   "validation_results": [
     {
       "chapter": "CH011",
@@ -165,77 +300,16 @@
       "reasons": []
     }
   ],
-  "fingerprint": "11980cacc2f2ac277a305b8faae39fd13ac08655a5a07288aac3553651a1b0a6",
+  "fingerprint": "7e6f6e8b35c377998bcfb01eb6b48c5f88556e652c603fbbb183aa240deab5c6",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-12T21:22:42.421254+00:00",
+  "checked_at": "2026-09-12T21:24:47.241111+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "c945eedabb70e173ac3f2998e65394b049105d110519719663b18175f4ab17f4",
   "runner_version": "unified-novel-dispatcher-0.2.0",
-  "quality_extension_results": {
-    "schema_version": "1.0",
-    "quality_extension_version": "quality-extension-1.0.0",
-    "status": "BLOCKED",
-    "range": "CH011",
-    "legacy_default": false,
-    "config": {
-      "opening_review_required": false,
-      "initial_boundaries": [
-        10
-      ],
-      "stable_interval": 10,
-      "recent_formal_window": 20,
-      "hard_warning_codes": [],
-      "web_session_handoff_interval": 0
-    },
-    "project_requirements": {
-      "schema_version": "1.0",
-      "policy_version": "project-requirements-1.0.0",
-      "status": "PASS",
-      "enabled": true,
-      "is_empty": false,
-      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
-      "source_files": [
-        {
-          "path": "项目级要求/同人版权与角色一致性要求.md",
-          "sha256": "b3dcf88cdf416d37e7a367b0814f19cc93ee763898d3be60e8309980bb032f2c",
-          "byte_count": 1458
-        },
-        {
-          "path": "项目级要求/经营与未来道具边界要求.md",
-          "sha256": "a5dbf8a4653ec54ec5ed0c236c49384fa5daef1e3533dcf068981387be542918",
-          "byte_count": 1381
-        }
-      ],
-      "structured_overrides": {},
-      "blocking_reasons": [],
-      "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
-      "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1"
-    },
-    "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
-    "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
-    "project_requirements_compliance": null,
-    "ai_texture_scan": {
-      "ref": "audits/AI_TEXTURE_SCAN_CH011.json",
-      "sha256": "f6e8cfe96adc3abe78d894c458e075b73ff657b0bf6c9384da23a1d13892c7f4",
-      "result": "PASS",
-      "warning_count": 0
-    },
-    "isolated_review": {
-      "required": false,
-      "reason": null,
-      "deferred": false,
-      "evidence": null
-    },
-    "blocking_reasons": [
-      "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
-    ],
-    "warnings": [],
-    "chapter_sha256": {
-      "CH011": "9c5aa3b9ff030c31a8b3684e40d3dfbc68a2bb18bee08878c41b3a5aad40c1c9"
-    },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH011_2b5b485f6d319ef8.json",
-    "receipt_sha256": "99f5396d4152726dad2cb8a3393af7ba080a01233406d7efab4d9739c6c574e1"
-  }
+  "machine_checkpoint_kind": "IN_PROGRESS",
+  "machine_checkpoint_due": false,
+  "server_codex_due": false,
+  "formal_promotion_deferred": true
 }
