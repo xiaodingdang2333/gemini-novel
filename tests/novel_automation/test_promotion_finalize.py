@@ -79,6 +79,63 @@ class PromotionFinalizeTests(unittest.TestCase):
             self.assertEqual(after["phase"], "P7_CHAPTER_PRODUCTION")
             self.assertTrue(after["chapter_production_authorized"])
 
+    def test_terminal_volume_end_marks_book_complete_without_next_volume(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            project = self._project(Path(td))
+            pointer_path = project / "L1_卷层/CURRENT_VOLUME.json"
+            pointer = json.loads(pointer_path.read_text(encoding="utf-8"))
+            pointer["current_volume"]["chapter_to"] = 10
+            pointer["current_volume"]["terminal_volume"] = True
+            pointer["next_volume"] = None
+            pointer["future_volumes"] = []
+            pointer_path.write_text(json.dumps(pointer, ensure_ascii=False), encoding="utf-8")
+            state = {
+                "phase": "P7_CHAPTER_PRODUCTION",
+                "formal_until": 9,
+                "draft_until": 10,
+                "chapter_production_authorized": True,
+                "current_volume_id": "VOL01",
+                "current_volume_ref": "L1_卷层/CURRENT_VOLUME.json",
+                "current_story_stage_id": "VOL01_STAGE01",
+                "current_story_stage_ref": "L2_故事阶段/VOL01_STAGE01.json",
+            }
+            after = _state_after_chapter(project, state, 10)
+            self.assertEqual(after["formal_until"], 10)
+            self.assertEqual(after["next_chapter"], "CH011")
+            self.assertEqual(after["phase"], "P7_CHAPTER_PRODUCTION")
+            self.assertFalse(after["chapter_production_authorized"])
+            self.assertTrue(after["book_complete"])
+            self.assertEqual(after["terminal_volume_id"], "VOL01")
+            self.assertEqual(after["terminal_chapter"], "CH010")
+            self.assertEqual(after["next_action"], "BOOK_COMPLETE_NO_FURTHER_CHAPTERS")
+            self.assertEqual(after["terminal_completion"], {
+                "volume_id": "VOL01",
+                "trigger_chapter": "CH010",
+                "next_chapter": "CH011",
+            })
+            self.assertNotIn("rolling_detail_transition", after)
+
+    def test_terminal_volume_rejects_next_volume_pointer(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            project = self._project(Path(td))
+            pointer_path = project / "L1_卷层/CURRENT_VOLUME.json"
+            pointer = json.loads(pointer_path.read_text(encoding="utf-8"))
+            pointer["current_volume"]["chapter_to"] = 10
+            pointer["current_volume"]["terminal_volume"] = True
+            pointer_path.write_text(json.dumps(pointer, ensure_ascii=False), encoding="utf-8")
+            state = {
+                "phase": "P7_CHAPTER_PRODUCTION",
+                "formal_until": 9,
+                "draft_until": 10,
+                "chapter_production_authorized": True,
+                "current_volume_id": "VOL01",
+                "current_volume_ref": "L1_卷层/CURRENT_VOLUME.json",
+                "current_story_stage_id": "VOL01_STAGE01",
+                "current_story_stage_ref": "L2_故事阶段/VOL01_STAGE01.json",
+            }
+            with self.assertRaisesRegex(PromotionFinalizeError, "PROMOTION_TERMINAL_VOLUME_HAS_NEXT_VOLUME"):
+                _state_after_chapter(project, state, 10)
+
     def test_unresolved_stage_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             project = self._project(Path(td))
@@ -150,6 +207,14 @@ class PromotionFinalizeTests(unittest.TestCase):
         ))
         self.assertFalse(_next_chapter_within_scope(
             phase="P8_ROLLING_DETAIL", formal_until=39, first=1, last=38,
+        ))
+        self.assertTrue(_next_chapter_within_scope(
+            phase="P7_CHAPTER_PRODUCTION", formal_until=10, first=1, last=10,
+            terminal_complete=True,
+        ))
+        self.assertFalse(_next_chapter_within_scope(
+            phase="P7_CHAPTER_PRODUCTION", formal_until=10, first=1, last=10,
+            terminal_complete=False,
         ))
 
     def test_four_zero_rebuild_needs_no_legacy_full_range_reviews(self) -> None:

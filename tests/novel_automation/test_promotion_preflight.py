@@ -91,6 +91,19 @@ class PromotionPreflightTests(unittest.TestCase):
                     project_state_path=state_path, status_payload=status,
                 )
 
+            pointer["current_volume"]["terminal_volume"] = True
+            pointer["next_volume"] = None
+            pointer["future_volumes"] = []
+            pointer_path.write_text(json.dumps(pointer, ensure_ascii=False), encoding="utf-8")
+            terminal_result = preflight_promotion_closure_inputs(
+                repo_root=root, project_root=project, manifest=manifest,
+                project_state_path=state_path, status_payload=status,
+            )
+            self.assertEqual(terminal_result["result"], "PASS")
+            self.assertEqual(terminal_result["phase"], "P7_CHAPTER_PRODUCTION")
+            self.assertEqual(terminal_result["next_action"], "BOOK_COMPLETE_NO_FURTHER_CHAPTERS")
+
+            pointer["current_volume"].pop("terminal_volume")
             pointer["next_volume"] = {
                 "volume_id": "VOL02",
                 "plan_ref": "L1_卷层/VOL02.md",

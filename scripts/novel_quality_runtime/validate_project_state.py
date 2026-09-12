@@ -31,9 +31,13 @@ def fail(code: str, detail: object = None) -> None:
     print(json.dumps(payload, ensure_ascii=False, indent=2)); raise SystemExit(1)
 
 
-def _next_chapter_within_scope(*, phase: str, formal_until: int, first: int, last: int) -> bool:
+def _next_chapter_within_scope(
+    *, phase: str, formal_until: int, first: int, last: int, terminal_complete: bool = False,
+) -> bool:
     next_number = formal_until + 1
     if first <= next_number <= last:
+        return True
+    if terminal_complete and formal_until == last and next_number == last + 1:
         return True
     return phase == "P8_ROLLING_DETAIL" and formal_until == last and next_number == last + 1
 
@@ -67,6 +71,7 @@ def main() -> None:
 
     phase = str(state.get("phase") or ""); rank = PHASE_RANK.get(phase)
     if rank is None: fail("UNKNOWN_PROJECT_PHASE", phase)
+    book_complete = state.get("book_complete") is True
     formal_until = int(state.get("formal_until", 0) or 0); next_chapter = str(state.get("next_chapter") or "")
     expected_next = f"CH{formal_until + 1:03d}"
     if rank >= 7 and next_chapter != expected_next: fail("NEXT_CHAPTER_NOT_CONTIGUOUS", {"expected": expected_next, "actual": next_chapter})
@@ -100,8 +105,30 @@ def main() -> None:
         if not plan_ref or not (project / plan_ref).is_file(): fail("CURRENT_VOLUME_PLAN_MISSING", plan_ref)
         volume_from = int(current_volume.get("chapter_from", 0) or 0)
         volume_to = int(current_volume.get("chapter_to", 0) or 0)
+        terminal_volume = current_volume.get("terminal_volume") is True
+        if book_complete:
+            if not terminal_volume:
+                fail("BOOK_COMPLETE_REQUIRES_TERMINAL_VOLUME")
+            if formal_until != volume_to:
+                fail("BOOK_COMPLETE_NOT_AT_VOLUME_END", {"formal_until": formal_until, "volume_to": volume_to})
+            if state.get("terminal_volume_id") != current_volume_id:
+                fail("BOOK_COMPLETE_TERMINAL_VOLUME_ID_MISMATCH", {
+                    "state": state.get("terminal_volume_id"), "pointer": current_volume_id,
+                })
+            expected_terminal = f"CH{formal_until:03d}"
+            if state.get("terminal_chapter") != expected_terminal:
+                fail("BOOK_COMPLETE_TERMINAL_CHAPTER_MISMATCH", {
+                    "expected": expected_terminal, "actual": state.get("terminal_chapter"),
+                })
+            if state.get("chapter_production_authorized") is not False:
+                fail("BOOK_COMPLETE_CHAPTER_PRODUCTION_MUST_BE_BLOCKED")
+            if volume_pointer.get("next_volume") is not None:
+                fail("BOOK_COMPLETE_TERMINAL_VOLUME_HAS_NEXT_VOLUME")
+            if list(volume_pointer.get("future_volumes") or []):
+                fail("BOOK_COMPLETE_TERMINAL_VOLUME_HAS_FUTURE_VOLUMES")
         if rank >= 7 and not _next_chapter_within_scope(
             phase=phase, formal_until=formal_until, first=volume_from, last=volume_to,
+            terminal_complete=book_complete,
         ):
             fail("NEXT_CHAPTER_OUTSIDE_CURRENT_VOLUME", {"next": formal_until + 1, "volume": current_volume})
         if phase == "P8_ROLLING_DETAIL":
@@ -146,6 +173,7 @@ def main() -> None:
         stage_to = int(chapter_range.get("to", 0) or 0)
         if rank >= 7 and not _next_chapter_within_scope(
             phase=phase, formal_until=formal_until, first=stage_from, last=stage_to,
+            terminal_complete=book_complete,
         ):
             fail("NEXT_CHAPTER_OUTSIDE_CURRENT_STORY_STAGE", {"next": formal_until + 1, "range": chapter_range})
         seven_keys = [f"step_{i}_{name}" for i, name in [(1,"goal"),(2,"obstacles"),(3,"effort"),(4,"payoff"),(5,"surprise"),(6,"reversal"),(7,"ending")]]

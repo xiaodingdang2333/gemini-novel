@@ -21,7 +21,12 @@
       "target_lengths",
       "volume_goal",
       "volume_result"
-    ]
+    ],
+    "target_length_resolution": {
+      "preferred": "每章在当前卷详细计划中显式给出 min/max",
+      "machine_pointer_fallback": "current_volume.default_chapter_target_length",
+      "fallback_rule": "仅当章节详细计划缺少重复的逐章数值时使用；必须显式给出有效 min/max，章节合同必须与解析后的有效范围一致。"
+    }
   },
   "next_volume": {
     "lock": "GROUP_LEVEL_LOCK",
@@ -67,5 +72,20 @@
     "CURRENT_VOLUME_RESULT_CHANGE",
     "MAJOR_VOLUME_COUNT_CHANGE",
     "IMPORTANT_CHARACTER_ENTRY_ORDER_CHANGE"
-  ]
+  ],
+  "terminal_volume": {
+    "marker": "current_volume.terminal_volume == true",
+    "meaning": "当前卷就是已锁定全书的最后一卷；卷末正式晋升后不得再生成下一章任务。",
+    "requires": [
+      "current_volume.plan_ref is the final volume_plan_ref in MASTER_PLAN_LOCK",
+      "next_volume == null",
+      "future_volumes == []"
+    ],
+    "promotion_state": {
+      "book_complete": true,
+      "chapter_production_authorized": false,
+      "next_action": "BOOK_COMPLETE_NO_FURTHER_CHAPTERS"
+    },
+    "next_volume_detailing_required": false
+  }
 }
