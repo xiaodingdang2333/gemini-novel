@@ -2,30 +2,66 @@
   "schema_version": "1.1",
   "project_id": "WF400-E2E-20260911-R1",
   "branch": "novel/零号用水户",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH001-CH010",
   "context_range": "CH001-CH011",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "28ed1902c079402be8e729929126bdace628d0d8",
-    "fingerprint": "1aa5e302acf8189bcb0cbca287562db45b51bd335dc4cb196947810674b465e6",
-    "requested_range": null,
+    "source_commit": "f7ff2c0981d45a361b90940078a57cb4b4e79236",
+    "fingerprint": "84993d0e88c655798098dd69ed2f715c03b76e0d03f42bc49ee7720e4aa897e8",
+    "requested_range": "CH001-CH003",
     "promoted_range": null,
     "formal_until": 0,
-    "first_blocked_chapter": null,
+    "first_blocked_chapter": "CH001",
     "blocking_reasons": [
-      "PRODUCTION_CONTROL_PLANE_ACTIVATION_RECEIPT_MISSING_OR_INVALID:/home/admin/.local/state/novel-production-parallel/runners/a0876c629e7bb02e/worktrees/novel_零号用水户/novels/WF400-E2E-20260911-R1/工程元数据/PRODUCTION_CONTROL_PLANE_ACTIVATION.json"
+      "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
     ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
-    "chapter_bindings": {},
-    "chapter_sha256": {},
-    "candidate_batch_sha256": null,
-    "requirements_sha256": null,
-    "expected_project_requirements_compliance": null,
+    "repair_required": true,
+    "chapter_bindings": {
+      "CH001": {
+        "draft_ref": "草稿/CH001_系统里多了一个“0”.md",
+        "status": "BOUND",
+        "raw_sha256": "dad25b5016cd52cb9c9b913f9a53010020033a46808444d26a32840fab0d5a3a",
+        "byte_count": 7259,
+        "line_count": 249
+      },
+      "CH002": {
+        "draft_ref": "草稿/CH002_图上没有这根管.md",
+        "status": "BOUND",
+        "raw_sha256": "ba181a3cbd9eb83c57826008ac1f41869ca45f3ffddc79cf26271dd374b188cf",
+        "byte_count": 7666,
+        "line_count": 285
+      },
+      "CH003": {
+        "draft_ref": "草稿/CH003_第一次关阀试验.md",
+        "status": "BOUND",
+        "raw_sha256": "3203742db710cc9c81459fff057a3ce68bb5fe45f789eb823e5897781f9fad10",
+        "byte_count": 8213,
+        "line_count": 285
+      }
+    },
+    "chapter_sha256": {
+      "CH001": "dad25b5016cd52cb9c9b913f9a53010020033a46808444d26a32840fab0d5a3a",
+      "CH002": "ba181a3cbd9eb83c57826008ac1f41869ca45f3ffddc79cf26271dd374b188cf",
+      "CH003": "3203742db710cc9c81459fff057a3ce68bb5fe45f789eb823e5897781f9fad10"
+    },
+    "candidate_batch_sha256": "5346e1181d5299b66e470a0d54d5c1b4bc34d0b88d77e2aa31297420e8b58e2e",
+    "requirements_sha256": "06769d793c5d8dc8736f87247f2a160e694fbd0edb411236660b27f1314009bc",
+    "expected_project_requirements_compliance": {
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH003.json",
+      "range": "CH001_CH003",
+      "requirements_sha256": "06769d793c5d8dc8736f87247f2a160e694fbd0edb411236660b27f1314009bc",
+      "chapter_sha256": {
+        "CH001": "dad25b5016cd52cb9c9b913f9a53010020033a46808444d26a32840fab0d5a3a",
+        "CH002": "ba181a3cbd9eb83c57826008ac1f41869ca45f3ffddc79cf26271dd374b188cf",
+        "CH003": "3203742db710cc9c81459fff057a3ce68bb5fe45f789eb823e5897781f9fad10"
+      },
+      "required_result": "PASS"
+    },
     "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",
