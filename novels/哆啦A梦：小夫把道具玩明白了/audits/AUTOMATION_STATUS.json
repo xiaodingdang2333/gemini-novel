@@ -3,17 +3,17 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/哆啦A梦：小夫把道具玩明白了",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "b47dabfca154c94d7e6b66dbfb898a508b8baf00",
-  "source_commit": "b47dabfca154c94d7e6b66dbfb898a508b8baf00",
+  "input_commit": "ab2429157fe0f230d92f561ee60c22b940f936f0",
+  "source_commit": "ab2429157fe0f230d92f561ee60c22b940f936f0",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 10,
   "formal_until_after": 10,
-  "discovered_range": "CH011-CH012",
-  "requested_range": "CH011-CH012",
-  "processed_range": "CH011-CH012",
+  "discovered_range": "CH011-CH013",
+  "requested_range": "CH011-CH013",
+  "processed_range": "CH011-CH013",
   "promoted_range": null,
   "status": "MACHINE_CHECKED",
   "first_blocked_chapter": null,
@@ -297,6 +297,148 @@
         "receipt_path": "章节审查/CH012_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "8eb1e3f96f5a2b3dd182b42f08a5271cf307a071eb304bc35aa42abf2ed8adca",
         "draft_sha256": "4abaaf1db400fa368a6775197e2568dc029b8b5b8a7d589f45115b1ccecd4419",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH013",
+      "draft_path": "草稿/CH013_一张授权表比道具麻烦.md",
+      "task_path": "章节合同/CH013_CONTRACT.json",
+      "authorization_path": "章节授权/CH013_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH013_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2834,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "fc05f2cad229f5e1406078fc139684f1a7f1b7af78f4544bd531186d13a629b7"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2834,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "对白保持儿童现场口吻，授权规则通过电话、货车和桌边动作呈现。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH012二十六件预约与周六社区活动，父亲公司资源边界未越权。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫先心疼机会再承担取消预约的尴尬，静香、出木杉、大雄、胖虎均有独立作用。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "预约纸、电话撤回、货车到场、拒绝卸货形成递进，章末老人制造新问题。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "用陌生预约纸、运输单和电话旁三问卡片承载权限主题，避免抽象培训。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "未复制原作连续事件链或外部同人桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "冲突依赖受限服务流程而非万能道具或夸张商业成功。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "规则均以具体问句和现场选择表达，没有工程术语泄漏。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符2834，位于2800—3400合同范围。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "团队查明二十六件公司展示用品预约只有公司内部沟通和活动室电话记录，没有团队接单确认。",
+            "小夫一度主张先排时间再补手续，但原有社区交换会与公司预约在同一周六上午发生场地和人手冲突。",
+            "小夫亲自通知田中原预约未确认并要求暂停送货；因公司内部变更未传到运输单，货车仍在周六早上抵达。",
+            "静香在卸货前喊停，小夫最终拒绝卸下二十六件物品，没有让未经授权的公司物品进入处理链。",
+            "公司预约改为下周先由两人带三件样品看场地，只验证普通流程，不承诺未来能力。",
+            "团队把授权提示移到电话旁并缩成“谁提出、谁能答应、现在确认了吗”三问。",
+            "章末大雄带来一位连耗材费也付不起的老人，推进CH014。"
+          ],
+          "debts_opened": [
+            "CH014需要处理付不起耗材费的老人是否以及如何获得服务。",
+            "父亲公司三件样品的场地观察尚未实际执行。"
+          ],
+          "debts_resolved": [
+            "CH012留下的二十六件越权预约已被阻断并重新安排为小规模观察。"
+          ],
+          "character_state_changes": [
+            "小夫从嫌授权流程拖慢效率，转为接受权限确认能防止多人多场地同时行动时互相覆盖。"
+          ],
+          "relationship_state_changes": [],
+          "knowledge_changes": [
+            "团队确认“公司知道”“没人反对”和“电话记下”都不等于团队已经接单。",
+            "团队发现规则必须放在实际接电话和执行动作的位置，不能只写在远处的大表上。"
+          ],
+          "tasks_opened": [
+            "CH014处理大雄带来的低支付能力用户。"
+          ],
+          "tasks_resolved": [
+            "处理二十六件越权预约并阻止其进入正式处理链。"
+          ],
+          "foreshadowing_opened": [
+            "公司内部通知链可能继续造成授权信息失真。"
+          ],
+          "foreshadowing_resolved": [],
+          "promises_opened": [],
+          "promises_resolved": [
+            "小夫兑现新场地、新数量、新用途先确认再接单的承诺。"
+          ],
+          "causal_links_added": [
+            "越权预约与原社区活动撞期，让小夫亲眼看到先接后补会直接争抢同一批人手和场地。",
+            "变更没有传到运输单导致货车仍到场，证明权限与通知链必须落到实际执行者。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH013_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "9d474c0b683a8eb7dce7816a136e5f2e4e69fcc108951c533963a1abac8a7780",
+        "draft_sha256": "18318466957d115c795de3e914a1e475b3169aec9560bb7d44340f95fce2a9bf",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -588,15 +730,157 @@
       },
       "result": "PASS",
       "reasons": []
+    },
+    {
+      "chapter": "CH013",
+      "draft_path": "草稿/CH013_一张授权表比道具麻烦.md",
+      "task_path": "章节合同/CH013_CONTRACT.json",
+      "authorization_path": "章节授权/CH013_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH013_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2834,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "fc05f2cad229f5e1406078fc139684f1a7f1b7af78f4544bd531186d13a629b7"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2834,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "对白保持儿童现场口吻，授权规则通过电话、货车和桌边动作呈现。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH012二十六件预约与周六社区活动，父亲公司资源边界未越权。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫先心疼机会再承担取消预约的尴尬，静香、出木杉、大雄、胖虎均有独立作用。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "预约纸、电话撤回、货车到场、拒绝卸货形成递进，章末老人制造新问题。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "用陌生预约纸、运输单和电话旁三问卡片承载权限主题，避免抽象培训。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "未复制原作连续事件链或外部同人桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "冲突依赖受限服务流程而非万能道具或夸张商业成功。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "规则均以具体问句和现场选择表达，没有工程术语泄漏。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符2834，位于2800—3400合同范围。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "团队查明二十六件公司展示用品预约只有公司内部沟通和活动室电话记录，没有团队接单确认。",
+            "小夫一度主张先排时间再补手续，但原有社区交换会与公司预约在同一周六上午发生场地和人手冲突。",
+            "小夫亲自通知田中原预约未确认并要求暂停送货；因公司内部变更未传到运输单，货车仍在周六早上抵达。",
+            "静香在卸货前喊停，小夫最终拒绝卸下二十六件物品，没有让未经授权的公司物品进入处理链。",
+            "公司预约改为下周先由两人带三件样品看场地，只验证普通流程，不承诺未来能力。",
+            "团队把授权提示移到电话旁并缩成“谁提出、谁能答应、现在确认了吗”三问。",
+            "章末大雄带来一位连耗材费也付不起的老人，推进CH014。"
+          ],
+          "debts_opened": [
+            "CH014需要处理付不起耗材费的老人是否以及如何获得服务。",
+            "父亲公司三件样品的场地观察尚未实际执行。"
+          ],
+          "debts_resolved": [
+            "CH012留下的二十六件越权预约已被阻断并重新安排为小规模观察。"
+          ],
+          "character_state_changes": [
+            "小夫从嫌授权流程拖慢效率，转为接受权限确认能防止多人多场地同时行动时互相覆盖。"
+          ],
+          "relationship_state_changes": [],
+          "knowledge_changes": [
+            "团队确认“公司知道”“没人反对”和“电话记下”都不等于团队已经接单。",
+            "团队发现规则必须放在实际接电话和执行动作的位置，不能只写在远处的大表上。"
+          ],
+          "tasks_opened": [
+            "CH014处理大雄带来的低支付能力用户。"
+          ],
+          "tasks_resolved": [
+            "处理二十六件越权预约并阻止其进入正式处理链。"
+          ],
+          "foreshadowing_opened": [
+            "公司内部通知链可能继续造成授权信息失真。"
+          ],
+          "foreshadowing_resolved": [],
+          "promises_opened": [],
+          "promises_resolved": [
+            "小夫兑现新场地、新数量、新用途先确认再接单的承诺。"
+          ],
+          "causal_links_added": [
+            "越权预约与原社区活动撞期，让小夫亲眼看到先接后补会直接争抢同一批人手和场地。",
+            "变更没有传到运输单导致货车仍到场，证明权限与通知链必须落到实际执行者。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH013_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "9d474c0b683a8eb7dce7816a136e5f2e4e69fcc108951c533963a1abac8a7780",
+        "draft_sha256": "18318466957d115c795de3e914a1e475b3169aec9560bb7d44340f95fce2a9bf",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "0ad6012d2d7f982311f23f1d8d5a96e114132260e504e6aed94302e1671e8f63",
+  "fingerprint": "0ca9d8f4f70d47a27773ea576c619da81e8831bd16298b2c9c766e368604944f",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-12T22:07:57.397310+00:00",
+  "checked_at": "2026-09-12T22:59:07.553249+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "5d1d1579d03d0b963e274d303d78951d8e97af2ebb46c7bc206cce5bfa2b3e1f",
+  "project_state_sha256": "55c77bdec7d5d91c4005a144ac42499f32a5d186f9c260804da98a2757820d69",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "machine_checkpoint_kind": "IN_PROGRESS",
   "machine_checkpoint_due": false,
