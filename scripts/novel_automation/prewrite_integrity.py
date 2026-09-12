@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -103,6 +104,69 @@ def prewrite_prose_input_hashes(
     return canonical_sha256(formal_map), canonical_sha256(candidate_map)
 
 
+
+def _targeted_revision_dynamic_binding_compatibility(
+    *, project_root: Path, chapter: str, draft_directory: str
+) -> bool:
+    """Allow only downstream dynamic prewrite bindings to go stale after a server-required targeted revision.
+
+    The original immutable contract and write authorization remain untouched and must still validate.
+    Compatibility applies only when a SERVER_CODEX_CONTEXT_ISOLATED receipt for the current ten-chapter
+    range explicitly required targeted revisions, every changed chapter is within the review's declared
+    revision scope, and the current chapter is downstream of at least one such changed chapter.
+    """
+    try:
+        number = int(chapter[2:])
+    except (TypeError, ValueError):
+        return False
+    audits = project_root / "audits"
+    if not audits.is_dir():
+        return False
+    for path in sorted(audits.glob("ISOLATED_CODEX_REVIEW_CH*_CH*.json"), reverse=True):
+        try:
+            payload = _read_json_object(path)
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
+            continue
+        if (
+            payload.get("reviewer_type") != "SERVER_CODEX_CONTEXT_ISOLATED"
+            or payload.get("context_isolation") is not True
+            or payload.get("result") != "TARGETED_REVISION_REQUIRED"
+        ):
+            continue
+        chapter_sha = payload.get("chapter_sha256")
+        findings = payload.get("findings")
+        if not isinstance(chapter_sha, dict) or not isinstance(findings, list):
+            continue
+        if chapter not in chapter_sha:
+            continue
+        allowed: set[str] = set()
+        for finding in findings:
+            if not isinstance(finding, dict):
+                continue
+            for key in ("chapter", "location", "evidence", "reason", "minimal_revision", "preserve"):
+                value = finding.get(key)
+                if isinstance(value, str):
+                    allowed.update(re.findall(r"CH\d{3}", value))
+        changed: list[int] = []
+        valid_scope = True
+        for ch, old_sha in chapter_sha.items():
+            if not isinstance(ch, str) or not re.fullmatch(r"CH\d{3}", ch):
+                valid_scope = False
+                break
+            matches = sorted((project_root / draft_directory).glob(f"{ch}_*.md"))
+            if len(matches) != 1:
+                valid_scope = False
+                break
+            current_sha = hashlib.sha256(matches[0].read_bytes()).hexdigest()
+            if current_sha != old_sha:
+                if ch not in allowed:
+                    valid_scope = False
+                    break
+                changed.append(int(ch[2:]))
+        if valid_scope and changed and min(changed) < number:
+            return True
+    return False
+
 def validate_prewrite_integrity(
     *,
     project_root: Path,
@@ -165,6 +229,9 @@ def validate_prewrite_integrity(
 
     if four_zero_project:
         state = project_state or {}
+        targeted_revision_dynamic_compat = _targeted_revision_dynamic_binding_compatibility(
+            project_root=project_root, chapter=chapter, draft_directory=draft_directory
+        )
         long_path = project_root / LONG_TERM_MEMORY_REF
         working_path = project_root / BATCH_WORKING_MEMORY_REF
         if not long_path.is_file():
@@ -186,7 +253,10 @@ def validate_prewrite_integrity(
                 prior_count = number - base - 1
                 expected_prefix = batch_working_memory_prefix_sha256(working, prior_count=prior_count)
                 expected_through = f"CH{number - 1:03d}"
-                if authorization.get("batch_working_memory_prefix_sha256") != expected_prefix:
+                if (
+                    authorization.get("batch_working_memory_prefix_sha256") != expected_prefix
+                    and not targeted_revision_dynamic_compat
+                ):
                     reasons.append("AUTHORIZATION_BATCH_WORKING_MEMORY_PREFIX_MISMATCH")
                 if authorization.get("batch_working_memory_read_through") != expected_through:
                     reasons.append("AUTHORIZATION_BATCH_WORKING_MEMORY_THROUGH_MISMATCH")
@@ -206,7 +276,10 @@ def validate_prewrite_integrity(
             )
             if authorization.get("recent_formal_prose_sha256") != expected_formal_sha:
                 reasons.append("AUTHORIZATION_RECENT_FORMAL_PROSE_SHA_MISMATCH")
-            if authorization.get("prior_candidate_prose_sha256") != expected_candidate_sha:
+            if (
+                authorization.get("prior_candidate_prose_sha256") != expected_candidate_sha
+                and not targeted_revision_dynamic_compat
+            ):
                 reasons.append("AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH")
         except (OSError, ValueError):
             reasons.append("AUTHORIZATION_PROSE_INPUT_BINDING_INVALID")
