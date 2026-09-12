@@ -3,8 +3,8 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "7e7d8476c1c6be9a3ff478a3744802e4eb168140",
-  "source_commit": "7e7d8476c1c6be9a3ff478a3744802e4eb168140",
+  "input_commit": "5ff36c7ab904e16a7c6cdbabe6ec76b0ab1780bc",
+  "source_commit": "5ff36c7ab904e16a7c6cdbabe6ec76b0ab1780bc",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
@@ -13,18 +13,402 @@
   "formal_until_after": 0,
   "discovered_range": "CH001-CH003",
   "requested_range": "CH001-CH003",
-  "processed_range": null,
+  "processed_range": "CH001-CH003",
   "promoted_range": null,
-  "status": "BLOCKED",
-  "first_blocked_chapter": "CH001",
-  "blocking_reasons": [
-    "PROJECT_REQUIREMENTS_COMPLIANCE_REVIEWER_INVALID"
+  "status": "MACHINE_CHECKED",
+  "first_blocked_chapter": null,
+  "blocking_reasons": [],
+  "batch_first_blocked_chapter": null,
+  "batch_blocking_reasons": [],
+  "chapter_results": [
+    {
+      "chapter": "CH001",
+      "draft_path": "草稿/CH001_这么好的东西为什么只能拿来玩.md",
+      "task_path": "章节合同/CH001_CONTRACT.json",
+      "authorization_path": "章节授权/CH001_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH001_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": true,
+      "length": {
+        "measured": 2875,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "27bbc3be95ddf615ab05dab1cf1e87e76bd4724d70fccc85f8594ebd53bc26a5"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2875,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "SERVER_CODEX_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "录像机炫耀失败、借书卡找回和三格纸图均以自然汉语展开，人物口语差异清楚。",
+              "删减后的顿悟段落以动作、对照和短促心理反应推进，没有残留生硬的商业术语讲解。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "昂贵录像机难用先建立用户需求，再由哆啦A梦操作找物盒解决借书卡问题，前后因果完整。",
+              "章末从借用道具转向交付结果，准确为下一章的授权与风险协商建立接口。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫炫耀昂贵设备、挖苦大雄又迅速识别服务机会，爱面子、精明与现实判断并存。",
+              "大雄虽弄丢借书卡且依赖帮助，却以真实需求触发关键洞察；哆啦A梦始终亲自保管和操作道具。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开篇面子受挫、中段一分钟找物、后段权限试探逐级推进，修改后‘只交付结果’的重复解释已明显压缩。",
+              "末句把能否对外提供道具结果设为明确悬念，能直接牵引下一章的规则冲突。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "六十页录像机说明书与一句目标描述形成有效对照，三格纸图把抽象服务思路转化为可见动作。",
+              "小夫的发现来自炫耀失败和现场观察，不是突然获得完美商业知识，人物成长尺度可信。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "未见原作长段对白、连续事件链、章节文本或镜头顺序的可识别复现，核心场景具有独立因果。",
+              "未见其他平台同人的原创角色、组织、系统、感情配置或连续桥段混入当前章节。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "章节使用公开角色关系和泛化找物功能，但以‘设备不外流、结果可否交付’形成独立经营矛盾。",
+              "没有穿越夺舍、万亿财阀承诺、财富数值升级或以家庭财力直接碾压的主线迹象。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "短段落、清晰指代和录像机、找物盒、三格图三个视觉锚点使阅读路径明确。",
+              "对话分别承担拆台、求助、权限防守和方案试探，删减后没有同义结论反复兜圈。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "熟悉角色的炫耀翻车快速进入冲突，随后给出道具解决现实问题的即时反馈，开篇门槛低。",
+              "经营主题依托具体事件而非概念堆叠，结尾同时悬起价值想象与授权限制，连读动力成立。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.1",
+        "fact_delta": {
+          "facts_added": [
+            "小夫家有父亲从国外带回、功能复杂的最新款家庭录像机。",
+            "哆啦A梦持有能按目标特征指向最近位置的黄色找物盒，并坚持由自己操作。",
+            "小夫形成道具留在哆啦A梦手中、对外只交付问题解决结果的初步构想。"
+          ],
+          "debts_opened": [
+            "哆啦A梦是否允许把未来道具产生的结果提供给外部人员尚未明确。",
+            "结果服务的风险、收费方式、授权条件和适用场景仍待协商。"
+          ],
+          "debts_resolved": [],
+          "character_state_changes": [
+            "小夫从炫耀高价设备转为注意用户真正想得到的结果，并开始思考隐藏复杂操作。"
+          ],
+          "relationship_state_changes": [
+            "小夫不再只试图借走道具，而与哆啦A梦形成围绕控制权和结果交付的首次边界试探。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH001_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "eae6bfa2f546aa79c7ec5549a74b86c0364153204fb17d7ec3c2e9b3154da538",
+        "draft_sha256": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH002",
+      "draft_path": "草稿/CH002_道具不能卖那就卖结果.md",
+      "task_path": "章节合同/CH002_CONTRACT.json",
+      "authorization_path": "章节授权/CH002_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH002_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": true,
+      "length": {
+        "measured": 2926,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "820c57bf67566b6d038d1b85a85fee9de89ce134b5ca6116740bee4fad58471c"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2926,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "SERVER_CODEX_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "哆啦A梦连续拒绝与小夫逐项缩减条件的对白符合儿童角色争辩语感，‘眼睛亮起又暗下去’等反应自然承接情绪。",
+              "规则信息通过找爸爸藏钱、私人位置和换更强道具补救等具体例子展开，没有行政文本式生硬宣讲。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "开头直接承接CH001的章末提问，黄色盒子被收回后围绕‘结果是否可交付’展开，没有跳过哆啦A梦的授权回应。",
+              "录像机体验被小夫复述为动机，继而落到一次低风险实验和召集制衡者，准确完成从服务思路到有限实验准备的推进。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫把谈判理解成往下减条件，对第一次不收钱明显肉疼，又承认自己很可能迅速扩大，精明、好利和不完美同时成立。",
+              "哆啦A梦明确区分未来商品环境与当代风险，保留所有权、操作权和随时停止权，既善良审慎也没有沦为无限仓库。",
+              "大雄用寻找父亲藏钱指出所有权漏洞，并提醒仅靠小夫与哆啦A梦会持续争吵，对规则形成有实际作用。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "‘不能’的强硬开场迅速兑现上章悬念，之后每次放宽都伴随新的风险反问，使规则协商持续产生阻力。",
+              "末段从谈妥四条限制转向‘还缺能拦住小夫的人’，将下一章团队组建设为清晰行动钩子。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "小夫用划线、伸手指数条件和折起废纸等动作承载谈判，让未来技术商业边界保持戏剧性。",
+              "‘越想赚钱越不能让别人碰最值钱的东西’既深化经营主题，又反转了常见的直接售卖道具路径。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "全文未复现原作连续冒险事件、长对白或固定镜头序列，主要内容是针对服务授权、隐私与失败补救的原创协商。",
+              "未发现可识别挪用其他同人的系统、财阀组织、原创人物或连续经营桥段，文本风格与前章保持一致。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "章节把未来道具的公开基础属性置于所有权、时代规则、隐私和停止权的限制中，矛盾核心并非简单展示道具功能。",
+              "没有穿越者替代小夫、财富数值膨胀或直接建立财阀的承诺，小夫甚至接受首次免费且不得调用父亲公司扩张。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "规则条目由对话逐条生成，读者能清楚区分不卖道具、不泄露技术、哆啦A梦叫停和首次不收费。",
+              "短对白密集但每轮都有条件收缩或风险升级，间插动作、心理和录像机回顾，未形成机械问答堆积。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章及时把首章商业灵感变成可执行规则，同时用小夫对免费实验的肉疼维持轻喜剧爽点和人物辨识度。",
+              "限制并未削弱目标感，反而明确了小规模试验、组建团队和寻找真实问题三项后续期待。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.1",
+        "fact_delta": {
+          "facts_added": [
+            "哆啦A梦说明未来道具在当代不得作为商品直接出售或交给外部人员。",
+            "首次实验限定为低风险、小规模、不收费，不泄露未来技术且不得调用小夫父亲公司的资源扩大。",
+            "道具继续归哆啦A梦保管并由其操作，哆啦A梦在任何阶段拥有停止权。"
+          ],
+          "debts_opened": [
+            "首次实验的具体低风险问题仍未选定。",
+            "小夫计划召集能够从安全、需求和现场等方面制衡方案的成员。"
+          ],
+          "debts_resolved": [
+            "CH001提出的结果能否对外提供问题获得有限答案：仅可在哆啦A梦授权和安全条件下试一次。"
+          ],
+          "character_state_changes": [
+            "小夫从宽泛的结果服务构想退让到一次免费、低风险且不可扩大的实验。",
+            "哆啦A梦从直接拒绝转为附带严格条件地允许一次实验。"
+          ],
+          "relationship_state_changes": [
+            "小夫接受哆啦A梦对道具使用的一票停止权，两人形成有条件的首次合作。",
+            "小夫开始把大雄视为实验团队所需成员，而非仅作为服务需求样本。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH002_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "939f0853ad67b9ea1ed6cb62b5aa57e60d5da20c2d263db636c3407eeea91739",
+        "draft_sha256": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH003",
+      "draft_path": "草稿/CH003_六个人先吵成了一团.md",
+      "task_path": "章节合同/CH003_CONTRACT.json",
+      "authorization_path": "章节授权/CH003_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH003_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": true,
+      "length": {
+        "measured": 3303,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "b6c707ba07c2f0dc1a1376d123a57de21bb4ecfea68956c7bfcf5e8993ff6aa9"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 3303,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "SERVER_CODEX_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "白板标题、互相拆台和胖虎当场喊停保持儿童群像的自然口语，叙述清楚而有喜剧感。",
+              "规则通过争执与一辆玩具车的现场动作呈现，没有把六人写成机械轮流汇报的岗位说明。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "会议兑现CH002召集团队的约定，并明确继承首次不收费、低风险、道具由哆啦A梦操作等条件。",
+              "旧物现场先核实真实任务，再完成一件小样并停止，三章从理念、授权到验证的因果链已经闭合。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫擅自定标题、急于追加第二件却服从停止，既会组织和算计又不被塑造成永远正确的神童。",
+              "大雄发现现场需求，出木杉核对输入，静香要求负责人确认，胖虎真实行使停止权，四人均有独立贡献。",
+              "哆啦A梦没有交出找物盒，亲自操作并在胖虎喊停后收起道具，持续掌握操作权与安全停止权。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "前半筛选风险和角色标准，后半迅速转入现场询问、单件测试、人工确认与停止，行动密度足够。",
+              "章末以零收费但已走通一件真实交付收束，既兑现前三章承诺，也留下规则完善和后续经营的期待。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "白板从会议标题变成现场规则载体，红车的星形贴纸与轮侧划痕让验证过程具体可视。",
+              "小夫差点要求继续用道具，却被出木杉的条件核对和胖虎的停止权纠正，限制直接制造了戏剧推进。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "社区旧物掉签、登记对应和单件人工复核构成独立事件，未复现原作连续桥段、长对白或镜头序列。",
+              "未发现其他同人作品的原创组织、系统、人物配置或可识别经营桥段进入文本。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "公开角色与泛化找物功能被用于‘登记记录与实物重新对应’的受限服务实验，主要解决路径具有原创组合。",
+              "文本没有穿越夺舍、财富数字升级或财阀扩张，以零收费单件验证和多人制衡与撞题路线硬分离。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "真实需求被明确表述为登记记录与实物重新对应，读者不会再把任务误读成一般分类。",
+              "登记外观、箭头定位、两车比对、负责人确认的步骤顺序清楚，信息虽多但可顺畅跟随。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "团队争论保持角色笑点，现场一件真实小样又及时给予可观察回报，避免连续章节只做筹备。",
+              "首次收费为零、结果记录为一件成功，形成可量化的微型成长，同时保留扩大前必须完善规则的后续张力。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.1",
+        "fact_delta": {
+          "facts_added": [
+            "六人明确各自判断重点，小夫负责需求成本与重复交付，其他成员分别从验证、同意责任、现场、真实需求和道具安全修正方案。",
+            "社区旧物交换会的实际需求是把已有登记记录与掉签实物重新对应，而非一般物品分类。",
+            "首次实验明确不收费，只处理一件已登记红色玩具车，并由活动负责人完成人工最终确认。",
+            "胖虎在小夫想继续第二件时真实使用停止权，哆啦A梦随后收起由自己操作的找物盒。"
+          ],
+          "debts_opened": [
+            "扩大到更多登记物品前仍需把输入条件、责任和现场规则进一步弄清。",
+            "零收费小样走通后，未来是否以及如何形成合规收费服务仍待验证。"
+          ],
+          "debts_resolved": [
+            "CH002悬而未定的首次低风险真实问题已找到，并完成一件可观察的小样验证。",
+            "此前物品分类与物主对应的任务错位已解决，现稿明确以登记记录匹配实物为交付目标。"
+          ],
+          "character_state_changes": [
+            "小夫从只在白板上组织讨论推进到记录真实小样结果，并在不甘心的情况下接受停止。",
+            "大雄确认自己能够凭真实需求与临场观察为团队提供独立价值。"
+          ],
+          "relationship_state_changes": [
+            "六人形成能够共同修正方案并实际执行停止权的初步实验团队。",
+            "活动负责人以授权参与者和最终确认者身份进入验证流程，团队没有自行宣告道具结果正确。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH003_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "1e81e0a1c463419a51f9fcc2fb39566da1cc06fd53be89e69706acd8654bbaff",
+        "draft_sha256": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    }
   ],
-  "batch_first_blocked_chapter": "CH001",
-  "batch_blocking_reasons": [
-    "PROJECT_REQUIREMENTS_COMPLIANCE_REVIEWER_INVALID"
-  ],
-  "chapter_results": [],
   "validation_results": [
     {
       "chapter": "CH001",
@@ -414,104 +798,16 @@
       "reasons": []
     }
   ],
-  "fingerprint": "7cb71bf436d62e157a8e353b6bb97835ca083a2400384c3bc6a4db13d7384806",
+  "fingerprint": "0c77c021c74e6a7b4e3e091b4507d4c4971600906f902cefff584bf19cd8f0c4",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-12T13:16:56.387394+00:00",
+  "checked_at": "2026-09-12T13:24:12.110540+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "f45db4cc6af05fb243e0117e9f8e6b6069d94dc6f9fd437825217091458fc1c8",
   "runner_version": "unified-novel-dispatcher-0.2.0",
-  "quality_extension_results": {
-    "schema_version": "1.0",
-    "quality_extension_version": "quality-extension-1.0.0",
-    "status": "BLOCKED",
-    "range": "CH001_CH003",
-    "legacy_default": false,
-    "config": {
-      "opening_review_required": false,
-      "initial_boundaries": [
-        10
-      ],
-      "stable_interval": 10,
-      "recent_formal_window": 20,
-      "hard_warning_codes": [],
-      "web_session_handoff_interval": 0
-    },
-    "project_requirements": {
-      "schema_version": "1.0",
-      "policy_version": "project-requirements-1.0.0",
-      "status": "PASS",
-      "enabled": true,
-      "is_empty": false,
-      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
-      "source_files": [
-        {
-          "path": "项目级要求/同人版权与角色一致性要求.md",
-          "sha256": "b3dcf88cdf416d37e7a367b0814f19cc93ee763898d3be60e8309980bb032f2c",
-          "byte_count": 1458
-        },
-        {
-          "path": "项目级要求/经营与未来道具边界要求.md",
-          "sha256": "a5dbf8a4653ec54ec5ed0c236c49384fa5daef1e3533dcf068981387be542918",
-          "byte_count": 1381
-        }
-      ],
-      "structured_overrides": {},
-      "blocking_reasons": [],
-      "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
-      "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1"
-    },
-    "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
-    "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
-    "project_requirements_compliance": {
-      "schema_version": "1.0",
-      "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
-      "range": "CH001_CH003",
-      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
-      "chapter_sha256": {
-        "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
-        "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
-        "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d"
-      },
-      "reviewed_by": "SERVER_CODEX_PROJECT_REQUIREMENTS_REVIEW",
-      "reviewed_at": "2026-09-10T22:28:13+08:00",
-      "result": "PASS",
-      "findings": [
-        "版权与原创边界：三章只沿用用户明确允许的原作角色姓名、基础关系和泛化道具功能，主因果由录像机受挫、授权谈判和旧物登记小样原创推进，未见原作连续事件链或长段文本复现。",
-        "角色一致性：小夫持续爱面子、精明、怕免费且急于扩张，也会被伙伴纠正并服从停止；大雄并非纯废物，哆啦A梦并非无限仓库，静香、出木杉和胖虎均以实际行动改变实验。",
-        "撞题硬分离：文本没有穿越者夺舍小夫、万亿财阀式标题承诺、财富数值升级、系统或借家庭公司一步扩张的路线。",
-        "所有权与授权：找物盒全程由哆啦A梦保管和操作，他明确拥有安全判断与停止权；小夫没有默认拥有四次元口袋中的任何道具。",
-        "单件并发与复制边界：当前只用一个找物盒顺序验证一件登记物品，没有无限并发、复制设备、批量出售未来设备或泄露未来技术。",
-        "社会承载与责任：实验限于固定场地、已有登记外观和一件物品，事先取得负责人同意，允许失败放回并由负责人最终人工确认，没有把道具指向直接当作事实。",
-        "组织与角色互补：小夫负责组织和需求但不能独断；出木杉核验输入条件，静香要求同意与人工确认，大雄发现真实问题，胖虎实际喊停，哆啦A梦收回道具。",
-        "经营边界：首次实验明确收费为零，交付的是一件登记记录与实物重新对应的结果；小夫想追加时被制止，规模化、收费和规则完善仍作为后续问题而非无条件成功。",
-        "本批次未发生事故、误用、泄露或历史改写，因而尚未触发赔偿、调查或未来监管；既有停止、人工复核和禁止连续换强道具补救的安排符合当前起步规模。",
-        "未成年角色没有成人化、性化或擦边描写；本审核不声称官方授权，发布前仍须按项目要求另行检查当期平台规则与版权风险。"
-      ]
-    },
-    "ai_texture_scan": {
-      "ref": "audits/AI_TEXTURE_SCAN_CH001_CH003.json",
-      "sha256": "ae8ecbabb74e0f690804dd4f8a21577cf8eefa5ff470c94b7da812995d1b2209",
-      "result": "PASS",
-      "warning_count": 0
-    },
-    "isolated_review": {
-      "required": false,
-      "reason": null,
-      "deferred": false,
-      "evidence": null
-    },
-    "blocking_reasons": [
-      "PROJECT_REQUIREMENTS_COMPLIANCE_REVIEWER_INVALID"
-    ],
-    "warnings": [],
-    "chapter_sha256": {
-      "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
-      "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
-      "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d"
-    },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH003_993fbaa217b44053.json",
-    "receipt_sha256": "c8681659ed880df837626acae0094c2c96f9a69eb47c6277a2c647064113f99f"
-  }
+  "machine_checkpoint_kind": "OPENING_THREE",
+  "machine_checkpoint_due": true,
+  "server_codex_due": false,
+  "formal_promotion_deferred": true
 }
