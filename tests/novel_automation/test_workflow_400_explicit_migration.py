@@ -7,6 +7,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from scripts.novel_quality_runtime.workflow_common import project_workflow_version
 from scripts.novel_quality_runtime.apply_four_zero_project_migration import (
     FourZeroMigrationError,
     apply_four_zero_migration,
@@ -145,6 +146,8 @@ class ExplicitFourZeroMigrationTests(unittest.TestCase):
             state = json.loads((project / "工程元数据/PROJECT_STATE.json").read_text(encoding="utf-8"))
             self.assertEqual(state["workflow_version"], "3.1.4")
             self.assertEqual(state["workflow_migration_version"], "4.0.0")
+            self.assertEqual(project_workflow_version(state=state), "4.0.0")
+            self.assertEqual(state["draft_until"], 3)
             self.assertEqual(state["migration_boundary"]["last_historical_chapter"], "CH003")
             self.assertEqual(state["migration_boundary"]["first_current_workflow_chapter"], "CH004")
             self.assertTrue(state["migration_boundary"]["historical_body_mutation_forbidden"])
