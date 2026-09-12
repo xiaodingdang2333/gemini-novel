@@ -2,23 +2,25 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH001-CH010",
   "context_range": "CH001-CH011",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "01078c75e0fdc51c777606f2d03b71fc6400b188",
-    "fingerprint": "ed69a56bb47290b4c4e6d067e73a0dd5d42b9b74427f0cb1858eca06935b77bd",
-    "requested_range": "CH001-CH006",
+    "source_commit": "da8cd9424a0f7ccbfe48c4b0b642a162ce9f735e",
+    "fingerprint": "95d452ee841d1645a8f97c9300a4f9f2149b3ab3879d2fe73ae757dbf99cb9c0",
+    "requested_range": "CH001-CH007",
     "promoted_range": null,
     "formal_until": 0,
-    "first_blocked_chapter": null,
-    "blocking_reasons": []
+    "first_blocked_chapter": "CH001",
+    "blocking_reasons": [
+      "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+    ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
       "CH001": {
         "draft_ref": "草稿/CH001_这么好的东西为什么只能拿来玩.md",
@@ -61,6 +63,13 @@
         "raw_sha256": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
         "byte_count": 8716,
         "line_count": 274
+      },
+      "CH007": {
+        "draft_ref": "草稿/CH007_搬一次就知道了.md",
+        "status": "BOUND",
+        "raw_sha256": "700ed6e37d0a6162573bf63dd075d2a9022a73d86b6266b5f7181351f707f42c",
+        "byte_count": 9355,
+        "line_count": 178
       }
     },
     "chapter_sha256": {
@@ -69,11 +78,26 @@
       "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d",
       "CH004": "b9b17849e1dd3a8ca828a733f00ceb2f215cb2a4a89b874be5a0da34ff2dfc38",
       "CH005": "41561efe275d5313ce433f7d1ed3be8b2d2250b8859f5667e8a11a3118e64b97",
-      "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4"
+      "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
+      "CH007": "700ed6e37d0a6162573bf63dd075d2a9022a73d86b6266b5f7181351f707f42c"
     },
-    "candidate_batch_sha256": "86b41fcb6a433c3107434edfb65567c3e15dd5318f1f7cc8c0d6968050980a35",
-    "requirements_sha256": null,
-    "expected_project_requirements_compliance": null,
+    "candidate_batch_sha256": "e3cee0f94bc4f9fddd9c54073aff218f57d0963684b3e6d40a6844b05ac7b9ee",
+    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "expected_project_requirements_compliance": {
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH007.json",
+      "range": "CH001_CH007",
+      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+      "chapter_sha256": {
+        "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
+        "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
+        "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d",
+        "CH004": "b9b17849e1dd3a8ca828a733f00ceb2f215cb2a4a89b874be5a0da34ff2dfc38",
+        "CH005": "41561efe275d5313ce433f7d1ed3be8b2d2250b8859f5667e8a11a3118e64b97",
+        "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
+        "CH007": "700ed6e37d0a6162573bf63dd075d2a9022a73d86b6266b5f7181351f707f42c"
+      },
+      "required_result": "PASS"
+    },
     "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",

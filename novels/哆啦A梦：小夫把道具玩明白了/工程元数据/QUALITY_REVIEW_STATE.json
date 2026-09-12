@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "PASS",
-  "range": "CH001_CH006",
+  "status": "BLOCKED",
+  "range": "CH001_CH007",
   "legacy_default": false,
   "config": {
     "opening_review_required": false,
@@ -40,22 +40,10 @@
   },
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
   "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
-  "project_requirements_compliance": {
-    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH006.json",
-    "sha256": "cbe7cd7a83fc789e1ea2687784fdcdcefa2c7debe0b9974965781a1e43217edc",
-    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
-    "chapter_sha256": {
-      "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
-      "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
-      "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d",
-      "CH004": "b9b17849e1dd3a8ca828a733f00ceb2f215cb2a4a89b874be5a0da34ff2dfc38",
-      "CH005": "41561efe275d5313ce433f7d1ed3be8b2d2250b8859f5667e8a11a3118e64b97",
-      "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4"
-    }
-  },
+  "project_requirements_compliance": null,
   "ai_texture_scan": {
-    "ref": "audits/AI_TEXTURE_SCAN_CH001_CH006.json",
-    "sha256": "7f16d753ef3a5d0737b405bc895a37dc64eeab3571a93e51089d4a880c9eadb4",
+    "ref": "audits/AI_TEXTURE_SCAN_CH001_CH007.json",
+    "sha256": "e1e8fff3bf08c2836aeccbdbe854e7fec2c745c275e11524c14534c9dc721684",
     "result": "PASS",
     "warning_count": 0
   },
@@ -65,7 +53,9 @@
     "deferred": false,
     "evidence": null
   },
-  "blocking_reasons": [],
+  "blocking_reasons": [
+    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+  ],
   "warnings": [],
   "chapter_sha256": {
     "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
@@ -73,9 +63,10 @@
     "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d",
     "CH004": "b9b17849e1dd3a8ca828a733f00ceb2f215cb2a4a89b874be5a0da34ff2dfc38",
     "CH005": "41561efe275d5313ce433f7d1ed3be8b2d2250b8859f5667e8a11a3118e64b97",
-    "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4"
+    "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
+    "CH007": "700ed6e37d0a6162573bf63dd075d2a9022a73d86b6266b5f7181351f707f42c"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH006_127baf355030c439.json",
-  "receipt_sha256": "28025218229032b1fa80a731a9bae9b9909a20040614395957be2446df246fa3",
-  "generated_at": "2026-09-12T14:53:46.049643+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH007_f5bbac9f62559a66.json",
+  "receipt_sha256": "96c793ef6e83bd50c731bd100740c37449bb11b99fd26b11837330a7de6cf6d3",
+  "generated_at": "2026-09-12T15:59:05.265147+00:00"
 }
