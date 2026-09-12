@@ -3,17 +3,17 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/哆啦A梦：小夫把道具玩明白了",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "f36f12230ebb4b1e4708e5fbc306f20a82274b4c",
-  "source_commit": "f36f12230ebb4b1e4708e5fbc306f20a82274b4c",
+  "input_commit": "b47dabfca154c94d7e6b66dbfb898a508b8baf00",
+  "source_commit": "b47dabfca154c94d7e6b66dbfb898a508b8baf00",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 10,
   "formal_until_after": 10,
-  "discovered_range": "CH011-CH011",
-  "requested_range": "CH011-CH011",
-  "processed_range": "CH011-CH011",
+  "discovered_range": "CH011-CH012",
+  "requested_range": "CH011-CH012",
+  "processed_range": "CH011-CH012",
   "promoted_range": null,
   "status": "MACHINE_CHECKED",
   "first_blocked_chapter": null,
@@ -152,6 +152,151 @@
         "receipt_path": "章节审查/CH011_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "31e15a667a6300e2c6ef9706564bda9a66ae55452880499546b731dec3b83fb9",
         "draft_sha256": "9c5aa3b9ff030c31a8b3684e40d3dfbc68a2bb18bee08878c41b3a5aad40c1c9",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH012",
+      "draft_path": "草稿/CH012_先写清楚谁能答应.md",
+      "task_path": "章节合同/CH012_CONTRACT.json",
+      "authorization_path": "章节授权/CH012_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH012_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2910,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "bd73de4b433c7e1318f340032990af0227966b367c5041006b1b37a71a6aa29b"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2910,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "父子、伙伴和电话对话均保持儿童可理解的口语，小夫的“神气”与立刻补充边界保留其爱面子性格。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "准确承接CH011父亲要求写清规则、团队初步两栏和未来维护异常背景；没有修改CH001—CH011既有事件。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫想要父亲资源却在真实预约前踩刹车；静香强调承诺、出木杉拆分权限、大雄给出直白说法、胖虎质疑停工，角色各自推动结果。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "授权表从抽象讨论迅速进入公司四十件真实询问，章末再出现二十六件越权预约，直接推进CH013。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "用一张大白纸、四列权限和电话便签把授权边界落到具体动作，没有写成成熟企业制度说明书。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "本章只使用既有人物关系和本项目原创经营冲突，没有复刻原作连续事件链或外部同人桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "冲突来自权限传播和规模化，不靠更强未来道具解决，也没有让家族资源直接带来商业成功。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "权限概念始终通过登记、搬箱、加急、喊停和电话预约等具体例子解释，避免连续术语堆叠。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2910有效非空白字符，前半建立规则、中段真实电话施压、章末越权预约形成明确下一章问题。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "六人把CH011的两栏草稿整理成第一版授权表，按提出、批准、执行和异常停止区分权限。",
+            "普通帮手可以登记、贴签和在留痕后搬运；任何现场人员发现编号异常都能喊停，但恢复必须由负责人确认原因和受影响范围。",
+            "对加急等用户请求，现场人员只能记录并等待确认，不能把请求直接说成承诺。",
+            "未来能力只能由现场负责人提出需要、哆啦A梦决定是否批准并由他本人操作；团队不得承诺未来能力必然可用或把未来设备本身交付给用户。",
+            "小夫接到父亲公司助理约四十件展示样品的电话，在授权和新场地未确认前主动拒绝立即承诺。",
+            "父亲接受先不正式接入公司，只允许团队先看场地；但另一名公司人员绕过既定渠道，把二十六件展示用品的预约直接送到活动室。"
+          ],
+          "debts_opened": [
+            "CH013需要处理绕过授权表进入的二十六件展示用品预约，并验证第一版权限规则是否真能阻止越权。",
+            "父亲公司资源如何接入仍未最终决定。"
+          ],
+          "debts_resolved": [
+            "CH011要求建立第一版正式授权表的任务已经完成。"
+          ],
+          "character_state_changes": [
+            "小夫第一次在真实公司资源和订单诱惑面前，按自己刚写下的权限边界主动不作承诺。"
+          ],
+          "relationship_state_changes": [
+            "父亲没有替小夫接受公司预约，开始尊重团队先确认规则的决定。"
+          ],
+          "knowledge_changes": [
+            "团队确认授权不是只限制未来道具；普通动作、用户承诺、异常停止和恢复同样需要不同权限。",
+            "团队明确新场地、新数量和新用途不能自动沿用旧授权。"
+          ],
+          "tasks_opened": [
+            "CH013处理越权预约并决定是否接受二十六件展示用品。"
+          ],
+          "tasks_resolved": [
+            "完成第一版授权表。"
+          ],
+          "foreshadowing_opened": [
+            "公司内部已经有人把服务理解为可直接预约的“快速查找”能力，授权信息传播可能失真。"
+          ],
+          "foreshadowing_resolved": [],
+          "promises_opened": [
+            "小夫承诺新场地和新用途必须先确认普通流程，再决定是否接单。"
+          ],
+          "promises_resolved": [
+            "小夫兑现CH011“先把谁能答应什么写清楚”的承诺。"
+          ],
+          "causal_links_added": [
+            "父亲公司真实来电迫使小夫立即使用新规则，证明授权表不是纸面练习。",
+            "公司人员绕过父亲和山田直接预约，使CH013的越权冲突由CH011资源扩张和CH012权限规则自然产生。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH012_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "8eb1e3f96f5a2b3dd182b42f08a5271cf307a071eb304bc35aa42abf2ed8adca",
+        "draft_sha256": "4abaaf1db400fa368a6775197e2568dc029b8b5b8a7d589f45115b1ccecd4419",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -298,15 +443,160 @@
       },
       "result": "PASS",
       "reasons": []
+    },
+    {
+      "chapter": "CH012",
+      "draft_path": "草稿/CH012_先写清楚谁能答应.md",
+      "task_path": "章节合同/CH012_CONTRACT.json",
+      "authorization_path": "章节授权/CH012_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH012_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2910,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "bd73de4b433c7e1318f340032990af0227966b367c5041006b1b37a71a6aa29b"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2910,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "父子、伙伴和电话对话均保持儿童可理解的口语，小夫的“神气”与立刻补充边界保留其爱面子性格。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "准确承接CH011父亲要求写清规则、团队初步两栏和未来维护异常背景；没有修改CH001—CH011既有事件。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫想要父亲资源却在真实预约前踩刹车；静香强调承诺、出木杉拆分权限、大雄给出直白说法、胖虎质疑停工，角色各自推动结果。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "授权表从抽象讨论迅速进入公司四十件真实询问，章末再出现二十六件越权预约，直接推进CH013。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "用一张大白纸、四列权限和电话便签把授权边界落到具体动作，没有写成成熟企业制度说明书。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "本章只使用既有人物关系和本项目原创经营冲突，没有复刻原作连续事件链或外部同人桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "冲突来自权限传播和规模化，不靠更强未来道具解决，也没有让家族资源直接带来商业成功。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "权限概念始终通过登记、搬箱、加急、喊停和电话预约等具体例子解释，避免连续术语堆叠。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2910有效非空白字符，前半建立规则、中段真实电话施压、章末越权预约形成明确下一章问题。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "六人把CH011的两栏草稿整理成第一版授权表，按提出、批准、执行和异常停止区分权限。",
+            "普通帮手可以登记、贴签和在留痕后搬运；任何现场人员发现编号异常都能喊停，但恢复必须由负责人确认原因和受影响范围。",
+            "对加急等用户请求，现场人员只能记录并等待确认，不能把请求直接说成承诺。",
+            "未来能力只能由现场负责人提出需要、哆啦A梦决定是否批准并由他本人操作；团队不得承诺未来能力必然可用或把未来设备本身交付给用户。",
+            "小夫接到父亲公司助理约四十件展示样品的电话，在授权和新场地未确认前主动拒绝立即承诺。",
+            "父亲接受先不正式接入公司，只允许团队先看场地；但另一名公司人员绕过既定渠道，把二十六件展示用品的预约直接送到活动室。"
+          ],
+          "debts_opened": [
+            "CH013需要处理绕过授权表进入的二十六件展示用品预约，并验证第一版权限规则是否真能阻止越权。",
+            "父亲公司资源如何接入仍未最终决定。"
+          ],
+          "debts_resolved": [
+            "CH011要求建立第一版正式授权表的任务已经完成。"
+          ],
+          "character_state_changes": [
+            "小夫第一次在真实公司资源和订单诱惑面前，按自己刚写下的权限边界主动不作承诺。"
+          ],
+          "relationship_state_changes": [
+            "父亲没有替小夫接受公司预约，开始尊重团队先确认规则的决定。"
+          ],
+          "knowledge_changes": [
+            "团队确认授权不是只限制未来道具；普通动作、用户承诺、异常停止和恢复同样需要不同权限。",
+            "团队明确新场地、新数量和新用途不能自动沿用旧授权。"
+          ],
+          "tasks_opened": [
+            "CH013处理越权预约并决定是否接受二十六件展示用品。"
+          ],
+          "tasks_resolved": [
+            "完成第一版授权表。"
+          ],
+          "foreshadowing_opened": [
+            "公司内部已经有人把服务理解为可直接预约的“快速查找”能力，授权信息传播可能失真。"
+          ],
+          "foreshadowing_resolved": [],
+          "promises_opened": [
+            "小夫承诺新场地和新用途必须先确认普通流程，再决定是否接单。"
+          ],
+          "promises_resolved": [
+            "小夫兑现CH011“先把谁能答应什么写清楚”的承诺。"
+          ],
+          "causal_links_added": [
+            "父亲公司真实来电迫使小夫立即使用新规则，证明授权表不是纸面练习。",
+            "公司人员绕过父亲和山田直接预约，使CH013的越权冲突由CH011资源扩张和CH012权限规则自然产生。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH012_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "8eb1e3f96f5a2b3dd182b42f08a5271cf307a071eb304bc35aa42abf2ed8adca",
+        "draft_sha256": "4abaaf1db400fa368a6775197e2568dc029b8b5b8a7d589f45115b1ccecd4419",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "7e6f6e8b35c377998bcfb01eb6b48c5f88556e652c603fbbb183aa240deab5c6",
+  "fingerprint": "0ad6012d2d7f982311f23f1d8d5a96e114132260e504e6aed94302e1671e8f63",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-12T21:24:47.241111+00:00",
+  "checked_at": "2026-09-12T22:07:57.397310+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "c945eedabb70e173ac3f2998e65394b049105d110519719663b18175f4ab17f4",
+  "project_state_sha256": "5d1d1579d03d0b963e274d303d78951d8e97af2ebb46c7bc206cce5bfa2b3e1f",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "machine_checkpoint_kind": "IN_PROGRESS",
   "machine_checkpoint_due": false,
