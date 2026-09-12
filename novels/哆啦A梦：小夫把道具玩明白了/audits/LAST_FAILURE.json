@@ -3,30 +3,26 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/哆啦A梦：小夫把道具玩明白了",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "f3562cc777f58ef9b2b769b9e1db581d97077a59",
-  "source_commit": "f3562cc777f58ef9b2b769b9e1db581d97077a59",
+  "input_commit": "d581f3294b182ba23ed0441484de0c6c865319a8",
+  "source_commit": "d581f3294b182ba23ed0441484de0c6c865319a8",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 0,
   "formal_until_after": 0,
-  "discovered_range": "CH001-CH009",
-  "requested_range": "CH001-CH009",
+  "discovered_range": "CH001-CH010",
+  "requested_range": "CH001-CH010",
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
   "first_blocked_chapter": "CH001",
   "blocking_reasons": [
-    "BATCH_WORKING_MEMORY_NOT_CONTIGUOUS",
-    "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH009",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "batch_first_blocked_chapter": "CH001",
   "batch_blocking_reasons": [
-    "BATCH_WORKING_MEMORY_NOT_CONTIGUOUS",
-    "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH009",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -1168,62 +1164,301 @@
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2711,
+        "measured": 2996,
         "minimum": 2800,
         "maximum": 3400,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "result": "BLOCKED",
-        "reasons": [
-          "BELOW_MINIMUM"
-        ],
-        "body_sha256": "d6032127c03b8805446d7ecf237ebfa416ae1f7496ddd6d0c43a403ae52f4cdc"
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "84903962615b2aebeef24c40dd76ca472e8c2eaab6f3410dc7b073ce34d3a180"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2711,
+        "measured": 2996,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
       "semantic_review": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "review_mode": "GIT_REVIEW_RECEIPT",
         "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {},
-        "receipt_schema_version": null,
-        "fact_delta": null,
-        "required_revisions": [
-          "SEMANTIC_REVIEW_RECEIPT_MISSING"
-        ],
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "退款争论、数硬币、学校退钱和贴规则均以动作展开，经营概念没有脱离儿童场景。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH008收费盘与误分类责任悬念，完成CH009停收费退款，没有出现CH010未来维护异常提示。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫先坚持材料成本再主动退款，保留爱面子、精明和逐步成长；伙伴都有独立判断。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开场几枚硬币引发争执，中段实际退款，后段用户愿意再试形成回报并指向下一次服务。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "把第一天收入与下一次机会做反向交换，经营爽点来自承担责任而非财富数字。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "退款与社区服务责任规则为项目原创推进，未复制原作或外部同人连续桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有靠未来道具补偿、回档或巨额赔偿制造爽点，冲突尺度符合未成年人社区实验。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "材料成本和错误成本通过纸张、硬币与退款动作解释，概念直观。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2996有效非空白字符，退款损失、用户再试和新责任规则形成完整阶段回报。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "相机误分类后，小夫决定当天停止收费并退还所有已收材料费，不把问题限定为佐藤阿姨一人。",
+            "团队将材料成本与错误成本分开，确认真实经营必须承担自己造成的错误成本。",
+            "小夫亲自到学校向佐藤阿姨退还材料费，并说明整改完成前不恢复收费。",
+            "佐藤阿姨接受退款并指出退钱不能让时间回来，但在确认团队会整改后表示下周愿意再试。",
+            "团队形成初版责任规则：影响用户的流程错误当天停收费、已收材料费退回、实际损失另行补偿且由活动负责人共同确认。"
+          ],
+          "debts_opened": [
+            "整改后的服务需要再次真实交付，确认流程和责任规则能否共同稳定运行。"
+          ],
+          "debts_resolved": [
+            "CH008悬而未决的收费、退款与赔偿原则形成明确处理。"
+          ],
+          "character_state_changes": [
+            "小夫第一次主动放弃刚获得的第一天收入，把退款从丢脸失败重新理解为换回用户下一次机会的经营成本。"
+          ],
+          "relationship_state_changes": [
+            "伙伴把责任决定留给小夫本人，小夫亲自承担对外说明而没有让静香代办。"
+          ],
+          "knowledge_changes": [
+            "团队确认收钱不代表服务成熟，退款、补偿和用户是否愿意再次尝试同样属于交付能力。"
+          ],
+          "tasks_opened": [
+            "按整改后的简化版本完成下一次真实服务。"
+          ],
+          "tasks_resolved": [
+            "完成相机误分类后的收费暂停、退款和责任规则闭环。"
+          ],
+          "foreshadowing_opened": [
+            "服务准备在整改后再次运行，连续跨时代使用尚未显现的外部后果仍可能出现。"
+          ],
+          "foreshadowing_resolved": [
+            "CH008收费盘悬念兑现为小夫主动停止当天收费并退款。"
+          ],
+          "promises_opened": [
+            "未来发生实际用户损失时不能只退材料费，必须根据真实后果承担补偿。"
+          ],
+          "promises_resolved": [
+            "兑现CH008提出的把用户影响纳入错误判断，不以最终找回物品免责。"
+          ],
+          "causal_links_added": [
+            "相机误分类与八分钟等待迫使团队把错误成本从材料成本中单独识别，直接导致当天停收费退款。",
+            "退款没有失去用户，反而换来再次试用意愿，使小夫把责任处理理解为长期信任的一部分。"
+          ]
+        },
+        "required_revisions": [],
         "limitation": null,
-        "receipt_path": "/home/admin/.local/state/novel-production-parallel/runners/e939f4789f484559/worktrees/novel_哆啦A梦_小夫把道具玩明白了/novels/哆啦A梦：小夫把道具玩明白了/章节审查/CH009_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": null,
-        "draft_sha256": null,
-        "owner_approval_status": null,
+        "receipt_path": "章节审查/CH009_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "54ea4aa78213615eb3f68d2767ad9ef66ab24f6928b8c28c82a896d11f2210f7",
+        "draft_sha256": "7d978a6d037214f2820caff284a6fab56699c5d1f0d7fa5248e859557d8fea1c",
+        "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "BLOCKED",
-      "reasons": [
-        "BELOW_MINIMUM",
-        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
-        "FOUR_ZERO_FULL_FACT_DELTA_RECEIPT_REQUIRED",
-        "SEMANTIC_REVIEW_RECEIPT_MISSING"
-      ]
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH010",
+      "draft_path": "草稿/CH010_有人记下了这十次.md",
+      "task_path": "章节合同/CH010_CONTRACT.json",
+      "authorization_path": "章节授权/CH010_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH010_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2902,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "d00579b659e1aea51a46d3520290a848c83f5db0b0243a726a89336da5ec81d1"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2902,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "稳定交付通过搬物、湿领取联和用户复测呈现，未来异常也以维护窗具体动作出现，没有大段制度说明。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "完整承接CH009退款整改并收束前十章实验，章末才出现锁定的未来维护异常提示，未提前展开CH011父亲介入。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫仍会问收费但主动暂缓；大雄、静香、胖虎、出木杉和哆啦A梦保持各自判断与行动。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "前半段以改进版顺利交付完成阶段回报，后半段维护窗异常将问题升级到未来侧关注。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "收费盘仍在柜里与责任规则仍在墙上形成阶段性意象，成功不以收入而以可重复交付定义。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "社区服务闭环与未来维护异常提示为本项目原创连续推进，未复制原作连续事件链或外部同人设定。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "未来提示保持模糊制度性而非神秘反派威胁，也没有天选小夫或财富升级。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "跨时代异常只给出可理解的维护提示，不要求读者提前理解22世纪制度。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2902有效非空白字符，阶段闭环与新层级悬念同时成立，具备十章节点回报。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "整改后的简化服务再次真实运行，单入口、单编号、移动留痕、用户影响记录和责任规则共同保证整天没有错误交付。",
+            "佐藤阿姨再次参与服务，并明确虽然流程稍慢但她知道物品去了哪里，验证退款整改没有失去用户信任。",
+            "一张被雨水沾湿的领取联触发暂停，团队通过活动负责人、原始底联与身份信息完成人工确认，没有依赖未来道具。",
+            "老人确认只要说明等待原因、处理规则一致，慢几分钟也能接受，小夫开始区分“可解释等待”和真正用户损失。",
+            "小夫主动继续暂缓收费，认为先证明稳定重复交付再恢复收费。",
+            "哆啦A梦在黄色找物盒维护窗发现自动异常提示：检测到连续跨时代环境调用、记录状态异常、等待后续确认。",
+            "哆啦A梦无法确认提示背后的主体和范围，只决定弄清楚前不增加新的未来道具使用。"
+          ],
+          "debts_opened": [
+            "未来维护系统为什么记录连续跨时代调用、记录会带来什么后果尚不明确。",
+            "新的未来道具使用暂缓，下一阶段必须在更严格限制下决定如何继续。"
+          ],
+          "debts_resolved": [
+            "CH009要求用整改版再次真实交付的任务完成，第一次服务实验形成阶段性稳定闭环。"
+          ],
+          "character_state_changes": [
+            "小夫从追求尽快恢复收费推进到主动接受先稳定重复再收费，并在未来侧异常出现时没有讨价还价。"
+          ],
+          "relationship_state_changes": [
+            "六人通过十章实验形成稳定的共同停机、复核、责任与授权关系，哆啦A梦的底线判断继续获得实际尊重。"
+          ],
+          "knowledge_changes": [
+            "团队确认多数服务可以靠当代流程稳定完成，但连续使用未来能力本身可能被未来侧系统识别和记录。",
+            "团队进一步确认等待是否构成用户影响，要看是否耽误既定安排、是否说明原因及处理是否可预期。"
+          ],
+          "tasks_opened": [
+            "调查异常维护提示的含义与范围，在不增加新未来道具使用的前提下规划下一阶段。"
+          ],
+          "tasks_resolved": [
+            "完成CH001—CH010第一次低风险社区服务实验闭环。"
+          ],
+          "foreshadowing_opened": [
+            "未来侧已经对连续跨时代环境调用留下异常记录，后续可能出现更正式的关注或规则。"
+          ],
+          "foreshadowing_resolved": [
+            "前十章连续使用会留下未来可识别痕迹的阶段伏笔正式兑现。"
+          ],
+          "promises_opened": [
+            "在异常提示查清前不增加新的未来道具使用。"
+          ],
+          "promises_resolved": [
+            "兑现不以未来道具作为唯一恢复手段，CH010关键异常完全通过当代流程处理。"
+          ],
+          "causal_links_added": [
+            "前九章持续、受限地使用未来能力积累调用痕迹，最终触发维护系统异常记录。",
+            "整改后的稳定交付证明服务本身已不依赖每次调用未来道具，使下一阶段可以在更严限制下继续探索。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH010_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "d0e3a138505a2ba5f8e6831d8af3d97e201a05ba0a97dde7860ee383975dc816",
+        "draft_sha256": "803ee7156f6aea38785e71e2261e7138879fa299d0ad1a26c275658dafba07a4",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "4d7fed940ef58c1b7926bac62cf56dd9620be2f816b2feda4558ead343c71535",
+  "fingerprint": "00672495a621e3009cd47224246a25f2c8c328d9908f7dfa5bc9339b442151ea",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-12T16:58:05.858648+00:00",
+  "checked_at": "2026-09-12T17:07:30.665789+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "74eabe2795ce7014a7ece55507f1ff748bd1d5511c9736cd0044cbc118cde1c7",
+  "project_state_sha256": "a1abaa6ab4b5a829dcb1dbc3bbc36017022d6eeaa35636a9ad8de16bc0eed19a",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
     "status": "BLOCKED",
-    "range": "CH001_CH009",
+    "range": "CH001_CH010",
     "legacy_default": false,
     "config": {
       "opening_review_required": false,
@@ -1261,23 +1496,43 @@
     },
     "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
     "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
-    "project_requirements_compliance": null,
+    "project_requirements_compliance": {
+      "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH010.json",
+      "sha256": "4d9a15c9aec95798132191be743a5047a2fcf1d1cce11d3484a5eef29153478e",
+      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+      "chapter_sha256": {
+        "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
+        "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
+        "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d",
+        "CH004": "b9b17849e1dd3a8ca828a733f00ceb2f215cb2a4a89b874be5a0da34ff2dfc38",
+        "CH005": "41561efe275d5313ce433f7d1ed3be8b2d2250b8859f5667e8a11a3118e64b97",
+        "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
+        "CH007": "778d6b59d0410227126669f42c45ac5878c11fc4e13583bb27b2e661eb4c28ab",
+        "CH008": "23d66d8103ba7ae499d64211946bf21e5e9f4db1dba54938dbb30b9522ed0a3c",
+        "CH009": "7d978a6d037214f2820caff284a6fab56699c5d1f0d7fa5248e859557d8fea1c",
+        "CH010": "803ee7156f6aea38785e71e2261e7138879fa299d0ad1a26c275658dafba07a4"
+      }
+    },
     "ai_texture_scan": {
-      "ref": "audits/AI_TEXTURE_SCAN_CH001_CH009.json",
-      "sha256": "109c959f7c7fa98571403927ce31cddf783085e4bbae09a8dd75662ac1e1b38a",
-      "result": "BLOCKED",
+      "ref": "audits/AI_TEXTURE_SCAN_CH001_CH010.json",
+      "sha256": "4ee0fe52d616c3ea53b204a5771ee08057b33ab1a56d3fc1a080e7924a4ac8aa",
+      "result": "PASS",
       "warning_count": 0
     },
     "isolated_review": {
-      "required": false,
-      "reason": null,
+      "required": true,
+      "reason": "BOUNDARY_CH010",
       "deferred": false,
-      "evidence": null
+      "evidence": {
+        "ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH010.json",
+        "sha256": "5225b79e2af476827cecc076bc728e0b8a4eaf3d5251fb134b3638900d2162f2",
+        "result": "TARGETED_REVISION_REQUIRED",
+        "review_reason": "BOUNDARY_CH010",
+        "executor": "codex-cli-0.153.4:configured-default-model"
+      }
     },
     "blocking_reasons": [
-      "BATCH_WORKING_MEMORY_NOT_CONTIGUOUS",
-      "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH009",
-      "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
     ],
     "warnings": [],
     "chapter_sha256": {
@@ -1289,9 +1544,10 @@
       "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
       "CH007": "778d6b59d0410227126669f42c45ac5878c11fc4e13583bb27b2e661eb4c28ab",
       "CH008": "23d66d8103ba7ae499d64211946bf21e5e9f4db1dba54938dbb30b9522ed0a3c",
-      "CH009": "77f5848c1474a84aeb03940149f405e47c1e1ae9fb3d68769a5cf194ee6bea9f"
+      "CH009": "7d978a6d037214f2820caff284a6fab56699c5d1f0d7fa5248e859557d8fea1c",
+      "CH010": "803ee7156f6aea38785e71e2261e7138879fa299d0ad1a26c275658dafba07a4"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH009_9e4ac3f2ad74a365.json",
-    "receipt_sha256": "7183a03f6dd7a7ce92aa944dba49e762232a3f316de3bb3ce8514df3c935151b"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH010_05c2ff260859ee90.json",
+    "receipt_sha256": "fb12c3a2a910486a751baa8a433ded84b99c1f6308d21088e860664e4a8e23fe"
   }
 }
