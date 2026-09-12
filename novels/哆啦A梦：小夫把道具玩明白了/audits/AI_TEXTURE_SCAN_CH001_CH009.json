@@ -1,9 +1,9 @@
 {
   "schema_version": "1.1",
   "scanner_version": "ai-texture-scanner-1.0.0",
-  "result": "BLOCKED",
+  "result": "PASS",
   "range": "CH001_CH009",
-  "generated_at": "2026-09-12T16:57:11.757331+00:00",
+  "generated_at": "2026-09-12T16:58:39.992592+00:00",
   "chapter_sha256": {
     "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
     "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
@@ -13,7 +13,7 @@
     "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
     "CH007": "778d6b59d0410227126669f42c45ac5878c11fc4e13583bb27b2e661eb4c28ab",
     "CH008": "23d66d8103ba7ae499d64211946bf21e5e9f4db1dba54938dbb30b9522ed0a3c",
-    "CH009": "77f5848c1474a84aeb03940149f405e47c1e1ae9fb3d68769a5cf194ee6bea9f"
+    "CH009": "7d978a6d037214f2820caff284a6fab56699c5d1f0d7fa5248e859557d8fea1c"
   },
   "recent_formal_sha256": {},
   "prose_structure_metrics": {
@@ -90,25 +90,16 @@
       "max_short_qa_question_turns": 0
     },
     "CH009": {
-      "paragraphs": 145,
-      "dialogue_only_paragraphs": 44,
-      "dialogue_paragraph_ratio": 0.3034,
-      "max_dialogue_only_short_run": 3,
-      "max_all_short_paragraph_run": 16,
-      "max_short_qa_run": 3,
-      "max_short_qa_question_turns": 1
+      "paragraphs": 37,
+      "dialogue_only_paragraphs": 5,
+      "dialogue_paragraph_ratio": 0.1351,
+      "max_dialogue_only_short_run": 1,
+      "max_all_short_paragraph_run": 3,
+      "max_short_qa_run": 1,
+      "max_short_qa_question_turns": 0
     }
   },
-  "hard_findings": [
-    {
-      "code": "VISUAL_PAGE_FRAGMENTATION",
-      "severity": "HARD",
-      "chapter": "CH009",
-      "location": "paragraph_run",
-      "evidence": "max_all_short_paragraph_run=16",
-      "message": "连续短段达到12段及以上，页面视觉碎片化。"
-    }
-  ],
+  "hard_findings": [],
   "warnings": [],
   "hard_warning_codes": [],
   "external_ai_detector_authority": "OBSERVATION_ONLY_NOT_A_PASS_BLOCK_GATE"
