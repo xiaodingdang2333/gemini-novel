@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1",
-  "workflow_version": "3.1.4",
+  "workflow_version": "4.0.0",
   "status": "CANONICAL_ACTIVE",
   "policy_id": "ONE_NOVEL_ONE_BOOK_TITLE_BRANCH_20260902",
   "rule": "ONE_NOVEL_AT_MOST_ONE_ACTIVE_PRODUCTION_BRANCH",
@@ -14,7 +14,11 @@
     "novels/<project>/工程元数据/AUTOMATION_MANIFEST.json",
     "novels/<project>/工程元数据/PROJECT_STATE.json"
   ],
-  "required_equal_fields": ["project_id", "project_path", "production_branch"],
+  "required_equal_fields": [
+    "project_id",
+    "project_path",
+    "production_branch"
+  ],
   "required_branch_lifecycle": {
     "before_any_new_writing": "PRODUCTION_BRANCH_MUST_CONTAIN_CURRENT_ORIGIN_MAIN",
     "before_formal_promotion": "PRODUCTION_BRANCH_MUST_STILL_CONTAIN_CURRENT_ORIGIN_MAIN",
@@ -37,9 +41,26 @@
     "novel/<temporary_direction_name>",
     "novel/<date_or_revision_suffix>"
   ],
-  "forbidden_novel_task_branch_prefixes": ["work/", "task/", "review/", "fix/", "qa/"],
-  "forbidden_temporary_branch_categories": ["MULTI_VARIANT", "CHAPTER_RANGE", "BATCH", "REVIEW", "FIX", "QA_REVIEW", "VOLUME_DETAIL"],
-  "allowed_non_production_roles": ["NON_PRODUCTION", "ARCHIVED_NON_PRODUCTION"],
+  "forbidden_novel_task_branch_prefixes": [
+    "work/",
+    "task/",
+    "review/",
+    "fix/",
+    "qa/"
+  ],
+  "forbidden_temporary_branch_categories": [
+    "MULTI_VARIANT",
+    "CHAPTER_RANGE",
+    "BATCH",
+    "REVIEW",
+    "FIX",
+    "QA_REVIEW",
+    "VOLUME_DETAIL"
+  ],
+  "allowed_non_production_roles": [
+    "NON_PRODUCTION",
+    "ARCHIVED_NON_PRODUCTION"
+  ],
   "conflict_status": "NEEDS_OWNER",
   "conflict_reason": "MULTIPLE_PRODUCTION_BRANCHES_FOR_PROJECT",
   "promotion_preconditions": [

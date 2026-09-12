@@ -150,13 +150,25 @@ def chapter_filename_result(project: Path, standard: dict[str, Any]) -> dict[str
     return {"invalid_filenames": invalid, "duplicate_chapter_numbers": {f"CH{number:03d}": names for number, names in sorted(by_number.items()) if len(names) > 1}, "out_of_range_chapters": out_of_range}
 
 
-def phase_required_files(project: Path, profile: dict[str, Any], state: dict[str, Any], issues: list[str]) -> list[str]:
+def phase_required_files(
+    project: Path,
+    profile: dict[str, Any],
+    state: dict[str, Any],
+    issues: list[str],
+    *,
+    four_zero_project: bool = False,
+) -> list[str]:
     missing: list[str] = []; rank = PHASE_RANK.get(str(state.get("phase") or ""), 0); configured = profile.get("phase_dependent_files") or {}
     if rank >= 5: missing.extend(name for name in configured.get("MASTER_PLAN_OR_LATER", []) if not (project / name).is_file())
     if rank >= 6:
         for pattern in configured.get("STORY_STAGE_OR_LATER", []):
             if not list(project.glob(pattern)): missing.append(pattern)
     if int(state.get("formal_until", 0) or 0) > 0: missing.extend(name for name in configured.get("AFTER_FIRST_FORMAL_CHAPTER", []) if not (project / name).is_file())
+    if four_zero_project and rank >= 7:
+        missing.extend(
+            name for name in configured.get("CHAPTER_PRODUCTION_OR_LATER_4_0_0_ONLY", [])
+            if not (project / name).is_file()
+        )
     if rank == 0: issues.append("UNKNOWN_PROJECT_PHASE_FOR_LAYOUT")
     return sorted(set(missing))
 
@@ -164,7 +176,9 @@ def phase_required_files(project: Path, profile: dict[str, Any], state: dict[str
 def validate_project(project: Path, standard: dict[str, Any], workflow_version: str) -> dict[str, Any]:
     static_path = project / "00_PROJECT.json"; state_path = project / "工程元数据/PROJECT_STATE.json"
     static = load_json(static_path) if static_path.is_file() else {}; state = load_json(state_path) if state_path.is_file() else {}
-    state_version = state.get("workflow_version") or state.get("workflow_migration_version")
+    state_version = state.get("workflow_migration_version") or state.get("workflow_version")
+    effective_project_version = state_version or static.get("workflow_version")
+    four_zero_project = str(effective_project_version or "") == "4.0.0"
     quality_family = current_quality_family()
     compatible_versions = ({"3.0.1"} | quality_family) if workflow_version in quality_family else {workflow_version}
     profile_name = "CURRENT" if static.get("workflow_version") in compatible_versions or state_version in compatible_versions else "LEGACY"
@@ -189,7 +203,9 @@ def validate_project(project: Path, standard: dict[str, Any], workflow_version: 
     chinese_first_applies = False
     chinese_missing: list[str] = []
     if profile_name == "CURRENT":
-        missing_files.extend(phase_required_files(project, profile, state, issues))
+        missing_files.extend(phase_required_files(
+            project, profile, state, issues, four_zero_project=four_zero_project
+        ))
         if created_under_current:
             rank = PHASE_RANK.get(str(state.get("phase") or ""), 0); new_dependent = profile.get("new_project_phase_dependent_files") or {}
             if rank >= 4: missing_files.extend(name for name in new_dependent.get("BOOK_DIRECTION_OR_LATER", []) if not (project / name).is_file())

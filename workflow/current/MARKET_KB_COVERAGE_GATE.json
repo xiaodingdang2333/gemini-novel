@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "workflow_version": "3.1.4",
+  "workflow_version": "4.0.0",
   "status": "CANONICAL_ACTIVE",
   "gate_id": "NEW_BOOK_MARKET_KB_COVERAGE_BEFORE_P3",
   "gate_effective_at": "2026-08-12T21:03:00+08:00",
@@ -16,7 +16,10 @@
   "kb_control_ref": "market-kb/00_KB_CONTROL.json",
   "foundation_manifest_ref": "market-kb/12_KB_MANIFEST.json",
   "coverage_matrix_ref": "market-kb/02_GENRE_COVERAGE_MATRIX.json",
-  "allowed_decisions": ["NO_INCREMENTAL_SAMPLE_REQUIRED", "INCREMENTAL_SAMPLE_REQUIRED"],
+  "allowed_decisions": [
+    "NO_INCREMENTAL_SAMPLE_REQUIRED",
+    "INCREMENTAL_SAMPLE_REQUIRED"
+  ],
   "rules": {
     "sample_coverage_check_is_mandatory": true,
     "current_kb_snapshot_authority_is_00_kb_control": true,

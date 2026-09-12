@@ -20,6 +20,7 @@ from scripts.novel_quality_runtime.review_evidence import (
     validate_range_review,
 )
 from scripts.novel_quality_runtime.workflow_common import canonical_sha256, compute_metrics
+from scripts.novel_automation.workflow_400_cycle import merge_working_memory, LONG_TERM_MEMORY_REF, BATCH_WORKING_MEMORY_REF, is_four_zero
 
 
 class PromotionFinalizeError(RuntimeError):
@@ -67,6 +68,40 @@ def _runtime_authority(repo_root: Path) -> tuple[str, str]:
     version = _read_json(repo_root / "VERSION.json")
     ruleset = _read_json(repo_root / version["effective_ruleset_manifest"])
     return str(version["canonical_workflow_version"]), str(ruleset["ruleset_id"])
+
+
+def _terminal_volume_transition(
+    project_root: Path,
+    state: dict[str, Any],
+    number: int,
+) -> dict[str, str] | None:
+    current_ref = str(state.get("current_volume_ref") or "")
+    if not current_ref:
+        raise PromotionFinalizeError("PROMOTION_CURRENT_VOLUME_REF_MISSING")
+    pointer_path = project_root / current_ref
+    if not pointer_path.is_file():
+        raise PromotionFinalizeError(f"PROMOTION_CURRENT_VOLUME_POINTER_MISSING:{current_ref}")
+    pointer = _read_json(pointer_path)
+    current_volume = pointer.get("current_volume") or {}
+    if current_volume.get("volume_id") != state.get("current_volume_id"):
+        raise PromotionFinalizeError("PROMOTION_CURRENT_VOLUME_ID_MISMATCH")
+    if current_volume.get("terminal_volume") is not True:
+        return None
+    try:
+        volume_to = int(current_volume.get("chapter_to", 0) or 0)
+    except (TypeError, ValueError):
+        volume_to = 0
+    if not volume_to or number != volume_to:
+        return None
+    if pointer.get("next_volume") is not None:
+        raise PromotionFinalizeError("PROMOTION_TERMINAL_VOLUME_HAS_NEXT_VOLUME")
+    if list(pointer.get("future_volumes") or []):
+        raise PromotionFinalizeError("PROMOTION_TERMINAL_VOLUME_HAS_FUTURE_VOLUMES")
+    return {
+        "volume_id": str(current_volume.get("volume_id") or ""),
+        "trigger_chapter": f"CH{number:03d}",
+        "next_chapter": f"CH{number + 1:03d}",
+    }
 
 
 def _volume_rollover_transition(
@@ -164,19 +199,90 @@ def _state_after_chapter(project_root: Path, base: dict[str, Any], number: int) 
     state["last_formal_chapter"] = f"CH{number:03d}"
     state["next_chapter"] = f"CH{number + 1:03d}"
 
-    rollover = _volume_rollover_transition(project_root, state, number)
-    if rollover is not None:
-        state["phase"] = "P8_ROLLING_DETAIL"
+    terminal = _terminal_volume_transition(project_root, state, number)
+    if terminal is not None:
+        state["phase"] = str(state.get("phase") or "P7_CHAPTER_PRODUCTION")
         state["chapter_production_authorized"] = False
-        state["rolling_detail_transition"] = rollover
-        state["next_action"] = f"DETAIL_{rollover['to_volume_id']}_FOR_CH{number + 1:03d}"
+        state["book_complete"] = True
+        state["terminal_volume_id"] = terminal["volume_id"]
+        state["terminal_chapter"] = terminal["trigger_chapter"]
+        state["terminal_completion"] = terminal
+        state["next_action"] = "BOOK_COMPLETE_NO_FURTHER_CHAPTERS"
+        state.pop("rolling_detail_transition", None)
     else:
-        stage_id, stage_ref = _story_stage_for_next(project_root, state, number + 1)
-        state["current_story_stage_id"] = stage_id
-        state["current_story_stage_ref"] = stage_ref
-        state["next_action"] = f"BUILD_CH{number + 1:03d}_TASK_FROM_CURRENT_STORY_STAGE"
+        rollover = _volume_rollover_transition(project_root, state, number)
+        if rollover is not None:
+            state["phase"] = "P8_ROLLING_DETAIL"
+            state["chapter_production_authorized"] = False
+            state["rolling_detail_transition"] = rollover
+            state["next_action"] = f"DETAIL_{rollover['to_volume_id']}_FOR_CH{number + 1:03d}"
+        else:
+            stage_id, stage_ref = _story_stage_for_next(project_root, state, number + 1)
+            state["current_story_stage_id"] = stage_id
+            state["current_story_stage_ref"] = stage_ref
+            state["next_action"] = f"BUILD_CH{number + 1:03d}_TASK_FROM_CURRENT_STORY_STAGE"
     state["updated_at"] = _now()
     return state
+
+
+def _materialize_four_zero_canonical_artifacts(*, project_root: Path, row: dict[str, Any]) -> None:
+    """Bridge validated 4.0 candidate artifacts into the canonical formal evidence layout.
+
+    Chapter production validates the current human-facing task/write-authorization
+    artifacts under 章节任务 and 写作授权. Formal evidence remains normalized to
+    the long-lived 章节合同 and 章节授权 paths consumed by the evidence index and
+    integrity validators. The bridge is deterministic: contract bytes/content must
+    match, and the authorization changes only its equivalent contract reference.
+    """
+    chapter = str(row.get("chapter") or "")
+    if not chapter.startswith("CH"):
+        raise PromotionFinalizeError(f"PROMOTION_CANONICAL_CHAPTER_INVALID:{chapter}")
+
+    source_contract_ref = str(row.get("task_path") or "")
+    source_authorization_ref = str(row.get("authorization_path") or "")
+    source_contract = project_root / source_contract_ref
+    source_authorization = project_root / source_authorization_ref
+    if not source_contract_ref or not source_contract.is_file():
+        raise PromotionFinalizeError(f"PROMOTION_CANONICAL_SOURCE_CONTRACT_MISSING:{chapter}:{source_contract_ref}")
+    if not source_authorization_ref or not source_authorization.is_file():
+        raise PromotionFinalizeError(f"PROMOTION_CANONICAL_SOURCE_AUTHORIZATION_MISSING:{chapter}:{source_authorization_ref}")
+
+    contract_payload = _read_json(source_contract)
+    authorization_payload = _read_json(source_authorization)
+    target_contract_ref = f"章节合同/{chapter}_CONTRACT.json"
+    target_authorization_ref = f"章节授权/{chapter}_PREWRITE_AUTHORIZATION.json"
+    target_contract = project_root / target_contract_ref
+    target_authorization = project_root / target_authorization_ref
+
+    if target_contract.is_file():
+        if _read_json(target_contract) != contract_payload:
+            raise PromotionFinalizeError(f"PROMOTION_CANONICAL_CONTRACT_MISMATCH:{chapter}")
+    else:
+        target_contract.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source_contract, target_contract)
+
+    expected_source_refs = {source_contract_ref, target_contract_ref}
+    if authorization_payload.get("immutable_contract_ref") not in expected_source_refs:
+        raise PromotionFinalizeError(f"PROMOTION_CANONICAL_AUTHORIZATION_CONTRACT_REF_INVALID:{chapter}")
+    if authorization_payload.get("authorized_contract_sha256") != contract_payload.get("contract_content_sha256"):
+        raise PromotionFinalizeError(f"PROMOTION_CANONICAL_AUTHORIZATION_CONTRACT_SHA_MISMATCH:{chapter}")
+    canonical_authorization = dict(authorization_payload)
+    canonical_authorization["immutable_contract_ref"] = target_contract_ref
+    if target_authorization.is_file():
+        if _read_json(target_authorization) != canonical_authorization:
+            raise PromotionFinalizeError(f"PROMOTION_CANONICAL_AUTHORIZATION_MISMATCH:{chapter}")
+    else:
+        _write_json(target_authorization, canonical_authorization)
+
+    bundle_path = project_root / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json"
+    bundle = _read_json(bundle_path)
+    if bundle.get("contract_ref") not in expected_source_refs:
+        raise PromotionFinalizeError(f"PROMOTION_CANONICAL_BUNDLE_CONTRACT_REF_INVALID:{chapter}")
+    if bundle.get("authorization_ref") not in {source_authorization_ref, target_authorization_ref}:
+        raise PromotionFinalizeError(f"PROMOTION_CANONICAL_BUNDLE_AUTHORIZATION_REF_INVALID:{chapter}")
+    bundle["contract_ref"] = target_contract_ref
+    bundle["authorization_ref"] = target_authorization_ref
+    _write_json(bundle_path, bundle)
 
 
 def _finalize_bundle(*, project_root: Path, chapter: str, runtime_ruleset_id: str) -> None:
@@ -257,7 +363,9 @@ def _stage_volume_end(project_root: Path, stage_ref: str) -> int:
     return max(endings) if endings else 0
 
 
-def _due_reviews(project_root: Path, *, project_id: str, number: int, stage_ref: str) -> dict[str, dict[str, Any]]:
+def _due_reviews(project_root: Path, *, project_id: str, number: int, stage_ref: str, four_zero_project: bool) -> dict[str, dict[str, Any]]:
+    if four_zero_project:
+        return {}
     expected: list[str] = []
     if number % 5 == 0:
         expected.append("SMALL_REVIEW")
@@ -296,8 +404,9 @@ def _write_ledger_and_transaction(
     *,
     project_root: Path,
     chapter: str,
-    runtime_version: str,
-    runtime_ruleset_id: str,
+    workflow_version: str,
+    effective_ruleset_id: str,
+    four_zero_project: bool,
     after_state: dict[str, Any],
 ) -> None:
     number = int(chapter[2:])
@@ -344,6 +453,7 @@ def _write_ledger_and_transaction(
         project_id=str(bundle.get("project_id") or ""),
         number=number,
         stage_ref=stage_ref,
+        four_zero_project=four_zero_project,
     )
     transaction = {
         "schema_version": "3.2",
@@ -364,8 +474,8 @@ def _write_ledger_and_transaction(
         "ledger_ref": ledger_ref,
         "ledger_sha256": _sha256(ledger_path),
         "project_state_ref": "工程元数据/PROJECT_STATE.json",
-        "workflow_version": runtime_version,
-        "ruleset_id": runtime_ruleset_id,
+        "workflow_version": workflow_version,
+        "ruleset_id": effective_ruleset_id,
         "due_cycle_reviews": due,
     }
     _write_json(project_root / "提交事务" / f"COMMIT_{chapter}_R1.json", transaction)
@@ -404,7 +514,7 @@ def _select_full_review(
     return path.relative_to(project_root).as_posix(), review_until, _sha256(path)
 
 
-def _rebuild_index_and_continuity(project_root: Path, state: dict[str, Any]) -> None:
+def _rebuild_index_and_continuity(project_root: Path, state: dict[str, Any], *, four_zero_project: bool) -> None:
     formal_until = int(state.get("formal_until", 0) or 0)
     project_id = str(state.get("project_id") or "")
     index_path = project_root / "工程元数据/EVIDENCE_INDEX.json"
@@ -433,42 +543,51 @@ def _rebuild_index_and_continuity(project_root: Path, state: dict[str, Any]) -> 
             "result": "PASS",
         })
 
-    source_ref, source_until, source_sha = _select_full_review(
-        project_root=project_root,
-        project_id=project_id,
-        formal_until=formal_until,
-        kind="SOURCE",
-        existing_ref=str(old_index.get("latest_source_review_ref") or "") or None,
-    )
+    if four_zero_project:
+        source_ref, source_until, source_sha = None, formal_until, None
+    else:
+        source_ref, source_until, source_sha = _select_full_review(
+            project_root=project_root,
+            project_id=project_id,
+            formal_until=formal_until,
+            kind="SOURCE",
+            existing_ref=str(old_index.get("latest_source_review_ref") or "") or None,
+        )
     index = {
         "schema_version": "1.1",
         "index_model": "ONE_BUNDLE_PER_CHAPTER",
         "project_id": project_id,
-        "workflow_version": state.get("workflow_version"),
+        "workflow_version": "4.0.0" if four_zero_project else state.get("workflow_version"),
         "formal_until": formal_until,
         "chapters": entries,
         "latest_source_review_ref": source_ref,
         "latest_source_review_until": source_until,
+        "source_review_model": "TEN_CHAPTER_CODEX_REVIEW" if four_zero_project else "FULL_RANGE_SOURCE_REVIEW",
         "status": "CURRENT",
     }
     _write_json(index_path, index)
 
     continuity_path = project_root / "工程元数据/CONTINUITY_STATE.json"
-    continuity = _read_json(continuity_path)
-    content_ref, content_until, content_sha = _select_full_review(
-        project_root=project_root,
-        project_id=project_id,
-        formal_until=formal_until,
-        kind="CONTENT",
-        existing_ref=str(continuity.get("last_full_range_review_ref") or "") or None,
-    )
-    content_review = _read_json(project_root / content_ref)
+    continuity = _read_json(continuity_path) if continuity_path.is_file() else {}
+    if four_zero_project:
+        content_ref, content_until, content_sha = None, formal_until, None
+        content_review = {}
+    else:
+        content_ref, content_until, content_sha = _select_full_review(
+            project_root=project_root,
+            project_id=project_id,
+            formal_until=formal_until,
+            kind="CONTENT",
+            existing_ref=str(continuity.get("last_full_range_review_ref") or "") or None,
+        )
+        content_review = _read_json(project_root / content_ref)
     continuity["schema_version"] = "1.1"
     continuity["formal_until"] = formal_until
     continuity["current_volume"] = state.get("current_volume_id")
     continuity["current_story_stage"] = state.get("current_story_stage_id")
     continuity["last_full_range_review_ref"] = content_ref
     continuity["last_full_range_review_until"] = content_until
+    continuity["content_review_model"] = "LONG_TERM_MEMORY_PLUS_TEN_CHAPTER_CODEX_REVIEW" if four_zero_project else "FULL_RANGE_CONTENT_REVIEW"
     if isinstance(content_review.get("open_facts"), list):
         continuity["open_facts"] = content_review["open_facts"]
     if isinstance(content_review.get("open_debts"), list):
@@ -524,7 +643,12 @@ def _refresh_status_card(project_root: Path, state: dict[str, Any]) -> None:
     card["phase"] = state.get("phase")
     card["next_chapter"] = state.get("next_chapter")
     card["next_action"] = state.get("next_action")
-    if state.get("phase") == "P8_ROLLING_DETAIL":
+    if state.get("book_complete") is True:
+        card["plain_status"] = (
+            f"CH001-{state.get('last_formal_chapter')}已正式完成并通过当前证据链；"
+            "全书已在锁定终卷边界闭合，章节生产已停止。"
+        )
+    elif state.get("phase") == "P8_ROLLING_DETAIL":
         card["plain_status"] = (
             f"CH001-{state.get('last_formal_chapter')}已正式完成并通过当前证据链；"
             f"当前卷已闭合，下一章为{state.get('next_chapter')}，需先完成下一卷滚动细化。"
@@ -563,21 +687,34 @@ def finalize_promoted_project(
     project_state_path: Path,
     status_payload: dict[str, Any],
 ) -> list[str]:
-    runtime_version, runtime_ruleset_id = _runtime_authority(repo_root)
+    canonical_version, canonical_ruleset_id = _runtime_authority(repo_root)
     after = int(status_payload["formal_until_after"])
     rows = list(status_payload.get("chapter_results") or [])
     if not rows:
         raise PromotionFinalizeError("PROMOTION_FINALIZER_ROWS_MISSING")
 
     state = _read_json(project_state_path)
+    four_zero_project = is_four_zero(manifest, state)
+    if four_zero_project:
+        if canonical_version != "4.0.0":
+            raise PromotionFinalizeError("PROMOTION_FOUR_ZERO_RUNTIME_NOT_CANONICAL")
+        effective_workflow_version = "4.0.0"
+        effective_ruleset_id = canonical_ruleset_id
+    else:
+        effective_workflow_version = str(state.get("workflow_version") or manifest.get("workflow_version") or "")
+        effective_ruleset_id = str(state.get("ruleset_id") or manifest.get("effective_ruleset_id") or manifest.get("ruleset_id") or "")
+        if not effective_workflow_version or not effective_ruleset_id:
+            raise PromotionFinalizeError("PROMOTION_PROJECT_WORKFLOW_AUTHORITY_MISSING")
     if int(state.get("formal_until", 0) or 0) != after:
         raise PromotionFinalizeError("PROMOTION_FINALIZER_STATE_NOT_ADVANCED")
 
     for row in rows:
+        if four_zero_project:
+            _materialize_four_zero_canonical_artifacts(project_root=project_root, row=row)
         _finalize_bundle(
             project_root=project_root,
             chapter=str(row["chapter"]),
-            runtime_ruleset_id=runtime_ruleset_id,
+            runtime_ruleset_id=effective_ruleset_id,
         )
 
     rolling_state = dict(state)
@@ -607,13 +744,33 @@ def finalize_promoted_project(
         _write_ledger_and_transaction(
             project_root=project_root,
             chapter=chapter,
-            runtime_version=runtime_version,
-            runtime_ruleset_id=runtime_ruleset_id,
+            workflow_version=effective_workflow_version,
+            effective_ruleset_id=effective_ruleset_id,
+            four_zero_project=four_zero_project,
             after_state=per_chapter_states[chapter],
         )
 
+    if four_zero_project:
+        long_path = project_root / LONG_TERM_MEMORY_REF
+        working_path = project_root / BATCH_WORKING_MEMORY_REF
+        if not long_path.is_file() or not working_path.is_file():
+            raise PromotionFinalizeError("PROMOTION_FOUR_ZERO_MEMORY_INPUT_MISSING")
+        long_term = _read_json(long_path)
+        working = _read_json(working_path)
+        merged = merge_working_memory(long_term, working, new_formal_until=after)
+        _write_json(long_path, merged)
+        _write_json(working_path, {
+            "schema_version": "1.0",
+            "project_id": str(final_state.get("project_id") or ""),
+            "base_formal_until": after,
+            "chapters": [],
+            "status": "READY_FOR_NEXT_QUALITY_CYCLE",
+        })
+        final_state["long_term_memory_ref"] = LONG_TERM_MEMORY_REF
+        final_state["batch_working_memory_ref"] = BATCH_WORKING_MEMORY_REF
+        final_state["long_term_memory_formal_until"] = after
     _write_json(project_state_path, final_state)
-    _rebuild_index_and_continuity(project_root, final_state)
+    _rebuild_index_and_continuity(project_root, final_state, four_zero_project=four_zero_project)
     _refresh_status_card(project_root, final_state)
     _generate_integrity(repo_root, project_root)
 

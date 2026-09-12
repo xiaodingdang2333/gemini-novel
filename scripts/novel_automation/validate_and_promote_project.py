@@ -33,6 +33,7 @@ from .prewrite_integrity import validate_prewrite_integrity
 from .semantic_review import SemanticReviewer, UnavailableSemanticReviewer, validate_semantic_result
 from .status import build_status, validate_formal_state_consistency
 from .validation_plan import build_validation_plan, validate_prerequisites
+from .workflow_400_cycle import effective_workflow_version, is_four_zero
 
 
 class ProjectValidationError(ValueError):
@@ -97,7 +98,10 @@ def _candidate_due_review_reasons(
     manifest: dict[str, Any],
     plan: Any,
     candidate_sha256: dict[str, str],
+    project_state: dict[str, Any],
 ) -> list[str]:
+    if is_four_zero(manifest, project_state):
+        return []
     if plan.retrospective_import or not plan.task_path.is_file():
         return []
     try:
@@ -132,6 +136,34 @@ def _candidate_due_review_reasons(
     return reasons
 
 
+def _is_four_zero_migration_preserved_candidate(
+    manifest: dict[str, Any],
+    project_state: dict[str, Any],
+    chapter: str,
+) -> bool:
+    if not is_four_zero(manifest, project_state):
+        return False
+    if str(project_state.get("workflow_migration_version") or "") != "4.0.0":
+        return False
+    if str(project_state.get("workflow_version") or "") == "4.0.0":
+        return False
+    boundary = project_state.get("migration_boundary") or {}
+    last = str(boundary.get("last_historical_chapter") or "")
+    first = str(boundary.get("first_current_workflow_chapter") or "")
+    if not (last.startswith("CH") and first.startswith("CH") and chapter.startswith("CH")):
+        return False
+    try:
+        last_number = int(last[2:])
+        first_number = int(first[2:])
+        chapter_number = int(chapter[2:])
+        formal_until = int(project_state.get("formal_until", 0) or 0)
+    except ValueError:
+        return False
+    if first_number != last_number + 1:
+        return False
+    return formal_until < chapter_number <= last_number
+
+
 def _validate_one_plan(
     *,
     project_root: Path,
@@ -139,20 +171,29 @@ def _validate_one_plan(
     plan: Any,
     reviewer: SemanticReviewer,
     candidate_sha256: dict[str, str],
+    project_state: dict[str, Any],
 ) -> dict[str, Any]:
     reasons = list(validate_prerequisites(plan))
+    migration_preserved = _is_four_zero_migration_preserved_candidate(
+        manifest, project_state, plan.chapter
+    )
     if not plan.retrospective_import:
         reasons.extend(validate_prewrite_integrity(
             project_root=project_root,
             chapter=plan.chapter,
             contract_path=plan.task_path,
             authorization_path=plan.authorization_path,
+            project_state=project_state,
+            four_zero_project=is_four_zero(manifest, project_state) and not migration_preserved,
+            formal_directory=str(manifest["formal_directory"]),
+            draft_directory=str(manifest["draft_directory"]),
         ))
         reasons.extend(_candidate_due_review_reasons(
             project_root=project_root,
             manifest=manifest,
             plan=plan,
             candidate_sha256=candidate_sha256,
+            project_state=project_state,
         ))
 
     try:
@@ -211,6 +252,14 @@ def _validate_one_plan(
             chapter=plan.chapter,
             draft_path=plan.draft_path,
             required_dimensions=semantic_gates,
+            semantic_review_executor=(
+                str(manifest.get("semantic_review_executor") or "")
+                if migration_preserved
+                else (
+                    "WEB_CHATGPT" if is_four_zero(manifest, project_state)
+                    else str(manifest.get("semantic_review_executor") or "")
+                )
+            ),
         )
     elif review_mode is not None:
         from .semantic_review import SemanticReviewResult
@@ -230,6 +279,12 @@ def _validate_one_plan(
         )
 
     reasons.extend(validate_semantic_result(semantic, semantic_gates))
+    if (
+        is_four_zero(manifest, project_state)
+        and not migration_preserved
+        and semantic.receipt_schema_version != "2.2"
+    ):
+        reasons.append("FOUR_ZERO_FULL_FACT_DELTA_RECEIPT_REQUIRED")
     if semantic.status != "PASS":
         reasons.extend(item for item in semantic.required_revisions if item not in reasons)
 
@@ -250,6 +305,7 @@ def _validate_one_plan(
         "retrospective_import": plan.retrospective_import,
         "prewrite_authorization_claimed": False if plan.retrospective_import else True,
         "length_exception_applied": exception_applied,
+        "migration_preserved_historical_candidate": migration_preserved,
         "length": asdict(length_result) if length_result is not None else None,
         "observed_length": observed_length,
         "semantic_review": asdict(semantic),
@@ -275,6 +331,7 @@ def validate_project(
     """
     reviewer = reviewer or UnavailableSemanticReviewer()
     formal_until = int(project_state.get("formal_until", 0))
+    status_workflow_version = effective_workflow_version(manifest, project_state) or str(manifest["workflow_version"])
     project_state_sha256 = hashlib.sha256(
         json.dumps(project_state, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     ).hexdigest()
@@ -284,7 +341,7 @@ def validate_project(
     if formal_errors:
         return build_status(
             project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
-            input_commit=input_commit, workflow_version=manifest["workflow_version"],
+            input_commit=input_commit, workflow_version=status_workflow_version,
             project_state_sha256=project_state_sha256,
             validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
             formal_until_after=formal_until, status="BLOCKED", chapter_results=(), validation_results=(),
@@ -301,7 +358,7 @@ def validate_project(
         blocked_chapter = f"CH{expected:03d}"
         return build_status(
             project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
-            input_commit=input_commit, workflow_version=manifest["workflow_version"],
+            input_commit=input_commit, workflow_version=status_workflow_version,
             project_state_sha256=project_state_sha256,
             validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
             formal_until_after=formal_until, discovered_range=discovered_range, processed_range=None,
@@ -314,7 +371,7 @@ def validate_project(
     if not chapters:
         return build_status(
             project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
-            input_commit=input_commit, workflow_version=manifest["workflow_version"],
+            input_commit=input_commit, workflow_version=status_workflow_version,
             project_state_sha256=project_state_sha256,
             validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
             formal_until_after=formal_until, status="IDLE", chapter_results=(), validation_results=(),
@@ -335,6 +392,7 @@ def validate_project(
             plan=plan,
             reviewer=reviewer,
             candidate_sha256=candidate_sha256,
+            project_state=project_state,
         )
         for plan in plans
     ]
@@ -348,7 +406,7 @@ def validate_project(
         )
         return build_status(
             project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
-            input_commit=input_commit, workflow_version=manifest["workflow_version"],
+            input_commit=input_commit, workflow_version=status_workflow_version,
             project_state_sha256=project_state_sha256,
             validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
             formal_until_after=formal_until, discovered_range=discovered_range, processed_range=None,
@@ -361,7 +419,7 @@ def validate_project(
 
     return build_status(
         project_id=manifest["project_id"], project_path=manifest["project_path"], branch=branch,
-        input_commit=input_commit, workflow_version=manifest["workflow_version"],
+        input_commit=input_commit, workflow_version=status_workflow_version,
         project_state_sha256=project_state_sha256,
         validation_profile=manifest["validation_profile"], formal_until_before=formal_until,
         formal_until_after=chapters[-1].number, discovered_range=discovered_range,

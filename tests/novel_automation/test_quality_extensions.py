@@ -140,6 +140,30 @@ class EndToEndTests(unittest.TestCase):
             self.assertEqual(result.status, "PASS", result.blocking_reasons)
             self.assertEqual(validate_quality_extension_evidence(project_root=root, candidate_paths=[path], payload=result.payload), [])
 
+    def test_quality_extension_receipt_invalidates_after_candidate_prose_change(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = write_chapter(root, "草稿", 36, "现场中的对象、选择和后果彼此不同。" * 30)
+            manifest = {"project_id":"legacy","formal_directory":"正文","draft_directory":"草稿","receipt_directory":"audits"}
+            result = run_quality_extensions(
+                project_root=root,
+                manifest=manifest,
+                project_state={"formal_until":35},
+                candidate_paths=[path],
+            )
+            self.assertEqual(result.status, "PASS", result.blocking_reasons)
+            self.assertEqual(
+                validate_quality_extension_evidence(project_root=root, candidate_paths=[path], payload=result.payload),
+                [],
+            )
+            path.write_text("# 第36章\n\n正文已经发生变化，原质量扩展回执必须失效。\n", encoding="utf-8")
+            reasons = validate_quality_extension_evidence(
+                project_root=root,
+                candidate_paths=[path],
+                payload=result.payload,
+            )
+            self.assertIn("QUALITY_EXTENSION_CHAPTER_SHA_MISMATCH", reasons)
+
     def test_new_opening_fails_closed_without_calibrated_reviewer(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); (root / "项目级要求").mkdir(); metadata = root / "工程元数据"; metadata.mkdir()

@@ -1,29 +1,50 @@
 {
   "schema_version": "1.7",
-  "workflow_version": "3.1.4",
+  "workflow_version": "4.0.0",
   "initial_phase": "P1_PROJECT_BRIEF",
   "new_project_only_artifacts": {
-    "PROJECT_CREATION": ["项目级要求/"],
-    "P1_REPOSITORY_MATERIALIZATION": ["工程元数据/PROJECT_BOOTSTRAP_RECEIPT.json"],
-    "P2_MARKET_KB_COVERAGE": ["工程元数据/SAMPLE_COVERAGE_CHECK.json"],
-    "P2_MARKET_KB_INCREMENTAL_WHEN_REQUIRED": ["工程元数据/MARKET_KB_INCREMENTAL_RECEIPT.json"],
+    "PROJECT_CREATION": [
+      "项目级要求/"
+    ],
+    "P1_REPOSITORY_MATERIALIZATION": [
+      "工程元数据/PROJECT_BOOTSTRAP_RECEIPT.json"
+    ],
+    "P2_MARKET_KB_COVERAGE": [
+      "工程元数据/SAMPLE_COVERAGE_CHECK.json"
+    ],
+    "P2_MARKET_KB_INCREMENTAL_WHEN_REQUIRED": [
+      "工程元数据/MARKET_KB_INCREMENTAL_RECEIPT.json"
+    ],
     "P2_FULL_KB_RETRIEVAL_REUSE": [
       "工程元数据/KB_RETRIEVAL_RECEIPT.json",
       "工程元数据/KB_REUSE_OR_GAP_DECISION.json",
       "工程元数据/KB_CONSUMPTION_RECEIPT.json"
     ],
-    "P2_CREATIVE_SOURCE_DIVERSIFICATION": ["evidence/NEWS_CREATIVE_SEEDS_YYYYMMDD.json"],
-    "BEFORE_MASTER_PLAN": ["工程元数据/CREATIVE_CORE.json"],
-    "BEFORE_P4_NAME_LOCK": ["工程元数据/CHARACTER_NAME_DECISION.json"],
-    "BEFORE_CH004": ["工程元数据/BOOK_VOICE_CARD.json"],
-    "EVERY_CONFIGURED_WEB_SESSION_BOUNDARY": ["检查点/WEB_SESSION_HANDOFF_CHxxx.json"]
+    "P2_CREATIVE_SOURCE_DIVERSIFICATION": [
+      "evidence/NEWS_CREATIVE_SEEDS_YYYYMMDD.json"
+    ],
+    "BEFORE_MASTER_PLAN": [
+      "工程元数据/CREATIVE_CORE.json"
+    ],
+    "BEFORE_P4_NAME_LOCK": [
+      "工程元数据/CHARACTER_NAME_DECISION.json"
+    ],
+    "BEFORE_CH004": [
+      "工程元数据/BOOK_VOICE_CARD.json"
+    ],
+    "EVERY_CONFIGURED_WEB_SESSION_BOUNDARY": [
+      "检查点/WEB_SESSION_HANDOFF_CHxxx.json"
+    ]
   },
   "phases": {
     "P1_PROJECT_BRIEF": {
       "next": "P2_RESEARCH",
       "required_artifacts": [
-        "00_PROJECT.json","工程元数据/PROJECT_STATE.json","工程元数据/PROJECT_BRIEF.json",
-        "工程元数据/PROJECT_BOOTSTRAP_RECEIPT.json","状态卡/PROJECT_STATUS_CARD.json"
+        "00_PROJECT.json",
+        "工程元数据/PROJECT_STATE.json",
+        "工程元数据/PROJECT_BRIEF.json",
+        "工程元数据/PROJECT_BOOTSTRAP_RECEIPT.json",
+        "状态卡/PROJECT_STATUS_CARD.json"
       ],
       "human_decision": "PROJECT_BRIEF_CONFIRMATION",
       "repository_materialization_required_after_confirmation": true,
@@ -32,8 +53,18 @@
       "chat_only_phase_progression_forbidden": true,
       "project_state_may_enter_p2_only_after_bootstrap_pass": true,
       "blank_slate_gate_effective_at": "2026-08-16T12:36:00+08:00",
-      "hard_constraints_required": ["target_platform","channel","minimum_word_count","forbidden_elements","success_definition"],
-      "creative_fields_allow_exact_undecided_literal": ["genre","main_line","romance_level"],
+      "hard_constraints_required": [
+        "target_platform",
+        "channel",
+        "minimum_word_count",
+        "forbidden_elements",
+        "success_definition"
+      ],
+      "creative_fields_allow_exact_undecided_literal": [
+        "genre",
+        "main_line",
+        "romance_level"
+      ],
       "undecided_literal": "UNDECIDED",
       "project_brief_sha256_bound_in_bootstrap_after_blank_slate_gate": true
     },
@@ -51,7 +82,10 @@
         "evidence/NEWS_CREATIVE_SEEDS_YYYYMMDD.json"
       ],
       "conditional_artifacts": [
-        {"when": "SAMPLE_COVERAGE_CHECK.decision == INCREMENTAL_SAMPLE_REQUIRED", "requires": "工程元数据/MARKET_KB_INCREMENTAL_RECEIPT.json"}
+        {
+          "when": "SAMPLE_COVERAGE_CHECK.decision == INCREMENTAL_SAMPLE_REQUIRED",
+          "requires": "工程元数据/MARKET_KB_INCREMENTAL_RECEIPT.json"
+        }
       ],
       "market_kb_coverage_gate_ref": "workflow/current/MARKET_KB_COVERAGE_GATE.json",
       "market_kb_coverage_gate_effective_at": "2026-08-12T21:03:00+08:00",
@@ -63,7 +97,11 @@
       "duplicate_full_teardown_check_required_before_new_sample": true,
       "project_level_research_does_not_substitute_for_market_kb_coverage": true,
       "project_level_5n_research_does_not_substitute_for_full_kb_retrieval": true,
-      "required_creative_source_lanes": ["MODEL_NATIVE_BRAINSTORM","TEARDOWN_FUNCTIONAL_RECOMBINATION","RECENT_PUBLIC_NEWS_ABSTRACTION"],
+      "required_creative_source_lanes": [
+        "MODEL_NATIVE_BRAINSTORM",
+        "TEARDOWN_FUNCTIONAL_RECOMBINATION",
+        "RECENT_PUBLIC_NEWS_ABSTRACTION"
+      ],
       "news_search_window_days": 30,
       "news_lane_selection_required": false,
       "existing_projects_retroactive_requirement": false,
@@ -79,7 +117,12 @@
         "工程元数据/CHARACTER_NAME_DECISION.json"
       ],
       "human_decision": "BOOK_DIRECTION_CONFIRMATION",
-      "selected_direction_required_fields_after_blank_slate_gate": ["genre","subgenre","main_line","romance_level"],
+      "selected_direction_required_fields_after_blank_slate_gate": [
+        "genre",
+        "subgenre",
+        "main_line",
+        "romance_level"
+      ],
       "creative_core_is_post_p3_authority": true,
       "project_brief_rewrite_forbidden": true,
       "p4_requires_no_undecided_in_selected_direction": true,
@@ -102,15 +145,61 @@
       "human_decision": "MASTER_PLAN_CONFIRMATION",
       "concrete_creative_core_required_for_projects_confirmed_at_or_after": "2026-08-16T12:36:00+08:00"
     },
-    "P5_STORY_STAGE": {"next": "P6_PUBLICATION_PACKAGE_OR_P7_CHAPTER_PRODUCTION", "required_artifacts": ["PROJECT_STATE.current_story_stage_ref"]},
-    "P6_PUBLICATION_PACKAGE": {"next": "P7_CHAPTER_PRODUCTION", "required_artifacts": ["工程元数据/PUBLICATION_PACKAGE.json"], "human_decision": "PUBLICATION_PACKAGE_CONFIRMATION"},
-    "P7_CHAPTER_PRODUCTION": {
-      "next": "P8_ROLLING_DETAIL_OR_CONTINUE",
-      "required_artifacts": ["章节合同/CHxxx_CONTRACT.json","章节授权/CHxxx_PREWRITE_AUTHORIZATION.json","章节审查/CHxxx_GIT_REVIEW_RECEIPT.json","audits/AI_TEXTURE_SCAN_CHxxx[_CHyyy].json","evidence/CHxxx/CHAPTER_EVIDENCE_BUNDLE.json"],
-      "conditional_artifacts": ["audits/PROJECT_REQUIREMENTS_COMPLIANCE_CHxxx[_CHyyy].json","audits/ISOLATED_CODEX_REVIEW_CHxxx[_CHyyy].json","工程元数据/BOOK_VOICE_CARD.json","检查点/WEB_SESSION_HANDOFF_CHxxx.json"]
+    "P5_STORY_STAGE": {
+      "next": "P6_PUBLICATION_PACKAGE_OR_P7_CHAPTER_PRODUCTION",
+      "required_artifacts": [
+        "PROJECT_STATE.current_story_stage_ref"
+      ]
     },
-    "P8_ROLLING_DETAIL": {"next": "P5_STORY_STAGE", "required_artifacts": ["VOLUME_DEEP_REVIEW","UPDATED_L1_卷层/CURRENT_VOLUME.json","NEXT_VOLUME_STORY_STAGE_FILES"]},
-    "P9_UPLOAD_AND_FINISH": {"next": "COMPLETE", "required_artifacts": ["UPLOAD_AUTHORIZATION","FINAL_BOOK_REVIEW","EDITORIAL_READINESS_REVIEW"]}
+    "P6_PUBLICATION_PACKAGE": {
+      "next": "P7_CHAPTER_PRODUCTION",
+      "required_artifacts": [
+        "工程元数据/PUBLICATION_PACKAGE.json"
+      ],
+      "human_decision": "PUBLICATION_PACKAGE_CONFIRMATION"
+    },
+    "P7_CHAPTER_PRODUCTION": {
+      "next": "P8_ROLLING_DETAIL_OR_CONTINUE_OR_TERMINAL_COMPLETE",
+      "required_artifacts": [
+        "章节合同/CHxxx_CONTRACT.json",
+        "章节授权/CHxxx_PREWRITE_AUTHORIZATION.json",
+        "章节审查/CHxxx_GIT_REVIEW_RECEIPT.json",
+        "audits/AI_TEXTURE_SCAN_CHxxx[_CHyyy].json",
+        "evidence/CHxxx/CHAPTER_EVIDENCE_BUNDLE.json"
+      ],
+      "conditional_artifacts": [
+        "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CHxxx[_CHyyy].json",
+        "audits/ISOLATED_CODEX_REVIEW_CHxxx[_CHyyy].json",
+        "工程元数据/BOOK_VOICE_CARD.json",
+        "检查点/WEB_SESSION_HANDOFF_CHxxx.json"
+      ],
+      "terminal_completion": {
+        "when": "L1_卷层/CURRENT_VOLUME.json current_volume.terminal_volume == true and the promoted chapter equals current_volume.chapter_to",
+        "state_updates": {
+          "book_complete": true,
+          "chapter_production_authorized": false,
+          "next_action": "BOOK_COMPLETE_NO_FURTHER_CHAPTERS"
+        },
+        "next_volume_required": false,
+        "publication_authorization_implied": false
+      }
+    },
+    "P8_ROLLING_DETAIL": {
+      "next": "P5_STORY_STAGE",
+      "required_artifacts": [
+        "VOLUME_DEEP_REVIEW",
+        "UPDATED_L1_卷层/CURRENT_VOLUME.json",
+        "NEXT_VOLUME_STORY_STAGE_FILES"
+      ]
+    },
+    "P9_UPLOAD_AND_FINISH": {
+      "next": "COMPLETE",
+      "required_artifacts": [
+        "UPLOAD_AUTHORIZATION",
+        "FINAL_BOOK_REVIEW",
+        "EDITORIAL_READINESS_REVIEW"
+      ]
+    }
   },
   "transition_rule": "The current phase may advance only when all required and applicable conditional artifacts exist and applicable human decisions are confirmed. For projects confirmed at or after 2026-08-16T12:36:00+08:00, P1 may carry the exact literal UNDECIDED only in genre, main_line and romance_level while target_platform and channel remain concrete; PROJECT_BRIEF is immutable after bootstrap and its SHA256 is bound in the bootstrap receipt. If P1 genre is UNDECIDED, P2 may perform cross-genre concept exploration within the confirmed platform/channel and hard constraints. Before P4, CREATIVE_CORE must lock concrete genre, subgenre, main_line and romance_level and none may remain UNDECIDED. New books subject to the full-KB retrieval/reuse gate may not enter P3 until the deterministic structured knowledge index has been fully traversed, all required planning duties have explicit reuse-or-gap decisions, duplicate full-teardown screening has passed, and every P3 option has a KB_CONSUMPTION_RECEIPT that accounts for every retrieval top hit as consumed or explicitly rejected. Before P4 drafting, projects subject to the character-name gate must bind every core role to a >=20-name candidate pool, pass registered full-name and given-name collision checks, pass own-repository fallback scans for both full names and multi-character given names, and register the selected core names. Global traversal of raw sample full text is forbidden; only relevant abstract knowledge may enter planning context.",
   "major_change_transition": "Any major-change trigger returns the project to P4_MASTER_PLAN and requires a new human change receipt.",

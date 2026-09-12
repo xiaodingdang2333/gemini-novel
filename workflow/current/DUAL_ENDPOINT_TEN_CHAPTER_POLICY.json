@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "4.0.0",
+  "status": "CANONICAL_ACTIVE",
+  "policy_id": "DUAL_ENDPOINT_LONG_MEMORY_TEN_CHAPTER_4_0_0",
+  "roles": {
+    "web": [
+      "planning",
+      "prose",
+      "per_chapter_self_review",
+      "fact_delta",
+      "batch_working_memory",
+      "targeted_prose_revision"
+    ],
+    "server_deterministic": [
+      "git",
+      "schema",
+      "length",
+      "hash",
+      "artifact",
+      "memory_continuity",
+      "checkpoint",
+      "promotion"
+    ],
+    "server_codex": [
+      "one_strong_review_per_ten_chapter_boundary",
+      "targeted_recheck_only_after_findings"
+    ]
+  },
+  "memory": {
+    "formal_ref": "工程元数据/长期记忆.json",
+    "working_ref": "工程元数据/批次工作记忆.json",
+    "required_long_term_sections": [
+      "facts",
+      "character_states",
+      "relationships",
+      "knowledge_boundaries",
+      "open_tasks",
+      "open_debts",
+      "foreshadowing",
+      "promises",
+      "causal_chains"
+    ],
+    "working_memory_must_be_contiguous": true,
+    "read_before_every_chapter": true,
+    "update_after_every_chapter": true,
+    "formal_schema_ref": "workflow/current/LONG_TERM_MEMORY.schema.json",
+    "working_schema_ref": "workflow/current/BATCH_WORKING_MEMORY.schema.json",
+    "history_index_required": true,
+    "selective_historical_reread_sections": [
+      "character_states",
+      "relationships",
+      "knowledge_boundaries",
+      "open_tasks",
+      "open_debts",
+      "foreshadowing",
+      "promises",
+      "causal_chains"
+    ],
+    "working_row_requires": [
+      "chapter",
+      "draft_sha256",
+      "review_ref",
+      "review_sha256",
+      "review_result",
+      "review_origin",
+      "fact_delta"
+    ],
+    "four_zero_new_fact_delta_field_count": 13,
+    "prewrite_authorization_binds": [
+      "formal_long_term_memory_sha256",
+      "semantic_batch_working_memory_prefix_sha256",
+      "recent_formal_prose_sha256",
+      "prior_candidate_prose_sha256"
+    ]
+  },
+  "cadence": {
+    "opening_machine_checkpoint": 3,
+    "machine_checkpoint_interval": 5,
+    "server_codex_review_interval": 10,
+    "formal_promotion_interval": 10,
+    "volume_end_extra_codex": false,
+    "hundred_chapter_extra_codex": false
+  }
+}

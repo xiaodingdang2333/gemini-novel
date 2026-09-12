@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .semantic_review import SemanticReviewResult
-from .semantic_evidence import validate_fact_delta
+from .semantic_evidence import validate_four_zero_fact_delta, validate_legacy_fact_delta
 from .validation_plan import ValidationPlanError, resolve_chapter_artifact
 
 GIT_REVIEW_RECEIPT = "GIT_REVIEW_RECEIPT"
@@ -57,6 +57,7 @@ def _invalid_result(
     receipt_sha256: str | None = None,
     draft_sha256: str | None = None,
     dimensions: dict[str, dict[str, Any]] | None = None,
+    receipt_schema_version: str | None = None,
     owner_approval_status: str | None = None,
     owner_approval_scopes: tuple[str, ...] = (),
 ) -> SemanticReviewResult:
@@ -65,6 +66,7 @@ def _invalid_result(
         review_mode=GIT_REVIEW_RECEIPT,
         executor=REVIEWER_TYPE,
         dimensions=dimensions or {},
+        receipt_schema_version=receipt_schema_version,
         required_revisions=tuple(dict.fromkeys(reasons)),
         receipt_path=str(receipt_path) if receipt_path else None,
         receipt_sha256=receipt_sha256,
@@ -221,6 +223,7 @@ def load_and_validate_receipt(
     draft_path: Path,
     required_dimensions: tuple[str, ...],
     receipt_path: Path | None = None,
+    semantic_review_executor: str | None = None,
 ) -> SemanticReviewResult:
     """Fail-closed validation of a chapter-specific semantic review receipt."""
     try:
@@ -266,7 +269,7 @@ def load_and_validate_receipt(
         "review_execution", "dimensions", "fact_delta", "findings", "owner_approval",
     }
     schema_version = payload.get("schema_version")
-    if set(payload) - allowed_fields or schema_version not in {"2.0", "2.1"}:
+    if set(payload) - allowed_fields or schema_version not in {"2.0", "2.1", "2.2"}:
         reasons.append("SEMANTIC_REVIEW_RECEIPT_SCHEMA_INVALID")
     if schema_version == "2.0" and "fact_delta" in payload:
         reasons.append("SEMANTIC_REVIEW_RECEIPT_SCHEMA_INVALID")
@@ -281,11 +284,8 @@ def load_and_validate_receipt(
         reasons.append("SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH")
     if payload.get("draft_byte_count") != len(draft_bytes):
         reasons.append("SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH")
-    expected_reviewer_type = (
-        SERVER_REVIEWER_TYPE
-        if manifest.get("semantic_review_executor") == "SERVER_CODEX"
-        else REVIEWER_TYPE
-    )
+    effective_executor = semantic_review_executor or manifest.get("semantic_review_executor")
+    expected_reviewer_type = SERVER_REVIEWER_TYPE if effective_executor == "SERVER_CODEX" else REVIEWER_TYPE
     if payload.get("reviewer_type") != expected_reviewer_type:
         reasons.append("SEMANTIC_REVIEW_REVIEWER_TYPE_INVALID")
 
@@ -329,10 +329,13 @@ def load_and_validate_receipt(
                 borderline_dimensions.append(name)
         all_dimension_messages.extend(messages)
 
-    if schema_version == "2.1":
+    if schema_version in {"2.1", "2.2"}:
         if set(dimensions) != set(required_dimensions):
             reasons.append("SEMANTIC_REVIEW_DIMENSION_SCOPE_NOT_EXACT")
-        reasons.extend(validate_fact_delta(payload.get("fact_delta")))
+        if schema_version == "2.2":
+            reasons.extend(validate_four_zero_fact_delta(payload.get("fact_delta")))
+        else:
+            reasons.extend(validate_legacy_fact_delta(payload.get("fact_delta")))
 
     normalized = [message.casefold() for message in all_dimension_messages]
     duplicate_count = Counter(normalized).most_common(1)[0][1] if normalized else 0
@@ -369,6 +372,7 @@ def load_and_validate_receipt(
             receipt_sha256=receipt_sha,
             draft_sha256=current_draft_sha,
             dimensions=dimensions,
+            receipt_schema_version=str(schema_version) if schema_version is not None else None,
             owner_approval_status=approval_status,
             owner_approval_scopes=approval_scopes_tuple,
         )
@@ -377,7 +381,8 @@ def load_and_validate_receipt(
         review_mode=GIT_REVIEW_RECEIPT,
         executor=expected_reviewer_type,
         dimensions=dimensions,
-        fact_delta=dict(payload["fact_delta"]) if schema_version == "2.1" else None,
+        receipt_schema_version=str(schema_version) if schema_version is not None else None,
+        fact_delta=dict(payload["fact_delta"]) if schema_version in {"2.1", "2.2"} else None,
         receipt_path=str(path.relative_to(project_root).as_posix()),
         receipt_sha256=receipt_sha,
         draft_sha256=current_draft_sha,
