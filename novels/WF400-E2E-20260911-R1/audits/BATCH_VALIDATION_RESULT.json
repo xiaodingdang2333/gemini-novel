@@ -2,17 +2,15 @@
   "schema_version": "1.1",
   "project_id": "WF400-E2E-20260911-R1",
   "branch": "novel/零号用水户",
-  "source_commit": "f7ff2c0981d45a361b90940078a57cb4b4e79236",
-  "fingerprint": "84993d0e88c655798098dd69ed2f715c03b76e0d03f42bc49ee7720e4aa897e8",
+  "source_commit": "a77d8c4a69965151b0a3f7f4c8370b215e90d4b3",
+  "fingerprint": "01fabc394ba807a4ad0bc1a7ad20a79bed4b73e14081538554fdc5d5a15e9e88",
   "requested_range": "CH001-CH003",
   "promoted_range": null,
   "formal_until_before": 0,
   "formal_until_after": 0,
-  "status": "BLOCKED",
-  "first_blocked_chapter": "CH001",
-  "blocking_reasons": [
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
-  ],
+  "status": "MACHINE_CHECKED",
+  "first_blocked_chapter": null,
+  "blocking_reasons": [],
   "chapter_results": [
     {
       "chapter": "CH001",
@@ -463,11 +461,11 @@
       }
     }
   ],
-  "checked_at": "2026-09-12T01:24:55.755802+00:00",
+  "checked_at": "2026-09-12T01:29:59.400935+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": true,
+    "repair_required": false,
     "chapter_bindings": {
       "CH001": {
         "draft_ref": "草稿/CH001_系统里多了一个“0”.md",
@@ -497,18 +495,8 @@
       "CH003": "3203742db710cc9c81459fff057a3ce68bb5fe45f789eb823e5897781f9fad10"
     },
     "candidate_batch_sha256": "5346e1181d5299b66e470a0d54d5c1b4bc34d0b88d77e2aa31297420e8b58e2e",
-    "requirements_sha256": "06769d793c5d8dc8736f87247f2a160e694fbd0edb411236660b27f1314009bc",
-    "expected_project_requirements_compliance": {
-      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH003.json",
-      "range": "CH001_CH003",
-      "requirements_sha256": "06769d793c5d8dc8736f87247f2a160e694fbd0edb411236660b27f1314009bc",
-      "chapter_sha256": {
-        "CH001": "dad25b5016cd52cb9c9b913f9a53010020033a46808444d26a32840fab0d5a3a",
-        "CH002": "ba181a3cbd9eb83c57826008ac1f41869ca45f3ffddc79cf26271dd374b188cf",
-        "CH003": "3203742db710cc9c81459fff057a3ce68bb5fe45f789eb823e5897781f9fad10"
-      },
-      "required_result": "PASS"
-    },
+    "requirements_sha256": null,
+    "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",
