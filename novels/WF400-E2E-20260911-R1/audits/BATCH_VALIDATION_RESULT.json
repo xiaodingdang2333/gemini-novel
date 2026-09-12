@@ -2,16 +2,16 @@
   "schema_version": "1.1",
   "project_id": "WF400-E2E-20260911-R1",
   "branch": "novel/零号用水户",
-  "source_commit": "1aa74b57f4ae616f5bb0a65ace8da764e6d27fb0",
-  "fingerprint": "cb6d53710f6fc3fe4f2f5154999e8dec32961f49fc1e587ae8772841e0c47353",
+  "source_commit": "e1c6e65cd5f8974264af0f5647287a2e3ee79d7d",
+  "fingerprint": "86adf7ea2d184e7f2ec0588a7d42a114f87a4a2de6d62536fd928dd0b341383c",
   "requested_range": "CH001-CH010",
   "promoted_range": null,
   "formal_until_before": 0,
   "formal_until_after": 0,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH001",
+  "first_blocked_chapter": null,
   "blocking_reasons": [
-    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "PROMOTION_DISABLED_BY_MODE"
   ],
   "chapter_results": [
     {
@@ -169,17 +169,17 @@
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2477,
+        "measured": 2482,
         "minimum": 2000,
         "maximum": 3300,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "5dd646a164ce942dc2a16b7e37875100712ae5dae03fe1f626721f99ac032e25"
+        "body_sha256": "9f866998ee420eab5c042bf81b0dd72aab019c92fca455b54a379ca290ca1638"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2477,
+        "measured": 2482,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -249,7 +249,7 @@
             "历史趋势显示在系统出现“0号”字段以前，东片总量与正式用户分项之间已经存在未归属差额。",
             "旧厂区附近一个缺失完整资产卡的旧压力点仍持续上传非零数据。",
             "现场状态、旧压力点和零号差额共同表明现行数字管网可能漏掉一段仍参与运行的连接。",
-            "东片新旧管网原计划9月14日凌晨切换，既定影响范围按现行管网图计算；固定日期成为后续调查的工程期限基准。"
+            "9月11日凌晨调查进入第二章时，东片新旧管网原计划9月14日凌晨切换，约三天后的固定窗口成为后续调查的工程期限基准。"
           ],
           "debts_opened": [
             "旧厂区未知连接的历史竣工图、改造图与资产移交路径尚未找到。",
@@ -291,8 +291,8 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH002_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "cdc75cd8bd9a0e1abaf0b288e3889555804822b65f96dae2845ebf1576b8dfd0",
-        "draft_sha256": "ab49d6115b9fb4e68110a3b70ed91666cf9af644b264a2bc98c26d47d5a0b9fb",
+        "receipt_sha256": "b797e58b7d1ae8be002bd5433d8b8b080e1f77276e7ce186307d0b06c5c1367a",
+        "draft_sha256": "d6bfdc55ef3b86ac616cb1f5c1f551933453f22416cb346a104ee0e9839ac57c",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -302,8 +302,8 @@
       "draft_binding": {
         "draft_ref": "草稿/CH002_图上没有这根管.md",
         "status": "BOUND",
-        "raw_sha256": "ab49d6115b9fb4e68110a3b70ed91666cf9af644b264a2bc98c26d47d5a0b9fb",
-        "byte_count": 7702,
+        "raw_sha256": "d6bfdc55ef3b86ac616cb1f5c1f551933453f22416cb346a104ee0e9839ac57c",
+        "byte_count": 7711,
         "line_count": 285
       }
     },
@@ -318,17 +318,17 @@
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2852,
+        "measured": 2854,
         "minimum": 2000,
         "maximum": 3300,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "28a59f533ab382e814a22fd09eee0faf1945be12a26c0091fa906d98a8238f43"
+        "body_sha256": "922886eb95471a33471bb118b0ca7892028399f14233c4d8bfc20e9cffc81018"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2852,
+        "measured": 2854,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -399,7 +399,8 @@
             "经审批的可回退受控验证中，现场状态变化后零号流量持续收缩、东片压力关系同步改变，旧厂区边缘旧表房压力点也离开基线；恢复后零号、东片压力关系和旧表房压力均回到原有区间。",
             "可重复的变化与恢复证明零号背后存在真实水力连接，可排除单纯界面虚构。",
             "早期纸质目录出现“应急联络，临时”的历史备注，但没有正式编号、完整图纸或后续资产移交结论。",
-            "9月14日凌晨的东片新旧管切换方案不能继续把未知连接视为不存在的边界。"
+            "9月14日凌晨的东片新旧管切换方案不能继续把未知连接视为不存在的边界。",
+            "本章明确发生在9月11日下午并延续到当晚/9月12日凌晨，第一次受控验证仍早于原定9月14日切换窗口。"
           ],
           "debts_opened": [
             "未知连接完整走向、最初建设原因的具体细节、后续资产归属与维护责任仍未确认。",
@@ -446,8 +447,8 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH003_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "3dfd115dc87587d29047ebb83b7ed59255bb48fac947ff572a23f8dcc497bc5e",
-        "draft_sha256": "5e58767d649e07fedf905dfd051181a52d38ad4b3c104c5c78a098d0575187bd",
+        "receipt_sha256": "a6d143067baade4a5850297c5bb508a2ace0f588f60a1e02adf02b19d3f5ab72",
+        "draft_sha256": "8f3fbcf72eb0c20ba80d8d77198bc494bb4a2820190d93c1904f5888c8d9b0f9",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -457,7 +458,7 @@
       "draft_binding": {
         "draft_ref": "草稿/CH003_第一次关阀试验.md",
         "status": "BOUND",
-        "raw_sha256": "5e58767d649e07fedf905dfd051181a52d38ad4b3c104c5c78a098d0575187bd",
+        "raw_sha256": "8f3fbcf72eb0c20ba80d8d77198bc494bb4a2820190d93c1904f5888c8d9b0f9",
         "byte_count": 8809,
         "line_count": 287
       }
@@ -473,17 +474,17 @@
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2351,
+        "measured": 2356,
         "minimum": 2000,
         "maximum": 3300,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "91e9b426b6ccfef6135fc03238ebc5fede800a08f3ae4301a121dbf763fb694f"
+        "body_sha256": "40dd00e1c6513f284d6d3722ffe99a9441a84df8f8155a22dd783f512024d071"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2351,
+        "measured": 2356,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -554,7 +555,8 @@
             "后续移交清册只有“临时供水措施已清理”的项目级结论，没有逐项拆除附件，无法证明这条历史联络已经物理拆除。",
             "历史铅笔线经过的走廊靠近9月14日凌晨新旧管切换施工范围，因此原先按现行图计算的影响边界需要补充调查后重算。",
             "现场调查在历史走廊附近发现现行资产图没有编号的旧检修空间迹象，位置与铅笔线末端接近但不能按旧图直接定位。",
-            "施工期材料附表存在被合并进“临时供水设施”总项的老规格调节类部件，安装位置和资产编号均缺失。"
+            "施工期材料附表存在被合并进“临时供水设施”总项的老规格调节类部件，安装位置和资产编号均缺失。",
+            "9月12日早晨至下午，团队完成纸质工作图核查和施工边界碰头，时间连续承接前一夜验证。"
           ],
           "debts_opened": [
             "无编号旧检修空间内部的具体连接、设施类型和当前状态尚未确认。",
@@ -602,8 +604,8 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH004_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "959cd0501f34ceb5a0282103fc59e5ac7c42675c585bc0cf9433eb5d8dc717a3",
-        "draft_sha256": "dd224528f0096977ed9c4af30a1b41881ada13f6c85f9a0e31a98acbd2f12456",
+        "receipt_sha256": "3b20606a3528b9577ecfb4c28669eab4a85bb8bf6c1f54bee7232b9119124940",
+        "draft_sha256": "1a6fac2665e25b01e545a7f2d53e563a07bcc9c152df1a03565ff07bd183cf0a",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -613,8 +615,8 @@
       "draft_binding": {
         "draft_ref": "草稿/CH004_图纸边上的铅笔线.md",
         "status": "BOUND",
-        "raw_sha256": "dd224528f0096977ed9c4af30a1b41881ada13f6c85f9a0e31a98acbd2f12456",
-        "byte_count": 7239,
+        "raw_sha256": "1a6fac2665e25b01e545a7f2d53e563a07bcc9c152df1a03565ff07bd183cf0a",
+        "byte_count": 7248,
         "line_count": 169
       }
     },
@@ -629,17 +631,17 @@
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2506,
+        "measured": 2518,
         "minimum": 2000,
         "maximum": 3300,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "89009271b76badb1f465ec90a4d9fd2b88b536053ab7ed0584f47cc21d32b8d7"
+        "body_sha256": "3851ec74a68611dcae80bedf5d647ee3af387fb3b8a09388b1068f6614c87e3a"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2506,
+        "measured": 2518,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -711,7 +713,7 @@
             "井室内旧部件外形与施工期材料附表中的调节类部件相近，形成“历史联络可能带调节节点”的证据方向，但型号和功能参数未确认。",
             "早期运行交接便笺留下“高峰时保东片，低峰回平衡”的局部运行语义，且没有设备编号、维护周期和后续接管主体。",
             "资产系统、维护系统和最近十年计划性巡检清单均没有该旧井节点的正式资产记录。",
-            "旧改项目组因未知资产风险把原定9月14日凌晨的切换正式顺延到9月18日凌晨，夜间施工班组、占道和联调窗口重排，新增费用进入项目变更单。"
+            "9月13日下午四点半、早于原定9月14日凌晨窗口，旧改项目组因未知资产风险正式把切换顺延到9月18日凌晨；夜间施工班组、占道和联调窗口重排，新增费用进入项目变更单。"
           ],
           "debts_opened": [
             "无编号旧井节点的正式资产归属、维护责任、操作权限和应急处置责任均未建立。",
@@ -762,8 +764,8 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH005_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "37358827ae42a769058b3a8ca4eed936eee71f4be0954fbad8f6cb227006f12a",
-        "draft_sha256": "089ec7a8af68578620f1aede1f5375007bcdd35a48b4eff1a2b714a079b8a652",
+        "receipt_sha256": "5699593c2c0af272105935de9637ef5ce9ab9faee544ec94b96de77d850d033c",
+        "draft_sha256": "b315eba816bd79d5841bdea1d420fa5d11e36bd1cb5fb342869b9a4f256da88a",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -773,8 +775,8 @@
       "draft_binding": {
         "draft_ref": "草稿/CH005_那口没有编号的井.md",
         "status": "BOUND",
-        "raw_sha256": "089ec7a8af68578620f1aede1f5375007bcdd35a48b4eff1a2b714a079b8a652",
-        "byte_count": 7740,
+        "raw_sha256": "b315eba816bd79d5841bdea1d420fa5d11e36bd1cb5fb342869b9a4f256da88a",
+        "byte_count": 7764,
         "line_count": 207
       }
     },
@@ -789,17 +791,17 @@
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 3143,
+        "measured": 3148,
         "minimum": 2000,
         "maximum": 3300,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "5f9feb77d3a44cbc7ad11e2ca5551ac583a6b432fa7baf05037a0bbe80bae970"
+        "body_sha256": "4b45d949437e1608c968e8e3d6b3e66f126adc045f2ff6d411779e5bb4e98e49"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 3143,
+        "measured": 3148,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -871,7 +873,8 @@
             "第二次分区验证被限定为有审批、可回退、有居民影响上限和终止条件的受控验证，目的从寻找零号改为确认实际影响边界。",
             "旧阀门方向台账存在纸质更正与后续电子转录不一致，电子版本可能遗漏历史更正。",
             "两个高层小区已收到可能出现短时压力波动的事前通知，通知内容明确验证原因、可能影响和超出预计后的优先处置。",
-            "旧台账冲突复核后，沈泊川签字同意把东侧三栋列为提前通知与加强观察区、但不列入预判直接影响区；该边界主要依据电子方向，同时明确纸质更正尚未排除。"
+            "旧台账冲突复核后，沈泊川签字同意把东侧三栋列为提前通知与加强观察区、但不列入预判直接影响区；该边界主要依据电子方向，同时明确纸质更正尚未排除。",
+            "9月14日上午联合责任会议发生在延期决定之后，讨论对象已经是9月18日凌晨的新窗口。"
           ],
           "debts_opened": [
             "旧阀门台账纸质更正与电子转录不一致的原因和现场真实方向尚未完全核实。",
@@ -920,8 +923,8 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH006_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "5fbe827844881bae524f464eac427d3b3d99cbca9fd967df36a3fc387fbfee7d",
-        "draft_sha256": "3ce6095e6e9cdb84b94fa1136aaa1b7d1b49ed99822a81429c57b3d64f77b31f",
+        "receipt_sha256": "868ca9aea9eaa1a73e48232536a93d44908a0f3936cab5679119b6bf4a4c7e97",
+        "draft_sha256": "5171d790773112a067e19210dce8c7f82065f2a3623be445f9a74512a2f263d0",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -931,8 +934,8 @@
       "draft_binding": {
         "draft_ref": "草稿/CH006_谁有权打开一个不存在的阀室.md",
         "status": "BOUND",
-        "raw_sha256": "3ce6095e6e9cdb84b94fa1136aaa1b7d1b49ed99822a81429c57b3d64f77b31f",
-        "byte_count": 9738,
+        "raw_sha256": "5171d790773112a067e19210dce8c7f82065f2a3623be445f9a74512a2f263d0",
+        "byte_count": 9747,
         "line_count": 279
       }
     },
@@ -947,17 +950,17 @@
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2880,
+        "measured": 2886,
         "minimum": 2000,
         "maximum": 3300,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "d22fa3759198001701d1bd4809d6943728c566c7f13c5871f2b182a9f36a58d3"
+        "body_sha256": "e1b7258ccd1780dd878a3366799487b392004e43a57e3b97170a36161844c3e8"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2880,
+        "measured": 2886,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -1029,7 +1032,8 @@
             "纸质方向更正对应过一次老片区道路改造，后续集中建库只录入主表，附页更正没有完整进入电子台账。",
             "社区说明会上沈泊川公开承认技术边界判断有错，并承诺未查清原因前不会复用同一套边界。",
             "历史附页出现“临时联络保留，待后续资产接收确认”，但没有最终接收单位签章。",
-            "9月18日凌晨的顺延切换窗口在事故复盘后保持不再顺延，项目必须在剩余时间内完成真实边界和资产决策。"
+            "9月18日凌晨的顺延切换窗口在事故复盘后保持不再顺延，项目必须在剩余时间内完成真实边界和资产决策。",
+            "第二次验证与扩大停水明确发生在9月15日，事故复盘后9月18日凌晨窗口仍不再顺延。"
           ],
           "debts_opened": [
             "“待后续资产接收确认”在后续行政和资产交接中由谁接手、为什么没有完成仍待追查。",
@@ -1081,8 +1085,8 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH007_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "4deb8750d77fabf00c5ce0e562bb33bcd95ee094e6d59545d98fc3dbd48763cb",
-        "draft_sha256": "b1f8ecf1265e48b2da8eb46c1e725e5c18d848f78cd10167d269c05fcf52641d",
+        "receipt_sha256": "a09b2ceb1da75522c35f675803cc963b265b9efef8b6adca00189cd328adbe74",
+        "draft_sha256": "0031fe7d8139a5a511e3e694ab46e4e85bacdb69ec129698576efeb4ea750f7d",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1092,8 +1096,8 @@
       "draft_binding": {
         "draft_ref": "草稿/CH007_一次错误的扩大停水.md",
         "status": "BOUND",
-        "raw_sha256": "b1f8ecf1265e48b2da8eb46c1e725e5c18d848f78cd10167d269c05fcf52641d",
-        "byte_count": 8996,
+        "raw_sha256": "0031fe7d8139a5a511e3e694ab46e4e85bacdb69ec129698576efeb4ea750f7d",
+        "byte_count": 9008,
         "line_count": 324
       }
     },
@@ -1108,17 +1112,17 @@
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2882,
+        "measured": 2884,
         "minimum": 2000,
         "maximum": 3300,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "383e24d6ba0122408f6451258b224943ddd457e58465385bcc4fdfbbc457b086"
+        "body_sha256": "d89a1950bc1c103b4a908dbea576964a62cdd458633a4786d17d6f40cb456f74"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2882,
+        "measured": 2884,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -1189,7 +1193,8 @@
             "行政边界调整时只有正式编号资产进入移交明细，无编号临时联络被留给“另行核定”。",
             "道路改造、数字建库和后续隐患建议都曾再次看见该设施问题，却分别留下“待接收”“待补证”“结合后续改造”等未闭合状态。",
             "部分老检修人员通过‘旧厂口’‘老联络’等口头称呼知道该设施有运行价值，但口头经验从未转化成统一资产身份。",
-            "系统升级后未匹配正式资产对象的总量差额会落到临时占位对象0；其中可能同时包含计量残差、未归属支路等多种来源，历史联络只能解释与现场状态反复同步的可辨认部分。"
+            "系统升级后未匹配正式资产对象的总量差额会落到临时占位对象0；其中可能同时包含计量残差、未归属支路等多种来源，历史联络只能解释与现场状态反复同步的可辨认部分。",
+            "历史交接链重建发生在9月16日上午；资产接管条件、绕行成本和当晚最终功能测试三线并行，仍在9月18日窗口之前。"
           ],
           "debts_opened": [
             "在计划切换后的压力条件下，历史联络是否仍具有值得保留的备用平衡价值尚需最终功能验证。",
@@ -1241,8 +1246,8 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH008_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "29dacb1b7925246da266d76006bc164f23e43426a9223a893fac413bef76ef2c",
-        "draft_sha256": "49f3e8b9a05d482a1ff6f539e9667507c2de39e5bd4f2c3d5098d176c51df6a4",
+        "receipt_sha256": "6c3dc87b95be3366814ae27f7efcf6ede08e213dee6f0038c183cbab9c97d5da",
+        "draft_sha256": "7caaa535f43a8155d61b62473cf6ab7c068b0f68a6895232ffffcde62be1f838",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1252,7 +1257,7 @@
       "draft_binding": {
         "draft_ref": "草稿/CH008_每一代人都以为下一代会处理.md",
         "status": "BOUND",
-        "raw_sha256": "49f3e8b9a05d482a1ff6f539e9667507c2de39e5bd4f2c3d5098d176c51df6a4",
+        "raw_sha256": "7caaa535f43a8155d61b62473cf6ab7c068b0f68a6895232ffffcde62be1f838",
         "byte_count": 9004,
         "line_count": 332
       }
@@ -1268,17 +1273,17 @@
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2679,
+        "measured": 2687,
         "minimum": 2000,
         "maximum": 3300,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "608add136c994eefb7bb1b9bbd67d7a077c31ada903380f8f7e8f344ba5c1a2d"
+        "body_sha256": "187be166c5695a71bc8dde66c1898e09fb970b2d13711ebbe5ed3bae7082dd0d"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2679,
+        "measured": 2687,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -1296,7 +1301,7 @@
           "continuity": {
             "result": "PASS",
             "findings": [
-              "承接CH008保留/拆除二选一和CH007居民代价，完成CH009功能价值验证但把正式资产化准确留到CH010。"
+              "时间锚点统一为9月16日下午至9月17日凌晨；标题改为“最后一次功能验证”，本章完成验证但不越过9月18日正式切换窗口。"
             ]
           },
           "character_consistency": {
@@ -1349,7 +1354,8 @@
             "最后一次功能验证被限定为回答历史联络在接近新管切换后的压力条件下是否仍具有备用平衡价值。",
             "测试前上游泵站一次正常计划调整提前生效，零号随压力条件变化提前抬升，不是事故、故障或未知人员操作。",
             "受控测试在修正后的居民影响边界内完成：不经过历史联络的正式管段对照组只随上游计划变化，历史走廊观察组则出现额外且可恢复的压力收敛与稳定性差异，未再发生超界居民影响。",
-            "CH009阶段结论是该未登记联络已构成切换方案必须显式处理的现实风险，足以进入工程决策，但还不能直接等同最终保留和资产接管。"
+            "CH009阶段结论是该未登记联络已构成切换方案必须显式处理的现实风险，足以进入工程决策，但还不能直接等同最终保留和资产接管。",
+            "最终功能验证从9月16日下午推进至9月17日凌晨，章内标题改为“最后一次功能验证”，与9月18日凌晨切换的剩余时间一致。"
           ],
           "debts_opened": [
             "正式接管主体、资产编号、维护责任和施工改线方案尚需CH010形成最终可执行闭环。",
@@ -1400,8 +1406,8 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH009_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "dca844b5af99759569783c8a18a8e1dc76eb95a82ef909584816c6c77350a202",
-        "draft_sha256": "298c9276fbce8b5fb3b6e71f71c6e2d7d5629fe9e266de27357997b40baa099c",
+        "receipt_sha256": "3078e7013b921b5861bd4dccf68a5282f6feaabb2625da6d19328e5e15a60c27",
+        "draft_sha256": "62841686c0c99781ef0d0e8c3ea829394599b63998b46ae86c8f3eba621e4ed6",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1411,8 +1417,8 @@
       "draft_binding": {
         "draft_ref": "草稿/CH009_三天后的新管切换.md",
         "status": "BOUND",
-        "raw_sha256": "298c9276fbce8b5fb3b6e71f71c6e2d7d5629fe9e266de27357997b40baa099c",
-        "byte_count": 8335,
+        "raw_sha256": "62841686c0c99781ef0d0e8c3ea829394599b63998b46ae86c8f3eba621e4ed6",
+        "byte_count": 8353,
         "line_count": 273
       }
     },
@@ -1427,17 +1433,17 @@
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 3223,
+        "measured": 3274,
         "minimum": 2000,
         "maximum": 3300,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "f2d5b4110b350ad0912b9c824e3900b1e25707ca91704743f6ed63923151023f"
+        "body_sha256": "f2ce9f83fa473b37a40571b431cc8652d976ee6b71232968078528d7fe416342"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 3223,
+        "measured": 3274,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -1455,7 +1461,7 @@
           "continuity": {
             "result": "PASS",
             "findings": [
-              "核心闭环覆盖现实管位、资产身份、责任、施工和监测归属；剩余型号/设定核验被明确绑定责任人、五个工作日期限与完成前用途限制，不再是无主债务。"
+              "本章明确发生在9月17日上午至傍晚，施工方案、资产责任与监测映射均在9月18日凌晨正式切换前闭合，剩余参数核验另有责任人、期限与用途限制。"
             ]
           },
           "character_consistency": {
@@ -1510,7 +1516,8 @@
             "系统映射更新只把由现场连接、受控验证和正常调度响应共同支持的监测贡献绑定到新资产；0号占位与历史记录仍保留，无法解释的总量差额继续作为未归属差额。",
             "CH007居民短时停水事件及其责任记录被明确保留在历史链中，没有因最终资产化成功而删除或弱化。",
             "旧改最终方案把该既有运行资产风险写入正式工程依据，历史联络从无主设施转为可维护、可巡检、可追溯的普通资产。",
-            "具体型号、当前设定和功能参数仍需五个工作日内由资产与运维共同做非操作性核验；完成前维持现状，额外用途必须继续走联合调度和审批。"
+            "具体型号、当前设定和功能参数仍需五个工作日内由资产与运维共同做非操作性核验；完成前维持现状，额外用途必须继续走联合调度和审批。",
+            "9月17日上午至傍晚完成第三/第四版施工方案、资产承接和监测映射确认，全部发生在9月18日凌晨正式切换之前；现场在最终方案签字前明确不提前进入切换。"
           ],
           "debts_opened": [],
           "debts_resolved": [
@@ -1564,8 +1571,8 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH010_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "8245c60fd7675b2bdfa111915b5072d78f1567b9d5ed341b9939bd58342d3d24",
-        "draft_sha256": "320367563770ce355a347f40ab20fe5c27df95deee114a159f5c7c048219813e",
+        "receipt_sha256": "a3c0f2c3f5c6273d0c75a726962414fb24fedb668963d67e70d318926eb2710d",
+        "draft_sha256": "73a0a5487ac19715cff700c60ee97adfd997c84a3b047facd1593043efdbfa30",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1575,13 +1582,13 @@
       "draft_binding": {
         "draft_ref": "草稿/CH010_给零号一个名字.md",
         "status": "BOUND",
-        "raw_sha256": "320367563770ce355a347f40ab20fe5c27df95deee114a159f5c7c048219813e",
-        "byte_count": 10040,
-        "line_count": 357
+        "raw_sha256": "73a0a5487ac19715cff700c60ee97adfd997c84a3b047facd1593043efdbfa30",
+        "byte_count": 10183,
+        "line_count": 359
       }
     }
   ],
-  "checked_at": "2026-09-12T09:57:21.781024+00:00",
+  "checked_at": "2026-09-12T10:29:04.379312+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
@@ -1597,80 +1604,80 @@
       "CH002": {
         "draft_ref": "草稿/CH002_图上没有这根管.md",
         "status": "BOUND",
-        "raw_sha256": "ab49d6115b9fb4e68110a3b70ed91666cf9af644b264a2bc98c26d47d5a0b9fb",
-        "byte_count": 7702,
+        "raw_sha256": "d6bfdc55ef3b86ac616cb1f5c1f551933453f22416cb346a104ee0e9839ac57c",
+        "byte_count": 7711,
         "line_count": 285
       },
       "CH003": {
         "draft_ref": "草稿/CH003_第一次关阀试验.md",
         "status": "BOUND",
-        "raw_sha256": "5e58767d649e07fedf905dfd051181a52d38ad4b3c104c5c78a098d0575187bd",
+        "raw_sha256": "8f3fbcf72eb0c20ba80d8d77198bc494bb4a2820190d93c1904f5888c8d9b0f9",
         "byte_count": 8809,
         "line_count": 287
       },
       "CH004": {
         "draft_ref": "草稿/CH004_图纸边上的铅笔线.md",
         "status": "BOUND",
-        "raw_sha256": "dd224528f0096977ed9c4af30a1b41881ada13f6c85f9a0e31a98acbd2f12456",
-        "byte_count": 7239,
+        "raw_sha256": "1a6fac2665e25b01e545a7f2d53e563a07bcc9c152df1a03565ff07bd183cf0a",
+        "byte_count": 7248,
         "line_count": 169
       },
       "CH005": {
         "draft_ref": "草稿/CH005_那口没有编号的井.md",
         "status": "BOUND",
-        "raw_sha256": "089ec7a8af68578620f1aede1f5375007bcdd35a48b4eff1a2b714a079b8a652",
-        "byte_count": 7740,
+        "raw_sha256": "b315eba816bd79d5841bdea1d420fa5d11e36bd1cb5fb342869b9a4f256da88a",
+        "byte_count": 7764,
         "line_count": 207
       },
       "CH006": {
         "draft_ref": "草稿/CH006_谁有权打开一个不存在的阀室.md",
         "status": "BOUND",
-        "raw_sha256": "3ce6095e6e9cdb84b94fa1136aaa1b7d1b49ed99822a81429c57b3d64f77b31f",
-        "byte_count": 9738,
+        "raw_sha256": "5171d790773112a067e19210dce8c7f82065f2a3623be445f9a74512a2f263d0",
+        "byte_count": 9747,
         "line_count": 279
       },
       "CH007": {
         "draft_ref": "草稿/CH007_一次错误的扩大停水.md",
         "status": "BOUND",
-        "raw_sha256": "b1f8ecf1265e48b2da8eb46c1e725e5c18d848f78cd10167d269c05fcf52641d",
-        "byte_count": 8996,
+        "raw_sha256": "0031fe7d8139a5a511e3e694ab46e4e85bacdb69ec129698576efeb4ea750f7d",
+        "byte_count": 9008,
         "line_count": 324
       },
       "CH008": {
         "draft_ref": "草稿/CH008_每一代人都以为下一代会处理.md",
         "status": "BOUND",
-        "raw_sha256": "49f3e8b9a05d482a1ff6f539e9667507c2de39e5bd4f2c3d5098d176c51df6a4",
+        "raw_sha256": "7caaa535f43a8155d61b62473cf6ab7c068b0f68a6895232ffffcde62be1f838",
         "byte_count": 9004,
         "line_count": 332
       },
       "CH009": {
         "draft_ref": "草稿/CH009_三天后的新管切换.md",
         "status": "BOUND",
-        "raw_sha256": "298c9276fbce8b5fb3b6e71f71c6e2d7d5629fe9e266de27357997b40baa099c",
-        "byte_count": 8335,
+        "raw_sha256": "62841686c0c99781ef0d0e8c3ea829394599b63998b46ae86c8f3eba621e4ed6",
+        "byte_count": 8353,
         "line_count": 273
       },
       "CH010": {
         "draft_ref": "草稿/CH010_给零号一个名字.md",
         "status": "BOUND",
-        "raw_sha256": "320367563770ce355a347f40ab20fe5c27df95deee114a159f5c7c048219813e",
-        "byte_count": 10040,
-        "line_count": 357
+        "raw_sha256": "73a0a5487ac19715cff700c60ee97adfd997c84a3b047facd1593043efdbfa30",
+        "byte_count": 10183,
+        "line_count": 359
       }
     },
     "chapter_sha256": {
       "CH001": "4f0c1b042bb0e5900e1b9a53dc010278e3f29507f8bdd596be803c6c35eff37f",
-      "CH002": "ab49d6115b9fb4e68110a3b70ed91666cf9af644b264a2bc98c26d47d5a0b9fb",
-      "CH003": "5e58767d649e07fedf905dfd051181a52d38ad4b3c104c5c78a098d0575187bd",
-      "CH004": "dd224528f0096977ed9c4af30a1b41881ada13f6c85f9a0e31a98acbd2f12456",
-      "CH005": "089ec7a8af68578620f1aede1f5375007bcdd35a48b4eff1a2b714a079b8a652",
-      "CH006": "3ce6095e6e9cdb84b94fa1136aaa1b7d1b49ed99822a81429c57b3d64f77b31f",
-      "CH007": "b1f8ecf1265e48b2da8eb46c1e725e5c18d848f78cd10167d269c05fcf52641d",
-      "CH008": "49f3e8b9a05d482a1ff6f539e9667507c2de39e5bd4f2c3d5098d176c51df6a4",
-      "CH009": "298c9276fbce8b5fb3b6e71f71c6e2d7d5629fe9e266de27357997b40baa099c",
-      "CH010": "320367563770ce355a347f40ab20fe5c27df95deee114a159f5c7c048219813e"
+      "CH002": "d6bfdc55ef3b86ac616cb1f5c1f551933453f22416cb346a104ee0e9839ac57c",
+      "CH003": "8f3fbcf72eb0c20ba80d8d77198bc494bb4a2820190d93c1904f5888c8d9b0f9",
+      "CH004": "1a6fac2665e25b01e545a7f2d53e563a07bcc9c152df1a03565ff07bd183cf0a",
+      "CH005": "b315eba816bd79d5841bdea1d420fa5d11e36bd1cb5fb342869b9a4f256da88a",
+      "CH006": "5171d790773112a067e19210dce8c7f82065f2a3623be445f9a74512a2f263d0",
+      "CH007": "0031fe7d8139a5a511e3e694ab46e4e85bacdb69ec129698576efeb4ea750f7d",
+      "CH008": "7caaa535f43a8155d61b62473cf6ab7c068b0f68a6895232ffffcde62be1f838",
+      "CH009": "62841686c0c99781ef0d0e8c3ea829394599b63998b46ae86c8f3eba621e4ed6",
+      "CH010": "73a0a5487ac19715cff700c60ee97adfd997c84a3b047facd1593043efdbfa30"
     },
-    "candidate_batch_sha256": "b733648f486e040b3ddcf6f6ce7651975107d2bdd31445d4e3802fc610392e3c",
+    "candidate_batch_sha256": "0908a8f87a6f8fb73f34f8cc6602f8ddd5081d791f426cdfcacfbc0850c9a849",
     "requirements_sha256": "06769d793c5d8dc8736f87247f2a160e694fbd0edb411236660b27f1314009bc",
     "expected_project_requirements_compliance": {
       "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH010.json",
@@ -1678,15 +1685,15 @@
       "requirements_sha256": "06769d793c5d8dc8736f87247f2a160e694fbd0edb411236660b27f1314009bc",
       "chapter_sha256": {
         "CH001": "4f0c1b042bb0e5900e1b9a53dc010278e3f29507f8bdd596be803c6c35eff37f",
-        "CH002": "ab49d6115b9fb4e68110a3b70ed91666cf9af644b264a2bc98c26d47d5a0b9fb",
-        "CH003": "5e58767d649e07fedf905dfd051181a52d38ad4b3c104c5c78a098d0575187bd",
-        "CH004": "dd224528f0096977ed9c4af30a1b41881ada13f6c85f9a0e31a98acbd2f12456",
-        "CH005": "089ec7a8af68578620f1aede1f5375007bcdd35a48b4eff1a2b714a079b8a652",
-        "CH006": "3ce6095e6e9cdb84b94fa1136aaa1b7d1b49ed99822a81429c57b3d64f77b31f",
-        "CH007": "b1f8ecf1265e48b2da8eb46c1e725e5c18d848f78cd10167d269c05fcf52641d",
-        "CH008": "49f3e8b9a05d482a1ff6f539e9667507c2de39e5bd4f2c3d5098d176c51df6a4",
-        "CH009": "298c9276fbce8b5fb3b6e71f71c6e2d7d5629fe9e266de27357997b40baa099c",
-        "CH010": "320367563770ce355a347f40ab20fe5c27df95deee114a159f5c7c048219813e"
+        "CH002": "d6bfdc55ef3b86ac616cb1f5c1f551933453f22416cb346a104ee0e9839ac57c",
+        "CH003": "8f3fbcf72eb0c20ba80d8d77198bc494bb4a2820190d93c1904f5888c8d9b0f9",
+        "CH004": "1a6fac2665e25b01e545a7f2d53e563a07bcc9c152df1a03565ff07bd183cf0a",
+        "CH005": "b315eba816bd79d5841bdea1d420fa5d11e36bd1cb5fb342869b9a4f256da88a",
+        "CH006": "5171d790773112a067e19210dce8c7f82065f2a3623be445f9a74512a2f263d0",
+        "CH007": "0031fe7d8139a5a511e3e694ab46e4e85bacdb69ec129698576efeb4ea750f7d",
+        "CH008": "7caaa535f43a8155d61b62473cf6ab7c068b0f68a6895232ffffcde62be1f838",
+        "CH009": "62841686c0c99781ef0d0e8c3ea829394599b63998b46ae86c8f3eba621e4ed6",
+        "CH010": "73a0a5487ac19715cff700c60ee97adfd997c84a3b047facd1593043efdbfa30"
       },
       "required_result": "PASS"
     },
