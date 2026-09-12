@@ -3,8 +3,8 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/哆啦A梦：小夫把道具玩明白了",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "da8cd9424a0f7ccbfe48c4b0b642a162ce9f735e",
-  "source_commit": "da8cd9424a0f7ccbfe48c4b0b642a162ce9f735e",
+  "input_commit": "1a7470edc9039a51392cf41e23e81678b2291b7a",
+  "source_commit": "1a7470edc9039a51392cf41e23e81678b2291b7a",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
@@ -16,13 +16,21 @@
   "processed_range": null,
   "promoted_range": null,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH001",
+  "first_blocked_chapter": "CH007",
   "blocking_reasons": [
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+    "WRITE_AUTHORIZATION_MISSING",
+    "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-parallel/runners/e939f4789f484559/worktrees/novel_哆啦A梦_小夫把道具玩明白了/novels/哆啦A梦：小夫把道具玩明白了/章节合同/CH007_LENGTH_CONTRACT.json",
+    "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID",
+    "SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID",
+    "SEMANTIC_REVIEW_DIMENSION_SCOPE_NOT_EXACT"
   ],
-  "batch_first_blocked_chapter": "CH001",
+  "batch_first_blocked_chapter": "CH007",
   "batch_blocking_reasons": [
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+    "WRITE_AUTHORIZATION_MISSING",
+    "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-parallel/runners/e939f4789f484559/worktrees/novel_哆啦A梦_小夫把道具玩明白了/novels/哆啦A梦：小夫把道具玩明白了/章节合同/CH007_LENGTH_CONTRACT.json",
+    "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID",
+    "SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID",
+    "SEMANTIC_REVIEW_DIMENSION_SCOPE_NOT_EXACT"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -966,10 +974,10 @@
       ]
     }
   ],
-  "fingerprint": "95d452ee841d1645a8f97c9300a4f9f2149b3ab3879d2fe73ae757dbf99cb9c0",
+  "fingerprint": "8466d83e96a4babf77680b03529593a40b2a49317205bb8a07bd15666a8fee3f",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-12T15:59:05.266509+00:00",
+  "checked_at": "2026-09-12T16:04:41.105497+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "5a365ce295b02f1eac5cda2ced50dc52f6ec5a34507e53c6d59d8fb1653e5dc0",
@@ -977,7 +985,7 @@
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
-    "status": "BLOCKED",
+    "status": "PASS",
     "range": "CH001_CH007",
     "legacy_default": false,
     "config": {
@@ -1016,7 +1024,20 @@
     },
     "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
     "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
-    "project_requirements_compliance": null,
+    "project_requirements_compliance": {
+      "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH007.json",
+      "sha256": "1816c8491ffbb486f04c55838cbc40faece6fd9957109650154499e81fd29318",
+      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+      "chapter_sha256": {
+        "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
+        "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
+        "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d",
+        "CH004": "b9b17849e1dd3a8ca828a733f00ceb2f215cb2a4a89b874be5a0da34ff2dfc38",
+        "CH005": "41561efe275d5313ce433f7d1ed3be8b2d2250b8859f5667e8a11a3118e64b97",
+        "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
+        "CH007": "700ed6e37d0a6162573bf63dd075d2a9022a73d86b6266b5f7181351f707f42c"
+      }
+    },
     "ai_texture_scan": {
       "ref": "audits/AI_TEXTURE_SCAN_CH001_CH007.json",
       "sha256": "e1e8fff3bf08c2836aeccbdbe854e7fec2c745c275e11524c14534c9dc721684",
@@ -1029,9 +1050,7 @@
       "deferred": false,
       "evidence": null
     },
-    "blocking_reasons": [
-      "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
-    ],
+    "blocking_reasons": [],
     "warnings": [],
     "chapter_sha256": {
       "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
@@ -1042,7 +1061,7 @@
       "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
       "CH007": "700ed6e37d0a6162573bf63dd075d2a9022a73d86b6266b5f7181351f707f42c"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH007_f5bbac9f62559a66.json",
-    "receipt_sha256": "96c793ef6e83bd50c731bd100740c37449bb11b99fd26b11837330a7de6cf6d3"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH007_9bf4913e8aade54e.json",
+    "receipt_sha256": "54d3f1ee8e1e95ea5ee17d64cec959df98b29356009a38ba2414ff51f6ad105a"
   }
 }
