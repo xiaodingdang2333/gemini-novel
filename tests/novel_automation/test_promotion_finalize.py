@@ -10,6 +10,7 @@ from scripts.novel_automation.promotion_finalize import (
     PromotionFinalizeError,
     _state_after_chapter,
     _rebuild_index_and_continuity,
+    _materialize_four_zero_canonical_artifacts,
     rollback_project_on_error,
 )
 
@@ -250,6 +251,62 @@ class PromotionFinalizeTests(unittest.TestCase):
             self.assertIsNone(continuity["continuity_inputs"]["content_review_sha256"])
             self.assertIsNone(continuity["continuity_inputs"]["source_review_sha256"])
             self.assertEqual(continuity["pending_fact_delta_refs"], [])
+
+    def test_four_zero_promotion_materializes_canonical_contract_and_authorization(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            project = Path(td) / "novels" / "Book"
+            for name in ("章节任务", "写作授权", "章节合同", "章节授权", "evidence/CH001"):
+                (project / name).mkdir(parents=True, exist_ok=True)
+            contract = {
+                "schema_version": "2.1",
+                "workflow_version": "4.0.0",
+                "project_id": "book",
+                "chapter_id": "CH001",
+                "contract_content_sha256": "a" * 64,
+            }
+            source_contract = project / "章节任务/CH001_TASK.json"
+            source_contract.write_text(json.dumps(contract, ensure_ascii=False), encoding="utf-8")
+            (project / "章节合同/CH001_CONTRACT.json").write_text(
+                json.dumps(contract, ensure_ascii=False), encoding="utf-8"
+            )
+            authorization = {
+                "schema_version": "1.0",
+                "workflow_version": "4.0.0",
+                "project_id": "book",
+                "chapter": "CH001",
+                "immutable_contract_ref": "章节任务/CH001_TASK.json",
+                "authorized_contract_sha256": "a" * 64,
+                "write_authorized": True,
+                "result": "AUTHORIZED",
+            }
+            (project / "写作授权/CH001_WRITE_AUTHORIZATION.json").write_text(
+                json.dumps(authorization, ensure_ascii=False), encoding="utf-8"
+            )
+            bundle = {
+                "schema_version": "3.1",
+                "contract_ref": "章节任务/CH001_TASK.json",
+                "authorization_ref": "写作授权/CH001_WRITE_AUTHORIZATION.json",
+            }
+            bundle_path = project / "evidence/CH001/CHAPTER_EVIDENCE_BUNDLE.json"
+            bundle_path.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+
+            _materialize_four_zero_canonical_artifacts(
+                project_root=project,
+                row={
+                    "chapter": "CH001",
+                    "task_path": "章节任务/CH001_TASK.json",
+                    "authorization_path": "写作授权/CH001_WRITE_AUTHORIZATION.json",
+                },
+            )
+
+            canonical_auth = json.loads(
+                (project / "章节授权/CH001_PREWRITE_AUTHORIZATION.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(canonical_auth["immutable_contract_ref"], "章节合同/CH001_CONTRACT.json")
+            self.assertEqual(canonical_auth["authorized_contract_sha256"], "a" * 64)
+            final_bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+            self.assertEqual(final_bundle["contract_ref"], "章节合同/CH001_CONTRACT.json")
+            self.assertEqual(final_bundle["authorization_ref"], "章节授权/CH001_PREWRITE_AUTHORIZATION.json")
 
     def test_project_tree_rolls_back_on_finalize_failure(self) -> None:
         with tempfile.TemporaryDirectory() as td:
