@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "PASS",
-  "range": "CH001_CH005",
+  "status": "BLOCKED",
+  "range": "CH001_CH010",
   "legacy_default": false,
   "config": {
     "opening_review_required": false,
@@ -36,39 +36,54 @@
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
   "project_requirements_effective_sha256": "c7f2d3e6b96b33ef94ffa4f08a1d4a06ace87029078fa78c0e033e6a251f0422",
   "project_requirements_compliance": {
-    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH005.json",
-    "sha256": "2e16ba1289ed243403725e6696fe93f73a4d0df6bb5f6509fccc3cd3d6d28e90",
+    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH010.json",
+    "sha256": "02efc25437489004fdbad18bec45c3a1217edc32bb3eb8d92f5c5e55401a4f26",
     "requirements_sha256": "06769d793c5d8dc8736f87247f2a160e694fbd0edb411236660b27f1314009bc",
     "chapter_sha256": {
       "CH001": "dad25b5016cd52cb9c9b913f9a53010020033a46808444d26a32840fab0d5a3a",
       "CH002": "ba181a3cbd9eb83c57826008ac1f41869ca45f3ffddc79cf26271dd374b188cf",
       "CH003": "3203742db710cc9c81459fff057a3ce68bb5fe45f789eb823e5897781f9fad10",
       "CH004": "ac1e67c0685fc93ef070c3c6cef9f8df055bb71965ba8194b2c9ef26212dcbea",
-      "CH005": "148f2390787f8f55a4db8fd304e6794f64bcf1e84a30b57b7d6fe55d296fba88"
+      "CH005": "148f2390787f8f55a4db8fd304e6794f64bcf1e84a30b57b7d6fe55d296fba88",
+      "CH006": "f11f112d0de762e8c1a7c2327743f9ee59d595f41f3bf017abcdf5b0c7879eab",
+      "CH007": "156a92e6a932be3dd7b94901c52781e40ed70e62c4f067226a1a65b22d098bab",
+      "CH008": "01c009d0f10efe35bbed7f0c4a05615984010af3ab4b8d65aad35da082dba643",
+      "CH009": "4a5ed704c68ce13746883a29691fecbf98c166c630a551967c78b597533251a3",
+      "CH010": "56d350a934d17da46ebbc6d8ecedf4b08beeb518b051c4c06b1b7c230034ca25"
     }
   },
   "ai_texture_scan": {
-    "ref": "audits/AI_TEXTURE_SCAN_CH001_CH005.json",
-    "sha256": "78a6b241606c056e9ad3a2830ef53664614603120492e208767af793bc8de457",
-    "result": "PASS",
+    "ref": "audits/AI_TEXTURE_SCAN_CH001_CH010.json",
+    "sha256": "4893c21d8cfa897498f2c2553018eb5d134eac7d88c164f811a577ccfda6d133",
+    "result": "BLOCKED",
     "warning_count": 0
   },
   "isolated_review": {
-    "required": false,
-    "reason": null,
+    "required": true,
+    "reason": "BOUNDARY_CH010",
     "deferred": false,
     "evidence": null
   },
-  "blocking_reasons": [],
+  "blocking_reasons": [
+    "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH007",
+    "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH008",
+    "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH009",
+    "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH010"
+  ],
   "warnings": [],
   "chapter_sha256": {
     "CH001": "dad25b5016cd52cb9c9b913f9a53010020033a46808444d26a32840fab0d5a3a",
     "CH002": "ba181a3cbd9eb83c57826008ac1f41869ca45f3ffddc79cf26271dd374b188cf",
     "CH003": "3203742db710cc9c81459fff057a3ce68bb5fe45f789eb823e5897781f9fad10",
     "CH004": "ac1e67c0685fc93ef070c3c6cef9f8df055bb71965ba8194b2c9ef26212dcbea",
-    "CH005": "148f2390787f8f55a4db8fd304e6794f64bcf1e84a30b57b7d6fe55d296fba88"
+    "CH005": "148f2390787f8f55a4db8fd304e6794f64bcf1e84a30b57b7d6fe55d296fba88",
+    "CH006": "f11f112d0de762e8c1a7c2327743f9ee59d595f41f3bf017abcdf5b0c7879eab",
+    "CH007": "156a92e6a932be3dd7b94901c52781e40ed70e62c4f067226a1a65b22d098bab",
+    "CH008": "01c009d0f10efe35bbed7f0c4a05615984010af3ab4b8d65aad35da082dba643",
+    "CH009": "4a5ed704c68ce13746883a29691fecbf98c166c630a551967c78b597533251a3",
+    "CH010": "56d350a934d17da46ebbc6d8ecedf4b08beeb518b051c4c06b1b7c230034ca25"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH005_6cbb7bd4058793dd.json",
-  "receipt_sha256": "a703dba61aae328e8bc4c71ef984bd72f010a3f7e5428e9fa75fa9cabb385d30",
-  "generated_at": "2026-09-12T02:23:58.078786+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH010_4423f67ca3691652.json",
+  "receipt_sha256": "d71853becf1e36f7949120811340bc2b8495e7aca2008cef88caa165088d31f6",
+  "generated_at": "2026-09-12T06:18:42.247578+00:00"
 }

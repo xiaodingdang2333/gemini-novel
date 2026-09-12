@@ -2,18 +2,23 @@
   "schema_version": "1.1",
   "project_id": "WF400-E2E-20260911-R1",
   "branch": "novel/零号用水户",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "BLOCKED_CHAPTER_REVIEW_REQUIRED",
   "review_range": "CH001-CH010",
   "context_range": "CH001-CH011",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "74c9717961769a7e7391c72b2db7593290c342f6",
-    "fingerprint": "37cb866e46acaf64074b41b160973eeed5b3733fc9df811600d9de204f45b796",
-    "requested_range": "CH001-CH005",
+    "source_commit": "65c2f3b5e202cc1eb7d7baa5937f9047153f374a",
+    "fingerprint": "e8ddd9686313a227bf22835c4cfedf99c262f38cff7d2224d84bb43494633473",
+    "requested_range": "CH001-CH010",
     "promoted_range": null,
     "formal_until": 0,
-    "first_blocked_chapter": null,
-    "blocking_reasons": []
+    "first_blocked_chapter": "CH001",
+    "blocking_reasons": [
+      "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH007",
+      "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH008",
+      "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH009",
+      "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH010"
+    ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
@@ -54,6 +59,41 @@
         "raw_sha256": "148f2390787f8f55a4db8fd304e6794f64bcf1e84a30b57b7d6fe55d296fba88",
         "byte_count": 7366,
         "line_count": 205
+      },
+      "CH006": {
+        "draft_ref": "草稿/CH006_谁有权打开一个不存在的阀室.md",
+        "status": "BOUND",
+        "raw_sha256": "f11f112d0de762e8c1a7c2327743f9ee59d595f41f3bf017abcdf5b0c7879eab",
+        "byte_count": 8954,
+        "line_count": 293
+      },
+      "CH007": {
+        "draft_ref": "草稿/CH007_一次错误的扩大停水.md",
+        "status": "BOUND",
+        "raw_sha256": "156a92e6a932be3dd7b94901c52781e40ed70e62c4f067226a1a65b22d098bab",
+        "byte_count": 8672,
+        "line_count": 325
+      },
+      "CH008": {
+        "draft_ref": "草稿/CH008_每一代人都以为下一代会处理.md",
+        "status": "BOUND",
+        "raw_sha256": "01c009d0f10efe35bbed7f0c4a05615984010af3ab4b8d65aad35da082dba643",
+        "byte_count": 8531,
+        "line_count": 349
+      },
+      "CH009": {
+        "draft_ref": "草稿/CH009_三天后的新管切换.md",
+        "status": "BOUND",
+        "raw_sha256": "4a5ed704c68ce13746883a29691fecbf98c166c630a551967c78b597533251a3",
+        "byte_count": 7702,
+        "line_count": 307
+      },
+      "CH010": {
+        "draft_ref": "草稿/CH010_给零号一个名字.md",
+        "status": "BOUND",
+        "raw_sha256": "56d350a934d17da46ebbc6d8ecedf4b08beeb518b051c4c06b1b7c230034ca25",
+        "byte_count": 8616,
+        "line_count": 389
       }
     },
     "chapter_sha256": {
@@ -61,11 +101,33 @@
       "CH002": "ba181a3cbd9eb83c57826008ac1f41869ca45f3ffddc79cf26271dd374b188cf",
       "CH003": "3203742db710cc9c81459fff057a3ce68bb5fe45f789eb823e5897781f9fad10",
       "CH004": "ac1e67c0685fc93ef070c3c6cef9f8df055bb71965ba8194b2c9ef26212dcbea",
-      "CH005": "148f2390787f8f55a4db8fd304e6794f64bcf1e84a30b57b7d6fe55d296fba88"
+      "CH005": "148f2390787f8f55a4db8fd304e6794f64bcf1e84a30b57b7d6fe55d296fba88",
+      "CH006": "f11f112d0de762e8c1a7c2327743f9ee59d595f41f3bf017abcdf5b0c7879eab",
+      "CH007": "156a92e6a932be3dd7b94901c52781e40ed70e62c4f067226a1a65b22d098bab",
+      "CH008": "01c009d0f10efe35bbed7f0c4a05615984010af3ab4b8d65aad35da082dba643",
+      "CH009": "4a5ed704c68ce13746883a29691fecbf98c166c630a551967c78b597533251a3",
+      "CH010": "56d350a934d17da46ebbc6d8ecedf4b08beeb518b051c4c06b1b7c230034ca25"
     },
-    "candidate_batch_sha256": "55e3b064065e264b7720e14152f39511b86adf186d7c06607ffb958c6ce5c82a",
-    "requirements_sha256": null,
-    "expected_project_requirements_compliance": null,
+    "candidate_batch_sha256": "bb4ed1a00e88c257a2412555f9e19f9fafcc58c28228ec4095a620bd8e2a66a9",
+    "requirements_sha256": "06769d793c5d8dc8736f87247f2a160e694fbd0edb411236660b27f1314009bc",
+    "expected_project_requirements_compliance": {
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH010.json",
+      "range": "CH001_CH010",
+      "requirements_sha256": "06769d793c5d8dc8736f87247f2a160e694fbd0edb411236660b27f1314009bc",
+      "chapter_sha256": {
+        "CH001": "dad25b5016cd52cb9c9b913f9a53010020033a46808444d26a32840fab0d5a3a",
+        "CH002": "ba181a3cbd9eb83c57826008ac1f41869ca45f3ffddc79cf26271dd374b188cf",
+        "CH003": "3203742db710cc9c81459fff057a3ce68bb5fe45f789eb823e5897781f9fad10",
+        "CH004": "ac1e67c0685fc93ef070c3c6cef9f8df055bb71965ba8194b2c9ef26212dcbea",
+        "CH005": "148f2390787f8f55a4db8fd304e6794f64bcf1e84a30b57b7d6fe55d296fba88",
+        "CH006": "f11f112d0de762e8c1a7c2327743f9ee59d595f41f3bf017abcdf5b0c7879eab",
+        "CH007": "156a92e6a932be3dd7b94901c52781e40ed70e62c4f067226a1a65b22d098bab",
+        "CH008": "01c009d0f10efe35bbed7f0c4a05615984010af3ab4b8d65aad35da082dba643",
+        "CH009": "4a5ed704c68ce13746883a29691fecbf98c166c630a551967c78b597533251a3",
+        "CH010": "56d350a934d17da46ebbc6d8ecedf4b08beeb518b051c4c06b1b7c230034ca25"
+      },
+      "required_result": "PASS"
+    },
     "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",
