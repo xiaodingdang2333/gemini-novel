@@ -295,7 +295,10 @@ def build_four_zero_migration_payloads(
         "project_path": project_path,
         "from_workflow_version": source_version,
         "to_workflow_version": "4.0.0",
+        "from_workflow": source_version,
+        "to_workflow": "4.0.0",
         "project_manifest_workflow_version_preserved": True,
+        "story_change": False,
         "migration_boundary": migration_boundary,
         "formal_until": formal_until,
         "historical_candidate_range": (

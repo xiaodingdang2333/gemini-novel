@@ -131,6 +131,12 @@ class ExplicitFourZeroMigrationTests(unittest.TestCase):
             )
 
             self.assertEqual(receipt["result"], "PASS")
+            self.assertEqual(receipt["from_workflow_version"], "3.1.4")
+            self.assertEqual(receipt["to_workflow_version"], "4.0.0")
+            self.assertEqual(receipt["from_workflow"], "3.1.4")
+            self.assertEqual(receipt["to_workflow"], "4.0.0")
+            self.assertFalse(receipt["story_change"])
+            self.assertEqual(receipt["migration_boundary"]["last_historical_chapter"], "CH003")
             self.assertEqual(receipt["server_intelligent_review_calls"], 0)
             self.assertTrue(receipt["historical_review_reused"])
             self.assertFalse(receipt["historical_prose_mutation"])
