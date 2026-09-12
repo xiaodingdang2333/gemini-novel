@@ -2,15 +2,19 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "source_commit": "0fea549159dda81facdc39f2f0f91ab7eacab52f",
-  "fingerprint": "3682c6941a655048a7d4d261e60469f176e60b0248b974a26866d8caa242ced6",
-  "requested_range": "CH001-CH008",
+  "source_commit": "37646f378ed59e1c76d34bae2958af2f991f9579",
+  "fingerprint": "743d16a306deaea8c09a36587f81609ae35b2164201d647907c4d8a45db9fffd",
+  "requested_range": "CH001-CH009",
   "promoted_range": null,
   "formal_until_before": 0,
   "formal_until_after": 0,
-  "status": "MACHINE_CHECKED",
-  "first_blocked_chapter": null,
-  "blocking_reasons": [],
+  "status": "BLOCKED",
+  "first_blocked_chapter": "CH001",
+  "blocking_reasons": [
+    "BATCH_WORKING_MEMORY_NOT_CONTIGUOUS",
+    "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH009",
+    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+  ],
   "chapter_results": [
     {
       "chapter": "CH001",
@@ -1194,13 +1198,73 @@
         "byte_count": 9304,
         "line_count": 231
       }
+    },
+    {
+      "chapter": "CH009",
+      "draft_path": "草稿/CH009_今天先不收钱.md",
+      "task_path": "章节合同/CH009_CONTRACT.json",
+      "authorization_path": "章节授权/CH009_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH009_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2711,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "BLOCKED",
+        "reasons": [
+          "BELOW_MINIMUM"
+        ],
+        "body_sha256": "d6032127c03b8805446d7ecf237ebfa416ae1f7496ddd6d0c43a403ae52f4cdc"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2711,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "BLOCKED",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {},
+        "receipt_schema_version": null,
+        "fact_delta": null,
+        "required_revisions": [
+          "SEMANTIC_REVIEW_RECEIPT_MISSING"
+        ],
+        "limitation": null,
+        "receipt_path": "/home/admin/.local/state/novel-production-parallel/runners/e939f4789f484559/worktrees/novel_哆啦A梦_小夫把道具玩明白了/novels/哆啦A梦：小夫把道具玩明白了/章节审查/CH009_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": null,
+        "draft_sha256": null,
+        "owner_approval_status": null,
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "BLOCKED",
+      "reasons": [
+        "BELOW_MINIMUM",
+        "SEMANTIC_REVIEW_DIMENSIONS_MISSING",
+        "FOUR_ZERO_FULL_FACT_DELTA_RECEIPT_REQUIRED",
+        "SEMANTIC_REVIEW_RECEIPT_MISSING"
+      ],
+      "draft_binding": {
+        "draft_ref": "草稿/CH009_今天先不收钱.md",
+        "status": "BOUND",
+        "raw_sha256": "77f5848c1474a84aeb03940149f405e47c1e1ae9fb3d68769a5cf194ee6bea9f",
+        "byte_count": 8452,
+        "line_count": 291
+      }
     }
   ],
-  "checked_at": "2026-09-12T16:53:22.214268+00:00",
+  "checked_at": "2026-09-12T16:57:11.760956+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
       "CH001": {
         "draft_ref": "草稿/CH001_这么好的东西为什么只能拿来玩.md",
@@ -1257,6 +1321,13 @@
         "raw_sha256": "23d66d8103ba7ae499d64211946bf21e5e9f4db1dba54938dbb30b9522ed0a3c",
         "byte_count": 9304,
         "line_count": 231
+      },
+      "CH009": {
+        "draft_ref": "草稿/CH009_今天先不收钱.md",
+        "status": "BOUND",
+        "raw_sha256": "77f5848c1474a84aeb03940149f405e47c1e1ae9fb3d68769a5cf194ee6bea9f",
+        "byte_count": 8452,
+        "line_count": 291
       }
     },
     "chapter_sha256": {
@@ -1267,11 +1338,28 @@
       "CH005": "41561efe275d5313ce433f7d1ed3be8b2d2250b8859f5667e8a11a3118e64b97",
       "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
       "CH007": "778d6b59d0410227126669f42c45ac5878c11fc4e13583bb27b2e661eb4c28ab",
-      "CH008": "23d66d8103ba7ae499d64211946bf21e5e9f4db1dba54938dbb30b9522ed0a3c"
+      "CH008": "23d66d8103ba7ae499d64211946bf21e5e9f4db1dba54938dbb30b9522ed0a3c",
+      "CH009": "77f5848c1474a84aeb03940149f405e47c1e1ae9fb3d68769a5cf194ee6bea9f"
     },
-    "candidate_batch_sha256": "120cb12b3ab04ddc4d932958d77f2f7f56838ba0bac731883d063392a59c1645",
-    "requirements_sha256": null,
-    "expected_project_requirements_compliance": null,
+    "candidate_batch_sha256": "e2ec4b8b006ea8d3640c215429ce0717dc88098277072d031f566597d06fb755",
+    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "expected_project_requirements_compliance": {
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH009.json",
+      "range": "CH001_CH009",
+      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+      "chapter_sha256": {
+        "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
+        "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
+        "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d",
+        "CH004": "b9b17849e1dd3a8ca828a733f00ceb2f215cb2a4a89b874be5a0da34ff2dfc38",
+        "CH005": "41561efe275d5313ce433f7d1ed3be8b2d2250b8859f5667e8a11a3118e64b97",
+        "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
+        "CH007": "778d6b59d0410227126669f42c45ac5878c11fc4e13583bb27b2e661eb4c28ab",
+        "CH008": "23d66d8103ba7ae499d64211946bf21e5e9f4db1dba54938dbb30b9522ed0a3c",
+        "CH009": "77f5848c1474a84aeb03940149f405e47c1e1ae9fb3d68769a5cf194ee6bea9f"
+      },
+      "required_result": "PASS"
+    },
     "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",
