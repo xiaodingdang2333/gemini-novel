@@ -202,6 +202,85 @@ class PrewriteIntegrityRegressionTests(unittest.TestCase):
             )
             self.assertIn("AUTHORIZATION_BATCH_WORKING_MEMORY_PREFIX_MISMATCH", reasons)
 
+    def test_server_targeted_revision_preserves_original_prewrite_authorization(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            project = Path(td) / "novels" / "Book"
+            for rel in ("章节合同", "章节授权", "状态快照", "工程元数据", "草稿", "正文", "audits"):
+                (project / rel).mkdir(parents=True, exist_ok=True)
+            ch1 = project / "草稿/CH001_候选.md"
+            ch2 = project / "草稿/CH002_候选.md"
+            ch1.write_text("# 第1章\n\n第一章原始候选。\n", encoding="utf-8")
+            ch2.write_text("# 第2章\n\n第二章候选。\n", encoding="utf-8")
+            state_path = project / "状态快照/CH002_BEFORE.json"
+            state_path.write_text(json.dumps({"formal_until": 0}), encoding="utf-8")
+            long_path = project / LONG_TERM_MEMORY_REF
+            long_path.write_text(json.dumps({"schema_version":"1.0","project_id":"fixture"}), encoding="utf-8")
+            delta = {key: [] for key in (
+                "facts_added","debts_opened","debts_resolved","character_state_changes",
+                "relationship_state_changes","knowledge_changes","tasks_opened","tasks_resolved",
+                "foreshadowing_opened","foreshadowing_resolved","promises_opened",
+                "promises_resolved","causal_links_added"
+            )}
+            delta["facts_added"] = ["第一章原始事实"]
+            working = {"schema_version":"1.0","project_id":"fixture","base_formal_until":0,"chapters":[
+                {"chapter":"CH001","fact_delta":delta}, {"chapter":"CH002","fact_delta":{k:[] for k in delta}}
+            ]}
+            working_path = project / BATCH_WORKING_MEMORY_REF
+            working_path.write_text(json.dumps(working, ensure_ascii=False), encoding="utf-8")
+            contract = stamp_contract_hash({
+                "schema_version":"2.1","project_id":"fixture","chapter_id":"CH002",
+                "contract_state":"IMMUTABLE","planned_target_length":{"min":1,"max":100}
+            })
+            contract_path = project / "章节合同/CH002_CONTRACT.json"
+            contract_path.write_text(json.dumps(contract, ensure_ascii=False), encoding="utf-8")
+            formal_sha, candidate_sha = prewrite_prose_input_hashes(
+                project_root=project, formal_directory="正文", draft_directory="草稿",
+                formal_until=0, chapter_number=2,
+            )
+            auth = bind_authorization_to_contract({
+                "chapter":"CH002","immutable_contract_ref":"章节合同/CH002_CONTRACT.json",
+                "authorized_state_ref":"状态快照/CH002_BEFORE.json",
+                "authorized_state_fingerprint":hashlib.sha256(state_path.read_bytes()).hexdigest(),
+                "long_term_memory_ref":LONG_TERM_MEMORY_REF,
+                "long_term_memory_sha256":hashlib.sha256(long_path.read_bytes()).hexdigest(),
+                "batch_working_memory_ref":BATCH_WORKING_MEMORY_REF,
+                "batch_working_memory_prefix_sha256":batch_working_memory_prefix_sha256(working, prior_count=1),
+                "batch_working_memory_read_through":"CH001","memory_inputs_read_before_write":True,
+                "recent_formal_prose_sha256":formal_sha,"prior_candidate_prose_sha256":candidate_sha,
+                "write_authorized":True,"result":"AUTHORIZED",
+            }, contract)
+            auth_path = project / "章节授权/CH002_PREWRITE_AUTHORIZATION.json"
+            auth_path.write_text(json.dumps(auth, ensure_ascii=False), encoding="utf-8")
+            original_sha = hashlib.sha256(ch1.read_bytes()).hexdigest()
+            review = {
+                "schema_version":"1.0","reviewer_type":"SERVER_CODEX_CONTEXT_ISOLATED",
+                "context_isolation":True,"result":"TARGETED_REVISION_REQUIRED",
+                "chapter_sha256":{"CH001":original_sha,"CH002":hashlib.sha256(ch2.read_bytes()).hexdigest()},
+                "findings":[{"chapter":"CH001","location":"CH001结尾","evidence":"旧证据",
+                    "reason":"需要修订","minimal_revision":"仅修改CH001相关段落",
+                    "preserve":"保留其余正文"}],
+            }
+            review_path = project / "audits/ISOLATED_CODEX_REVIEW_CH001_CH002.json"
+            review_path.write_text(json.dumps(review, ensure_ascii=False), encoding="utf-8")
+            ch1.write_text("# 第1章\n\n第一章按服务器意见定点修订。\n", encoding="utf-8")
+            working["chapters"][0]["fact_delta"]["facts_added"] = ["第一章修订后事实"]
+            working_path.write_text(json.dumps(working, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(validate_prewrite_integrity(
+                project_root=project, chapter="CH002", contract_path=contract_path, authorization_path=auth_path,
+                project_state={"formal_until":0}, four_zero_project=True, formal_directory="正文", draft_directory="草稿",
+            ), [])
+
+            review["findings"][0]["chapter"] = "CH002"
+            review["findings"][0]["location"] = "CH002结尾"
+            review["findings"][0]["minimal_revision"] = "仅修改CH002"
+            review_path.write_text(json.dumps(review, ensure_ascii=False), encoding="utf-8")
+            reasons = validate_prewrite_integrity(
+                project_root=project, chapter="CH002", contract_path=contract_path, authorization_path=auth_path,
+                project_state={"formal_until":0}, four_zero_project=True, formal_directory="正文", draft_directory="草稿",
+            )
+            self.assertIn("AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH", reasons)
+            self.assertIn("AUTHORIZATION_BATCH_WORKING_MEMORY_PREFIX_MISMATCH", reasons)
+
     def test_creation_time_314_stamp_requires_exact_git_backed_repair_receipt(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
