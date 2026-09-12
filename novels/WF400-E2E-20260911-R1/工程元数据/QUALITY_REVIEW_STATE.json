@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "PASS",
+  "status": "BLOCKED",
   "range": "CH001_CH010",
   "legacy_default": false,
   "config": {
@@ -61,13 +61,15 @@
   "isolated_review": {
     "required": true,
     "reason": "BOUNDARY_CH010",
-    "deferred": true,
+    "deferred": false,
     "evidence": null
   },
-  "blocking_reasons": [],
-  "warnings": [
-    "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
+  "blocking_reasons": [
+    "ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH",
+    "ISOLATED_REVIEW_CIRCUIT_OPENED",
+    "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"
   ],
+  "warnings": [],
   "chapter_sha256": {
     "CH001": "dad25b5016cd52cb9c9b913f9a53010020033a46808444d26a32840fab0d5a3a",
     "CH002": "ba181a3cbd9eb83c57826008ac1f41869ca45f3ffddc79cf26271dd374b188cf",
@@ -80,7 +82,7 @@
     "CH009": "49a141fbc94502f60250d64753c03aa6640522a9c758e90be40e8ad0c1dde94c",
     "CH010": "650902d90d0f5a555db421c647f4a432aa5ac23f66f4d23daa78e4e2aecbe5d1"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH010_cd7e1fa922ce6a1f.json",
-  "receipt_sha256": "443b9c49e9353f4c481f19887d5ff5cca4c8fcf343429e2e798ca9d5b668a870",
-  "generated_at": "2026-09-12T06:26:32.220370+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH010_2bf7ff2a3a72ac72.json",
+  "receipt_sha256": "c0efd822974fac3a90cf722868b6908cf924ef5465d54b246b421e7d647e0a5f",
+  "generated_at": "2026-09-12T08:23:33.457974+00:00"
 }

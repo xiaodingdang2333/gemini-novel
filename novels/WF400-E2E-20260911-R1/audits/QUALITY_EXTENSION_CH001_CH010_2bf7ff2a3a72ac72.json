@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "quality_extension_version": "quality-extension-1.0.0",
+  "status": "BLOCKED",
+  "range": "CH001_CH010",
+  "legacy_default": false,
+  "config": {
+    "opening_review_required": false,
+    "initial_boundaries": [
+      10
+    ],
+    "stable_interval": 10,
+    "recent_formal_window": 20,
+    "hard_warning_codes": [],
+    "web_session_handoff_interval": 0
+  },
+  "project_requirements": {
+    "schema_version": "1.0",
+    "policy_version": "project-requirements-1.0.0",
+    "status": "PASS",
+    "enabled": true,
+    "is_empty": false,
+    "requirements_sha256": "06769d793c5d8dc8736f87247f2a160e694fbd0edb411236660b27f1314009bc",
+    "source_files": [
+      {
+        "path": "项目级要求/说明.md",
+        "sha256": "fb1044bd5c5196222f749fc05de6216b7f43089149830e73dfd8da765f05c99d",
+        "byte_count": 187
+      }
+    ],
+    "structured_overrides": {},
+    "blocking_reasons": [],
+    "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
+    "project_id": "WF400-E2E-20260911-R1"
+  },
+  "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+  "project_requirements_effective_sha256": "c7f2d3e6b96b33ef94ffa4f08a1d4a06ace87029078fa78c0e033e6a251f0422",
+  "project_requirements_compliance": {
+    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH010.json",
+    "sha256": "c10d5df804361d4bbf46f52fcce390428c379ea4cd37997327ec68096ffc6491",
+    "requirements_sha256": "06769d793c5d8dc8736f87247f2a160e694fbd0edb411236660b27f1314009bc",
+    "chapter_sha256": {
+      "CH001": "dad25b5016cd52cb9c9b913f9a53010020033a46808444d26a32840fab0d5a3a",
+      "CH002": "ba181a3cbd9eb83c57826008ac1f41869ca45f3ffddc79cf26271dd374b188cf",
+      "CH003": "3203742db710cc9c81459fff057a3ce68bb5fe45f789eb823e5897781f9fad10",
+      "CH004": "ac1e67c0685fc93ef070c3c6cef9f8df055bb71965ba8194b2c9ef26212dcbea",
+      "CH005": "148f2390787f8f55a4db8fd304e6794f64bcf1e84a30b57b7d6fe55d296fba88",
+      "CH006": "f11f112d0de762e8c1a7c2327743f9ee59d595f41f3bf017abcdf5b0c7879eab",
+      "CH007": "cb5aab0278e1b94cdacb84d83279ae5f70a60eff0f4937829fcc51e475a9c694",
+      "CH008": "50a5d871a58c29e065a074334ed33903f6340b87bf756a5d84a3eed8a4801ea8",
+      "CH009": "49a141fbc94502f60250d64753c03aa6640522a9c758e90be40e8ad0c1dde94c",
+      "CH010": "650902d90d0f5a555db421c647f4a432aa5ac23f66f4d23daa78e4e2aecbe5d1"
+    }
+  },
+  "ai_texture_scan": {
+    "ref": "audits/AI_TEXTURE_SCAN_CH001_CH010.json",
+    "sha256": "2de4f6ff6d9a215f917551b3dde515ef71aaeed28b534a66cd2088c6c06b9a34",
+    "result": "PASS",
+    "warning_count": 0
+  },
+  "isolated_review": {
+    "required": true,
+    "reason": "BOUNDARY_CH010",
+    "deferred": false,
+    "evidence": null
+  },
+  "blocking_reasons": [
+    "ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH",
+    "ISOLATED_REVIEW_CIRCUIT_OPENED",
+    "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"
+  ],
+  "warnings": [],
+  "chapter_sha256": {
+    "CH001": "dad25b5016cd52cb9c9b913f9a53010020033a46808444d26a32840fab0d5a3a",
+    "CH002": "ba181a3cbd9eb83c57826008ac1f41869ca45f3ffddc79cf26271dd374b188cf",
+    "CH003": "3203742db710cc9c81459fff057a3ce68bb5fe45f789eb823e5897781f9fad10",
+    "CH004": "ac1e67c0685fc93ef070c3c6cef9f8df055bb71965ba8194b2c9ef26212dcbea",
+    "CH005": "148f2390787f8f55a4db8fd304e6794f64bcf1e84a30b57b7d6fe55d296fba88",
+    "CH006": "f11f112d0de762e8c1a7c2327743f9ee59d595f41f3bf017abcdf5b0c7879eab",
+    "CH007": "cb5aab0278e1b94cdacb84d83279ae5f70a60eff0f4937829fcc51e475a9c694",
+    "CH008": "50a5d871a58c29e065a074334ed33903f6340b87bf756a5d84a3eed8a4801ea8",
+    "CH009": "49a141fbc94502f60250d64753c03aa6640522a9c758e90be40e8ad0c1dde94c",
+    "CH010": "650902d90d0f5a555db421c647f4a432aa5ac23f66f4d23daa78e4e2aecbe5d1"
+  }
+}
