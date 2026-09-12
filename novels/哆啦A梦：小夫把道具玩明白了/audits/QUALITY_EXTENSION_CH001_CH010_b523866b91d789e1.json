@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "quality_extension_version": "quality-extension-1.0.0",
+  "status": "BLOCKED",
+  "range": "CH001_CH010",
+  "legacy_default": false,
+  "config": {
+    "opening_review_required": false,
+    "initial_boundaries": [
+      10
+    ],
+    "stable_interval": 10,
+    "recent_formal_window": 20,
+    "hard_warning_codes": [],
+    "web_session_handoff_interval": 0
+  },
+  "project_requirements": {
+    "schema_version": "1.0",
+    "policy_version": "project-requirements-1.0.0",
+    "status": "PASS",
+    "enabled": true,
+    "is_empty": false,
+    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "source_files": [
+      {
+        "path": "项目级要求/同人版权与角色一致性要求.md",
+        "sha256": "b3dcf88cdf416d37e7a367b0814f19cc93ee763898d3be60e8309980bb032f2c",
+        "byte_count": 1458
+      },
+      {
+        "path": "项目级要求/经营与未来道具边界要求.md",
+        "sha256": "a5dbf8a4653ec54ec5ed0c236c49384fa5daef1e3533dcf068981387be542918",
+        "byte_count": 1381
+      }
+    ],
+    "structured_overrides": {},
+    "blocking_reasons": [],
+    "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
+    "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1"
+  },
+  "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+  "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
+  "project_requirements_compliance": {
+    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH010.json",
+    "sha256": "b47e66dcf9cde9c4441f3ce1d9e6fe03e401808dcbca2feacf7439dda76d3e09",
+    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "chapter_sha256": {
+      "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
+      "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
+      "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d",
+      "CH004": "68b18024d7504264f0e2c05465ead682ad429d434d758d1878dfd96356de98c4",
+      "CH005": "9bb919344a7a91da6024ab074cfb2117e307d93f76e4ad455b50f3ef1d82b736",
+      "CH006": "dd4a54cb38a8e30f175c015d525814c5b951970b0a9c40846d7158b9300f5f77",
+      "CH007": "71b5c05a1ccf0c3a559cd3598eace1757eba1f98ef17e0d4c0a488447dcd47de",
+      "CH008": "817546b1a6a8bdc5be575fc930298d79435ec2a8db34fc8ffdf2d384279307c1",
+      "CH009": "c75c2ba3a9b8156c52c473ef4dccc1f9f408e52e1d7ff39b91aca7d573245792",
+      "CH010": "8c073114fe22f21f0f44dfa857e399265caa140ab99d992477073040815e45fa"
+    }
+  },
+  "ai_texture_scan": {
+    "ref": "audits/AI_TEXTURE_SCAN_CH001_CH010.json",
+    "sha256": "9f09a52048eee7fa511221bf7b830b10e89b8b41aaf5a3812240a2b2bcda8b34",
+    "result": "PASS",
+    "warning_count": 0
+  },
+  "isolated_review": {
+    "required": true,
+    "reason": "BOUNDARY_CH010",
+    "deferred": false,
+    "evidence": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH010.json",
+      "sha256": "a1d6b4db6158672ade4caf032db94e8cb971885d813e850d2f88f56374fdf974",
+      "result": "TARGETED_REVISION_REQUIRED",
+      "review_reason": "BOUNDARY_CH010",
+      "executor": "codex-cli-0.153.4:configured-default-model"
+    }
+  },
+  "blocking_reasons": [
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+  ],
+  "warnings": [],
+  "chapter_sha256": {
+    "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
+    "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
+    "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d",
+    "CH004": "68b18024d7504264f0e2c05465ead682ad429d434d758d1878dfd96356de98c4",
+    "CH005": "9bb919344a7a91da6024ab074cfb2117e307d93f76e4ad455b50f3ef1d82b736",
+    "CH006": "dd4a54cb38a8e30f175c015d525814c5b951970b0a9c40846d7158b9300f5f77",
+    "CH007": "71b5c05a1ccf0c3a559cd3598eace1757eba1f98ef17e0d4c0a488447dcd47de",
+    "CH008": "817546b1a6a8bdc5be575fc930298d79435ec2a8db34fc8ffdf2d384279307c1",
+    "CH009": "c75c2ba3a9b8156c52c473ef4dccc1f9f408e52e1d7ff39b91aca7d573245792",
+    "CH010": "8c073114fe22f21f0f44dfa857e399265caa140ab99d992477073040815e45fa"
+  }
+}
