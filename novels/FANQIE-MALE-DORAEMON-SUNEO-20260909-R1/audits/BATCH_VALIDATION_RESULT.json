@@ -2,9 +2,9 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "source_commit": "bf19073dd586997203c5c19fa9e6ad7f1fbf0b01",
-  "fingerprint": "e53c50765b9caec9dc6574ba60da294305ffd04478c70349cd3d033bfc70b4ed",
-  "requested_range": "CH001-CH005",
+  "source_commit": "a66c199f529a1280d1a605efe4b81816fabb8dd6",
+  "fingerprint": "399c612f107b94caf241876767575e77e7fa0285dd66012d8e86cc44ea20dfbc",
+  "requested_range": "CH001-CH006",
   "promoted_range": null,
   "formal_until_before": 0,
   "formal_until_after": 0,
@@ -731,9 +731,164 @@
         "byte_count": 10558,
         "line_count": 379
       }
+    },
+    {
+      "chapter": "CH006",
+      "draft_path": "草稿/CH006_七个问题不是一张表.md",
+      "task_path": "章节合同/CH006_CONTRACT.json",
+      "authorization_path": "章节授权/CH006_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH006_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2803,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "8faaab56b0c88c607ee50cf5abca0001fc244fb5080f626b7c2a819d645e61c6"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2803,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "以饼干盒、布袋、吊牌和领取牌逐项推演风险，对话保持儿童日常语气，没有把四步框架写成商业教材。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH005机器检查后的编号事故复盘和人工兜底，七个风险由既有服务链自然生长，章末只决定CH007压力测试。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫仍嫌慢、想加功能但会被事实修正；大雄从普通人遗失凭证切入，静香、胖虎、出木杉、哆啦A梦均有独立贡献。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开场从小夫想继续测号码章被打断，七个风险逐步升级，最后转向真实高峰测试，为下一章留下明确动作钩子。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "四步框架只作为支架，真正内容由具体物品和人物行动承担；第七个风险由小夫自己提出，完成角色认知升级。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "社区旧物服务的风险拆解为本项目原创推进，没有复刻原作连续事件链、经典对白或其他同人原创商业设定。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有系统外挂、万能道具补洞或成熟CEO式流程课，限制、错误和多人否决继续构成主要差异。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "七个问题都有现场例子，读者无需理解流程术语也能明白为什么会出错。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "章节有持续问题升级、角色互补、认知变化和CH007明确测试钩子，正文2803有效非空白字符。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "CH005机器检查通过后，六人在交换会结束后的空活动室复盘现有服务，而不是直接扩大。",
+            "出木杉用输入、处理、异常、恢复四步组织现场推演，但七个风险点由六人分别通过饼干盒、布袋、移动、队列、领取凭证、道具不可用和恢复再出错等具体场景发现。",
+            "七个风险包括描述不一致、允许记录范围、移动未留痕、不同请求混队、领取身份无法确认、关键工具不可用、恢复过程再次出错。",
+            "哆啦A梦再次明确未来找物盒不能成为唯一恢复路径，故障、检修或主动停用时服务也必须有办法处理。",
+            "小夫主动补出第七个风险“恢复时又发生新的错误”，承认修错过程本身也需要检查。",
+            "团队决定下一次不加新功能，先把现有步骤放到真实人多环境做压力测试；小夫暂时划掉快速颜色分类但保留是否删除的决定到下一章。"
+          ],
+          "debts_opened": [
+            "七个风险目前只在空场推演中被识别，尚未经过真实拥挤、噪声和误操作环境验证。",
+            "小夫本子上的快速颜色分类、加急领取、自动提示、双桌并行等新增功能是否保留尚未决定。"
+          ],
+          "debts_resolved": [
+            "CH005要求把零散经验拆成可复用流程结构已完成第一版四步风险图。",
+            "继续扩大前除编号不同步外的风险已系统识别出至少七类。"
+          ],
+          "character_state_changes": [
+            "小夫从只想修好号码章继续提速，推进到主动提出“恢复本身也会再错”，开始把失败链条看成服务的一部分。",
+            "出木杉没有包办答案，而是用四步框架让其他五人通过自己的观察补全风险。"
+          ],
+          "relationship_state_changes": [
+            "六人从共同控制单次流程进一步形成共同定义风险的工作方式，小夫仍会抵触限制但接受先测再删。"
+          ],
+          "knowledge_changes": [
+            "团队确认风险可从输入、处理、异常、恢复四个阶段累积，而且多数错误发生时用户看不见，只会在最终交付时暴露。"
+          ],
+          "tasks_opened": [
+            "把现有流程带到真实高峰现场做拥挤、噪声和误操作压力测试，并根据结果决定删减功能。"
+          ],
+          "tasks_resolved": [
+            "完成CH005机器检查后要求的七类风险识别。"
+          ],
+          "foreshadowing_opened": [
+            "小夫尚未彻底删除快速颜色分类等功能，下一次现场压力测试将决定哪些功能必须砍掉。"
+          ],
+          "foreshadowing_resolved": [
+            "CH005“还有更多流程风险”的伏笔兑现为七类明确风险。"
+          ],
+          "promises_opened": [
+            "下一次测试不增加新的未来道具或新功能，先验证现有步骤在人多环境是否可执行。"
+          ],
+          "promises_resolved": [
+            "继续兑现自动流程必须可停、可人工恢复且未来道具不能成为唯一兜底的原则。"
+          ],
+          "causal_links_added": [
+            "号码章事故让出木杉提出四步拆解，六人通过具体物品推演发现七类风险。",
+            "七类风险让小夫意识到空场顺利不代表真实服务可靠，直接推动CH007现场压力测试。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH006_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "a1593a572d3f5c75ca1f8c21a57f9dc45b657af5b2f25fd434b3e3ea262aa269",
+        "draft_sha256": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": [],
+      "draft_binding": {
+        "draft_ref": "草稿/CH006_七个问题不是一张表.md",
+        "status": "BOUND",
+        "raw_sha256": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
+        "byte_count": 8716,
+        "line_count": 274
+      }
     }
   ],
-  "checked_at": "2026-09-12T14:13:32.226846+00:00",
+  "checked_at": "2026-09-12T14:53:46.050816+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
@@ -773,6 +928,13 @@
         "raw_sha256": "41561efe275d5313ce433f7d1ed3be8b2d2250b8859f5667e8a11a3118e64b97",
         "byte_count": 10558,
         "line_count": 379
+      },
+      "CH006": {
+        "draft_ref": "草稿/CH006_七个问题不是一张表.md",
+        "status": "BOUND",
+        "raw_sha256": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
+        "byte_count": 8716,
+        "line_count": 274
       }
     },
     "chapter_sha256": {
@@ -780,9 +942,10 @@
       "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
       "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d",
       "CH004": "b9b17849e1dd3a8ca828a733f00ceb2f215cb2a4a89b874be5a0da34ff2dfc38",
-      "CH005": "41561efe275d5313ce433f7d1ed3be8b2d2250b8859f5667e8a11a3118e64b97"
+      "CH005": "41561efe275d5313ce433f7d1ed3be8b2d2250b8859f5667e8a11a3118e64b97",
+      "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4"
     },
-    "candidate_batch_sha256": "1a2fecfd62a4b5b4a2d8ae638c041aceb30bd5c32e25fef7bedcb0238e6cd987",
+    "candidate_batch_sha256": "86b41fcb6a433c3107434edfb65567c3e15dd5318f1f7cc8c0d6968050980a35",
     "requirements_sha256": null,
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],
