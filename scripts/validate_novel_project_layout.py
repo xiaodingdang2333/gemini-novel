@@ -183,11 +183,19 @@ def validate_project(project: Path, standard: dict[str, Any], workflow_version: 
     compatible_versions = ({"3.0.1"} | quality_family) if workflow_version in quality_family else {workflow_version}
     profile_name = "CURRENT" if static.get("workflow_version") in compatible_versions or state_version in compatible_versions else "LEGACY"
     profile = standard["profiles"][profile_name]
+    issues: list[str] = []
+    naming = standard.get("project_directory_naming") or {}
+    naming_effective = _parse_time(naming.get("effective_at"))
+    project_time = _project_localization_time(project)
+    migration_required = bool((state.get("directory_title_migration") or {}).get("required"))
+    title_directory_required = migration_required or bool(naming_effective and project_time and project_time >= naming_effective)
+    if profile_name == "CURRENT" and title_directory_required and static.get("title") and project.name != static.get("title"):
+        issues.append("PROJECT_DIRECTORY_MUST_MATCH_BOOK_TITLE")
     missing_root_files = sorted(name for name in profile.get("required_root_files", []) if not (project / name).is_file())
     required_directories = list(profile.get("required_root_directories", [])); created_under_current = static.get("workflow_version") in quality_family
     if profile_name == "CURRENT" and created_under_current: required_directories.extend(profile.get("new_project_required_root_directories", []))
     missing_root_directories = sorted(name for name in required_directories if not (project / name).is_dir())
-    missing_files = sorted(name for name in profile.get("required_files", []) if not (project / name).is_file()); issues: list[str] = []
+    missing_files = sorted(name for name in profile.get("required_files", []) if not (project / name).is_file())
     if static_path.is_file():
         if static.get("project_id") != state.get("project_id"): issues.append("STATIC_AND_DYNAMIC_PROJECT_ID_MISMATCH")
         if static.get("workflow_router_ref") != "00_作品总控.md": issues.append("WORKFLOW_ROUTER_REF_INVALID")
