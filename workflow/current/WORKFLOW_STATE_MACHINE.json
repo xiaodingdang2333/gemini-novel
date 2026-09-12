@@ -159,7 +159,7 @@
       "human_decision": "PUBLICATION_PACKAGE_CONFIRMATION"
     },
     "P7_CHAPTER_PRODUCTION": {
-      "next": "P8_ROLLING_DETAIL_OR_CONTINUE",
+      "next": "P8_ROLLING_DETAIL_OR_CONTINUE_OR_TERMINAL_COMPLETE",
       "required_artifacts": [
         "章节合同/CHxxx_CONTRACT.json",
         "章节授权/CHxxx_PREWRITE_AUTHORIZATION.json",
@@ -172,7 +172,17 @@
         "audits/ISOLATED_CODEX_REVIEW_CHxxx[_CHyyy].json",
         "工程元数据/BOOK_VOICE_CARD.json",
         "检查点/WEB_SESSION_HANDOFF_CHxxx.json"
-      ]
+      ],
+      "terminal_completion": {
+        "when": "L1_卷层/CURRENT_VOLUME.json current_volume.terminal_volume == true and the promoted chapter equals current_volume.chapter_to",
+        "state_updates": {
+          "book_complete": true,
+          "chapter_production_authorized": false,
+          "next_action": "BOOK_COMPLETE_NO_FURTHER_CHAPTERS"
+        },
+        "next_volume_required": false,
+        "publication_authorization_implied": false
+      }
     },
     "P8_ROLLING_DETAIL": {
       "next": "P5_STORY_STAGE",
