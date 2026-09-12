@@ -135,6 +135,40 @@
     "updated_at": {
       "type": "string",
       "minLength": 1
+    },
+    "book_complete": {
+      "type": "boolean"
+    },
+    "terminal_volume_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "terminal_chapter": {
+      "type": "string",
+      "pattern": "^CH\\\\d{3}$"
+    },
+    "terminal_completion": {
+      "type": "object",
+      "properties": {
+        "volume_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trigger_chapter": {
+          "type": "string",
+          "pattern": "^CH\\\\d{3}$"
+        },
+        "next_chapter": {
+          "type": "string",
+          "pattern": "^CH\\\\d{3}$"
+        }
+      },
+      "required": [
+        "volume_id",
+        "trigger_chapter",
+        "next_chapter"
+      ],
+      "additionalProperties": false
     }
   },
   "anyOf": [

@@ -153,12 +153,39 @@ def main() -> int:
     chapter_to = int(current.get("chapter_to", 0) or 0)
     expected_numbers = list(range(chapter_from, chapter_to + 1)) if chapter_from and chapter_to >= chapter_from else []
     add("CURRENT_VOLUME_CHAPTER_COVERAGE_CONTINUOUS", sorted(current_chapters) == expected_numbers, {"expected": expected_numbers, "actual": sorted(current_chapters)})
-    add("CURRENT_VOLUME_TARGET_LENGTH_COMPLETE", bool(current_chapters) and all(row.get("min") and row.get("max") for row in current_chapters.values()), [number for number, row in current_chapters.items() if not row.get("min") or not row.get("max")])
+    default_target = current.get("default_chapter_target_length")
+    default_target = default_target if isinstance(default_target, dict) else {}
+    try:
+        default_min = int(default_target.get("min", 0) or 0)
+        default_max = int(default_target.get("max", 0) or 0)
+    except (TypeError, ValueError):
+        default_min = default_max = 0
+    missing_target_numbers = [
+        number for number, row in current_chapters.items()
+        if not row.get("min") or not row.get("max")
+    ]
+    if missing_target_numbers:
+        add(
+            "CURRENT_VOLUME_DEFAULT_TARGET_LENGTH_VALID",
+            default_min > 0 and default_max >= default_min,
+            {"min": default_min, "max": default_max, "applies_to": missing_target_numbers},
+        )
+    effective_targets = {
+        number: {
+            "min": int(row.get("min") or default_min or 0),
+            "max": int(row.get("max") or default_max or 0),
+        }
+        for number, row in current_chapters.items()
+    }
+    add(
+        "CURRENT_VOLUME_TARGET_LENGTH_COMPLETE",
+        bool(current_chapters) and all(row["min"] > 0 and row["max"] >= row["min"] for row in effective_targets.values()),
+        {number: row for number, row in effective_targets.items() if row["min"] <= 0 or row["max"] < row["min"]},
+    )
 
-    next_volume = pointer.get("next_volume") or {}
+    raw_next_volume = pointer.get("next_volume")
+    next_volume = raw_next_volume if isinstance(raw_next_volume, dict) else {}
     next_ref = str(next_volume.get("plan_ref") or "")
-    add("NEXT_VOLUME_PLAN_EXISTS", bool(next_ref) and (project / next_ref).is_file(), next_ref)
-    add("NEXT_VOLUME_DETAIL_LEVEL_ACCEPTED", next_volume.get("detail_level") in {"GROUP_LEVEL_LOCK","LEGACY_FULL_DETAIL_SUPERSET_OF_GROUP_LOCK"}, next_volume.get("detail_level"))
     future_refs = []
     for item in pointer.get("future_volumes") or []:
         ref = str(item.get("plan_ref") or "")
@@ -169,6 +196,15 @@ def main() -> int:
         current_index = refs.index(current_ref)
         expected_next = refs[current_index + 1] if current_index + 1 < len(refs) else ""
         expected_future = refs[current_index + 2:]
+        terminal_volume = current.get("terminal_volume") is True
+        if expected_next:
+            add("CURRENT_VOLUME_NOT_TERMINAL_BEFORE_LAST_LOCKED_VOLUME", not terminal_volume, terminal_volume)
+            add("NEXT_VOLUME_PLAN_EXISTS", bool(next_ref) and (project / next_ref).is_file(), next_ref)
+            add("NEXT_VOLUME_DETAIL_LEVEL_ACCEPTED", next_volume.get("detail_level") in {"GROUP_LEVEL_LOCK","LEGACY_FULL_DETAIL_SUPERSET_OF_GROUP_LOCK"}, next_volume.get("detail_level"))
+        else:
+            add("FINAL_LOCKED_VOLUME_EXPLICIT_TERMINAL", terminal_volume, terminal_volume)
+            add("TERMINAL_VOLUME_NEXT_VOLUME_EMPTY", raw_next_volume is None, raw_next_volume)
+            add("TERMINAL_VOLUME_FUTURE_VOLUMES_EMPTY", not future_refs, future_refs)
         add("NEXT_VOLUME_REF_FOLLOWS_CURRENT", next_ref == expected_next, {"expected": expected_next, "actual": next_ref})
         add("FUTURE_VOLUME_REFS_EXACT", future_refs == expected_future, {"expected": expected_future, "actual": future_refs})
 
@@ -198,7 +234,8 @@ def main() -> int:
             add("CONTRACT_VOLUME_MATCH", contract.get("volume_plan_ref") == current_ref, {"contract": contract.get("volume_plan_ref"), "plan": current_ref})
             add("CONTRACT_SUMMARY_EXACT_MATCH", normalized(contract.get("planned_chapter_summary")) == normalized(planned["summary"]), {"contract": contract.get("planned_chapter_summary"), "plan": planned["summary"]})
             target = contract.get("planned_target_length") if isinstance(contract.get("planned_target_length"), dict) else {}
-            add("CONTRACT_TARGET_LENGTH_MATCH", target.get("min") == planned["min"] and target.get("max") == planned["max"], {"contract": target, "plan": {"min": planned["min"], "max": planned["max"]}})
+            effective = effective_targets.get(number) or {"min": 0, "max": 0}
+            add("CONTRACT_TARGET_LENGTH_MATCH", target.get("min") == effective["min"] and target.get("max") == effective["max"], {"contract": target, "plan": effective})
         stage_ref = contract.get("story_stage_ref")
         add("CONTRACT_STORY_STAGE_EXISTS", bool(stage_ref) and (project / str(stage_ref)).is_file(), stage_ref)
         add("CONTRACT_ALIGNMENT_STATUS", contract.get("plan_alignment_status") == "PASS", contract.get("plan_alignment_status"))
