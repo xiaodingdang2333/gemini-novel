@@ -12,7 +12,7 @@ from .project_identity import ProjectIdentityError
 POLICY_REF = "workflow/current/PRODUCTION_CONTROL_PLANE_ACTIVATION_POLICY.json"
 RECEIPT_REF = "工程元数据/PRODUCTION_CONTROL_PLANE_ACTIVATION.json"
 PRODUCTION_ARTIFACT_DIRS = ("草稿", "章节合同", "章节授权", "章节审查")
-NON_PRODUCTION_PLACEHOLDER_BASENAMES = {".gitkeep"}
+NON_PRODUCTION_PLACEHOLDER_BASENAMES = {".gitkeep", "说明.md"}
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 
 
@@ -84,8 +84,8 @@ def _assert_ancestor(repo_root: Path, ancestor: str, descendant: str, code: str)
 def _first_added_commit(repo_root: Path, pathspec: str) -> str | None:
     """Return the first commit that adds a real production artifact under pathspec.
 
-    Repository bootstrap may create empty directory placeholders such as `.gitkeep`
-    before P7 activation. Those placeholders are layout metadata, not chapter-production
+    Repository bootstrap may create layout placeholders such as `.gitkeep` or `说明.md`
+    before P7 activation. Those files are layout metadata, not chapter-production
     artifacts, and therefore must not participate in activation ordering checks.
     """
     result = _git(repo_root, "log", "--reverse", "--format=%H", "--diff-filter=A", "--", pathspec)
@@ -119,7 +119,7 @@ def _first_added_commit(repo_root: Path, pathspec: str) -> str | None:
     return None
 
 
-def _validate_activation_paths(repo_root: Path, activation_commit: str, project_path: str) -> list[str]:
+def _validate_activation_paths(repo_root: Path, activation_commit: str, project_path: str, project_id: str) -> list[str]:
     parent_row = _git(repo_root, "rev-list", "--parents", "-n", "1", activation_commit).stdout.strip().split()
     if len(parent_row) != 2:
         raise ProjectIdentityError(f"PRODUCTION_CONTROL_PLANE_ACTIVATION_COMMIT_NOT_SINGLE_PARENT:{activation_commit}")
@@ -148,7 +148,17 @@ def _validate_activation_paths(repo_root: Path, activation_commit: str, project_
             "PRODUCTION_CONTROL_PLANE_ACTIVATION_CONTAINS_PRODUCTION_ARTIFACTS:"
             + json.dumps(forbidden, ensure_ascii=False)
         )
-    unexpected = [path for path in changed if path not in allowed]
+    lifecycle_receipt_prefix = f"workflow/project_lifecycle_receipts/{project_id}/"
+    activation_receipt_re = re.compile(r"^ACTIVATE_[0-9a-f]{24}\.json$")
+    unexpected = [
+        path
+        for path in changed
+        if path not in allowed
+        and not (
+            path.startswith(lifecycle_receipt_prefix)
+            and activation_receipt_re.fullmatch(path[len(lifecycle_receipt_prefix):])
+        )
+    ]
     if unexpected:
         raise ProjectIdentityError(
             "PRODUCTION_CONTROL_PLANE_ACTIVATION_NOT_CONTROL_ONLY:"
@@ -229,7 +239,7 @@ def validate_production_control_plane_activation(
 
     _assert_ancestor(repo_root, activation_commit, "origin/main", "PRODUCTION_CONTROL_PLANE_MAIN_ANCESTRY_INVALID")
     _assert_ancestor(repo_root, activation_commit, "HEAD", "PRODUCTION_CONTROL_PLANE_BRANCH_ANCESTRY_INVALID")
-    changed_paths = _validate_activation_paths(repo_root, activation_commit, project_path)
+    changed_paths = _validate_activation_paths(repo_root, activation_commit, project_path, project_id)
 
     show = _git(repo_root, "show", f"{activation_commit}:workflow/PROJECT_REGISTRY.json").stdout
     try:

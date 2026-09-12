@@ -21,7 +21,7 @@
     "server-integration/schemas/server-write-request.schema.json",
     "server-integration/schemas/project-upload-fields.schema.json"
   ],
-  "required_rule_file_count": 194,
+  "required_rule_file_count": 198,
   "required_rule_files": [
     {
       "path": ".github/workflows/long-batch-execution-policy.yml",
@@ -144,6 +144,11 @@
       "git_blob_sha": "29e50001dc3fd2655d0d3455944e040159bcd772"
     },
     {
+      "path": "scripts/novel_automation/production_control_plane_activation.py",
+      "role": "runtime",
+      "git_blob_sha": "3da16a9db2d38a0ffa3debcef7660e2f68636802"
+    },
+    {
       "path": "scripts/novel_automation/project_requirements.py",
       "role": "runtime",
       "git_blob_sha": "5f7169417288e7da423f5f562fd508aa7ad39658"
@@ -251,7 +256,7 @@
     {
       "path": "scripts/novel_quality_runtime/rebuild_effective_ruleset.py",
       "role": "runtime",
-      "git_blob_sha": "253e5970fe7c0f8d1385348139b9d1c1141b43c4"
+      "git_blob_sha": "4cca4ab62a467958fec31834ad182f4d48981f51"
     },
     {
       "path": "scripts/novel_quality_runtime/review_evidence.py",
@@ -547,6 +552,11 @@
       "path": "tests/novel_automation/test_prewrite_integrity_regressions.py",
       "role": "test",
       "git_blob_sha": "9a249dc06bbb4357898ac286a584385975d902d8"
+    },
+    {
+      "path": "tests/novel_automation/test_production_control_plane_activation.py",
+      "role": "test",
+      "git_blob_sha": "8622839fbcce066bd8510c89b212d94365f5615f"
     },
     {
       "path": "tests/novel_automation/test_project_state_publication_migration.py",
@@ -857,6 +867,16 @@
       "path": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
       "role": "policy",
       "git_blob_sha": "340473f7ee5d15edc798cd54f9eade06b6ea8aad"
+    },
+    {
+      "path": "workflow/current/PRODUCTION_CONTROL_PLANE_ACTIVATION_POLICY.json",
+      "role": "machine_policy",
+      "git_blob_sha": "4aa3547050c5cfbd88a621f69c3885596b4114c8"
+    },
+    {
+      "path": "workflow/current/PRODUCTION_CONTROL_PLANE_ACTIVATION_POLICY.md",
+      "role": "human_policy",
+      "git_blob_sha": "b28f9343754b5009c935db0bb7d4dd820146a4a4"
     },
     {
       "path": "workflow/current/PROJECT_BRIEF.schema.json",
