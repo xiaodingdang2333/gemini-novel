@@ -2,29 +2,23 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "status": "EVIDENCE_REBIND_REQUIRED",
-  "review_range": "CH007-CH016",
-  "context_range": "CH006-CH017",
+  "status": "READY_FOR_WEB_REVIEW",
+  "review_range": "CH001-CH010",
+  "context_range": "CH001-CH011",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "1a7470edc9039a51392cf41e23e81678b2291b7a",
-    "fingerprint": "8466d83e96a4babf77680b03529593a40b2a49317205bb8a07bd15666a8fee3f",
+    "source_commit": "065a022dc7f48febc2d17a1db57cf6f4125b22cf",
+    "fingerprint": "7b9818a6bb060dae29f7efef6efb74689ee63c67e940bac37cbfffe258d27571",
     "requested_range": "CH001-CH007",
     "promoted_range": null,
     "formal_until": 0,
-    "first_blocked_chapter": "CH007",
-    "blocking_reasons": [
-      "WRITE_AUTHORIZATION_MISSING",
-      "LENGTH_CONTRACT_MISSING:/home/admin/.local/state/novel-production-parallel/runners/e939f4789f484559/worktrees/novel_哆啦A梦_小夫把道具玩明白了/novels/哆啦A梦：小夫把道具玩明白了/章节合同/CH007_LENGTH_CONTRACT.json",
-      "SEMANTIC_REVIEW_EXECUTION_TIME_INVALID",
-      "SEMANTIC_REVIEW_OWNER_APPROVAL_SCHEMA_INVALID",
-      "SEMANTIC_REVIEW_DIMENSION_SCOPE_NOT_EXACT"
-    ]
+    "first_blocked_chapter": null,
+    "blocking_reasons": []
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": true,
+    "repair_required": false,
     "chapter_bindings": {
       "CH001": {
         "draft_ref": "草稿/CH001_这么好的东西为什么只能拿来玩.md",
@@ -69,11 +63,11 @@
         "line_count": 274
       },
       "CH007": {
-        "draft_ref": "草稿/CH007_搬一次就知道了.md",
+        "draft_ref": "草稿/CH007_现场不是白板.md",
         "status": "BOUND",
-        "raw_sha256": "700ed6e37d0a6162573bf63dd075d2a9022a73d86b6266b5f7181351f707f42c",
-        "byte_count": 9355,
-        "line_count": 178
+        "raw_sha256": "778d6b59d0410227126669f42c45ac5878c11fc4e13583bb27b2e661eb4c28ab",
+        "byte_count": 9511,
+        "line_count": 329
       }
     },
     "chapter_sha256": {
@@ -83,25 +77,11 @@
       "CH004": "b9b17849e1dd3a8ca828a733f00ceb2f215cb2a4a89b874be5a0da34ff2dfc38",
       "CH005": "41561efe275d5313ce433f7d1ed3be8b2d2250b8859f5667e8a11a3118e64b97",
       "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
-      "CH007": "700ed6e37d0a6162573bf63dd075d2a9022a73d86b6266b5f7181351f707f42c"
+      "CH007": "778d6b59d0410227126669f42c45ac5878c11fc4e13583bb27b2e661eb4c28ab"
     },
-    "candidate_batch_sha256": "e3cee0f94bc4f9fddd9c54073aff218f57d0963684b3e6d40a6844b05ac7b9ee",
-    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
-    "expected_project_requirements_compliance": {
-      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH001_CH007.json",
-      "range": "CH001_CH007",
-      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
-      "chapter_sha256": {
-        "CH001": "e990b108700ad70191d7ef9494d250cdd8f033bded54c3dcfd6b434981e333a2",
-        "CH002": "21f7d07b6af4034fad3a6cac8f4a866b7b1362831126e14f7de797a57dae7740",
-        "CH003": "b67a252c645ca2a6b9b216d01f33fc5892520a412258a05ff87e98cc3f13911d",
-        "CH004": "b9b17849e1dd3a8ca828a733f00ceb2f215cb2a4a89b874be5a0da34ff2dfc38",
-        "CH005": "41561efe275d5313ce433f7d1ed3be8b2d2250b8859f5667e8a11a3118e64b97",
-        "CH006": "99fa2aa9cb9440a82bbba312c4df105294b084d43a10f044ecf73d2407093eb4",
-        "CH007": "700ed6e37d0a6162573bf63dd075d2a9022a73d86b6266b5f7181351f707f42c"
-      },
-      "required_result": "PASS"
-    },
+    "candidate_batch_sha256": "549d6adbaf0a882d994bd4f33a0342404dc1b0b464f07de64cc5084a5298bfde",
+    "requirements_sha256": null,
+    "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",
