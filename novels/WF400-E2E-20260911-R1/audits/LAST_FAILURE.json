@@ -3,8 +3,8 @@
   "project_id": "WF400-E2E-20260911-R1",
   "project_path": "novels/WF400-E2E-20260911-R1",
   "branch": "novel/零号用水户",
-  "input_commit": "b307f223db264ea13d25690be8af96b171e84704",
-  "source_commit": "b307f223db264ea13d25690be8af96b171e84704",
+  "input_commit": "8c93d2f06f58e660baa2ae9432805d4213d6b937",
+  "source_commit": "8c93d2f06f58e660baa2ae9432805d4213d6b937",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
@@ -18,13 +18,11 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH001",
   "blocking_reasons": [
-    "ISOLATED_REVIEW_CIRCUIT_OPEN:ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH",
-    "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "batch_first_blocked_chapter": "CH001",
   "batch_blocking_reasons": [
-    "ISOLATED_REVIEW_CIRCUIT_OPEN:ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH",
-    "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -1513,10 +1511,10 @@
       "reasons": []
     }
   ],
-  "fingerprint": "a4ce51c14c5071e9352d1e750b0edf90893f53b56724f491b287236829723c65",
+  "fingerprint": "1df4af9340681dda985ab9e1ff0fb5ab465386d738ee6847350e7cb6d5c9e98a",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-12T08:24:30.310096+00:00",
+  "checked_at": "2026-09-12T09:24:10.198389+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "7ccc686f3add5dab4dff8b4f83e84ad352f170b9aa8a1c0805847573f4c56c97",
@@ -1585,11 +1583,16 @@
       "required": true,
       "reason": "BOUNDARY_CH010",
       "deferred": false,
-      "evidence": null
+      "evidence": {
+        "ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH010.json",
+        "sha256": "0bde225ee71c886d9664ec685c9487a9a9407e89a4fbd842606a9fab00309c57",
+        "result": "TARGETED_REVISION_REQUIRED",
+        "review_reason": "BOUNDARY_CH010",
+        "executor": "codex-cli-0.153.4:configured-default-model"
+      }
     },
     "blocking_reasons": [
-      "ISOLATED_REVIEW_CIRCUIT_OPEN:ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH",
-      "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"
+      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
     ],
     "warnings": [],
     "chapter_sha256": {
@@ -1604,7 +1607,7 @@
       "CH009": "49a141fbc94502f60250d64753c03aa6640522a9c758e90be40e8ad0c1dde94c",
       "CH010": "650902d90d0f5a555db421c647f4a432aa5ac23f66f4d23daa78e4e2aecbe5d1"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH010_8f74373fa0c13b5a.json",
-    "receipt_sha256": "c122fdea15c9f883506510418867deb132ff247324b1c81718b6a1b61279f9e7"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH010_59023ac10323d907.json",
+    "receipt_sha256": "af7c6c3a0fa7e2a58a8cd0249882eb0b1f3f43fba2b36c7bafa42244a2f8f36f"
   }
 }
