@@ -91,7 +91,15 @@ class ProductionControlPlaneActivationTests(unittest.TestCase):
             },
         )
         self._write_json(project / "工程元数据/AUTOMATION_MANIFEST.json", {"project_status": "ACTIVE_PRODUCTION"})
-        self._git(root, "add", "workflow/PROJECT_REGISTRY.json", "novels/Book/工程元数据/AUTOMATION_MANIFEST.json")
+        lifecycle = root / "workflow/project_lifecycle_receipts/book-001/ACTIVATE_0123456789abcdef01234567.json"
+        self._write_json(lifecycle, {"transition_type": "ACTIVATE", "project_id": "book-001"})
+        self._git(
+            root,
+            "add",
+            "workflow/PROJECT_REGISTRY.json",
+            "novels/Book/工程元数据/AUTOMATION_MANIFEST.json",
+            "workflow/project_lifecycle_receipts/book-001/ACTIVATE_0123456789abcdef01234567.json",
+        )
         self._git(root, "commit", "-m", "activate production control plane")
         activation = self._git(root, "rev-parse", "HEAD")
         self._git(root, "update-ref", "refs/remotes/origin/main", activation)
@@ -145,6 +153,27 @@ class ProductionControlPlaneActivationTests(unittest.TestCase):
             )
             self.assertEqual(result["result"], "PASS")
             self.assertEqual(result["activation_main_commit"], activation)
+            self.assertEqual(result["first_production_artifact_commits"], {})
+
+    def test_future_project_ignores_human_readable_layout_placeholders_before_activation(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            project, project_path, _ = self._init(root, confirmed_at="2026-08-14T10:18:01+08:00")
+            for directory in ("草稿", "章节合同", "章节授权"):
+                (project / directory / "说明.md").write_text("仅用于说明目录用途。\n", encoding="utf-8")
+            self._git(root, "add", ".")
+            self._git(root, "commit", "-m", "add human readable layout placeholders")
+            activation = self._activation_commit(root, project)
+            self._receipt(root, project, activation)
+            result = validate_production_control_plane_activation(
+                repo_root=root,
+                project_root=project,
+                registry=self._registry(root),
+                project_id="book-001",
+                project_path=project_path,
+                production_branch="novel/Book",
+            )
+            self.assertEqual(result["result"], "PASS")
             self.assertEqual(result["first_production_artifact_commits"], {})
 
     def test_future_project_passes_when_activation_precedes_production_artifacts(self) -> None:
