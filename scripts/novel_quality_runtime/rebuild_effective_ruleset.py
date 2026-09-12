@@ -80,6 +80,14 @@ CURRENT_ADDITIONS = {
     "workflow/current/当前流程.md": "human_workflow_entry",
     "server-integration/README.md": "server_contract_human",
     "server-integration/SERVER_WORKER_RUNBOOK.md": "server_runbook",
+
+    # P7 production-control-plane activation gate. The policy, validator, and
+    # regressions decide whether a newly activated production project may enter
+    # chapter production, so they are part of the canonical exact-blob closure.
+    "workflow/current/PRODUCTION_CONTROL_PLANE_ACTIVATION_POLICY.json": "machine_policy",
+    "workflow/current/PRODUCTION_CONTROL_PLANE_ACTIVATION_POLICY.md": "human_policy",
+    "scripts/novel_automation/production_control_plane_activation.py": "runtime",
+    "tests/novel_automation/test_production_control_plane_activation.py": "test",
 }
 HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")
 MUTABLE_OPERATIONAL_REFS = {
