@@ -139,7 +139,7 @@ class IsolatedCodexCliTests(unittest.TestCase):
                 'long_range_continuity', 'foreshadowing_and_open_tasks',
                 'character_relationship_and_knowledge_consistency',
                 'pacing_and_repetition', 'originality_and_source_contamination',
-                'fandom_character_fidelity',
+                'fandom_character_fidelity', 'chapter_title_quality',
             })
 
     def test_isolation_attestation_does_not_claim_os_read_confinement(self) -> None:

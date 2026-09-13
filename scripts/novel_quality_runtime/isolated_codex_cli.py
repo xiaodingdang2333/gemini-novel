@@ -27,6 +27,7 @@ FOUR_ZERO_PRODUCTION_DIMENSIONS = LEGACY_PRODUCTION_DIMENSIONS + (
     "pacing_and_repetition",
     "originality_and_source_contamination",
     "fandom_character_fidelity",
+    "chapter_title_quality",
 )
 
 

@@ -249,6 +249,7 @@ class WebFallbackTests(unittest.TestCase):
                 "pacing_and_repetition",
                 "originality_and_source_contamination",
                 "fandom_character_fidelity",
+                "chapter_title_quality",
             ])
         dimensions = {
             name: {"result": "PASS", "findings": [f"{name} checked"]}

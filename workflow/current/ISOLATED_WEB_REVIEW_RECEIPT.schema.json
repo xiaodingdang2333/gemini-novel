@@ -25,20 +25,48 @@
     "completed_at"
   ],
   "properties": {
-    "schema_version": {"const": "1.0"},
-    "reviewer_type": {"const": "WEB_CHATGPT_APPROVED_FALLBACK"},
-    "executor": {"const": "WEB_CHATGPT"},
-    "context_isolation": {"const": false},
-    "repository_access": {"const": true},
-    "review_reason": {"type": "string", "minLength": 1},
-    "range": {"type": "string", "pattern": "^CH[0-9]{3}(?:_CH[0-9]{3})?$"},
-    "batch_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "schema_version": {
+      "const": "1.0"
+    },
+    "reviewer_type": {
+      "const": "WEB_CHATGPT_APPROVED_FALLBACK"
+    },
+    "executor": {
+      "const": "WEB_CHATGPT"
+    },
+    "context_isolation": {
+      "const": false
+    },
+    "repository_access": {
+      "const": true
+    },
+    "review_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "range": {
+      "type": "string",
+      "pattern": "^CH[0-9]{3}(?:_CH[0-9]{3})?$"
+    },
+    "batch_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
     "chapter_sha256": {
       "type": "object",
       "minProperties": 1,
-      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
     },
-    "requirements_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "requirements_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
     "fallback_reason": {
       "enum": [
         "CODEX_DEPENDENCY_UNAVAILABLE",
@@ -47,14 +75,28 @@
         "CODEX_SERVICE_UNAVAILABLE"
       ]
     },
-    "owner_authorization_ref": {"type": "string", "minLength": 1},
-    "owner_authorization_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "owner_authorization_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner_authorization_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
     "limitations": {
       "type": "array",
-      "contains": {"const": "NOT_CONTEXT_ISOLATED"},
+      "contains": {
+        "const": "NOT_CONTEXT_ISOLATED"
+      },
       "minItems": 1
     },
-    "result": {"enum": ["PASS", "TARGETED_REVISION_REQUIRED", "BLOCKED"]},
+    "result": {
+      "enum": [
+        "PASS",
+        "TARGETED_REVISION_REQUIRED",
+        "BLOCKED"
+      ]
+    },
     "dimensions": {
       "type": "object",
       "additionalProperties": false,
@@ -67,42 +109,123 @@
         "non_replaceability"
       ],
       "properties": {
-        "promise_delivery": {"$ref": "#/$defs/dimension"},
-        "causality_progression": {"$ref": "#/$defs/dimension"},
-        "character_agency": {"$ref": "#/$defs/dimension"},
-        "subtext_and_reality": {"$ref": "#/$defs/dimension"},
-        "ai_texture": {"$ref": "#/$defs/dimension"},
-        "non_replaceability": {"$ref": "#/$defs/dimension"}
+        "promise_delivery": {
+          "$ref": "#/$defs/dimension"
+        },
+        "causality_progression": {
+          "$ref": "#/$defs/dimension"
+        },
+        "character_agency": {
+          "$ref": "#/$defs/dimension"
+        },
+        "subtext_and_reality": {
+          "$ref": "#/$defs/dimension"
+        },
+        "ai_texture": {
+          "$ref": "#/$defs/dimension"
+        },
+        "non_replaceability": {
+          "$ref": "#/$defs/dimension"
+        },
+        "long_range_continuity": {
+          "$ref": "#/$defs/dimension"
+        },
+        "foreshadowing_and_open_tasks": {
+          "$ref": "#/$defs/dimension"
+        },
+        "character_relationship_and_knowledge_consistency": {
+          "$ref": "#/$defs/dimension"
+        },
+        "pacing_and_repetition": {
+          "$ref": "#/$defs/dimension"
+        },
+        "originality_and_source_contamination": {
+          "$ref": "#/$defs/dimension"
+        },
+        "fandom_character_fidelity": {
+          "$ref": "#/$defs/dimension"
+        },
+        "chapter_title_quality": {
+          "$ref": "#/$defs/dimension"
+        }
       }
     },
     "findings": {
       "type": "array",
-      "items": {"$ref": "#/$defs/finding"}
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
     },
-    "completed_at": {"type": "string", "format": "date-time"}
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
   },
   "$defs": {
     "dimension": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["result", "findings"],
+      "required": [
+        "result",
+        "findings"
+      ],
       "properties": {
-        "result": {"enum": ["PASS", "WARNING", "BLOCKED"]},
-        "findings": {"type": "array", "items": {"type": "string"}}
+        "result": {
+          "enum": [
+            "PASS",
+            "WARNING",
+            "BLOCKED"
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "finding": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["severity", "chapter", "location", "evidence", "reason", "minimal_revision", "preserve"],
+      "required": [
+        "severity",
+        "chapter",
+        "location",
+        "evidence",
+        "reason",
+        "minimal_revision",
+        "preserve"
+      ],
       "properties": {
-        "severity": {"type": "string", "minLength": 1},
-        "chapter": {"type": "string", "minLength": 1},
-        "location": {"type": "string", "minLength": 1},
-        "evidence": {"type": "string", "minLength": 1},
-        "reason": {"type": "string", "minLength": 1},
-        "minimal_revision": {"type": "string", "minLength": 1},
-        "preserve": {"type": "string", "minLength": 1}
+        "severity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minimal_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preserve": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     }
   }

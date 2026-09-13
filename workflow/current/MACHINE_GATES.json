@@ -295,6 +295,7 @@
         "long_term_memory_binding",
         "batch_working_memory_binding",
         "review_scope_includes_long_range_consistency",
+        "chapter_title_quality_dimension_pass",
         "pass_result"
       ],
       "opening_ch001_ch003_review": false,
@@ -601,10 +602,38 @@
       ],
       "server_codex_calls": 0,
       "formal_promotion": false
+    },
+    "CHAPTER_TITLE_QUALITY": {
+      "before": [
+        "SERVER_MACHINE_CHECK_PASS",
+        "TEN_CHAPTER_FORMAL_PROMOTION"
+      ],
+      "applies_when": [
+        "4.0.0_candidate_chapter"
+      ],
+      "mandatory": true,
+      "owner_override_forbidden": true,
+      "requires": [
+        "hash_bound_title_review_receipt_present",
+        "title_review_full_prose_read_attested",
+        "at_least_eight_distinct_title_candidates",
+        "at_least_four_distinct_title_types",
+        "all_non_compensable_title_hard_gates_pass",
+        "title_score_at_least_80",
+        "final_title_matches_candidate_filename_and_chapter_h1",
+        "deterministic_title_checks_pass",
+        "chapter_title_quality_dimension_pass_when_ten_chapter_review_due"
+      ],
+      "policy_ref": "workflow/current/CHAPTER_TITLE_GATE.json",
+      "schema_ref": "workflow/current/CHAPTER_TITLE_REVIEW.schema.json",
+      "runtime": "scripts/novel_automation/chapter_title_gate.py",
+      "historical_formal_without_receipt": "VALID_UNTIL_TOUCHED",
+      "failure_result": "BLOCKED"
     }
   },
   "creative_core_schema_ref": "workflow/current/CREATIVE_CORE.schema.json",
   "book_voice_card_schema_ref": "workflow/current/BOOK_VOICE_CARD.schema.json",
   "web_session_handoff_schema_ref": "workflow/current/WEB_SESSION_HANDOFF.schema.json",
-  "editorial_readiness_schema_ref": "workflow/current/EDITORIAL_READINESS_REVIEW.schema.json"
+  "editorial_readiness_schema_ref": "workflow/current/EDITORIAL_READINESS_REVIEW.schema.json",
+  "chapter_title_gate_policy_ref": "workflow/current/CHAPTER_TITLE_GATE.json"
 }

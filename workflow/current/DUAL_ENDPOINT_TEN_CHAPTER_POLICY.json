@@ -10,7 +10,9 @@
       "per_chapter_self_review",
       "fact_delta",
       "batch_working_memory",
-      "targeted_prose_revision"
+      "targeted_prose_revision",
+      "post_prose_title_candidate_generation",
+      "mandatory_per_chapter_title_review"
     ],
     "server_deterministic": [
       "git",
@@ -20,11 +22,15 @@
       "artifact",
       "memory_continuity",
       "checkpoint",
-      "promotion"
+      "promotion",
+      "chapter_title_receipt_hash_binding",
+      "chapter_title_deterministic_gate",
+      "directory_title_rhythm_scan"
     ],
     "server_codex": [
       "one_strong_review_per_ten_chapter_boundary",
-      "targeted_recheck_only_after_findings"
+      "targeted_recheck_only_after_findings",
+      "mandatory_directory_level_chapter_title_quality_review"
     ]
   },
   "memory": {
@@ -81,5 +87,16 @@
     "formal_promotion_interval": 10,
     "volume_end_extra_codex": false,
     "hundred_chapter_extra_codex": false
+  },
+  "chapter_title_gate": {
+    "policy_ref": "workflow/current/CHAPTER_TITLE_GATE.json",
+    "receipt_schema_ref": "workflow/current/CHAPTER_TITLE_REVIEW.schema.json",
+    "mandatory": true,
+    "minimum_candidates": 8,
+    "minimum_candidate_types": 4,
+    "minimum_score": 80,
+    "final_title_after_prose": true,
+    "ten_chapter_directory_review_dimension": "chapter_title_quality",
+    "extra_codex_call": false
   }
 }
