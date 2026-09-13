@@ -3,17 +3,17 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/哆啦A梦：小夫把道具玩明白了",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "955e6352217b4e0d3ffbabca300d1d4265f9f160",
-  "source_commit": "955e6352217b4e0d3ffbabca300d1d4265f9f160",
+  "input_commit": "f56bc4bfc077132ee95c7b6737ce9fe146be28bb",
+  "source_commit": "f56bc4bfc077132ee95c7b6737ce9fe146be28bb",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 20,
   "formal_until_after": 20,
-  "discovered_range": "CH021-CH027",
-  "requested_range": "CH021-CH027",
-  "processed_range": "CH021-CH027",
+  "discovered_range": "CH021-CH028",
+  "requested_range": "CH021-CH028",
+  "processed_range": "CH021-CH028",
   "promoted_range": null,
   "status": "MACHINE_CHECKED",
   "first_blocked_chapter": null,
@@ -1049,6 +1049,157 @@
         "receipt_path": "章节审查/CH027_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "50dee8dfc118de6e0e1f71374d25fbc2c4e8f5a486a500114b31507617401621",
         "draft_sha256": "90250f80ceaf38823c01f37c97163077c29797157968c29fa7f404b19bcb4a95",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH028",
+      "draft_path": "草稿/CH028_十七分钟，少收200円.md",
+      "task_path": "章节合同/CH028_CONTRACT.json",
+      "authorization_path": "章节授权/CH028_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH028_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2892,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "384db151942e14c7d4b2001f59f84ec1aaa474936c46b05e33755a03d7e7e6ae"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2892,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "事故通过入口堵塞、重复标签、手提袋错位和现场催促逐步升级，规则嵌在动作中，没有写成事故管理教材。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接兑现CH027区民会馆双入口与“出问题先停”，章末只触发下一节点，没有提前完成无核心道具一周运行。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫先想顾进度但最终停机并承担费用，胖虎守入口、静香守用户边界、出木杉负责倒查、大雄犯错后参与修复，均延续既有角色分工。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "入场顺利→重复标签→停双入口→倒查十二箱→发现侧门位置异常→恢复→少收200円→哆啦A梦提出撤兜底，冲突持续升级。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "事故没有靠真正丢失制造夸张，而用“差点扩散的错误”和17分钟停机成本表现流程价值。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "区民会馆义卖后台和经营流程属于本项目原创线，没有复述原作剧情。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有现代企业事故报告、保险或法务框架，保持少年团队用纸表、贴签和现场动作解决问题。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "短句、对白与具体数字承担信息，规则含义容易理解。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符2893，位于2800—3400合同范围；本章有真实事故、经济后果和下一章强触发。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "区民会馆现场按正门书箱/物资、侧门志愿者与个人物品分流，并设置A区已登记、B区待确认、C区异常隔离。",
+            "现场出现两个与既有A31/A32重复的标签箱，暴露大雄从旧标签底纸继续撕号以及志愿者绕过正门登记点直接搬箱的双重问题。",
+            "小夫在入口排队和活动负责人催促下仍执行“出问题，先停”，暂停两个入口的领取与移动，没有让错误记录继续扩散。",
+            "团队从最后确认无误的A30开始倒查，确认原A31/A32均在位，将两个错贴箱重新登记为A38/A39，并人工核对A31之后十二个箱子。",
+            "进一步核对侧门时发现一只灰色手提袋从B区被移动到A区桌下，最终确认是志愿者为腾路临时推动造成位置记录失真。",
+            "停机共十七分钟；没有物品真正丢失或被错领，但产生入口排队、一名用户等待和活动负责人对外解释等真实成本。",
+            "团队现场修正流程：正门桌前移阻止绕行，侧门增加未登记不得进入存放区提示，总表拆成正/侧门两列，跨入口移动必须重新记录，大雄将标签底纸分排标线。",
+            "小夫新增“停机期间造成的等待也要记”，把事故判断从“东西是否丢失”扩大到流程错误给用户造成的实际成本。",
+            "小夫把原定一千二百円服务费主动少收两百円，理由是入口和标签都属于团队流程，不能出事时说是团队、扣钱时只怪大雄个人。",
+            "哆啦A梦章末提出如果以后把当前兜底能力也收起来，团队是否还能只靠这些记录和流程运行，直接触发下一节点。"
+          ],
+          "debts_opened": [
+            "下一章需处理哆啦A梦回收或准备回收核心兜底能力后的真实压力测试，不能把CH028事故当成孤立案例。"
+          ],
+          "debts_resolved": [
+            "CH027承诺“出问题，先停”在区民会馆真实高压现场得到执行，并形成停机、隔离、倒查、人工确认和责任承担闭环。"
+          ],
+          "character_state_changes": [
+            "小夫第一次把“没有真正丢东西”仍视为需要承担成本的事故，并主动少收两百円，而不是只把责任归给贴错标签的大雄。"
+          ],
+          "relationship_state_changes": [
+            "团队责任从个人操作错进一步变成流程共同责任；哆啦A梦在确认他们能靠记录解决一次事故后，开始提出撤掉兜底能力的压力测试。"
+          ],
+          "knowledge_changes": [
+            "团队确认双入口场景必须记录跨入口移动，入口物理布置本身也是流程的一部分。",
+            "团队确认事故不以实际丢失为唯一标准；停机、等待和错误记录已经构成需要记录与承担的服务成本。",
+            "团队确认停机的价值在于阻止未知错误继续扩散，即使当下看起来只是两个标签重复也不能边运行边查。"
+          ],
+          "tasks_opened": [
+            "验证没有核心兜底能力时，现有记录、停机和人工确认流程是否能维持服务。"
+          ],
+          "tasks_resolved": [
+            "完成第一次真实事故停机、异常隔离、人工倒查、现场流程修正和费用责任承担。"
+          ],
+          "foreshadowing_opened": [
+            "哆啦A梦可能主动收回当前兜底能力，团队将失去“最后还能找回来”的心理依赖。"
+          ],
+          "foreshadowing_resolved": [
+            "CH027区民会馆双入口和“出问题，先停”的预告转化为真实事故。"
+          ],
+          "promises_opened": [
+            "后续无核心兜底能力运行时仍必须保留今天形成的停机、人工确认和用户成本记录。"
+          ],
+          "promises_resolved": [
+            "兑现CH027“谁催都一样，只要出问题就先停”的规则。"
+          ],
+          "causal_links_added": [
+            "双入口绕行与旧标签底纸共同导致重复编号，迫使团队停机并发现入口结构也需要被流程约束。",
+            "十七分钟停机虽然避免了更严重错领，却产生真实用户成本和少收费用，促使哆啦A梦把下一步测试从“能不能救回来”转向“没有兜底还能不能负责”。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH028_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "5f46adc77cd337f269987e32815e26be229285093b86624dba0cdcdfe31008c9",
+        "draft_sha256": "35be229aa990e531105243cb34214c838d067aa74fc981e81ab46d8f13e567e0",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -2092,15 +2243,166 @@
       },
       "result": "PASS",
       "reasons": []
+    },
+    {
+      "chapter": "CH028",
+      "draft_path": "草稿/CH028_十七分钟，少收200円.md",
+      "task_path": "章节合同/CH028_CONTRACT.json",
+      "authorization_path": "章节授权/CH028_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH028_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2892,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "384db151942e14c7d4b2001f59f84ec1aaa474936c46b05e33755a03d7e7e6ae"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2892,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "事故通过入口堵塞、重复标签、手提袋错位和现场催促逐步升级，规则嵌在动作中，没有写成事故管理教材。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接兑现CH027区民会馆双入口与“出问题先停”，章末只触发下一节点，没有提前完成无核心道具一周运行。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫先想顾进度但最终停机并承担费用，胖虎守入口、静香守用户边界、出木杉负责倒查、大雄犯错后参与修复，均延续既有角色分工。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "入场顺利→重复标签→停双入口→倒查十二箱→发现侧门位置异常→恢复→少收200円→哆啦A梦提出撤兜底，冲突持续升级。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "事故没有靠真正丢失制造夸张，而用“差点扩散的错误”和17分钟停机成本表现流程价值。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "区民会馆义卖后台和经营流程属于本项目原创线，没有复述原作剧情。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有现代企业事故报告、保险或法务框架，保持少年团队用纸表、贴签和现场动作解决问题。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "短句、对白与具体数字承担信息，规则含义容易理解。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符2893，位于2800—3400合同范围；本章有真实事故、经济后果和下一章强触发。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "区民会馆现场按正门书箱/物资、侧门志愿者与个人物品分流，并设置A区已登记、B区待确认、C区异常隔离。",
+            "现场出现两个与既有A31/A32重复的标签箱，暴露大雄从旧标签底纸继续撕号以及志愿者绕过正门登记点直接搬箱的双重问题。",
+            "小夫在入口排队和活动负责人催促下仍执行“出问题，先停”，暂停两个入口的领取与移动，没有让错误记录继续扩散。",
+            "团队从最后确认无误的A30开始倒查，确认原A31/A32均在位，将两个错贴箱重新登记为A38/A39，并人工核对A31之后十二个箱子。",
+            "进一步核对侧门时发现一只灰色手提袋从B区被移动到A区桌下，最终确认是志愿者为腾路临时推动造成位置记录失真。",
+            "停机共十七分钟；没有物品真正丢失或被错领，但产生入口排队、一名用户等待和活动负责人对外解释等真实成本。",
+            "团队现场修正流程：正门桌前移阻止绕行，侧门增加未登记不得进入存放区提示，总表拆成正/侧门两列，跨入口移动必须重新记录，大雄将标签底纸分排标线。",
+            "小夫新增“停机期间造成的等待也要记”，把事故判断从“东西是否丢失”扩大到流程错误给用户造成的实际成本。",
+            "小夫把原定一千二百円服务费主动少收两百円，理由是入口和标签都属于团队流程，不能出事时说是团队、扣钱时只怪大雄个人。",
+            "哆啦A梦章末提出如果以后把当前兜底能力也收起来，团队是否还能只靠这些记录和流程运行，直接触发下一节点。"
+          ],
+          "debts_opened": [
+            "下一章需处理哆啦A梦回收或准备回收核心兜底能力后的真实压力测试，不能把CH028事故当成孤立案例。"
+          ],
+          "debts_resolved": [
+            "CH027承诺“出问题，先停”在区民会馆真实高压现场得到执行，并形成停机、隔离、倒查、人工确认和责任承担闭环。"
+          ],
+          "character_state_changes": [
+            "小夫第一次把“没有真正丢东西”仍视为需要承担成本的事故，并主动少收两百円，而不是只把责任归给贴错标签的大雄。"
+          ],
+          "relationship_state_changes": [
+            "团队责任从个人操作错进一步变成流程共同责任；哆啦A梦在确认他们能靠记录解决一次事故后，开始提出撤掉兜底能力的压力测试。"
+          ],
+          "knowledge_changes": [
+            "团队确认双入口场景必须记录跨入口移动，入口物理布置本身也是流程的一部分。",
+            "团队确认事故不以实际丢失为唯一标准；停机、等待和错误记录已经构成需要记录与承担的服务成本。",
+            "团队确认停机的价值在于阻止未知错误继续扩散，即使当下看起来只是两个标签重复也不能边运行边查。"
+          ],
+          "tasks_opened": [
+            "验证没有核心兜底能力时，现有记录、停机和人工确认流程是否能维持服务。"
+          ],
+          "tasks_resolved": [
+            "完成第一次真实事故停机、异常隔离、人工倒查、现场流程修正和费用责任承担。"
+          ],
+          "foreshadowing_opened": [
+            "哆啦A梦可能主动收回当前兜底能力，团队将失去“最后还能找回来”的心理依赖。"
+          ],
+          "foreshadowing_resolved": [
+            "CH027区民会馆双入口和“出问题，先停”的预告转化为真实事故。"
+          ],
+          "promises_opened": [
+            "后续无核心兜底能力运行时仍必须保留今天形成的停机、人工确认和用户成本记录。"
+          ],
+          "promises_resolved": [
+            "兑现CH027“谁催都一样，只要出问题就先停”的规则。"
+          ],
+          "causal_links_added": [
+            "双入口绕行与旧标签底纸共同导致重复编号，迫使团队停机并发现入口结构也需要被流程约束。",
+            "十七分钟停机虽然避免了更严重错领，却产生真实用户成本和少收费用，促使哆啦A梦把下一步测试从“能不能救回来”转向“没有兜底还能不能负责”。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH028_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "5f46adc77cd337f269987e32815e26be229285093b86624dba0cdcdfe31008c9",
+        "draft_sha256": "35be229aa990e531105243cb34214c838d067aa74fc981e81ab46d8f13e567e0",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "2cf9311ef0d3f4091a7249312c6f878bcd3d5d3377abe442bce7fa7f57e92fa0",
+  "fingerprint": "3a1dcb27bf1cf73243907c3c1fffa9192a5c5dab5d8906a7c82113198482a244",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-13T15:59:16.927335+00:00",
+  "checked_at": "2026-09-13T16:19:21.541966+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "f02802034d92a6daaf3e90734c0e0c42839155a33f4776318467c27282442e59",
+  "project_state_sha256": "66223fbdb619aaff5d339492df9f417e1bff7f0802e1284f8cef57f539eedc58",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "machine_checkpoint_kind": "IN_PROGRESS",
   "machine_checkpoint_due": false,
