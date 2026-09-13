@@ -106,6 +106,116 @@ def prewrite_prose_input_hashes(
 
 
 
+def _title_only_aggregate_binding_compatibility(
+    *,
+    project_root: Path,
+    recorded_sha256: str,
+    directory: str,
+    numbers: range,
+    allowed_scope: str,
+) -> bool:
+    """Reconstruct an immutable aggregate hash across a proven title-only refresh."""
+    if not re.fullmatch(r"[0-9a-f]{64}", recorded_sha256):
+        return False
+    try:
+        current = _chapter_sha_map(project_root / directory, numbers)
+    except (OSError, ValueError):
+        return False
+    if canonical_sha256(current) == recorded_sha256:
+        return True
+
+    audits = project_root / "audits"
+    if not audits.is_dir():
+        return False
+    for path in sorted(audits.glob("CHAPTER_TITLE_ONLY_REVISION_*.json"), reverse=True):
+        try:
+            payload = _read_json_object(path)
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
+            continue
+        rows = payload.get("chapters")
+        if not isinstance(rows, list):
+            continue
+        by_chapter = {
+            str(row.get("chapter")): row
+            for row in rows
+            if isinstance(row, dict) and re.fullmatch(r"CH\d{3}", str(row.get("chapter") or ""))
+        }
+        reconstructed = dict(current)
+        valid = True
+        changed = False
+        for number in numbers:
+            chapter = f"CH{number:03d}"
+            row = by_chapter.get(chapter)
+            if row is None:
+                continue
+            if row.get("scope") != allowed_scope or row.get("body_unchanged") is not True:
+                valid = False
+                break
+            old_sha = str(row.get("old_full_sha256") or "")
+            new_sha = str(row.get("new_full_sha256") or "")
+            body_before = str(row.get("body_sha256_before") or "")
+            body_after = str(row.get("body_sha256_after") or "")
+            if not all(re.fullmatch(r"[0-9a-f]{64}", value) for value in (old_sha, new_sha, body_before, body_after)):
+                valid = False
+                break
+            if body_before != body_after or current.get(chapter) != new_sha:
+                valid = False
+                break
+            matches = sorted((project_root / directory).glob(f"{chapter}_*.md"))
+            if len(matches) != 1:
+                valid = False
+                break
+            raw = matches[0].read_bytes()
+            newline = raw.find(b"\n")
+            body_bytes = raw[newline + 1:] if newline >= 0 else b""
+            if hashlib.sha256(body_bytes).hexdigest() != body_after:
+                valid = False
+                break
+            reconstructed[chapter] = old_sha
+            changed = changed or old_sha != new_sha
+        if valid and changed and canonical_sha256(reconstructed) == recorded_sha256:
+            return True
+    return False
+
+
+def _title_only_recent_formal_binding_compatibility(
+    *,
+    project_root: Path,
+    authorization: dict[str, Any],
+    formal_directory: str,
+    formal_until: int,
+    recent_formal_window: int = 10,
+) -> bool:
+    if formal_until < 1 or recent_formal_window < 1:
+        return False
+    start = max(1, formal_until - recent_formal_window + 1)
+    return _title_only_aggregate_binding_compatibility(
+        project_root=project_root,
+        recorded_sha256=str(authorization.get("recent_formal_prose_sha256") or ""),
+        directory=formal_directory,
+        numbers=range(start, formal_until + 1),
+        allowed_scope="FORMAL_AND_DRAFT_TITLE_ONLY",
+    )
+
+
+def _title_only_prior_candidate_binding_compatibility(
+    *,
+    project_root: Path,
+    authorization: dict[str, Any],
+    draft_directory: str,
+    formal_until: int,
+    chapter_number: int,
+) -> bool:
+    if chapter_number <= formal_until + 1:
+        return False
+    return _title_only_aggregate_binding_compatibility(
+        project_root=project_root,
+        recorded_sha256=str(authorization.get("prior_candidate_prose_sha256") or ""),
+        directory=draft_directory,
+        numbers=range(formal_until + 1, chapter_number),
+        allowed_scope="DRAFT_TITLE_ONLY",
+    )
+
 def _historical_targeted_changed_chapters(project_root: Path, review_path: Path) -> set[int]:
     """Recover server-approved targeted revision ancestry from immutable git history."""
     try:
@@ -323,11 +433,26 @@ def validate_prewrite_integrity(
                 formal_until=int(state.get("formal_until", 0) or 0),
                 chapter_number=number,
             )
-            if authorization.get("recent_formal_prose_sha256") != expected_formal_sha:
+            if (
+                authorization.get("recent_formal_prose_sha256") != expected_formal_sha
+                and not _title_only_recent_formal_binding_compatibility(
+                    project_root=project_root,
+                    authorization=authorization,
+                    formal_directory=formal_directory,
+                    formal_until=int(state.get("formal_until", 0) or 0),
+                )
+            ):
                 reasons.append("AUTHORIZATION_RECENT_FORMAL_PROSE_SHA_MISMATCH")
             if (
                 authorization.get("prior_candidate_prose_sha256") != expected_candidate_sha
                 and not targeted_revision_dynamic_compat
+                and not _title_only_prior_candidate_binding_compatibility(
+                    project_root=project_root,
+                    authorization=authorization,
+                    draft_directory=draft_directory,
+                    formal_until=int(state.get("formal_until", 0) or 0),
+                    chapter_number=number,
+                )
             ):
                 reasons.append("AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH")
         except (OSError, ValueError):
