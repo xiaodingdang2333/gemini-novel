@@ -2,9 +2,9 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "source_commit": "798d9d72d8c93b28cacd7e70339ad726db3992a4",
-  "fingerprint": "d6ffd2460ade4fe7210e3f3a603621c6d3d81f6408bc99ba858cf264ecffe43d",
-  "requested_range": "CH021-CH023",
+  "source_commit": "427099ce97672cd76706f864e07b4ef243aa1073",
+  "fingerprint": "f62392e4965b063c663227bfd85a3360ffe19624a93336b54e7093b059940a7f",
+  "requested_range": "CH021-CH024",
   "promoted_range": null,
   "formal_until_before": 20,
   "formal_until_after": 20,
@@ -470,9 +470,165 @@
         "byte_count": 9021,
         "line_count": 203
       }
+    },
+    {
+      "chapter": "CH024",
+      "draft_path": "草稿/CH024_大雄把抱怨原话抄了下来.md",
+      "task_path": "章节合同/CH024_CONTRACT.json",
+      "authorization_path": "章节授权/CH024_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH024_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 3164,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "280c3c3247af75cdc391b9077357546c6d1fbf69f5da9ea8ad110f2a7fb7d4c1"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 3164,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "用户影响通过公交、购物、白跑一趟、店里缺人和回话时间等生活细节呈现，没有写成满意度报告。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH023章末“为什么生气”缺口，也呼应CH008记录用户实际影响原则；没有扩大未来能力或改动锁定正文。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "大雄以笨办法关注具体人，小夫先想量化和分类再被现实细节修正，静香提醒沟通，出木杉只在末尾抽象出下一步判断。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "三种不同不满逐步把“等待分钟”拆成现实成本，末尾自然转入CH025能力边界而非继续做用户访谈。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "大雄带红叉的作业本承载最有价值的用户原话，与小夫想要整齐表格形成角色反差。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "用户摩擦记录与能力边界输入为本项目原创经营线。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有成熟商业分析模型或万能客服技巧，仍保持儿童团队边做边学的尺度。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "所有影响都用具体生活情境表达，读者无需理解专业数据术语。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符3164，三类用户摩擦形成足够变化并明确引向CH025。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "大雄用旧作业本记录用户原话和“这件事耽误了什么”，没有把情绪压成分数。",
+            "邻居等十七分钟真正担心的是错过直达公交；高桥阿姨的二十五分钟维护等待影响了她原本可安排的购物；田边最不满的是未提前告知需带旧记录导致白跑一趟。",
+            "小夫第一次主动把预计等待时间说清，让一名有外部安排的用户选择稍后回来，没有靠加快流程解决。",
+            "一名中年用户因事前不知道首次教学需要约二十分钟而生气，小夫允许只取板并另约教学，但未在教学未完成前签已会用。",
+            "宫本按公开标准停止记录冲突后，一名老先生的不满来自不知道转交后何时会有下一次回应，活动负责人因此给出明确回话时间。",
+            "小夫明确限制记录范围：只保留与服务影响有关的必要信息，不记录用户去哪里、家庭成员、具体经营细节等无关隐私。",
+            "小夫在每条记录旁新增“我们做了什么”和“这件事影响了用户什么”，但没有建立满意度评分或成熟数据模型。",
+            "出木杉提出能力边界以后不能只看功能是否完成，还要看普通替代流程把时间、等待和麻烦转给了谁，为CH025能力边界图提供输入。"
+          ],
+          "debts_opened": [
+            "CH025需要把当代可做、只能服务化、绝不能开放三类能力边界画出来，并把用户实际成本纳入判断。"
+          ],
+          "debts_resolved": [
+            "CH023留下的“用户为什么生气没有记录”缺口完成第一轮生活化记录。"
+          ],
+          "character_state_changes": [
+            "小夫从只想统计等待分钟和投诉数量，推进到主动询问流程摩擦实际耽误用户什么，但仍会用“免得投诉难看”掩饰自己的改变。"
+          ],
+          "relationship_state_changes": [
+            "大雄的笨记录方式第一次成为小夫判断经营规则的重要输入，小夫不再把他的生活观察当成无用废话。"
+          ],
+          "knowledge_changes": [
+            "团队确认相同等待时间对不同用户的实际成本不同，流程内部合规并不等于用户外部体验没有真实损失。",
+            "团队确认记录用户影响必须遵守最小必要原则，理解生活成本不等于收集全部生活隐私。",
+            "团队确认安全停机或转交除了内部责任闭环，还需要给用户可预期的下一次回应时间。"
+          ],
+          "tasks_opened": [
+            "CH025由出木杉画出第一张能力边界图。"
+          ],
+          "tasks_resolved": [
+            "建立第一版“动作结果+用户实际影响”的必要信息记录方式。"
+          ],
+          "foreshadowing_opened": [
+            "能力边界将同时受技术可替代性、授权限制和用户承担的现实成本约束。"
+          ],
+          "foreshadowing_resolved": [
+            "CH023章末邻居等待时不满却未被记录的问题得到正面处理。"
+          ],
+          "promises_opened": [
+            "后续评估能力去留时不能只看任务是否完成，还要检查普通替代流程把实际成本转给了谁。"
+          ],
+          "promises_resolved": [
+            "延续并具体兑现CH008“异常记录必须写用户实际影响”的原则。"
+          ],
+          "causal_links_added": [
+            "岗位标准使流程内部越来越可控，反而暴露用户外部生活影响没有记录，促成大雄收集原话。",
+            "大雄原话记录让小夫看到同类流程摩擦的现实代价不同，直接为CH025能力边界图增加用户成本维度。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH024_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "67f167428fd1487083e6f3aff882694b85a62f3737184c1ce438c2a0d605978d",
+        "draft_sha256": "59a192cf86c66556a620f91694d0e1faf42240374b7669510abad755b0870f07",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": [],
+      "draft_binding": {
+        "draft_ref": "草稿/CH024_大雄把抱怨原话抄了下来.md",
+        "status": "BOUND",
+        "raw_sha256": "59a192cf86c66556a620f91694d0e1faf42240374b7669510abad755b0870f07",
+        "byte_count": 9641,
+        "line_count": 179
+      }
     }
   ],
-  "checked_at": "2026-09-13T03:41:16.433527+00:00",
+  "checked_at": "2026-09-13T03:47:22.257988+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
@@ -498,14 +654,22 @@
         "raw_sha256": "5bbbbfc616c376d1f823cf33f98d5d468a6016a4e94ec46bdda95af104d1930d",
         "byte_count": 9021,
         "line_count": 203
+      },
+      "CH024": {
+        "draft_ref": "草稿/CH024_大雄把抱怨原话抄了下来.md",
+        "status": "BOUND",
+        "raw_sha256": "59a192cf86c66556a620f91694d0e1faf42240374b7669510abad755b0870f07",
+        "byte_count": 9641,
+        "line_count": 179
       }
     },
     "chapter_sha256": {
       "CH021": "7040c45ba00f852c25f5983d8ef4da879bdf4ca34a6e5ea1927ae5a16ec56d70",
       "CH022": "604783bacd5378e7fd00b904fbb75c3d73e96d530fd549b2fe35351442dcd750",
-      "CH023": "5bbbbfc616c376d1f823cf33f98d5d468a6016a4e94ec46bdda95af104d1930d"
+      "CH023": "5bbbbfc616c376d1f823cf33f98d5d468a6016a4e94ec46bdda95af104d1930d",
+      "CH024": "59a192cf86c66556a620f91694d0e1faf42240374b7669510abad755b0870f07"
     },
-    "candidate_batch_sha256": "08f2521e4f44ddf57eefb9f1087319ee2f7b386064be0561999582c3c02d69e2",
+    "candidate_batch_sha256": "daa861bf48419eeaa8f49682cc22255d6e854fb0f025ff23ea271a8e6a135897",
     "requirements_sha256": null,
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],
