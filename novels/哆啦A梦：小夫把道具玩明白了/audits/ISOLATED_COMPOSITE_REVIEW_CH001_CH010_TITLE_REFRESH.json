@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "review_type": "LOCKED_BODY_CONTENT_PASS_PLUS_TITLE_GATE_PASS",
+  "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
+  "range": "CH001_CH010",
+  "result": "PASS",
+  "current_chapter_sha256": {
+    "CH001": "223d80f51f8d351bdf16a39bdc69eb6f00a4644d2a5bd15fdcd7886dbd990319",
+    "CH002": "7af5c4d476ce527f25c2a988546727db3f7403d0f503a509e6ef50d057b77c93",
+    "CH003": "c5e441a0fbf26055e46a34df8f8971f77aa9192d1dbf3f72baf86bf23405bead",
+    "CH004": "cef1dedd70cd3ea9711112b818de2453312f2c088a9c300ab86fce6532fb7f17",
+    "CH005": "b89f63582b6b70da52fa6adf9d0bcbb7c3ad35005f60baa015d6c5066fe64feb",
+    "CH006": "d25ec47945c83972cb8da01d5715b2574cbae7fd34ca0110e6e4f5970a1ab2a8",
+    "CH007": "a7a074a4772e3773ca46c57f834f74fade2b98a03e10b0e8bbdcae3db7c0cf28",
+    "CH008": "3ad8d7c2ec77b97774afa92aff8da904c2b5790ad7661bd719b3b704f3ae6bf1",
+    "CH009": "12c3928ec727e02632385db431f3a606b8788ca86588bfa1fc7b88908760eef1",
+    "CH010": "735f6cce19d13c4d7c77c68e3b9a79a248969839a3c50ab3631d1ed5849c2b7f"
+  },
+  "content_review": {
+    "ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH010_PRE_TITLE_GATE_20260913.json",
+    "sha256": "8da669a28050eb3370f3edd21d3fbf758fc5ab5f474c84782424e0ff26c79702",
+    "result": "PASS",
+    "scope": "LOCKED_PROSE_BODY_CONTENT_REVIEW_PRE_TITLE_GATE"
+  },
+  "title_review": {
+    "ref": "audits/ISOLATED_CODEX_TITLE_REVIEW_CH001_CH010.json",
+    "sha256": "3d5c8b0c1c34a919bf239df285f3b3724f1d4d62eb5487ab62e8b0483b37691c",
+    "result": "PASS",
+    "scope": "CURRENT_TITLES_PLUS_FULL_PROSE_TITLE_QUALITY_REVIEW"
+  },
+  "title_only_revision_audit": {
+    "ref": "audits/CHAPTER_TITLE_ONLY_REVISION_20260913.json",
+    "sha256": "46b5dab5b1426e9710c1f9ff0c33a942b2a9aba4cc80ef724be13c347c19f9ab",
+    "body_unchanged_for_all_chapters": true
+  },
+  "synthesis_rule": "PASS only because prior locked-body content review is PASS, current title-only review is PASS, and body SHA audit proves no prose-body mutation.",
+  "completed_at": "2026-09-13T12:14:19.712388+00:00"
+}
