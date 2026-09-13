@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0",
-  "workflow_version": "4.0.0",
+  "workflow_version": "4.1.0",
   "status": "CANONICAL_ACTIVE",
-  "policy_id": "DUAL_ENDPOINT_TEN_CHAPTER_QUALITY_CYCLE_4_0_0",
+  "policy_id": "DUAL_ENDPOINT_TEN_CHAPTER_QUALITY_CYCLE_4_1_0",
   "every_chapter_web_write_cycle": [
     "read_latest_formal_long_term_memory",
     "read_current_batch_working_memory",
@@ -50,7 +50,11 @@
     "server_codex_calls": 0,
     "semantic_small_review_required": false,
     "formal_promotion": false,
-    "status_after_pass": "MACHINE_CHECKED"
+    "status_after_pass": "MACHINE_CHECKED",
+    "deterministic_reader_experience_checks": [
+      "reader_experience_card_presence_when_stage_requires_it",
+      "chapter_contract_reader_experience_binding_when_stage_requires_it"
+    ]
   },
   "ten_chapter_server_codex_review": {
     "interval": 10,
@@ -64,7 +68,8 @@
       "current_volume_plan",
       "current_story_stage",
       "project_requirements",
-      "prior_ten_chapter_review_conclusions"
+      "prior_ten_chapter_review_conclusions",
+      "current_story_stage_reader_experience_when_applicable"
     ],
     "semantic_dimensions": [
       "promise_delivery",
@@ -89,7 +94,10 @@
       "long_range_continuity includes character-state and world-setting consistency",
       "fandom_character_fidelity applies when the project is derivative/fandom fiction and must not create an extra model call",
       "chapter_title_quality is a mandatory directory-level review of the current ten titles against their full prose",
-      "title-only failures require title revision only unless the prose independently fails another dimension"
+      "title-only failures require title revision only unless the prose independently fails another dimension",
+      "promise_delivery includes an expectation-to-payoff ledger: what the reader was led to expect, how it materially advanced, what was paid off, what is intentionally deferred, and what next expectation replaced it",
+      "pacing_and_repetition includes stage-structure repetition: repeated pressure-clue-payoff or equivalent stage engines must be flagged even when names and surface events differ",
+      "reader-experience evaluation adapts to the project genre_delivery_card and must not force hidden-trump-card, face-slapping, crowd-shock or reversal templates onto genres that do not need them"
     ]
   },
   "targeted_recheck": {

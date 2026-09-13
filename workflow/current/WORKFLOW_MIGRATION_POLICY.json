@@ -1,9 +1,9 @@
 {
   "schema_version": "1.1",
   "policy_id": "WORKFLOW_MIGRATION_POLICY_4_0_0",
-  "workflow_version": "4.0.0",
+  "workflow_version": "4.1.0",
   "status": "CANONICAL_ACTIVE",
-  "purpose": "Preserve 3.x historical evidence and require explicit project-local opt-in before activating the 4.0.0 ten-chapter cycle and long-term-memory model.",
+  "purpose": "Preserve 3.x/4.0 historical evidence while allowing the canonical 4.1.0 workflow to add reader-experience design prospectively; no historical prose or already locked story stage is rewritten merely for 4.1.0.",
   "authority": {
     "project_registry": "workflow/PROJECT_REGISTRY.json",
     "dynamic_state": "project_state_ref from PROJECT_REGISTRY",
@@ -205,6 +205,50 @@
         "server_intelligent_review_calls_equal_zero",
         "normal_four_zero_machine_gates_required_before_writing_resumes"
       ]
+    },
+    {
+      "from": "4.0.0",
+      "to": "4.1.0",
+      "scope": "COMPATIBLE_PROSPECTIVE_STAGE_UPGRADE",
+      "actions": [
+        "preserve_all_existing_prose_contracts_reviews_and_locked_story_stages",
+        "keep_existing_ten_chapter_memory_and_promotion_model",
+        "require_reader_experience_card_for_newly_authored_4_1_0_story_stages",
+        "bind_new_stage_chapter_contracts_to_payoff_role_and_reader_state_change"
+      ],
+      "preserve": [
+        "all_existing_prose",
+        "historical_story_stage_files",
+        "immutable_prewrite_contracts_and_authorizations",
+        "historical_review_receipts",
+        "long_term_memory_history"
+      ],
+      "receipt_policy": "NO_RETROACTIVE_ARTIFACT_REWRITE;RECORD_ONLY_WHEN_PROJECT_EXPLICITLY_ADOPTS_4_1_STAGE_AUTHORING",
+      "retroactive_stage_backfill_required": false
+    },
+    {
+      "from": "3.1.4",
+      "to": "4.1.0",
+      "scope": "EXPLICIT_PROJECT_MIGRATION_ONLY",
+      "actions": [
+        "preserve_all_prose_and_historical_review_evidence",
+        "initialize_formal_long_term_memory_from_verified_existing_material",
+        "initialize_empty_or_current_batch_working_memory",
+        "switch_default_chapter_semantic_owner_to_web_chatgpt",
+        "activate_five_chapter_machine_and_ten_chapter_codex_cadence",
+        "activate_reader_experience_cards_only_for_newly_authored_4_1_0_story_stages",
+        "validate_project_under_4_1_0_before_resuming_writing"
+      ],
+      "preserve": [
+        "all_existing_prose",
+        "already_locked_story_stages",
+        "immutable_prewrite_contracts_and_authorizations",
+        "historical_review_receipts",
+        "master_plan_lock",
+        "publication_lock"
+      ],
+      "runtime_ref": "scripts/novel_quality_runtime/apply_four_zero_project_migration.py",
+      "retroactive_stage_backfill_required": false
     }
   ]
 }

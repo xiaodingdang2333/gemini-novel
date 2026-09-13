@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "故事阶段读者体验卡",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "workflow_version", "project_id", "stage_id", "volume_id", "chapter_range",
+    "core_expectation", "expectation_mode", "progression_signals", "emotional_arc", "stage_payoff",
+    "next_expectation", "reaction_design", "anti_formula", "status"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "workflow_version": {"const": "4.1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "stage_id": {"type": "string", "minLength": 1},
+    "volume_id": {"type": "string", "minLength": 1},
+    "chapter_range": {
+      "type": "object", "additionalProperties": false, "required": ["from", "to"],
+      "properties": {"from": {"type": "integer", "minimum": 1}, "to": {"type": "integer", "minimum": 1}}
+    },
+    "core_expectation": {
+      "type": "object", "additionalProperties": false, "required": ["reader_question", "why_keep_reading"],
+      "properties": {"reader_question": {"type": "string", "minLength": 4}, "why_keep_reading": {"type": "string", "minLength": 4}}
+    },
+    "expectation_mode": {
+      "enum": ["MYSTERY_INFORMATION_GAP", "GROWTH_PAYOFF", "REVENGE_REVERSAL", "RELATIONSHIP_CHANGE", "SURVIVAL_PRESSURE", "IDENTITY_REVEAL", "CAREER_PROGRESS", "DISCOVERY_EXPLORATION", "OTHER"]
+    },
+    "progression_signals": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 4}},
+    "emotional_arc": {
+      "type": "object", "additionalProperties": false, "required": ["start", "pressure", "intended_payoff"],
+      "properties": {"start": {"type": "string", "minLength": 2}, "pressure": {"type": "string", "minLength": 2}, "intended_payoff": {"type": "string", "minLength": 2}}
+    },
+    "stage_payoff": {
+      "type": "object", "additionalProperties": false, "required": ["resolved", "reader_reward", "intentionally_left_open"],
+      "properties": {"resolved": {"type": "string", "minLength": 4}, "reader_reward": {"type": "string", "minLength": 4}, "intentionally_left_open": {"type": "string", "minLength": 2}}
+    },
+    "next_expectation": {"type": "string", "minLength": 4},
+    "reaction_design": {
+      "type": "object", "additionalProperties": false, "required": ["mode", "notes"],
+      "properties": {"mode": {"enum": ["NOT_APPLICABLE", "MULTI_CHARACTER_DIFFERENTIATION"]}, "notes": {"type": "string", "minLength": 2}}
+    },
+    "anti_formula": {
+      "type": "object", "additionalProperties": false, "required": ["structural_difference_from_recent_stages", "forced_trope_avoidance"],
+      "properties": {
+        "structural_difference_from_recent_stages": {"type": "string", "minLength": 4},
+        "forced_trope_avoidance": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 4}}
+      }
+    },
+    "status": {"const": "READER_EXPERIENCE_LOCKED"}
+  }
+}

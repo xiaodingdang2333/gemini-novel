@@ -7,6 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 from validate_character_name_gate import validate_character_name_gate
+from reader_experience import validate_stage_reader_experience_file
 
 from workflow_common import (
     active_project_record,
@@ -516,6 +517,9 @@ def main() -> None:
         stage = require_file(project, str(ref or ""), "CURRENT_STORY_STAGE_MISSING")
         if stage.get("status") != "STORY_STAGE_LOCKED" or any(k not in stage for k in ["step_1_goal", "step_2_obstacles", "step_3_effort", "step_4_payoff", "step_5_surprise", "step_6_reversal", "step_7_ending"]):
             fail("CURRENT_STORY_STAGE_INVALID")
+        _, experience_errors = validate_stage_reader_experience_file(project, stage=stage, project_id=project_id)
+        if experience_errors:
+            fail("CURRENT_STORY_STAGE_READER_EXPERIENCE_INVALID", experience_errors)
     if rank >= 7:
         if migration:
             if not (project / "工程元数据/PUBLICATION_PROFILE.json").is_file():

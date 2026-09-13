@@ -157,8 +157,9 @@ def build_four_zero_migration_payloads(
         raise FourZeroMigrationError("MIGRATION_PROJECT_PATH_INVALID")
 
     version = _read_json(root / "VERSION.json")
-    if version.get("canonical_workflow_version") != "4.0.0":
-        raise FourZeroMigrationError("MIGRATION_REQUIRES_CANONICAL_FOUR_ZERO_RUNTIME")
+    target_version = str(version.get("canonical_workflow_version") or "")
+    if target_version not in {"4.0.0", "4.1.0"}:
+        raise FourZeroMigrationError("MIGRATION_REQUIRES_CANONICAL_FOUR_X_RUNTIME")
     ruleset_id = str(version.get("effective_ruleset_id") or "")
     if not ruleset_id:
         raise FourZeroMigrationError("MIGRATION_CURRENT_RULESET_MISSING")
@@ -174,8 +175,8 @@ def build_four_zero_migration_payloads(
     source_version = str(state.get("workflow_version") or manifest.get("workflow_version") or "")
     if source_version != "3.1.4":
         raise FourZeroMigrationError(f"MIGRATION_SOURCE_VERSION_UNSUPPORTED:{source_version}")
-    if state.get("workflow_migration_version") == "4.0.0":
-        raise FourZeroMigrationError("PROJECT_ALREADY_MIGRATED_TO_FOUR_ZERO")
+    if state.get("workflow_migration_version") == target_version:
+        raise FourZeroMigrationError("PROJECT_ALREADY_MIGRATED_TO_CURRENT_FOUR_X")
 
     formal_until = int(state.get("formal_until", 0) or 0)
     if formal_until < 0 or formal_until % 10 != 0:
@@ -199,10 +200,10 @@ def build_four_zero_migration_payloads(
         "first_current_workflow_chapter": f"CH{last_historical + 1:03d}",
         "historical_body_mutation_forbidden": True,
     }
-    receipt_ref = "audits/WORKFLOW_MIGRATION_3_1_4_TO_4_0_0_EXPLICIT.json"
+    receipt_ref = f"audits/WORKFLOW_MIGRATION_3_1_4_TO_{target_version.replace('.', '_')}_EXPLICIT.json"
     migrated_state = dict(state)
     migrated_state.update({
-        "workflow_migration_version": "4.0.0",
+        "workflow_migration_version": target_version,
         "workflow_migration_ref": receipt_ref,
         "migration_boundary": migration_boundary,
         "draft_until": max(int(state.get("draft_until", 0) or 0), last_historical),
@@ -295,9 +296,9 @@ def build_four_zero_migration_payloads(
         "project_id": project_id,
         "project_path": project_path,
         "from_workflow_version": source_version,
-        "to_workflow_version": "4.0.0",
+        "to_workflow_version": target_version,
         "from_workflow": source_version,
-        "to_workflow": "4.0.0",
+        "to_workflow": target_version,
         "project_manifest_workflow_version_preserved": True,
         "story_change": False,
         "migration_boundary": migration_boundary,
