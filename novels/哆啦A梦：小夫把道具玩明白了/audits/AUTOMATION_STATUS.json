@@ -3,17 +3,17 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/哆啦A梦：小夫把道具玩明白了",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "28e7bc2332145dc56016f648792785e8b201cabf",
-  "source_commit": "28e7bc2332145dc56016f648792785e8b201cabf",
+  "input_commit": "150214c05a01734e80e802942b99c893dec1710e",
+  "source_commit": "150214c05a01734e80e802942b99c893dec1710e",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 20,
   "formal_until_after": 20,
-  "discovered_range": "CH021-CH025",
-  "requested_range": "CH021-CH025",
-  "processed_range": "CH021-CH025",
+  "discovered_range": "CH021-CH026",
+  "requested_range": "CH021-CH026",
+  "processed_range": "CH021-CH026",
   "promoted_range": null,
   "status": "MACHINE_CHECKED",
   "first_blocked_chapter": null,
@@ -750,6 +750,155 @@
         "receipt_path": "章节审查/CH025_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "6af195c8c50a3fa9a85a704384c7e7f82d40308bc0e1c7659adc1a55ffb5d123",
         "draft_sha256": "9f2ce9641aceba88258101af39cef3f9c2f96269773e0dd8677c3268a10c3e27",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH026",
+      "draft_path": "草稿/CH026_十二个电话，只剩五单.md",
+      "task_path": "章节合同/CH026_CONTRACT.json",
+      "authorization_path": "章节授权/CH026_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH026_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 3205,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "688e9ecd5db4bbfb8088e081c627bbbd36975b882868756411b7673fde7f797c"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 3205,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "冲突由旧传单、十二通电话、怀表用户和逐一回拨推进，没有把宣传边界写成营销课程或制度讲解。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH025“检查所有旧宣传”和能力边界图；CH021—CH025既有候选事实不改，CH001—CH020锁定正文不改。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫先为十二通电话兴奋，再因用户白跑和错误期待不情愿地放弃带单文案；静香、大雄、出木杉、胖虎和哆啦A梦各自保持既有判断方式。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "旧宣传盘点→十二通电话→真实用户质问→逐一回拨掉单→亲手撤广告→“我们不做”六步递进，章末明确钩住CH027。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "“十二个电话”先作为成功数字出现，随后变成错误期待的证据；小夫两次用红笔划广告的动作承担角色转变，而非旁白直接总结。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "社区宣传、订单误解与能力边界冲突属于本项目原创经营线，没有复述《哆啦A梦》原作连续事件。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有成熟营销模型、舆情危机套路或万能未来道具救场，仍保持少年团队通过一次具体失误修正规则的尺度。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "关键边界通过“旧传单写错了”“十二通电话只剩五单”“凡是到了现场才补一句其实就重看广告”等日常语言表达。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符3205，位于2800—3400合同范围内；冲突、选择和CH027钩子完整。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "活动室储物柜里的旧版传单重新被摆到门口并被人拍照转发，其中“找不到也不用担心，我们会帮你解决”等旧宣传重新对外传播。",
+            "旧宣传在一个上午带来十二通咨询电话，但团队逐一重新确认边界后，最终只有五个需求属于当前能够明确交付的普通服务。",
+            "一名中年用户拿旧传单来寻找两三年前遗失、位置范围和记录都不明确的老怀表，并把宣传理解为团队能够保证找回。",
+            "小夫明确拒绝用多付钱升级未来能力，也没有让哆啦A梦用受限能力替旧广告兜底；他承认旧传单写错并向白跑用户道歉。",
+            "团队逐一回拨十二个咨询，重新说明当前能力与交付边界，宁可失去七个错误期待形成的需求也没有把它们转化为越界订单。",
+            "小夫亲手划掉“找不到也不用担心，我们会帮你解决”等绝对结果宣传，并停止使用所有类似旧版材料。",
+            "活动室公告板新增说明：旧版介绍内容不准确并停止使用，已有预约逐一重新确认，不因旧宣传承诺超出当前服务边界的结果。",
+            "静香在章末提出仅删夸张广告还不够，并写下“我们不做”，直接引出CH027明确拒绝服务边界。"
+          ],
+          "debts_opened": [
+            "CH027需要把“我们不做什么”真正写成可执行的拒绝服务规则，并让团队在短期收入与边界之间做取舍。"
+          ],
+          "debts_resolved": [
+            "CH025留下的旧宣传检查任务完成第一轮现实验证：夸张宣传已经形成错误期待和真实订单压力，小夫主动撤掉最吸睛的绝对结果承诺。"
+          ],
+          "character_state_changes": [
+            "小夫从“先把人吸引来、到现场再解释细节”的宣传思路，推进到承认宣传本身就是交付承诺的一部分；他第一次主动放弃能明显带来订单的文案。"
+          ],
+          "relationship_state_changes": [
+            "静香和大雄对用户白跑、等待与误解的观察进一步进入小夫的经营判断；哆啦A梦不需要出手否决，小夫已经能先于道具使用主动拒绝越界承诺。"
+          ],
+          "knowledge_changes": [
+            "团队确认旧广告即使已经停用，只要仍在外部传播，就会继续产生真实期待和用户成本。",
+            "团队确认“现场再解释限制”不足以修复无条件宣传，因为用户已经基于广告付出了时间和行动成本。",
+            "团队确认错误宣传不能靠受限未来能力兜底；正确处理是撤回、重新确认需求、说明条件并放弃不该接的订单。"
+          ],
+          "tasks_opened": [
+            "CH027把不能接、不能保证、不能靠受限能力兜底的事项写成明确的“不做”规则。"
+          ],
+          "tasks_resolved": [
+            "完成对既有宣传材料的第一轮检查、撤回和已有咨询重新确认。"
+          ],
+          "foreshadowing_opened": [
+            "“我们不做”将把宣传边界进一步变成真实拒单规则，并直接影响短期收入。"
+          ],
+          "foreshadowing_resolved": [
+            "CH025关于旧宣传可能已形成错误期待的伏笔兑现为十二通咨询和怀表用户白跑。"
+          ],
+          "promises_opened": [
+            "后续对外规则需要主动写明不能做什么，而不是只在用户已经到场后补充限制。"
+          ],
+          "promises_resolved": [
+            "兑现CH025“宣传不得承诺只有靠受限或禁止能力才能稳定兑现的结果”的边界。"
+          ],
+          "causal_links_added": [
+            "CH025能力边界图让团队回头检查旧宣传；旧传单重新流出并带来十二通电话，使抽象文案风险立刻变成真实订单压力。",
+            "怀表用户因旧广告白跑直接促使小夫撤回绝对结果文案；撤广告仍不足以预防下一次误解，因此静香提出CH027必须写明“我们不做”。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH026_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "c146953d63a2a3bca1bf3aeb2e89b8ef277fea2f5f3bc2cce90727523d8a8be9",
+        "draft_sha256": "6c14888c711af7c2e1b34d0055dad6645a67e5a8093fb1b4dc827a874136f51d",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1494,18 +1643,167 @@
       },
       "result": "PASS",
       "reasons": []
+    },
+    {
+      "chapter": "CH026",
+      "draft_path": "草稿/CH026_十二个电话，只剩五单.md",
+      "task_path": "章节合同/CH026_CONTRACT.json",
+      "authorization_path": "章节授权/CH026_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH026_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 3205,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "688e9ecd5db4bbfb8088e081c627bbbd36975b882868756411b7673fde7f797c"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 3205,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "冲突由旧传单、十二通电话、怀表用户和逐一回拨推进，没有把宣传边界写成营销课程或制度讲解。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH025“检查所有旧宣传”和能力边界图；CH021—CH025既有候选事实不改，CH001—CH020锁定正文不改。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫先为十二通电话兴奋，再因用户白跑和错误期待不情愿地放弃带单文案；静香、大雄、出木杉、胖虎和哆啦A梦各自保持既有判断方式。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "旧宣传盘点→十二通电话→真实用户质问→逐一回拨掉单→亲手撤广告→“我们不做”六步递进，章末明确钩住CH027。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "“十二个电话”先作为成功数字出现，随后变成错误期待的证据；小夫两次用红笔划广告的动作承担角色转变，而非旁白直接总结。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "社区宣传、订单误解与能力边界冲突属于本项目原创经营线，没有复述《哆啦A梦》原作连续事件。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有成熟营销模型、舆情危机套路或万能未来道具救场，仍保持少年团队通过一次具体失误修正规则的尺度。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "关键边界通过“旧传单写错了”“十二通电话只剩五单”“凡是到了现场才补一句其实就重看广告”等日常语言表达。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符3205，位于2800—3400合同范围内；冲突、选择和CH027钩子完整。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "活动室储物柜里的旧版传单重新被摆到门口并被人拍照转发，其中“找不到也不用担心，我们会帮你解决”等旧宣传重新对外传播。",
+            "旧宣传在一个上午带来十二通咨询电话，但团队逐一重新确认边界后，最终只有五个需求属于当前能够明确交付的普通服务。",
+            "一名中年用户拿旧传单来寻找两三年前遗失、位置范围和记录都不明确的老怀表，并把宣传理解为团队能够保证找回。",
+            "小夫明确拒绝用多付钱升级未来能力，也没有让哆啦A梦用受限能力替旧广告兜底；他承认旧传单写错并向白跑用户道歉。",
+            "团队逐一回拨十二个咨询，重新说明当前能力与交付边界，宁可失去七个错误期待形成的需求也没有把它们转化为越界订单。",
+            "小夫亲手划掉“找不到也不用担心，我们会帮你解决”等绝对结果宣传，并停止使用所有类似旧版材料。",
+            "活动室公告板新增说明：旧版介绍内容不准确并停止使用，已有预约逐一重新确认，不因旧宣传承诺超出当前服务边界的结果。",
+            "静香在章末提出仅删夸张广告还不够，并写下“我们不做”，直接引出CH027明确拒绝服务边界。"
+          ],
+          "debts_opened": [
+            "CH027需要把“我们不做什么”真正写成可执行的拒绝服务规则，并让团队在短期收入与边界之间做取舍。"
+          ],
+          "debts_resolved": [
+            "CH025留下的旧宣传检查任务完成第一轮现实验证：夸张宣传已经形成错误期待和真实订单压力，小夫主动撤掉最吸睛的绝对结果承诺。"
+          ],
+          "character_state_changes": [
+            "小夫从“先把人吸引来、到现场再解释细节”的宣传思路，推进到承认宣传本身就是交付承诺的一部分；他第一次主动放弃能明显带来订单的文案。"
+          ],
+          "relationship_state_changes": [
+            "静香和大雄对用户白跑、等待与误解的观察进一步进入小夫的经营判断；哆啦A梦不需要出手否决，小夫已经能先于道具使用主动拒绝越界承诺。"
+          ],
+          "knowledge_changes": [
+            "团队确认旧广告即使已经停用，只要仍在外部传播，就会继续产生真实期待和用户成本。",
+            "团队确认“现场再解释限制”不足以修复无条件宣传，因为用户已经基于广告付出了时间和行动成本。",
+            "团队确认错误宣传不能靠受限未来能力兜底；正确处理是撤回、重新确认需求、说明条件并放弃不该接的订单。"
+          ],
+          "tasks_opened": [
+            "CH027把不能接、不能保证、不能靠受限能力兜底的事项写成明确的“不做”规则。"
+          ],
+          "tasks_resolved": [
+            "完成对既有宣传材料的第一轮检查、撤回和已有咨询重新确认。"
+          ],
+          "foreshadowing_opened": [
+            "“我们不做”将把宣传边界进一步变成真实拒单规则，并直接影响短期收入。"
+          ],
+          "foreshadowing_resolved": [
+            "CH025关于旧宣传可能已形成错误期待的伏笔兑现为十二通咨询和怀表用户白跑。"
+          ],
+          "promises_opened": [
+            "后续对外规则需要主动写明不能做什么，而不是只在用户已经到场后补充限制。"
+          ],
+          "promises_resolved": [
+            "兑现CH025“宣传不得承诺只有靠受限或禁止能力才能稳定兑现的结果”的边界。"
+          ],
+          "causal_links_added": [
+            "CH025能力边界图让团队回头检查旧宣传；旧传单重新流出并带来十二通电话，使抽象文案风险立刻变成真实订单压力。",
+            "怀表用户因旧广告白跑直接促使小夫撤回绝对结果文案；撤广告仍不足以预防下一次误解，因此静香提出CH027必须写明“我们不做”。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH026_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "c146953d63a2a3bca1bf3aeb2e89b8ef277fea2f5f3bc2cce90727523d8a8be9",
+        "draft_sha256": "6c14888c711af7c2e1b34d0055dad6645a67e5a8093fb1b4dc827a874136f51d",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "c1f81af89ee2226f5b4269c0c52bdf348dd8f29242de953aec5a9e7f7102ece3",
+  "fingerprint": "5dfdc94af91cacb05d8c40fa97d001de21318659489ea1c7dcbf2d30a0184454",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-13T14:47:28.399656+00:00",
+  "checked_at": "2026-09-13T15:36:19.735252+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "eb9895b5d163b781caf33f5b2f3498fc5b37cdfc612549690e9ca4084d9e5392",
+  "project_state_sha256": "01a118e5683fce9a354a68fbc0fe674b478e15d57a20c9fa1446ecef5b9f59cd",
   "runner_version": "unified-novel-dispatcher-0.2.0",
-  "machine_checkpoint_kind": "FIVE_CHAPTER",
-  "machine_checkpoint_due": true,
+  "machine_checkpoint_kind": "IN_PROGRESS",
+  "machine_checkpoint_due": false,
   "server_codex_due": false,
   "formal_promotion_deferred": true
 }
