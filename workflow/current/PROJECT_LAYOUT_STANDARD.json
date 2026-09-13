@@ -1,7 +1,7 @@
 {
   "schema_version": "2.5",
   "standard_id": "NOVEL_PROJECT_LAYOUT_CURRENT_20260804",
-  "workflow_version": "4.0.0",
+  "workflow_version": "4.1.0",
   "中文说明": "项目目录机器标准。新小说的人类默认阅读层遵守 workflow/current/中文优先规范.json；旧英文机器文件继续兼容，不追溯改名历史项目。",
   "中文优先规范": "workflow/current/中文优先规范.json",
   "中文优先生效时间": "2026-09-03T09:51:00+08:00",
@@ -21,8 +21,8 @@
   },
   "profiles": {
     "CURRENT": {
-      "selection": "Projects in the compatible 3.1.x quality family, native 4.0.0 projects, explicit 4.0.0 migrations, or compatible 3.0.1 current/migrated projects.",
-      "selection_中文": "兼容的 3.1.x 质量家族项目、原生 4.0.0 项目、明确迁移到 4.0.0 的项目，以及兼容迁移后的 3.0.1 当前项目。",
+      "selection": "Projects in the compatible 3.1.x quality family, native 4.0.0/4.1.0 projects, explicit 4.x migrations, or compatible 3.0.1 current/migrated projects.",
+      "selection_中文": "兼容的 3.1.x 质量家族项目、原生 4.0.0/4.1.0 项目、明确迁移到 4.x 的项目，以及兼容迁移后的 3.0.1 当前项目。",
       "required_root_files": [
         "00_PROJECT.json",
         "00_作品总控.md"
@@ -113,7 +113,7 @@
           "工程元数据/CONTINUITY_STATE.json",
           "audits/EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY.json"
         ],
-        "CHAPTER_PRODUCTION_OR_LATER_4_0_0_ONLY": [
+        "CHAPTER_PRODUCTION_OR_LATER_4_X": [
           "工程元数据/长期记忆.json",
           "工程元数据/批次工作记忆.json"
         ]
@@ -128,7 +128,10 @@
         "AFTER_CH003": [
           "工程元数据/BOOK_VOICE_CARD.json"
         ]
-      }
+      },
+      "current_version_required_root_directories": [
+        "L2_读者体验"
+      ]
     },
     "LEGACY": {
       "selection": "Any project not yet migrated to current active authority",
@@ -189,7 +192,7 @@
     "localization_rename_forbidden": true
   },
   "four_zero_project_memory": {
-    "applies_to": "4.0.0 projects and explicitly migrated projects only",
+    "applies_to": "4.x projects and explicitly migrated 4.x projects only",
     "formal_long_term_memory": "工程元数据/长期记忆.json",
     "batch_working_memory": "工程元数据/批次工作记忆.json",
     "historical_projects_retroactive_requirement": false

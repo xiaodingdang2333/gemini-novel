@@ -143,9 +143,10 @@ def _is_four_zero_migration_preserved_candidate(
 ) -> bool:
     if not is_four_zero(manifest, project_state):
         return False
-    if str(project_state.get("workflow_migration_version") or "") != "4.0.0":
+    migrated_to = str(project_state.get("workflow_migration_version") or "")
+    if migrated_to not in {"4.0.0", "4.1.0"}:
         return False
-    if str(project_state.get("workflow_version") or "") == "4.0.0":
+    if str(project_state.get("workflow_version") or "") == migrated_to:
         return False
     boundary = project_state.get("migration_boundary") or {}
     last = str(boundary.get("last_historical_chapter") or "")

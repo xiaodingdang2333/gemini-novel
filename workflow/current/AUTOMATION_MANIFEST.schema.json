@@ -307,7 +307,10 @@
       "if": {
         "properties": {
           "workflow_version": {
-            "const": "4.0.0"
+            "enum": [
+              "4.0.0",
+              "4.1.0"
+            ]
           }
         },
         "required": [

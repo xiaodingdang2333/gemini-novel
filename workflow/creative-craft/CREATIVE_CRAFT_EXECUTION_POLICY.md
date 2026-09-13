@@ -44,6 +44,18 @@ anti_repeat_delta：相较最近三章，本章冲突引擎、选择、情绪曲
 
 字段名必须保留，内容必须是本章具体事实。`待补`、`同上`、`略`、模板占位词或只写“推进主线”均不合格。
 
+## 四点一零：从故事阶段读者体验卡继承
+
+当当前故事阶段存在 `L2_读者体验/<stage_id>.json` 时，Creative Craft 合同不能独立另造一套读者体验：
+
+- `reader_promise` 必须服务于体验卡的 `core_expectation` 或 `stage_payoff`，说明本章具体推进或兑现哪一部分；
+- `emotional_turn` 必须对应实际的推进信号、部分兑现、核心兑现或兑现后的余波，不能只写“情绪发生变化”；
+- `genre_delivery` 必须同时服从项目 `genre_delivery_card` 与阶段 `expectation_mode`，悬疑阶段不得被通用爽文模板强行改成打脸；
+- `anti_repeat_delta` 除比较最近三章外，还要避免连续故事阶段复制同一冲突发动机；
+- `architecture` 自审必须说明本章造成的 `reader_state_change_target` 是否真的发生：读者具体多知道、多相信、多担心或重新判断了什么。
+
+这是一条继承关系，不新增第五个审稿镜头，也不增加服务器模型调用。
+
 ## 顺序审稿回执
 
 候选稿完成后，先实际阅读正文，再按以下顺序写入

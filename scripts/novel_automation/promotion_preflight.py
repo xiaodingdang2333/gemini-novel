@@ -134,8 +134,8 @@ def preflight_promotion_closure_inputs(
         version = json.loads((repo_root / "VERSION.json").read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise PromotionPreflightError(f"PROMOTION_CLOSURE_RUNTIME_VERSION_INVALID:{exc}") from exc
-    if version.get("canonical_workflow_version") != "4.0.0":
-        raise PromotionPreflightError("PROMOTION_CLOSURE_FOUR_ZERO_RUNTIME_NOT_CANONICAL")
+    if version.get("canonical_workflow_version") not in {"4.0.0", "4.1.0"}:
+        raise PromotionPreflightError("PROMOTION_CLOSURE_FOUR_X_RUNTIME_NOT_CANONICAL")
 
     rows = list(status_payload.get("validation_results") or status_payload.get("chapter_results") or [])
     if not rows:
@@ -205,7 +205,7 @@ def preflight_promotion_closure_inputs(
 
     return {
         "result": "PASS",
-        "workflow": "4.0.0",
+        "workflow": str(state.get("workflow_migration_version") or state.get("workflow_version") or manifest.get("workflow_version") or ""),
         "formal_until_before": before,
         "formal_until_after": after,
         "chapters": [f"CH{number:03d}" for number in numbers],

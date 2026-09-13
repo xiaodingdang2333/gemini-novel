@@ -12,8 +12,9 @@ if str(ROOT) not in sys.path:
 
 from scripts.novel_automation.git_review_receipt import REQUIRED_DIMENSIONS, load_and_validate_receipt
 from scripts.novel_automation.quality_extensions import validate_quality_extension_evidence
-from scripts.novel_automation.workflow_400_cycle import effective_workflow_version
+from scripts.novel_automation.workflow_400_cycle import effective_workflow_version, is_four_zero
 from scripts.novel_automation.semantic_evidence import validate_fact_delta
+from scripts.novel_quality_runtime.reader_experience import validate_chapter_reader_experience_binding
 from scripts.novel_quality_runtime.review_evidence import (
     ReviewEvidenceError,
     parse_range,
@@ -144,7 +145,7 @@ def validate_due_reviews(
     project_workflow_version: str,
 ) -> None:
     recorded = transaction.get("due_cycle_reviews")
-    if project_workflow_version == "4.0.0":
+    if project_workflow_version in {"4.0.0", "4.1.0"}:
         if recorded != {}:
             fail("FOUR_ZERO_LEGACY_DUE_CYCLE_REVIEW_FORBIDDEN", chapter)
         return
@@ -258,7 +259,7 @@ def validate_contract_and_authorization(
 ) -> dict[str, Any]:
     require_fields(contract, pipeline["current_chapter_task_required_fields"], "CURRENT_TASK_FIELDS_MISSING", chapter)
     require_fields(authorization, pipeline["current_write_authorization_required_fields"], "CURRENT_AUTHORIZATION_FIELDS_MISSING", chapter)
-    if project_workflow_version == "4.0.0":
+    if project_workflow_version in {"4.0.0", "4.1.0"}:
         require_fields(
             authorization,
             pipeline["four_zero_write_authorization_required_fields"],
@@ -281,6 +282,11 @@ def validate_contract_and_authorization(
     rng = stage.get("chapter_range") or {}
     if not int(rng.get("from", 0)) <= number <= int(rng.get("to", 0)):
         fail("CURRENT_TASK_OUTSIDE_STORY_STAGE", {"chapter": chapter, "range": rng})
+    experience_errors = validate_chapter_reader_experience_binding(
+        contract, stage=stage, project=project, project_id=str(state.get("project_id") or "")
+    )
+    if experience_errors:
+        fail("CURRENT_TASK_READER_EXPERIENCE_INVALID", {"chapter": chapter, "errors": experience_errors})
     plan_row = parse_plan_chapters(volume_path).get(number)
     if not plan_row:
         fail("CURRENT_TASK_CHAPTER_NOT_IN_VOLUME_PLAN", chapter)
@@ -636,7 +642,7 @@ def main() -> None:
     index = read_json(index_path)
     index_entries = {entry["chapter"]: entry for entry in index.get("chapters", [])}
     formal_until = int(state.get("formal_until", 0) or 0)
-    four_zero = project_workflow_version == "4.0.0"
+    four_zero = project_workflow_version in {"4.0.0", "4.1.0"}
     if int(index.get("formal_until", -1)) != formal_until or len(index_entries) != formal_until:
         fail("EVIDENCE_INDEX_FORMAL_RANGE_MISMATCH", {"state": formal_until, "index": index.get("formal_until"), "entries": len(index_entries)})
 
