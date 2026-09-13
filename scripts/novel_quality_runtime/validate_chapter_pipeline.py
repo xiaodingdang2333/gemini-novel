@@ -388,7 +388,7 @@ def _semantic_review_executor_for_chapter(
     *, manifest: dict[str, Any], state: dict[str, Any], chapter: str,
 ) -> str:
     boundary = state.get("migration_boundary") or {}
-    if effective_workflow_version(manifest, state) == "4.0.0":
+    if effective_workflow_version(manifest, state) in {"4.0.0", "4.1.0"}:
         first = str(boundary.get("first_current_workflow_chapter") or "")
         try:
             first_number = int(first[2:]) if first.startswith("CH") else 0
