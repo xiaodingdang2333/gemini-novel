@@ -66,13 +66,17 @@
   "isolated_review": {
     "required": true,
     "reason": "STABLE_BOUNDARY_CH020",
-    "deferred": true,
-    "evidence": null
+    "deferred": false,
+    "evidence": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH011_CH020.json",
+      "sha256": "41a8d59fef248708e114d498ece96b6c30c4996fad0d5b8762a414369821d898",
+      "result": "PASS",
+      "review_reason": "STABLE_BOUNDARY_CH020",
+      "executor": "codex-cli-0.153.4:configured-default-model"
+    }
   },
   "blocking_reasons": [],
-  "warnings": [
-    "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
-  ],
+  "warnings": [],
   "chapter_sha256": {
     "CH011": "9c5aa3b9ff030c31a8b3684e40d3dfbc68a2bb18bee08878c41b3a5aad40c1c9",
     "CH012": "4abaaf1db400fa368a6775197e2568dc029b8b5b8a7d589f45115b1ccecd4419",
@@ -85,7 +89,7 @@
     "CH019": "084a4bd0a88c42948148de7ece363348acc0d672a3be6e75037e59301a4bb067",
     "CH020": "295c0e9318822fb23e7c3e28b5fdede8b30ea4b2be3567b0ecb5356226d4b604"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH011_CH020_cd7996b752bbed72.json",
-  "receipt_sha256": "25a22920913af468c1eb9f5142232b0a1c9ac3296e4b7cb4f6cf77b8313b3ef9",
-  "generated_at": "2026-09-13T02:07:49.065513+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH011_CH020_34ce327c22bf87f0.json",
+  "receipt_sha256": "01ce740e6823aee59bc2e383381f0f74b93a784b798d6a8488beb0690ac2bf4a",
+  "generated_at": "2026-09-13T02:10:23.216770+00:00"
 }
