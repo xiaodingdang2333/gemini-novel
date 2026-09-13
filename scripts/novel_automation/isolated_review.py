@@ -180,6 +180,11 @@ def _find_optional_context(
                 resolved = _safe_context_ref(project_root, str(state.get(key) or ""))
                 if resolved is not None:
                     candidates.append(resolved)
+            stage_id = str(state.get("current_story_stage_id") or "")
+            if stage_id:
+                experience = project_root / "L2_读者体验" / f"{stage_id}.json"
+                if experience.is_file():
+                    candidates.append(experience)
         candidates.append(project_root / "工程元数据/QUALITY_REVIEW_STATE.json")
         if chapters:
             title_gate_ref = project_root / receipt_directory / f"CHAPTER_TITLE_GATE_{_chapter_range_name(chapters)}.json"
@@ -215,7 +220,7 @@ def _review_instruction(
     dimensions = "、".join(_required_review_dimensions(four_zero_project))
     base = f"""# 隔离式商业小说审稿任务
 
-你只能依据本目录中的匿名正文和白名单上下文审稿。四点零零版的白名单可以包含长期记忆、批次工作记忆、总纲、当前卷与当前故事阶段；它们用于检查几十章跨度的设定、伏笔、任务、人物关系和知识边界。发现长期记忆中的历史疑点时，只能根据白名单提供的相关旧章定向复核，不得自由浏览仓库或其他小说。
+你只能依据本目录中的匿名正文和白名单上下文审稿。四点一零版沿用四点零零的十章审稿模型，白名单可以包含长期记忆、批次工作记忆、总纲、当前卷、当前故事阶段与对应读者体验卡；它们用于检查几十章跨度的设定、伏笔、任务、人物关系和知识边界。发现长期记忆中的历史疑点时，只能根据白名单提供的相关旧章定向复核，不得自由浏览仓库或其他小说。
 
 触发原因：{review_reason}
 
@@ -228,10 +233,12 @@ def _review_instruction(
     if four_zero_project:
         base += """
 
-## 四点零零十章强审附加要求
+## 四点一零/四点零零十章强审附加要求
 
 当前资料包中的十章完整正文是本轮直接审查对象。长期记忆、批次工作记忆、总纲、当前卷、当前故事阶段和上一轮十章审核结论是长程一致性依据。
 必须同时检查人物状态和关系、人物知识边界、未完成任务、未回收伏笔、重要承诺、重大因果链、节奏拖沓或冲刺失衡、重复套路、爽点与承诺兑现、原创风险、来源污染、机械化文字，以及同人项目适用时的人物还原度。
+
+若资料包包含 `L2_读者体验` 阶段体验卡，必须在现有 promise_delivery 与 pacing_and_repetition 维度内完成期待—兑现账：明确本阶段让读者期待什么、通过哪些实质信号推进、当前十章兑现了什么、哪些问题有充分因果理由延后、读者看完后知道/相信/担心/判断发生了什么变化，以及下一期待是否自然。不得强迫所有题材使用隐藏底牌、打脸、围观震惊或每章反转模板。
 chapter_title_quality（章节标题质量）是强制维度：必须把当前十章标题单独作为目录并排审查，再回看对应完整正文，检查标题是否真实抓住本章值得记忆的事件/冲突/异常/反差/结果，是否具有区分度与点击欲，长短与句式是否自然错落，是否出现摘要腔、会议纪要腔、连续同模板、标题党或严重剧透。标题问题不能被其他维度高质量抵消。
 如果正文无独立问题而仅标题失败，minimal_revision 只能要求修改标题，不得要求重写已经通过的正文。
 若当前节点同时是卷末，不得请求新增服务器智能审核，应把卷末深审范围并入本次审核。

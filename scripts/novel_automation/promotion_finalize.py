@@ -20,7 +20,7 @@ from scripts.novel_quality_runtime.review_evidence import (
     validate_range_review,
 )
 from scripts.novel_quality_runtime.workflow_common import canonical_sha256, compute_metrics
-from scripts.novel_automation.workflow_400_cycle import merge_working_memory, LONG_TERM_MEMORY_REF, BATCH_WORKING_MEMORY_REF, is_four_zero
+from scripts.novel_automation.workflow_400_cycle import merge_working_memory, LONG_TERM_MEMORY_REF, BATCH_WORKING_MEMORY_REF, is_four_zero, effective_workflow_version as project_effective_workflow_version
 
 
 class PromotionFinalizeError(RuntimeError):
@@ -557,7 +557,7 @@ def _rebuild_index_and_continuity(project_root: Path, state: dict[str, Any], *, 
         "schema_version": "1.1",
         "index_model": "ONE_BUNDLE_PER_CHAPTER",
         "project_id": project_id,
-        "workflow_version": "4.0.0" if four_zero_project else state.get("workflow_version"),
+        "workflow_version": str(state.get("workflow_migration_version") or state.get("workflow_version") or "") if four_zero_project else state.get("workflow_version"),
         "formal_until": formal_until,
         "chapters": entries,
         "latest_source_review_ref": source_ref,
@@ -696,10 +696,15 @@ def finalize_promoted_project(
     state = _read_json(project_state_path)
     four_zero_project = is_four_zero(manifest, state)
     if four_zero_project:
-        if canonical_version != "4.0.0":
-            raise PromotionFinalizeError("PROMOTION_FOUR_ZERO_RUNTIME_NOT_CANONICAL")
-        effective_workflow_version = "4.0.0"
-        effective_ruleset_id = canonical_ruleset_id
+        if canonical_version not in {"4.0.0", "4.1.0"}:
+            raise PromotionFinalizeError("PROMOTION_FOUR_X_RUNTIME_NOT_CANONICAL")
+        effective_workflow_version = project_effective_workflow_version(manifest, state)
+        if effective_workflow_version == "4.1.0":
+            effective_ruleset_id = canonical_ruleset_id
+        else:
+            effective_ruleset_id = str(state.get("ruleset_id") or manifest.get("effective_ruleset_id") or manifest.get("ruleset_id") or "")
+            if not effective_ruleset_id:
+                raise PromotionFinalizeError("PROMOTION_FOUR_ZERO_PROJECT_RULESET_MISSING")
     else:
         effective_workflow_version = str(state.get("workflow_version") or manifest.get("workflow_version") or "")
         effective_ruleset_id = str(state.get("ruleset_id") or manifest.get("effective_ruleset_id") or manifest.get("ruleset_id") or "")

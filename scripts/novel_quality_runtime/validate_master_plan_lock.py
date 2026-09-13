@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from workflow_common import compatible_project_workflow_versions, load_version, project_workflow_version, read_json
+from reader_experience import validate_stage_reader_experience_file, validate_chapter_reader_experience_binding
 
 
 def sha256(path: Path) -> str:
@@ -217,6 +218,8 @@ def main() -> int:
         stage_ranges.extend(range(int(rng.get("from", 0) or 0), int(rng.get("to", -1) or -1) + 1))
         errors = stage_structure_errors(stage)
         add(f"SEVEN_STEP_COMPLETE:{path.name}", not errors and stage.get("status") == "STORY_STAGE_LOCKED" and stage.get("volume_id") == current.get("volume_id"), errors)
+        experience_ref, experience_errors = validate_stage_reader_experience_file(project, stage=stage, project_id=project_id)
+        add(f"READER_EXPERIENCE_COMPLETE:{path.name}", not experience_errors, {"ref": experience_ref, "errors": experience_errors})
     add("STORY_STAGE_COVERAGE_EQUALS_CURRENT_VOLUME", sorted(stage_ranges) == expected_numbers, {"expected": expected_numbers, "actual": sorted(stage_ranges)})
 
     if args.chapter_contract:
@@ -237,7 +240,12 @@ def main() -> int:
             effective = effective_targets.get(number) or {"min": 0, "max": 0}
             add("CONTRACT_TARGET_LENGTH_MATCH", target.get("min") == effective["min"] and target.get("max") == effective["max"], {"contract": target, "plan": effective})
         stage_ref = contract.get("story_stage_ref")
-        add("CONTRACT_STORY_STAGE_EXISTS", bool(stage_ref) and (project / str(stage_ref)).is_file(), stage_ref)
+        stage_path = project / str(stage_ref or "")
+        add("CONTRACT_STORY_STAGE_EXISTS", bool(stage_ref) and stage_path.is_file(), stage_ref)
+        if stage_path.is_file():
+            stage = read_json(stage_path)
+            binding_errors = validate_chapter_reader_experience_binding(contract, stage=stage, project=project, project_id=project_id)
+            add("CONTRACT_READER_EXPERIENCE_BINDING", not binding_errors, binding_errors)
         add("CONTRACT_ALIGNMENT_STATUS", contract.get("plan_alignment_status") == "PASS", contract.get("plan_alignment_status"))
 
     payload = {

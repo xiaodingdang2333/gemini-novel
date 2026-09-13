@@ -1,8 +1,8 @@
 {
   "schema_version": "1.3",
-  "workflow_version": "4.0.0",
+  "workflow_version": "4.1.0",
   "policy_id": "ISOLATED_CODEX_REVIEW",
-  "runtime_policy_version": "isolated-codex-review-4.0.0",
+  "runtime_policy_version": "isolated-codex-review-4.x-compatible-4.1.0",
   "purpose": "Only run one independent strong review at each ten-chapter quality boundary after all deterministic checks pass; use long-term memory for long-range consistency and selective historical reread when needed.",
   "preferred_reviewer": "SERVER_CODEX_CONTEXT_ISOLATED",
   "isolation_boundary": {
@@ -54,6 +54,7 @@
     "locked_master_plan",
     "current_volume_plan",
     "current_story_stage",
+    "current_story_stage_reader_experience",
     "effective_project_requirements",
     "prior_ten_chapter_review_conclusions",
     "prior_isolated_review_findings_for_targeted_recheck",
@@ -156,5 +157,30 @@
     ],
     "title_only_failure_requires_title_only_revision": true,
     "extra_model_call": false
+  },
+  "reader_experience_review": {
+    "applies_when_card_present": true,
+    "extra_model_call": false,
+    "fold_into_dimensions": [
+      "promise_delivery",
+      "pacing_and_repetition",
+      "character_relationship_and_knowledge_consistency"
+    ],
+    "checks": [
+      "expectation_is_clear",
+      "progress_signals_are_material",
+      "payoff_is_not_only_numeric_or_event bookkeeping",
+      "reader_state_changes",
+      "deferred_answers_remain_fair",
+      "next_expectation_is_natural",
+      "recent_stage_structure_not_mechanically_repeated"
+    ],
+    "genre_adaptive": true,
+    "forbidden_forcing": [
+      "mandatory_hidden_trump_card",
+      "mandatory_face_slap",
+      "mandatory_crowd_shock",
+      "mandatory_reversal"
+    ]
   }
 }

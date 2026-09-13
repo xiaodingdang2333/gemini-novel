@@ -166,7 +166,7 @@ def phase_required_files(
     if int(state.get("formal_until", 0) or 0) > 0: missing.extend(name for name in configured.get("AFTER_FIRST_FORMAL_CHAPTER", []) if not (project / name).is_file())
     if four_zero_project and rank >= 7:
         missing.extend(
-            name for name in configured.get("CHAPTER_PRODUCTION_OR_LATER_4_0_0_ONLY", [])
+            name for name in (configured.get("CHAPTER_PRODUCTION_OR_LATER_4_X", []) or configured.get("CHAPTER_PRODUCTION_OR_LATER_4_0_0_ONLY", []))
             if not (project / name).is_file()
         )
     if rank == 0: issues.append("UNKNOWN_PROJECT_PHASE_FOR_LAYOUT")
@@ -178,7 +178,7 @@ def validate_project(project: Path, standard: dict[str, Any], workflow_version: 
     static = load_json(static_path) if static_path.is_file() else {}; state = load_json(state_path) if state_path.is_file() else {}
     state_version = state.get("workflow_migration_version") or state.get("workflow_version")
     effective_project_version = state_version or static.get("workflow_version")
-    four_zero_project = str(effective_project_version or "") == "4.0.0"
+    four_zero_project = str(effective_project_version or "") in {"4.0.0", "4.1.0"}
     quality_family = current_quality_family()
     compatible_versions = ({"3.0.1"} | quality_family) if workflow_version in quality_family else {workflow_version}
     profile_name = "CURRENT" if static.get("workflow_version") in compatible_versions or state_version in compatible_versions else "LEGACY"
@@ -194,6 +194,8 @@ def validate_project(project: Path, standard: dict[str, Any], workflow_version: 
     missing_root_files = sorted(name for name in profile.get("required_root_files", []) if not (project / name).is_file())
     required_directories = list(profile.get("required_root_directories", [])); created_under_current = static.get("workflow_version") in quality_family
     if profile_name == "CURRENT" and created_under_current: required_directories.extend(profile.get("new_project_required_root_directories", []))
+    if profile_name == "CURRENT" and str(effective_project_version or "") == workflow_version and workflow_version == "4.1.0":
+        required_directories.extend(profile.get("current_version_required_root_directories", []))
     missing_root_directories = sorted(name for name in required_directories if not (project / name).is_dir())
     missing_files = sorted(name for name in profile.get("required_files", []) if not (project / name).is_file())
     if static_path.is_file():

@@ -171,6 +171,34 @@ class ExplicitFourZeroMigrationTests(unittest.TestCase):
             }
             self.assertEqual(prose_after, prose_before)
 
+    def test_current_410_runtime_migrates_to_410_without_rewriting_history(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            project, project_path = self._fixture(root)
+            write_json(root / "VERSION.json", {
+                "canonical_workflow_version": "4.1.0",
+                "effective_ruleset_id": "NOVEL_WORKFLOW_4_1_0_TEST_RULESET",
+            })
+            prose_before = {
+                path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+                for path in sorted((project / "草稿").glob("CH*.md"))
+            }
+            receipt = apply_four_zero_migration(
+                repo_root=root, project_path=project_path, confirmed=True
+            )
+            self.assertEqual(receipt["to_workflow_version"], "4.1.0")
+            state = json.loads((project / "工程元数据/PROJECT_STATE.json").read_text(encoding="utf-8"))
+            self.assertEqual(state["workflow_version"], "3.1.4")
+            self.assertEqual(state["workflow_migration_version"], "4.1.0")
+            self.assertEqual(state["ruleset_id"], "NOVEL_WORKFLOW_4_1_0_TEST_RULESET")
+            self.assertEqual(state["migration_boundary"]["last_historical_chapter"], "CH003")
+            prose_after = {
+                path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+                for path in sorted((project / "草稿").glob("CH*.md"))
+            }
+            self.assertEqual(prose_after, prose_before)
+            self.assertTrue((project / "audits/WORKFLOW_MIGRATION_3_1_4_TO_4_1_0_EXPLICIT.json").is_file())
+
     def test_confirmation_is_mandatory(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

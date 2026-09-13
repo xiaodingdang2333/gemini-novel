@@ -19,6 +19,13 @@ class ParallelControlPlaneContractTests(unittest.TestCase):
             py_compile.compile(str(supervisor), cfile=str(Path(td) / "supervisor.pyc"), doraise=True)
             py_compile.compile(str(verifier), cfile=str(Path(td) / "verifier.pyc"), doraise=True)
 
+    def test_supervisor_runtime_paths_are_portable_and_overridable(self) -> None:
+        text = (ROOT / "server-integration/runtime/novel-parallel-supervisor.py").read_text(encoding="utf-8")
+        self.assertIn("NOVEL_SOURCE_REPO", text)
+        self.assertIn("NOVEL_PARALLEL_STATE_ROOT", text)
+        self.assertIn("Path.home()", text)
+        self.assertNotIn("STATE_ROOT = Path('/home/admin/.local/state/novel-production-parallel')", text)
+
     def test_supervisor_parse_stdout_accepts_multiple_json_documents(self) -> None:
         import importlib.util
         path = ROOT / "server-integration/runtime/novel-parallel-supervisor.py"

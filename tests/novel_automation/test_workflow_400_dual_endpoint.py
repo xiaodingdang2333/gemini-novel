@@ -161,7 +161,7 @@ def main():
         assert "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH001" in stale
 
     template = json.loads((ROOT / "workflow/current/NEW_PROJECT_AUTOMATION_MANIFEST.template.json").read_text(encoding="utf-8"))
-    assert template["workflow_version"] == "4.0.0"
+    assert template["workflow_version"] == "4.1.0"
     assert template["semantic_review_executor"] == "WEB_CHATGPT"
     assert template["quality_extension"]["opening_review_required"] is False
     assert template["quality_extension"]["initial_boundaries"] == [10]
@@ -185,6 +185,9 @@ def main():
     }
     assert effective_workflow_version(legacy_manifest, migrated_state) == "4.0.0"
     assert is_four_zero(legacy_manifest, migrated_state)
+    native_410_state = {"workflow_version": "4.1.0", "formal_until": 0}
+    assert effective_workflow_version({"workflow_version": "4.1.0"}, native_410_state) == "4.1.0"
+    assert is_four_zero({"workflow_version": "4.1.0"}, native_410_state)
     migrated_state["migration_boundary"] = {
         "last_historical_chapter": "CH003",
         "first_current_workflow_chapter": "CH004",

@@ -5,7 +5,7 @@ from typing import Any
 
 from scripts.novel_quality_runtime.workflow_common import canonical_sha256
 
-WORKFLOW_VERSION = "4.0.0"
+WORKFLOW_VERSIONS = {"4.0.0", "4.1.0"}
 LONG_TERM_MEMORY_REF = "工程元数据/长期记忆.json"
 BATCH_WORKING_MEMORY_REF = "工程元数据/批次工作记忆.json"
 REQUIRED_LONG_TERM_SECTIONS = (
@@ -33,7 +33,7 @@ def effective_workflow_version(manifest: dict[str, Any], project_state: dict[str
 
 
 def is_four_zero(manifest: dict[str, Any], project_state: dict[str, Any] | None = None) -> bool:
-    return effective_workflow_version(manifest, project_state) == WORKFLOW_VERSION
+    return effective_workflow_version(manifest, project_state) in WORKFLOW_VERSIONS
 
 
 def decide_cycle(*, formal_until: int, candidate_numbers: list[int]) -> CycleDecision:
@@ -267,7 +267,7 @@ def validate_batch_working_memory(
     state = project_state or {}
     boundary = state.get("migration_boundary") or {}
     preserved_through = 0
-    if str(state.get("workflow_migration_version") or "") == "4.0.0":
+    if str(state.get("workflow_migration_version") or "") in WORKFLOW_VERSIONS:
         last = str(boundary.get("last_historical_chapter") or "")
         first = str(boundary.get("first_current_workflow_chapter") or "")
         try:

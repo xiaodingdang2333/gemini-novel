@@ -1,6 +1,6 @@
 {
   "schema_version": "1.8",
-  "workflow_version": "4.0.0",
+  "workflow_version": "4.1.0",
   "failure_mode": "FAIL_CLOSED_WITH_PLAIN_LANGUAGE_STATUS_CARD",
   "integrity_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
   "english_native_review_policy_ref": "workflow/current/ENGLISH_NATIVE_REVIEW_POLICY.json",
@@ -609,7 +609,7 @@
         "TEN_CHAPTER_FORMAL_PROMOTION"
       ],
       "applies_when": [
-        "4.0.0_candidate_chapter"
+        "4.x_candidate_chapter"
       ],
       "mandatory": true,
       "owner_override_forbidden": true,
@@ -629,6 +629,26 @@
       "runtime": "scripts/novel_automation/chapter_title_gate.py",
       "historical_formal_without_receipt": "VALID_UNTIL_TOUCHED",
       "failure_result": "BLOCKED"
+    },
+    "STORY_STAGE_READER_EXPERIENCE": {
+      "before": "CHAPTER_TASKS_FOR_STAGE",
+      "applies_when": [
+        "story_stage_workflow_version_4_1_0_or_later"
+      ],
+      "requires": [
+        "paired_story_stage",
+        "exact_stage_volume_and_chapter_range_binding",
+        "core_expectation",
+        "expectation_mode",
+        "progression_signals",
+        "emotional_arc",
+        "stage_payoff",
+        "next_expectation",
+        "anti_formula"
+      ],
+      "schema_ref": "workflow/current/STORY_STAGE_READER_EXPERIENCE.schema.json",
+      "policy_ref": "workflow/current/STORY_STAGE_READER_EXPERIENCE_POLICY.md",
+      "historical_locked_stage_retroactive_requirement": false
     }
   },
   "creative_core_schema_ref": "workflow/current/CREATIVE_CORE.schema.json",
