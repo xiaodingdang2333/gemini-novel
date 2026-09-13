@@ -21,8 +21,12 @@
     "WEB_READ_LONG_TERM_AND_WORKING_MEMORY_BEFORE_EACH_CHAPTER",
     "WEB_DRAFT_PROSE",
     "WEB_SELF_REVIEW_AND_EXTRACT_FACT_DELTA",
+    "WEB_GENERATE_EIGHT_PLUS_DIVERSE_TITLE_CANDIDATES_FROM_FINAL_PROSE",
+    "WEB_SELECT_FINAL_TITLE_AND_PASS_MANDATORY_TITLE_GATE",
+    "WEB_WRITE_HASH_BOUND_CHAPTER_TITLE_REVIEW_RECEIPT",
     "WEB_APPEND_BATCH_WORKING_MEMORY_BEFORE_NEXT_CHAPTER",
-    "COMMIT_CANDIDATE_PROSE_WEB_SELF_REVIEW_AND_WORKING_MEMORY_TO_PRODUCTION_BRANCH",
+    "COMMIT_CANDIDATE_PROSE_WEB_SELF_REVIEW_TITLE_REVIEW_AND_WORKING_MEMORY_TO_PRODUCTION_BRANCH",
+    "SERVER_RUN_MANDATORY_CHAPTER_TITLE_DETERMINISTIC_GATE",
     "SERVER_RECOMPUTE_EXACT_BYTES_AND_RUN_ALL_DETERMINISTIC_CHECKS",
     "SERVER_WRITE_MACHINE_CHECKPOINT_AT_CH003_AND_EVERY_FIVE_CHAPTER_BOUNDARY",
     "RUN_DETERMINISTIC_PROMOTION_CLOSURE_PREFLIGHT_BEFORE_ANY_TEN_CHAPTER_CODEX_CALL",
@@ -34,7 +38,7 @@
     "UPDATE_DERIVED_PLAIN_STATUS_CARD"
   ],
   "normal_user_visible_sequence": [
-    "网页逐章写并自审",
+    "网页逐章写、自审并完成标题强制门禁",
     "每五章服务器机器检查",
     "每十章服务器智能强审",
     "通过后十章质量周期正式入库"
@@ -108,7 +112,13 @@
     "post_write_evidence_and_transaction_runtime_authority_must_be_in_VERSION_compatible_sets",
     "applicable_quality_cycle_review_evidence_exists_before_remote_promotion_commit",
     "promotion_post_validation_failure_restores_pre_promotion_project_tree",
-    "4.0.0 authorization binds exact formal long-term memory and exact prior batch-working-memory prefix read before prose writing"
+    "4.0.0 authorization binds exact formal long-term memory and exact prior batch-working-memory prefix read before prose writing",
+    "chapter_task_title_is_working_title_only",
+    "final_title_is_selected_after_full_prose_review",
+    "mandatory_title_review_receipt_binds_exact_candidate_prose_sha256",
+    "final_title_matches_candidate_filename_and_chapter_h1",
+    "title_gate_passes_before_server_machine_check_pass",
+    "ten_chapter_review_includes_directory_level_title_quality"
   ],
   "writing_upload_separation": true,
   "candidate_validation_never_authorizes_prose": true,
@@ -242,5 +252,12 @@
     "memory_inputs_read_before_write",
     "recent_formal_prose_sha256",
     "prior_candidate_prose_sha256"
-  ]
+  ],
+  "chapter_title_gate_policy_ref": "workflow/current/CHAPTER_TITLE_GATE.json",
+  "chapter_task_title_semantics": {
+    "task_title_role": "WORKING_TITLE_ONLY",
+    "working_title_may_differ_from_final_title": true,
+    "final_title_source": "POST_PROSE_CHAPTER_TITLE_GATE",
+    "final_title_must_be_fixed_before_candidate_commit": true
+  }
 }

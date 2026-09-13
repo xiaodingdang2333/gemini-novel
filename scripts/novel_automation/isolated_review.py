@@ -35,6 +35,7 @@ FOUR_ZERO_REVIEW_DIMENSIONS = LEGACY_REVIEW_DIMENSIONS + (
     "pacing_and_repetition",
     "originality_and_source_contamination",
     "fandom_character_fidelity",
+    "chapter_title_quality",
 )
 
 
@@ -181,6 +182,8 @@ def _find_optional_context(
                     candidates.append(resolved)
         candidates.append(project_root / "工程元数据/QUALITY_REVIEW_STATE.json")
         if chapters:
+            title_gate_ref = project_root / receipt_directory / f"CHAPTER_TITLE_GATE_{_chapter_range_name(chapters)}.json"
+            candidates.append(title_gate_ref)
             previous_end = chapters[0].number - 1
             if previous_end >= 10:
                 previous_start = previous_end - 9
@@ -229,6 +232,8 @@ def _review_instruction(
 
 当前资料包中的十章完整正文是本轮直接审查对象。长期记忆、批次工作记忆、总纲、当前卷、当前故事阶段和上一轮十章审核结论是长程一致性依据。
 必须同时检查人物状态和关系、人物知识边界、未完成任务、未回收伏笔、重要承诺、重大因果链、节奏拖沓或冲刺失衡、重复套路、爽点与承诺兑现、原创风险、来源污染、机械化文字，以及同人项目适用时的人物还原度。
+chapter_title_quality（章节标题质量）是强制维度：必须把当前十章标题单独作为目录并排审查，再回看对应完整正文，检查标题是否真实抓住本章值得记忆的事件/冲突/异常/反差/结果，是否具有区分度与点击欲，长短与句式是否自然错落，是否出现摘要腔、会议纪要腔、连续同模板、标题党或严重剧透。标题问题不能被其他维度高质量抵消。
+如果正文无独立问题而仅标题失败，minimal_revision 只能要求修改标题，不得要求重写已经通过的正文。
 若当前节点同时是卷末，不得请求新增服务器智能审核，应把卷末深审范围并入本次审核。
 若当前节点是第一百章、第二百章等百章边界，不得请求新增服务器智能审核，应把本次升级为全书级审计，重点检查主线漂移、开篇承诺、长期伏笔、人物关系、世界规则、重大任务、重复套路和结局可达性。
 只允许依据白名单资料形成结论；如果白名单中包含由长期记忆索引选出的旧章节原文，可用它们做定向历史复核，不得自行扩大读取范围。

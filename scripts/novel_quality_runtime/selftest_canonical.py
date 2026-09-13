@@ -40,9 +40,16 @@ def main() -> None:
         "workflow/current/AI_TEXTURE_SCAN_POLICY.json", "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
         "workflow/current/PROJECT_REQUIREMENTS_POLICY.md", "workflow/current/CREATIVE_CORE.schema.json",
         "workflow/current/BOOK_VOICE_CARD.schema.json", "workflow/current/WEB_SESSION_HANDOFF.schema.json",
-        "scripts/novel_automation/quality_extensions.py",
+        "scripts/novel_automation/quality_extensions.py", "workflow/current/CHAPTER_TITLE_GATE.json",
+        "workflow/current/CHAPTER_TITLE_REVIEW.schema.json", "scripts/novel_automation/chapter_title_gate.py",
     ]
     cases.append({"name":"workflow_3_1_quality_authorities_exist","passed":all((root/ref).is_file() for ref in quality_files)})
+    title_policy=read_json(root/"workflow/current/CHAPTER_TITLE_GATE.json")
+    title_quality=read_json(root/"workflow/current/QUALITY_CYCLE_POLICY.json").get("per_chapter_title_review") or {}
+    title_machine=(read_json(root/"workflow/current/MACHINE_GATES.json").get("gates") or {}).get("CHAPTER_TITLE_QUALITY") or {}
+    title_isolated=read_json(root/"workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json")
+    cases.append({"name":"chapter_title_gate_is_mandatory","passed":title_policy.get("mandatory") is True and title_quality.get("mandatory") is True and title_quality.get("minimum_score") == 80 and title_machine.get("owner_override_forbidden") is True})
+    cases.append({"name":"ten_chapter_review_requires_title_quality","passed":"chapter_title_quality" in (title_isolated.get("review_dimensions") or [])})
     policy=read_json(root/"workflow/current/LONG_BATCH_EXECUTION_POLICY.json"); codex=policy.get("server_codex") or {}
     cases.append({"name":"isolated_reviewer_is_calibrated_non_writing_boundary","passed":codex.get("isolated_quality_review_requires_calibration") is True and codex.get("isolated_quality_review_may_modify_prose") is False and codex.get("server_writing_requires_explicit_user_authorization") is True})
     allowlist=read_json(root/"workflow/current/ACTIVE_WORKFLOW_ALLOWLIST.json")

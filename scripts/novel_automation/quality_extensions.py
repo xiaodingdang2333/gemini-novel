@@ -10,6 +10,7 @@ from .quality_extension_common import (
     _stable_json_write, _utc_now,
 )
 from .ai_texture import scan_ai_texture
+from .chapter_title_gate import run_chapter_title_gate
 from .project_requirements import collect_project_requirements, _validate_requirements_compliance
 from .isolated_review import _combined_batch_sha, _review_trigger, isolated_review_due
 from .isolated_review_resilience import run_resilient_isolated_review
@@ -186,6 +187,31 @@ def run_quality_extensions(
 
     formal_root = project_root / str(manifest["formal_directory"])
     formal_until = int(project_state.get("formal_until", 0))
+    range_name = _chapter_range_name(chapters)
+
+    title_gate_path: Path | None = None
+    if four_zero_project:
+        title_gate = run_chapter_title_gate(
+            project_root=project_root,
+            project_id=str(manifest.get("project_id") or ""),
+            candidate_paths=[chapter.path for chapter in chapters],
+            formal_directory=str(manifest["formal_directory"]),
+            formal_until=formal_until,
+        )
+        title_gate_path = project_root / str(manifest["receipt_directory"]) / f"CHAPTER_TITLE_GATE_{range_name}.json"
+        title_gate = _stable_json_write(title_gate_path, title_gate)
+        if title_gate.get("status") != "PASS":
+            blockers.extend(str(reason) for reason in title_gate.get("blocking_reasons", []))
+        warnings.extend(str(reason) for reason in title_gate.get("warnings", []))
+    else:
+        title_gate = {
+            "schema_version": "1.0",
+            "policy_id": "CHAPTER_TITLE_GATE_V1",
+            "status": "NOT_APPLICABLE",
+            "blocking_reasons": [],
+            "warnings": [],
+        }
+
     recent_window = max(0, int(config.get("recent_formal_window", 20)))
     recent_paths: list[Path] = []
     for number in range(max(1, formal_until - recent_window + 1), formal_until + 1):
@@ -196,7 +222,6 @@ def run_quality_extensions(
         project_root=project_root, candidate_chapters=chapters,
         recent_formal_paths=recent_paths, hard_warning_codes=hard_warning_codes,
     )
-    range_name = _chapter_range_name(chapters)
     scan_path = project_root / str(manifest["receipt_directory"]) / f"AI_TEXTURE_SCAN_{range_name}.json"
     scan = _stable_json_write(scan_path, scan)
     if scan["result"] != "PASS":
@@ -242,6 +267,7 @@ def run_quality_extensions(
         "schema_version": "1.0", "quality_extension_version": QUALITY_EXTENSION_VERSION,
         "status": "BLOCKED" if blockers else "PASS", "range": range_name,
         "generated_at": _utc_now(), "legacy_default": bool(config.get("legacy_default")),
+        "chapter_title_gate_required": bool(four_zero_project),
         "config": {
             "opening_review_required": bool(config.get("opening_review_required")),
             "initial_boundaries": config.get("initial_boundaries"), "stable_interval": config.get("stable_interval"),
@@ -253,6 +279,12 @@ def run_quality_extensions(
         "project_requirements_effective_ref": _safe_relative(project_root, effective_path) if effective_path.is_file() else None,
         "project_requirements_effective_sha256": _sha256_bytes(effective_path.read_bytes()) if effective_path.is_file() else None,
         "project_requirements_compliance": compliance_evidence,
+        "chapter_title_gate": {
+            "ref": _safe_relative(project_root, title_gate_path) if title_gate_path is not None else None,
+            "sha256": _sha256_bytes(title_gate_path.read_bytes()) if title_gate_path is not None else None,
+            "result": title_gate.get("status"),
+            "warning_count": len(title_gate.get("warnings", [])),
+        },
         "ai_texture_scan": {
             "ref": _safe_relative(project_root, scan_path), "sha256": _sha256_bytes(scan_path.read_bytes()),
             "result": scan["result"], "warning_count": len(scan["warnings"]),
@@ -292,6 +324,24 @@ def validate_quality_extension_evidence(*, project_root: Path, candidate_paths: 
     if payload.get("status") != "PASS": reasons.append("QUALITY_EXTENSION_NOT_PASS")
     if payload.get("range") != _chapter_range_name(chapters): reasons.append("QUALITY_EXTENSION_RANGE_MISMATCH")
     if payload.get("chapter_sha256") != {chapter.chapter: chapter.raw_sha256 for chapter in chapters}: reasons.append("QUALITY_EXTENSION_CHAPTER_SHA_MISMATCH")
+    title_evidence = payload.get("chapter_title_gate")
+    title_gate_required = payload.get("chapter_title_gate_required") is True
+    if not isinstance(title_evidence, dict):
+        if title_gate_required:
+            reasons.append("QUALITY_EXTENSION_EVIDENCE_MISSING:chapter_title_gate")
+    elif title_evidence.get("result") == "NOT_APPLICABLE":
+        if title_evidence.get("ref") is not None or title_evidence.get("sha256") is not None:
+            reasons.append("QUALITY_EXTENSION_EVIDENCE_INVALID:chapter_title_gate_not_applicable")
+    else:
+        ref = title_evidence.get("ref")
+        if not isinstance(ref, str) or ref.startswith("/") or ".." in Path(ref).parts:
+            reasons.append("QUALITY_EXTENSION_EVIDENCE_REF_INVALID:chapter_title_gate")
+        else:
+            path = project_root / ref
+            if not path.is_file() or _sha256_bytes(path.read_bytes()) != title_evidence.get("sha256"):
+                reasons.append("QUALITY_EXTENSION_EVIDENCE_SHA_MISMATCH:chapter_title_gate")
+            elif title_evidence.get("result") != "PASS":
+                reasons.append("CHAPTER_TITLE_GATE_NOT_PASS")
     evidence = payload.get("ai_texture_scan")
     if not isinstance(evidence, dict):
         reasons.append("QUALITY_EXTENSION_EVIDENCE_MISSING:ai_texture_scan")

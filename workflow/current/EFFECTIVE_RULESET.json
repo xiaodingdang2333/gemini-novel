@@ -21,7 +21,7 @@
     "server-integration/schemas/server-write-request.schema.json",
     "server-integration/schemas/project-upload-fields.schema.json"
   ],
-  "required_rule_file_count": 198,
+  "required_rule_file_count": 202,
   "required_rule_files": [
     {
       "path": ".github/workflows/long-batch-execution-policy.yml",
@@ -114,6 +114,11 @@
       "git_blob_sha": "3bbf44fd350bc733455f880d25e7d1f1eb6b2fb6"
     },
     {
+      "path": "scripts/novel_automation/chapter_title_gate.py",
+      "role": "runtime",
+      "git_blob_sha": "1689ee309c295490b8ecc090ecd1575b32bdc442"
+    },
+    {
       "path": "scripts/novel_automation/git_review_receipt.py",
       "role": "runtime",
       "git_blob_sha": "1dd3c94bf40c6109bb084a254865c8b19ef28d3f"
@@ -126,7 +131,7 @@
     {
       "path": "scripts/novel_automation/isolated_review.py",
       "role": "runtime",
-      "git_blob_sha": "2b5fb1856a2901a95e61ebee6534dd1e0527e26c"
+      "git_blob_sha": "f2d35cdd548406341bd47e0654bb5d117ce39134"
     },
     {
       "path": "scripts/novel_automation/isolated_review_resilience.py",
@@ -181,7 +186,7 @@
     {
       "path": "scripts/novel_automation/quality_extensions.py",
       "role": "runtime",
-      "git_blob_sha": "aed770751ce4ceaba6c78cc8e07503c5047a1065"
+      "git_blob_sha": "aa7f7a1dbdbd62b382ecb67f5faaca6ec7623102"
     },
     {
       "path": "scripts/novel_automation/receipts.py",
@@ -241,7 +246,7 @@
     {
       "path": "scripts/novel_quality_runtime/isolated_codex_cli.py",
       "role": "runtime",
-      "git_blob_sha": "981631d6d1ae73e4d4a4a80f48717d0fe4160305"
+      "git_blob_sha": "0212877ffa67ce5feae1a85a5acd215a0a1d3182"
     },
     {
       "path": "scripts/novel_quality_runtime/market_kb_retrieval_common.py",
@@ -256,7 +261,7 @@
     {
       "path": "scripts/novel_quality_runtime/rebuild_effective_ruleset.py",
       "role": "runtime",
-      "git_blob_sha": "4cca4ab62a467958fec31834ad182f4d48981f51"
+      "git_blob_sha": "edb04e997216b5702b90375517be0235c582fa41"
     },
     {
       "path": "scripts/novel_quality_runtime/review_evidence.py",
@@ -281,7 +286,7 @@
     {
       "path": "scripts/novel_quality_runtime/selftest_canonical.py",
       "role": "regression_test",
-      "git_blob_sha": "a590d7eb5f47e519f1889729c44767be5e20bb6e"
+      "git_blob_sha": "34d01ea25faf7bd23d8b5549063d6b31adc2d13f"
     },
     {
       "path": "scripts/novel_quality_runtime/selftest_synopsis_gate.py",
@@ -376,7 +381,7 @@
     {
       "path": "scripts/novel_quality_runtime/validate_quality_authority.py",
       "role": "runtime",
-      "git_blob_sha": "1fdbb92d4987b1dcc8586eefa4e42fd98c6ddbba"
+      "git_blob_sha": "9ec8f63139f875b1cfb1f15c5e811d98cce07b7d"
     },
     {
       "path": "scripts/novel_quality_runtime/validate_sample_selection_5n_gate.py",
@@ -451,7 +456,7 @@
     {
       "path": "server-integration/runtime/novel-parallel-supervisor.py",
       "role": "server_runtime",
-      "git_blob_sha": "18d0a10ed149ac85d41106a88994960dbeb5a208"
+      "git_blob_sha": "d7b6b36b67cc6d8c3872daedb909aca41e8271a1"
     },
     {
       "path": "server-integration/runtime/verify_parallel_control_plane.py",
@@ -514,6 +519,11 @@
       "git_blob_sha": "08d4d59f2219625298e118d4d0e008f7255476b8"
     },
     {
+      "path": "tests/novel_automation/test_chapter_title_gate.py",
+      "role": "test",
+      "git_blob_sha": "6b40d943051ce61c12250e8f1a30e2de4d2232cc"
+    },
+    {
       "path": "tests/novel_automation/test_editorial_readiness.py",
       "role": "test",
       "git_blob_sha": "aaedb5bcc07a483761d120526b193dffceaf91b2"
@@ -526,12 +536,12 @@
     {
       "path": "tests/novel_automation/test_isolated_codex_cli.py",
       "role": "test",
-      "git_blob_sha": "8e4614e39277ac9c18c69f48aec77baa918bb16f"
+      "git_blob_sha": "a78f5417e947e913b51f805ed8cb11dc6c17571d"
     },
     {
       "path": "tests/novel_automation/test_isolated_review_resilience.py",
       "role": "test",
-      "git_blob_sha": "bdd2b478e4672d52a1214a50fe804de0044715a4"
+      "git_blob_sha": "73d3a33c2f1d4b4fdd921459ebc3197c675dab4b"
     },
     {
       "path": "tests/novel_automation/test_locking_and_git_contract.py",
@@ -541,7 +551,7 @@
     {
       "path": "tests/novel_automation/test_parallel_control_plane_contract.py",
       "role": "test",
-      "git_blob_sha": "a9f7714694857a85fcaac9012c4aec7e93f81ff0"
+      "git_blob_sha": "14b614d292f25b0f303fbb5db4e7d40ee403356e"
     },
     {
       "path": "tests/novel_automation/test_preflight_status_regression.py",
@@ -706,7 +716,17 @@
     {
       "path": "workflow/current/CHAPTER_PIPELINE.json",
       "role": "chapter_pipeline_config",
-      "git_blob_sha": "163422c0de8bc227b7a76c43913468dfa5f085b9"
+      "git_blob_sha": "d6da3f99e101ec41b0be6960c1c1bdb6c45d0228"
+    },
+    {
+      "path": "workflow/current/CHAPTER_TITLE_GATE.json",
+      "role": "machine_policy",
+      "git_blob_sha": "487667116722a9b0250adb7070abfb3c80e5a5ff"
+    },
+    {
+      "path": "workflow/current/CHAPTER_TITLE_REVIEW.schema.json",
+      "role": "schema",
+      "git_blob_sha": "0051e49f45f5ffaa63008625186a7379c3ac01fe"
     },
     {
       "path": "workflow/current/CHARACTER_NAME_DECISION.schema.json",
@@ -741,7 +761,7 @@
     {
       "path": "workflow/current/DUAL_ENDPOINT_TEN_CHAPTER_POLICY.json",
       "role": "machine_policy",
-      "git_blob_sha": "40124be881cffe1f718c9a1fa53070432cfbcfc6"
+      "git_blob_sha": "98d4b7da0d1b8f946bfba8401131fdb14d7e9158"
     },
     {
       "path": "workflow/current/EDITORIAL_READINESS_REVIEW.schema.json",
@@ -771,7 +791,7 @@
     {
       "path": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
       "role": "policy",
-      "git_blob_sha": "ba97b4fbdfce968b4fe944ebd9d6c2bcbccb0823"
+      "git_blob_sha": "09a980ea60a04af19756026ebe7bd770962a7c91"
     },
     {
       "path": "workflow/current/ISOLATED_CODEX_REVIEW_RECEIPT.schema.json",
@@ -781,7 +801,7 @@
     {
       "path": "workflow/current/ISOLATED_WEB_REVIEW_RECEIPT.schema.json",
       "role": "schema",
-      "git_blob_sha": "a59eca6cbf33ecc62e52dd123de0b6b801201aa1"
+      "git_blob_sha": "34b5f300bbfbe359bb4f6deeeb7ad88a09f576b1"
     },
     {
       "path": "workflow/current/KB_CONSUMPTION_RECEIPT.schema.json",
@@ -821,7 +841,7 @@
     {
       "path": "workflow/current/MACHINE_GATES.json",
       "role": "machine_gates",
-      "git_blob_sha": "340a9e3b05c72cf5007eeedf04948796423e4680"
+      "git_blob_sha": "064c2bca7301d050a9e7a1ac2e1930a8c88a4275"
     },
     {
       "path": "workflow/current/MARKET_KB_COVERAGE_GATE.json",
@@ -921,7 +941,7 @@
     {
       "path": "workflow/current/QUALITY_CYCLE_POLICY.json",
       "role": "policy",
-      "git_blob_sha": "e5cec729f8cbbfa3625d90092bcedb29fd3277eb"
+      "git_blob_sha": "cf20633ca841044f6ffd79275040086160371b52"
     },
     {
       "path": "workflow/current/QUALITY_EXTENSION_RESULT.schema.json",
@@ -986,12 +1006,12 @@
     {
       "path": "workflow/current/WORKFLOW_CURRENT.json",
       "role": "machine_workflow_entry",
-      "git_blob_sha": "47b2c46b6696f7b37b47602733a5bfedbb829ba4"
+      "git_blob_sha": "939c0690d15f41cd4ea1e8381ff8f6b4c796e65c"
     },
     {
       "path": "workflow/current/WORKFLOW_CURRENT.md",
       "role": "human_workflow_entry",
-      "git_blob_sha": "f6bc34673d3f60c73032f3a741de3321a1101753"
+      "git_blob_sha": "3e5d34a491d951d0789136684bb92f72d53166e1"
     },
     {
       "path": "workflow/current/WORKFLOW_MIGRATION_POLICY.json",
@@ -1006,7 +1026,7 @@
     {
       "path": "workflow/current/当前流程.md",
       "role": "human_workflow_entry",
-      "git_blob_sha": "f6bc34673d3f60c73032f3a741de3321a1101753"
+      "git_blob_sha": "3e5d34a491d951d0789136684bb92f72d53166e1"
     },
     {
       "path": "workflow/source-contamination/SOURCE_CONTAMINATION_POLICY.md",
@@ -1097,5 +1117,8 @@
   },
   "active_github_workflow_count": 6,
   "supersedes": "NOVEL_WORKFLOW_3_0_0_EFFECTIVE_RULESET_20260724",
-  "legacy_patch_stack_active": false
+  "legacy_patch_stack_active": false,
+  "chapter_title_gate_policy": "workflow/current/CHAPTER_TITLE_GATE.json",
+  "chapter_title_review_schema": "workflow/current/CHAPTER_TITLE_REVIEW.schema.json",
+  "chapter_title_gate_runtime": "scripts/novel_automation/chapter_title_gate.py"
 }

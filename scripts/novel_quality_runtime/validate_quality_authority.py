@@ -21,6 +21,8 @@ def main() -> int:
     current = str(version.get("canonical_workflow_version") or "")
     pipeline = load(root / "workflow/current/CHAPTER_PIPELINE.json")
     quality = load(root / "workflow/current/QUALITY_CYCLE_POLICY.json")
+    title_policy = load(root / "workflow/current/CHAPTER_TITLE_GATE.json")
+    isolated_policy = load(root / "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json")
     numeric = load(root / "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json")
     machine = load(root / "workflow/current/MACHINE_GATES.json")
     workflow = load(root / "workflow/current/WORKFLOW_CURRENT.json")
@@ -33,6 +35,8 @@ def main() -> int:
     for name, payload in (
         ("CHAPTER_PIPELINE", pipeline),
         ("QUALITY_CYCLE_POLICY", quality),
+        ("CHAPTER_TITLE_GATE", title_policy),
+        ("ISOLATED_CODEX_REVIEW_POLICY", isolated_policy),
         ("NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY", numeric),
         ("MACHINE_GATES", machine),
         ("WORKFLOW_CURRENT", workflow),
@@ -142,6 +146,33 @@ def main() -> int:
     if objective_names.intersection(semantic_dims or []):
         errors.append("SEMANTIC_REVIEW_DUPLICATES_MACHINE_FACTS")
 
+    # Chapter-title quality is a non-degradable 4.0.0 gate.
+    if workflow.get("chapter_title_gate_policy") != "workflow/current/CHAPTER_TITLE_GATE.json":
+        errors.append("CHAPTER_TITLE_GATE_WORKFLOW_REF_INVALID")
+    if workflow.get("chapter_title_review_schema") != "workflow/current/CHAPTER_TITLE_REVIEW.schema.json":
+        errors.append("CHAPTER_TITLE_REVIEW_SCHEMA_REF_INVALID")
+    if title_policy.get("mandatory") is not True:
+        errors.append("CHAPTER_TITLE_GATE_NOT_MANDATORY")
+    web_title = quality.get("per_chapter_title_review") or {}
+    if (
+        web_title.get("mandatory") is not True
+        or web_title.get("minimum_candidates") != 8
+        or web_title.get("minimum_title_types") != 4
+        or web_title.get("minimum_score") != 80
+        or web_title.get("cannot_be_disabled_by_project_requirements") is not True
+    ):
+        errors.append("CHAPTER_TITLE_WEB_GATE_POLICY_INVALID")
+    machine_title = (machine.get("gates") or {}).get("CHAPTER_TITLE_QUALITY") or {}
+    if machine_title.get("mandatory") is not True or machine_title.get("owner_override_forbidden") is not True:
+        errors.append("CHAPTER_TITLE_MACHINE_GATE_NOT_HARD")
+    ten_dims = ((quality.get("ten_chapter_server_codex_review") or {}).get("semantic_dimensions") or [])
+    if "chapter_title_quality" not in ten_dims:
+        errors.append("CHAPTER_TITLE_TEN_CHAPTER_DIMENSION_MISSING")
+    if "chapter_title_quality" not in (isolated_policy.get("review_dimensions") or []):
+        errors.append("CHAPTER_TITLE_ISOLATED_REVIEW_DIMENSION_MISSING")
+    if ((isolated_policy.get("chapter_title_quality") or {}).get("mandatory")) is not True:
+        errors.append("CHAPTER_TITLE_ISOLATED_REVIEW_NOT_MANDATORY")
+
     # Current ruleset must contain active code, not one-off historical patch machinery.
     ruleset_paths = [row.get("path") for row in ruleset.get("required_rule_files") or [] if isinstance(row, dict)]
     historical_release = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")
@@ -171,6 +202,7 @@ def main() -> int:
             "isolated_review_fallback_consistency",
             "schema_runtime_version_separation",
             "semantic_machine_scope_separation",
+            "mandatory_chapter_title_quality_gate",
             "active_ruleset_has_no_historical_release_scripts",
         ],
     }, ensure_ascii=False, indent=2))

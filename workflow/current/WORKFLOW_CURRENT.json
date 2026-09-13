@@ -267,7 +267,10 @@
     "formal_quality_cycle_size": 10,
     "volume_end_extra_server_codex_call": false,
     "hundred_chapter_global_scope_folded_into_due_ten_chapter_review": true,
-    "promotion_binding": "EXACT_BYTES_AND_COMPLETE_TEN_CHAPTER_QUALITY_CYCLE"
+    "promotion_binding": "EXACT_BYTES_AND_COMPLETE_TEN_CHAPTER_QUALITY_CYCLE",
+    "chapter_title_gate_policy_ref": "workflow/current/CHAPTER_TITLE_GATE.json",
+    "chapter_title_gate_runtime": "scripts/novel_automation/chapter_title_gate.py",
+    "chapter_title_gate_mandatory": true
   },
   "evidence_binding": {
     "source": "COMMITTED_CANDIDATE_BYTES_VERIFIED_BY_SERVER",
@@ -277,6 +280,7 @@
     "manual_hash_guessing_forbidden": true,
     "repair_order": [
       "web_chapter_self_review",
+      "web_chapter_title_review",
       "batch_working_memory",
       "deterministic_machine_checkpoint",
       "ten_chapter_codex_review_when_due"
@@ -417,5 +421,7 @@
     "numeric_and_publication_truth": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json"
   },
   "long_term_memory_schema": "workflow/current/LONG_TERM_MEMORY.schema.json",
-  "batch_working_memory_schema": "workflow/current/BATCH_WORKING_MEMORY.schema.json"
+  "batch_working_memory_schema": "workflow/current/BATCH_WORKING_MEMORY.schema.json",
+  "chapter_title_gate_policy": "workflow/current/CHAPTER_TITLE_GATE.json",
+  "chapter_title_review_schema": "workflow/current/CHAPTER_TITLE_REVIEW.schema.json"
 }

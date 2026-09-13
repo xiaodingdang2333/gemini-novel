@@ -1,0 +1,393 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterable
+
+TITLE_TYPES = (
+    "极短异常型", "事件型", "疑问型", "数字结果型",
+    "人物动作型", "反差型", "阶段里程碑型", "台词语气型",
+)
+HARD_GATES = (
+    "truthful_to_chapter",
+    "no_clickbait_fabrication",
+    "no_severe_spoiler",
+    "non_placeholder",
+    "distinct_from_recent",
+    "has_content_anchor",
+    "platform_safe",
+)
+SCORE_MAX = {
+    "truth_match": 25,
+    "click_interest": 20,
+    "specificity": 15,
+    "chapter_distinctiveness": 15,
+    "concise_naturalness": 10,
+    "spoiler_control": 10,
+    "book_tone_fit": 5,
+}
+_CHAPTER_FILE_RE = re.compile(r"^CH(?P<num>\d{3})_(?P<title>.+)\.md$")
+_CN_HEADING_RE = re.compile(r"^第\s*0*(?P<num>\d+)\s*章\s*(?P<title>.+)$")
+_CH_HEADING_RE = re.compile(r"^CH\s*0*(?P<num>\d+)\s*(?:[｜|:：\-]\s*)?(?P<title>.+)$", re.I)
+_PLACEHOLDER_RE = re.compile(r"^(?:待定|暂无|章节标题|本章|无题|标题|todo|tbd|placeholder)$", re.I)
+_METADATA_LEAK_RE = re.compile(r"(?:workflow|review|receipt|draft|candidate|正文文件|草稿文件|章节审查|CH\d{3})", re.I)
+
+
+def _sha256_bytes(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _parse_time(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return None
+    parsed = parsed.astimezone(timezone.utc)
+    if parsed > datetime.now(timezone.utc):
+        return None
+    return parsed
+
+
+def _visible_length(title: str) -> int:
+    return len(re.sub(r"\s+", "", title))
+
+
+def _filename_identity(path: Path) -> tuple[int, str] | None:
+    match = _CHAPTER_FILE_RE.fullmatch(path.name)
+    if not match:
+        return None
+    return int(match.group("num")), match.group("title").strip()
+
+
+def _heading_title(text: str, expected_number: int) -> str | None:
+    for raw in text.splitlines()[:12]:
+        line = raw.strip()
+        if not line:
+            continue
+        if not line.startswith("#"):
+            return None
+        body = line.lstrip("#").strip()
+        for pattern in (_CN_HEADING_RE, _CH_HEADING_RE):
+            match = pattern.fullmatch(body)
+            if match and int(match.group("num")) == expected_number:
+                return match.group("title").strip()
+        return None
+    return None
+
+
+def _title_from_existing_path(path: Path) -> tuple[int, str] | None:
+    return _filename_identity(path)
+
+
+def _recent_title_context(
+    *,
+    project_root: Path,
+    formal_directory: str,
+    formal_until: int,
+    prior_candidate_titles: dict[int, str],
+    current_number: int,
+) -> list[dict[str, str]]:
+    rows: dict[int, str] = {}
+    formal_root = project_root / formal_directory
+    start = max(1, current_number - 10)
+    for number in range(start, min(formal_until, current_number - 1) + 1):
+        matches = sorted(formal_root.glob(f"CH{number:03d}_*.md"))
+        if len(matches) != 1:
+            continue
+        parsed = _title_from_existing_path(matches[0])
+        if parsed is not None:
+            rows[number] = parsed[1]
+    for number, title in prior_candidate_titles.items():
+        if start <= number < current_number:
+            rows[number] = title
+    return [
+        {"chapter": f"CH{number:03d}", "title": rows[number]}
+        for number in sorted(rows)[-10:]
+    ]
+
+
+def _heuristic_kind(title: str) -> str:
+    if re.search(r"[？?]|为什么|会不会|什么才|谁能|吗[？?]?$", title):
+        return "疑问"
+    if re.search(r"\d|円|元|[一二三四五六七八九十百千]+件", title):
+        return "数字"
+    if _visible_length(title) <= 6:
+        return "短标题"
+    if re.search(r"反而|却|不收|不能|没钱|不该|不用|一件没", title):
+        return "反差"
+    if re.search(r"[，,：:！!]", title):
+        return "标点节奏"
+    if re.match(r"(小夫|大雄|静香|胖虎|父亲|别人|大家)", title):
+        return "人物动作"
+    return "陈述"
+
+
+def analyze_directory_rhythm(titles: list[str]) -> dict[str, Any]:
+    lengths = [_visible_length(title) for title in titles]
+    kinds = [_heuristic_kind(title) for title in titles]
+    warnings: list[str] = []
+    if len(titles) >= 5 and max(lengths) - min(lengths) <= 1:
+        warnings.append("TITLE_DIRECTORY_LENGTH_TOO_UNIFORM")
+    if len(titles) >= 10 and len(set(kinds)) < 3:
+        warnings.append("TITLE_DIRECTORY_TYPE_DIVERSITY_LOW")
+    plain = [
+        title for title in titles
+        if _visible_length(title) >= 8
+        and not re.search(r"[？?！!：:，,]", title)
+        and not re.search(r"\d|为什么|会不会|什么才|谁能", title)
+    ]
+    if len(titles) >= 10 and len(plain) / len(titles) >= 0.7:
+        warnings.append("TITLE_DIRECTORY_SUMMARY_LIKE_CONCENTRATION")
+    summary_markers = sum(
+        1 for title in titles
+        if re.search(r"(?:先|不是|把|说|问|多了一|提出了|负责把)", title)
+    )
+    if len(titles) >= 10 and summary_markers / len(titles) >= 0.5:
+        warnings.append("TITLE_DIRECTORY_SUMMARY_MARKER_CONCENTRATION")
+    for size, code in ((2, "TITLE_DIRECTORY_PREFIX_RUN"), (-2, "TITLE_DIRECTORY_SUFFIX_RUN")):
+        run = 1
+        previous = None
+        for title in titles:
+            token = title[:2] if size > 0 else title[-2:]
+            if token == previous and token:
+                run += 1
+            else:
+                run = 1
+                previous = token
+            if run >= 3:
+                warnings.append(code)
+                break
+    return {
+        "titles": titles,
+        "visible_lengths": lengths,
+        "heuristic_types": kinds,
+        "type_count": len(set(kinds)),
+        "warnings": list(dict.fromkeys(warnings)),
+    }
+
+
+def _validate_receipt(
+    *,
+    project_id: str,
+    chapter: str,
+    path: Path,
+    raw: bytes,
+    text: str,
+    number: int,
+    final_title: str,
+    heading_title: str | None,
+    recent_titles: list[dict[str, str]],
+) -> tuple[list[str], list[str], dict[str, Any] | None]:
+    blockers: list[str] = []
+    warnings: list[str] = []
+    receipt_path = path.parent.parent / "章节审查" / f"{chapter}_TITLE_REVIEW.json"
+    if not receipt_path.is_file():
+        return [f"TITLE_REVIEW_MISSING:{chapter}"], warnings, None
+    try:
+        payload = json.loads(receipt_path.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return [f"TITLE_REVIEW_INVALID_JSON:{chapter}"], warnings, None
+    if not isinstance(payload, dict):
+        return [f"TITLE_REVIEW_SCHEMA_INVALID:{chapter}"], warnings, None
+
+    required = {
+        "schema_version", "project_id", "chapter", "prose_sha256", "working_title", "final_title",
+        "title_candidates", "selected_candidate_index", "selected_title_type", "title_anchor",
+        "recent_titles", "hard_gates", "score", "review_result", "review_execution", "reviewed_at",
+    }
+    if set(payload) != required or payload.get("schema_version") != "1.0":
+        blockers.append(f"TITLE_REVIEW_SCHEMA_INVALID:{chapter}")
+    if payload.get("project_id") != project_id or payload.get("chapter") != chapter:
+        blockers.append(f"TITLE_REVIEW_IDENTITY_MISMATCH:{chapter}")
+    if payload.get("prose_sha256") != _sha256_bytes(raw):
+        blockers.append(f"TITLE_REVIEW_PROSE_SHA_MISMATCH:{chapter}")
+    if payload.get("final_title") != final_title:
+        blockers.append(f"TITLE_REVIEW_FINAL_TITLE_MISMATCH:{chapter}")
+    if heading_title is None or heading_title != final_title:
+        blockers.append(f"TITLE_FILENAME_HEADING_MISMATCH:{chapter}")
+    if payload.get("recent_titles") != recent_titles:
+        blockers.append(f"TITLE_REVIEW_RECENT_CONTEXT_MISMATCH:{chapter}")
+
+    candidates = payload.get("title_candidates")
+    if not isinstance(candidates, list) or len(candidates) < 8:
+        blockers.append(f"TITLE_CANDIDATES_INSUFFICIENT:{chapter}")
+        candidates = []
+    candidate_titles: list[str] = []
+    candidate_types: list[str] = []
+    for index, row in enumerate(candidates):
+        if not isinstance(row, dict) or set(row) != {"title", "type", "anchor"}:
+            blockers.append(f"TITLE_CANDIDATE_SCHEMA_INVALID:{chapter}:{index}")
+            continue
+        title = row.get("title")
+        kind = row.get("type")
+        anchor = row.get("anchor")
+        if not isinstance(title, str) or not title.strip() or _visible_length(title) > 40:
+            blockers.append(f"TITLE_CANDIDATE_TITLE_INVALID:{chapter}:{index}")
+        if kind not in TITLE_TYPES:
+            blockers.append(f"TITLE_CANDIDATE_TYPE_INVALID:{chapter}:{index}")
+        if not isinstance(anchor, str) or len(anchor.strip()) < 4:
+            blockers.append(f"TITLE_CANDIDATE_ANCHOR_INVALID:{chapter}:{index}")
+        if isinstance(title, str):
+            candidate_titles.append(title.strip())
+        if isinstance(kind, str):
+            candidate_types.append(kind)
+    if len(set(candidate_titles)) < 8:
+        blockers.append(f"TITLE_CANDIDATES_NOT_DISTINCT:{chapter}")
+    if len(set(candidate_types)) < 4:
+        blockers.append(f"TITLE_CANDIDATE_TYPE_DIVERSITY_LOW:{chapter}")
+
+    selected_index = payload.get("selected_candidate_index")
+    if not isinstance(selected_index, int) or selected_index < 0 or selected_index >= len(candidates):
+        blockers.append(f"TITLE_SELECTED_INDEX_INVALID:{chapter}")
+    else:
+        selected = candidates[selected_index]
+        if isinstance(selected, dict):
+            if selected.get("title") != final_title:
+                blockers.append(f"TITLE_SELECTED_CANDIDATE_MISMATCH:{chapter}")
+            if selected.get("type") != payload.get("selected_title_type"):
+                blockers.append(f"TITLE_SELECTED_TYPE_MISMATCH:{chapter}")
+            if selected.get("anchor") != payload.get("title_anchor"):
+                blockers.append(f"TITLE_SELECTED_ANCHOR_MISMATCH:{chapter}")
+
+    hard = payload.get("hard_gates")
+    if not isinstance(hard, dict) or set(hard) != set(HARD_GATES):
+        blockers.append(f"TITLE_HARD_GATE_SCHEMA_INVALID:{chapter}")
+    else:
+        for gate in HARD_GATES:
+            if hard.get(gate) is not True:
+                blockers.append(f"TITLE_HARD_GATE_FAIL:{chapter}:{gate}")
+
+    score = payload.get("score")
+    if not isinstance(score, dict) or set(score) != set(SCORE_MAX) | {"total"}:
+        blockers.append(f"TITLE_SCORE_SCHEMA_INVALID:{chapter}")
+    else:
+        total = 0
+        for key, maximum in SCORE_MAX.items():
+            value = score.get(key)
+            if not isinstance(value, int) or isinstance(value, bool) or value < 0 or value > maximum:
+                blockers.append(f"TITLE_SCORE_VALUE_INVALID:{chapter}:{key}")
+            else:
+                total += value
+        if score.get("total") != total:
+            blockers.append(f"TITLE_SCORE_TOTAL_MISMATCH:{chapter}")
+        if not isinstance(score.get("total"), int) or score.get("total", 0) < 80:
+            blockers.append(f"TITLE_SCORE_BELOW_80:{chapter}")
+
+    execution = payload.get("review_execution")
+    if not isinstance(execution, dict) or set(execution) != {
+        "full_text_read", "source_byte_count", "source_line_count", "review_session_id"
+    }:
+        blockers.append(f"TITLE_REVIEW_EXECUTION_INVALID:{chapter}")
+    else:
+        if execution.get("full_text_read") is not True:
+            blockers.append(f"TITLE_REVIEW_FULL_TEXT_NOT_READ:{chapter}")
+        if execution.get("source_byte_count") != len(raw):
+            blockers.append(f"TITLE_REVIEW_BYTE_COUNT_MISMATCH:{chapter}")
+        if execution.get("source_line_count") != len(text.splitlines()):
+            blockers.append(f"TITLE_REVIEW_LINE_COUNT_MISMATCH:{chapter}")
+        session = execution.get("review_session_id")
+        if not isinstance(session, str) or len(session) < 16:
+            blockers.append(f"TITLE_REVIEW_SESSION_INVALID:{chapter}")
+    if _parse_time(payload.get("reviewed_at")) is None:
+        blockers.append(f"TITLE_REVIEW_TIME_INVALID:{chapter}")
+    if payload.get("review_result") != "PASS":
+        blockers.append(f"TITLE_REVIEW_NOT_PASS:{chapter}")
+
+    length = _visible_length(final_title)
+    if length > 24:
+        blockers.append(f"TITLE_VISIBLE_LENGTH_OVER_24:{chapter}:{length}")
+    elif length > 18:
+        warnings.append(f"TITLE_VISIBLE_LENGTH_REVIEW:{chapter}:{length}")
+    if _PLACEHOLDER_RE.fullmatch(final_title.strip()):
+        blockers.append(f"TITLE_PLACEHOLDER:{chapter}")
+    if _METADATA_LEAK_RE.search(final_title):
+        blockers.append(f"TITLE_METADATA_LEAK:{chapter}")
+    if any(row["title"] == final_title for row in recent_titles):
+        blockers.append(f"TITLE_DUPLICATE_RECENT:{chapter}")
+
+    return list(dict.fromkeys(blockers)), list(dict.fromkeys(warnings)), payload
+
+
+def run_chapter_title_gate(
+    *,
+    project_root: Path,
+    project_id: str,
+    candidate_paths: Iterable[Path],
+    formal_directory: str,
+    formal_until: int,
+) -> dict[str, Any]:
+    identities: list[tuple[int, Path, str]] = []
+    global_blockers: list[str] = []
+    for path in candidate_paths:
+        parsed = _filename_identity(path)
+        if parsed is None:
+            global_blockers.append(f"TITLE_FILENAME_INVALID:{path.name}")
+            continue
+        identities.append((parsed[0], path, parsed[1]))
+    identities.sort(key=lambda row: row[0])
+
+    prior_candidate_titles: dict[int, str] = {}
+    rows: list[dict[str, Any]] = []
+    all_titles: list[str] = []
+    all_warnings: list[str] = []
+    for number, path, final_title in identities:
+        chapter = f"CH{number:03d}"
+        try:
+            raw = path.read_bytes()
+            text = raw.decode("utf-8-sig")
+        except (OSError, UnicodeDecodeError):
+            global_blockers.append(f"TITLE_PROSE_UNREADABLE:{chapter}")
+            continue
+        heading = _heading_title(text, number)
+        recent = _recent_title_context(
+            project_root=project_root,
+            formal_directory=formal_directory,
+            formal_until=formal_until,
+            prior_candidate_titles=prior_candidate_titles,
+            current_number=number,
+        )
+        blockers, warnings, receipt = _validate_receipt(
+            project_id=project_id,
+            chapter=chapter,
+            path=path,
+            raw=raw,
+            text=text,
+            number=number,
+            final_title=final_title,
+            heading_title=heading,
+            recent_titles=recent,
+        )
+        global_blockers.extend(blockers)
+        all_warnings.extend(warnings)
+        rows.append({
+            "chapter": chapter,
+            "final_title": final_title,
+            "visible_length": _visible_length(final_title),
+            "heading_title": heading,
+            "recent_titles": recent,
+            "receipt_present": receipt is not None,
+            "score_total": (receipt.get("score") or {}).get("total") if isinstance(receipt, dict) else None,
+            "blocking_reasons": blockers,
+            "warnings": warnings,
+        })
+        prior_candidate_titles[number] = final_title
+        all_titles.append(final_title)
+
+    rhythm = analyze_directory_rhythm(all_titles)
+    all_warnings.extend(rhythm["warnings"])
+    return {
+        "schema_version": "1.0",
+        "policy_id": "CHAPTER_TITLE_GATE_V1",
+        "status": "BLOCKED" if global_blockers else "PASS",
+        "chapters": rows,
+        "directory_rhythm": rhythm,
+        "blocking_reasons": list(dict.fromkeys(global_blockers)),
+        "warnings": list(dict.fromkeys(all_warnings)),
+    }
