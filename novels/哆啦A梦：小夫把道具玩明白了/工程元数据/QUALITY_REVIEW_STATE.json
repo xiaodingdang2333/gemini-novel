@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "BLOCKED",
+  "status": "PASS",
   "range": "CH021_CH025",
   "legacy_default": false,
   "chapter_title_gate_required": true,
@@ -42,27 +42,16 @@
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
   "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
   "project_requirements_compliance": {
-    "schema_version": "1.0",
-    "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
-    "range": "CH021_CH025",
+    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH021_CH025.json",
+    "sha256": "9f284f5099461da9fbcfc9b066aaddf46575a3a5b416e60e25408d8c365f722c",
     "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
     "chapter_sha256": {
-      "CH021": "7040c45ba00f852c25f5983d8ef4da879bdf4ca34a6e5ea1927ae5a16ec56d70",
-      "CH022": "604783bacd5378e7fd00b904fbb75c3d73e96d530fd549b2fe35351442dcd750",
-      "CH023": "5bbbbfc616c376d1f823cf33f98d5d468a6016a4e94ec46bdda95af104d1930d",
-      "CH024": "59a192cf86c66556a620f91694d0e1faf42240374b7669510abad755b0870f07",
-      "CH025": "30456bf762b4cc7799af7d46ace62d178b3e82c86a29f7c77ab5161b3d07cae7"
-    },
-    "reviewed_by": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW",
-    "reviewed_at": "2026-09-13T04:59:22.915101+00:00",
-    "result": "PASS",
-    "findings": [
-      "CH021—CH024精确正文哈希保持不变，本轮新增审查CH025。",
-      "CH025按能力而非道具本体区分当代可做、受控服务和禁止开放三类边界，没有向外部人员泄露未来原理或操作权。",
-      "普通替代成本被纳入判断，但正文明确成本高不能自动突破授权、安全与可控性边界。",
-      "宣传草稿只作为CH026触发器，未提前完成下一章大规模订单与正式撤广告事件。",
-      "未改写CH001—CH020锁定正文，也没有平台发布。"
-    ]
+      "CH021": "96681a66c5e1c5814c2a0415693c73007a8987a97489c1a7dc330a75c66d78de",
+      "CH022": "3cb6004deda047a66417ba0ddecb4c5109918c9ddde9f97b5ee222de8a017fde",
+      "CH023": "309f9dc1d2b58cf34498b87fd37a5f9ae26db24a71fb65ba657ac5430872cbd5",
+      "CH024": "6b9e3a5586005dce0287bf643b5217c78d5f9dd3b5419d8364635c70bac4631d",
+      "CH025": "9f2ce9641aceba88258101af39cef3f9c2f96269773e0dd8677c3268a10c3e27"
+    }
   },
   "chapter_title_gate": {
     "ref": "audits/CHAPTER_TITLE_GATE_CH021_CH025.json",
@@ -82,19 +71,7 @@
     "deferred": false,
     "evidence": null
   },
-  "blocking_reasons": [
-    "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH021",
-    "BATCH_WORKING_MEMORY_REVIEW_SHA_MISMATCH:CH021",
-    "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH022",
-    "BATCH_WORKING_MEMORY_REVIEW_SHA_MISMATCH:CH022",
-    "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH023",
-    "BATCH_WORKING_MEMORY_REVIEW_SHA_MISMATCH:CH023",
-    "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH024",
-    "BATCH_WORKING_MEMORY_REVIEW_SHA_MISMATCH:CH024",
-    "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH025",
-    "BATCH_WORKING_MEMORY_REVIEW_SHA_MISMATCH:CH025",
-    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
-  ],
+  "blocking_reasons": [],
   "warnings": [],
   "chapter_sha256": {
     "CH021": "96681a66c5e1c5814c2a0415693c73007a8987a97489c1a7dc330a75c66d78de",
@@ -103,7 +80,7 @@
     "CH024": "6b9e3a5586005dce0287bf643b5217c78d5f9dd3b5419d8364635c70bac4631d",
     "CH025": "9f2ce9641aceba88258101af39cef3f9c2f96269773e0dd8677c3268a10c3e27"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH021_CH025_154f90353aa8893d.json",
-  "receipt_sha256": "1672cd75735eb127d4a736d7298c8df8bdc50b57203cb17ec2aeb5d70ce19808",
-  "generated_at": "2026-09-13T13:31:09.472470+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH021_CH025_69cb5d9ff95e9524.json",
+  "receipt_sha256": "ac259c029df6d679e1332bb280c8f5117fe5e0b359c4a8b38f7fd14e3176c928",
+  "generated_at": "2026-09-13T13:47:34.010340+00:00"
 }
