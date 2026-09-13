@@ -2,19 +2,31 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "source_commit": "661da1359ee7f6b08420e22e56011c5d668c96a4",
-  "fingerprint": "485455bae5420145715f63231d8033513148776393ba26cdbda77e1a9d55402e",
+  "source_commit": "e25c3c090b5e543a5ad0cc9930eee7f4445bddd0",
+  "fingerprint": "bab3463bb8f3361fb8f44f273f7b20a7e5f95a23cfb6b30e56cc36e7cd0ac33c",
   "requested_range": "CH021-CH025",
   "promoted_range": null,
   "formal_until_before": 20,
   "formal_until_after": 20,
-  "status": "MACHINE_CHECKED",
-  "first_blocked_chapter": null,
-  "blocking_reasons": [],
+  "status": "BLOCKED",
+  "first_blocked_chapter": "CH021",
+  "blocking_reasons": [
+    "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH021",
+    "BATCH_WORKING_MEMORY_REVIEW_SHA_MISMATCH:CH021",
+    "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH022",
+    "BATCH_WORKING_MEMORY_REVIEW_SHA_MISMATCH:CH022",
+    "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH023",
+    "BATCH_WORKING_MEMORY_REVIEW_SHA_MISMATCH:CH023",
+    "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH024",
+    "BATCH_WORKING_MEMORY_REVIEW_SHA_MISMATCH:CH024",
+    "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH025",
+    "BATCH_WORKING_MEMORY_REVIEW_SHA_MISMATCH:CH025",
+    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+  ],
   "chapter_results": [
     {
       "chapter": "CH021",
-      "draft_path": "草稿/CH021_三张订单把桌子挤满了.md",
+      "draft_path": "草稿/CH021_三张订单，一张桌子.md",
       "task_path": "章节合同/CH021_CONTRACT.json",
       "authorization_path": "章节授权/CH021_PREWRITE_AUTHORIZATION.json",
       "length_contract_path": "章节合同/CH021_LENGTH_CONTRACT.json",
@@ -144,25 +156,27 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH021_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "d4bc3f20087e21213774ce86f8ea50dc955b8d0fde9c9236601373cbde58dfc5",
-        "draft_sha256": "7040c45ba00f852c25f5983d8ef4da879bdf4ca34a6e5ea1927ae5a16ec56d70",
+        "receipt_sha256": "4b2e9182325506ca6decebe1f7bbd7afe1fee1ad914ed0ccfb63a1118117227d",
+        "draft_sha256": "96681a66c5e1c5814c2a0415693c73007a8987a97489c1a7dc330a75c66d78de",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "AUTHORIZATION_RECENT_FORMAL_PROSE_SHA_MISMATCH"
+      ],
       "draft_binding": {
-        "draft_ref": "草稿/CH021_三张订单把桌子挤满了.md",
+        "draft_ref": "草稿/CH021_三张订单，一张桌子.md",
         "status": "BOUND",
-        "raw_sha256": "7040c45ba00f852c25f5983d8ef4da879bdf4ca34a6e5ea1927ae5a16ec56d70",
-        "byte_count": 8775,
+        "raw_sha256": "96681a66c5e1c5814c2a0415693c73007a8987a97489c1a7dc330a75c66d78de",
+        "byte_count": 8772,
         "line_count": 237
       }
     },
     {
       "chapter": "CH022",
-      "draft_path": "草稿/CH022_照着清单也会做错.md",
+      "draft_path": "草稿/CH022_清单全对，还是错了.md",
       "task_path": "章节合同/CH022_CONTRACT.json",
       "authorization_path": "章节授权/CH022_PREWRITE_AUTHORIZATION.json",
       "length_contract_path": "章节合同/CH022_LENGTH_CONTRACT.json",
@@ -301,25 +315,28 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH022_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "03a4972bdb8632853b294f521e03d11fb3ace1809eff411a63e72e33408c7ec1",
-        "draft_sha256": "604783bacd5378e7fd00b904fbb75c3d73e96d530fd549b2fe35351442dcd750",
+        "receipt_sha256": "2ba9c8d0c1af2f9ccf45e39b8f901c9224f864220bac711312cdc1fd5710e63d",
+        "draft_sha256": "3cb6004deda047a66417ba0ddecb4c5109918c9ddde9f97b5ee222de8a017fde",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "AUTHORIZATION_RECENT_FORMAL_PROSE_SHA_MISMATCH",
+        "AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH"
+      ],
       "draft_binding": {
-        "draft_ref": "草稿/CH022_照着清单也会做错.md",
+        "draft_ref": "草稿/CH022_清单全对，还是错了.md",
         "status": "BOUND",
-        "raw_sha256": "604783bacd5378e7fd00b904fbb75c3d73e96d530fd549b2fe35351442dcd750",
-        "byte_count": 9051,
+        "raw_sha256": "3cb6004deda047a66417ba0ddecb4c5109918c9ddde9f97b5ee222de8a017fde",
+        "byte_count": 9054,
         "line_count": 265
       }
     },
     {
       "chapter": "CH023",
-      "draft_path": "草稿/CH023_有一栏不能教给所有人.md",
+      "draft_path": "草稿/CH023_这一栏不能教.md",
       "task_path": "章节合同/CH023_CONTRACT.json",
       "authorization_path": "章节授权/CH023_PREWRITE_AUTHORIZATION.json",
       "length_contract_path": "章节合同/CH023_LENGTH_CONTRACT.json",
@@ -455,25 +472,28 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH023_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "7459b6d61437918b58a7cbdb50e30a746f2f649e666d4e25d4299f532e706142",
-        "draft_sha256": "5bbbbfc616c376d1f823cf33f98d5d468a6016a4e94ec46bdda95af104d1930d",
+        "receipt_sha256": "438b66dd63542c7b4e3c24359c14065effd24ed6ece586b2874da86a6ae35a99",
+        "draft_sha256": "309f9dc1d2b58cf34498b87fd37a5f9ae26db24a71fb65ba657ac5430872cbd5",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "AUTHORIZATION_RECENT_FORMAL_PROSE_SHA_MISMATCH",
+        "AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH"
+      ],
       "draft_binding": {
-        "draft_ref": "草稿/CH023_有一栏不能教给所有人.md",
+        "draft_ref": "草稿/CH023_这一栏不能教.md",
         "status": "BOUND",
-        "raw_sha256": "5bbbbfc616c376d1f823cf33f98d5d468a6016a4e94ec46bdda95af104d1930d",
-        "byte_count": 9021,
+        "raw_sha256": "309f9dc1d2b58cf34498b87fd37a5f9ae26db24a71fb65ba657ac5430872cbd5",
+        "byte_count": 9009,
         "line_count": 203
       }
     },
     {
       "chapter": "CH024",
-      "draft_path": "草稿/CH024_大雄把抱怨原话抄了下来.md",
+      "draft_path": "草稿/CH024_大雄开始记“为什么生气”.md",
       "task_path": "章节合同/CH024_CONTRACT.json",
       "authorization_path": "章节授权/CH024_PREWRITE_AUTHORIZATION.json",
       "length_contract_path": "章节合同/CH024_LENGTH_CONTRACT.json",
@@ -611,25 +631,28 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH024_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "67f167428fd1487083e6f3aff882694b85a62f3737184c1ce438c2a0d605978d",
-        "draft_sha256": "59a192cf86c66556a620f91694d0e1faf42240374b7669510abad755b0870f07",
+        "receipt_sha256": "bfaaf961a0899eb2146191285d10d8da0db52b5923ad7a01597ec68f31ec37ea",
+        "draft_sha256": "6b9e3a5586005dce0287bf643b5217c78d5f9dd3b5419d8364635c70bac4631d",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "AUTHORIZATION_RECENT_FORMAL_PROSE_SHA_MISMATCH",
+        "AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH"
+      ],
       "draft_binding": {
-        "draft_ref": "草稿/CH024_大雄把抱怨原话抄了下来.md",
+        "draft_ref": "草稿/CH024_大雄开始记“为什么生气”.md",
         "status": "BOUND",
-        "raw_sha256": "59a192cf86c66556a620f91694d0e1faf42240374b7669510abad755b0870f07",
-        "byte_count": 9641,
+        "raw_sha256": "6b9e3a5586005dce0287bf643b5217c78d5f9dd3b5419d8364635c70bac4631d",
+        "byte_count": 9644,
         "line_count": 179
       }
     },
     {
       "chapter": "CH025",
-      "draft_path": "草稿/CH025_出木杉把三条线画在了一张纸上.md",
+      "draft_path": "草稿/CH025_三条线.md",
       "task_path": "章节合同/CH025_CONTRACT.json",
       "authorization_path": "章节授权/CH025_PREWRITE_AUTHORIZATION.json",
       "length_contract_path": "章节合同/CH025_LENGTH_CONTRACT.json",
@@ -767,75 +790,90 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH025_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "266353a5e2a682c6f72d016340cf15aa99c0c359eb1f9e1d307be5904200ad09",
-        "draft_sha256": "30456bf762b4cc7799af7d46ace62d178b3e82c86a29f7c77ab5161b3d07cae7",
+        "receipt_sha256": "6af195c8c50a3fa9a85a704384c7e7f82d40308bc0e1c7659adc1a55ffb5d123",
+        "draft_sha256": "9f2ce9641aceba88258101af39cef3f9c2f96269773e0dd8677c3268a10c3e27",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
       },
-      "result": "PASS",
-      "reasons": [],
+      "result": "BLOCKED",
+      "reasons": [
+        "AUTHORIZATION_RECENT_FORMAL_PROSE_SHA_MISMATCH",
+        "AUTHORIZATION_PRIOR_CANDIDATE_PROSE_SHA_MISMATCH"
+      ],
       "draft_binding": {
-        "draft_ref": "草稿/CH025_出木杉把三条线画在了一张纸上.md",
+        "draft_ref": "草稿/CH025_三条线.md",
         "status": "BOUND",
-        "raw_sha256": "30456bf762b4cc7799af7d46ace62d178b3e82c86a29f7c77ab5161b3d07cae7",
-        "byte_count": 10309,
+        "raw_sha256": "9f2ce9641aceba88258101af39cef3f9c2f96269773e0dd8677c3268a10c3e27",
+        "byte_count": 10276,
         "line_count": 241
       }
     }
   ],
-  "checked_at": "2026-09-13T05:03:42.633928+00:00",
+  "checked_at": "2026-09-13T13:31:09.473605+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
       "CH021": {
-        "draft_ref": "草稿/CH021_三张订单把桌子挤满了.md",
+        "draft_ref": "草稿/CH021_三张订单，一张桌子.md",
         "status": "BOUND",
-        "raw_sha256": "7040c45ba00f852c25f5983d8ef4da879bdf4ca34a6e5ea1927ae5a16ec56d70",
-        "byte_count": 8775,
+        "raw_sha256": "96681a66c5e1c5814c2a0415693c73007a8987a97489c1a7dc330a75c66d78de",
+        "byte_count": 8772,
         "line_count": 237
       },
       "CH022": {
-        "draft_ref": "草稿/CH022_照着清单也会做错.md",
+        "draft_ref": "草稿/CH022_清单全对，还是错了.md",
         "status": "BOUND",
-        "raw_sha256": "604783bacd5378e7fd00b904fbb75c3d73e96d530fd549b2fe35351442dcd750",
-        "byte_count": 9051,
+        "raw_sha256": "3cb6004deda047a66417ba0ddecb4c5109918c9ddde9f97b5ee222de8a017fde",
+        "byte_count": 9054,
         "line_count": 265
       },
       "CH023": {
-        "draft_ref": "草稿/CH023_有一栏不能教给所有人.md",
+        "draft_ref": "草稿/CH023_这一栏不能教.md",
         "status": "BOUND",
-        "raw_sha256": "5bbbbfc616c376d1f823cf33f98d5d468a6016a4e94ec46bdda95af104d1930d",
-        "byte_count": 9021,
+        "raw_sha256": "309f9dc1d2b58cf34498b87fd37a5f9ae26db24a71fb65ba657ac5430872cbd5",
+        "byte_count": 9009,
         "line_count": 203
       },
       "CH024": {
-        "draft_ref": "草稿/CH024_大雄把抱怨原话抄了下来.md",
+        "draft_ref": "草稿/CH024_大雄开始记“为什么生气”.md",
         "status": "BOUND",
-        "raw_sha256": "59a192cf86c66556a620f91694d0e1faf42240374b7669510abad755b0870f07",
-        "byte_count": 9641,
+        "raw_sha256": "6b9e3a5586005dce0287bf643b5217c78d5f9dd3b5419d8364635c70bac4631d",
+        "byte_count": 9644,
         "line_count": 179
       },
       "CH025": {
-        "draft_ref": "草稿/CH025_出木杉把三条线画在了一张纸上.md",
+        "draft_ref": "草稿/CH025_三条线.md",
         "status": "BOUND",
-        "raw_sha256": "30456bf762b4cc7799af7d46ace62d178b3e82c86a29f7c77ab5161b3d07cae7",
-        "byte_count": 10309,
+        "raw_sha256": "9f2ce9641aceba88258101af39cef3f9c2f96269773e0dd8677c3268a10c3e27",
+        "byte_count": 10276,
         "line_count": 241
       }
     },
     "chapter_sha256": {
-      "CH021": "7040c45ba00f852c25f5983d8ef4da879bdf4ca34a6e5ea1927ae5a16ec56d70",
-      "CH022": "604783bacd5378e7fd00b904fbb75c3d73e96d530fd549b2fe35351442dcd750",
-      "CH023": "5bbbbfc616c376d1f823cf33f98d5d468a6016a4e94ec46bdda95af104d1930d",
-      "CH024": "59a192cf86c66556a620f91694d0e1faf42240374b7669510abad755b0870f07",
-      "CH025": "30456bf762b4cc7799af7d46ace62d178b3e82c86a29f7c77ab5161b3d07cae7"
+      "CH021": "96681a66c5e1c5814c2a0415693c73007a8987a97489c1a7dc330a75c66d78de",
+      "CH022": "3cb6004deda047a66417ba0ddecb4c5109918c9ddde9f97b5ee222de8a017fde",
+      "CH023": "309f9dc1d2b58cf34498b87fd37a5f9ae26db24a71fb65ba657ac5430872cbd5",
+      "CH024": "6b9e3a5586005dce0287bf643b5217c78d5f9dd3b5419d8364635c70bac4631d",
+      "CH025": "9f2ce9641aceba88258101af39cef3f9c2f96269773e0dd8677c3268a10c3e27"
     },
-    "candidate_batch_sha256": "1afa4edbb7e589680236ba7941b5534b81da9d435b829939c37076dc8bb82fd9",
-    "requirements_sha256": null,
-    "expected_project_requirements_compliance": null,
+    "candidate_batch_sha256": "d7b662bb99900cc964649a6afb7e2c5a60a1f134f9766feb9783ed3722eede77",
+    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "expected_project_requirements_compliance": {
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH021_CH025.json",
+      "range": "CH021_CH025",
+      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+      "chapter_sha256": {
+        "CH021": "96681a66c5e1c5814c2a0415693c73007a8987a97489c1a7dc330a75c66d78de",
+        "CH022": "3cb6004deda047a66417ba0ddecb4c5109918c9ddde9f97b5ee222de8a017fde",
+        "CH023": "309f9dc1d2b58cf34498b87fd37a5f9ae26db24a71fb65ba657ac5430872cbd5",
+        "CH024": "6b9e3a5586005dce0287bf643b5217c78d5f9dd3b5419d8364635c70bac4631d",
+        "CH025": "9f2ce9641aceba88258101af39cef3f9c2f96269773e0dd8677c3268a10c3e27"
+      },
+      "required_result": "PASS"
+    },
     "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",
