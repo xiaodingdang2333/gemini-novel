@@ -2,18 +2,20 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "BLOCKED_CHAPTER_REVIEW_REQUIRED",
   "review_range": "CH021-CH030",
   "context_range": "CH020-CH031",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "cf4262f5696d1ec18e736abc7fc4954ec753df4b",
-    "fingerprint": "a95981abbdc235b23e7de4f14de3eb2dbdbb1484b5f830a68f5e5e40eab600ae",
-    "requested_range": "CH021-CH029",
+    "source_commit": "c75ad8c45964ec0d0cb10b5c9a61d5800f4350a2",
+    "fingerprint": "86a9472954e4e4f5dbd0b2c30189c2f361ae4e86ce5ab81f4ec6df689608db4a",
+    "requested_range": "CH021-CH030",
     "promoted_range": null,
     "formal_until": 20,
-    "first_blocked_chapter": null,
-    "blocking_reasons": []
+    "first_blocked_chapter": "CH021",
+    "blocking_reasons": [
+      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
@@ -82,6 +84,13 @@
         "raw_sha256": "3bbd60f8194dfea9881818da4ded52deb387f4c3a3dc5d53c43d706cbdf1c07b",
         "byte_count": 9274,
         "line_count": 307
+      },
+      "CH030": {
+        "draft_ref": "草稿/CH030_没了道具，生意没停.md",
+        "status": "BOUND",
+        "raw_sha256": "0957c30adc96f8a41dfa607ec35d46596e927a065a9e713325126ab81a6cddc9",
+        "byte_count": 8934,
+        "line_count": 237
       }
     },
     "chapter_sha256": {
@@ -93,11 +102,29 @@
       "CH026": "6c14888c711af7c2e1b34d0055dad6645a67e5a8093fb1b4dc827a874136f51d",
       "CH027": "90250f80ceaf38823c01f37c97163077c29797157968c29fa7f404b19bcb4a95",
       "CH028": "35be229aa990e531105243cb34214c838d067aa74fc981e81ab46d8f13e567e0",
-      "CH029": "3bbd60f8194dfea9881818da4ded52deb387f4c3a3dc5d53c43d706cbdf1c07b"
+      "CH029": "3bbd60f8194dfea9881818da4ded52deb387f4c3a3dc5d53c43d706cbdf1c07b",
+      "CH030": "0957c30adc96f8a41dfa607ec35d46596e927a065a9e713325126ab81a6cddc9"
     },
-    "candidate_batch_sha256": "d0d3046f1bd38962f47fc22f174fbd542e90aca052e79c009be4f5207a25dce8",
-    "requirements_sha256": null,
-    "expected_project_requirements_compliance": null,
+    "candidate_batch_sha256": "4d8827ec104e2197a64b3aabc222d73e08535be0a9edb066f7519af904655ecc",
+    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "expected_project_requirements_compliance": {
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH021_CH030.json",
+      "range": "CH021_CH030",
+      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+      "chapter_sha256": {
+        "CH021": "96681a66c5e1c5814c2a0415693c73007a8987a97489c1a7dc330a75c66d78de",
+        "CH022": "3cb6004deda047a66417ba0ddecb4c5109918c9ddde9f97b5ee222de8a017fde",
+        "CH023": "309f9dc1d2b58cf34498b87fd37a5f9ae26db24a71fb65ba657ac5430872cbd5",
+        "CH024": "6b9e3a5586005dce0287bf643b5217c78d5f9dd3b5419d8364635c70bac4631d",
+        "CH025": "9f2ce9641aceba88258101af39cef3f9c2f96269773e0dd8677c3268a10c3e27",
+        "CH026": "6c14888c711af7c2e1b34d0055dad6645a67e5a8093fb1b4dc827a874136f51d",
+        "CH027": "90250f80ceaf38823c01f37c97163077c29797157968c29fa7f404b19bcb4a95",
+        "CH028": "35be229aa990e531105243cb34214c838d067aa74fc981e81ab46d8f13e567e0",
+        "CH029": "3bbd60f8194dfea9881818da4ded52deb387f4c3a3dc5d53c43d706cbdf1c07b",
+        "CH030": "0957c30adc96f8a41dfa607ec35d46596e927a065a9e713325126ab81a6cddc9"
+      },
+      "required_result": "PASS"
+    },
     "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",

@@ -2,15 +2,17 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "source_commit": "cf4262f5696d1ec18e736abc7fc4954ec753df4b",
-  "fingerprint": "a95981abbdc235b23e7de4f14de3eb2dbdbb1484b5f830a68f5e5e40eab600ae",
-  "requested_range": "CH021-CH029",
+  "source_commit": "c75ad8c45964ec0d0cb10b5c9a61d5800f4350a2",
+  "fingerprint": "86a9472954e4e4f5dbd0b2c30189c2f361ae4e86ce5ab81f4ec6df689608db4a",
+  "requested_range": "CH021-CH030",
   "promoted_range": null,
   "formal_until_before": 20,
   "formal_until_after": 20,
-  "status": "MACHINE_CHECKED",
-  "first_blocked_chapter": null,
-  "blocking_reasons": [],
+  "status": "BLOCKED",
+  "first_blocked_chapter": "CH021",
+  "blocking_reasons": [
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+  ],
   "chapter_results": [
     {
       "chapter": "CH021",
@@ -1409,9 +1411,166 @@
         "byte_count": 9274,
         "line_count": 307
       }
+    },
+    {
+      "chapter": "CH030",
+      "draft_path": "草稿/CH030_没了道具，生意没停.md",
+      "task_path": "章节合同/CH030_CONTRACT.json",
+      "authorization_path": "章节授权/CH030_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH030_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2904,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "ed18bc5c8cf09caad7fdee8bce25a574feb6511beedbbf0cc842c7d0df65d18b"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2904,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "一周过程通过高桥阿姨、棒球徽章、工具盒和回访四组生活事件展开，没有使用总结报告替代叙事。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "严格承接CH029第一天并完成剩余六天，只在章末提出CH031有限恢复支持，没有提前写具体受限功能设计。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫仍在意收入并明确统计七百円未赚，但能接受拒单与不完美结果；静香关注用户实际效果，出木杉和其他成员保持既有分工，哆啦A梦继续守边界。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "第三天售后—第四天拒单—第五天异常—第六天回访—第七天复盘逐步形成一周证据，章末以“不完整功能”自然开启下一阶段。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "用七百円未赚、工具盒记录粒度、部分使用仍有帮助等具体反例，让“流程留下来”不是口号式成功。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "情节均围绕本项目原创经营与服务系统推进，没有复述《哆啦A梦》原作连续剧情。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有成熟企业周报或KPI总结，仍以少年团队日常服务、钱与用户反馈构成阶段结论。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "核心认知通过“这些都还在”“有些单就是接不了”等口语表达完成，信息清楚。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符2904，符合2800—3400合同；结构预检无对白碎片化、页面碎片化或问答链硬问题。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "无核心兜底运行第三天，高桥阿姨因家人移动储物柜物品而找不到胶带，团队通过最后记录和实际移动路径定位原因，并补做家庭成员共同记录教学。",
+            "小夫把“用户知道问题为什么发生，比把东西突然找出来更重要”写入当天记录，开始把可理解性视为服务价值。",
+            "第四天，一个范围横跨河边、朋友家和路上的棒球徽章需求因无法确认范围被拒绝，小夫主动放弃三百円；连同CH029取消的四百円，一周明确未赚到七百円。",
+            "第五天团队继续完成两项区民会馆志愿者的普通位置记录服务，没有依赖未来能力；六人逐渐形成各自稳定分工。",
+            "一个旧用户的工具盒位置记录正确但盒内小钳子被家人拿走，团队确认问题是记录粒度不足而非系统失效，并允许用户只对高频单件物品增加记录，不追求过度完整。",
+            "第六天三次回访显示用户使用程度不同，小夫在静香提醒下把“未按标准执行”改为“部分使用，仍有帮助”，确认流程服务不是考试。",
+            "完整一周结束时，九项原有预约仅取消一项越界需求，其余可交付项目完成；新增普通服务四项，另拒绝一个范围不清需求；维护售后没有靠未来能力收尾。",
+            "小夫明确总结无道具并不等于万能：有些单仍接不了、有些东西仍查不到，但流程、旧用户记录、公开边界和六人分工都保留下来。",
+            "哆啦A梦宣布压力测试结束，可以恢复“一点”支持，但不是恢复原样，并提出下一阶段只提供一个不完整功能，触发CH031。"
+          ],
+          "debts_opened": [
+            "CH031需要在压力测试通过后恢复受限/阉割功能，并让团队围绕有限能力重新设计，而不是回到原先兜底模式。"
+          ],
+          "debts_resolved": [
+            "CH029要求记录完整无核心道具一周的任务完成；VOL01_STAGE03“无核心道具仍能维持基本服务”的TRUE_SUCCESS得到具体运行证据。"
+          ],
+          "character_state_changes": [
+            "小夫从害怕失去未来兜底，推进到能正视拒单、查不到和用户不完全按流程执行这些不完美结果，并把真正积累理解为流程、口碑、用户理解与团队。"
+          ],
+          "relationship_state_changes": [
+            "六人不再习惯性同时等待哆啦A梦先给答案；哆啦A梦在阶段结束后从“撤走兜底”转入“有限恢复支持”的下一轮边界测试。"
+          ],
+          "knowledge_changes": [
+            "团队确认无核心道具仍可维持基本服务，但代价包括拒单、未赚收入和无法保证所有结果。",
+            "团队确认服务流程的价值不只在找回结果，还在让用户理解问题原因、减少无效翻找并形成自己的记录习惯。",
+            "团队确认流程不应追求用户满分执行，而应以是否真实减少麻烦和提升可控性为判断。"
+          ],
+          "tasks_opened": [
+            "CH031接收哆啦A梦恢复的单一受限功能，并重新定义其可用范围和产品设计。"
+          ],
+          "tasks_resolved": [
+            "完成连续一周无核心道具运行统计与阶段复盘。"
+          ],
+          "foreshadowing_opened": [
+            "哆啦A梦即将恢复的不是原完整能力，而是一个不完整功能，将迫使团队把“有什么就卖什么”改成先设计再使用。"
+          ],
+          "foreshadowing_resolved": [
+            "CH029“还有六天”的压力测试与第二天电话钩子兑现为完整一周真实运行。"
+          ],
+          "promises_opened": [
+            "下一阶段即使未来支持恢复，也不能重新把它当作万能兜底，而要先明确受限功能可以做什么。"
+          ],
+          "promises_resolved": [
+            "兑现VOL01_STAGE03结尾：团队在无核心道具条件下完成一周运行，并把真正可扩张的能力归因于流程、责任和人。"
+          ],
+          "causal_links_added": [
+            "CH029回收核心兜底迫使团队连续面对售后、拒单、新服务与回访，七百円未赚收入使阶段成功保留真实代价。",
+            "一周运行证明基础服务可以脱离神奇兜底后，哆啦A梦才提出恢复一个不完整功能，推动CH031从“有没有道具”转向“有限能力该怎样设计”。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH030_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "f29714adde843e2db7caf24530f4ce215a3a92e30fd431c440d47a4de8f8eb7b",
+        "draft_sha256": "0957c30adc96f8a41dfa607ec35d46596e927a065a9e713325126ab81a6cddc9",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": [],
+      "draft_binding": {
+        "draft_ref": "草稿/CH030_没了道具，生意没停.md",
+        "status": "BOUND",
+        "raw_sha256": "0957c30adc96f8a41dfa607ec35d46596e927a065a9e713325126ab81a6cddc9",
+        "byte_count": 8934,
+        "line_count": 237
+      }
     }
   ],
-  "checked_at": "2026-09-13T16:56:51.192944+00:00",
+  "checked_at": "2026-09-13T17:11:47.144636+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
@@ -1479,6 +1638,13 @@
         "raw_sha256": "3bbd60f8194dfea9881818da4ded52deb387f4c3a3dc5d53c43d706cbdf1c07b",
         "byte_count": 9274,
         "line_count": 307
+      },
+      "CH030": {
+        "draft_ref": "草稿/CH030_没了道具，生意没停.md",
+        "status": "BOUND",
+        "raw_sha256": "0957c30adc96f8a41dfa607ec35d46596e927a065a9e713325126ab81a6cddc9",
+        "byte_count": 8934,
+        "line_count": 237
       }
     },
     "chapter_sha256": {
@@ -1490,11 +1656,29 @@
       "CH026": "6c14888c711af7c2e1b34d0055dad6645a67e5a8093fb1b4dc827a874136f51d",
       "CH027": "90250f80ceaf38823c01f37c97163077c29797157968c29fa7f404b19bcb4a95",
       "CH028": "35be229aa990e531105243cb34214c838d067aa74fc981e81ab46d8f13e567e0",
-      "CH029": "3bbd60f8194dfea9881818da4ded52deb387f4c3a3dc5d53c43d706cbdf1c07b"
+      "CH029": "3bbd60f8194dfea9881818da4ded52deb387f4c3a3dc5d53c43d706cbdf1c07b",
+      "CH030": "0957c30adc96f8a41dfa607ec35d46596e927a065a9e713325126ab81a6cddc9"
     },
-    "candidate_batch_sha256": "d0d3046f1bd38962f47fc22f174fbd542e90aca052e79c009be4f5207a25dce8",
-    "requirements_sha256": null,
-    "expected_project_requirements_compliance": null,
+    "candidate_batch_sha256": "4d8827ec104e2197a64b3aabc222d73e08535be0a9edb066f7519af904655ecc",
+    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "expected_project_requirements_compliance": {
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH021_CH030.json",
+      "range": "CH021_CH030",
+      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+      "chapter_sha256": {
+        "CH021": "96681a66c5e1c5814c2a0415693c73007a8987a97489c1a7dc330a75c66d78de",
+        "CH022": "3cb6004deda047a66417ba0ddecb4c5109918c9ddde9f97b5ee222de8a017fde",
+        "CH023": "309f9dc1d2b58cf34498b87fd37a5f9ae26db24a71fb65ba657ac5430872cbd5",
+        "CH024": "6b9e3a5586005dce0287bf643b5217c78d5f9dd3b5419d8364635c70bac4631d",
+        "CH025": "9f2ce9641aceba88258101af39cef3f9c2f96269773e0dd8677c3268a10c3e27",
+        "CH026": "6c14888c711af7c2e1b34d0055dad6645a67e5a8093fb1b4dc827a874136f51d",
+        "CH027": "90250f80ceaf38823c01f37c97163077c29797157968c29fa7f404b19bcb4a95",
+        "CH028": "35be229aa990e531105243cb34214c838d067aa74fc981e81ab46d8f13e567e0",
+        "CH029": "3bbd60f8194dfea9881818da4ded52deb387f4c3a3dc5d53c43d706cbdf1c07b",
+        "CH030": "0957c30adc96f8a41dfa607ec35d46596e927a065a9e713325126ab81a6cddc9"
+      },
+      "required_result": "PASS"
+    },
     "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",
