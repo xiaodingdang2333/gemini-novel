@@ -3,17 +3,17 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/哆啦A梦：小夫把道具玩明白了",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "52f37d4a3640ab33d6e73ea339abe64207c9cb12",
-  "source_commit": "52f37d4a3640ab33d6e73ea339abe64207c9cb12",
+  "input_commit": "8796174f49d3925a9eb4a493fafe2741fcf661fd",
+  "source_commit": "8796174f49d3925a9eb4a493fafe2741fcf661fd",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 10,
   "formal_until_after": 10,
-  "discovered_range": "CH011-CH015",
-  "requested_range": "CH011-CH015",
-  "processed_range": "CH011-CH015",
+  "discovered_range": "CH011-CH016",
+  "requested_range": "CH011-CH016",
+  "processed_range": "CH011-CH016",
   "promoted_range": null,
   "status": "MACHINE_CHECKED",
   "first_blocked_chapter": null,
@@ -709,6 +709,155 @@
         "receipt_path": "章节审查/CH015_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "3ea7989b2d476c8d671f29a3561e9c6860766ce7bd15c65bb2de923671d04e3a",
         "draft_sha256": "ce906a80925da77959b186c2dd677ff881d66da772c1a3a37a55c6d7c7ba6f60",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH016",
+      "draft_path": "草稿/CH016_第一次做20世纪版本.md",
+      "task_path": "章节合同/CH016_CONTRACT.json",
+      "authorization_path": "章节授权/CH016_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH016_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2893,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "ed37453230c8939fbe96c86a9f35b61c5db9b8449f10eaf542d2bf13114dc2bf"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2893,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "全文围绕裁木板、画图卡、记录失效、夹子脱落、补软木片和复制第二块的具体动作推进，没有写成产品课。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH015木夹、纸袋、号码牌和薄木板试制钩子，并严格停在内部样品完成，真实用户偏好留给CH017。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "出木杉负责设计验证，小夫持续嫌寒酸并挑外观，大雄和胖虎实际制作与测试，静香负责可理解性，哆啦A梦守住不用未来道具边界。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "第一块能用后连续暴露“记录过期”和“木夹脱落”两个弱点，再以第二块复制成功形成阶段回报，章末明确进入真实用户试用。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "两块并排木板和明显的问号格直接呈现低配版“会失效但能维修、能复制”的特征，没有用抽象结论替代场景。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "位置记录板、软木木夹和复制验证均为本项目原创产品化推进，没有复制原作连续事件或外部同人桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "当代版本功能受限、会记录过期也会掉夹子，没有技术跃迁、万能设备或少年天才式一次成功。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "所有设计逻辑都由木板、图卡、木夹和现场测试展示，读者无需理解专业产品术语。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符2893，试制失败、修正、复制与CH017试用钩子完整。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "出木杉主导用薄木板、可更换图卡、木夹和位置编号制作第一版当代位置记录板，不使用任何未来道具或未来零件。",
+            "第一版只能帮助用户记住东西原本放在哪，不能自动定位已经被挪走的物品，效果明显弱于黄色找物盒。",
+            "胖虎故意移动粉笔但不更新木板后，记录立即失效；团队增加“待确认”问号格，明确不确定时不能把旧位置当真。",
+            "试测中木夹又因开口和卡片厚度不一致发生脱落；团队通过统一卡片厚度、木夹内加软木片并记录尺寸修正。",
+            "胖虎用手掌反复扫过木夹做简单碰撞测试，修正后十二只夹子能够保持原位。",
+            "出木杉把尺寸、材料和图卡规则写成制作纸，不亲自做第二块；大雄和胖虎只看记录成功做出可互换图卡和木夹的第二块样品。",
+            "小夫仍嫌当代版本难看、功能弱，但第一次注意到“别人也能照着做出来”本身是一种不同于未来道具的价值。"
+          ],
+          "debts_opened": [
+            "CH017需要让真实用户试用两块当代样品，验证可理解、可维修的低配版本是否真的更容易被接受。",
+            "样品外观粗糙、依赖用户主动移动夹子且无法自动发现实物被他人挪走的问题仍然存在。"
+          ],
+          "debts_resolved": [
+            "CH015提出的“不用未来道具最低能做到哪一步”已形成第一版可复制当代产品雏形。"
+          ],
+          "character_state_changes": [
+            "小夫仍嫌低配版寒酸，却从只比较功能强弱开始注意到复制和维修价值。",
+            "出木杉从分析者转为试制主导，但刻意把第二块交给大雄和胖虎制作，以验证方案不是个人手艺。"
+          ],
+          "relationship_state_changes": [
+            "大雄和胖虎从使用流程的人进一步成为实际制作样品的人，产品知识开始从出木杉手里外溢。"
+          ],
+          "knowledge_changes": [
+            "团队确认当代降级版本可以只保留“减少从零回忆”的一小部分价值，不必模仿未来道具完整自动寻物能力。",
+            "团队确认位置板无法证明物品当前真实位置，记录失效时必须显式进入待确认状态。",
+            "团队确认可复制需要把材料规格、尺寸和图卡规则写下来，并让非设计者照记录做出第二份。"
+          ],
+          "tasks_opened": [
+            "CH017安排真实用户试用当代样品，并观察他们对功能弱、但可理解可维修版本的真实反应。"
+          ],
+          "tasks_resolved": [
+            "完成第一版和第二版同规格位置记录板，并验证部件可互换。"
+          ],
+          "foreshadowing_opened": [
+            "木夹、纸卡和薄木板的耐久性仍未经过高强度使用，后续可靠性会成为问题。"
+          ],
+          "foreshadowing_resolved": [],
+          "promises_opened": [
+            "下一章不再只由六人内部测试，要把样品交给真实用户实际使用。"
+          ],
+          "promises_resolved": [
+            "兑现CH015“完全不用未来道具做一遍”的试制提议。"
+          ],
+          "causal_links_added": [
+            "三类用户需求促使团队只保留记住位置、缩小检查范围的共通价值，从而形成当代位置记录板。",
+            "记录失效和木夹脱落连续暴露当代材料与人工维护的局限，团队通过待确认状态、尺寸记录和普通修补建立可维修版本。",
+            "第二块由非设计者照制作纸完成，证明样品的关键方法已开始脱离六人个人记忆。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH016_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "c03d19eb8607370eebfb9c18de6987a2e0afd375c6e315fbfcce88ae31c690a1",
+        "draft_sha256": "6eed34d328910dc1d34521920f401f7fa52b101abbfa92691b1c1cf7f6fe6b97",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1412,18 +1561,167 @@
       },
       "result": "PASS",
       "reasons": []
+    },
+    {
+      "chapter": "CH016",
+      "draft_path": "草稿/CH016_第一次做20世纪版本.md",
+      "task_path": "章节合同/CH016_CONTRACT.json",
+      "authorization_path": "章节授权/CH016_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH016_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2893,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "ed37453230c8939fbe96c86a9f35b61c5db9b8449f10eaf542d2bf13114dc2bf"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2893,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "全文围绕裁木板、画图卡、记录失效、夹子脱落、补软木片和复制第二块的具体动作推进，没有写成产品课。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH015木夹、纸袋、号码牌和薄木板试制钩子，并严格停在内部样品完成，真实用户偏好留给CH017。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "出木杉负责设计验证，小夫持续嫌寒酸并挑外观，大雄和胖虎实际制作与测试，静香负责可理解性，哆啦A梦守住不用未来道具边界。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "第一块能用后连续暴露“记录过期”和“木夹脱落”两个弱点，再以第二块复制成功形成阶段回报，章末明确进入真实用户试用。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "两块并排木板和明显的问号格直接呈现低配版“会失效但能维修、能复制”的特征，没有用抽象结论替代场景。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "位置记录板、软木木夹和复制验证均为本项目原创产品化推进，没有复制原作连续事件或外部同人桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "当代版本功能受限、会记录过期也会掉夹子，没有技术跃迁、万能设备或少年天才式一次成功。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "所有设计逻辑都由木板、图卡、木夹和现场测试展示，读者无需理解专业产品术语。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符2893，试制失败、修正、复制与CH017试用钩子完整。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "出木杉主导用薄木板、可更换图卡、木夹和位置编号制作第一版当代位置记录板，不使用任何未来道具或未来零件。",
+            "第一版只能帮助用户记住东西原本放在哪，不能自动定位已经被挪走的物品，效果明显弱于黄色找物盒。",
+            "胖虎故意移动粉笔但不更新木板后，记录立即失效；团队增加“待确认”问号格，明确不确定时不能把旧位置当真。",
+            "试测中木夹又因开口和卡片厚度不一致发生脱落；团队通过统一卡片厚度、木夹内加软木片并记录尺寸修正。",
+            "胖虎用手掌反复扫过木夹做简单碰撞测试，修正后十二只夹子能够保持原位。",
+            "出木杉把尺寸、材料和图卡规则写成制作纸，不亲自做第二块；大雄和胖虎只看记录成功做出可互换图卡和木夹的第二块样品。",
+            "小夫仍嫌当代版本难看、功能弱，但第一次注意到“别人也能照着做出来”本身是一种不同于未来道具的价值。"
+          ],
+          "debts_opened": [
+            "CH017需要让真实用户试用两块当代样品，验证可理解、可维修的低配版本是否真的更容易被接受。",
+            "样品外观粗糙、依赖用户主动移动夹子且无法自动发现实物被他人挪走的问题仍然存在。"
+          ],
+          "debts_resolved": [
+            "CH015提出的“不用未来道具最低能做到哪一步”已形成第一版可复制当代产品雏形。"
+          ],
+          "character_state_changes": [
+            "小夫仍嫌低配版寒酸，却从只比较功能强弱开始注意到复制和维修价值。",
+            "出木杉从分析者转为试制主导，但刻意把第二块交给大雄和胖虎制作，以验证方案不是个人手艺。"
+          ],
+          "relationship_state_changes": [
+            "大雄和胖虎从使用流程的人进一步成为实际制作样品的人，产品知识开始从出木杉手里外溢。"
+          ],
+          "knowledge_changes": [
+            "团队确认当代降级版本可以只保留“减少从零回忆”的一小部分价值，不必模仿未来道具完整自动寻物能力。",
+            "团队确认位置板无法证明物品当前真实位置，记录失效时必须显式进入待确认状态。",
+            "团队确认可复制需要把材料规格、尺寸和图卡规则写下来，并让非设计者照记录做出第二份。"
+          ],
+          "tasks_opened": [
+            "CH017安排真实用户试用当代样品，并观察他们对功能弱、但可理解可维修版本的真实反应。"
+          ],
+          "tasks_resolved": [
+            "完成第一版和第二版同规格位置记录板，并验证部件可互换。"
+          ],
+          "foreshadowing_opened": [
+            "木夹、纸卡和薄木板的耐久性仍未经过高强度使用，后续可靠性会成为问题。"
+          ],
+          "foreshadowing_resolved": [],
+          "promises_opened": [
+            "下一章不再只由六人内部测试，要把样品交给真实用户实际使用。"
+          ],
+          "promises_resolved": [
+            "兑现CH015“完全不用未来道具做一遍”的试制提议。"
+          ],
+          "causal_links_added": [
+            "三类用户需求促使团队只保留记住位置、缩小检查范围的共通价值，从而形成当代位置记录板。",
+            "记录失效和木夹脱落连续暴露当代材料与人工维护的局限，团队通过待确认状态、尺寸记录和普通修补建立可维修版本。",
+            "第二块由非设计者照制作纸完成，证明样品的关键方法已开始脱离六人个人记忆。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH016_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "c03d19eb8607370eebfb9c18de6987a2e0afd375c6e315fbfcce88ae31c690a1",
+        "draft_sha256": "6eed34d328910dc1d34521920f401f7fa52b101abbfa92691b1c1cf7f6fe6b97",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "149ae70cba86981d8cb3f6633414d7c265fa9be1f0f1f862900d4fb56cd82a11",
+  "fingerprint": "d89bc0a98a148bfcea8863c368c81275eb991dcefdc42cec14a2da4b604173dc",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-13T00:57:27.573610+00:00",
+  "checked_at": "2026-09-13T01:30:07.186381+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "af8200d0c8f82e9922f9289035affadc55c5d396e7f4026ac914b3148890484c",
+  "project_state_sha256": "398c9ec86bc2096fefdabfb4fcd551479f969b67ca29047648680c026fbb7a97",
   "runner_version": "unified-novel-dispatcher-0.2.0",
-  "machine_checkpoint_kind": "FIVE_CHAPTER",
-  "machine_checkpoint_due": true,
+  "machine_checkpoint_kind": "IN_PROGRESS",
+  "machine_checkpoint_due": false,
   "server_codex_due": false,
   "formal_promotion_deferred": true
 }
