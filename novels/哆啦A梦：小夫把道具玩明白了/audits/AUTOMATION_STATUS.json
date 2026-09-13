@@ -3,17 +3,17 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/哆啦A梦：小夫把道具玩明白了",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "150214c05a01734e80e802942b99c893dec1710e",
-  "source_commit": "150214c05a01734e80e802942b99c893dec1710e",
+  "input_commit": "955e6352217b4e0d3ffbabca300d1d4265f9f160",
+  "source_commit": "955e6352217b4e0d3ffbabca300d1d4265f9f160",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 20,
   "formal_until_after": 20,
-  "discovered_range": "CH021-CH026",
-  "requested_range": "CH021-CH026",
-  "processed_range": "CH021-CH026",
+  "discovered_range": "CH021-CH027",
+  "requested_range": "CH021-CH027",
+  "processed_range": "CH021-CH027",
   "promoted_range": null,
   "status": "MACHINE_CHECKED",
   "first_blocked_chapter": null,
@@ -899,6 +899,156 @@
         "receipt_path": "章节审查/CH026_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "c146953d63a2a3bca1bf3aeb2e89b8ef277fea2f5f3bc2cce90727523d8a8be9",
         "draft_sha256": "6c14888c711af7c2e1b34d0055dad6645a67e5a8093fb1b4dc827a874136f51d",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH027",
+      "draft_path": "草稿/CH027_加钱也不行.md",
+      "task_path": "章节合同/CH027_CONTRACT.json",
+      "authorization_path": "章节授权/CH027_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH027_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 3239,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "87536db3ec911c1b5918278dc148d16ef48099bec490cad138e944bd4a8774db"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 3239,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "拒绝规则通过七个旧咨询、区民会馆电话和翻倍报价展开，主要靠对白和现场选择推进，没有写成企业合规条款。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH026“我们不做”，延续CH025能力边界和CH023岗位边界；没有提前发生CH028事故，也没有改动既有章节。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫对少赚钱有真实肉疼并试图缩小规则字号，但在关键报价上最终守住边界；静香坚持前置说明，出木杉负责分类，胖虎关注现场，大雄提出普通人视角，哆啦A梦只守底线不替代决定。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "旧咨询分类→三条“不做”→翻倍报价→拒绝额外保证→重写对外规则→合规订单回流→双入口现场图，冲突逐步升级并自然钩住CH028。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "1200与2400两个数字让“安全会不会损失收入”变成可见选择，随后保住基础订单但放弃额外承诺形成非简单输赢。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "社区义卖后台、位置记录与拒单边界属于本项目原创经营线，没有复述原作连续剧情。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有成熟法务、保险或企业风控框架，也没有用未来能力证明规则多余，保持少年团队从具体接单冲突中形成边界。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "“加钱也不行”“谁催都一样”等口语承担核心规则，读者无需理解抽象授权术语。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符3239，位于2800—3400合同范围内；短期收入取舍和CH028现场钩子完整。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "团队第一次把“我们不做什么”从内部理解写成对外可见规则，明确没有基本记录却要求保证找到、不登记不确认却要求负责等需求不能直接接。",
+            "团队把“多付钱也不能买到受限能力”改写为对外更安全的“加钱不能改变服务边界”，避免规则本身泄露未来能力存在。",
+            "区民会馆旧书义卖提出后台临时存放区服务：普通登记、标签、移动记录与教学费用一千二百円；若加上“遗失也一定找回”保证则愿付两千四百円。",
+            "小夫在明确地点、明确时间、愿意登记的条件下仍拒绝“遗失一定找回”保证，没有因为价格翻倍而承诺需要受限能力兜底的结果。",
+            "小夫向对方明确当前能保证的是登记、编号、移动留痕、异常停下核对，不能保证任何情况下最后都一定找回。",
+            "团队把拒绝情形进一步拆成“补条件后可做”和“条件再好也不能承诺”，避免把所有困难需求一概拒绝。",
+            "最终对外规则写明：没有记录先登记；保证一定找回不接；要求跳过登记、核对或异常暂停不接；加钱不能改变这些边界；能做什么在接单前说清楚。",
+            "区民会馆最终接受一千二百円普通服务并取消遗失保证要求，团队保住合规订单但主动放弃额外一千二百円的模糊承诺收入。",
+            "区民会馆后台有两个入口，书箱、雨伞、袋子和志愿者私人物品会在同一走廊进出；团队在次日服务图上提前写下“出问题，先停”，为CH028真实事故留下现场。"
+          ],
+          "debts_opened": [
+            "CH028将在区民会馆真实现场发生事故，团队必须兑现“出问题，先停”，不能靠更强未来道具秒解。"
+          ],
+          "debts_resolved": [
+            "CH026留下的“我们不做”完成第一次对外规则化，并通过翻倍报价验证团队能在真实收入压力下坚持边界。"
+          ],
+          "character_state_changes": [
+            "小夫第一次在需求本身大部分可做、客户也愿意配合且愿意把价格翻倍的情况下，主动拒绝超边界保证；他开始把“不做什么”视为成交前必须说清的产品边界。"
+          ],
+          "relationship_state_changes": [
+            "静香推动的用户前置知情从宣传整改进一步进入接单规则；哆啦A梦没有出手否决，小夫已经能在金钱诱惑出现时自行守住未来能力边界。"
+          ],
+          "knowledge_changes": [
+            "团队确认拒绝规则不能只写“不接”，应区分补充登记、改时间、另约教学等可修正条件与任何条件都不能改变的能力边界。",
+            "团队确认价格只能购买当前明确交付的服务，不能把不可保证的结果变成可保证，也不能购买受限未来能力。",
+            "团队确认“不做什么”必须在接单前对外可见，否则内部知道边界仍可能在成交现场被价格、赶时间和用户催促冲垮。"
+          ],
+          "tasks_opened": [
+            "CH028在区民会馆双入口、高人流临时存放现场验证停机、疏散/隔离、人工确认和责任分工。"
+          ],
+          "tasks_resolved": [
+            "完成第一版对外“不做什么”规则，并在真实翻倍报价下执行一次。"
+          ],
+          "foreshadowing_opened": [
+            "区民会馆双入口和多类物品共用走廊增加现场混乱风险，次日将检验团队是否真能按规则停下来。"
+          ],
+          "foreshadowing_resolved": [
+            "CH026章末“我们不做”正式变成可执行的接单边界。"
+          ],
+          "promises_opened": [
+            "CH028现场无论谁催促，只要记录或物品状态出现问题，团队都应先停再确认。"
+          ],
+          "promises_resolved": [
+            "兑现CH026“后续对外规则需要主动写明不能做什么，而不是用户到场后才补充限制”的承诺。"
+          ],
+          "causal_links_added": [
+            "CH026撤掉夸张宣传后仍无法回答哪些需求从一开始不能接，直接促成CH027写出“不做”规则。",
+            "区民会馆以翻倍价格购买遗失保证，使抽象拒绝边界遭遇真实收入诱惑；小夫拒绝额外承诺后，合规的一千二百円服务仍保留，并成为CH028现场事故舞台。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH027_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "50dee8dfc118de6e0e1f71374d25fbc2c4e8f5a486a500114b31507617401621",
+        "draft_sha256": "90250f80ceaf38823c01f37c97163077c29797157968c29fa7f404b19bcb4a95",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1792,15 +1942,165 @@
       },
       "result": "PASS",
       "reasons": []
+    },
+    {
+      "chapter": "CH027",
+      "draft_path": "草稿/CH027_加钱也不行.md",
+      "task_path": "章节合同/CH027_CONTRACT.json",
+      "authorization_path": "章节授权/CH027_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH027_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 3239,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "87536db3ec911c1b5918278dc148d16ef48099bec490cad138e944bd4a8774db"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 3239,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "拒绝规则通过七个旧咨询、区民会馆电话和翻倍报价展开，主要靠对白和现场选择推进，没有写成企业合规条款。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH026“我们不做”，延续CH025能力边界和CH023岗位边界；没有提前发生CH028事故，也没有改动既有章节。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫对少赚钱有真实肉疼并试图缩小规则字号，但在关键报价上最终守住边界；静香坚持前置说明，出木杉负责分类，胖虎关注现场，大雄提出普通人视角，哆啦A梦只守底线不替代决定。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "旧咨询分类→三条“不做”→翻倍报价→拒绝额外保证→重写对外规则→合规订单回流→双入口现场图，冲突逐步升级并自然钩住CH028。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "1200与2400两个数字让“安全会不会损失收入”变成可见选择，随后保住基础订单但放弃额外承诺形成非简单输赢。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "社区义卖后台、位置记录与拒单边界属于本项目原创经营线，没有复述原作连续剧情。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有成熟法务、保险或企业风控框架，也没有用未来能力证明规则多余，保持少年团队从具体接单冲突中形成边界。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "“加钱也不行”“谁催都一样”等口语承担核心规则，读者无需理解抽象授权术语。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符3239，位于2800—3400合同范围内；短期收入取舍和CH028现场钩子完整。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "团队第一次把“我们不做什么”从内部理解写成对外可见规则，明确没有基本记录却要求保证找到、不登记不确认却要求负责等需求不能直接接。",
+            "团队把“多付钱也不能买到受限能力”改写为对外更安全的“加钱不能改变服务边界”，避免规则本身泄露未来能力存在。",
+            "区民会馆旧书义卖提出后台临时存放区服务：普通登记、标签、移动记录与教学费用一千二百円；若加上“遗失也一定找回”保证则愿付两千四百円。",
+            "小夫在明确地点、明确时间、愿意登记的条件下仍拒绝“遗失一定找回”保证，没有因为价格翻倍而承诺需要受限能力兜底的结果。",
+            "小夫向对方明确当前能保证的是登记、编号、移动留痕、异常停下核对，不能保证任何情况下最后都一定找回。",
+            "团队把拒绝情形进一步拆成“补条件后可做”和“条件再好也不能承诺”，避免把所有困难需求一概拒绝。",
+            "最终对外规则写明：没有记录先登记；保证一定找回不接；要求跳过登记、核对或异常暂停不接；加钱不能改变这些边界；能做什么在接单前说清楚。",
+            "区民会馆最终接受一千二百円普通服务并取消遗失保证要求，团队保住合规订单但主动放弃额外一千二百円的模糊承诺收入。",
+            "区民会馆后台有两个入口，书箱、雨伞、袋子和志愿者私人物品会在同一走廊进出；团队在次日服务图上提前写下“出问题，先停”，为CH028真实事故留下现场。"
+          ],
+          "debts_opened": [
+            "CH028将在区民会馆真实现场发生事故，团队必须兑现“出问题，先停”，不能靠更强未来道具秒解。"
+          ],
+          "debts_resolved": [
+            "CH026留下的“我们不做”完成第一次对外规则化，并通过翻倍报价验证团队能在真实收入压力下坚持边界。"
+          ],
+          "character_state_changes": [
+            "小夫第一次在需求本身大部分可做、客户也愿意配合且愿意把价格翻倍的情况下，主动拒绝超边界保证；他开始把“不做什么”视为成交前必须说清的产品边界。"
+          ],
+          "relationship_state_changes": [
+            "静香推动的用户前置知情从宣传整改进一步进入接单规则；哆啦A梦没有出手否决，小夫已经能在金钱诱惑出现时自行守住未来能力边界。"
+          ],
+          "knowledge_changes": [
+            "团队确认拒绝规则不能只写“不接”，应区分补充登记、改时间、另约教学等可修正条件与任何条件都不能改变的能力边界。",
+            "团队确认价格只能购买当前明确交付的服务，不能把不可保证的结果变成可保证，也不能购买受限未来能力。",
+            "团队确认“不做什么”必须在接单前对外可见，否则内部知道边界仍可能在成交现场被价格、赶时间和用户催促冲垮。"
+          ],
+          "tasks_opened": [
+            "CH028在区民会馆双入口、高人流临时存放现场验证停机、疏散/隔离、人工确认和责任分工。"
+          ],
+          "tasks_resolved": [
+            "完成第一版对外“不做什么”规则，并在真实翻倍报价下执行一次。"
+          ],
+          "foreshadowing_opened": [
+            "区民会馆双入口和多类物品共用走廊增加现场混乱风险，次日将检验团队是否真能按规则停下来。"
+          ],
+          "foreshadowing_resolved": [
+            "CH026章末“我们不做”正式变成可执行的接单边界。"
+          ],
+          "promises_opened": [
+            "CH028现场无论谁催促，只要记录或物品状态出现问题，团队都应先停再确认。"
+          ],
+          "promises_resolved": [
+            "兑现CH026“后续对外规则需要主动写明不能做什么，而不是用户到场后才补充限制”的承诺。"
+          ],
+          "causal_links_added": [
+            "CH026撤掉夸张宣传后仍无法回答哪些需求从一开始不能接，直接促成CH027写出“不做”规则。",
+            "区民会馆以翻倍价格购买遗失保证，使抽象拒绝边界遭遇真实收入诱惑；小夫拒绝额外承诺后，合规的一千二百円服务仍保留，并成为CH028现场事故舞台。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH027_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "50dee8dfc118de6e0e1f71374d25fbc2c4e8f5a486a500114b31507617401621",
+        "draft_sha256": "90250f80ceaf38823c01f37c97163077c29797157968c29fa7f404b19bcb4a95",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "5dfdc94af91cacb05d8c40fa97d001de21318659489ea1c7dcbf2d30a0184454",
+  "fingerprint": "2cf9311ef0d3f4091a7249312c6f878bcd3d5d3377abe442bce7fa7f57e92fa0",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-13T15:36:19.735252+00:00",
+  "checked_at": "2026-09-13T15:59:16.927335+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "01a118e5683fce9a354a68fbc0fe674b478e15d57a20c9fa1446ecef5b9f59cd",
+  "project_state_sha256": "f02802034d92a6daaf3e90734c0e0c42839155a33f4776318467c27282442e59",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "machine_checkpoint_kind": "IN_PROGRESS",
   "machine_checkpoint_due": false,
