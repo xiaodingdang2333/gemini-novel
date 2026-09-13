@@ -19,6 +19,24 @@ class ParallelControlPlaneContractTests(unittest.TestCase):
             py_compile.compile(str(supervisor), cfile=str(Path(td) / "supervisor.pyc"), doraise=True)
             py_compile.compile(str(verifier), cfile=str(Path(td) / "verifier.pyc"), doraise=True)
 
+    def test_supervisor_parse_stdout_accepts_multiple_json_documents(self) -> None:
+        import importlib.util
+        path = ROOT / "server-integration/runtime/novel-parallel-supervisor.py"
+        spec = importlib.util.spec_from_file_location("novel_parallel_supervisor_test", path)
+        self.assertIsNotNone(spec)
+        module = importlib.util.module_from_spec(spec)
+        assert spec is not None and spec.loader is not None
+        spec.loader.exec_module(module)
+        stdout = (
+            '{"result":"PASS","validator":"one"}\n'
+            '{"result":"PASS","validator":"two"}\n'
+            '{"mode":"FULL","results":[{"status":"PASS","blocking_reasons":[],"output_commit":"abc"}]}\n'
+        )
+        parsed = module.parse_stdout(stdout)
+        self.assertEqual(parsed["status"], "PASS")
+        self.assertEqual(parsed["output_commit"], "abc")
+        self.assertEqual(parsed["blocking_reasons"], [])
+
     def test_policy_requires_parallel_validation_and_serial_promotion(self) -> None:
         policy = json.loads((ROOT / "server-integration/PARALLEL_CONTROL_PLANE_POLICY.json").read_text(encoding="utf-8"))
         self.assertEqual(policy["scheduler"]["authoritative_timer"], "novel-production-dispatcher-autowatch.timer")

@@ -153,14 +153,30 @@ def write_log(branch: str, phase: str, cp: subprocess.CompletedProcess[str]) -> 
 
 
 def parse_stdout(stdout: str) -> dict[str, Any]:
+    payloads: list[Any] = []
     try:
-        payload = json.loads(stdout)
-    except Exception as exc:
-        tail = stdout[-2000:].replace('\n', ' | ')
-        return {'status':'INTERNAL_ERROR','blocking_reasons':['DISPATCHER_OUTPUT_INVALID_JSON'],'_protocol_error':f'{type(exc).__name__}:{exc}','_stdout_tail':tail}
-    rows = payload.get('results')
-    if isinstance(rows, list) and rows and isinstance(rows[0], dict):
-        return rows[0]
+        payloads = [json.loads(stdout)]
+    except Exception as whole_exc:
+        decoder = json.JSONDecoder()
+        pos = 0
+        try:
+            while pos < len(stdout):
+                while pos < len(stdout) and stdout[pos].isspace():
+                    pos += 1
+                if pos >= len(stdout):
+                    break
+                payload, end = decoder.raw_decode(stdout, pos)
+                payloads.append(payload)
+                pos = end
+        except Exception as stream_exc:
+            tail = stdout[-2000:].replace('\n', ' | ')
+            return {'status':'INTERNAL_ERROR','blocking_reasons':['DISPATCHER_OUTPUT_INVALID_JSON'],'_protocol_error':f'{type(stream_exc).__name__}:{stream_exc};whole={type(whole_exc).__name__}:{whole_exc}','_stdout_tail':tail}
+    for payload in reversed(payloads):
+        if not isinstance(payload, dict):
+            continue
+        rows = payload.get('results')
+        if isinstance(rows, list) and rows and isinstance(rows[0], dict):
+            return rows[0]
     return {'status':'IDLE','blocking_reasons':[]}
 
 
