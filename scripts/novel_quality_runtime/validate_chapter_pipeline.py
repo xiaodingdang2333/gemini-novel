@@ -378,8 +378,24 @@ def _legacy_format_only_receipt_compatible(
         return False
 
 
+def _semantic_review_executor_for_chapter(
+    *, manifest: dict[str, Any], state: dict[str, Any], chapter: str,
+) -> str:
+    boundary = state.get("migration_boundary") or {}
+    if effective_workflow_version(manifest, state) == "4.0.0":
+        first = str(boundary.get("first_current_workflow_chapter") or "")
+        try:
+            first_number = int(first[2:]) if first.startswith("CH") else 0
+            chapter_number = int(chapter[2:]) if chapter.startswith("CH") else 0
+        except ValueError:
+            first_number = chapter_number = 0
+        if first_number > 0 and chapter_number >= first_number:
+            return "WEB_CHATGPT"
+    return str(manifest.get("semantic_review_executor") or "")
+
+
 def validate_semantic_source(
-    *, project: Path, manifest: dict[str, Any], chapter: str, prose: Path, bundle: dict[str, Any]
+    *, project: Path, manifest: dict[str, Any], state: dict[str, Any], chapter: str, prose: Path, bundle: dict[str, Any]
 ):
     schema_version = str(bundle.get("schema_version") or "")
     if schema_version == "3.1":
@@ -425,6 +441,9 @@ def validate_semantic_source(
         draft_path=prose,
         required_dimensions=REQUIRED_DIMENSIONS,
         receipt_path=path,
+        semantic_review_executor=_semantic_review_executor_for_chapter(
+            manifest=manifest, state=state, chapter=chapter,
+        ),
     )
     if result.status != "PASS":
         fail("SEMANTIC_SOURCE_RECEIPT_BLOCKED", {"chapter": chapter, "reasons": list(result.required_revisions)})
@@ -514,7 +533,7 @@ def validate_modern_artifacts(
         fail("CURRENT_EVIDENCE_FORMAL_BINDING_MISMATCH", chapter)
     if bundle.get("contract_ref") != f"章节合同/{chapter}_CONTRACT.json" or bundle.get("contract_content_sha256") != actual_contract_sha or bundle.get("authorization_ref") != f"章节授权/{chapter}_PREWRITE_AUTHORIZATION.json":
         fail("CURRENT_EVIDENCE_TASK_OR_AUTH_BINDING_MISMATCH", chapter)
-    semantic = validate_semantic_source(project=project, manifest=manifest, chapter=chapter, prose=prose, bundle=bundle)
+    semantic = validate_semantic_source(project=project, manifest=manifest, state=state, chapter=chapter, prose=prose, bundle=bundle)
     if validate_fact_delta(semantic.fact_delta):
         fail("CURRENT_SEMANTIC_FACT_DELTA_INVALID", chapter)
     validate_quality_source(project=project, bundle=bundle, cache=quality_cache)
@@ -577,7 +596,7 @@ def validate_legacy_artifacts(
         fail("LEGACY_EVIDENCE_CONTRACT_REF_MISMATCH", chapter)
     if bundle.get("contract_content_sha256") and bundle.get("contract_content_sha256") != actual_contract_sha:
         fail("LEGACY_EVIDENCE_CONTRACT_SHA_MISMATCH", chapter)
-    validate_semantic_source(project=project, manifest=manifest, chapter=chapter, prose=prose, bundle=bundle)
+    validate_semantic_source(project=project, manifest=manifest, state=state, chapter=chapter, prose=prose, bundle=bundle)
     if transaction.get("workflow_version") not in compatible_versions or transaction.get("ruleset_id") not in compatible_rulesets or transaction.get("chapter") != chapter:
         fail("LEGACY_TRANSACTION_WORKFLOW_RULESET_OR_ID_MISMATCH", chapter)
     validate_transaction_snapshots(
