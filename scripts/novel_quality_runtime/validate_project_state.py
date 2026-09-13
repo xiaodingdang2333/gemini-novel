@@ -31,6 +31,16 @@ def fail(code: str, detail: object = None) -> None:
     print(json.dumps(payload, ensure_ascii=False, indent=2)); raise SystemExit(1)
 
 
+def _production_progress_until(*, state_version: str, formal_until: int, draft_until: int, book_complete: bool = False) -> int:
+    if book_complete or state_version != "4.0.0":
+        return formal_until
+    if draft_until < formal_until:
+        raise ValueError("DRAFT_UNTIL_BEFORE_FORMAL")
+    if draft_until - formal_until > 10:
+        raise ValueError("FOUR_ZERO_CANDIDATE_WINDOW_EXCEEDED")
+    return draft_until
+
+
 def _next_chapter_within_scope(
     *, phase: str, formal_until: int, first: int, last: int, terminal_complete: bool = False,
 ) -> bool:
@@ -73,7 +83,13 @@ def main() -> None:
     if rank is None: fail("UNKNOWN_PROJECT_PHASE", phase)
     book_complete = state.get("book_complete") is True
     formal_until = int(state.get("formal_until", 0) or 0); draft_until = int(state.get("draft_until", formal_until) or 0); next_chapter = str(state.get("next_chapter") or "")
-    expected_next = f"CH{formal_until + 1:03d}"
+    try:
+        progress_until = _production_progress_until(
+            state_version=state_version, formal_until=formal_until, draft_until=draft_until, book_complete=book_complete,
+        )
+    except ValueError as exc:
+        fail(str(exc), {"formal_until": formal_until, "draft_until": draft_until})
+    expected_next = f"CH{progress_until + 1:03d}"
     if rank >= 7 and next_chapter != expected_next: fail("NEXT_CHAPTER_NOT_CONTIGUOUS", {"expected": expected_next, "actual": next_chapter})
     if rank < 7 and next_chapter not in {"", expected_next}: fail("PREPRODUCTION_NEXT_CHAPTER_INVALID", {"allowed": ["", expected_next], "actual": next_chapter})
 
@@ -127,7 +143,7 @@ def main() -> None:
             if list(volume_pointer.get("future_volumes") or []):
                 fail("BOOK_COMPLETE_TERMINAL_VOLUME_HAS_FUTURE_VOLUMES")
         if rank >= 7 and not _next_chapter_within_scope(
-            phase=phase, formal_until=formal_until, first=volume_from, last=volume_to,
+            phase=phase, formal_until=progress_until, first=volume_from, last=volume_to,
             terminal_complete=book_complete,
         ):
             fail("NEXT_CHAPTER_OUTSIDE_CURRENT_VOLUME", {"next": formal_until + 1, "volume": current_volume})
@@ -172,7 +188,7 @@ def main() -> None:
         stage_from = int(chapter_range.get("from", 0) or 0)
         stage_to = int(chapter_range.get("to", 0) or 0)
         if rank >= 7 and not _next_chapter_within_scope(
-            phase=phase, formal_until=formal_until, first=stage_from, last=stage_to,
+            phase=phase, formal_until=progress_until, first=stage_from, last=stage_to,
             terminal_complete=book_complete,
         ):
             fail("NEXT_CHAPTER_OUTSIDE_CURRENT_STORY_STAGE", {"next": formal_until + 1, "range": chapter_range})

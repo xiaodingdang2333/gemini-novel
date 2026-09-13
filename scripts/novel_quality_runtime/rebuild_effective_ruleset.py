@@ -42,6 +42,7 @@ CURRENT_ADDITIONS = {
     "workflow/current/CHAPTER_TITLE_REVIEW.schema.json": "schema",
     "scripts/novel_automation/chapter_title_gate.py": "runtime",
     "tests/novel_automation/test_chapter_title_gate.py": "test",
+    "tests/novel_automation/test_migrated_validator_compat.py": "test",
     "workflow/current/CHARACTER_NAME_GATE.json": "machine_gate",
     "workflow/current/CHARACTER_NAME_DECISION.schema.json": "schema",
     "workflow/current/CURRENT_CANONICAL_POLICY.json": "machine_policy",
