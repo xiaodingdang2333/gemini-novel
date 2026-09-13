@@ -3,17 +3,17 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/哆啦A梦：小夫把道具玩明白了",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "427099ce97672cd76706f864e07b4ef243aa1073",
-  "source_commit": "427099ce97672cd76706f864e07b4ef243aa1073",
+  "input_commit": "661da1359ee7f6b08420e22e56011c5d668c96a4",
+  "source_commit": "661da1359ee7f6b08420e22e56011c5d668c96a4",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 20,
   "formal_until_after": 20,
-  "discovered_range": "CH021-CH024",
-  "requested_range": "CH021-CH024",
-  "processed_range": "CH021-CH024",
+  "discovered_range": "CH021-CH025",
+  "requested_range": "CH021-CH025",
+  "processed_range": "CH021-CH025",
   "promoted_range": null,
   "status": "MACHINE_CHECKED",
   "first_blocked_chapter": null,
@@ -601,6 +601,155 @@
         "receipt_path": "章节审查/CH024_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "67f167428fd1487083e6f3aff882694b85a62f3737184c1ce438c2a0d605978d",
         "draft_sha256": "59a192cf86c66556a620f91694d0e1faf42240374b7669510abad755b0870f07",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH025",
+      "draft_path": "草稿/CH025_出木杉把三条线画在了一张纸上.md",
+      "task_path": "章节合同/CH025_CONTRACT.json",
+      "authorization_path": "章节授权/CH025_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH025_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 3345,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "7767b0ec803d76259ed64f49972347f41343dbe34cffdb274e534b67fea5d690"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 3345,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "三类边界通过白纸、旧作业本、真实订单和宣传草稿推进，主要以人物行动与争论呈现，没有写成制度说明书。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH024用户实际成本记录与CH023岗位保密边界；CH001—CH020锁定正文未改动，CH021—CH024候选正文未改动。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫仍先追求评分、效率和吸睛承诺，再被实际边界修正；大雄从生活成本提问，静香守沟通与风险，出木杉负责结构化，哆啦A梦守底线但不代替团队思考。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "位置提醒、快速确认、普通替代成本、禁止边界、宣传草稿五步递进，章末明确引向CH026旧宣传检查。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "三块白纸与大雄带红叉作业本形成可视化对照，‘边界不只是拦人，还逼人把能走的路修好’由具体动作支撑。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "能力边界图、用户成本与经营宣传冲突属于本项目原创经营线，没有复述原作连续事件。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有成熟企业治理模型或万能商业框架，仍保持少年团队从真实失误中逐步形成规则的尺度。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "三类能力均用具体例子解释，抽象概念后立即落回木板、记录、等待和宣传语。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符3345，位于2800—3400合同范围内，并形成CH026宣传冲突钩子。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "出木杉把能力边界分成三类：当代就能做、只能由核心受控服务处理、绝不能向外部开放。",
+            "团队用位置板、人工核对、异常转交和基础教学等既有案例验证边界图，确认分类对象是能力而不是某件道具。",
+            "大雄提出普通替代可能让用户承担很高时间成本，团队明确高成本必须被看见，但不能自动成为开放未来能力的理由。",
+            "团队把提前告知、预约、明确回话时间等普通改进纳入第一类可做能力，用来降低用户承担的现实麻烦。",
+            "第三类边界形成最低判断：不可逆、不可控、无法由当代流程承担后果的能力不开放；用户自愿承担风险也不能改变边界。",
+            "小夫形成明确规则：普通替代成本过高时应改流程、改承诺或改服务时间，而不是自动升级未来能力。",
+            "儿童活动室负责人提出宣传语“总有办法帮你找到”，团队用边界图识别出该承诺需要受限能力兜底，小夫拒绝把它作为无条件结果承诺。",
+            "小夫要求下一步把既有宣传材料全部拿来检查，直接引出CH026宣传夸张与错误期待问题。"
+          ],
+          "debts_opened": [
+            "CH026需要检查既有宣传中是否存在必须靠受限能力兜底的夸张承诺，并让错误期待产生真实订单压力。"
+          ],
+          "debts_resolved": [
+            "CH024留下的能力边界图任务完成第一版，并把用户实际成本纳入判断而不突破未来能力授权边界。"
+          ],
+          "character_state_changes": [
+            "小夫从把边界理解为单纯限制，推进到理解边界也会逼团队优化普通流程和真实承诺；他第一次主动识别‘做得到’不等于‘能拿来卖’。"
+          ],
+          "relationship_state_changes": [
+            "哆啦A梦不再替团队逐项宣布禁止，而让五人先用共同规则判断，再对具体未来限制兜底确认。"
+          ],
+          "knowledge_changes": [
+            "团队确认能力边界应按能力与后果分类，而不是按某件未来道具分类。",
+            "团队确认用户现实成本是能力选择的重要输入，但不是越过安全与授权边界的许可证。",
+            "团队确认宣传承诺本身也受能力边界约束：不能用无法稳定交付的受限能力暗中兜底普通产品承诺。"
+          ],
+          "tasks_opened": [
+            "CH026审查宣传材料，处理夸张宣传带来的大量订单和错误期待。"
+          ],
+          "tasks_resolved": [
+            "完成第一张三类能力边界图并用真实宣传草稿做首次检验。"
+          ],
+          "foreshadowing_opened": [
+            "旧宣传中可能已经存在比当前草稿更夸张、且已对外形成期待的承诺。"
+          ],
+          "foreshadowing_resolved": [
+            "CH024提出的‘普通替代流程把成本转给谁’正式成为能力边界图底部判断问题。"
+          ],
+          "promises_opened": [
+            "后续对外宣传不得承诺只有靠受限或禁止能力才能稳定兑现的结果。"
+          ],
+          "promises_resolved": [
+            "兑现后续能力判断同时考虑普通替代成本、授权限制与可控性的承诺。"
+          ],
+          "causal_links_added": [
+            "CH024用户原话让团队看到普通替代的生活成本，直接促成CH025在三类能力边界之外增加‘代价由谁承担’判断。",
+            "能力边界第一次套到宣传草稿上便暴露无条件结果承诺问题，直接触发CH026全面检查旧宣传。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH025_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "266353a5e2a682c6f72d016340cf15aa99c0c359eb1f9e1d307be5904200ad09",
+        "draft_sha256": "30456bf762b4cc7799af7d46ace62d178b3e82c86a29f7c77ab5161b3d07cae7",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1196,18 +1345,167 @@
       },
       "result": "PASS",
       "reasons": []
+    },
+    {
+      "chapter": "CH025",
+      "draft_path": "草稿/CH025_出木杉把三条线画在了一张纸上.md",
+      "task_path": "章节合同/CH025_CONTRACT.json",
+      "authorization_path": "章节授权/CH025_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH025_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 3345,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "7767b0ec803d76259ed64f49972347f41343dbe34cffdb274e534b67fea5d690"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 3345,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "三类边界通过白纸、旧作业本、真实订单和宣传草稿推进，主要以人物行动与争论呈现，没有写成制度说明书。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH024用户实际成本记录与CH023岗位保密边界；CH001—CH020锁定正文未改动，CH021—CH024候选正文未改动。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫仍先追求评分、效率和吸睛承诺，再被实际边界修正；大雄从生活成本提问，静香守沟通与风险，出木杉负责结构化，哆啦A梦守底线但不代替团队思考。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "位置提醒、快速确认、普通替代成本、禁止边界、宣传草稿五步递进，章末明确引向CH026旧宣传检查。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "三块白纸与大雄带红叉作业本形成可视化对照，‘边界不只是拦人，还逼人把能走的路修好’由具体动作支撑。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "能力边界图、用户成本与经营宣传冲突属于本项目原创经营线，没有复述原作连续事件。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有成熟企业治理模型或万能商业框架，仍保持少年团队从真实失误中逐步形成规则的尺度。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "三类能力均用具体例子解释，抽象概念后立即落回木板、记录、等待和宣传语。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符3345，位于2800—3400合同范围内，并形成CH026宣传冲突钩子。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "出木杉把能力边界分成三类：当代就能做、只能由核心受控服务处理、绝不能向外部开放。",
+            "团队用位置板、人工核对、异常转交和基础教学等既有案例验证边界图，确认分类对象是能力而不是某件道具。",
+            "大雄提出普通替代可能让用户承担很高时间成本，团队明确高成本必须被看见，但不能自动成为开放未来能力的理由。",
+            "团队把提前告知、预约、明确回话时间等普通改进纳入第一类可做能力，用来降低用户承担的现实麻烦。",
+            "第三类边界形成最低判断：不可逆、不可控、无法由当代流程承担后果的能力不开放；用户自愿承担风险也不能改变边界。",
+            "小夫形成明确规则：普通替代成本过高时应改流程、改承诺或改服务时间，而不是自动升级未来能力。",
+            "儿童活动室负责人提出宣传语“总有办法帮你找到”，团队用边界图识别出该承诺需要受限能力兜底，小夫拒绝把它作为无条件结果承诺。",
+            "小夫要求下一步把既有宣传材料全部拿来检查，直接引出CH026宣传夸张与错误期待问题。"
+          ],
+          "debts_opened": [
+            "CH026需要检查既有宣传中是否存在必须靠受限能力兜底的夸张承诺，并让错误期待产生真实订单压力。"
+          ],
+          "debts_resolved": [
+            "CH024留下的能力边界图任务完成第一版，并把用户实际成本纳入判断而不突破未来能力授权边界。"
+          ],
+          "character_state_changes": [
+            "小夫从把边界理解为单纯限制，推进到理解边界也会逼团队优化普通流程和真实承诺；他第一次主动识别‘做得到’不等于‘能拿来卖’。"
+          ],
+          "relationship_state_changes": [
+            "哆啦A梦不再替团队逐项宣布禁止，而让五人先用共同规则判断，再对具体未来限制兜底确认。"
+          ],
+          "knowledge_changes": [
+            "团队确认能力边界应按能力与后果分类，而不是按某件未来道具分类。",
+            "团队确认用户现实成本是能力选择的重要输入，但不是越过安全与授权边界的许可证。",
+            "团队确认宣传承诺本身也受能力边界约束：不能用无法稳定交付的受限能力暗中兜底普通产品承诺。"
+          ],
+          "tasks_opened": [
+            "CH026审查宣传材料，处理夸张宣传带来的大量订单和错误期待。"
+          ],
+          "tasks_resolved": [
+            "完成第一张三类能力边界图并用真实宣传草稿做首次检验。"
+          ],
+          "foreshadowing_opened": [
+            "旧宣传中可能已经存在比当前草稿更夸张、且已对外形成期待的承诺。"
+          ],
+          "foreshadowing_resolved": [
+            "CH024提出的‘普通替代流程把成本转给谁’正式成为能力边界图底部判断问题。"
+          ],
+          "promises_opened": [
+            "后续对外宣传不得承诺只有靠受限或禁止能力才能稳定兑现的结果。"
+          ],
+          "promises_resolved": [
+            "兑现后续能力判断同时考虑普通替代成本、授权限制与可控性的承诺。"
+          ],
+          "causal_links_added": [
+            "CH024用户原话让团队看到普通替代的生活成本，直接促成CH025在三类能力边界之外增加‘代价由谁承担’判断。",
+            "能力边界第一次套到宣传草稿上便暴露无条件结果承诺问题，直接触发CH026全面检查旧宣传。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH025_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "266353a5e2a682c6f72d016340cf15aa99c0c359eb1f9e1d307be5904200ad09",
+        "draft_sha256": "30456bf762b4cc7799af7d46ace62d178b3e82c86a29f7c77ab5161b3d07cae7",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "f62392e4965b063c663227bfd85a3360ffe19624a93336b54e7093b059940a7f",
+  "fingerprint": "485455bae5420145715f63231d8033513148776393ba26cdbda77e1a9d55402e",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-13T03:47:22.257988+00:00",
+  "checked_at": "2026-09-13T05:03:42.633928+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "b38f220884fc233d9bcd2cfae6e7348f1ca6893a1c16285cd014f121c2796288",
+  "project_state_sha256": "eb9895b5d163b781caf33f5b2f3498fc5b37cdfc612549690e9ca4084d9e5392",
   "runner_version": "unified-novel-dispatcher-0.2.0",
-  "machine_checkpoint_kind": "IN_PROGRESS",
-  "machine_checkpoint_due": false,
+  "machine_checkpoint_kind": "FIVE_CHAPTER",
+  "machine_checkpoint_due": true,
   "server_codex_due": false,
   "formal_promotion_deferred": true
 }
