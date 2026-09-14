@@ -3,17 +3,17 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/哆啦A梦：小夫把道具玩明白了",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "c6d41bebf0ccbfe5acef9a70789e8176c339881a",
-  "source_commit": "c6d41bebf0ccbfe5acef9a70789e8176c339881a",
+  "input_commit": "b0f34486d91ea1c21d8abd3657014b00370de8b8",
+  "source_commit": "b0f34486d91ea1c21d8abd3657014b00370de8b8",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 30,
   "formal_until_after": 30,
-  "discovered_range": "CH031-CH034",
-  "requested_range": "CH031-CH034",
-  "processed_range": "CH031-CH034",
+  "discovered_range": "CH031-CH035",
+  "requested_range": "CH031-CH035",
+  "processed_range": "CH031-CH035",
   "promoted_range": null,
   "status": "MACHINE_CHECKED",
   "first_blocked_chapter": null,
@@ -605,6 +605,155 @@
         "receipt_path": "章节审查/CH034_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "5295d8f1986349c6421789f4f82f4a178aa254b270d0a9c94d4740d805def694",
         "draft_sha256": "13a0fb0d0b53cd224bd2efe88085eaa5fa6f65ce506487c68be98de7338c28c1",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH035",
+      "draft_path": "草稿/CH035_赚的钱，被时间吃掉了.md",
+      "task_path": "章节合同/CH035_CONTRACT.json",
+      "authorization_path": "章节授权/CH035_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH035_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2808,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "4cd755c19faa26e7aae9d2770fdbc9e653db0014a62d24eb4c5fea775625bc08"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2808,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "成本核算通过一张纸从1480円逐项被削到120円推进，数字与人物争论交替，没有写成财务课。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH034采购单和时间记录；使用前文维护延期、位置板请求和志愿者教学事实，没有新增未来能力。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫先坚持没发工资就不算成本，看到具体延期后才松动；最终仍想提价或降时，没有突然变成公益型成熟经营者。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "1480円表面利润→时间粗算→售后损耗→教学超时→现场支持→只剩120円→新社区请求，账目每一步都改变小夫判断。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘利润被时间吃掉’不是抽象概念，而由白板延期请求、十二人流程教学和现场支持逐项显形。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "本章经营核算完全基于当前项目原创服务链与既有角色，没有复制原作或外部同人桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有系统面板、财富升级或道具免费降本；利润骤降来自普通组织成本。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "时间比较值明确说明不是正式工资，只用于比较方案，数字口径简单且由具体事件支撑。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符2808，处于2800—3400合同范围；2800円到120円的强反差提供清晰章内回报和下一章钩子。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "双活动室项目确认收入为2800円，小夫起初只用收入减CH034采购材料1320円，误以为还剩1480円利润。",
+            "团队第一次给未实际发薪的项目时间设定粗略比较值：只为比较方案，将可确认的独立投入按每小时80円计入机会成本，不作为正式工资账。",
+            "CH034前期规格整理、供应商沟通、抽检和分装等可确认独立投入共十个半小时，粗算时间成本840円。",
+            "团队按既有坏夹、破卡和周末备用需求留出160円的合理损耗与售后预留，没有把全部备用材料一次性算成损失。",
+            "十二名志愿者首轮流程教学超时，并因模拟卡、跨房交接顺序和个人物品规则发生修订，新增约三小时独立投入，粗算240円。",
+            "周末正式活动已承诺至少一人在开场和首轮跨房移动时现场确认，保守再计一个半小时即120円。",
+            "完整粗算后，2800円收入扣除1320円材料、840円前期时间、160円损耗售后预留、240円教学修订和120円现场支持，只剩约120円。",
+            "小夫第一次明确认识到没有写在收据上的时间仍会挤占维护、新位置板和普通教学等其他事项，不能再把未实际付款等同于零成本。",
+            "章末小夫没有接受‘薄利润也无所谓’，而是提出要继续压缩流程时间或重新定复杂项目价格，保留其经营导向，并由新的社区请求引向CH036。"
+          ],
+          "debts_opened": [
+            "CH036需要用一个独立的不赚钱服务事件，让小夫面对‘经济利润接近零但能避免更大社区损失’的价值冲突。"
+          ],
+          "debts_resolved": [
+            "CH034采购单旁无金额时间记录留下的成本问题得到完整核算，采购金额不再被当成全部成本。"
+          ],
+          "character_state_changes": [
+            "小夫从坚持‘没付工资就不算成本’推进到承认时间会真实挤占其他事项；但他仍坚持要通过提价或降时改善经营，不提前接受无利润服务。"
+          ],
+          "relationship_state_changes": [
+            "出木杉负责把时间转成粗略比较值而非成熟工资模型，静香补入售后与损耗，大雄用延期请求证明机会成本，胖虎持续追问真实投入，五人机制进一步进入经营核算。"
+          ],
+          "knowledge_changes": [
+            "团队确认未发生现金支付不等于没有成本；为比较不同方案，可用透明、保守的时间比较值观察资源占用，但不能伪装成正式工资。",
+            "小夫第一次把材料、时间、售后、损耗和现场支持放到同一张成本表，看到原先1480円的表面剩余最终只剩约120円。"
+          ],
+          "tasks_opened": [
+            "CH036处理活动负责人带来的新社区请求，并检验当经济利润很低或为零时服务价值如何判断。"
+          ],
+          "tasks_resolved": [
+            "完成双活动室项目首次完整粗成本核算，明确当前复杂项目定价与流程时间需要调整。"
+          ],
+          "foreshadowing_opened": [
+            "门外活动负责人拿来的新社区请求将在CH036制造‘不赚钱但能避免更大损失’的独立冲突。"
+          ],
+          "foreshadowing_resolved": [
+            "CH034结尾采购单旁的无金额时间记录被正式纳入成本表。"
+          ],
+          "promises_opened": [
+            "以后复杂项目报价不能只减材料费，至少要同时看时间占用、合理损耗、售后预留和现场支持。"
+          ],
+          "promises_resolved": [
+            "‘去掉免费奇迹后真实成本会显形’的阶段目标兑现，小夫第一次亲眼看到利润从1480円掉到约120円。"
+          ],
+          "causal_links_added": [
+            "CH034正规采购让现金材料成本可见，同时留下大量无金额时间记录；CH035把这些记录量化后揭示表面利润严重高估。",
+            "利润骤降迫使小夫思考提价或缩短流程，但尚未改变其‘服务应有经营回报’的核心判断，因此为CH036的非经济价值冲突保留空间。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH035_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "31ba464798e4a724594b0686b59dfc93d22fb5a62d6e1de42b08a31ddfe38b39",
+        "draft_sha256": "89b737d78b39ebcb9a215b9beb8b59d03b7d26e69086d1c8aa7cdb46fcc0bd3b",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1204,18 +1353,167 @@
       },
       "result": "PASS",
       "reasons": []
+    },
+    {
+      "chapter": "CH035",
+      "draft_path": "草稿/CH035_赚的钱，被时间吃掉了.md",
+      "task_path": "章节合同/CH035_CONTRACT.json",
+      "authorization_path": "章节授权/CH035_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH035_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2808,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "4cd755c19faa26e7aae9d2770fdbc9e653db0014a62d24eb4c5fea775625bc08"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2808,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "成本核算通过一张纸从1480円逐项被削到120円推进，数字与人物争论交替，没有写成财务课。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH034采购单和时间记录；使用前文维护延期、位置板请求和志愿者教学事实，没有新增未来能力。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫先坚持没发工资就不算成本，看到具体延期后才松动；最终仍想提价或降时，没有突然变成公益型成熟经营者。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "1480円表面利润→时间粗算→售后损耗→教学超时→现场支持→只剩120円→新社区请求，账目每一步都改变小夫判断。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘利润被时间吃掉’不是抽象概念，而由白板延期请求、十二人流程教学和现场支持逐项显形。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "本章经营核算完全基于当前项目原创服务链与既有角色，没有复制原作或外部同人桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有系统面板、财富升级或道具免费降本；利润骤降来自普通组织成本。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "时间比较值明确说明不是正式工资，只用于比较方案，数字口径简单且由具体事件支撑。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符2808，处于2800—3400合同范围；2800円到120円的强反差提供清晰章内回报和下一章钩子。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "双活动室项目确认收入为2800円，小夫起初只用收入减CH034采购材料1320円，误以为还剩1480円利润。",
+            "团队第一次给未实际发薪的项目时间设定粗略比较值：只为比较方案，将可确认的独立投入按每小时80円计入机会成本，不作为正式工资账。",
+            "CH034前期规格整理、供应商沟通、抽检和分装等可确认独立投入共十个半小时，粗算时间成本840円。",
+            "团队按既有坏夹、破卡和周末备用需求留出160円的合理损耗与售后预留，没有把全部备用材料一次性算成损失。",
+            "十二名志愿者首轮流程教学超时，并因模拟卡、跨房交接顺序和个人物品规则发生修订，新增约三小时独立投入，粗算240円。",
+            "周末正式活动已承诺至少一人在开场和首轮跨房移动时现场确认，保守再计一个半小时即120円。",
+            "完整粗算后，2800円收入扣除1320円材料、840円前期时间、160円损耗售后预留、240円教学修订和120円现场支持，只剩约120円。",
+            "小夫第一次明确认识到没有写在收据上的时间仍会挤占维护、新位置板和普通教学等其他事项，不能再把未实际付款等同于零成本。",
+            "章末小夫没有接受‘薄利润也无所谓’，而是提出要继续压缩流程时间或重新定复杂项目价格，保留其经营导向，并由新的社区请求引向CH036。"
+          ],
+          "debts_opened": [
+            "CH036需要用一个独立的不赚钱服务事件，让小夫面对‘经济利润接近零但能避免更大社区损失’的价值冲突。"
+          ],
+          "debts_resolved": [
+            "CH034采购单旁无金额时间记录留下的成本问题得到完整核算，采购金额不再被当成全部成本。"
+          ],
+          "character_state_changes": [
+            "小夫从坚持‘没付工资就不算成本’推进到承认时间会真实挤占其他事项；但他仍坚持要通过提价或降时改善经营，不提前接受无利润服务。"
+          ],
+          "relationship_state_changes": [
+            "出木杉负责把时间转成粗略比较值而非成熟工资模型，静香补入售后与损耗，大雄用延期请求证明机会成本，胖虎持续追问真实投入，五人机制进一步进入经营核算。"
+          ],
+          "knowledge_changes": [
+            "团队确认未发生现金支付不等于没有成本；为比较不同方案，可用透明、保守的时间比较值观察资源占用，但不能伪装成正式工资。",
+            "小夫第一次把材料、时间、售后、损耗和现场支持放到同一张成本表，看到原先1480円的表面剩余最终只剩约120円。"
+          ],
+          "tasks_opened": [
+            "CH036处理活动负责人带来的新社区请求，并检验当经济利润很低或为零时服务价值如何判断。"
+          ],
+          "tasks_resolved": [
+            "完成双活动室项目首次完整粗成本核算，明确当前复杂项目定价与流程时间需要调整。"
+          ],
+          "foreshadowing_opened": [
+            "门外活动负责人拿来的新社区请求将在CH036制造‘不赚钱但能避免更大损失’的独立冲突。"
+          ],
+          "foreshadowing_resolved": [
+            "CH034结尾采购单旁的无金额时间记录被正式纳入成本表。"
+          ],
+          "promises_opened": [
+            "以后复杂项目报价不能只减材料费，至少要同时看时间占用、合理损耗、售后预留和现场支持。"
+          ],
+          "promises_resolved": [
+            "‘去掉免费奇迹后真实成本会显形’的阶段目标兑现，小夫第一次亲眼看到利润从1480円掉到约120円。"
+          ],
+          "causal_links_added": [
+            "CH034正规采购让现金材料成本可见，同时留下大量无金额时间记录；CH035把这些记录量化后揭示表面利润严重高估。",
+            "利润骤降迫使小夫思考提价或缩短流程，但尚未改变其‘服务应有经营回报’的核心判断，因此为CH036的非经济价值冲突保留空间。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH035_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "31ba464798e4a724594b0686b59dfc93d22fb5a62d6e1de42b08a31ddfe38b39",
+        "draft_sha256": "89b737d78b39ebcb9a215b9beb8b59d03b7d26e69086d1c8aa7cdb46fcc0bd3b",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "409ab4aed38850a8636ee92bb187ddca27f78b5b870b1c3ce25e102e78721c0e",
+  "fingerprint": "4d97913b4b9d82d38eb1c6fe266b8d2fd57ea2d8906a9cb66754ca6c6509b41d",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-14T16:33:20.943671+00:00",
+  "checked_at": "2026-09-14T16:46:39.383940+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "6a2fbfbd4d740dbfacfd6faed4f90404233c5f9915b6263fb7eb6614c4c8052a",
+  "project_state_sha256": "9d275be18833f1e9d85b1422d349de569ee993958a7b2f2000a2804a8e409ed9",
   "runner_version": "unified-novel-dispatcher-0.2.0",
-  "machine_checkpoint_kind": "IN_PROGRESS",
-  "machine_checkpoint_due": false,
+  "machine_checkpoint_kind": "FIVE_CHAPTER",
+  "machine_checkpoint_due": true,
   "server_codex_due": false,
   "formal_promotion_deferred": true
 }
