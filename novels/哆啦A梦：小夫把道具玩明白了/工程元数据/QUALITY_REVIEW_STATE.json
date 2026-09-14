@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "BLOCKED",
+  "status": "PASS",
   "range": "CH031_CH032",
   "legacy_default": false,
   "chapter_title_gate_required": true,
@@ -41,7 +41,15 @@
   },
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
   "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
-  "project_requirements_compliance": null,
+  "project_requirements_compliance": {
+    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH031_CH032.json",
+    "sha256": "724a20225a54bd3faa94f61647e9a83826f5d4ec024d6e151de89c51e18c22bd",
+    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "chapter_sha256": {
+      "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
+      "CH032": "b06989718ecfef4040fbf557def87a92c255825ab12937c0abb7b6c73964f65a"
+    }
+  },
   "chapter_title_gate": {
     "ref": "audits/CHAPTER_TITLE_GATE_CH031_CH032.json",
     "sha256": "a1c396858f4d21793a72de6ef59dde528741c42bf3f471c9e0015fa16adafe77",
@@ -60,15 +68,13 @@
     "deferred": false,
     "evidence": null
   },
-  "blocking_reasons": [
-    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
-  ],
+  "blocking_reasons": [],
   "warnings": [],
   "chapter_sha256": {
     "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
     "CH032": "b06989718ecfef4040fbf557def87a92c255825ab12937c0abb7b6c73964f65a"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH031_CH032_ef54368b95816d7f.json",
-  "receipt_sha256": "e14adcd9bce2309af6d24c8fd75a4a7d9cacc2214fb6e4a7022c321ac9c24ede",
-  "generated_at": "2026-09-14T15:17:51.660566+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH031_CH032_4d0062c5dacb75c1.json",
+  "receipt_sha256": "2a7340022f5f08fd7dcc90e6129e2d53f8b4a237df98d9e82e24c1aa3fd2d1eb",
+  "generated_at": "2026-09-14T15:34:57.334638+00:00"
 }
