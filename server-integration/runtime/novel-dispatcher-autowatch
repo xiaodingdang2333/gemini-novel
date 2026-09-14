@@ -5,13 +5,16 @@ SUPERVISOR="novel-production-parallel-supervisor.service"
 VERIFY="${REPO}/server-integration/runtime/verify_parallel_control_plane.py"
 STATE_DIR="/var/lib/novel-dispatcher-autowatch"
 STATE_FILE="${STATE_DIR}/remote-heads-v2.tsv"
+TARGET_FILE="${STATE_DIR}/supervisor-targets-v1.txt"
 LOCK_FILE="/run/novel-dispatcher-autowatch.lock"
 log(){ echo "[novel-autowatch] $*"; logger -t novel-dispatcher-autowatch -- "$*" 2>/dev/null || true; }
 install -d -m 0755 "${STATE_DIR}"
 exec 9>"${LOCK_FILE}"; flock -n 9 || { log "another watcher instance is running"; exit 0; }
 /usr/bin/python3 "${VERIFY}" || { log "INFRASTRUCTURE_CONFIG_DRIFT"; exit 78; }
 read_remote_heads(){ sudo -u admin -H git -C "${REPO}" ls-remote --heads origin refs/heads/main 'refs/heads/novel/*' 2>/dev/null | awk '{ref=$2; sub("^refs/heads/","",ref); print ref "\t" $1}' | sort; }
-CURRENT="$(mktemp)"; trap 'rm -f "${CURRENT}" 2>/dev/null || true' EXIT
+CURRENT="$(mktemp)"
+TARGET_TMP=""
+trap 'rm -f "${CURRENT}" "${TARGET_TMP:-}" 2>/dev/null || true' EXIT
 read_remote_heads >"${CURRENT}" || { log "remote head query failed"; exit 1; }
 [ -s "${CURRENT}" ] || { log "no remote heads returned"; exit 1; }
 systemctl is-active --quiet "${SUPERVISOR}" && { log "supervisor active; defer without checkpoint"; exit 0; }
@@ -23,23 +26,59 @@ CHANGED=(); for b in "${!NEW[@]}"; do [ "${OLD[$b]-}" != "${NEW[$b]}" ] && CHANG
 [ "${#CHANGED[@]}" -gt 0 ] || exit 0
 log "remote changes: ${CHANGED[*]}"
 sudo -u admin -H git -C "${REPO}" fetch origin --prune --quiet || { log "git fetch failed"; exit 1; }
-ACTIONABLE=0
+
+MAIN_CHANGED=0
+ACTIONABLE_BRANCHES=()
 for b in "${CHANGED[@]}"; do
   old="${OLD[$b]-}"; new="${NEW[$b]}"; log "inspect ${b}: ${old:-NONE} -> ${new}"
-  if [ "$b" = main ]; then ACTIONABLE=1; continue; fi
+  if [ "$b" = main ]; then MAIN_CHANGED=1; continue; fi
+  branch_actionable=0
   if [ -z "$old" ]; then
     subject="$(sudo -u admin -H git -C "${REPO}" show -s --format='%s' "$new" 2>/dev/null || true)"
-    case "$subject" in automation\(*) ;; *) ACTIONABLE=1 ;; esac
-    continue
+    case "$subject" in automation\(*) ;; *) branch_actionable=1 ;; esac
+  else
+    COMMITS="$(sudo -u admin -H git -C "${REPO}" log --format='%H%x09%s' "${old}..${new}" 2>/dev/null || true)"
+    if [ -z "$COMMITS" ]; then
+      branch_actionable=1
+    else
+      while IFS=$'\t' read -r sha subject; do
+        [ -n "${sha:-}" ] || continue
+        case "$subject" in
+          automation\(*) log "ignore automation commit ${sha}: ${subject}" ;;
+          *) log "business commit ${sha}: ${subject}"; branch_actionable=1 ;;
+        esac
+      done <<<"${COMMITS}"
+    fi
   fi
-  COMMITS="$(sudo -u admin -H git -C "${REPO}" log --format='%H%x09%s' "${old}..${new}" 2>/dev/null || true)"
-  if [ -z "$COMMITS" ]; then ACTIONABLE=1; continue; fi
-  while IFS=$'\t' read -r sha subject; do
-    [ -n "${sha:-}" ] || continue
-    case "$subject" in automation\(*) log "ignore automation commit ${sha}: ${subject}" ;; *) log "business commit ${sha}: ${subject}"; ACTIONABLE=1 ;; esac
-  done <<<"${COMMITS}"
+  [ "$branch_actionable" -eq 1 ] && ACTIONABLE_BRANCHES+=("$b")
 done
-if [ "$ACTIONABLE" -eq 0 ]; then cp "${CURRENT}" "${STATE_FILE}"; log "automation-only changes; checkpoint advanced"; exit 0; fi
+
+if [ "$MAIN_CHANGED" -eq 0 ] && [ "${#ACTIONABLE_BRANCHES[@]}" -eq 0 ]; then
+  cp "${CURRENT}" "${STATE_FILE}"
+  log "automation-only changes; checkpoint advanced"
+  exit 0
+fi
 systemctl is-active --quiet "${SUPERVISOR}" && { log "supervisor became active; defer without checkpoint"; exit 0; }
+
+TARGET_TMP="$(mktemp "${STATE_DIR}/supervisor-targets-v1.XXXXXX")"
+if [ "$MAIN_CHANGED" -eq 1 ]; then
+  printf 'ALL\n' >"${TARGET_TMP}"
+  log "supervisor target scope: ALL_ACTIVE (main changed)"
+else
+  printf '%s\n' "${ACTIONABLE_BRANCHES[@]}" | sort -u >"${TARGET_TMP}"
+  log "supervisor target branches: $(tr '\n' ' ' <"${TARGET_TMP}")"
+fi
+chmod 0644 "${TARGET_TMP}"
+mv "${TARGET_TMP}" "${TARGET_FILE}"
+TARGET_TMP=""
+
 log "starting parallel supervisor"
-if systemctl start "${SUPERVISOR}"; then cp "${CURRENT}" "${STATE_FILE}"; log "checkpoint advanced to pre-supervisor heads only"; else log "supervisor infrastructure failure; checkpoint unchanged"; exit 1; fi
+if systemctl start "${SUPERVISOR}"; then
+  rm -f "${TARGET_FILE}"
+  cp "${CURRENT}" "${STATE_FILE}"
+  log "checkpoint advanced to pre-supervisor heads only"
+else
+  rm -f "${TARGET_FILE}"
+  log "supervisor infrastructure failure; checkpoint unchanged"
+  exit 1
+fi
