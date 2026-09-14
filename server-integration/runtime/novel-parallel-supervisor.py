@@ -524,7 +524,10 @@ def main() -> int:
                     if branch_retry: retry_needed=True; infra=True
                     elif completed: log(f'promotion completed without infrastructure error: {branch}')
                 finally:
-                    clean_ok, clean_detail = cleanup_worker(branch)
+                    try:
+                        clean_ok, clean_detail = cleanup_worker(branch)
+                    except Exception as exc:
+                        clean_ok, clean_detail = False, f'WORKSPACE_CLEANUP_EXCEPTION:{branch}:{exc}'
                     summary['cleanup'][branch] = clean_detail
                     log(f'cleanup {branch}: {clean_detail}')
                     if not clean_ok:
