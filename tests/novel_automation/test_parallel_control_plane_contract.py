@@ -58,6 +58,72 @@ class ParallelControlPlaneContractTests(unittest.TestCase):
         self.assertIn("enable --now novel-production-dispatcher-autowatch.timer", installer)
         self.assertNotIn("enable --now novel-production-dispatcher.timer", installer)
 
+    def test_project_pause_control_filters_before_workspace_creation(self) -> None:
+        import importlib.util
+        from unittest.mock import patch
+        path = ROOT / "server-integration/runtime/novel-parallel-supervisor.py"
+        spec = importlib.util.spec_from_file_location("novel_parallel_supervisor_pause_test", path)
+        self.assertIsNotNone(spec)
+        module = importlib.util.module_from_spec(spec)
+        assert spec is not None and spec.loader is not None
+        spec.loader.exec_module(module)
+
+        registry = {
+            "projects": [
+                {
+                    "project_id": "BOOK-PAUSED",
+                    "project_status": "ACTIVE_PRODUCTION",
+                    "production_branch": "novel/暂停书",
+                    "project_path": "novels/暂停书",
+                },
+                {
+                    "project_id": "BOOK-RUNNING",
+                    "project_status": "ACTIVE_PRODUCTION",
+                    "production_branch": "novel/运行书",
+                    "project_path": "novels/运行书",
+                },
+            ]
+        }
+        control = {
+            "schema_version": "1.0",
+            "policy_id": "PROJECT_AUTOMATION_PAUSE_V1",
+            "paused_projects": [{
+                "project_id": "BOOK-PAUSED",
+                "production_branch": "novel/暂停书",
+                "reason": "pause test",
+                "paused_at": "2026-09-14T12:00:00+00:00",
+            }],
+        }
+
+        def fake_git(*args, cwd=module.REPO):
+            import subprocess
+            if args[:2] == ("show", "origin/main:workflow/PROJECT_REGISTRY.json"):
+                return subprocess.CompletedProcess(args, 0, json.dumps(registry, ensure_ascii=False), "")
+            if args[:2] == ("show", "origin/main:workflow/PROJECT_AUTOMATION_CONTROL.json"):
+                return subprocess.CompletedProcess(args, 0, json.dumps(control, ensure_ascii=False), "")
+            raise AssertionError(args)
+
+        with patch.object(module, "git", side_effect=fake_git):
+            projects, paused = module.active_projects()
+        self.assertEqual(projects, {"novel/运行书": "novels/运行书"})
+        self.assertIn("BOOK-PAUSED", paused)
+        self.assertNotIn("novel/暂停书", projects)
+
+    def test_multi_project_resource_guards_are_pinned(self) -> None:
+        service = (ROOT / "server-integration/systemd/novel-production-parallel-supervisor.service").read_text(encoding="utf-8")
+        for required in (
+            "Environment=NOVEL_MAX_PARALLEL_PROJECTS=2",
+            "Environment=NOVEL_MAX_WORKTREES_PER_PROJECT=1",
+            "Environment=NOVEL_MIN_FREE_GIB_FOR_WORKTREE=5",
+            "Environment=NOVEL_MAX_RUNNER_MIB=1024",
+        ):
+            self.assertIn(required, service)
+        policy = json.loads((ROOT / "server-integration/PARALLEL_CONTROL_PLANE_POLICY.json").read_text(encoding="utf-8"))
+        self.assertEqual(policy["scheduler"]["promotion_concurrency"], 1)
+        self.assertEqual(policy["scheduler"]["per_project_concurrency"], 1)
+        self.assertEqual(policy["resource_guards"]["max_worktrees_per_project"], 1)
+        self.assertEqual(policy["resource_guards"]["max_runner_mib_per_project"], 1024)
+
     def test_services_verify_runtime_before_execution(self) -> None:
         for name in ("novel-production-dispatcher-autowatch.service", "novel-production-parallel-supervisor.service"):
             text = (ROOT / "server-integration/systemd" / name).read_text(encoding="utf-8")

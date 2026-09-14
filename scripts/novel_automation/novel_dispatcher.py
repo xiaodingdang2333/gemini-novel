@@ -353,10 +353,28 @@ def run_dispatch_cycle(*, backend: GitBackend, runner_root: Path, reviewer: Any 
                     output.append(DispatchResult(project.identity.project_id, branch, "WAITING", None, str(exc)))
             except GitBackendError as exc:
                 message = str(exc)
-                status = "BLOCKED" if message.startswith("PRODUCTION_BRANCH_NOT_SYNCED_WITH_MAIN:") else "INTERNAL_ERROR"
+                blocked_prefixes = (
+                    "PRODUCTION_BRANCH_NOT_SYNCED_WITH_MAIN:",
+                    "WORKTREE_DISK_GUARD:",
+                    "RUNNER_QUOTA_EXCEEDED:",
+                    "RUNNER_QUOTA_EXCEEDED_AFTER_PREPARE:",
+                    "WORKTREE_QUOTA_EXCEEDED:",
+                    "WORKTREE_QUOTA_DIRTY_PRESERVED:",
+                    "WORKTREE_QUOTA_IN_USE_PRESERVED:",
+                    "WORKTREE_QUOTA_ORPHAN_PRESERVED:",
+                    "CACHED_WORKTREE_DIRTY_PRESERVED:",
+                )
+                status = "BLOCKED" if message.startswith(blocked_prefixes) else "INTERNAL_ERROR"
+                retryable_prefixes = (
+                    "PRODUCTION_BRANCH_NOT_SYNCED_WITH_MAIN:",
+                    "WORKTREE_DISK_GUARD:",
+                    "RUNNER_QUOTA_EXCEEDED:",
+                    "RUNNER_QUOTA_EXCEEDED_AFTER_PREPARE:",
+                )
                 output.append(DispatchResult(
                     project_id or "UNKNOWN", branch, status, None, message,
-                    error_type=type(exc).__name__, error_message=message, stage="git", retryable=status == "BLOCKED",
+                    error_type=type(exc).__name__, error_message=message, stage="git",
+                    retryable=message.startswith(retryable_prefixes),
                     git_command_summary=message.split(":", 1)[0],
                 ))
             except Exception as exc:

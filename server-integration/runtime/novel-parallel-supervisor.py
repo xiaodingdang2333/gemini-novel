@@ -149,19 +149,59 @@ def refresh_control() -> None:
             raise RuntimeError('CANONICAL_MAIN_FF_FAILED:' + cp.stderr.strip())
 
 
-def active_projects() -> dict[str, str]:
+def automation_pause_entries() -> dict[str, dict[str, Any]]:
+    cp = git('show', 'origin/main:workflow/PROJECT_AUTOMATION_CONTROL.json')
+    if cp.returncode:
+        raise RuntimeError('AUTOMATION_CONTROL_READ_FAILED:' + cp.stderr.strip())
+    try:
+        data = json.loads(cp.stdout)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f'AUTOMATION_CONTROL_JSON_INVALID:{exc}') from exc
+    if data.get('schema_version') != '1.0' or data.get('policy_id') != 'PROJECT_AUTOMATION_PAUSE_V1':
+        raise RuntimeError('AUTOMATION_CONTROL_SCHEMA_INVALID')
+    rows = data.get('paused_projects')
+    if not isinstance(rows, list):
+        raise RuntimeError('AUTOMATION_CONTROL_PAUSED_PROJECTS_INVALID')
+    out: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise RuntimeError('AUTOMATION_CONTROL_PAUSE_ENTRY_INVALID')
+        project_id = row.get('project_id')
+        if not isinstance(project_id, str) or not project_id or project_id in out:
+            raise RuntimeError(f'AUTOMATION_CONTROL_PROJECT_ID_INVALID:{project_id}')
+        out[project_id] = row
+    return out
+
+
+def active_projects() -> tuple[dict[str, str], dict[str, dict[str, Any]]]:
     cp = git('show', 'origin/main:workflow/PROJECT_REGISTRY.json')
     if cp.returncode:
         raise RuntimeError('REGISTRY_READ_FAILED:' + cp.stderr.strip())
     data = json.loads(cp.stdout)
+    paused = automation_pause_entries()
     out: dict[str, str] = {}
+    paused_active: dict[str, dict[str, Any]] = {}
+    active_ids: set[str] = set()
     for row in data.get('projects', []):
         if not isinstance(row, dict) or row.get('project_status') != 'ACTIVE_PRODUCTION':
             continue
+        project_id = row.get('project_id')
         branch = row.get('production_branch'); project_path = row.get('project_path')
+        if not isinstance(project_id, str):
+            continue
+        active_ids.add(project_id)
+        pause = paused.get(project_id)
+        if pause is not None:
+            if pause.get('production_branch') != branch:
+                raise RuntimeError(f'AUTOMATION_CONTROL_BRANCH_MISMATCH:{project_id}')
+            paused_active[project_id] = pause
+            continue
         if isinstance(branch, str) and branch.startswith('novel/') and isinstance(project_path, str):
             out[branch] = project_path
-    return dict(sorted(out.items()))
+    stale = sorted(set(paused) - active_ids)
+    if stale:
+        raise RuntimeError('AUTOMATION_CONTROL_PAUSED_PROJECT_NOT_ACTIVE:' + ','.join(stale))
+    return dict(sorted(out.items())), paused_active
 
 
 def worker_source(branch: str) -> Path:
@@ -483,7 +523,10 @@ def main() -> int:
             raise RuntimeError(startup_promo_detail)
         summary['old_logs_removed'] = cleanup_old_logs()
         assert_disk_capacity('supervisor-start')
-        projects = active_projects()
+        projects, paused_active = active_projects()
+        summary['paused_projects'] = paused_active
+        if paused_active:
+            log('automation paused projects: ' + ', '.join(sorted(paused_active)))
         targets = requested_target_branches()
         if targets is not None:
             ignored = sorted(targets - set(projects))

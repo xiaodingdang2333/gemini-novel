@@ -8,8 +8,9 @@
     "authoritative_timer": "novel-production-dispatcher-autowatch.timer",
     "direct_dispatcher_timer_role": "FALLBACK_ONLY_DISABLED_WHEN_PARALLEL_CONTROL_PLANE_ACTIVE",
     "parallel_supervisor_boot_enable": "FORBIDDEN",
-    "validation_concurrency": "UP_TO_N_ACTIVE_PROJECTS",
-    "promotion_concurrency": 1
+    "validation_concurrency": "UP_TO_2_ACTIVE_PROJECTS",
+    "promotion_concurrency": 1,
+    "per_project_concurrency": 1
   },
   "execution": {
     "validation_mode": "BLOCKED_ONLY",
@@ -45,5 +46,31 @@
     "verifier": "server-integration/runtime/verify_parallel_control_plane.py",
     "installed_drift_result": "INFRASTRUCTURE_CONFIG_DRIFT",
     "drift_behavior": "FAIL_CLOSED_BEFORE_WATCH_OR_PROMOTION"
+  },
+  "resource_guards": {
+    "max_worktrees_per_project": 1,
+    "max_runner_mib_per_project": 1024,
+    "min_free_gib_for_new_source_workspace": 8,
+    "min_free_gib_for_new_worktree": 5,
+    "duplicate_clean_worktree": "AUTO_REMOVE",
+    "duplicate_dirty_or_in_use_worktree": "PRESERVE_AND_BLOCK",
+    "runner_quota_exceeded": "FAIL_CLOSED"
+  },
+  "project_automation_control": {
+    "control_file": "workflow/PROJECT_AUTOMATION_CONTROL.json",
+    "pause_scope": "SERVER_AUTOMATION_ONLY",
+    "pause_preserves": [
+      "ACTIVE_PRODUCTION",
+      "production_branch",
+      "project_files",
+      "drafts",
+      "formal_prose",
+      "review_evidence"
+    ],
+    "paused_project_scheduler_action": "FILTER_BEFORE_SOURCE_RUNNER_WORKTREE_CREATION",
+    "paused_project_business_commit_action": "CHECKPOINT_REMOTE_HEAD_WITHOUT_PROJECT_VALIDATION",
+    "resume_action": "CONTINUE_FROM_REMOTE_PROJECT_STATE",
+    "pause_cleanup": "WAIT_CURRENT_RUN_THEN_REMOVE_CLEAN_MANAGED_CACHES",
+    "dirty_or_in_use_cleanup": "PRESERVE_AND_BLOCK"
   }
 }
