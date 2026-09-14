@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1",
   "scanner_version": "ai-texture-scanner-1.0.0",
-  "result": "BLOCKED",
+  "result": "PASS",
   "range": "CH031",
-  "generated_at": "2026-09-14T10:38:32.836435+00:00",
+  "generated_at": "2026-09-14T10:42:33.796121+00:00",
   "chapter_sha256": {
-    "CH031": "576e0c17de8d01478c855c7a8e6c30f5cdd3a4b10dae9669b9079bd1ebdc19bd"
+    "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0"
   },
   "recent_formal_sha256": {
     "CH011": "fa588b7ef7a30161db87ce76198094062f4a67313532039162a0d4dfa17d6800",
@@ -31,33 +31,16 @@
   },
   "prose_structure_metrics": {
     "CH031": {
-      "paragraphs": 204,
-      "dialogue_only_paragraphs": 72,
-      "dialogue_paragraph_ratio": 0.3529,
-      "max_dialogue_only_short_run": 7,
-      "max_all_short_paragraph_run": 12,
-      "max_short_qa_run": 7,
-      "max_short_qa_question_turns": 3
+      "paragraphs": 184,
+      "dialogue_only_paragraphs": 58,
+      "dialogue_paragraph_ratio": 0.3152,
+      "max_dialogue_only_short_run": 3,
+      "max_all_short_paragraph_run": 7,
+      "max_short_qa_run": 3,
+      "max_short_qa_question_turns": 2
     }
   },
-  "hard_findings": [
-    {
-      "code": "VISUAL_PAGE_FRAGMENTATION",
-      "severity": "HARD",
-      "chapter": "CH031",
-      "location": "paragraph_run",
-      "evidence": "max_all_short_paragraph_run=12",
-      "message": "连续短段达到12段及以上，页面视觉碎片化。"
-    },
-    {
-      "code": "SHORT_QA_CHAIN",
-      "severity": "HARD",
-      "chapter": "CH031",
-      "location": "paragraph:40",
-      "evidence": "short_dialogue_run=7;question_turns=3",
-      "message": "连续短纯对白中出现机械问答链，缺少动作、场景、认知或后果载体。"
-    }
-  ],
+  "hard_findings": [],
   "warnings": [],
   "hard_warning_codes": [],
   "external_ai_detector_authority": "OBSERVATION_ONLY_NOT_A_PASS_BLOCK_GATE"

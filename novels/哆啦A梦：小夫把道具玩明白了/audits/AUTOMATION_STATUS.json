@@ -3,8 +3,8 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/哆啦A梦：小夫把道具玩明白了",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "bbf362e3f6b5ebae91765dd41d89b7e71fc1ba07",
-  "source_commit": "bbf362e3f6b5ebae91765dd41d89b7e71fc1ba07",
+  "input_commit": "7c8e5ecb6893a4b051fd5a8e2661451aaeefb0f8",
+  "source_commit": "7c8e5ecb6893a4b051fd5a8e2661451aaeefb0f8",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
@@ -13,21 +13,14 @@
   "formal_until_after": 30,
   "discovered_range": "CH031-CH031",
   "requested_range": "CH031-CH031",
-  "processed_range": null,
+  "processed_range": "CH031-CH031",
   "promoted_range": null,
-  "status": "BLOCKED",
-  "first_blocked_chapter": "CH031",
-  "blocking_reasons": [
-    "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH031",
-    "AI_TEXTURE:SHORT_QA_CHAIN:CH031"
-  ],
-  "batch_first_blocked_chapter": "CH031",
-  "batch_blocking_reasons": [
-    "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH031",
-    "AI_TEXTURE:SHORT_QA_CHAIN:CH031"
-  ],
-  "chapter_results": [],
-  "validation_results": [
+  "status": "MACHINE_CHECKED",
+  "first_blocked_chapter": null,
+  "blocking_reasons": [],
+  "batch_first_blocked_chapter": null,
+  "batch_blocking_reasons": [],
+  "chapter_results": [
     {
       "chapter": "CH031",
       "draft_path": "草稿/CH031_会找东西的盒子，不告诉你在哪.md",
@@ -45,7 +38,7 @@
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "8a77696292df3ca81bb6ee82825ca687b53d05508d41f33673f3cd450a4a2406"
+        "body_sha256": "a8e4b0cd7bb867a9d01453682084ebc772795c91a1d8aa764e58ff7dfb06ccbc"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
@@ -167,8 +160,8 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH031_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "2c81d5f856f5b12eae385546678f474c37acbbf34b07f1fd25960aea2eed29f9",
-        "draft_sha256": "576e0c17de8d01478c855c7a8e6c30f5cdd3a4b10dae9669b9079bd1ebdc19bd",
+        "receipt_sha256": "9bf0973a11b4cb31bdaa334ffcb1ee0c7d517f5fc6b04b0fb5ad558807fd53c5",
+        "draft_sha256": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -177,92 +170,166 @@
       "reasons": []
     }
   ],
-  "fingerprint": "c24cb2b03e0fef2d7f13a99c976b9e3ed8379aabc5c7b7f2c97e6e442b445004",
+  "validation_results": [
+    {
+      "chapter": "CH031",
+      "draft_path": "草稿/CH031_会找东西的盒子，不告诉你在哪.md",
+      "task_path": "章节合同/CH031_CONTRACT.json",
+      "authorization_path": "章节授权/CH031_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH031_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 3373,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "a8e4b0cd7bb867a9d01453682084ebc772795c91a1d8aa764e58ff7dfb06ccbc"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 3373,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "受限能力不是靠规则说明硬讲，而是通过延长线失踪、私人箱子不能乱开、二元灯结果和人工追查逐步让读者理解。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH030章末“只恢复一个窄功能”，维护窗异常和“不增加新未来用途”均继续有效；CH021—CH030建立的普通流程没有被道具回归清零。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫先嫌功能太弱又迅速寻找价值；哆啦A梦守授权，静香守隐私责任，出木杉限定证据含义，胖虎看执行，大雄从普通人“不知道还该不该继续找”的体验补出功能价值。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "道具亮相的反差→四重限制→真实延长线事件→灯不亮改变搜索路径→人工找回→重新设计流程→“两个一起？”钩子，事件推进连续且下一章期待明确。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "核心爽点不是神奇定位，而是一个“不在”的结果突然让三处无效搜索和私人箱子翻查全部停止；限制本身转化成了剧情与价值。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "黄色找物盒沿用本项目既有设定，本章的范围确认、社区延长线和流程重设计均为当前项目原创因果，没有复制原作连续桥段或其他同人原创内容。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有财富数字升级、无限复制或万能找物，反而主动削弱道具能力并让普通记录承担主要解决过程。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "“在/不在”“不能自动获得搜别处的权利”等边界都通过口语和现场动作表达，读者无需理解技术术语即可跟上。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符3373，处于2800—3400合同范围；本章有明确新机制、真实案例、角色碰撞和CH032强钩子。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "哆啦A梦恢复黄色找物盒的受限“范围确认”模式：只处理原已批准社区服务中的已登记目标，只能回答目标是否仍在负责人事先划定的授权区域内，不提供方向、距离或具体位置。",
+            "受限模式仍由哆啦A梦本人操作并保留停止权；临时照片、家庭物品、新地点和付费优先均不能因此获得权限。",
+            "区民会馆一卷已登记黄色延长线在归还后失去位置记录，团队先按登记册、最后操作人和现场搬运痕迹完成普通排查，再把器材间、儿童活动室和舞台后台列为本次授权确认范围。",
+            "找物盒给出“目标不在已确认范围内”的结果，使团队停止继续开柜和触碰志愿者私人箱子，转而追查物品如何离开该范围。",
+            "团队通过灯架搬运线索、侧门值班桌和清洁人员回忆，最终在外侧储物棚的小推车上人工找到黄色延长线；未来能力没有直接给出位置。",
+            "团队形成受限功能的第一版接法：先查普通记录，再由负责人划定授权区域；普通办法仍无法确认时才做范围确认；在与不在分别进入不同普通流程。",
+            "团队明确“在范围内”也不是具体位置证明，不能据此指认某只柜子或某个人的私人物品；“不在范围内”也不会自动授予搜索其他地点的权限。",
+            "小夫从嫌弃功能被砍得只剩半个，推进到认识有限能力也能通过边界设计产生价值，并在章末偷偷写下“两个一起？”。"
+          ],
+          "debts_opened": [
+            "CH032需要处理小夫提出的跨功能组合想法，并让技术可行性与社会风险第一次在正式评审中正面冲突。"
+          ],
+          "debts_resolved": [
+            "CH030章末“只从原已批准社区独立请求中恢复一个狭窄不完整功能”的承诺得到兑现，且没有恢复完整找物兜底。"
+          ],
+          "character_state_changes": [
+            "小夫开始从追求完整神奇结果转向思考有限能力怎样嵌入普通流程；他仍本能想扩展用途，但能够接受功能价值来自减少无效搜索和避免越界。"
+          ],
+          "relationship_state_changes": [
+            "哆啦A梦继续掌握未来道具操作权和停止权，其他五人则第一次围绕一个被主动削弱的未来能力共同定义可用边界，决策开始明显从小夫单点想法转向多人修正。"
+          ],
+          "knowledge_changes": [
+            "团队确认“确认不在某个授权范围”本身也有服务价值，因为它能及时终止无效翻找并保护未授权区域和私人物品。",
+            "团队确认二元范围结果不是位置证明：未来能力输出越少，后续普通调查、权限边界和责任记录越不能省略。"
+          ],
+          "tasks_opened": [
+            "CH032讨论两个各自受限的功能能否组合，并建立技术可行之外的社会风险评审。"
+          ],
+          "tasks_resolved": [
+            "完成受限找物能力的第一次真实接回、现场验证和服务流程重设计。"
+          ],
+          "foreshadowing_opened": [
+            "小夫在流程纸角落写下“两个一起？”，预示跨功能组合将成为下一章冲突来源。"
+          ],
+          "foreshadowing_resolved": [
+            "CH030最后哆啦A梦口袋里“有东西但不能随便用”的悬念落地为只有范围确认能力的黄色找物盒。"
+          ],
+          "promises_opened": [
+            "未来能力即使重新接入，也必须保持既有地点、已登记对象、负责人发起、哆啦A梦操作和不得自动扩权等边界。"
+          ],
+          "promises_resolved": [
+            "兑现“不会因为恢复支持就回到万能兜底”的阶段承诺：本章找回延长线依然依靠登记、询问和人工追查。"
+          ],
+          "causal_links_added": [
+            "CH030证明无核心道具也能运行，使哆啦A梦愿意恢复一个极窄能力；能力被削弱后，团队被迫把未来结果变成普通流程中的一个分支条件。",
+            "一次“不在范围内”的二元结果避免了继续翻找私人箱子，也让小夫产生“不同有限功能能否组合”的新冲动，直接触发CH032。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH031_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "9bf0973a11b4cb31bdaa334ffcb1ee0c7d517f5fc6b04b0fb5ad558807fd53c5",
+        "draft_sha256": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    }
+  ],
+  "fingerprint": "7ff439757b6eb27509f129d8dd40378cd8acf76569effd40215ee43bc8fe3d4f",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-14T10:38:32.840049+00:00",
+  "checked_at": "2026-09-14T10:42:33.800421+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "797755c0c7843e8841a3e5f493f50797bf9a21421de8fcfa726bc3aa01413d90",
+  "project_state_sha256": "a53fdf237cf5b916b32f3e72573fe0ae679a8420490a9c512fbe868a1a96769d",
   "runner_version": "unified-novel-dispatcher-0.2.0",
-  "quality_extension_results": {
-    "schema_version": "1.0",
-    "quality_extension_version": "quality-extension-1.0.0",
-    "status": "BLOCKED",
-    "range": "CH031",
-    "legacy_default": false,
-    "chapter_title_gate_required": true,
-    "config": {
-      "opening_review_required": false,
-      "initial_boundaries": [
-        10
-      ],
-      "stable_interval": 10,
-      "recent_formal_window": 20,
-      "hard_warning_codes": [],
-      "web_session_handoff_interval": 0
-    },
-    "project_requirements": {
-      "schema_version": "1.0",
-      "policy_version": "project-requirements-1.0.0",
-      "status": "PASS",
-      "enabled": true,
-      "is_empty": false,
-      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
-      "source_files": [
-        {
-          "path": "项目级要求/同人版权与角色一致性要求.md",
-          "sha256": "b3dcf88cdf416d37e7a367b0814f19cc93ee763898d3be60e8309980bb032f2c",
-          "byte_count": 1458
-        },
-        {
-          "path": "项目级要求/经营与未来道具边界要求.md",
-          "sha256": "a5dbf8a4653ec54ec5ed0c236c49384fa5daef1e3533dcf068981387be542918",
-          "byte_count": 1381
-        }
-      ],
-      "structured_overrides": {},
-      "blocking_reasons": [],
-      "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
-      "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1"
-    },
-    "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
-    "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
-    "project_requirements_compliance": {
-      "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH031.json",
-      "sha256": "5fd8b6010d86dd476be2eff723f0506d78a80e143482344b8863d4dce7f20777",
-      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
-      "chapter_sha256": {
-        "CH031": "576e0c17de8d01478c855c7a8e6c30f5cdd3a4b10dae9669b9079bd1ebdc19bd"
-      }
-    },
-    "chapter_title_gate": {
-      "ref": "audits/CHAPTER_TITLE_GATE_CH031.json",
-      "sha256": "81362fa8107b9fd09c85f812a24a5c75c5c7879f49c8c4f27380198093425ff1",
-      "result": "PASS",
-      "warning_count": 0
-    },
-    "ai_texture_scan": {
-      "ref": "audits/AI_TEXTURE_SCAN_CH031.json",
-      "sha256": "3dcef77f2490ba130020855ad4fb41de817c57e3118d2a89878f6c7e79e94c6a",
-      "result": "BLOCKED",
-      "warning_count": 0
-    },
-    "isolated_review": {
-      "required": false,
-      "reason": null,
-      "deferred": false,
-      "evidence": null
-    },
-    "blocking_reasons": [
-      "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH031",
-      "AI_TEXTURE:SHORT_QA_CHAIN:CH031"
-    ],
-    "warnings": [],
-    "chapter_sha256": {
-      "CH031": "576e0c17de8d01478c855c7a8e6c30f5cdd3a4b10dae9669b9079bd1ebdc19bd"
-    },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH031_d8d15bf38393dd32.json",
-    "receipt_sha256": "142cbc391760c14e790255f2856323376e150f66f5e539a3159658872e44dbcc"
-  }
+  "machine_checkpoint_kind": "IN_PROGRESS",
+  "machine_checkpoint_due": false,
+  "server_codex_due": false,
+  "formal_promotion_deferred": true
 }
