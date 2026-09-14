@@ -3,8 +3,8 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/哆啦A梦：小夫把道具玩明白了",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "5b3a68b795d0a94cc6ff5c17789174018110de47",
-  "source_commit": "5b3a68b795d0a94cc6ff5c17789174018110de47",
+  "input_commit": "f234baf3d2b9cc88b87527a43110a4a48f4fa9e6",
+  "source_commit": "f234baf3d2b9cc88b87527a43110a4a48f4fa9e6",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
@@ -18,15 +18,11 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH021",
   "blocking_reasons": [
-    "ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED",
-    "ISOLATED_REVIEW_CIRCUIT_OPENED",
-    "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "batch_first_blocked_chapter": "CH021",
   "batch_blocking_reasons": [
-    "ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED",
-    "ISOLATED_REVIEW_CIRCUIT_OPENED",
-    "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -1516,10 +1512,10 @@
       "reasons": []
     }
   ],
-  "fingerprint": "9433bfa8fe6d662474041dedcd0e1271dc5989b8987b689fb9bfbdf696277928",
+  "fingerprint": "5c7736ae10b147dae351fc582fcbf799b473b1f14ba8baddb630c81122bb3d60",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-13T18:48:54.447972+00:00",
+  "checked_at": "2026-09-14T09:46:40.866935+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "aef1573febef2e7cdd349bc4e79e393b80803ddc0a56c5fb441c54e5b422bbb8",
@@ -1600,12 +1596,16 @@
       "required": true,
       "reason": "STABLE_BOUNDARY_CH030",
       "deferred": false,
-      "evidence": null
+      "evidence": {
+        "ref": "audits/ISOLATED_CODEX_REVIEW_CH021_CH030.json",
+        "sha256": "be7cb388c17a7310185cea75af167f82e48dc085e8d7e2bf035da1d9ef5b6234",
+        "result": "TARGETED_REVISION_REQUIRED",
+        "review_reason": "STABLE_BOUNDARY_CH030",
+        "executor": "codex-cli-0.153.4:configured-default-model"
+      }
     },
     "blocking_reasons": [
-      "ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED",
-      "ISOLATED_REVIEW_CIRCUIT_OPENED",
-      "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"
+      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
     ],
     "warnings": [],
     "chapter_sha256": {
@@ -1620,7 +1620,7 @@
       "CH029": "ee9592868338b430e4a6c7eb0a32641e1a5ab1965c27d628dbe327673323abd9",
       "CH030": "0254ce2ad3e02faf7c1addee98a16d3604d4a8c5c3393b71a7e28d261eb7de7d"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH021_CH030_c3e008daf2415535.json",
-    "receipt_sha256": "5a36f2748620f51cf671a0816c5627f72d8395081d8d496016e38bcc3984f8bc"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH021_CH030_71da05b455835a7f.json",
+    "receipt_sha256": "86e4520216aadc07f034fd94d2d6949c1a1b10831000839c6b59943f5b28f576"
   }
 }
