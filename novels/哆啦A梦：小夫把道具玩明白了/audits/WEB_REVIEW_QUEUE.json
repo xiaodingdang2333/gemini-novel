@@ -2,23 +2,25 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH031-CH040",
   "context_range": "CH030-CH041",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "7c8e5ecb6893a4b051fd5a8e2661451aaeefb0f8",
-    "fingerprint": "7ff439757b6eb27509f129d8dd40378cd8acf76569effd40215ee43bc8fe3d4f",
-    "requested_range": "CH031-CH031",
+    "source_commit": "71f95f40bf5e8bc6289a6e6501555fca051fd4d6",
+    "fingerprint": "097fc8a918c6813281681edd9ecf2400f56e6133e834c8905be3b42445062564",
+    "requested_range": "CH031-CH032",
     "promoted_range": null,
     "formal_until": 30,
-    "first_blocked_chapter": null,
-    "blocking_reasons": []
+    "first_blocked_chapter": "CH031",
+    "blocking_reasons": [
+      "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+    ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
       "CH031": {
         "draft_ref": "草稿/CH031_会找东西的盒子，不告诉你在哪.md",
@@ -26,14 +28,31 @@
         "raw_sha256": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
         "byte_count": 10515,
         "line_count": 369
+      },
+      "CH032": {
+        "draft_ref": "草稿/CH032_技术通过，方案没过.md",
+        "status": "BOUND",
+        "raw_sha256": "b06989718ecfef4040fbf557def87a92c255825ab12937c0abb7b6c73964f65a",
+        "byte_count": 10396,
+        "line_count": 196
       }
     },
     "chapter_sha256": {
-      "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0"
+      "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
+      "CH032": "b06989718ecfef4040fbf557def87a92c255825ab12937c0abb7b6c73964f65a"
     },
-    "candidate_batch_sha256": "e94f78f123b81f2b15d821199ef7e3381a95108416249b9af148f7ce07130352",
-    "requirements_sha256": null,
-    "expected_project_requirements_compliance": null,
+    "candidate_batch_sha256": "f9585f5a508835d503a3308a2e14d3816275e9da1254dae8d1daf5032c848340",
+    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "expected_project_requirements_compliance": {
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH031_CH032.json",
+      "range": "CH031_CH032",
+      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+      "chapter_sha256": {
+        "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
+        "CH032": "b06989718ecfef4040fbf557def87a92c255825ab12937c0abb7b6c73964f65a"
+      },
+      "required_result": "PASS"
+    },
     "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",

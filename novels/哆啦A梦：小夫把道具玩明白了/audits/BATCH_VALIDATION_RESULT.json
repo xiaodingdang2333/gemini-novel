@@ -2,15 +2,17 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "source_commit": "7c8e5ecb6893a4b051fd5a8e2661451aaeefb0f8",
-  "fingerprint": "7ff439757b6eb27509f129d8dd40378cd8acf76569effd40215ee43bc8fe3d4f",
-  "requested_range": "CH031-CH031",
+  "source_commit": "71f95f40bf5e8bc6289a6e6501555fca051fd4d6",
+  "fingerprint": "097fc8a918c6813281681edd9ecf2400f56e6133e834c8905be3b42445062564",
+  "requested_range": "CH031-CH032",
   "promoted_range": null,
   "formal_until_before": 30,
   "formal_until_after": 30,
-  "status": "MACHINE_CHECKED",
-  "first_blocked_chapter": null,
-  "blocking_reasons": [],
+  "status": "BLOCKED",
+  "first_blocked_chapter": "CH031",
+  "blocking_reasons": [
+    "PROJECT_REQUIREMENTS_COMPLIANCE_RECEIPT_MISSING"
+  ],
   "chapter_results": [
     {
       "chapter": "CH031",
@@ -166,13 +168,167 @@
         "byte_count": 10515,
         "line_count": 369
       }
+    },
+    {
+      "chapter": "CH032",
+      "draft_path": "草稿/CH032_技术通过，方案没过.md",
+      "task_path": "章节合同/CH032_CONTRACT.json",
+      "authorization_path": "章节授权/CH032_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH032_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 3393,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "f46ff8cd465cdfcadcf74f77d82b5d6498549b5f3d369bca68ce0b62f357b2ef"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 3393,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "冲突通过登记簿、田边名字、三种模拟和纸面评审推进，没有把制度要求写成说明书。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH031“两个一起？”；找物盒仍只保留原社区授权的范围确认，未增加未来用途。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫先抢效率、被追问后仍不断缩方案；出木杉只证明可行，静香抓误伤，大雄代入普通用户，胖虎追问谁能停，哆啦A梦守授权。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "组合提案→技术证明→姓名误伤→三种模拟→第一次正式评审→整体否决→“谁能否决？”形成CH033直接钩子。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "核心反转是两个单独无责的结果并排后会让人自行补成责任指认，使“技术通过，方案没过”成为本章真实事件结论。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "沿用本项目既有角色和找物盒边界；组合评审、田边假设和制度冲突均为当前项目原创因果。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有引入万能系统、财富升级或新未来神器，而是让功能组合因社会风险被否决。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "“能接”和“能用”的区别通过人物争论与模拟案例表达，普通读者无需技术背景即可理解。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符3393，处于2800—3400合同范围；冲突集中、角色参与完整，章末有明确下一问。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "小夫提出把受限范围确认与现有借用/交接记录、普通通知步骤组合，以减少重复翻记录和人工电话，但没有申请或实际启用第二个未来道具。",
+            "出木杉证明已登记物品编号、范围确认结果和最后有效交接记录在技术上可以接成数据流，且无需解释未来技术原理；他同时明确“能接”不等于“能用”。",
+            "静香和大雄指出，范围结果与最后经手人姓名并排后，旁人可能把“最后有记录的人”误读成“弄丢物品的人”，产生新的指认和误伤风险。",
+            "团队只用CH031既有范围结果和旧登记簿做三种纸面模拟，没有实际调用找物盒验证组合方案。",
+            "团队形成第一张正式组合评审纸，检查要解决的问题、技术条件、信息与判断权变化、失败与误判代价、停止与回滚方式。",
+            "哆啦A梦确认技术上可以连接，但因团队尚无防止记录被当成责任判断的机制，不授权该组合进入真实服务。",
+            "CH032章末团队发现正式评审仍缺少最终决策规则，小夫写下“谁能否决？”，直接推进CH033。"
+          ],
+          "debts_opened": [
+            "CH033需要回答正式评审中谁拥有否决权，并建立五人否决机制而不让小夫继续保有绝对决策权。"
+          ],
+          "debts_resolved": [
+            "CH031章末“两个一起？”的跨功能组合想法已被完整讨论，并首次区分技术可行与社会可接受。"
+          ],
+          "character_state_changes": [
+            "小夫仍本能追求省时间和功能组合，但第一次亲手保留一张“技术可行、整体不通过”的评审结果，没有靠换说法强推上线。"
+          ],
+          "relationship_state_changes": [
+            "出木杉不再只是替小夫证明方案可行，静香、大雄和胖虎分别从误伤、普通用户感受和现场停止权改写结论；哆啦A梦仍掌握未来能力最终授权。"
+          ],
+          "knowledge_changes": [
+            "团队确认两个单独受限、各自不直接指认责任的结果，在组合展示后仍可能被人自动补成更强因果，因此组合风险不能只看单项能力。",
+            "技术可行性评审必须与信息权、误判代价和停止回滚分开检查；免责声明不能自动消除被突出姓名造成的社会判断。"
+          ],
+          "tasks_opened": [
+            "CH033建立清晰的否决与停止决策规则。"
+          ],
+          "tasks_resolved": [
+            "完成第一次跨功能组合技术验证与正式整体评审。"
+          ],
+          "foreshadowing_opened": [
+            "评审纸最后的“谁能否决？”预示小夫决策权将在CH033被制度化约束。"
+          ],
+          "foreshadowing_resolved": [
+            "CH031纸角的“两个一起？”在CH032落地为范围确认与普通记录/通知的组合评审。"
+          ],
+          "promises_opened": [
+            "以后多功能组合至少先经过技术、信息权、误判代价和停止回滚评审，不能因为技术能接就直接上线。"
+          ],
+          "promises_resolved": [
+            "本章没有扩大找物盒授权，也没有用第二个未来功能绕过CH031的范围限制。"
+          ],
+          "causal_links_added": [
+            "CH031证明受限能力可作为普通流程条件，小夫因此想把它与现有记录连接；连接后姓名与范围结果的并排展示制造了单项能力不存在的社会风险。",
+            "正式评审否决了技术可行方案，却暴露团队还没有最终否决规则，因而自然进入CH033。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH032_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "63a133358009e678b81cea8e779a4e1f3c51163e11d12295d8d77a6eb4556f22",
+        "draft_sha256": "b06989718ecfef4040fbf557def87a92c255825ab12937c0abb7b6c73964f65a",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": [],
+      "draft_binding": {
+        "draft_ref": "草稿/CH032_技术通过，方案没过.md",
+        "status": "BOUND",
+        "raw_sha256": "b06989718ecfef4040fbf557def87a92c255825ab12937c0abb7b6c73964f65a",
+        "byte_count": 10396,
+        "line_count": 196
+      }
     }
   ],
-  "checked_at": "2026-09-14T10:42:33.800421+00:00",
+  "checked_at": "2026-09-14T15:17:51.661468+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
       "CH031": {
         "draft_ref": "草稿/CH031_会找东西的盒子，不告诉你在哪.md",
@@ -180,14 +336,31 @@
         "raw_sha256": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
         "byte_count": 10515,
         "line_count": 369
+      },
+      "CH032": {
+        "draft_ref": "草稿/CH032_技术通过，方案没过.md",
+        "status": "BOUND",
+        "raw_sha256": "b06989718ecfef4040fbf557def87a92c255825ab12937c0abb7b6c73964f65a",
+        "byte_count": 10396,
+        "line_count": 196
       }
     },
     "chapter_sha256": {
-      "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0"
+      "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
+      "CH032": "b06989718ecfef4040fbf557def87a92c255825ab12937c0abb7b6c73964f65a"
     },
-    "candidate_batch_sha256": "e94f78f123b81f2b15d821199ef7e3381a95108416249b9af148f7ce07130352",
-    "requirements_sha256": null,
-    "expected_project_requirements_compliance": null,
+    "candidate_batch_sha256": "f9585f5a508835d503a3308a2e14d3816275e9da1254dae8d1daf5032c848340",
+    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "expected_project_requirements_compliance": {
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH031_CH032.json",
+      "range": "CH031_CH032",
+      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+      "chapter_sha256": {
+        "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
+        "CH032": "b06989718ecfef4040fbf557def87a92c255825ab12937c0abb7b6c73964f65a"
+      },
+      "required_result": "PASS"
+    },
     "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",
