@@ -13,8 +13,10 @@ import time
 from pathlib import Path
 from typing import Any
 
-REPO = Path(os.environ.get('NOVEL_SOURCE_REPO', str(Path(__file__).resolve().parents[2]))).resolve()
-STATE_ROOT = Path(os.environ.get('NOVEL_PARALLEL_STATE_ROOT', str(Path.home() / '.local/state/novel-production-parallel'))).expanduser().resolve()
+_repo_env = os.environ.get('NOVEL_SOURCE_REPO')
+REPO = Path(_repo_env).expanduser().resolve() if _repo_env else Path('/home/admin/chatgpt-novel-production-system').resolve()
+_state_env = os.environ.get('NOVEL_PARALLEL_STATE_ROOT')
+STATE_ROOT = Path(_state_env).expanduser().resolve() if _state_env else (Path.home() / '.local/state/novel-production-parallel').resolve()
 SOURCE_ROOT = STATE_ROOT / 'sources'
 RUNNER_ROOT = STATE_ROOT / 'runners'
 LOG_ROOT = STATE_ROOT / 'logs'
@@ -24,6 +26,11 @@ MAX_PARALLEL = int(os.environ.get('NOVEL_MAX_PARALLEL_PROJECTS', '3'))
 SUP_LOCK = STATE_ROOT / 'supervisor.lock'
 PROMO_LOCK = STATE_ROOT / 'promotion.lock'
 CODEX_WRAPPER = '/usr/local/sbin/novel-codex-serialized'
+TARGET_BRANCHES_FILE = Path(os.environ.get('NOVEL_TARGET_BRANCHES_FILE', '/var/lib/novel-dispatcher-autowatch/supervisor-targets-v1.txt'))
+TARGET_FILE_MAX_AGE_SECONDS = int(os.environ.get('NOVEL_TARGET_FILE_MAX_AGE_SECONDS', '600'))
+MIN_FREE_GIB = float(os.environ.get('NOVEL_MIN_FREE_GIB', '8'))
+MAX_USED_PERCENT = float(os.environ.get('NOVEL_MAX_USED_PERCENT', '80'))
+LOG_RETENTION_DAYS = int(os.environ.get('NOVEL_LOG_RETENTION_DAYS', '14'))
 
 for p in (STATE_ROOT, SOURCE_ROOT, RUNNER_ROOT, LOG_ROOT, SYNC_ROOT):
     p.mkdir(parents=True, exist_ok=True)
@@ -31,6 +38,55 @@ for p in (STATE_ROOT, SOURCE_ROOT, RUNNER_ROOT, LOG_ROOT, SYNC_ROOT):
 
 def log(msg: str) -> None:
     print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] [parallel-dispatcher] {msg}", flush=True)
+
+
+def disk_snapshot() -> tuple[float, float]:
+    usage = shutil.disk_usage(REPO)
+    free_gib = usage.free / (1024 ** 3)
+    used_percent = (usage.used / usage.total * 100) if usage.total else 100.0
+    return free_gib, used_percent
+
+
+def assert_disk_capacity(stage: str) -> None:
+    free_gib, used_percent = disk_snapshot()
+    if free_gib < MIN_FREE_GIB or used_percent >= MAX_USED_PERCENT:
+        raise RuntimeError(
+            f"DISK_SPACE_GUARD:{stage}:free_gib={free_gib:.2f}:"
+            f"used_percent={used_percent:.1f}:required_free_gib={MIN_FREE_GIB:.1f}:"
+            f"max_used_percent={MAX_USED_PERCENT:.1f}"
+        )
+
+
+def requested_target_branches() -> set[str] | None:
+    if not TARGET_BRANCHES_FILE.is_file():
+        return None
+    try:
+        age = time.time() - TARGET_BRANCHES_FILE.stat().st_mtime
+        if age > TARGET_FILE_MAX_AGE_SECONDS:
+            log(f"ignore stale target file: {TARGET_BRANCHES_FILE} age={age:.0f}s")
+            return None
+        lines = [line.strip() for line in TARGET_BRANCHES_FILE.read_text(encoding='utf-8').splitlines() if line.strip()]
+    except OSError as exc:
+        raise RuntimeError(f"TARGET_BRANCH_FILE_READ_FAILED:{TARGET_BRANCHES_FILE}:{exc}") from exc
+    if not lines or lines == ['ALL']:
+        return None
+    invalid = [line for line in lines if not line.startswith('novel/')]
+    if invalid:
+        raise RuntimeError('TARGET_BRANCH_FILE_INVALID:' + ','.join(invalid))
+    return set(lines)
+
+
+def cleanup_old_logs() -> int:
+    cutoff = time.time() - max(LOG_RETENTION_DAYS, 1) * 86400
+    removed = 0
+    for path in LOG_ROOT.glob('*.log'):
+        try:
+            if path.stat().st_mtime < cutoff:
+                path.unlink()
+                removed += 1
+        except FileNotFoundError:
+            continue
+    return removed
 
 
 def run(args: list[str], cwd: Path | None = None, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
@@ -116,7 +172,118 @@ def worker_runner(branch: str) -> Path:
     return RUNNER_ROOT / slug(branch)
 
 
+def _registered_worktrees(src: Path) -> list[Path]:
+    cp = git('worktree', 'list', '--porcelain', cwd=src)
+    if cp.returncode:
+        raise RuntimeError(f"WORKTREE_LIST_FAILED:{src}:{cp.stderr.strip()}")
+    out: list[Path] = []
+    for line in cp.stdout.splitlines():
+        if line.startswith('worktree '):
+            out.append(Path(line[len('worktree '):]).resolve())
+    return out
+
+
+def cleanup_workspace(src: Path, runner: Path, label: str) -> tuple[bool, str]:
+    if not src.exists() and not runner.exists():
+        return True, 'ABSENT'
+    if not (src / '.git').exists():
+        if src.exists():
+            return False, f'PRESERVED_UNMANAGED_SOURCE:{label}:{src}'
+        if runner.exists():
+            worktrees = runner / 'worktrees'
+            if worktrees.exists() and any(worktrees.iterdir()):
+                return False, f'PRESERVED_ORPHAN_RUNNER_WORKTREES:{label}:{runner}'
+            shutil.rmtree(runner)
+            return True, 'REMOVED_ORPHAN_RUNNER_STATE'
+        return True, 'ABSENT'
+
+    git('worktree', 'prune', cwd=src)
+    try:
+        registered = _registered_worktrees(src)
+    except Exception as exc:
+        return False, f'PRESERVED_WORKTREE_LIST_ERROR:{label}:{exc}'
+
+    managed: list[Path] = []
+    runner_resolved = runner.resolve()
+    src_resolved = src.resolve()
+    for worktree in registered:
+        if worktree == src_resolved:
+            continue
+        try:
+            under_runner = runner_resolved == worktree.parent or runner_resolved in worktree.parents
+        except OSError:
+            under_runner = False
+        if not under_runner:
+            return False, f'PRESERVED_EXTERNAL_WORKTREE:{label}:{worktree}'
+        status = git('status', '--porcelain', cwd=worktree)
+        if status.returncode:
+            return False, f'PRESERVED_WORKTREE_STATUS_ERROR:{label}:{worktree}:{status.stderr.strip()}'
+        if status.stdout.strip():
+            return False, f'PRESERVED_DIRTY_WORKTREE:{label}:{worktree}'
+        managed.append(worktree)
+
+    source_status = git('status', '--porcelain', cwd=src)
+    if source_status.returncode:
+        return False, f'PRESERVED_SOURCE_STATUS_ERROR:{label}:{source_status.stderr.strip()}'
+    if source_status.stdout.strip():
+        return False, f'PRESERVED_DIRTY_SOURCE:{label}:{src}'
+
+    for worktree in managed:
+        cp = git('worktree', 'remove', '--force', str(worktree), cwd=src)
+        if cp.returncode:
+            return False, f'PRESERVED_WORKTREE_REMOVE_FAILED:{label}:{worktree}:{cp.stderr.strip()}'
+    git('worktree', 'prune', cwd=src)
+    if runner.exists():
+        shutil.rmtree(runner)
+    shutil.rmtree(src)
+    return True, 'REMOVED_CLEAN_WORKSPACE'
+
+
+def cleanup_worker(branch: str) -> tuple[bool, str]:
+    return cleanup_workspace(worker_source(branch), worker_runner(branch), branch)
+
+
+def cleanup_existing_caches() -> dict[str, str]:
+    results: dict[str, str] = {}
+    source_names: set[str] = set()
+    for src in sorted(SOURCE_ROOT.iterdir()):
+        if not src.is_dir() or src.name == '_promotion':
+            continue
+        source_names.add(src.name)
+        ok, detail = cleanup_workspace(src, RUNNER_ROOT / src.name, f'cache:{src.name}')
+        results[src.name] = detail
+        if not ok:
+            raise RuntimeError(detail)
+    for runner in sorted(RUNNER_ROOT.iterdir()):
+        if not runner.is_dir() or runner.name in source_names:
+            continue
+        worktrees = runner / 'worktrees'
+        if worktrees.exists() and any(worktrees.iterdir()):
+            raise RuntimeError(f'PRESERVED_ORPHAN_RUNNER_WORKTREES:cache:{runner}')
+        shutil.rmtree(runner)
+        results[runner.name] = 'REMOVED_ORPHAN_RUNNER_STATE'
+    return results
+
+
+def cleanup_promotion_source() -> tuple[bool, str]:
+    p = SOURCE_ROOT / '_promotion'
+    if not p.exists():
+        return True, 'ABSENT'
+    if not (p / '.git').exists():
+        return False, f'PRESERVED_UNMANAGED_PROMOTION_SOURCE:{p}'
+    registered = _registered_worktrees(p)
+    external = [wt for wt in registered if wt != p.resolve()]
+    if external:
+        return False, 'PRESERVED_PROMOTION_WORKTREES:' + ','.join(str(x) for x in external)
+    status = git('status', '--porcelain', cwd=p)
+    if status.returncode or status.stdout.strip():
+        return False, f'PRESERVED_DIRTY_PROMOTION_SOURCE:{p}'
+    shutil.rmtree(p)
+    return True, 'REMOVED_CLEAN_PROMOTION_SOURCE'
+
+
 def refresh_worker(branch: str) -> Path:
+    assert_disk_capacity(f'prepare:{branch}')
     src = worker_source(branch)
     if not (src / '.git').exists():
         if src.exists():
@@ -237,6 +404,7 @@ def validation_ready(branch: str, project_path: str, result: dict[str, Any]) -> 
 
 
 def promotion_clone() -> Path:
+    assert_disk_capacity('promotion-clone')
     p = SOURCE_ROOT / '_promotion'
     if not (p / '.git').exists():
         if p.exists(): shutil.rmtree(p)
@@ -304,25 +472,70 @@ def main() -> int:
         fcntl.flock(fd.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
         log('another supervisor is already running'); return 0
-    summary: dict[str, Any] = {'supervisor_version':'parallel-supervisor-v7-canonical-protocol-guard','started_at':time.time(),'max_parallel_projects':MAX_PARALLEL,'max_parallel_isolated_reviews':1,'promotion_concurrency':1,'validation':{},'promotion':{}}
+    summary: dict[str, Any] = {'supervisor_version':'parallel-supervisor-v8-workspace-lifecycle-guard','started_at':time.time(),'max_parallel_projects':MAX_PARALLEL,'max_parallel_isolated_reviews':1,'promotion_concurrency':1,'pre_validation_sync':{},'validation':{},'promotion':{},'cleanup':{},'startup_gc':{}}
     retry_needed=False; infra=False
     try:
-        refresh_control(); projects=active_projects(); branches=list(projects); log('active production branches: ' + (', '.join(branches) if branches else '(none)'))
+        refresh_control()
+        summary['startup_gc'] = cleanup_existing_caches()
+        startup_promo_ok, startup_promo_detail = cleanup_promotion_source()
+        summary['startup_promotion_cleanup'] = startup_promo_detail
+        if not startup_promo_ok:
+            raise RuntimeError(startup_promo_detail)
+        summary['old_logs_removed'] = cleanup_old_logs()
+        assert_disk_capacity('supervisor-start')
+        projects = active_projects()
+        targets = requested_target_branches()
+        if targets is not None:
+            ignored = sorted(targets - set(projects))
+            if ignored:
+                log('ignore non-active target branches: ' + ', '.join(ignored))
+            projects = {branch: path for branch, path in projects.items() if branch in targets}
+            summary['target_scope'] = sorted(targets)
+        else:
+            summary['target_scope'] = 'ALL_ACTIVE'
+        branches=list(projects); log('selected production branches: ' + (', '.join(branches) if branches else '(none)'))
         if not branches: return 0
+        synced_projects: dict[str, str] = {}
+        for branch in branches:
+            ok, detail = sync_main(branch)
+            summary['pre_validation_sync'][branch] = detail
+            log(f'pre-validation sync {branch}: {detail}')
+            if ok:
+                synced_projects[branch] = projects[branch]
+            else:
+                retry_needed=True; infra=True
+        projects = synced_projects
+        branches = list(projects)
+        if not branches:
+            raise RuntimeError('NO_BRANCH_READY_AFTER_MAIN_SYNC')
         with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_PARALLEL) as pool:
             future_map={pool.submit(run_entry,branch,'BLOCKED_ONLY'):branch for branch in branches}
             for future in concurrent.futures.as_completed(future_map):
                 branch=future_map[future]
-                try: result=future.result()
-                except Exception as exc: result={'status':'INTERNAL_ERROR','blocking_reasons':[f'SUPERVISOR_WORKER_EXCEPTION:{exc}'],'_returncode':1}
-                summary['validation'][branch]=result; log(f"validate {branch}: {result.get('status')} {result.get('blocking_reasons', [])}")
-                try: ready=validation_ready(branch,projects[branch],result)
-                except Exception as exc:
-                    summary['validation'][branch]['promotion_readiness_error']=str(exc); log(f'promotion readiness failed {branch}: {exc}'); retry_needed=True; infra=True; continue
-                if not ready: continue
-                completed,branch_retry=promote_branch(branch,projects[branch],result,summary)
-                if branch_retry: retry_needed=True; infra=True
-                elif completed: log(f'promotion completed without infrastructure error: {branch}')
+                try:
+                    try: result=future.result()
+                    except Exception as exc: result={'status':'INTERNAL_ERROR','blocking_reasons':[f'SUPERVISOR_WORKER_EXCEPTION:{exc}'],'_returncode':1}
+                    summary['validation'][branch]=result; log(f"validate {branch}: {result.get('status')} {result.get('blocking_reasons', [])}")
+                    try: ready=validation_ready(branch,projects[branch],result)
+                    except Exception as exc:
+                        summary['validation'][branch]['promotion_readiness_error']=str(exc); log(f'promotion readiness failed {branch}: {exc}'); retry_needed=True; infra=True; continue
+                    if not ready: continue
+                    completed,branch_retry=promote_branch(branch,projects[branch],result,summary)
+                    if branch_retry: retry_needed=True; infra=True
+                    elif completed: log(f'promotion completed without infrastructure error: {branch}')
+                finally:
+                    try:
+                        clean_ok, clean_detail = cleanup_worker(branch)
+                    except Exception as exc:
+                        clean_ok, clean_detail = False, f'WORKSPACE_CLEANUP_EXCEPTION:{branch}:{exc}'
+                    summary['cleanup'][branch] = clean_detail
+                    log(f'cleanup {branch}: {clean_detail}')
+                    if not clean_ok:
+                        retry_needed=True; infra=True
+        promo_ok, promo_detail = cleanup_promotion_source()
+        summary['promotion_cleanup'] = promo_detail
+        if not promo_ok:
+            log('promotion cleanup warning: ' + promo_detail); retry_needed=True; infra=True
         try: refresh_control()
         except Exception as exc:
             summary['canonical_refresh_warning']=str(exc); log('warning: ' + str(exc)); retry_needed=True; infra=True
