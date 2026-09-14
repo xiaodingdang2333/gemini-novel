@@ -13,8 +13,10 @@ import time
 from pathlib import Path
 from typing import Any
 
-REPO = Path(os.environ.get('NOVEL_SOURCE_REPO', str(Path(__file__).resolve().parents[2]))).resolve()
-STATE_ROOT = Path(os.environ.get('NOVEL_PARALLEL_STATE_ROOT', str(Path.home() / '.local/state/novel-production-parallel'))).expanduser().resolve()
+_repo_env = os.environ.get('NOVEL_SOURCE_REPO')
+REPO = Path(_repo_env).expanduser().resolve() if _repo_env else Path('/home/admin/chatgpt-novel-production-system').resolve()
+_state_env = os.environ.get('NOVEL_PARALLEL_STATE_ROOT')
+STATE_ROOT = Path(_state_env).expanduser().resolve() if _state_env else (Path.home() / '.local/state/novel-production-parallel').resolve()
 SOURCE_ROOT = STATE_ROOT / 'sources'
 RUNNER_ROOT = STATE_ROOT / 'runners'
 LOG_ROOT = STATE_ROOT / 'logs'
