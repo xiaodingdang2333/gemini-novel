@@ -459,7 +459,7 @@ def promote_branch(branch: str, project_path: str, validation_result: dict[str, 
         if result.get('_returncode') != 0 or result.get('status') == 'INTERNAL_ERROR':
             slot['retry_needed'] = True; return False, True
         reasons = {str(x) for x in (result.get('blocking_reasons') or [])}
-        if 'PROMOTION_DISABLED_BY_MODE' in reasons:
+        if result.get('status') != 'PASS' or reasons:
             slot['retry_needed'] = True; return False, True
         slot['retry_needed'] = False; return True, False
     finally:
