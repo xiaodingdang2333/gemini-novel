@@ -187,12 +187,15 @@ def cleanup_workspace(src: Path, runner: Path, label: str) -> tuple[bool, str]:
     if not (src / '.git').exists():
         if src.exists():
             return False, f'PRESERVED_UNMANAGED_SOURCE:{label}:{src}'
-        if runner.exists() and any(runner.iterdir()):
-            return False, f'PRESERVED_ORPHAN_RUNNER:{label}:{runner}'
         if runner.exists():
-            runner.rmdir()
-        return True, 'REMOVED_EMPTY_ORPHAN_RUNNER'
+            worktrees = runner / 'worktrees'
+            if worktrees.exists() and any(worktrees.iterdir()):
+                return False, f'PRESERVED_ORPHAN_RUNNER_WORKTREES:{label}:{runner}'
+            shutil.rmtree(runner)
+            return True, 'REMOVED_ORPHAN_RUNNER_STATE'
+        return True, 'ABSENT'
 
+    git('worktree', 'prune', cwd=src)
     try:
         registered = _registered_worktrees(src)
     except Exception as exc:
@@ -252,10 +255,11 @@ def cleanup_existing_caches() -> dict[str, str]:
     for runner in sorted(RUNNER_ROOT.iterdir()):
         if not runner.is_dir() or runner.name in source_names:
             continue
-        if any(runner.iterdir()):
-            raise RuntimeError(f'PRESERVED_ORPHAN_RUNNER:cache:{runner}')
-        runner.rmdir()
-        results[runner.name] = 'REMOVED_EMPTY_ORPHAN_RUNNER'
+        worktrees = runner / 'worktrees'
+        if worktrees.exists() and any(worktrees.iterdir()):
+            raise RuntimeError(f'PRESERVED_ORPHAN_RUNNER_WORKTREES:cache:{runner}')
+        shutil.rmtree(runner)
+        results[runner.name] = 'REMOVED_ORPHAN_RUNNER_STATE'
     return results
 
 
@@ -398,6 +402,7 @@ def validation_ready(branch: str, project_path: str, result: dict[str, Any]) -> 
 
 
 def promotion_clone() -> Path:
+    assert_disk_capacity('promotion-clone')
     p = SOURCE_ROOT / '_promotion'
     if not (p / '.git').exists():
         if p.exists(): shutil.rmtree(p)
@@ -465,11 +470,15 @@ def main() -> int:
         fcntl.flock(fd.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
         log('another supervisor is already running'); return 0
-    summary: dict[str, Any] = {'supervisor_version':'parallel-supervisor-v8-workspace-lifecycle-guard','started_at':time.time(),'max_parallel_projects':MAX_PARALLEL,'max_parallel_isolated_reviews':1,'promotion_concurrency':1,'validation':{},'promotion':{},'cleanup':{},'startup_gc':{}}
+    summary: dict[str, Any] = {'supervisor_version':'parallel-supervisor-v8-workspace-lifecycle-guard','started_at':time.time(),'max_parallel_projects':MAX_PARALLEL,'max_parallel_isolated_reviews':1,'promotion_concurrency':1,'pre_validation_sync':{},'validation':{},'promotion':{},'cleanup':{},'startup_gc':{}}
     retry_needed=False; infra=False
     try:
         refresh_control()
         summary['startup_gc'] = cleanup_existing_caches()
+        startup_promo_ok, startup_promo_detail = cleanup_promotion_source()
+        summary['startup_promotion_cleanup'] = startup_promo_detail
+        if not startup_promo_ok:
+            raise RuntimeError(startup_promo_detail)
         summary['old_logs_removed'] = cleanup_old_logs()
         assert_disk_capacity('supervisor-start')
         projects = active_projects()
@@ -484,6 +493,19 @@ def main() -> int:
             summary['target_scope'] = 'ALL_ACTIVE'
         branches=list(projects); log('selected production branches: ' + (', '.join(branches) if branches else '(none)'))
         if not branches: return 0
+        synced_projects: dict[str, str] = {}
+        for branch in branches:
+            ok, detail = sync_main(branch)
+            summary['pre_validation_sync'][branch] = detail
+            log(f'pre-validation sync {branch}: {detail}')
+            if ok:
+                synced_projects[branch] = projects[branch]
+            else:
+                retry_needed=True; infra=True
+        projects = synced_projects
+        branches = list(projects)
+        if not branches:
+            raise RuntimeError('NO_BRANCH_READY_AFTER_MAIN_SYNC')
         with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_PARALLEL) as pool:
             future_map={pool.submit(run_entry,branch,'BLOCKED_ONLY'):branch for branch in branches}
             for future in concurrent.futures.as_completed(future_map):
