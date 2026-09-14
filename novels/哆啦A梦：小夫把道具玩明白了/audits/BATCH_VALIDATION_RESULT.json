@@ -2,16 +2,16 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "source_commit": "1192cfa27f164c83b49b1401cd263b1eae3f24f9",
-  "fingerprint": "9739e80fda20e29957c56de8a52b31198eebca875418c9c9ff671db404ebc9ea",
+  "source_commit": "067f7eab0574301601a9e52001aa21d69be9bb8a",
+  "fingerprint": "b343f600f4a295b72e35fe3b6714d4c160f11f31a21931eeaa67baf166844fd9",
   "requested_range": "CH021-CH030",
   "promoted_range": null,
   "formal_until_before": 20,
   "formal_until_after": 20,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH021",
+  "first_blocked_chapter": null,
   "blocking_reasons": [
-    "PROMOTION_PREFLIGHT_FAILED:PromotionFinalizeError:P0_PROSE_BLOCKED:{\"chapter\":\"CH023\",\"metrics\":{\"body_chars_non_whitespace\":2957,\"dialogue_led_paragraph_ratio\":0.2653,\"duplicated_long_paragraphs\":0,\"paragraph_count\":98,\"prompt_leak\":true,\"short_paragraph_le40_ratio\":0.7551}}"
+    "PROMOTION_DISABLED_BY_MODE"
   ],
   "chapter_results": [
     {
@@ -330,17 +330,17 @@
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2957,
+        "measured": 2960,
         "minimum": 2800,
         "maximum": 3400,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "7514aa13af2544e831efb08d82efbb60d18883c6291bfea1e79adcbd96180de1"
+        "body_sha256": "c02e2ab73024016a3457dda23ba8e7794a3d5402afea2f53e050ec7cc2b84d9b"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2957,
+        "measured": 2960,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -410,7 +410,7 @@
             "小夫准备把CH022三张普通岗位标准复印给志愿者时，试图把特殊辅助流程也写得更细，被哆啦A梦追问外部岗位是否真的需要知道批准细节。",
             "活动负责人用两份互相冲突且无法确认最后更新时间的旧记录做真实测试，田边和宫本完成普通核对后仍无法确认位置，于是停止猜测、保留记录并把事项转交负责人。",
             "团队明确外部岗位只需要知道触发条件、停止动作、已核对到哪一步、应保留什么记录和交给活动负责人，不需要知道未来原理、维护异常或哆啦A梦内部批准逻辑。",
-            "田边和宫本通过四张模拟卡区分普通处理与停止转交：卡破、日期漏填可按普通标准处理；记录冲突和用户要求未写入交付说明的新用途必须停止并转交。",
+            "田边和宫本通过四张模拟卡区分普通处理与停止转交：卡破、日期漏填可按普通标准处理；记录冲突，以及有人要求保证未写入交付说明的新用途时，必须停止并转交。",
             "公开岗位纸新增统一转交框：无法确认时停止猜测、记录现象、保留原记录、交活动负责人，并禁止替用户承诺未写入交付说明的结果。",
             "普通岗位材料与负责人留存记录被分开放置；家庭位置板新用途没有被重新纳入未来辅助，既有社区授权边界未扩大。",
             "章末大雄翻出既有异常表，指出异常时早已记录用户影响，但新普通岗位纸遗漏了这一栏；团队确认旧规则在岗位扩张时没有同步迁移。"
@@ -457,8 +457,8 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH023_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "40e946e9a8c558485358bc97c92aca15d7c1c62c5a65adc31956bfcadb4b6232",
-        "draft_sha256": "e1bfe76454eeb2f920f1a801a1e97d75db4b488bced6594d02cff19df56a0711",
+        "receipt_sha256": "6f9971c18ac16ca3616609e75209ae923e5dcf43563caa510a94223d5f2f0eac",
+        "draft_sha256": "79ea4a3663f82c6b70059dbb7f4de0362d397ac8210ac2fe00885fe977151210",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -468,8 +468,8 @@
       "draft_binding": {
         "draft_ref": "草稿/CH023_这一栏不能教.md",
         "status": "BOUND",
-        "raw_sha256": "e1bfe76454eeb2f920f1a801a1e97d75db4b488bced6594d02cff19df56a0711",
-        "byte_count": 9057,
+        "raw_sha256": "79ea4a3663f82c6b70059dbb7f4de0362d397ac8210ac2fe00885fe977151210",
+        "byte_count": 9066,
         "line_count": 197
       }
     },
@@ -1570,7 +1570,7 @@
       }
     }
   ],
-  "checked_at": "2026-09-14T10:23:40.266010+00:00",
+  "checked_at": "2026-09-14T10:27:34.501593+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
@@ -1593,8 +1593,8 @@
       "CH023": {
         "draft_ref": "草稿/CH023_这一栏不能教.md",
         "status": "BOUND",
-        "raw_sha256": "e1bfe76454eeb2f920f1a801a1e97d75db4b488bced6594d02cff19df56a0711",
-        "byte_count": 9057,
+        "raw_sha256": "79ea4a3663f82c6b70059dbb7f4de0362d397ac8210ac2fe00885fe977151210",
+        "byte_count": 9066,
         "line_count": 197
       },
       "CH024": {
@@ -1650,7 +1650,7 @@
     "chapter_sha256": {
       "CH021": "96681a66c5e1c5814c2a0415693c73007a8987a97489c1a7dc330a75c66d78de",
       "CH022": "9a72c14af45e2de51674038529d9c7ac56556ba941768d1e56afc59997b8ac19",
-      "CH023": "e1bfe76454eeb2f920f1a801a1e97d75db4b488bced6594d02cff19df56a0711",
+      "CH023": "79ea4a3663f82c6b70059dbb7f4de0362d397ac8210ac2fe00885fe977151210",
       "CH024": "426f0f63024e80a0ae5759f2a65c928f7e30b77646cab146bd5d5affd0640b62",
       "CH025": "ece89655e646637fd0379a38b79bf410ace790e9538c8fd046c450fcb7766cb9",
       "CH026": "1ba5daeb69a1ae0f3a9c57744d8b25f18abae821116c3208f037b298717f1597",
@@ -1659,7 +1659,7 @@
       "CH029": "ee9592868338b430e4a6c7eb0a32641e1a5ab1965c27d628dbe327673323abd9",
       "CH030": "7069f281fe8ec54824b0a52f0f97443284fca1eae3a95e1f72580b1de8092f3b"
     },
-    "candidate_batch_sha256": "2e611c70a349e8d9a29864e84f0177026d9b254d595359d346aea43f56d2ed4a",
+    "candidate_batch_sha256": "0742d2bfcf2b31b1f8be352025d318b83dbffa1b5f271f9c790cab6199285568",
     "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
     "expected_project_requirements_compliance": {
       "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH021_CH030.json",
@@ -1668,7 +1668,7 @@
       "chapter_sha256": {
         "CH021": "96681a66c5e1c5814c2a0415693c73007a8987a97489c1a7dc330a75c66d78de",
         "CH022": "9a72c14af45e2de51674038529d9c7ac56556ba941768d1e56afc59997b8ac19",
-        "CH023": "e1bfe76454eeb2f920f1a801a1e97d75db4b488bced6594d02cff19df56a0711",
+        "CH023": "79ea4a3663f82c6b70059dbb7f4de0362d397ac8210ac2fe00885fe977151210",
         "CH024": "426f0f63024e80a0ae5759f2a65c928f7e30b77646cab146bd5d5affd0640b62",
         "CH025": "ece89655e646637fd0379a38b79bf410ace790e9538c8fd046c450fcb7766cb9",
         "CH026": "1ba5daeb69a1ae0f3a9c57744d8b25f18abae821116c3208f037b298717f1597",
