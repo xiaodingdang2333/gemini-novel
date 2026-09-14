@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "policy_id": "CHAPTER_TITLE_GATE_V1",
-  "status": "PASS",
+  "status": "BLOCKED",
   "chapters": [
     {
       "chapter": "CH021",
@@ -416,7 +416,10 @@
       ],
       "receipt_present": true,
       "score_total": 95,
-      "blocking_reasons": [],
+      "blocking_reasons": [
+        "TITLE_REVIEW_PROSE_SHA_MISMATCH:CH028",
+        "TITLE_REVIEW_BYTE_COUNT_MISMATCH:CH028"
+      ],
       "warnings": []
     },
     {
@@ -520,7 +523,10 @@
       ],
       "receipt_present": true,
       "score_total": 95,
-      "blocking_reasons": [],
+      "blocking_reasons": [
+        "TITLE_REVIEW_PROSE_SHA_MISMATCH:CH030",
+        "TITLE_REVIEW_BYTE_COUNT_MISMATCH:CH030"
+      ],
       "warnings": []
     }
   ],
@@ -564,6 +570,11 @@
     "type_count": 6,
     "warnings": []
   },
-  "blocking_reasons": [],
+  "blocking_reasons": [
+    "TITLE_REVIEW_PROSE_SHA_MISMATCH:CH028",
+    "TITLE_REVIEW_BYTE_COUNT_MISMATCH:CH028",
+    "TITLE_REVIEW_PROSE_SHA_MISMATCH:CH030",
+    "TITLE_REVIEW_BYTE_COUNT_MISMATCH:CH030"
+  ],
   "warnings": []
 }

@@ -42,8 +42,9 @@
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
   "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
   "project_requirements_compliance": {
-    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH021_CH030.json",
-    "sha256": "94a21b5c1f5cfb0969a0cca0b0214215fa3a9b91e566ffccf13fd9dc9c16cb5a",
+    "schema_version": "1.0",
+    "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
+    "range": "CH021_CH030",
     "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
     "chapter_sha256": {
       "CH021": "96681a66c5e1c5814c2a0415693c73007a8987a97489c1a7dc330a75c66d78de",
@@ -56,17 +57,29 @@
       "CH028": "26ab4a127d5bdf0cfd9fe56dded9bee231a7e98b866623c9bdd30a1675de7547",
       "CH029": "ee9592868338b430e4a6c7eb0a32641e1a5ab1965c27d628dbe327673323abd9",
       "CH030": "0254ce2ad3e02faf7c1addee98a16d3604d4a8c5c3393b71a7e28d261eb7de7d"
-    }
+    },
+    "reviewed_by": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW",
+    "reviewed_at": "2026-09-13T18:28:03.183565+00:00",
+    "result": "PASS",
+    "findings": [
+      "根据服务器十章独立审查的定向修订要求，仅修改CH022—CH026、CH028—CH030候选正文；CH001—CH020锁定历史正文未改写。",
+      "CH023—CH024已恢复与CH008/CH010既有知识连续性：用户影响并非首次发现，而是旧异常字段没有迁入普通岗位记录；公交案例改为另一名活动室普通复核用户，不再与CH021上门邻居交付冲突。",
+      "CH026旧广告传播改为复印、转递和公告板澄清，CH030找物线索改为照片、便条和同行者回忆，保持20世纪背景。",
+      "CH028重复编号来源、A31—A39九箱倒查链已经闭合，并按CH009既有责任规则将1200円整单收费归零，同时核实被耽误用户无额外实际损失。",
+      "CH029纪念徽章明确为上一轮回拨漏筛的待确认旧咨询而非合法兜底预约；CH030让田边和宫本独立完成周六教学并正确转交异常，补足外部岗位持续运行证据。",
+      "CH030补记公司样品观察仍未排定，并明确维护窗异常未解决、不增加新未来用途；下一阶段仅讨论原已批准社区独立请求中的狭窄功能，不扩大未来能力边界。",
+      "本轮仍未向番茄或其他平台上传、公开发布正文，publication_upload_status保持MANUAL_UPLOAD_ONLY。"
+    ]
   },
   "chapter_title_gate": {
     "ref": "audits/CHAPTER_TITLE_GATE_CH021_CH030.json",
-    "sha256": "225d4b87e8640dc99dd209aba232c024f957bdd07f65b3d85973e65ab81892bb",
-    "result": "PASS",
+    "sha256": "01551ff3d1532666e69a630da86438e5617fbe83fd77758c8127e8aba9cfd100",
+    "result": "BLOCKED",
     "warning_count": 0
   },
   "ai_texture_scan": {
     "ref": "audits/AI_TEXTURE_SCAN_CH021_CH030.json",
-    "sha256": "71ee16f81346fa290ec0fbef75ff7b8e9a1c80865fee757cc89e3357b092c6df",
+    "sha256": "5850e2b074138bc1776e0d6d0fdfcfb3a54d316be5b0a29ed470084094dba73c",
     "result": "PASS",
     "warning_count": 0
   },
@@ -74,16 +87,18 @@
     "required": true,
     "reason": "STABLE_BOUNDARY_CH030",
     "deferred": false,
-    "evidence": {
-      "ref": "audits/ISOLATED_CODEX_REVIEW_CH021_CH030.json",
-      "sha256": "be7cb388c17a7310185cea75af167f82e48dc085e8d7e2bf035da1d9ef5b6234",
-      "result": "TARGETED_REVISION_REQUIRED",
-      "review_reason": "STABLE_BOUNDARY_CH030",
-      "executor": "codex-cli-0.153.4:configured-default-model"
-    }
+    "evidence": null
   },
   "blocking_reasons": [
-    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH028",
+    "BATCH_WORKING_MEMORY_REVIEW_SHA_MISMATCH:CH028",
+    "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH030",
+    "BATCH_WORKING_MEMORY_REVIEW_SHA_MISMATCH:CH030",
+    "TITLE_REVIEW_PROSE_SHA_MISMATCH:CH028",
+    "TITLE_REVIEW_BYTE_COUNT_MISMATCH:CH028",
+    "TITLE_REVIEW_PROSE_SHA_MISMATCH:CH030",
+    "TITLE_REVIEW_BYTE_COUNT_MISMATCH:CH030",
+    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
   ],
   "warnings": [],
   "chapter_sha256": {
@@ -94,11 +109,11 @@
     "CH025": "ece89655e646637fd0379a38b79bf410ace790e9538c8fd046c450fcb7766cb9",
     "CH026": "1ba5daeb69a1ae0f3a9c57744d8b25f18abae821116c3208f037b298717f1597",
     "CH027": "90250f80ceaf38823c01f37c97163077c29797157968c29fa7f404b19bcb4a95",
-    "CH028": "26ab4a127d5bdf0cfd9fe56dded9bee231a7e98b866623c9bdd30a1675de7547",
+    "CH028": "60da53c968d4ab26da4e676114d990ef43a08560c4616b0de926826e8b4933a3",
     "CH029": "ee9592868338b430e4a6c7eb0a32641e1a5ab1965c27d628dbe327673323abd9",
-    "CH030": "0254ce2ad3e02faf7c1addee98a16d3604d4a8c5c3393b71a7e28d261eb7de7d"
+    "CH030": "7069f281fe8ec54824b0a52f0f97443284fca1eae3a95e1f72580b1de8092f3b"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH021_CH030_71da05b455835a7f.json",
-  "receipt_sha256": "86e4520216aadc07f034fd94d2d6949c1a1b10831000839c6b59943f5b28f576",
-  "generated_at": "2026-09-14T09:46:40.865743+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH021_CH030_255d531d7143d2e9.json",
+  "receipt_sha256": "339270a9e518d34bc258b3eae8f4250984968e428546f785b1b25c631a6022ab",
+  "generated_at": "2026-09-14T09:52:12.869845+00:00"
 }

@@ -2,8 +2,8 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "source_commit": "f234baf3d2b9cc88b87527a43110a4a48f4fa9e6",
-  "fingerprint": "5c7736ae10b147dae351fc582fcbf799b473b1f14ba8baddb630c81122bb3d60",
+  "source_commit": "e8eff2dd242a3f4bd28dd717cbb4037758d1d4bc",
+  "fingerprint": "c13e213f0120c4cc7af5c471332c698d8cc966dbbef600a456ed8bda79dcd2b1",
   "requested_range": "CH021-CH030",
   "promoted_range": null,
   "formal_until_before": 20,
@@ -11,7 +11,15 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH021",
   "blocking_reasons": [
-    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH028",
+    "BATCH_WORKING_MEMORY_REVIEW_SHA_MISMATCH:CH028",
+    "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH030",
+    "BATCH_WORKING_MEMORY_REVIEW_SHA_MISMATCH:CH030",
+    "TITLE_REVIEW_PROSE_SHA_MISMATCH:CH028",
+    "TITLE_REVIEW_BYTE_COUNT_MISMATCH:CH028",
+    "TITLE_REVIEW_PROSE_SHA_MISMATCH:CH030",
+    "TITLE_REVIEW_BYTE_COUNT_MISMATCH:CH030",
+    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
   ],
   "chapter_results": [
     {
@@ -1109,17 +1117,17 @@
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 3120,
+        "measured": 3122,
         "minimum": 2800,
         "maximum": 3400,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "4bb049c54bb49604a1ab62896adc95b2a4054225db78d0f1cd62e073526840c0"
+        "body_sha256": "2620acf86ad0c75780455e23241fa259b06a92dc738456f18f588aa621875b38"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 3120,
+        "measured": 3122,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -1240,8 +1248,8 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH028_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "016bb98546a4a2bdff6974695079d36c9ce6d9b2bb64c37785adf0a5173c3dcf",
-        "draft_sha256": "26ab4a127d5bdf0cfd9fe56dded9bee231a7e98b866623c9bdd30a1675de7547",
+        "receipt_sha256": "e40496b42604dc2983f1d7f015d366b128879d8aa8efe86174710818fe3b058e",
+        "draft_sha256": "60da53c968d4ab26da4e676114d990ef43a08560c4616b0de926826e8b4933a3",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1251,8 +1259,8 @@
       "draft_binding": {
         "draft_ref": "草稿/CH028_十七分钟，1200円归零.md",
         "status": "BOUND",
-        "raw_sha256": "26ab4a127d5bdf0cfd9fe56dded9bee231a7e98b866623c9bdd30a1675de7547",
-        "byte_count": 9571,
+        "raw_sha256": "60da53c968d4ab26da4e676114d990ef43a08560c4616b0de926826e8b4933a3",
+        "byte_count": 9577,
         "line_count": 319
       }
     },
@@ -1423,17 +1431,17 @@
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 3252,
+        "measured": 3246,
         "minimum": 2800,
         "maximum": 3400,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "7509284898dda1267a3aaec2e505921cc84d39772147a821ec5e114de2f4d978"
+        "body_sha256": "9f71680e3315881a42290fad7228a0d326370c01eb5f586f53ed372e5f02c0c2"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 3252,
+        "measured": 3246,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -1553,8 +1561,8 @@
         "required_revisions": [],
         "limitation": null,
         "receipt_path": "章节审查/CH030_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "24d352cfe97bbad030f6db631d4d830698900ab0a0b4bf6207af4f34a53a29dc",
-        "draft_sha256": "0254ce2ad3e02faf7c1addee98a16d3604d4a8c5c3393b71a7e28d261eb7de7d",
+        "receipt_sha256": "6ca9cdbc9b8984b4a1259813e4fce69e1890d36e373543e8eb255c8e7f4d273f",
+        "draft_sha256": "7069f281fe8ec54824b0a52f0f97443284fca1eae3a95e1f72580b1de8092f3b",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1564,17 +1572,17 @@
       "draft_binding": {
         "draft_ref": "草稿/CH030_没了道具，生意没停.md",
         "status": "BOUND",
-        "raw_sha256": "0254ce2ad3e02faf7c1addee98a16d3604d4a8c5c3393b71a7e28d261eb7de7d",
-        "byte_count": 9956,
+        "raw_sha256": "7069f281fe8ec54824b0a52f0f97443284fca1eae3a95e1f72580b1de8092f3b",
+        "byte_count": 9958,
         "line_count": 237
       }
     }
   ],
-  "checked_at": "2026-09-14T09:46:40.866935+00:00",
+  "checked_at": "2026-09-14T09:52:12.871311+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
       "CH021": {
         "draft_ref": "草稿/CH021_三张订单，一张桌子.md",
@@ -1628,8 +1636,8 @@
       "CH028": {
         "draft_ref": "草稿/CH028_十七分钟，1200円归零.md",
         "status": "BOUND",
-        "raw_sha256": "26ab4a127d5bdf0cfd9fe56dded9bee231a7e98b866623c9bdd30a1675de7547",
-        "byte_count": 9571,
+        "raw_sha256": "60da53c968d4ab26da4e676114d990ef43a08560c4616b0de926826e8b4933a3",
+        "byte_count": 9577,
         "line_count": 319
       },
       "CH029": {
@@ -1642,8 +1650,8 @@
       "CH030": {
         "draft_ref": "草稿/CH030_没了道具，生意没停.md",
         "status": "BOUND",
-        "raw_sha256": "0254ce2ad3e02faf7c1addee98a16d3604d4a8c5c3393b71a7e28d261eb7de7d",
-        "byte_count": 9956,
+        "raw_sha256": "7069f281fe8ec54824b0a52f0f97443284fca1eae3a95e1f72580b1de8092f3b",
+        "byte_count": 9958,
         "line_count": 237
       }
     },
@@ -1655,11 +1663,11 @@
       "CH025": "ece89655e646637fd0379a38b79bf410ace790e9538c8fd046c450fcb7766cb9",
       "CH026": "1ba5daeb69a1ae0f3a9c57744d8b25f18abae821116c3208f037b298717f1597",
       "CH027": "90250f80ceaf38823c01f37c97163077c29797157968c29fa7f404b19bcb4a95",
-      "CH028": "26ab4a127d5bdf0cfd9fe56dded9bee231a7e98b866623c9bdd30a1675de7547",
+      "CH028": "60da53c968d4ab26da4e676114d990ef43a08560c4616b0de926826e8b4933a3",
       "CH029": "ee9592868338b430e4a6c7eb0a32641e1a5ab1965c27d628dbe327673323abd9",
-      "CH030": "0254ce2ad3e02faf7c1addee98a16d3604d4a8c5c3393b71a7e28d261eb7de7d"
+      "CH030": "7069f281fe8ec54824b0a52f0f97443284fca1eae3a95e1f72580b1de8092f3b"
     },
-    "candidate_batch_sha256": "84da3ed213eaf5fb6ea78e095d14f8722632f7e4e5cfbd1d801d9fa838b08774",
+    "candidate_batch_sha256": "2e611c70a349e8d9a29864e84f0177026d9b254d595359d346aea43f56d2ed4a",
     "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
     "expected_project_requirements_compliance": {
       "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH021_CH030.json",
@@ -1673,9 +1681,9 @@
         "CH025": "ece89655e646637fd0379a38b79bf410ace790e9538c8fd046c450fcb7766cb9",
         "CH026": "1ba5daeb69a1ae0f3a9c57744d8b25f18abae821116c3208f037b298717f1597",
         "CH027": "90250f80ceaf38823c01f37c97163077c29797157968c29fa7f404b19bcb4a95",
-        "CH028": "26ab4a127d5bdf0cfd9fe56dded9bee231a7e98b866623c9bdd30a1675de7547",
+        "CH028": "60da53c968d4ab26da4e676114d990ef43a08560c4616b0de926826e8b4933a3",
         "CH029": "ee9592868338b430e4a6c7eb0a32641e1a5ab1965c27d628dbe327673323abd9",
-        "CH030": "0254ce2ad3e02faf7c1addee98a16d3604d4a8c5c3393b71a7e28d261eb7de7d"
+        "CH030": "7069f281fe8ec54824b0a52f0f97443284fca1eae3a95e1f72580b1de8092f3b"
       },
       "required_result": "PASS"
     },
