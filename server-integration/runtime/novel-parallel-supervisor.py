@@ -283,9 +283,9 @@ def cleanup_promotion_source() -> tuple[bool, str]:
 
 
 def refresh_worker(branch: str) -> Path:
-    assert_disk_capacity(f'prepare:{branch}')
     src = worker_source(branch)
     if not (src / '.git').exists():
+        assert_disk_capacity(f'prepare:{branch}')
         if src.exists():
             shutil.rmtree(src)
         cp = run(['git', 'clone', '--reference-if-able', str(REPO), ORIGIN, str(src)])
@@ -404,9 +404,9 @@ def validation_ready(branch: str, project_path: str, result: dict[str, Any]) -> 
 
 
 def promotion_clone() -> Path:
-    assert_disk_capacity('promotion-clone')
     p = SOURCE_ROOT / '_promotion'
     if not (p / '.git').exists():
+        assert_disk_capacity('promotion-clone')
         if p.exists(): shutil.rmtree(p)
         cp = run(['git','clone','--reference-if-able',str(REPO),ORIGIN,str(p)])
         if cp.returncode: raise RuntimeError('PROMOTION_SOURCE_CLONE_FAILED:' + cp.stderr.strip())
