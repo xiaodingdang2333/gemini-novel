@@ -55,5 +55,22 @@
     "duplicate_clean_worktree": "AUTO_REMOVE",
     "duplicate_dirty_or_in_use_worktree": "PRESERVE_AND_BLOCK",
     "runner_quota_exceeded": "FAIL_CLOSED"
+  },
+  "project_automation_control": {
+    "control_file": "workflow/PROJECT_AUTOMATION_CONTROL.json",
+    "pause_scope": "SERVER_AUTOMATION_ONLY",
+    "pause_preserves": [
+      "ACTIVE_PRODUCTION",
+      "production_branch",
+      "project_files",
+      "drafts",
+      "formal_prose",
+      "review_evidence"
+    ],
+    "paused_project_scheduler_action": "FILTER_BEFORE_SOURCE_RUNNER_WORKTREE_CREATION",
+    "paused_project_business_commit_action": "CHECKPOINT_REMOTE_HEAD_WITHOUT_PROJECT_VALIDATION",
+    "resume_action": "CONTINUE_FROM_REMOTE_PROJECT_STATE",
+    "pause_cleanup": "WAIT_CURRENT_RUN_THEN_REMOVE_CLEAN_MANAGED_CACHES",
+    "dirty_or_in_use_cleanup": "PRESERVE_AND_BLOCK"
   }
 }
