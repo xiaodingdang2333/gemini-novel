@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -33,6 +34,9 @@ class SubprocessGitBackend:
         self.runner_root = runner_root.resolve()
         self.remote = remote
         self.worktrees_root = self.runner_root / "worktrees"
+        self.max_worktrees_per_runner = max(1, int(os.environ.get("NOVEL_MAX_WORKTREES_PER_PROJECT", "1")))
+        self.min_free_gib_for_worktree = float(os.environ.get("NOVEL_MIN_FREE_GIB_FOR_WORKTREE", "5"))
+        self.max_runner_mib = max(128, int(os.environ.get("NOVEL_MAX_RUNNER_MIB", "1024")))
 
     def _git(self, *args: str, cwd: Path | None = None, check: bool = True) -> subprocess.CompletedProcess[str]:
         env = os.environ.copy()
@@ -201,6 +205,119 @@ class SubprocessGitBackend:
         safe = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in project_id)
         return self.worktrees_root / safe
 
+    def _runner_size_bytes(self) -> int:
+        total = 0
+        if not self.runner_root.exists():
+            return 0
+        for root, _dirs, files in os.walk(self.runner_root):
+            base = Path(root)
+            for name in files:
+                try:
+                    total += (base / name).lstat().st_size
+                except OSError:
+                    continue
+        return total
+
+    def _path_in_use(self, path: Path) -> bool:
+        proc = Path("/proc")
+        if os.name != "posix" or not proc.is_dir():
+            return False
+        target = path.resolve()
+        for row in proc.iterdir():
+            if not row.name.isdigit():
+                continue
+            try:
+                cwd = Path(os.readlink(row / "cwd")).resolve()
+            except OSError:
+                continue
+            if cwd == target or target in cwd.parents:
+                return True
+        return False
+
+    def _registered_runner_worktrees(self) -> list[Path]:
+        self._git("worktree", "prune", cwd=self.source_repo)
+        shown = self._git("worktree", "list", "--porcelain", cwd=self.source_repo)
+        root = self.worktrees_root.resolve()
+        paths: list[Path] = []
+        for line in shown.stdout.splitlines():
+            if not line.startswith("worktree "):
+                continue
+            worktree = Path(line[len("worktree "):]).resolve()
+            if worktree == self.source_repo:
+                continue
+            try:
+                worktree.relative_to(root)
+            except ValueError:
+                continue
+            paths.append(worktree)
+        return paths
+
+    def _reconcile_worktree_quota(self, *, expected_worktree: Path) -> None:
+        """Keep exactly one disposable worktree cache inside one project runner.
+
+        A runner root is already scoped to one production branch by the parallel
+        supervisor. Any additional registered worktree under that same runner is
+        stale duplication. Clean duplicates may be removed; dirty or in-use
+        duplicates fail closed so potentially valuable work is never discarded.
+        """
+        self.worktrees_root.mkdir(parents=True, exist_ok=True)
+        expected = expected_worktree.resolve()
+
+        for worktree in self._registered_runner_worktrees():
+            if worktree == expected:
+                continue
+            if self._path_in_use(worktree):
+                raise GitBackendError(f"WORKTREE_QUOTA_IN_USE_PRESERVED:{worktree}")
+            status = self._git("status", "--porcelain", cwd=worktree, check=False)
+            if status.returncode != 0:
+                raise GitBackendError(f"WORKTREE_QUOTA_STATUS_FAILED:{worktree}:{status.stderr.strip()}")
+            if status.stdout.strip():
+                raise GitBackendError(f"WORKTREE_QUOTA_DIRTY_PRESERVED:{worktree}")
+            self._git("worktree", "remove", "--force", str(worktree), cwd=self.source_repo)
+
+        self._git("worktree", "prune", cwd=self.source_repo)
+        registered = {p.resolve() for p in self._registered_runner_worktrees()}
+        for child in list(self.worktrees_root.iterdir()):
+            if child.resolve() in registered:
+                continue
+            if child.is_dir() and not any(child.iterdir()):
+                child.rmdir()
+                continue
+            raise GitBackendError(f"WORKTREE_QUOTA_ORPHAN_PRESERVED:{child}")
+
+        registered = self._registered_runner_worktrees()
+        if len(registered) > self.max_worktrees_per_runner:
+            raise GitBackendError(
+                f"WORKTREE_QUOTA_EXCEEDED:{len(registered)}>{self.max_worktrees_per_runner}:{self.runner_root}"
+            )
+
+    def _assert_new_worktree_capacity(self) -> None:
+        probe = self.runner_root if self.runner_root.exists() else self.runner_root.parent
+        probe.mkdir(parents=True, exist_ok=True)
+        usage = shutil.disk_usage(probe)
+        free_gib = usage.free / (1024 ** 3)
+        if free_gib < self.min_free_gib_for_worktree:
+            raise GitBackendError(
+                f"WORKTREE_DISK_GUARD:free_gib={free_gib:.2f}:required={self.min_free_gib_for_worktree:.2f}"
+            )
+        runner_mib = self._runner_size_bytes() / (1024 ** 2)
+        if runner_mib > self.max_runner_mib:
+            raise GitBackendError(
+                f"RUNNER_QUOTA_EXCEEDED:runner_mib={runner_mib:.1f}:max_mib={self.max_runner_mib}:{self.runner_root}"
+            )
+
+    def _enforce_runner_size_after_prepare(self, *, worktree: Path) -> None:
+        runner_mib = self._runner_size_bytes() / (1024 ** 2)
+        if runner_mib <= self.max_runner_mib:
+            return
+        status = self._git("status", "--porcelain", cwd=worktree, check=False)
+        if status.returncode == 0 and not status.stdout.strip() and not self._path_in_use(worktree):
+            self._git("worktree", "remove", "--force", str(worktree), cwd=self.source_repo, check=False)
+            self._git("worktree", "prune", cwd=self.source_repo, check=False)
+        raise GitBackendError(
+            f"RUNNER_QUOTA_EXCEEDED_AFTER_PREPARE:runner_mib={runner_mib:.1f}:max_mib={self.max_runner_mib}:{self.runner_root}"
+        )
+
     def _rebuild_clean_cached_worktree(self, *, worktree: Path, remote_ref: str) -> None:
         """Replace a clean disposable runner cache with the current remote branch.
 
@@ -224,7 +341,11 @@ class SubprocessGitBackend:
         worktree = self._worktree_path(project_id)
         remote_ref = f"{self.remote}/{branch}"
         self._git("rev-parse", remote_ref)
+        self._reconcile_worktree_quota(expected_worktree=worktree)
         if (worktree / ".git").exists():
+            dirty = self._git("status", "--porcelain", cwd=worktree).stdout
+            if dirty.strip():
+                raise GitBackendError(f"CACHED_WORKTREE_DIRTY_PRESERVED:{worktree}")
             self._git("fetch", self.remote, cwd=worktree)
             current_branch = self._git("branch", "--show-current", cwd=worktree).stdout.strip()
             if current_branch not in {"", branch}:
@@ -242,8 +363,11 @@ class SubprocessGitBackend:
         elif worktree.exists() and any(worktree.iterdir()):
             raise GitBackendError(f"WORKTREE_PATH_NOT_EMPTY:{worktree}")
         else:
+            self._assert_new_worktree_capacity()
             worktree.parent.mkdir(parents=True, exist_ok=True)
             self._git("worktree", "add", "--detach", str(worktree), remote_ref)
+        self._reconcile_worktree_quota(expected_worktree=worktree)
+        self._enforce_runner_size_after_prepare(worktree=worktree)
         actual = self._git("rev-parse", "HEAD", cwd=worktree).stdout.strip()
         return BranchSnapshot(branch=branch, commit=actual, worktree=worktree)
 

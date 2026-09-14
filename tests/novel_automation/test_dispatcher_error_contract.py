@@ -26,10 +26,41 @@ class StaleBranchBackend:
         raise GitBackendError("PRODUCTION_BRANCH_NOT_SYNCED_WITH_MAIN:novel/example:main:branch")
 
 
+
+
+class ResourceGuardBackend(StaleBranchBackend):
+    def assert_branch_contains_latest_main(self, *, snapshot: BranchSnapshot) -> str:
+        raise GitBackendError("WORKTREE_DISK_GUARD:free_gib=4.50:required=5.00")
+
+
+class DirtyCacheBackend(StaleBranchBackend):
+    def assert_branch_contains_latest_main(self, *, snapshot: BranchSnapshot) -> str:
+        raise GitBackendError("WORKTREE_QUOTA_DIRTY_PRESERVED:/tmp/example")
+
 class DispatcherErrorContractTests(unittest.TestCase):
     def test_confirmed_title_branch_keeps_full_width_punctuation(self) -> None:
         title = "首辅绝嗣？我一胎三宝堵他满门"
         self.assertEqual(expected_production_branch(title), "novel/" + title)
+
+    def test_resource_guard_is_structured_retryable_block(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="dispatcher-resource-guard-") as tmp:
+            result = run_dispatch_cycle(
+                backend=ResourceGuardBackend(), runner_root=Path(tmp), mode="FULL"
+            )[0]
+        self.assertEqual(result.status, "BLOCKED")
+        self.assertEqual(result.stage, "git")
+        self.assertTrue(result.retryable)
+        self.assertIn("WORKTREE_DISK_GUARD", result.error_message or "")
+
+    def test_dirty_duplicate_is_preserved_as_non_retryable_block(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="dispatcher-dirty-cache-") as tmp:
+            result = run_dispatch_cycle(
+                backend=DirtyCacheBackend(), runner_root=Path(tmp), mode="FULL"
+            )[0]
+        self.assertEqual(result.status, "BLOCKED")
+        self.assertEqual(result.stage, "git")
+        self.assertFalse(result.retryable)
+        self.assertIn("WORKTREE_QUOTA_DIRTY_PRESERVED", result.error_message or "")
 
     def test_stale_project_branch_is_structured_blocked_not_unknown_failure(self) -> None:
         # Never reuse a fixed /tmp path: a prior run by another Unix user can leave

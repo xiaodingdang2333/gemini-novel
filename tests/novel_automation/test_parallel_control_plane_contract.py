@@ -58,6 +58,21 @@ class ParallelControlPlaneContractTests(unittest.TestCase):
         self.assertIn("enable --now novel-production-dispatcher-autowatch.timer", installer)
         self.assertNotIn("enable --now novel-production-dispatcher.timer", installer)
 
+    def test_multi_project_resource_guards_are_pinned(self) -> None:
+        service = (ROOT / "server-integration/systemd/novel-production-parallel-supervisor.service").read_text(encoding="utf-8")
+        for required in (
+            "Environment=NOVEL_MAX_PARALLEL_PROJECTS=2",
+            "Environment=NOVEL_MAX_WORKTREES_PER_PROJECT=1",
+            "Environment=NOVEL_MIN_FREE_GIB_FOR_WORKTREE=5",
+            "Environment=NOVEL_MAX_RUNNER_MIB=1024",
+        ):
+            self.assertIn(required, service)
+        policy = json.loads((ROOT / "server-integration/PARALLEL_CONTROL_PLANE_POLICY.json").read_text(encoding="utf-8"))
+        self.assertEqual(policy["scheduler"]["promotion_concurrency"], 1)
+        self.assertEqual(policy["scheduler"]["per_project_concurrency"], 1)
+        self.assertEqual(policy["resource_guards"]["max_worktrees_per_project"], 1)
+        self.assertEqual(policy["resource_guards"]["max_runner_mib_per_project"], 1024)
+
     def test_services_verify_runtime_before_execution(self) -> None:
         for name in ("novel-production-dispatcher-autowatch.service", "novel-production-parallel-supervisor.service"):
             text = (ROOT / "server-integration/systemd" / name).read_text(encoding="utf-8")

@@ -14,9 +14,12 @@ Environment=GIT_TERMINAL_PROMPT=0
 Environment=PYTHONUNBUFFERED=1
 Environment=NOVEL_SOURCE_REPO=/home/admin/chatgpt-novel-production-system
 Environment=NOVEL_PARALLEL_STATE_ROOT=/home/admin/.local/state/novel-production-parallel
-Environment=NOVEL_MAX_PARALLEL_PROJECTS=3
+Environment=NOVEL_MAX_PARALLEL_PROJECTS=2
 Environment=NOVEL_MIN_FREE_GIB=8
 Environment=NOVEL_MAX_USED_PERCENT=80
+Environment=NOVEL_MAX_WORKTREES_PER_PROJECT=1
+Environment=NOVEL_MIN_FREE_GIB_FOR_WORKTREE=5
+Environment=NOVEL_MAX_RUNNER_MIB=1024
 Environment=NOVEL_LOG_RETENTION_DAYS=14
 Environment=NOVEL_TARGET_BRANCHES_FILE=/var/lib/novel-dispatcher-autowatch/supervisor-targets-v1.txt
 Environment=NOVEL_PARALLEL_CONTROL_PLANE_CONTRACT=parallel-validate-serial-promote-v1
