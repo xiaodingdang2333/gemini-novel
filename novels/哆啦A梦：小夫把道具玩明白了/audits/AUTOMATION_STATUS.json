@@ -3,17 +3,17 @@
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "project_path": "novels/哆啦A梦：小夫把道具玩明白了",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "input_commit": "05ba60eb738ce6dbc3ee784ca914b01513ba4431",
-  "source_commit": "05ba60eb738ce6dbc3ee784ca914b01513ba4431",
+  "input_commit": "c6d41bebf0ccbfe5acef9a70789e8176c339881a",
+  "source_commit": "c6d41bebf0ccbfe5acef9a70789e8176c339881a",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.0.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 30,
   "formal_until_after": 30,
-  "discovered_range": "CH031-CH033",
-  "requested_range": "CH031-CH033",
-  "processed_range": "CH031-CH033",
+  "discovered_range": "CH031-CH034",
+  "requested_range": "CH031-CH034",
+  "processed_range": "CH031-CH034",
   "promoted_range": null,
   "status": "MACHINE_CHECKED",
   "first_blocked_chapter": null,
@@ -457,6 +457,154 @@
         "receipt_path": "章节审查/CH033_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "351433e70fabd553867315aac3b440b8fb1e7ba4a1a9349ecfaaa98b79de3b3b",
         "draft_sha256": "5a1ef9efc577fadf39211c94baaef813104c80b4afe9fd064dbf82e20d1f78e8",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH034",
+      "draft_path": "草稿/CH034_家里的渠道，不是免费仓库.md",
+      "task_path": "章节合同/CH034_CONTRACT.json",
+      "authorization_path": "章节授权/CH034_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH034_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2919,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "bba5166cfc0048ff3bb3f2cf5b2791fc83ab046ec837f271632a909e0746cf5a"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2919,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "供应链规则通过小夫电话被挡回、两份报价、现场抽检和补换动作呈现，没有写成采购制度说明。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH033双活动室项目材料短缺；五人否决机制继续有效，未来道具授权没有扩大。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫先把公司库存当自家仓库、偏爱低价方案，随后被父亲和团队具体条件修正；父亲提供渠道但不替他免单。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "材料短缺→家族库存碰壁→规格重做→双报价选择→到货抽检补换→材料危机解除→时间记录反转，完整推进到CH035。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "家族资源没有作为爽文式免费外挂，而是以更快的正规供应链换来采购责任和成本显形，既给优势也加约束。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "父亲公司供应商、采购单和双活动室备料均为本项目原创经营桥段，只沿用公开角色关系。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有财富碾压、无限资源或未来道具复制，材料问题靠规格、供应商和验收解决。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "规格和质保要求都落在木夹回弹、卡纸卷边、当天补换等具体动作上，读者不需要采购专业知识。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符2919，位于2800—3400合同范围；家族资源反差明确，章末成本问题具有连续追读动力。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "双活动室项目通过后，团队发现木夹、硬卡、薄木板和十二套志愿者教学材料不足，形成周五实地跑流程前的真实供应压力。",
+            "小夫第一反应是直接从父亲公司行政库存取材料，但田中和父亲明确公司库存不是私人仓库，外部项目不能无采购记录直接领用。",
+            "父亲指出家族渠道可以帮助加速，但小夫必须先给出可采购的数量、规格、交付时间、验收方式和缺陷处理条件。",
+            "团队把木夹、卡纸、木板和教学材料从“差不多”改成可检查规格；胖虎负责回弹与夹持抽测，大雄验证教学材料可理解性，静香检查缺陷责任和补换，出木杉整理规格，小夫负责采购与交付承诺。",
+            "通过父亲公司的正规供应商渠道拿到两份报价后，团队拒绝了更便宜但规格不匹配、补换周期过长的方案，选择能按要求供货并当天补换缺陷品的供应商。",
+            "采购确认单正式记录数量、规格、实际价格、交付时间、验收方法、不合格补换和采购责任人；小夫第一次在外部项目采购责任人处写下自己的名字。",
+            "供应商周四按时交付，抽检发现两只木夹不合格并按约当天补四只；十二套志愿者材料通过大雄的模拟流程检查，材料危机得到解除。",
+            "小夫只用项目收入减采购单时仍觉得材料成本可控，出木杉把当日规格整理、抽检、分装、联系和等待等时间记录放到旁边，促使小夫意识到采购金额只是成本的一部分。"
+          ],
+          "debts_opened": [
+            "CH035需要把人工、材料、售后、损耗和等待等被忽略成本完整纳入核算，并让小夫真正看到利润缩水。"
+          ],
+          "debts_resolved": [
+            "CH033章末材料短缺得到解决，且没有靠无记录调用家族库存或未来道具跳过供应链问题。"
+          ],
+          "character_state_changes": [
+            "小夫仍本能把家族资源当捷径，但第一次在父亲与团队双重约束下把“家里有渠道”转化成正规采购和责任记录，并开始意识到实际成本不只等于采购金额。"
+          ],
+          "relationship_state_changes": [
+            "父亲提供的是正规供应商渠道而不是无条件兜底；五人机制继续约束采购方案，小夫不能因自己想省钱就采用规格不合格的低价材料。"
+          ],
+          "knowledge_changes": [
+            "团队确认供应链可靠性必须具体到规格、交付、验收、缺陷补换和责任人，不能只看有没有货或单价高低。",
+            "小夫第一次明确看到采购明细之外还有规格整理、抽检、分装、沟通和等待等时间投入，为下一章完整成本核算建立输入。"
+          ],
+          "tasks_opened": [
+            "CH035完成首次完整成本核算并检验当前收费模式是否真的有利润。"
+          ],
+          "tasks_resolved": [
+            "为双活动室项目完成正规材料采购、到货验收、缺陷补换和十二套教学材料准备。"
+          ],
+          "foreshadowing_opened": [
+            "采购单旁边没有价格的时间记录表直接预示CH035人工、售后和损耗核算。"
+          ],
+          "foreshadowing_resolved": [
+            "CH033章末“材料不够”的供应压力通过家族渠道的正规供应商路径得到解决。"
+          ],
+          "promises_opened": [
+            "以后家族资源只能作为正规渠道和信息优势使用，外部项目材料仍需采购记录、验收和责任边界。"
+          ],
+          "promises_resolved": [
+            "家族资源确实帮助团队在时限内解决供应危机，但没有变成免费仓库或无条件兜底。"
+          ],
+          "causal_links_added": [
+            "CH033五人机制让团队拿到更复杂的双场地项目，复杂度随即制造材料供应压力；小夫调用家族渠道时被迫把含糊需求转成正规采购规格。",
+            "正规采购解决了材料缺口，却把真实采购金额和大量无金额时间记录同时摆到小夫面前，直接触发CH035完整成本问题。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH034_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "5295d8f1986349c6421789f4f82f4a178aa254b270d0a9c94d4740d805def694",
+        "draft_sha256": "13a0fb0d0b53cd224bd2efe88085eaa5fa6f65ce506487c68be98de7338c28c1",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -908,15 +1056,163 @@
       },
       "result": "PASS",
       "reasons": []
+    },
+    {
+      "chapter": "CH034",
+      "draft_path": "草稿/CH034_家里的渠道，不是免费仓库.md",
+      "task_path": "章节合同/CH034_CONTRACT.json",
+      "authorization_path": "章节授权/CH034_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH034_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2919,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "bba5166cfc0048ff3bb3f2cf5b2791fc83ab046ec837f271632a909e0746cf5a"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2919,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "供应链规则通过小夫电话被挡回、两份报价、现场抽检和补换动作呈现，没有写成采购制度说明。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH033双活动室项目材料短缺；五人否决机制继续有效，未来道具授权没有扩大。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫先把公司库存当自家仓库、偏爱低价方案，随后被父亲和团队具体条件修正；父亲提供渠道但不替他免单。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "材料短缺→家族库存碰壁→规格重做→双报价选择→到货抽检补换→材料危机解除→时间记录反转，完整推进到CH035。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "家族资源没有作为爽文式免费外挂，而是以更快的正规供应链换来采购责任和成本显形，既给优势也加约束。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "父亲公司供应商、采购单和双活动室备料均为本项目原创经营桥段，只沿用公开角色关系。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有财富碾压、无限资源或未来道具复制，材料问题靠规格、供应商和验收解决。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "规格和质保要求都落在木夹回弹、卡纸卷边、当天补换等具体动作上，读者不需要采购专业知识。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符2919，位于2800—3400合同范围；家族资源反差明确，章末成本问题具有连续追读动力。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "双活动室项目通过后，团队发现木夹、硬卡、薄木板和十二套志愿者教学材料不足，形成周五实地跑流程前的真实供应压力。",
+            "小夫第一反应是直接从父亲公司行政库存取材料，但田中和父亲明确公司库存不是私人仓库，外部项目不能无采购记录直接领用。",
+            "父亲指出家族渠道可以帮助加速，但小夫必须先给出可采购的数量、规格、交付时间、验收方式和缺陷处理条件。",
+            "团队把木夹、卡纸、木板和教学材料从“差不多”改成可检查规格；胖虎负责回弹与夹持抽测，大雄验证教学材料可理解性，静香检查缺陷责任和补换，出木杉整理规格，小夫负责采购与交付承诺。",
+            "通过父亲公司的正规供应商渠道拿到两份报价后，团队拒绝了更便宜但规格不匹配、补换周期过长的方案，选择能按要求供货并当天补换缺陷品的供应商。",
+            "采购确认单正式记录数量、规格、实际价格、交付时间、验收方法、不合格补换和采购责任人；小夫第一次在外部项目采购责任人处写下自己的名字。",
+            "供应商周四按时交付，抽检发现两只木夹不合格并按约当天补四只；十二套志愿者材料通过大雄的模拟流程检查，材料危机得到解除。",
+            "小夫只用项目收入减采购单时仍觉得材料成本可控，出木杉把当日规格整理、抽检、分装、联系和等待等时间记录放到旁边，促使小夫意识到采购金额只是成本的一部分。"
+          ],
+          "debts_opened": [
+            "CH035需要把人工、材料、售后、损耗和等待等被忽略成本完整纳入核算，并让小夫真正看到利润缩水。"
+          ],
+          "debts_resolved": [
+            "CH033章末材料短缺得到解决，且没有靠无记录调用家族库存或未来道具跳过供应链问题。"
+          ],
+          "character_state_changes": [
+            "小夫仍本能把家族资源当捷径，但第一次在父亲与团队双重约束下把“家里有渠道”转化成正规采购和责任记录，并开始意识到实际成本不只等于采购金额。"
+          ],
+          "relationship_state_changes": [
+            "父亲提供的是正规供应商渠道而不是无条件兜底；五人机制继续约束采购方案，小夫不能因自己想省钱就采用规格不合格的低价材料。"
+          ],
+          "knowledge_changes": [
+            "团队确认供应链可靠性必须具体到规格、交付、验收、缺陷补换和责任人，不能只看有没有货或单价高低。",
+            "小夫第一次明确看到采购明细之外还有规格整理、抽检、分装、沟通和等待等时间投入，为下一章完整成本核算建立输入。"
+          ],
+          "tasks_opened": [
+            "CH035完成首次完整成本核算并检验当前收费模式是否真的有利润。"
+          ],
+          "tasks_resolved": [
+            "为双活动室项目完成正规材料采购、到货验收、缺陷补换和十二套教学材料准备。"
+          ],
+          "foreshadowing_opened": [
+            "采购单旁边没有价格的时间记录表直接预示CH035人工、售后和损耗核算。"
+          ],
+          "foreshadowing_resolved": [
+            "CH033章末“材料不够”的供应压力通过家族渠道的正规供应商路径得到解决。"
+          ],
+          "promises_opened": [
+            "以后家族资源只能作为正规渠道和信息优势使用，外部项目材料仍需采购记录、验收和责任边界。"
+          ],
+          "promises_resolved": [
+            "家族资源确实帮助团队在时限内解决供应危机，但没有变成免费仓库或无条件兜底。"
+          ],
+          "causal_links_added": [
+            "CH033五人机制让团队拿到更复杂的双场地项目，复杂度随即制造材料供应压力；小夫调用家族渠道时被迫把含糊需求转成正规采购规格。",
+            "正规采购解决了材料缺口，却把真实采购金额和大量无金额时间记录同时摆到小夫面前，直接触发CH035完整成本问题。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH034_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "5295d8f1986349c6421789f4f82f4a178aa254b270d0a9c94d4740d805def694",
+        "draft_sha256": "13a0fb0d0b53cd224bd2efe88085eaa5fa6f65ce506487c68be98de7338c28c1",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "509ea1f1a05f1c286f2b725a599f7af7c6a92338a6878480cb66f4c492716d01",
+  "fingerprint": "409ab4aed38850a8636ee92bb187ddca27f78b5b870b1c3ce25e102e78721c0e",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-14T15:48:11.280699+00:00",
+  "checked_at": "2026-09-14T16:33:20.943671+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "3168422bf6ab811ef7a37f6406b5436d1aca71c96475a61799a4b310ce884ab7",
+  "project_state_sha256": "6a2fbfbd4d740dbfacfd6faed4f90404233c5f9915b6263fb7eb6614c4c8052a",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "machine_checkpoint_kind": "IN_PROGRESS",
   "machine_checkpoint_due": false,
