@@ -359,6 +359,15 @@ def write_log(branch: str, phase: str, cp: subprocess.CompletedProcess[str]) -> 
     return str(path)
 
 
+def _dispatcher_result(payload: Any) -> dict[str, Any] | None:
+    if not isinstance(payload, dict):
+        return None
+    rows = payload.get('results')
+    if isinstance(rows, list) and rows and isinstance(rows[0], dict):
+        return rows[0]
+    return None
+
+
 def parse_stdout(stdout: str) -> dict[str, Any]:
     payloads: list[Any] = []
     try:
@@ -376,14 +385,27 @@ def parse_stdout(stdout: str) -> dict[str, Any]:
                 payloads.append(payload)
                 pos = end
         except Exception as stream_exc:
+            # Some validators write human-readable diagnostics between JSON
+            # documents. Promotion still ends with one authoritative dispatcher
+            # JSON object, so recover only a complete object that reaches EOF.
+            for candidate in range(len(stdout) - 1, -1, -1):
+                if stdout[candidate] != '{':
+                    continue
+                try:
+                    payload, end = decoder.raw_decode(stdout, candidate)
+                except Exception:
+                    continue
+                if stdout[end:].strip():
+                    continue
+                result = _dispatcher_result(payload)
+                if result is not None:
+                    return result
             tail = stdout[-2000:].replace('\n', ' | ')
             return {'status':'INTERNAL_ERROR','blocking_reasons':['DISPATCHER_OUTPUT_INVALID_JSON'],'_protocol_error':f'{type(stream_exc).__name__}:{stream_exc};whole={type(whole_exc).__name__}:{whole_exc}','_stdout_tail':tail}
     for payload in reversed(payloads):
-        if not isinstance(payload, dict):
-            continue
-        rows = payload.get('results')
-        if isinstance(rows, list) and rows and isinstance(rows[0], dict):
-            return rows[0]
+        result = _dispatcher_result(payload)
+        if result is not None:
+            return result
     return {'status':'IDLE','blocking_reasons':[]}
 
 
@@ -491,7 +513,7 @@ def promote_branch(branch: str, project_path: str, validation_result: dict[str, 
         log(f'promotion start: {branch}'); ok, detail = sync_main(branch); slot = summary['promotion'].setdefault(branch, {}); slot['main_sync'] = detail
         if not ok:
             slot['retry_needed'] = True; log(f'promotion deferred {branch}: {detail}'); return False, True
-        result = run_entry(branch, 'FULL'); expected_source = str(validation_result.get('source_commit') or '') or None
+        result = run_entry(branch, 'FULL'); expected_source = str(validation_result.get('output_commit') or validation_result.get('source_commit') or '') or None
         reconciled = reconcile_full_protocol_error(branch, project_path, expected_source, result)
         if reconciled is not None:
             result = reconciled; log(f"promotion protocol reconciled from exact remote PASS: {branch} {result.get('_remote_formal_until_before')}->{result.get('_remote_formal_until_after')}")

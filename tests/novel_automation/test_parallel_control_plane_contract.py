@@ -44,6 +44,26 @@ class ParallelControlPlaneContractTests(unittest.TestCase):
         self.assertEqual(parsed["output_commit"], "abc")
         self.assertEqual(parsed["blocking_reasons"], [])
 
+    def test_supervisor_parse_stdout_accepts_noise_before_final_json(self) -> None:
+        import importlib.util
+        path = ROOT / "server-integration/runtime/novel-parallel-supervisor.py"
+        spec = importlib.util.spec_from_file_location("novel_parallel_supervisor_noise_test", path)
+        self.assertIsNotNone(spec)
+        module = importlib.util.module_from_spec(spec)
+        assert spec is not None and spec.loader is not None
+        spec.loader.exec_module(module)
+        stdout = (
+            '{"result":"PASS","validator":"one"}\n'
+            'validator diagnostics: non-json text\n'
+            '{"result":"PASS","validator":"two"}\n'
+            'more diagnostics between documents\n'
+            '{"mode":"FULL","results":[{"status":"PASS","blocking_reasons":[],"output_commit":"final"}]}\n'
+        )
+        parsed = module.parse_stdout(stdout)
+        self.assertEqual(parsed["status"], "PASS")
+        self.assertEqual(parsed["output_commit"], "final")
+        self.assertEqual(parsed["blocking_reasons"], [])
+
     def test_policy_requires_parallel_validation_and_serial_promotion(self) -> None:
         policy = json.loads((ROOT / "server-integration/PARALLEL_CONTROL_PLANE_POLICY.json").read_text(encoding="utf-8"))
         self.assertEqual(policy["scheduler"]["authoritative_timer"], "novel-production-dispatcher-autowatch.timer")
@@ -133,7 +153,7 @@ class ParallelControlPlaneContractTests(unittest.TestCase):
 
     def test_supervisor_reconciles_protocol_failure_only_from_exact_remote_pass(self) -> None:
         text = (ROOT / "server-integration/runtime/novel-parallel-supervisor.py").read_text(encoding="utf-8")
-        for required in ("DISPATCHER_OUTPUT_INVALID_JSON", "reconcile_full_protocol_error", "expected_source_commit", "status.get('status') != 'PASS'", "remote_source != expected_source_commit", "after <= before", "fcntl.flock(promotion_fd.fileno(), fcntl.LOCK_EX)", "run_entry(branch, 'FULL')"):
+        for required in ("DISPATCHER_OUTPUT_INVALID_JSON", "reconcile_full_protocol_error", "expected_source_commit", "status.get('status') != 'PASS'", "remote_source != expected_source_commit", "after <= before", "fcntl.flock(promotion_fd.fileno(), fcntl.LOCK_EX)", "run_entry(branch, 'FULL')", "validation_result.get('output_commit')"):
             self.assertIn(required, text)
 
     def test_autowatch_ignores_automation_commits_and_runs_managed_verifier(self) -> None:
