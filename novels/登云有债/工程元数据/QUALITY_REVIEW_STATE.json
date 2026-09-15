@@ -46,13 +46,21 @@
   "isolated_review": {
     "required": true,
     "reason": "BOUNDARY_CH010",
-    "deferred": true,
-    "evidence": null
+    "deferred": false,
+    "evidence": {
+      "ref": "audits/ISOLATED_WEB_REVIEW_CH001_CH010.json",
+      "sha256": "928bcbf32d8081bcab6f1af244c2395628c969d5b3e39528fa12e4b87b86cb7c",
+      "result": "PASS",
+      "review_reason": "BOUNDARY_CH010",
+      "executor": "WEB_CHATGPT",
+      "reviewer_type": "WEB_CHATGPT_APPROVED_FALLBACK",
+      "fallback": true,
+      "owner_authorization_ref": "audits/WEB_ISOLATED_REVIEW_AUTHORIZATION_CH001_CH010.json",
+      "owner_authorization_sha256": "27e6ae869b1f8de4e2d960c561f46eda6316e10bca6a64a142ee60789a2f8f02"
+    }
   },
   "blocking_reasons": [],
-  "warnings": [
-    "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
-  ],
+  "warnings": [],
   "chapter_sha256": {
     "CH001": "dc807ef96ad817ac351572186b0c544302e1329396ba78348e123befd5f61e43",
     "CH002": "afe9b52b9f6055ef287b3554fceb637cddd0d84bd8d978e8fabba3480c38c64e",
@@ -65,7 +73,7 @@
     "CH009": "4e500f2a2ce5f8658402a68bd8b98afeb9b8c2e30ff6b1646057f439955c3cf0",
     "CH010": "1887f1ecae5b095c61fdede3123049b33f7e616ee522c51ec12142194e3e3910"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH010_21605bf3ba53faf4.json",
-  "receipt_sha256": "b2efbd964169185e8f5569afdd9a8a48bed7d2fb1c14b8b7427048dfe25d4c66",
-  "generated_at": "2026-09-15T14:23:41.128637+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH010_fae68f0c121937f8.json",
+  "receipt_sha256": "7ce739b83d6b898da9b59c503789e60a3681dca3c9c48b8437877b531781d257",
+  "generated_at": "2026-09-15T14:43:44.116259+00:00"
 }
