@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "project_id": "FANQIE-MALE-TRAD-FANTASY-20260915-R1",
+  "status": "PASS",
+  "market_scope": "番茄传统玄幻截至2026-09-14公开榜单元数据 + 全量结构化market-kb + 公开概念检索",
+  "rejected_during_brainstorm": [
+    {
+      "idea": "无限悟性/创法作为唯一卖点",
+      "reason": "当前新书榜已有明显拥挤，辨识度不足。"
+    },
+    {
+      "idea": "普通宗门系统自动升级",
+      "reason": "现有作品数量多，容易退化为数值经营。"
+    },
+    {
+      "idea": "灵脉可被主角随意搬回宗门",
+      "reason": "已有大量搬迁/挪移灵脉桥段，无法形成核心原创性。"
+    }
+  ],
+  "candidate_directions": [
+    {
+      "direction_id": "D1_MIGRATING_SPIRIT_VEINS",
+      "direction_name": "灵脉迁徙",
+      "core_rule": "高阶灵脉天然周期迁徙，宗门无法永久占有。",
+      "second_distinguishing_feature": "主角能预测脉潮但不能控制；衰败宗门必须在祖训与迁宗求生之间选择。",
+      "collision_risk": "LOW_MEDIUM",
+      "result": "PASS"
+    },
+    {
+      "direction_id": "D2_RELIC_DEBT",
+      "direction_name": "遗器承债",
+      "core_rule": "继承遗器力量必须同时继承前主人一件未了因果。",
+      "second_distinguishing_feature": "只修器不继器的洗器院与反对替死人活的师父。",
+      "collision_risk": "MEDIUM",
+      "result": "PASS_WITH_HIGHER_ORIGINALITY_GUARDRAIL"
+    },
+    {
+      "direction_id": "D3_DUTY_SELECTS_AUTHORITY",
+      "direction_name": "宗位择人",
+      "core_rule": "宗门权柄在职位空缺时自动流向实际履职者，而非名义任命者。",
+      "second_distinguishing_feature": "外门弟子因维持宗门运转逐步获得实权，同时被真实义务绑住。",
+      "collision_risk": "LOW_MEDIUM",
+      "result": "PASS"
+    }
+  ],
+  "model_recommendation_order": "C > A > B",
+  "no_sample_specific_expression_or_event_chain_injected": true,
+  "generated_at": "2026-09-15T10:27:00+08:00"
+}
