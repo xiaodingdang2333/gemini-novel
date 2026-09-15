@@ -1,16 +1,19 @@
 {
+  "schema_version": "2.0",
   "project_id": "FANQIE-MALE-TRAD-FANTASY-20260915-R1",
   "workflow_version": "4.1.0",
-  "current_phase": "P7_CHAPTER_PRODUCTION",
-  "completed": [
-    "P6书名作者标签简介封面方向确认",
-    "P6发布包锁定"
-  ],
-  "current_action": "等待用户审阅新版第一章；不自动继续第二章。",
-  "current_owner": "USER",
-  "why_stopped": "USER_REQUESTED_CH001_REVIEW",
-  "user_action_required": true,
-  "next_automatic_step": "用户确认或提出修改后，再进入CH002。",
-  "plain_status": "新版CH001《药力还剩六成，他先停了》已按重锁总纲完成：写前绑定、九维语义审查、标题门禁、总纲与阶段绑定、简介门禁、AI纹理与长度检查全部PASS；formal_until仍为0。",
-  "updated_at": "2026-09-15T18:15:10.452395+08:00"
+  "display_status": "已正式入库",
+  "formal_until": 10,
+  "next_chapter": "CH011",
+  "affected_range": "CH001-CH010",
+  "plain_status": "CH001-CH010已正式入库；下一章为CH011。当前没有需要你处理的事项。",
+  "next_handler": "网页ChatGPT",
+  "user_action_required": false,
+  "user_action": "",
+  "details_ref": "工程元数据/PROJECT_STATE.json",
+  "machine_details_ref": "audits/AUTOMATION_STATUS.json",
+  "derived_from_project_state_sha256": "d063f416ac3999250da312b56fc8ef5bfb4ec73935f1c7e957c0d66b15cd7ce5",
+  "phase": "P7_CHAPTER_PRODUCTION",
+  "next_action": "BUILD_CH011_TASK_FROM_CURRENT_STORY_STAGE",
+  "updated_at": "2026-09-15T14:54:48.090667+00:00"
 }
