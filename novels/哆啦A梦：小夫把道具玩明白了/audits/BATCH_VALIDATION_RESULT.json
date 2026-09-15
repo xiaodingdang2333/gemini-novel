@@ -2,15 +2,17 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "source_commit": "a11eddf4f00abc597d6250b873958b7d1e5f9bdf",
-  "fingerprint": "6aa67e1aa08f1b3b0ae3da1d04003799a51b65eebf84a89fc678458fe70bb006",
-  "requested_range": "CH031-CH039",
+  "source_commit": "f0b818c573613c0748ea2a09c51a527a53c253d9",
+  "fingerprint": "989cfac999175979e6875ad5cf8de6b8e7173d1904487cb2ed3237002cb00137",
+  "requested_range": "CH031-CH040",
   "promoted_range": null,
   "formal_until_before": 30,
   "formal_until_after": 30,
-  "status": "MACHINE_CHECKED",
-  "first_blocked_chapter": null,
-  "blocking_reasons": [],
+  "status": "BLOCKED",
+  "first_blocked_chapter": "CH031",
+  "blocking_reasons": [
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+  ],
   "chapter_results": [
     {
       "chapter": "CH031",
@@ -1410,9 +1412,164 @@
         "byte_count": 9638,
         "line_count": 316
       }
+    },
+    {
+      "chapter": "CH040",
+      "draft_path": "草稿/CH040_未来开始问他们在哪.md",
+      "task_path": "章节合同/CH040_CONTRACT.json",
+      "authorization_path": "章节授权/CH040_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH040_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2938,
+        "minimum": 2800,
+        "maximum": 3400,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "e90a9401722b8e46eeab734982672f1b5b1c5edd03795aac443ff94214639dfd"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2938,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "未来侧升级通过维护窗新增一行定位确认项落地，人物围绕‘知道什么/不知道什么’讨论，没有写成突然降临的监管公告。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "精确回扣CH010/CH011原异常提示、CH030/CH031维护异常未结状态，以及CH037—CH039公共扩张和治理证据；没有重写旧设定。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "小夫先享受制度门票带来的成功，再因未知定位请求产生失控和抢跑冲动；哆啦A梦拒绝额外调用，出木杉和静香继续压住未经证实因果。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "机构门票短暂回报→维护窗变化→定位请求→不回应决定→治理证据回看→小夫危险扩张念头，完成Stage04收口并强接CH041。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "把前十章看似拖慢效率的规则反转成可能面对未来审查的证据，同时让同一压力把小夫推向‘规模保护伞’错误方向，阶段反转有效。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "维护窗定位请求与跨时代治理均沿本项目既有原创伏笔发展，没有复制原作连续剧情或其他同人事件。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有引入未来警察、追踪地图、倒计时处罚等方便作者控场的万能监管设定，只升级一个信息不完整的定位请求。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "‘知道什么/不知道什么’被白板明确拆开，定位请求含义保持有限，读者能区分事实与人物猜测。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文有效非空白字符2938，处于2800—3400合同范围；阶段成功立即被更高层风险打断，章末扩张冲动形成强追读。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "CH039之后森田的儿童中心内部评审表仍只是正式讨论门票，不是合同或批准；小夫把它视为过去评审、成本、公共责任和安全说明第一次真正换来的机构入口。",
+            "哆啦A梦例行检查黄色找物盒维护窗时，CH010起长期存在的原提示‘检测到连续跨时代环境调用，记录状态异常，等待后续确认’仍在，但下方第一次新增了等待回应的确认项。",
+            "新增提示内容要求确认当前使用环境的定位信息；维护窗未说明请求方、定位精度、用途、拒绝后果，也没有出现处罚、倒计时或已锁定现实地址。",
+            "哆啦A梦判断新字段比过去被动自动备注更主动，但无法从维护窗确认是谁发出或属于什么层级，因此没有提交任何当前位置，也没有调用其他未来道具反查来源。",
+            "团队决定先保存提示、不增加新的未来调用；儿童中心普通登记、责任说明等当代流程可继续准备，但异常范围确认相关试点暂停扩大。",
+            "小夫把定位请求出现的时间与CH037—CH039公开场景和机构评审联系起来，怀疑公共扩张提高了未来侧关注，但出木杉与静香明确只能确认时间接近，不能把相关性写成已证实因果。",
+            "团队把CH031—CH039形成的五人否决、未来道具独立停止权、最小信息、黑箱验证、失败即停和安全社会影响说明重新视为可用于未来侧解释的治理证据。",
+            "CH040结束时团队一致决定当晚不回应定位请求；小夫表面接受暂停，但第一次产生‘如果未来要叫停，就在它来得及叫停前先做大’的危险扩张念头，为CH041团队路线冲突埋下直接触发。"
+          ],
+          "debts_opened": [
+            "CH041需要让小夫把‘在被未来叫停前先做大’正式变成激进扩张计划，并引发团队第一次严重路线分裂。"
+          ],
+          "debts_resolved": [
+            "CH010起长期悬置的未来侧维护异常第一次获得后续动作：从被动异常备注升级为要求确认当前使用环境定位信息的主动请求。"
+          ],
+          "character_state_changes": [
+            "小夫刚因机构评审门票认可制度约束的价值，就在未来侧定位请求出现后产生强烈失控感；他仍接受当晚不回应，但恐惧开始扭曲为抢在监管前扩张的冲动。"
+          ],
+          "relationship_state_changes": [
+            "面对未来侧请求，团队第一次把过去内部治理文件视为跨时代解释证据；哆啦A梦继续掌握未来道具是否回应与是否继续调用的独立停止权。"
+          ],
+          "knowledge_changes": [
+            "团队确认未来侧异常已从系统自动备注升级为等待回应的定位确认项，但仍不知道请求主体、用途、精度或不回应后果，不能把未知请求直接等同处罚或监控。",
+            "小夫再次被迫应用自己前几章学到的证据原则：公开扩张与定位请求在时间上接近，不等于已经证明前者导致后者。"
+          ],
+          "tasks_opened": [
+            "CH041处理小夫因未来正式干预恐惧提出的激进扩张计划，并让团队对规模、风险和生存策略发生首次严重分裂。"
+          ],
+          "tasks_resolved": [
+            "完成CH040未来侧定位请求确认、现场不回应决定与现有治理证据盘点。"
+          ],
+          "foreshadowing_opened": [
+            "小夫产生‘在未来叫停前先做大’的激进念头，直接预告CH041路线冲突。"
+          ],
+          "foreshadowing_resolved": [
+            "CH010/CH011长期异常记录终于从‘等待后续确认’升级为主动定位请求。"
+          ],
+          "promises_opened": [
+            "在定位请求来源和用途未确认前，不提交当前位置、不新增未来调用；普通当代流程可以继续，但异常能力相关试点暂停扩大。"
+          ],
+          "promises_resolved": [
+            "Stage04的未来侧关注升级按既有伏笔落地，没有突然变成处罚、抓捕或全知监控。"
+          ],
+          "causal_links_added": [
+            "CH031—CH039把项目从内部试验推入公共场景和机构评审，同时建立大量治理证据；CH040就在这一阶段性成功后出现未来定位请求，使商业扩张首次真正变成跨时代合规压力。",
+            "未知定位请求制造的失控感没有让小夫立即违规回应，而是把他推向更危险的另一条路：把规模当作可能的保护伞，直接触发CH041。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH040_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "498ee2a3fd8df5b147a62894554a65a910960cac75926f28b549eef25ecfc3ea",
+        "draft_sha256": "75ac41a35e418474cf61989774e38f496214a4a041f210000dd20120a6fb1ee4",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": [],
+      "draft_binding": {
+        "draft_ref": "草稿/CH040_未来开始问他们在哪.md",
+        "status": "BOUND",
+        "raw_sha256": "75ac41a35e418474cf61989774e38f496214a4a041f210000dd20120a6fb1ee4",
+        "byte_count": 9056,
+        "line_count": 295
+      }
     }
   ],
-  "checked_at": "2026-09-15T02:52:10.298507+00:00",
+  "checked_at": "2026-09-15T03:19:29.250913+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
@@ -1480,6 +1637,13 @@
         "raw_sha256": "5c382d8cbfb132a52769980cd32d82fb8c21d040c66c253c7e61fea0da6c62a7",
         "byte_count": 9638,
         "line_count": 316
+      },
+      "CH040": {
+        "draft_ref": "草稿/CH040_未来开始问他们在哪.md",
+        "status": "BOUND",
+        "raw_sha256": "75ac41a35e418474cf61989774e38f496214a4a041f210000dd20120a6fb1ee4",
+        "byte_count": 9056,
+        "line_count": 295
       }
     },
     "chapter_sha256": {
@@ -1491,11 +1655,29 @@
       "CH036": "a57b272ff2db2aedb03d45f9933aa34c408dfef17a633be577652c5ba40cdd37",
       "CH037": "1ceec1c96273031a7ce5c76df30a4399dac70075791827bd89e13342b55f150a",
       "CH038": "d11bd34276bfd5d19cd3ae450af1e5780d95f6ec6980a66f646f99cabb966516",
-      "CH039": "5c382d8cbfb132a52769980cd32d82fb8c21d040c66c253c7e61fea0da6c62a7"
+      "CH039": "5c382d8cbfb132a52769980cd32d82fb8c21d040c66c253c7e61fea0da6c62a7",
+      "CH040": "75ac41a35e418474cf61989774e38f496214a4a041f210000dd20120a6fb1ee4"
     },
-    "candidate_batch_sha256": "f0e55ddf59f3cfdcecd850828cba0fabdcae0419a8760ac32230ac72c2bef92e",
-    "requirements_sha256": null,
-    "expected_project_requirements_compliance": null,
+    "candidate_batch_sha256": "18fa991216e862b1cfe02bb8c8bd0a18e68d6950c9cd74bfc3dde9533fb6b6d7",
+    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "expected_project_requirements_compliance": {
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH031_CH040.json",
+      "range": "CH031_CH040",
+      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+      "chapter_sha256": {
+        "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
+        "CH032": "b06989718ecfef4040fbf557def87a92c255825ab12937c0abb7b6c73964f65a",
+        "CH033": "5a1ef9efc577fadf39211c94baaef813104c80b4afe9fd064dbf82e20d1f78e8",
+        "CH034": "13a0fb0d0b53cd224bd2efe88085eaa5fa6f65ce506487c68be98de7338c28c1",
+        "CH035": "89b737d78b39ebcb9a215b9beb8b59d03b7d26e69086d1c8aa7cdb46fcc0bd3b",
+        "CH036": "a57b272ff2db2aedb03d45f9933aa34c408dfef17a633be577652c5ba40cdd37",
+        "CH037": "1ceec1c96273031a7ce5c76df30a4399dac70075791827bd89e13342b55f150a",
+        "CH038": "d11bd34276bfd5d19cd3ae450af1e5780d95f6ec6980a66f646f99cabb966516",
+        "CH039": "5c382d8cbfb132a52769980cd32d82fb8c21d040c66c253c7e61fea0da6c62a7",
+        "CH040": "75ac41a35e418474cf61989774e38f496214a4a041f210000dd20120a6fb1ee4"
+      },
+      "required_result": "PASS"
+    },
     "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",

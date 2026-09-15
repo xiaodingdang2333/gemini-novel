@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "PASS",
-  "range": "CH031_CH039",
+  "status": "BLOCKED",
+  "range": "CH031_CH040",
   "legacy_default": false,
   "chapter_title_gate_required": true,
   "config": {
@@ -42,8 +42,8 @@
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
   "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
   "project_requirements_compliance": {
-    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH031_CH039.json",
-    "sha256": "52244dbe14478463927da5522cd8ef845e296ea495b8c56cdfda71d3f7fc8aff",
+    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH031_CH040.json",
+    "sha256": "95b43f1aeab4c8345b42358630edf9078fec41f6a2375122db97b60076eca604",
     "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
     "chapter_sha256": {
       "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
@@ -54,29 +54,40 @@
       "CH036": "a57b272ff2db2aedb03d45f9933aa34c408dfef17a633be577652c5ba40cdd37",
       "CH037": "1ceec1c96273031a7ce5c76df30a4399dac70075791827bd89e13342b55f150a",
       "CH038": "d11bd34276bfd5d19cd3ae450af1e5780d95f6ec6980a66f646f99cabb966516",
-      "CH039": "5c382d8cbfb132a52769980cd32d82fb8c21d040c66c253c7e61fea0da6c62a7"
+      "CH039": "5c382d8cbfb132a52769980cd32d82fb8c21d040c66c253c7e61fea0da6c62a7",
+      "CH040": "75ac41a35e418474cf61989774e38f496214a4a041f210000dd20120a6fb1ee4"
     }
   },
   "chapter_title_gate": {
-    "ref": "audits/CHAPTER_TITLE_GATE_CH031_CH039.json",
-    "sha256": "e6f98b756f8d6198a819c5634c0009f0ba3ca47aa7e01fb97e07009119ceae0b",
+    "ref": "audits/CHAPTER_TITLE_GATE_CH031_CH040.json",
+    "sha256": "fbdb136bc0e7ca62923968c034f35df90cdfc7552c34e0861049ca32a6b82229",
     "result": "PASS",
-    "warning_count": 0
+    "warning_count": 1
   },
   "ai_texture_scan": {
-    "ref": "audits/AI_TEXTURE_SCAN_CH031_CH039.json",
-    "sha256": "c81ed54256abc56bc8ef00d57bf9850ccbca82d0fb94cb58ad8df8b884ebff3b",
+    "ref": "audits/AI_TEXTURE_SCAN_CH031_CH040.json",
+    "sha256": "53b1fcb89c2a2e9008924db7e0d275dd2b1541a96a1c83e35bfc7a24e561f650",
     "result": "PASS",
     "warning_count": 0
   },
   "isolated_review": {
-    "required": false,
-    "reason": null,
+    "required": true,
+    "reason": "STABLE_BOUNDARY_CH040",
     "deferred": false,
-    "evidence": null
+    "evidence": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH031_CH040.json",
+      "sha256": "a3f8a83b9fe99e580b1f1d7da760549e210ddf28a2a96c274c091ab663d39c58",
+      "result": "TARGETED_REVISION_REQUIRED",
+      "review_reason": "STABLE_BOUNDARY_CH040",
+      "executor": "codex-cli-0.153.4:configured-default-model"
+    }
   },
-  "blocking_reasons": [],
-  "warnings": [],
+  "blocking_reasons": [
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+  ],
+  "warnings": [
+    "TITLE_DIRECTORY_SUMMARY_MARKER_CONCENTRATION"
+  ],
   "chapter_sha256": {
     "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
     "CH032": "b06989718ecfef4040fbf557def87a92c255825ab12937c0abb7b6c73964f65a",
@@ -86,9 +97,10 @@
     "CH036": "a57b272ff2db2aedb03d45f9933aa34c408dfef17a633be577652c5ba40cdd37",
     "CH037": "1ceec1c96273031a7ce5c76df30a4399dac70075791827bd89e13342b55f150a",
     "CH038": "d11bd34276bfd5d19cd3ae450af1e5780d95f6ec6980a66f646f99cabb966516",
-    "CH039": "5c382d8cbfb132a52769980cd32d82fb8c21d040c66c253c7e61fea0da6c62a7"
+    "CH039": "5c382d8cbfb132a52769980cd32d82fb8c21d040c66c253c7e61fea0da6c62a7",
+    "CH040": "75ac41a35e418474cf61989774e38f496214a4a041f210000dd20120a6fb1ee4"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH031_CH039_79c9d22dd9f35a10.json",
-  "receipt_sha256": "adf359758559937a70b962950d4151908c806781bfa8123c99de115e633c0389",
-  "generated_at": "2026-09-15T02:52:10.297419+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH031_CH040_b6d396faaa2fc101.json",
+  "receipt_sha256": "9d2f8c75577b8d1c18624c211b40f3bdbf30789c94734e8ed0a058e969f4d8e8",
+  "generated_at": "2026-09-15T03:19:29.249560+00:00"
 }

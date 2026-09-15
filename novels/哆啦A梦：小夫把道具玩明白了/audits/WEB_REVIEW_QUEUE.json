@@ -2,18 +2,20 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "BLOCKED_CHAPTER_REVIEW_REQUIRED",
   "review_range": "CH031-CH040",
   "context_range": "CH030-CH041",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "a11eddf4f00abc597d6250b873958b7d1e5f9bdf",
-    "fingerprint": "6aa67e1aa08f1b3b0ae3da1d04003799a51b65eebf84a89fc678458fe70bb006",
-    "requested_range": "CH031-CH039",
+    "source_commit": "f0b818c573613c0748ea2a09c51a527a53c253d9",
+    "fingerprint": "989cfac999175979e6875ad5cf8de6b8e7173d1904487cb2ed3237002cb00137",
+    "requested_range": "CH031-CH040",
     "promoted_range": null,
     "formal_until": 30,
-    "first_blocked_chapter": null,
-    "blocking_reasons": []
+    "first_blocked_chapter": "CH031",
+    "blocking_reasons": [
+      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
+    ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
@@ -82,6 +84,13 @@
         "raw_sha256": "5c382d8cbfb132a52769980cd32d82fb8c21d040c66c253c7e61fea0da6c62a7",
         "byte_count": 9638,
         "line_count": 316
+      },
+      "CH040": {
+        "draft_ref": "草稿/CH040_未来开始问他们在哪.md",
+        "status": "BOUND",
+        "raw_sha256": "75ac41a35e418474cf61989774e38f496214a4a041f210000dd20120a6fb1ee4",
+        "byte_count": 9056,
+        "line_count": 295
       }
     },
     "chapter_sha256": {
@@ -93,11 +102,29 @@
       "CH036": "a57b272ff2db2aedb03d45f9933aa34c408dfef17a633be577652c5ba40cdd37",
       "CH037": "1ceec1c96273031a7ce5c76df30a4399dac70075791827bd89e13342b55f150a",
       "CH038": "d11bd34276bfd5d19cd3ae450af1e5780d95f6ec6980a66f646f99cabb966516",
-      "CH039": "5c382d8cbfb132a52769980cd32d82fb8c21d040c66c253c7e61fea0da6c62a7"
+      "CH039": "5c382d8cbfb132a52769980cd32d82fb8c21d040c66c253c7e61fea0da6c62a7",
+      "CH040": "75ac41a35e418474cf61989774e38f496214a4a041f210000dd20120a6fb1ee4"
     },
-    "candidate_batch_sha256": "f0e55ddf59f3cfdcecd850828cba0fabdcae0419a8760ac32230ac72c2bef92e",
-    "requirements_sha256": null,
-    "expected_project_requirements_compliance": null,
+    "candidate_batch_sha256": "18fa991216e862b1cfe02bb8c8bd0a18e68d6950c9cd74bfc3dde9533fb6b6d7",
+    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "expected_project_requirements_compliance": {
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH031_CH040.json",
+      "range": "CH031_CH040",
+      "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+      "chapter_sha256": {
+        "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
+        "CH032": "b06989718ecfef4040fbf557def87a92c255825ab12937c0abb7b6c73964f65a",
+        "CH033": "5a1ef9efc577fadf39211c94baaef813104c80b4afe9fd064dbf82e20d1f78e8",
+        "CH034": "13a0fb0d0b53cd224bd2efe88085eaa5fa6f65ce506487c68be98de7338c28c1",
+        "CH035": "89b737d78b39ebcb9a215b9beb8b59d03b7d26e69086d1c8aa7cdb46fcc0bd3b",
+        "CH036": "a57b272ff2db2aedb03d45f9933aa34c408dfef17a633be577652c5ba40cdd37",
+        "CH037": "1ceec1c96273031a7ce5c76df30a4399dac70075791827bd89e13342b55f150a",
+        "CH038": "d11bd34276bfd5d19cd3ae450af1e5780d95f6ec6980a66f646f99cabb966516",
+        "CH039": "5c382d8cbfb132a52769980cd32d82fb8c21d040c66c253c7e61fea0da6c62a7",
+        "CH040": "75ac41a35e418474cf61989774e38f496214a4a041f210000dd20120a6fb1ee4"
+      },
+      "required_result": "PASS"
+    },
     "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",
