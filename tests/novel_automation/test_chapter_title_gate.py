@@ -170,6 +170,29 @@ class ChapterTitleGateTests(unittest.TestCase):
         self.assertNotIn("TITLE_DIRECTORY_SUMMARY_MARKER_CONCENTRATION", new_result["warnings"])
         self.assertGreaterEqual(new_result["type_count"], 3)
 
+    def test_five_title_same_comma_skeleton_is_hard_blocked(self) -> None:
+        titles = [
+            "这笔债，我自己借",
+            "第一次，打到三丈外",
+            "气海到了，身体还没全到",
+            "这一掌，来得正是时候",
+            "气海还有力，招却短了",
+        ]
+        result = analyze_directory_rhythm(titles)
+        self.assertTrue(any(code.startswith("TITLE_DIRECTORY_COMMA_TEMPLATE_CONCENTRATION") for code in result["blocking_reasons"]))
+
+    def test_varied_five_title_structures_are_not_blocked(self) -> None:
+        titles = [
+            "今天圆满，今晚破阶",
+            "一夜成海",
+            "有力，送不出去",
+            "黑磁谷里的第一战",
+            "两个时辰以后",
+        ]
+        result = analyze_directory_rhythm(titles)
+        self.assertEqual(result["blocking_reasons"], [])
+        self.assertGreaterEqual(result["structure_type_count"], 3)
+
 
 if __name__ == "__main__":
     unittest.main()
