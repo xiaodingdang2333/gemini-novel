@@ -359,9 +359,15 @@ def run_dispatch_cycle(*, backend: GitBackend, runner_root: Path, reviewer: Any 
                     "RUNNER_QUOTA_EXCEEDED:",
                     "RUNNER_QUOTA_EXCEEDED_AFTER_PREPARE:",
                     "WORKTREE_QUOTA_EXCEEDED:",
+                    "WORKTREE_QUOTA_DUPLICATES_CLEANED_RETRY_REQUIRED:",
                     "WORKTREE_QUOTA_DIRTY_PRESERVED:",
                     "WORKTREE_QUOTA_IN_USE_PRESERVED:",
                     "WORKTREE_QUOTA_ORPHAN_PRESERVED:",
+                    "PROJECT_WORKTREE_DUPLICATES_CLEANED_RETRY_REQUIRED:",
+                    "PROJECT_WORKTREE_DUPLICATE_DIRTY_PRESERVED:",
+                    "PROJECT_WORKTREE_DUPLICATE_IN_USE_PRESERVED:",
+                    "PROJECT_WORKTREE_DUPLICATE_STATUS_FAILED_PRESERVED:",
+                    "PROJECT_WORKTREE_DUPLICATE_REMOVE_FAILED_PRESERVED:",
                     "CACHED_WORKTREE_DIRTY_PRESERVED:",
                 )
                 status = "BLOCKED" if message.startswith(blocked_prefixes) else "INTERNAL_ERROR"
@@ -370,6 +376,8 @@ def run_dispatch_cycle(*, backend: GitBackend, runner_root: Path, reviewer: Any 
                     "WORKTREE_DISK_GUARD:",
                     "RUNNER_QUOTA_EXCEEDED:",
                     "RUNNER_QUOTA_EXCEEDED_AFTER_PREPARE:",
+                    "WORKTREE_QUOTA_DUPLICATES_CLEANED_RETRY_REQUIRED:",
+                    "PROJECT_WORKTREE_DUPLICATES_CLEANED_RETRY_REQUIRED:",
                 )
                 output.append(DispatchResult(
                     project_id or "UNKNOWN", branch, status, None, message,
