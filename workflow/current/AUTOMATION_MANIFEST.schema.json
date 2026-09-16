@@ -49,6 +49,17 @@
         "INACTIVE_ARCHIVED_IN_MAIN"
       ]
     },
+    "worktree_aliases": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 128,
+        "pattern": "^[^/\\\\]+$"
+      }
+    },
     "workflow_version": {
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"

@@ -37,6 +37,11 @@ class DirtyCacheBackend(StaleBranchBackend):
     def assert_branch_contains_latest_main(self, *, snapshot: BranchSnapshot) -> str:
         raise GitBackendError("WORKTREE_QUOTA_DIRTY_PRESERVED:/tmp/example")
 
+
+class CleanedDuplicateBackend(StaleBranchBackend):
+    def assert_branch_contains_latest_main(self, *, snapshot: BranchSnapshot) -> str:
+        raise GitBackendError("PROJECT_WORKTREE_DUPLICATES_CLEANED_RETRY_REQUIRED:novel/example:1:/tmp/example")
+
 class DispatcherErrorContractTests(unittest.TestCase):
     def test_confirmed_title_branch_keeps_full_width_punctuation(self) -> None:
         title = "首辅绝嗣？我一胎三宝堵他满门"
@@ -51,6 +56,16 @@ class DispatcherErrorContractTests(unittest.TestCase):
         self.assertEqual(result.stage, "git")
         self.assertTrue(result.retryable)
         self.assertIn("WORKTREE_DISK_GUARD", result.error_message or "")
+
+    def test_cleaned_project_duplicate_stops_run_and_is_retryable(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="dispatcher-cleaned-project-duplicate-") as tmp:
+            result = run_dispatch_cycle(
+                backend=CleanedDuplicateBackend(), runner_root=Path(tmp), mode="FULL"
+            )[0]
+        self.assertEqual(result.status, "BLOCKED")
+        self.assertEqual(result.stage, "git")
+        self.assertTrue(result.retryable)
+        self.assertIn("PROJECT_WORKTREE_DUPLICATES_CLEANED_RETRY_REQUIRED", result.error_message or "")
 
     def test_dirty_duplicate_is_preserved_as_non_retryable_block(self) -> None:
         with tempfile.TemporaryDirectory(prefix="dispatcher-dirty-cache-") as tmp:

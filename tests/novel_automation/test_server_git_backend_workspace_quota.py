@@ -46,7 +46,8 @@ class ServerGitBackendWorkspaceQuotaTests(unittest.TestCase):
             self.add_worktree(repo, duplicate)
 
             backend = SubprocessGitBackend(source_repo=repo, runner_root=runner)
-            backend._reconcile_worktree_quota(expected_worktree=expected)
+            with self.assertRaisesRegex(GitBackendError, "WORKTREE_QUOTA_DUPLICATES_CLEANED_RETRY_REQUIRED"):
+                backend._reconcile_worktree_quota(expected_worktree=expected)
 
             self.assertTrue(expected.exists())
             self.assertFalse(duplicate.exists())
@@ -69,6 +70,82 @@ class ServerGitBackendWorkspaceQuotaTests(unittest.TestCase):
 
             self.assertTrue(duplicate.exists())
             self.assertIn("M tracked.txt", git(duplicate, "status", "--short"))
+
+    def test_global_clean_dengyun_duplicate_is_removed_and_current_run_stops(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="global-worktree-dengyun-") as td:
+            root = Path(td)
+            repo = self.make_repo(root)
+            runner = root / "runner"
+            expected = runner / "worktrees" / "novel_登云有债"
+            duplicate = root / "tmp" / "dengyun-ch013"
+            self.add_worktree(repo, expected)
+            self.add_worktree(repo, duplicate)
+
+            backend = SubprocessGitBackend(source_repo=repo, runner_root=runner)
+            with self.assertRaisesRegex(GitBackendError, "PROJECT_WORKTREE_DUPLICATES_CLEANED_RETRY_REQUIRED"):
+                backend._reconcile_global_project_worktree_limit(
+                    branch="novel/dengyun", expected_worktree=expected
+                )
+
+            self.assertTrue(expected.exists())
+            self.assertFalse(duplicate.exists())
+
+    def test_global_dirty_dengyun_duplicate_is_preserved_and_blocks(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="global-worktree-dengyun-dirty-") as td:
+            root = Path(td)
+            repo = self.make_repo(root)
+            runner = root / "runner"
+            expected = runner / "worktrees" / "novel_dengyun"
+            duplicate = root / "tmp" / "dengyun-shadow"
+            self.add_worktree(repo, expected)
+            self.add_worktree(repo, duplicate)
+            (duplicate / "tracked.txt").write_text("dirty\n", encoding="utf-8")
+
+            backend = SubprocessGitBackend(source_repo=repo, runner_root=runner)
+            with self.assertRaisesRegex(GitBackendError, "PROJECT_WORKTREE_DUPLICATE_DIRTY_PRESERVED"):
+                backend._reconcile_global_project_worktree_limit(
+                    branch="novel/dengyun", expected_worktree=expected
+                )
+
+            self.assertTrue(duplicate.exists())
+            self.assertIn("M tracked.txt", git(duplicate, "status", "--short"))
+
+    def test_global_in_use_duplicate_is_preserved_and_blocks(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="global-worktree-dengyun-inuse-") as td:
+            root = Path(td)
+            repo = self.make_repo(root)
+            runner = root / "runner"
+            expected = runner / "worktrees" / "novel_dengyun"
+            duplicate = root / "tmp" / "dengyun-live"
+            self.add_worktree(repo, expected)
+            self.add_worktree(repo, duplicate)
+
+            backend = SubprocessGitBackend(source_repo=repo, runner_root=runner)
+            with patch.object(backend, "_path_in_use", side_effect=lambda path: path.resolve() == duplicate.resolve()):
+                with self.assertRaisesRegex(GitBackendError, "PROJECT_WORKTREE_DUPLICATE_IN_USE_PRESERVED"):
+                    backend._reconcile_global_project_worktree_limit(
+                        branch="novel/dengyun", expected_worktree=expected
+                    )
+
+            self.assertTrue(duplicate.exists())
+
+    def test_marker_detects_duplicate_even_when_path_has_no_alias(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="global-worktree-marker-") as td:
+            root = Path(td)
+            repo = self.make_repo(root)
+            runner = root / "runner"
+            expected = runner / "worktrees" / "novel_dengyun"
+            duplicate = root / "tmp" / "opaque-worktree"
+            self.add_worktree(repo, expected)
+            self.add_worktree(repo, duplicate)
+
+            backend = SubprocessGitBackend(source_repo=repo, runner_root=runner)
+            backend._write_project_worktree_marker(worktree=duplicate, branch="novel/dengyun")
+            with self.assertRaisesRegex(GitBackendError, "PROJECT_WORKTREE_DUPLICATES_CLEANED_RETRY_REQUIRED"):
+                backend._reconcile_global_project_worktree_limit(
+                    branch="novel/dengyun", expected_worktree=expected
+                )
+            self.assertFalse(duplicate.exists())
 
     def test_new_worktree_disk_guard_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory(prefix="workspace-quota-disk-") as td:
