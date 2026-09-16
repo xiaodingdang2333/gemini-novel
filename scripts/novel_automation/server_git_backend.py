@@ -458,50 +458,28 @@ class SubprocessGitBackend:
             paths.append(worktree)
         return paths
 
-    def _reconcile_worktree_quota(self, *, expected_worktree: Path) -> None:
-        """Keep exactly one disposable worktree cache inside one project runner.
+    def _reconcile_worktree_quota(self, *, branch: str, expected_worktree: Path) -> None:
+        """Keep at most one runner-managed worktree for this project only.
 
-        A runner root is already scoped to one production branch by the parallel
-        supervisor. Any additional registered worktree under that same runner is
-        stale duplication. Clean duplicates may be removed; dirty or in-use
-        duplicates fail closed so potentially valuable work is never discarded.
+        The unified dispatcher shares one runner root across multiple active novels,
+        so sibling worktrees belonging to other production branches must never be
+        treated as duplicates. Global project identity/cleanup is handled by
+        `_reconcile_global_project_worktree_limit`; this method only verifies the
+        project-scoped runner subset.
         """
         self.worktrees_root.mkdir(parents=True, exist_ok=True)
-        expected = expected_worktree.resolve()
-
-        removed_duplicates: list[Path] = []
-        for worktree in self._registered_runner_worktrees():
-            if worktree == expected:
+        root = self.worktrees_root.resolve()
+        project_paths: list[Path] = []
+        for worktree in self._project_worktree_matches(branch=branch, expected_worktree=expected_worktree):
+            try:
+                worktree.resolve().relative_to(root)
+            except ValueError:
                 continue
-            if self._path_in_use(worktree):
-                raise GitBackendError(f"WORKTREE_QUOTA_IN_USE_PRESERVED:{worktree}")
-            status = self._git("status", "--porcelain", cwd=worktree, check=False)
-            if status.returncode != 0:
-                raise GitBackendError(f"WORKTREE_QUOTA_STATUS_FAILED:{worktree}:{status.stderr.strip()}")
-            if status.stdout.strip():
-                raise GitBackendError(f"WORKTREE_QUOTA_DIRTY_PRESERVED:{worktree}")
-            self._git("worktree", "remove", "--force", str(worktree), cwd=self.source_repo)
-            removed_duplicates.append(worktree)
+            project_paths.append(worktree.resolve())
 
-        self._git("worktree", "prune", cwd=self.source_repo)
-        if removed_duplicates:
-            paths = ",".join(str(p) for p in removed_duplicates)
+        if len(project_paths) > self.max_worktrees_per_runner:
             raise GitBackendError(
-                f"WORKTREE_QUOTA_DUPLICATES_CLEANED_RETRY_REQUIRED:{len(removed_duplicates)}:{paths}"
-            )
-        registered = {p.resolve() for p in self._registered_runner_worktrees()}
-        for child in list(self.worktrees_root.iterdir()):
-            if child.resolve() in registered:
-                continue
-            if child.is_dir() and not any(child.iterdir()):
-                child.rmdir()
-                continue
-            raise GitBackendError(f"WORKTREE_QUOTA_ORPHAN_PRESERVED:{child}")
-
-        registered = self._registered_runner_worktrees()
-        if len(registered) > self.max_worktrees_per_runner:
-            raise GitBackendError(
-                f"WORKTREE_QUOTA_EXCEEDED:{len(registered)}>{self.max_worktrees_per_runner}:{self.runner_root}"
+                f"WORKTREE_QUOTA_EXCEEDED:{len(project_paths)}>{self.max_worktrees_per_runner}:{branch}"
             )
 
     def _assert_new_worktree_capacity(self) -> None:
@@ -555,7 +533,7 @@ class SubprocessGitBackend:
         remote_ref = f"{self.remote}/{branch}"
         self._git("rev-parse", remote_ref)
         self._reconcile_global_project_worktree_limit(branch=branch, expected_worktree=worktree)
-        self._reconcile_worktree_quota(expected_worktree=worktree)
+        self._reconcile_worktree_quota(branch=branch, expected_worktree=worktree)
         if (worktree / ".git").exists():
             dirty = self._git("status", "--porcelain", cwd=worktree).stdout
             self._git("fetch", self.remote, cwd=worktree)
@@ -584,7 +562,7 @@ class SubprocessGitBackend:
             self._git("worktree", "add", "--detach", str(worktree), remote_ref)
         self._write_project_worktree_marker(worktree=worktree, branch=branch)
         self._reconcile_global_project_worktree_limit(branch=branch, expected_worktree=worktree)
-        self._reconcile_worktree_quota(expected_worktree=worktree)
+        self._reconcile_worktree_quota(branch=branch, expected_worktree=worktree)
         self._enforce_runner_size_after_prepare(worktree=worktree)
         actual = self._git("rev-parse", "HEAD", cwd=worktree).stdout.strip()
         return BranchSnapshot(branch=branch, commit=actual, worktree=worktree)
