@@ -35,41 +35,37 @@ class ServerGitBackendWorkspaceQuotaTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         git(repo, "worktree", "add", "--detach", str(path), "HEAD")
 
-    def test_clean_duplicate_worktree_is_removed(self) -> None:
+    def test_runner_quota_is_project_scoped_and_ignores_other_novel(self) -> None:
         with tempfile.TemporaryDirectory(prefix="workspace-quota-") as td:
             root = Path(td)
             repo = self.make_repo(root)
             runner = root / "runner"
-            expected = runner / "worktrees" / "expected"
-            duplicate = runner / "worktrees" / "duplicate"
+            expected = runner / "worktrees" / "dengyun"
+            other_book = runner / "worktrees" / "suneo"
             self.add_worktree(repo, expected)
-            self.add_worktree(repo, duplicate)
+            self.add_worktree(repo, other_book)
 
             backend = SubprocessGitBackend(source_repo=repo, runner_root=runner)
-            with self.assertRaisesRegex(GitBackendError, "WORKTREE_QUOTA_DUPLICATES_CLEANED_RETRY_REQUIRED"):
-                backend._reconcile_worktree_quota(expected_worktree=expected)
+            backend._write_project_worktree_marker(worktree=expected, branch="novel/dengyun")
+            backend._write_project_worktree_marker(worktree=other_book, branch="novel/suneo")
+            backend._reconcile_worktree_quota(branch="novel/dengyun", expected_worktree=expected)
 
             self.assertTrue(expected.exists())
-            self.assertFalse(duplicate.exists())
-            self.assertEqual(backend._registered_runner_worktrees(), [expected.resolve()])
+            self.assertTrue(other_book.exists())
 
-    def test_dirty_duplicate_worktree_is_preserved_and_blocks(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="workspace-quota-dirty-") as td:
+    def test_runner_quota_blocks_two_worktrees_for_same_project(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="workspace-quota-same-project-") as td:
             root = Path(td)
             repo = self.make_repo(root)
             runner = root / "runner"
-            expected = runner / "worktrees" / "expected"
-            duplicate = runner / "worktrees" / "duplicate"
+            expected = runner / "worktrees" / "dengyun"
+            duplicate = runner / "worktrees" / "dengyun-shadow"
             self.add_worktree(repo, expected)
             self.add_worktree(repo, duplicate)
-            (duplicate / "tracked.txt").write_text("dirty\n", encoding="utf-8")
 
             backend = SubprocessGitBackend(source_repo=repo, runner_root=runner)
-            with self.assertRaisesRegex(GitBackendError, "WORKTREE_QUOTA_DIRTY_PRESERVED"):
-                backend._reconcile_worktree_quota(expected_worktree=expected)
-
-            self.assertTrue(duplicate.exists())
-            self.assertIn("M tracked.txt", git(duplicate, "status", "--short"))
+            with self.assertRaisesRegex(GitBackendError, "WORKTREE_QUOTA_EXCEEDED"):
+                backend._reconcile_worktree_quota(branch="novel/dengyun", expected_worktree=expected)
 
     def test_global_clean_dengyun_duplicate_is_removed_and_current_run_stops(self) -> None:
         with tempfile.TemporaryDirectory(prefix="global-worktree-dengyun-") as td:

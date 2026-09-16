@@ -108,6 +108,7 @@
 ## 十四、同一小说 worktree 唯一性硬门禁
 
 - 同一生产小说在整个 Git 仓库范围内最多只允许 1 个 worktree，不再只统计 runner 目录。
+- 共享 runner 可以同时保留多本小说各自唯一的 1 个 worktree；不得把其他小说的受管 worktree 当成当前小说的重复副本。
 - 生产开始前必须先扫描 `git worktree list --porcelain`，并按生产分支、受管 marker、项目名/项目 ID、`AUTOMATION_MANIFEST.worktree_aliases`，以及“detached worktree HEAD 精确等于且只属于该活跃生产分支”的唯一 HEAD 规则识别同一小说的手工或历史 worktree。
 - 一旦发现第 2 个同小说 worktree，本次生产立即停止；干净且未被进程占用的重复 worktree自动删除并 `git worktree prune`，但删除后本次仍返回可重试阻塞，必须下一次运行才允许继续生产。
 - 脏 worktree、正在被进程使用的 worktree、状态不可读或删除失败的 worktree一律保留并硬阻塞，禁止强删潜在有效内容。
