@@ -52,9 +52,14 @@
     "max_runner_mib_per_project": 1024,
     "min_free_gib_for_new_source_workspace": 8,
     "min_free_gib_for_new_worktree": 5,
-    "duplicate_clean_worktree": "AUTO_REMOVE",
+    "duplicate_clean_worktree": "AUTO_REMOVE_AND_REQUIRE_NEXT_RUN_RETRY",
     "duplicate_dirty_or_in_use_worktree": "PRESERVE_AND_BLOCK",
-    "runner_quota_exceeded": "FAIL_CLOSED"
+    "runner_quota_exceeded": "FAIL_CLOSED",
+    "worktree_limit_scope": "GLOBAL_GIT_REPOSITORY_PER_PRODUCTION_PROJECT",
+    "project_worktree_identity": "PRODUCTION_BRANCH_MARKER_PLUS_MANIFEST_ALIASES_PLUS_UNIQUE_EXACT_BRANCH_HEAD",
+    "canonical_project_worktree": "RUNNER_ROOT/worktrees/<safe-production-branch>",
+    "duplicate_detection_action": "STOP_PRODUCTION_BEFORE_CLEANUP",
+    "manual_legacy_worktree_alias_detection": true
   },
   "project_automation_control": {
     "control_file": "workflow/PROJECT_AUTOMATION_CONTROL.json",

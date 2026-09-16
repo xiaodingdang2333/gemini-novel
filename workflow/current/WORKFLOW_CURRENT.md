@@ -104,3 +104,12 @@
 ## 十三、上传与公开发布
 
 写作、上传草稿箱和公开发布仍然是三个独立授权。正式正文通过质量流程不等于获得公开发布授权。公开发布必须另行得到用户明确许可。
+
+## 十四、同一小说 worktree 唯一性硬门禁
+
+- 同一生产小说在整个 Git 仓库范围内最多只允许 1 个 worktree，不再只统计 runner 目录。
+- 生产开始前必须先扫描 `git worktree list --porcelain`，并按生产分支、受管 marker、项目名/项目 ID、`AUTOMATION_MANIFEST.worktree_aliases`，以及“detached worktree HEAD 精确等于且只属于该活跃生产分支”的唯一 HEAD 规则识别同一小说的手工或历史 worktree。
+- 一旦发现第 2 个同小说 worktree，本次生产立即停止；干净且未被进程占用的重复 worktree自动删除并 `git worktree prune`，但删除后本次仍返回可重试阻塞，必须下一次运行才允许继续生产。
+- 脏 worktree、正在被进程使用的 worktree、状态不可读或删除失败的 worktree一律保留并硬阻塞，禁止强删潜在有效内容。
+- 《登云有债》额外登记 `dengyun` 为 worktree 别名，所以 `/tmp/dengyun-*`、固定 `dengyun` 工作区等都会被同一项目门禁识别。
+- 网页连续生产不得再为同一本书每章创建新临时 worktree；应复用唯一受管项目 worktree。

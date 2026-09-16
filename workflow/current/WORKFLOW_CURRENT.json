@@ -380,7 +380,12 @@
     "promotion_remote_atomicity": true,
     "promotion_story_stage_rollover": true,
     "promotion_post_validation": true,
-    "immutable_artifact_patch_compatibility": true
+    "immutable_artifact_patch_compatibility": true,
+    "single_worktree_per_novel_hard_limit": 1,
+    "single_worktree_scope": "GLOBAL_GIT_REPOSITORY_PER_PRODUCTION_BRANCH",
+    "duplicate_worktree_action": "STOP_PRODUCTION_THEN_CLEAN_SAFE_DUPLICATES_AND_REQUIRE_RETRY",
+    "dirty_or_in_use_duplicate_worktree": "PRESERVE_AND_BLOCK",
+    "worktree_alias_source": "AUTOMATION_MANIFEST.worktree_aliases + project title + production branch suffix + project id"
   },
   "incident_recurrence_review": {
     "after_problem_resolved": true,

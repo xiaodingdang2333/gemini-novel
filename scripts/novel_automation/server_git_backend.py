@@ -12,6 +12,8 @@ from .project_registry_lifecycle import RETIREMENT_TYPES, validate_lifecycle_rec
 
 
 class SubprocessGitBackend:
+    PROJECT_WORKTREE_MARKER = "novel-project-worktree.json"
+
     RECEIPT_ONLY_NAMES = {
         "AUTOMATION_STATUS.json",
         "BATCH_VALIDATION_RESULT.json",
@@ -234,6 +236,210 @@ class SubprocessGitBackend:
                 return True
         return False
 
+    def _registered_worktree_entries(self) -> list[dict[str, str]]:
+        """Return every registered git worktree across the repository."""
+        self._git("worktree", "prune", cwd=self.source_repo)
+        shown = self._git("worktree", "list", "--porcelain", cwd=self.source_repo)
+        entries: list[dict[str, str]] = []
+        current: dict[str, str] = {}
+        for line in shown.stdout.splitlines() + [""]:
+            if not line.strip():
+                if current.get("worktree"):
+                    entries.append(current)
+                current = {}
+                continue
+            key, _, value = line.partition(" ")
+            if key in {"worktree", "HEAD", "branch"}:
+                current[key] = value.strip()
+            elif key == "detached":
+                current["detached"] = "true"
+        return entries
+
+    def _worktree_git_dir(self, worktree: Path) -> Path | None:
+        shown = self._git("rev-parse", "--git-dir", cwd=worktree, check=False)
+        if shown.returncode != 0 or not shown.stdout.strip():
+            return None
+        raw = Path(shown.stdout.strip())
+        return raw if raw.is_absolute() else (worktree / raw).resolve()
+
+    def _read_project_worktree_marker(self, worktree: Path) -> dict | None:
+        import json
+
+        git_dir = self._worktree_git_dir(worktree)
+        if git_dir is None:
+            return None
+        marker = git_dir / self.PROJECT_WORKTREE_MARKER
+        if not marker.is_file():
+            return None
+        try:
+            payload = json.loads(marker.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        return payload if isinstance(payload, dict) else None
+
+    def _write_project_worktree_marker(self, *, worktree: Path, branch: str) -> None:
+        import json
+
+        git_dir = self._worktree_git_dir(worktree)
+        if git_dir is None:
+            raise GitBackendError(f"PROJECT_WORKTREE_MARKER_GITDIR_MISSING:{worktree}")
+        aliases = sorted(self._project_worktree_aliases(branch))
+        payload = {
+            "schema_version": "1.0",
+            "production_branch": branch,
+            "project_id": self.candidate_project_id(branch),
+            "aliases": aliases,
+        }
+        (git_dir / self.PROJECT_WORKTREE_MARKER).write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
+    def _project_worktree_aliases(self, branch: str) -> set[str]:
+        """Names used to recognize legacy/manual worktrees for this project."""
+        import json
+
+        aliases: set[str] = set()
+        suffix = branch.split("/", 1)[-1].strip()
+        if suffix:
+            aliases.add(suffix)
+        registry = self._git("show", f"{self.remote}/main:workflow/PROJECT_REGISTRY.json", check=False)
+        if registry.returncode != 0:
+            return aliases
+        try:
+            payload = json.loads(registry.stdout)
+        except ValueError:
+            return aliases
+        row = next((
+            item for item in payload.get("projects", [])
+            if isinstance(item, dict) and item.get("production_branch") == branch
+        ), None)
+        if not isinstance(row, dict):
+            return aliases
+        for key in ("project_id", "title"):
+            value = row.get(key)
+            if isinstance(value, str) and value.strip():
+                aliases.add(value.strip())
+        manifest_ref = row.get("manifest_ref")
+        if isinstance(manifest_ref, str) and manifest_ref:
+            shown = self._git("show", f"{self.remote}/{branch}:{manifest_ref}", check=False)
+            if shown.returncode == 0:
+                try:
+                    manifest = json.loads(shown.stdout)
+                except ValueError:
+                    manifest = {}
+                for value in manifest.get("worktree_aliases", []) if isinstance(manifest, dict) else []:
+                    if isinstance(value, str) and value.strip():
+                        aliases.add(value.strip())
+        return aliases
+
+    @staticmethod
+    def _path_matches_aliases(path: Path, aliases: set[str]) -> bool:
+        text = str(path).casefold()
+        return any(len(alias.strip()) >= 3 and alias.casefold() in text for alias in aliases)
+
+    def _project_worktree_matches(
+        self, *, branch: str, expected_worktree: Path
+    ) -> list[Path]:
+        aliases = self._project_worktree_aliases(branch)
+        expected = expected_worktree.resolve()
+        remote_head = self._git("rev-parse", f"{self.remote}/{branch}", check=False).stdout.strip()
+
+        # A detached legacy/manual worktree can have an arbitrary path and no marker.
+        # Treat exact-HEAD equality as project identity only when that HEAD belongs to
+        # exactly one active production branch; otherwise branch identity is ambiguous.
+        unique_project_head = False
+        if remote_head:
+            import json
+            shown = self._git("show", f"{self.remote}/main:workflow/PROJECT_REGISTRY.json", check=False)
+            if shown.returncode == 0:
+                try:
+                    registry = json.loads(shown.stdout)
+                except ValueError:
+                    registry = {}
+                same_head = []
+                for row in registry.get("projects", []) if isinstance(registry, dict) else []:
+                    if not isinstance(row, dict) or row.get("project_status") != "ACTIVE_PRODUCTION":
+                        continue
+                    candidate = row.get("production_branch")
+                    if not isinstance(candidate, str) or not candidate:
+                        continue
+                    ref = self._git("rev-parse", f"{self.remote}/{candidate}", check=False)
+                    if ref.returncode == 0 and ref.stdout.strip() == remote_head:
+                        same_head.append(candidate)
+                unique_project_head = same_head == [branch]
+
+        matches: list[Path] = []
+        control_plane = (self.runner_root / "control-plane").resolve()
+        for entry in self._registered_worktree_entries():
+            worktree = Path(entry["worktree"]).resolve()
+            if worktree == self.source_repo or worktree == control_plane:
+                continue
+            marker = self._read_project_worktree_marker(worktree)
+            marker_branch = marker.get("production_branch") if isinstance(marker, dict) else None
+            attached = entry.get("branch") == f"refs/heads/{branch}"
+            detached_exact_head = (
+                marker is None
+                and unique_project_head
+                and entry.get("detached") == "true"
+                and entry.get("HEAD") == remote_head
+            )
+            if (
+                worktree == expected
+                or marker_branch == branch
+                or attached
+                or detached_exact_head
+                or self._path_matches_aliases(worktree, aliases)
+            ):
+                matches.append(worktree)
+        return sorted(set(matches), key=lambda item: str(item))
+
+    def _reconcile_global_project_worktree_limit(
+        self, *, branch: str, expected_worktree: Path
+    ) -> None:
+        """Enforce one worktree per novel across the entire git repository.
+
+        Production stops whenever a duplicate is detected. Clean, idle duplicates
+        are removed automatically, but the current run still fails with a retryable
+        block so cleanup and production never happen in the same transaction. Dirty
+        or in-use duplicates are preserved and block non-retryably.
+        """
+        expected = expected_worktree.resolve()
+        duplicates = [p for p in self._project_worktree_matches(branch=branch, expected_worktree=expected) if p != expected]
+        if not duplicates:
+            return
+
+        removed: list[Path] = []
+        blocked: list[tuple[str, Path, str]] = []
+        for worktree in duplicates:
+            if self._path_in_use(worktree):
+                blocked.append(("IN_USE", worktree, ""))
+                continue
+            status = self._git("status", "--porcelain", cwd=worktree, check=False)
+            if status.returncode != 0:
+                blocked.append(("STATUS_FAILED", worktree, status.stderr.strip()))
+                continue
+            if status.stdout.strip():
+                blocked.append(("DIRTY", worktree, status.stdout.strip().replace("\n", "|")))
+                continue
+            removed_cp = self._git("worktree", "remove", "--force", str(worktree), cwd=self.source_repo, check=False)
+            if removed_cp.returncode != 0:
+                blocked.append(("REMOVE_FAILED", worktree, removed_cp.stderr.strip()))
+                continue
+            removed.append(worktree)
+
+        self._git("worktree", "prune", cwd=self.source_repo, check=False)
+        if blocked:
+            reason, path, detail = blocked[0]
+            extra = f":{detail}" if detail else ""
+            raise GitBackendError(
+                f"PROJECT_WORKTREE_DUPLICATE_{reason}_PRESERVED:{branch}:{path}{extra}"
+            )
+        if removed:
+            paths = ",".join(str(p) for p in removed)
+            raise GitBackendError(
+                f"PROJECT_WORKTREE_DUPLICATES_CLEANED_RETRY_REQUIRED:{branch}:{len(removed)}:{paths}"
+            )
+
     def _registered_runner_worktrees(self) -> list[Path]:
         self._git("worktree", "prune", cwd=self.source_repo)
         shown = self._git("worktree", "list", "--porcelain", cwd=self.source_repo)
@@ -263,6 +469,7 @@ class SubprocessGitBackend:
         self.worktrees_root.mkdir(parents=True, exist_ok=True)
         expected = expected_worktree.resolve()
 
+        removed_duplicates: list[Path] = []
         for worktree in self._registered_runner_worktrees():
             if worktree == expected:
                 continue
@@ -274,8 +481,14 @@ class SubprocessGitBackend:
             if status.stdout.strip():
                 raise GitBackendError(f"WORKTREE_QUOTA_DIRTY_PRESERVED:{worktree}")
             self._git("worktree", "remove", "--force", str(worktree), cwd=self.source_repo)
+            removed_duplicates.append(worktree)
 
         self._git("worktree", "prune", cwd=self.source_repo)
+        if removed_duplicates:
+            paths = ",".join(str(p) for p in removed_duplicates)
+            raise GitBackendError(
+                f"WORKTREE_QUOTA_DUPLICATES_CLEANED_RETRY_REQUIRED:{len(removed_duplicates)}:{paths}"
+            )
         registered = {p.resolve() for p in self._registered_runner_worktrees()}
         for child in list(self.worktrees_root.iterdir()):
             if child.resolve() in registered:
@@ -341,11 +554,10 @@ class SubprocessGitBackend:
         worktree = self._worktree_path(project_id)
         remote_ref = f"{self.remote}/{branch}"
         self._git("rev-parse", remote_ref)
+        self._reconcile_global_project_worktree_limit(branch=branch, expected_worktree=worktree)
         self._reconcile_worktree_quota(expected_worktree=worktree)
         if (worktree / ".git").exists():
             dirty = self._git("status", "--porcelain", cwd=worktree).stdout
-            if dirty.strip():
-                raise GitBackendError(f"CACHED_WORKTREE_DIRTY_PRESERVED:{worktree}")
             self._git("fetch", self.remote, cwd=worktree)
             current_branch = self._git("branch", "--show-current", cwd=worktree).stdout.strip()
             if current_branch not in {"", branch}:
@@ -355,8 +567,12 @@ class SubprocessGitBackend:
                 cwd=worktree, check=False,
             )
             if can_fast_forward.returncode == 0:
+                if dirty.strip():
+                    raise GitBackendError(f"CACHED_WORKTREE_DIRTY_PRESERVED:{worktree}")
                 self._git("merge", "--ff-only", remote_ref, cwd=worktree)
             elif can_fast_forward.returncode == 1:
+                if dirty.strip():
+                    raise GitBackendError(f"CACHED_WORKTREE_DIVERGED_DIRTY:{worktree}")
                 self._rebuild_clean_cached_worktree(worktree=worktree, remote_ref=remote_ref)
             else:
                 raise GitBackendError(f"WORKTREE_ANCESTRY_CHECK_FAILED:{worktree}:{can_fast_forward.stderr.strip()}")
@@ -366,6 +582,8 @@ class SubprocessGitBackend:
             self._assert_new_worktree_capacity()
             worktree.parent.mkdir(parents=True, exist_ok=True)
             self._git("worktree", "add", "--detach", str(worktree), remote_ref)
+        self._write_project_worktree_marker(worktree=worktree, branch=branch)
+        self._reconcile_global_project_worktree_limit(branch=branch, expected_worktree=worktree)
         self._reconcile_worktree_quota(expected_worktree=worktree)
         self._enforce_runner_size_after_prepare(worktree=worktree)
         actual = self._git("rev-parse", "HEAD", cwd=worktree).stdout.strip()
