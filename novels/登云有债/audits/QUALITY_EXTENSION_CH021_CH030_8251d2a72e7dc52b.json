@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "quality_extension_version": "quality-extension-1.0.0",
+  "status": "PASS",
+  "range": "CH021_CH030",
+  "legacy_default": false,
+  "chapter_title_gate_required": true,
+  "config": {
+    "opening_review_required": false,
+    "initial_boundaries": [
+      10
+    ],
+    "stable_interval": 10,
+    "recent_formal_window": 20,
+    "hard_warning_codes": [],
+    "web_session_handoff_interval": 0
+  },
+  "project_requirements": {
+    "schema_version": "1.0",
+    "policy_version": "project-requirements-1.0.0",
+    "status": "PASS",
+    "enabled": true,
+    "is_empty": true,
+    "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "source_files": [],
+    "structured_overrides": {},
+    "blocking_reasons": [],
+    "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
+    "project_id": "FANQIE-MALE-TRAD-FANTASY-20260915-R1"
+  },
+  "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+  "project_requirements_effective_sha256": "992866cc7d5160aafedd0c293e74f7c78985bac527ba2c70f45702112bb2ca4b",
+  "project_requirements_compliance": null,
+  "chapter_title_gate": {
+    "ref": "audits/CHAPTER_TITLE_GATE_CH021_CH030.json",
+    "sha256": "dca4009a2f8a1cffea7a42d289c5478af52890bf2ca5143c2f276a49379c398c",
+    "result": "PASS",
+    "warning_count": 0
+  },
+  "ai_texture_scan": {
+    "ref": "audits/AI_TEXTURE_SCAN_CH021_CH030.json",
+    "sha256": "18f7447aeb17e5dfce36f71fe6aeab080434e0c08aabe3d080961aa554231903",
+    "result": "PASS",
+    "warning_count": 0
+  },
+  "isolated_review": {
+    "required": true,
+    "reason": "STABLE_BOUNDARY_CH030",
+    "deferred": true,
+    "evidence": null
+  },
+  "blocking_reasons": [],
+  "warnings": [
+    "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
+  ],
+  "chapter_sha256": {
+    "CH021": "0bff64888a3967d31c3d27d161e3d345e5b455971bcbf1280e22fe361a127985",
+    "CH022": "548d5bd197976beb1db093fbb12ab8391a61a4a82ce7b00fc15e44ac0cbb5b7b",
+    "CH023": "4bc705263ff283b0c9dccf4888cce09cf4ac278c8ec46c06be6303f00434d276",
+    "CH024": "a0dc1283befcbd6bee479cf5232f2b87450ca6e6591e2b273fbd71bfc1c530a7",
+    "CH025": "3fad61ff9fcd225cce900ca0ce63b70b9bc35df356643708918696d5a53262ef",
+    "CH026": "717b8eba320dbf056c1cadf469e501e75fb6fbd59070bcf5b5a4caba50b2b864",
+    "CH027": "7b6bf6c3ce58b96e5947ce4f4fadfc7bc335222cc9ac2da01451f0448e10c9bf",
+    "CH028": "f1aa34b596b3668b6eec80bedf405d54fa7053775b3e6c2bc2bbfaaac3275f4e",
+    "CH029": "4f6fc913502c70ea63ee45d3a76f55815221aeae360250a29b4ace91d1488814",
+    "CH030": "c3d0d45f3b775f266376e515332059cc7000797edf02e38abcf20259029166a3"
+  }
+}
