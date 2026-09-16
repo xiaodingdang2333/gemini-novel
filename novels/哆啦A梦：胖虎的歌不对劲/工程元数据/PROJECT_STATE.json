@@ -10,11 +10,11 @@
   "phase": "P7_CHAPTER_PRODUCTION",
   "formal_until": 0,
   "draft_until": 10,
-  "status": "CH001_CH010_READY_FOR_TEN_CHAPTER_GATE",
-  "status_中文": "前十章正文与网页审查完成，准备十章机器门禁与Codex强审",
-  "next_action": "RUN_TEN_CHAPTER_MACHINE_AND_CODEX_REVIEW",
+  "status": "CH001_CH010_USER_CORRECTED_CODEX_QUOTA_PENDING",
+  "status_中文": "前十章已按用户反馈完成时代背景、角色口吻与第一章标题纠错；服务器Codex额度耗尽，十章强审未执行通过，禁止晋升和继续CH011。",
+  "next_action": "WAIT_FOR_CODEX_QUOTA_THEN_RERUN_TEN_CHAPTER_ISOLATED_REVIEW",
   "ruleset_id": "NOVEL_WORKFLOW_4_1_0_EFFECTIVE_RULESET_20260913_READER_EXPERIENCE",
-  "updated_at": "2026-09-16T05:04:09Z",
+  "updated_at": "2026-09-16T14:53:36+08:00",
   "chapter_production_authorized": true,
   "publication_upload_status": "MANUAL_UPLOAD_ONLY",
   "auto_upload_to_drafts": false,
@@ -50,5 +50,7 @@
   "opening_three_quality_receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH003_759f9d882c2b822d.json",
   "opening_three_quality_receipt_sha256": "8ffaeadbbec1531ff98e802bdea3190e782da94c4194bdf5fe2d204754bc7b68",
   "five_chapter_quality_receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH005_a8f362a92b36f387.json",
-  "five_chapter_quality_receipt_sha256": "c680ba45bfdec47f66bed89c52638c386a7ca7e8e3a83650e210589e022f7edf"
+  "five_chapter_quality_receipt_sha256": "c680ba45bfdec47f66bed89c52638c386a7ca7e8e3a83650e210589e022f7edf",
+  "codex_review_status": "NOT_PASSED_QUOTA_EXHAUSTED",
+  "promotion_allowed": false
 }
