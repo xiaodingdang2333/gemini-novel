@@ -129,10 +129,51 @@ def _heuristic_kind(title: str) -> str:
     return "陈述"
 
 
+def _structure_signature(title: str) -> str:
+    compact = re.sub(r"\s+", "", title)
+    if re.search(r"[？?]$", compact):
+        return "QUESTION"
+    if re.search(r"[！!]$", compact):
+        return "EXCLAMATION"
+    if re.search(r"[：:]", compact):
+        return "COLON"
+    comma_count = len(re.findall(r"[，,]", compact))
+    if comma_count:
+        if re.search(r"(?:却|但是|但|还是|仍|反而|也|没|不等于|才)", compact):
+            return "COMMA_CONTRAST"
+        return "COMMA_TWO_CLAUSE" if comma_count == 1 else "MULTI_CLAUSE"
+    if re.search(r"[、；;]", compact):
+        return "LIST_OR_PARALLEL"
+    if _visible_length(title) <= 6:
+        return "SHORT_PLAIN"
+    if re.search(r"\d|[一二三四五六七八九十百千]+", compact):
+        return "NUMBER_OR_TIME_PLAIN"
+    return "PLAIN"
+
+
+def _rolling_structure_blockers(titles: list[str]) -> list[str]:
+    blockers: list[str] = []
+    if len(titles) < 5:
+        return blockers
+    for start in range(0, len(titles) - 4):
+        window = titles[start:start + 5]
+        sigs = [_structure_signature(title) for title in window]
+        counts = {sig: sigs.count(sig) for sig in set(sigs)}
+        dominant, count = max(counts.items(), key=lambda item: item[1])
+        if count >= 4:
+            blockers.append(f"TITLE_DIRECTORY_STRUCTURE_CONCENTRATION:{start + 1}-{start + 5}:{dominant}:{count}/5")
+        comma_family = sum(sig in {"COMMA_CONTRAST", "COMMA_TWO_CLAUSE", "MULTI_CLAUSE"} for sig in sigs)
+        if comma_family >= 4:
+            blockers.append(f"TITLE_DIRECTORY_COMMA_TEMPLATE_CONCENTRATION:{start + 1}-{start + 5}:{comma_family}/5")
+    return list(dict.fromkeys(blockers))
+
+
 def analyze_directory_rhythm(titles: list[str]) -> dict[str, Any]:
     lengths = [_visible_length(title) for title in titles]
     kinds = [_heuristic_kind(title) for title in titles]
+    structures = [_structure_signature(title) for title in titles]
     warnings: list[str] = []
+    blocking_reasons = _rolling_structure_blockers(titles)
     if len(titles) >= 5 and max(lengths) - min(lengths) <= 1:
         warnings.append("TITLE_DIRECTORY_LENGTH_TOO_UNIFORM")
     if len(titles) >= 10 and len(set(kinds)) < 3:
@@ -169,6 +210,9 @@ def analyze_directory_rhythm(titles: list[str]) -> dict[str, Any]:
         "visible_lengths": lengths,
         "heuristic_types": kinds,
         "type_count": len(set(kinds)),
+        "structure_signatures": structures,
+        "structure_type_count": len(set(structures)),
+        "blocking_reasons": blocking_reasons,
         "warnings": list(dict.fromkeys(warnings)),
     }
 
@@ -242,6 +286,9 @@ def _validate_receipt(
         blockers.append(f"TITLE_CANDIDATES_NOT_DISTINCT:{chapter}")
     if len(set(candidate_types)) < 4:
         blockers.append(f"TITLE_CANDIDATE_TYPE_DIVERSITY_LOW:{chapter}")
+    candidate_structures = {_structure_signature(title) for title in candidate_titles}
+    if len(candidate_titles) >= 8 and len(candidate_structures) < 4:
+        blockers.append(f"TITLE_CANDIDATE_STRUCTURE_DIVERSITY_LOW:{chapter}:{len(candidate_structures)}")
 
     selected_index = payload.get("selected_candidate_index")
     if not isinstance(selected_index, int) or selected_index < 0 or selected_index >= len(candidates):
@@ -337,6 +384,7 @@ def run_chapter_title_gate(
     rows: list[dict[str, Any]] = []
     all_titles: list[str] = []
     all_warnings: list[str] = []
+    first_recent_titles: list[str] = []
     for number, path, final_title in identities:
         chapter = f"CH{number:03d}"
         try:
@@ -353,6 +401,8 @@ def run_chapter_title_gate(
             prior_candidate_titles=prior_candidate_titles,
             current_number=number,
         )
+        if not first_recent_titles:
+            first_recent_titles = [row["title"] for row in recent]
         blockers, warnings, receipt = _validate_receipt(
             project_id=project_id,
             chapter=chapter,
@@ -380,11 +430,17 @@ def run_chapter_title_gate(
         prior_candidate_titles[number] = final_title
         all_titles.append(final_title)
 
-    rhythm = analyze_directory_rhythm(all_titles)
+    # Only bring the immediately preceding four titles into rolling five-title
+    # structure checks. This catches a new title/batch continuing a stale template
+    # without re-blocking production solely because an already-formal older window
+    # was homogeneous.
+    rhythm_titles = first_recent_titles[-4:] + all_titles
+    rhythm = analyze_directory_rhythm(rhythm_titles)
     all_warnings.extend(rhythm["warnings"])
+    global_blockers.extend(rhythm.get("blocking_reasons", []))
     return {
         "schema_version": "1.0",
-        "policy_id": "CHAPTER_TITLE_GATE_V1",
+        "policy_id": "CHAPTER_TITLE_GATE_V2",
         "status": "BLOCKED" if global_blockers else "PASS",
         "chapters": rows,
         "directory_rhythm": rhythm,
