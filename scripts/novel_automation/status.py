@@ -110,6 +110,58 @@ def materially_equal_status(left: dict[str, Any], right: dict[str, Any]) -> bool
     return bool(left.get("fingerprint")) and left.get("fingerprint") == right.get("fingerprint")
 
 
+def _title_only_formal_evidence_compatible(
+    *, project_root: Path, chapter: str, prose: Path, evidence: dict[str, Any]
+) -> bool:
+    """Allow immutable formal evidence to survive a proven title-only rename.
+
+    The body must remain byte-identical. Only the markdown heading/title and
+    corresponding filename may change, and the audit must bind both full-file
+    hashes plus before/after body hashes.
+    """
+    audits = project_root / "audits"
+    if not audits.is_dir():
+        return False
+    current_ref = prose.relative_to(project_root).as_posix()
+    current_raw = prose.read_bytes()
+    current_sha = hashlib.sha256(current_raw).hexdigest()
+    newline = current_raw.find(b"\n")
+    current_body_sha = hashlib.sha256(current_raw[newline + 1:] if newline >= 0 else b"").hexdigest()
+    for audit_path in sorted(audits.glob("CHAPTER_TITLE_ONLY_REVISION_*.json"), reverse=True):
+        try:
+            payload = json.loads(audit_path.read_text(encoding="utf-8-sig"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        rows = payload.get("chapters")
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            if not isinstance(row, dict) or row.get("chapter") != chapter:
+                continue
+            if row.get("scope") != "FORMAL_AND_DRAFT_TITLE_ONLY" or row.get("body_unchanged") is not True:
+                continue
+            old_sha = str(row.get("old_full_sha256") or "")
+            new_sha = str(row.get("new_full_sha256") or "")
+            body_before = str(row.get("body_sha256_before") or "")
+            body_after = str(row.get("body_sha256_after") or "")
+            if not all(len(value) == 64 for value in (old_sha, new_sha, body_before, body_after)):
+                continue
+            if body_before != body_after or current_body_sha != body_after or current_sha != new_sha:
+                continue
+            old_title = row.get("old_title")
+            new_title = row.get("new_title")
+            if not isinstance(old_title, str) or not isinstance(new_title, str) or not old_title or not new_title:
+                continue
+            expected_old_ref = (prose.parent.relative_to(project_root) / f"{chapter}_{old_title}.md").as_posix()
+            expected_new_ref = (prose.parent.relative_to(project_root) / f"{chapter}_{new_title}.md").as_posix()
+            if current_ref != expected_new_ref:
+                continue
+            if evidence.get("formal_utf8_sha256") != old_sha or evidence.get("formal_ref") != expected_old_ref:
+                continue
+            return True
+    return False
+
+
 def validate_formal_state_consistency(*, project_root: Path, manifest: dict[str, Any], project_state: dict[str, Any]) -> tuple[str, ...]:
     """Recompute the formal boundary without inventing legacy evidence.
 
@@ -146,9 +198,17 @@ def validate_formal_state_consistency(*, project_root: Path, manifest: dict[str,
             errors.append(f"FORMAL_EVIDENCE_INVALID:{chapter}")
             continue
         actual = hashlib.sha256(prose.read_bytes()).hexdigest()
-        if evidence.get("chapter") != chapter or evidence.get("formal_utf8_sha256") != actual:
+        current_ref = prose.relative_to(project_root).as_posix()
+        title_only_compatible = False
+        if evidence.get("chapter") == chapter and (
+            evidence.get("formal_utf8_sha256") != actual or evidence.get("formal_ref") != current_ref
+        ):
+            title_only_compatible = _title_only_formal_evidence_compatible(
+                project_root=project_root, chapter=chapter, prose=prose, evidence=evidence
+            )
+        if evidence.get("chapter") != chapter or (evidence.get("formal_utf8_sha256") != actual and not title_only_compatible):
             errors.append(f"FORMAL_EVIDENCE_SHA_MISMATCH:{chapter}")
-        if evidence.get("formal_ref") != prose.relative_to(project_root).as_posix():
+        if evidence.get("formal_ref") != current_ref and not title_only_compatible:
             errors.append(f"FORMAL_EVIDENCE_REF_MISMATCH:{chapter}")
         if str(evidence.get("schema_version") or "") == "3.1":
             semantic_pass = (evidence.get("semantic_review") or {}).get("result") == "PASS"
