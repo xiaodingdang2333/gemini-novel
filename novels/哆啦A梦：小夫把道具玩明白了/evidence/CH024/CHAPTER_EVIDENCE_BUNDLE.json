@@ -29,15 +29,17 @@
   "semantic_review": {
     "result": "PASS",
     "ref": "章节审查/CH024_GIT_REVIEW_RECEIPT.json",
-    "sha256": "23d20066aa8cc56a328983c94950ce50384785f6c94baafc72830587ec861db4",
+    "sha256": "d9faea0e1293950d32053183a15ada0dd19d7f3f23b53b4c8af7318ac724841d",
     "draft_sha256": "a1f91a8c8c234a356bea1e214d99514762d794c3d1031405225aa49a54f7bc20",
     "reviewer_type": "WEB_CHATGPT_CHAPTER_REVIEW"
   },
   "quality_extension": {
-    "result": "PENDING_SERVER_CODEX",
+    "result": "PASS",
     "range": "CH021_CH030",
-    "ref": "audits/ERA_DIALOGUE_REPAIR_CODEX_PENDING_20260916.json",
-    "sha256": "ff92270c01ac6b07c11359f600863a8de7273ba93d34f4aa5161caacd37fe1c1"
+    "ref": "audits/ISOLATED_CODEX_REVIEW_CH021_CH030.json",
+    "sha256": "68f29d101588a066dbb8cd3aeaa58045e94c516d695bcd7c2ffca160a9a78023",
+    "review_reason": "BOUNDARY_CH030",
+    "executor": "codex-cli-0.153.4:gpt-5.6-luna:reasoning-max"
   },
   "validation_fingerprint": "21108b59bc291c14ef1b1bae7e08cd03e84ded22c4e6551772e703346075eb50"
 }

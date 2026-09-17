@@ -29,9 +29,9 @@
   "changed_chapter_count": 18,
   "unchanged_story_causality": true,
   "unchanged_titles": false,
-  "server_codex_status": "BLOCKED_USAGE_LIMIT",
+  "server_codex_status": "PASS",
   "server_codex_retry_after": "2026-09-19T17:14:00+08:00",
-  "promotion_status": "PENDING_SERVER_CODEX_FOUR_TEN_CHAPTER_REVIEWS",
+  "promotion_status": "READY_AFTER_ALL_GATES_PASS",
   "chapters": [
     {
       "chapter": "CH001",
@@ -226,5 +226,32 @@
     "count": 18,
     "cause": "quality_extension=PENDING_SERVER_CODEX",
     "sha_or_path_binding_errors": 0
-  }
+  },
+  "server_codex_receipts": {
+    "CH001_CH010": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH010.json",
+      "sha256": "35425170f7438f3f42d26f8fe567aa978e2601ea678664960323e51528c5614e",
+      "result": "PASS",
+      "executor": "codex-cli-0.153.4:gpt-5.6-luna:reasoning-max"
+    },
+    "CH011_CH020": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH011_CH020.json",
+      "sha256": "6e992a0dea58db373b9e2d4126291bccefde192bd29939e4e1f377adea932d18",
+      "result": "PASS",
+      "executor": "codex-cli-0.153.4:gpt-5.6-luna:reasoning-max"
+    },
+    "CH021_CH030": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH021_CH030.json",
+      "sha256": "68f29d101588a066dbb8cd3aeaa58045e94c516d695bcd7c2ffca160a9a78023",
+      "result": "PASS",
+      "executor": "codex-cli-0.153.4:gpt-5.6-luna:reasoning-max"
+    },
+    "CH031_CH040": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH031_CH040.json",
+      "sha256": "783dc5b5e54fc9f9e3e2042dabc697c6934e92a1c6262e01f4cf2e7e65bc8b11",
+      "result": "PASS",
+      "executor": "codex-cli-0.153.4:gpt-5.6-luna:reasoning-max"
+    }
+  },
+  "completed_at": "2026-09-17T14:53:35.143269+00:00"
 }
