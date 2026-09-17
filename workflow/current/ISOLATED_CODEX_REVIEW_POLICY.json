@@ -184,11 +184,17 @@
     ]
   },
   "execution_profile": {
-    "model": "gpt-5.6-luna",
-    "reasoning_effort": "max",
-    "pinning": "HARD_CODED_IN_ISOLATED_REVIEW_WRAPPER",
+    "default_model": "gpt-5.6-luna",
+    "default_reasoning_effort": "max",
+    "pinning": "WRAPPER_DEFAULT_WITH_EXPLICIT_OWNER_OVERRIDE_ONLY",
     "user_config_ignored": true,
-    "environment_model_override_ignored": true,
-    "purpose": "Keep isolated strong-review cost and behavior stable instead of inheriting changing Codex defaults."
+    "legacy_environment_model_override_ignored": true,
+    "explicit_override_environment": {
+      "model": "NOVEL_ISOLATED_REVIEW_MODEL_OVERRIDE",
+      "reasoning_effort": "NOVEL_ISOLATED_REVIEW_REASONING_EFFORT_OVERRIDE"
+    },
+    "override_authority": "OWNER_EXPLICIT_INSTRUCTION_REQUIRED",
+    "receipt_must_record_actual_profile": true,
+    "purpose": "All novels use Luna/max for isolated strong review by default; a different profile is permitted only when the owner explicitly instructs it for that review."
   }
 }

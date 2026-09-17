@@ -12,8 +12,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-REQUIRED_REVIEW_MODEL = "gpt-5.6-luna"
-REQUIRED_REASONING_EFFORT = "max"
+DEFAULT_REVIEW_MODEL = "gpt-5.6-luna"
+DEFAULT_REASONING_EFFORT = "max"
+MODEL_OVERRIDE_ENV = "NOVEL_ISOLATED_REVIEW_MODEL_OVERRIDE"
+REASONING_EFFORT_OVERRIDE_ENV = "NOVEL_ISOLATED_REVIEW_REASONING_EFFORT_OVERRIDE"
+ALLOWED_REASONING_EFFORTS = {"none", "low", "medium", "high", "xhigh", "max"}
 
 LEGACY_PRODUCTION_DIMENSIONS = (
     "promise_delivery",
@@ -75,12 +78,23 @@ def codex_version(binary: str) -> str:
     return value
 
 
+def review_execution_profile() -> tuple[str, str]:
+    model = os.environ.get(MODEL_OVERRIDE_ENV, "").strip() or DEFAULT_REVIEW_MODEL
+    effort = os.environ.get(REASONING_EFFORT_OVERRIDE_ENV, "").strip() or DEFAULT_REASONING_EFFORT
+    if not re.fullmatch(r"[A-Za-z0-9._:-]+", model):
+        fail("ISOLATED_REVIEW_MODEL_OVERRIDE_INVALID", model)
+    if effort not in ALLOWED_REASONING_EFFORTS:
+        fail("ISOLATED_REVIEW_REASONING_EFFORT_OVERRIDE_INVALID", effort)
+    return model, effort
+
+
 def executor_name(binary: str) -> str:
     override = os.environ.get("NOVEL_ISOLATED_EXECUTOR_NAME", "").strip()
     if override:
         return override
     version = re.sub(r"\s+", "-", codex_version(binary))
-    return f"{version}:{REQUIRED_REVIEW_MODEL}:reasoning-{REQUIRED_REASONING_EFFORT}"
+    model, effort = review_execution_profile()
+    return f"{version}:{model}:reasoning-{effort}"
 
 
 def packet_root() -> Path:
@@ -185,11 +199,13 @@ def invoke_codex(*, root: Path, schema: dict[str, Any], prompt: str) -> dict[str
             "-o", str(output_path),
             "--color", "never",
         ])
-        # The independent strong-review profile is intentionally pinned here,
-        # not inherited from Codex defaults or user config. This keeps review
-        # cost/quality stable across CLI upgrades and account config changes.
-        command.extend(["-m", REQUIRED_REVIEW_MODEL])
-        command.extend(["-c", f'model_reasoning_effort="{REQUIRED_REASONING_EFFORT}"'])
+        # The independent strong-review profile defaults to Luna/max and never
+        # inherits Codex defaults or user config. A different model/effort is
+        # accepted only through the explicit *_OVERRIDE environment variables,
+        # which operators set only after an explicit owner instruction.
+        model, effort = review_execution_profile()
+        command.extend(["-m", model])
+        command.extend(["-c", f'model_reasoning_effort="{effort}"'])
         command.append("-")
         try:
             completed = subprocess.run(
