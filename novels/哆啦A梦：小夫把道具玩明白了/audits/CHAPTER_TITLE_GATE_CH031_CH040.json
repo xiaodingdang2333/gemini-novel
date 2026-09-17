@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "policy_id": "CHAPTER_TITLE_GATE_V1",
+  "policy_id": "CHAPTER_TITLE_GATE_V2",
   "status": "PASS",
   "chapters": [
     {
@@ -57,9 +57,9 @@
     },
     {
       "chapter": "CH032",
-      "final_title": "最后经手人那行，被划掉了",
-      "visible_length": 12,
-      "heading_title": "最后经手人那行，被划掉了",
+      "final_title": "最后经手人那行被划掉了",
+      "visible_length": 11,
+      "heading_title": "最后经手人那行被划掉了",
       "recent_titles": [
         {
           "chapter": "CH022",
@@ -151,7 +151,7 @@
         },
         {
           "chapter": "CH032",
-          "title": "最后经手人那行，被划掉了"
+          "title": "最后经手人那行被划掉了"
         }
       ],
       "receipt_present": true,
@@ -199,7 +199,7 @@
         },
         {
           "chapter": "CH032",
-          "title": "最后经手人那行，被划掉了"
+          "title": "最后经手人那行被划掉了"
         },
         {
           "chapter": "CH033",
@@ -247,7 +247,7 @@
         },
         {
           "chapter": "CH032",
-          "title": "最后经手人那行，被划掉了"
+          "title": "最后经手人那行被划掉了"
         },
         {
           "chapter": "CH033",
@@ -265,9 +265,9 @@
     },
     {
       "chapter": "CH036",
-      "final_title": "这单没赚钱，活动没黄",
+      "final_title": "亏着做，为什么还接？",
       "visible_length": 10,
-      "heading_title": "这单没赚钱，活动没黄",
+      "heading_title": "亏着做，为什么还接？",
       "recent_titles": [
         {
           "chapter": "CH026",
@@ -295,7 +295,7 @@
         },
         {
           "chapter": "CH032",
-          "title": "最后经手人那行，被划掉了"
+          "title": "最后经手人那行被划掉了"
         },
         {
           "chapter": "CH033",
@@ -343,7 +343,7 @@
         },
         {
           "chapter": "CH032",
-          "title": "最后经手人那行，被划掉了"
+          "title": "最后经手人那行被划掉了"
         },
         {
           "chapter": "CH033",
@@ -359,7 +359,7 @@
         },
         {
           "chapter": "CH036",
-          "title": "这单没赚钱，活动没黄"
+          "title": "亏着做，为什么还接？"
         }
       ],
       "receipt_present": true,
@@ -391,7 +391,7 @@
         },
         {
           "chapter": "CH032",
-          "title": "最后经手人那行，被划掉了"
+          "title": "最后经手人那行被划掉了"
         },
         {
           "chapter": "CH033",
@@ -407,7 +407,7 @@
         },
         {
           "chapter": "CH036",
-          "title": "这单没赚钱，活动没黄"
+          "title": "亏着做，为什么还接？"
         },
         {
           "chapter": "CH037",
@@ -439,7 +439,7 @@
         },
         {
           "chapter": "CH032",
-          "title": "最后经手人那行，被划掉了"
+          "title": "最后经手人那行被划掉了"
         },
         {
           "chapter": "CH033",
@@ -455,7 +455,7 @@
         },
         {
           "chapter": "CH036",
-          "title": "这单没赚钱，活动没黄"
+          "title": "亏着做，为什么还接？"
         },
         {
           "chapter": "CH037",
@@ -487,7 +487,7 @@
         },
         {
           "chapter": "CH032",
-          "title": "最后经手人那行，被划掉了"
+          "title": "最后经手人那行被划掉了"
         },
         {
           "chapter": "CH033",
@@ -503,7 +503,7 @@
         },
         {
           "chapter": "CH036",
-          "title": "这单没赚钱，活动没黄"
+          "title": "亏着做，为什么还接？"
         },
         {
           "chapter": "CH037",
@@ -526,20 +526,28 @@
   ],
   "directory_rhythm": {
     "titles": [
+      "加钱也不行",
+      "十七分钟，1200円归零",
+      "哆啦A梦把最后的兜底也拿走了",
+      "没了道具，生意没停",
       "会找东西的盒子，不告诉你在哪",
-      "最后经手人那行，被划掉了",
+      "最后经手人那行被划掉了",
       "五个人都能说“不行”",
       "家里的渠道，不是免费仓库",
       "赚的钱，被时间吃掉了",
-      "这单没赚钱，活动没黄",
+      "亏着做，为什么还接？",
       "先把责任贴在门口",
       "信封未拆，答案已写",
       "六件全对，被挪到了附件",
       "未来开始问他们在哪"
     ],
     "visible_lengths": [
-      14,
+      5,
       12,
+      14,
+      9,
+      14,
+      11,
       10,
       12,
       10,
@@ -550,18 +558,40 @@
       9
     ],
     "heuristic_types": [
-      "标点节奏",
-      "标点节奏",
+      "短标题",
+      "数字",
       "陈述",
       "标点节奏",
       "标点节奏",
+      "陈述",
+      "陈述",
       "标点节奏",
+      "标点节奏",
+      "疑问",
       "陈述",
       "标点节奏",
       "数字",
       "陈述"
     ],
-    "type_count": 3,
+    "type_count": 5,
+    "structure_signatures": [
+      "SHORT_PLAIN",
+      "COMMA_TWO_CLAUSE",
+      "PLAIN",
+      "COMMA_CONTRAST",
+      "COMMA_TWO_CLAUSE",
+      "PLAIN",
+      "NUMBER_OR_TIME_PLAIN",
+      "COMMA_TWO_CLAUSE",
+      "COMMA_TWO_CLAUSE",
+      "QUESTION",
+      "PLAIN",
+      "COMMA_TWO_CLAUSE",
+      "COMMA_TWO_CLAUSE",
+      "PLAIN"
+    ],
+    "structure_type_count": 6,
+    "blocking_reasons": [],
     "warnings": []
   },
   "blocking_reasons": [],
