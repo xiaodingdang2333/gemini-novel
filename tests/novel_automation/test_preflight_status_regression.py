@@ -78,6 +78,24 @@ class PreflightStatusRegressionTests(unittest.TestCase):
             self.assertFalse(card["user_action_required"])
             self.assertNotIn("PROMOTION_DISABLED_BY_MODE", card["plain_status"])
 
+    def test_machine_checked_in_progress_is_writing_not_blocked(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            receipt_dir = self._fixture_receipt_dir(Path(temporary))
+            status = build_status(
+                project_id="fixture", project_path="novels/Fixture", branch="novel/fixture",
+                workflow_version="4.1.0", validation_profile="test",
+                formal_until_before=10, formal_until_after=10, status="MACHINE_CHECKED",
+                input_commit="abc", discovered_range="CH011-CH011", processed_range="CH011-CH011",
+                chapter_results=[{"chapter": "CH011", "result": "PASS"}],
+                validation_results=[{"chapter": "CH011", "result": "PASS"}],
+                needs_owner_action=False,
+            )
+            card = _build_public_status_card(receipt_dir=receipt_dir, status_payload=status)
+            self.assertEqual(card["display_status"], "正在写")
+            self.assertEqual(card["next_handler"], "网页ChatGPT")
+            self.assertFalse(card["user_action_required"])
+            self.assertIn("机器检查", card["plain_status"])
+
     def test_evidence_rebind_is_checking_not_user_blocker(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             receipt_dir = self._fixture_receipt_dir(Path(temporary))
