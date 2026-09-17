@@ -12,6 +12,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+REQUIRED_REVIEW_MODEL = "gpt-5.6-luna"
+REQUIRED_REASONING_EFFORT = "max"
+
 LEGACY_PRODUCTION_DIMENSIONS = (
     "promise_delivery",
     "causality_progression",
@@ -77,8 +80,7 @@ def executor_name(binary: str) -> str:
     if override:
         return override
     version = re.sub(r"\s+", "-", codex_version(binary))
-    model = os.environ.get("NOVEL_ISOLATED_REVIEW_MODEL", "").strip() or "configured-default-model"
-    return f"{version}:{model}"
+    return f"{version}:{REQUIRED_REVIEW_MODEL}:reasoning-{REQUIRED_REASONING_EFFORT}"
 
 
 def packet_root() -> Path:
@@ -183,9 +185,11 @@ def invoke_codex(*, root: Path, schema: dict[str, Any], prompt: str) -> dict[str
             "-o", str(output_path),
             "--color", "never",
         ])
-        model = os.environ.get("NOVEL_ISOLATED_REVIEW_MODEL", "").strip()
-        if model:
-            command.extend(["-m", model])
+        # The independent strong-review profile is intentionally pinned here,
+        # not inherited from Codex defaults or user config. This keeps review
+        # cost/quality stable across CLI upgrades and account config changes.
+        command.extend(["-m", REQUIRED_REVIEW_MODEL])
+        command.extend(["-c", f'model_reasoning_effort="{REQUIRED_REASONING_EFFORT}"'])
         command.append("-")
         try:
             completed = subprocess.run(
