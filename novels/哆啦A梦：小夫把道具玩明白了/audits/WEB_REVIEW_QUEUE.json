@@ -2,23 +2,30 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
   "branch": "novel/哆啦A梦：小夫把道具玩明白了",
-  "status": "READY_FOR_WEB_REVIEW",
+  "status": "EVIDENCE_REBIND_REQUIRED",
   "review_range": "CH041-CH050",
   "context_range": "CH040-CH051",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "4ac796023f65e6526e6fd1d59da9a0e150901ca6",
-    "fingerprint": "3b9439fdac86d36431e5066524a7ef3f9afa5b548efe69f7fa8337f14981a1c9",
+    "source_commit": "feb95ab8221489f0a932dec8e6948c426024c047",
+    "fingerprint": "6cd61ea3ea5be4355d06e872ca81806076db6ba382dc6049baa0b609262ad343",
     "requested_range": "CH041-CH043",
     "promoted_range": null,
     "formal_until": 40,
-    "first_blocked_chapter": null,
-    "blocking_reasons": []
+    "first_blocked_chapter": "CH041",
+    "blocking_reasons": [
+      "LONG_TERM_MEMORY_HISTORY_INDEX_MISSING:facts:时代硬锁：现实世界按昭和后期、约1980年代前半的日本日常技术与生活方式书写；手机、互联网、视频会议、电子邮件、二维码、云端、GPS等后世数字生活不能作为现实层普通设备，未来技术只能明确来自哆啦A梦或未来侧。",
+      "LONG_TERM_MEMORY_HISTORY_INDEX_MISSING:facts:对白硬锁：未成年角色可以想得复杂但必须说得像当时的小学生；小夫精明会卖但不是产品经理，大雄简单直白，静香从人的感受出发，胖虎行动化，出木杉想得深但说得简单，孩子对白不得连续企业治理/工程评审化。",
+      "TITLE_REVIEW_RECENT_CONTEXT_MISMATCH:CH041",
+      "TITLE_REVIEW_RECENT_CONTEXT_MISMATCH:CH042",
+      "TITLE_REVIEW_RECENT_CONTEXT_MISMATCH:CH043",
+      "PROJECT_REQUIREMENTS_COMPLIANCE_REQUIREMENTS_SHA_MISMATCH"
+    ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "repair_required": false,
+    "repair_required": true,
     "chapter_bindings": {
       "CH041": {
         "draft_ref": "草稿/CH041_地图上多了六个红圈.md",
@@ -48,8 +55,18 @@
       "CH043": "947c507c854b782443c33bba43d987457f1909a26c4031aa7ed69a84f9abd276"
     },
     "candidate_batch_sha256": "ea133183e1a55b9c96728c341defa1eb63ab43d22602dd31d786e82e90b7acd1",
-    "requirements_sha256": null,
-    "expected_project_requirements_compliance": null,
+    "requirements_sha256": "61ee696116c5cae4cf82e2c80d860ff08e44e277d0d92b724d292230d3725a89",
+    "expected_project_requirements_compliance": {
+      "path": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH041_CH043.json",
+      "range": "CH041_CH043",
+      "requirements_sha256": "61ee696116c5cae4cf82e2c80d860ff08e44e277d0d92b724d292230d3725a89",
+      "chapter_sha256": {
+        "CH041": "e05aac09453b68f90f85ff1ea0b50cdc600ea8b4f4bf4db46424f7865f6506c7",
+        "CH042": "b35eac80f939f85fb5a2c3948db997cb9c4fe49beed0faef1c625a731ddcf2fe",
+        "CH043": "947c507c854b782443c33bba43d987457f1909a26c4031aa7ed69a84f9abd276"
+      },
+      "required_result": "PASS"
+    },
     "expected_web_session_handoffs": [],
     "repair_order": [
       "chapter_review_receipts",

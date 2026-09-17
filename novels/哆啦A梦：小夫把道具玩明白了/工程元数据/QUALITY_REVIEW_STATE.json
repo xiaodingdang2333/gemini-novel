@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "PASS",
+  "status": "BLOCKED",
   "range": "CH041_CH043",
   "legacy_default": false,
   "chapter_title_gate_required": true,
@@ -21,12 +21,17 @@
     "status": "PASS",
     "enabled": true,
     "is_empty": false,
-    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "requirements_sha256": "61ee696116c5cae4cf82e2c80d860ff08e44e277d0d92b724d292230d3725a89",
     "source_files": [
       {
         "path": "项目级要求/同人版权与角色一致性要求.md",
         "sha256": "b3dcf88cdf416d37e7a367b0814f19cc93ee763898d3be60e8309980bb032f2c",
         "byte_count": 1458
+      },
+      {
+        "path": "项目级要求/时代背景与小学生角色口吻要求.md",
+        "sha256": "02f796285fcc8ee5b953487e3bb7cb24eb6da17551e086b19c397e6e61cff88f",
+        "byte_count": 5184
       },
       {
         "path": "项目级要求/经营与未来道具边界要求.md",
@@ -40,26 +45,37 @@
     "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1"
   },
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
-  "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
+  "project_requirements_effective_sha256": "1488d79a3ac0ad60c754f9b3c96b655e45140b73a3246b3044d3c7d4d5657795",
   "project_requirements_compliance": {
-    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH041_CH043.json",
-    "sha256": "602a368f015873d3703c575f346c955a0daf6d9a452c3e641ccce288814608ec",
+    "schema_version": "1.0",
+    "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
+    "range": "CH041_CH043",
     "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
     "chapter_sha256": {
       "CH041": "e05aac09453b68f90f85ff1ea0b50cdc600ea8b4f4bf4db46424f7865f6506c7",
       "CH042": "b35eac80f939f85fb5a2c3948db997cb9c4fe49beed0faef1c625a731ddcf2fe",
       "CH043": "947c507c854b782443c33bba43d987457f1909a26c4031aa7ed69a84f9abd276"
-    }
+    },
+    "reviewed_by": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW",
+    "reviewed_at": "2026-09-15T04:57:37.163956+00:00",
+    "result": "PASS",
+    "findings": [
+      "CH041—CH043持续使用本项目原创经营/治理事件链；胖虎压力测试来自角色执行特征，没有复刻原作连续事件。",
+      "CH043完全不调用未来道具，所有测试均限普通器材、普通记录和内部模拟；未来定位请求保持未回应。",
+      "小夫没有被上一章迅速教育成熟，仍强调效率与结束条件；但他能接受先测试、后联系一个地点，形成渐进成长而非性格翻转。",
+      "胖虎仍是现场执行型角色，出木杉负责把直觉整理成可检查条件，静香负责陌生用户不承担试错，人物职责互补。",
+      "青少年体育馆仍只是内部模拟模板，六个外部潜在地点均未联系、签约或上线；发布仍为MANUAL_UPLOAD_ONLY。"
+    ]
   },
   "chapter_title_gate": {
     "ref": "audits/CHAPTER_TITLE_GATE_CH041_CH043.json",
-    "sha256": "07210921906ca717155c730e098565908e9c0608a894db3fa6b3b5871f209de1",
-    "result": "PASS",
+    "sha256": "253b9ae9763795b43c60cf770e93abf76534c99912bc97ccfc9ce35787990bbd",
+    "result": "BLOCKED",
     "warning_count": 0
   },
   "ai_texture_scan": {
     "ref": "audits/AI_TEXTURE_SCAN_CH041_CH043.json",
-    "sha256": "f2607d59fe5ec17e514750863d2fca821f83024ea050c1685def502e038873d3",
+    "sha256": "a5fab13275a97522fa200c8a776c1d2264e983607ba64d51ee9c6ef6011011c3",
     "result": "PASS",
     "warning_count": 0
   },
@@ -69,14 +85,21 @@
     "deferred": false,
     "evidence": null
   },
-  "blocking_reasons": [],
+  "blocking_reasons": [
+    "LONG_TERM_MEMORY_HISTORY_INDEX_MISSING:facts:时代硬锁：现实世界按昭和后期、约1980年代前半的日本日常技术与生活方式书写；手机、互联网、视频会议、电子邮件、二维码、云端、GPS等后世数字生活不能作为现实层普通设备，未来技术只能明确来自哆啦A梦或未来侧。",
+    "LONG_TERM_MEMORY_HISTORY_INDEX_MISSING:facts:对白硬锁：未成年角色可以想得复杂但必须说得像当时的小学生；小夫精明会卖但不是产品经理，大雄简单直白，静香从人的感受出发，胖虎行动化，出木杉想得深但说得简单，孩子对白不得连续企业治理/工程评审化。",
+    "TITLE_REVIEW_RECENT_CONTEXT_MISMATCH:CH041",
+    "TITLE_REVIEW_RECENT_CONTEXT_MISMATCH:CH042",
+    "TITLE_REVIEW_RECENT_CONTEXT_MISMATCH:CH043",
+    "PROJECT_REQUIREMENTS_COMPLIANCE_REQUIREMENTS_SHA_MISMATCH"
+  ],
   "warnings": [],
   "chapter_sha256": {
     "CH041": "e05aac09453b68f90f85ff1ea0b50cdc600ea8b4f4bf4db46424f7865f6506c7",
     "CH042": "b35eac80f939f85fb5a2c3948db997cb9c4fe49beed0faef1c625a731ddcf2fe",
     "CH043": "947c507c854b782443c33bba43d987457f1909a26c4031aa7ed69a84f9abd276"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH041_CH043_187f8954bd082a68.json",
-  "receipt_sha256": "37e23d00f9b83b01a010759d5af301881fb198354ecdc661d17d2521bc8724ab",
-  "generated_at": "2026-09-17T07:26:56.259264+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH041_CH043_2f3c1243630a79e0.json",
+  "receipt_sha256": "f54ab0cc4c5378479f7ac8242e58accd6b0fa1b05922c22dea862722360b947b",
+  "generated_at": "2026-09-17T16:00:15.200031+00:00"
 }
