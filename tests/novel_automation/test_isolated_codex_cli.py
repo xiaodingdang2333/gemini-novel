@@ -16,9 +16,9 @@ RECEIPT_SCHEMA = ROOT / "workflow/current/ISOLATED_CODEX_REVIEW_RECEIPT.schema.j
 
 
 class IsolatedCodexCliTests(unittest.TestCase):
-    def make_fake_codex(self, root: Path) -> Path:
+    def make_fake_codex(self, root: Path, *, expected_model: str = "gpt-5.6-luna", expected_effort: str = "max") -> Path:
         path = root / "fake-codex"
-        path.write_text(textwrap.dedent("""\
+        template = textwrap.dedent("""\
             #!/usr/bin/env python3
             import json, os, sys
             if '--version' in sys.argv:
@@ -34,7 +34,7 @@ class IsolatedCodexCliTests(unittest.TestCase):
                 config = sys.argv[sys.argv.index('-c') + 1]
             except (ValueError, IndexError):
                 raise SystemExit(18)
-            if model != 'gpt-5.6-luna' or config != 'model_reasoning_effort=\"max\"':
+            if model != __EXPECTED_MODEL__ or config != 'model_reasoning_effort="' + __EXPECTED_EFFORT__ + '"':
                 print(f'unexpected review profile: model={model} config={config}', file=sys.stderr)
                 raise SystemExit(20)
             prompt = sys.stdin.read()
@@ -53,13 +53,17 @@ class IsolatedCodexCliTests(unittest.TestCase):
             with open(out, 'w', encoding='utf-8') as handle:
                 json.dump(payload, handle, ensure_ascii=False)
             print('event stream ignored')
-        """), encoding="utf-8")
+        """)
+        template = template.replace('__EXPECTED_MODEL__', repr(expected_model)).replace('__EXPECTED_EFFORT__', repr(expected_effort))
+        path.write_text(template, encoding="utf-8")
         path.chmod(0o755)
         return path
 
     def run_wrapper(self, packet: Path, request: dict, fake: Path) -> subprocess.CompletedProcess[str]:
         env = os.environ.copy()
         env.pop('NOVEL_ISOLATED_REVIEW_MODEL', None)
+        env.pop('NOVEL_ISOLATED_REVIEW_MODEL_OVERRIDE', None)
+        env.pop('NOVEL_ISOLATED_REVIEW_REASONING_EFFORT_OVERRIDE', None)
         env['NOVEL_CODEX_BIN'] = str(fake)
         env['NOVEL_ISOLATED_PACKET_DIR'] = str(packet)
         env['NOVEL_SECRET_SENTINEL'] = 'must-not-reach-codex'
@@ -84,7 +88,7 @@ class IsolatedCodexCliTests(unittest.TestCase):
             self.assertEqual(payload['executor'], 'codex-cli-0.146.0-test:gpt-5.6-luna:reasoning-max')
             self.assertGreaterEqual(len(payload['reason']), 8)
 
-    def test_review_profile_is_hard_pinned_and_ignores_model_env_override(self) -> None:
+    def test_review_profile_defaults_to_luna_max_and_ignores_legacy_model_env(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             fake = self.make_fake_codex(root)
@@ -105,6 +109,29 @@ class IsolatedCodexCliTests(unittest.TestCase):
             self.assertEqual(completed.returncode, 0, completed.stderr)
             payload = json.loads(completed.stdout)
             self.assertEqual(payload['executor'], 'codex-cli-0.146.0-test:gpt-5.6-luna:reasoning-max')
+
+    def test_explicit_owner_override_environment_changes_model_and_effort(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fake = self.make_fake_codex(root, expected_model='gpt-5.6-sol', expected_effort='high')
+            packet = root / 'packet'; packet.mkdir()
+            (packet / 'CALIBRATION_CASE.json').write_text(json.dumps({
+                'schema_version': '1.0', 'case_id': 'x', 'text_a': '具体动作版本',
+                'text_b': '泛化解释版本', 'instruction': 'choose',
+            }, ensure_ascii=False), encoding='utf-8')
+            env = os.environ.copy()
+            env['NOVEL_CODEX_BIN'] = str(fake)
+            env['NOVEL_ISOLATED_PACKET_DIR'] = str(packet)
+            env['NOVEL_ISOLATED_REVIEW_MODEL_OVERRIDE'] = 'gpt-5.6-sol'
+            env['NOVEL_ISOLATED_REVIEW_REASONING_EFFORT_OVERRIDE'] = 'high'
+            completed = subprocess.run(
+                [sys.executable, str(WRAPPER)], cwd=packet,
+                input=json.dumps({'mode': 'CALIBRATION', 'case_file': 'CALIBRATION_CASE.json'}, ensure_ascii=False),
+                text=True, capture_output=True, env=env, check=False,
+            )
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            payload = json.loads(completed.stdout)
+            self.assertEqual(payload['executor'], 'codex-cli-0.146.0-test:gpt-5.6-sol:reasoning-high')
 
     def test_production_mode_injects_attestation_from_packet(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
