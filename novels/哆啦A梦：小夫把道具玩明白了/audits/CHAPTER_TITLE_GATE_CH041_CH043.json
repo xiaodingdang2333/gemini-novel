@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "policy_id": "CHAPTER_TITLE_GATE_V1",
+  "policy_id": "CHAPTER_TITLE_GATE_V2",
   "status": "PASS",
   "chapters": [
     {
@@ -162,11 +162,19 @@
   ],
   "directory_rhythm": {
     "titles": [
+      "先把责任贴在门口",
+      "信封未拆，答案已写",
+      "六件全对，被挪到了附件",
+      "未来开始问他们在哪",
       "地图上多了六个红圈",
       "所有未来道具，我都删了",
       "先让我来把它弄坏"
     ],
     "visible_lengths": [
+      8,
+      9,
+      11,
+      9,
       9,
       11,
       8
@@ -174,9 +182,24 @@
     "heuristic_types": [
       "陈述",
       "标点节奏",
+      "数字",
+      "陈述",
+      "陈述",
+      "标点节奏",
       "陈述"
     ],
-    "type_count": 2,
+    "type_count": 3,
+    "structure_signatures": [
+      "PLAIN",
+      "COMMA_TWO_CLAUSE",
+      "COMMA_TWO_CLAUSE",
+      "PLAIN",
+      "NUMBER_OR_TIME_PLAIN",
+      "COMMA_TWO_CLAUSE",
+      "PLAIN"
+    ],
+    "structure_type_count": 3,
+    "blocking_reasons": [],
     "warnings": []
   },
   "blocking_reasons": [],
