@@ -80,6 +80,12 @@ def _build_public_status_card(
         user_required = False
         user_action = ""
         plain = "候选正文已经交给服务器，正在进行确定性检查；正文尚未正式入库。"
+    elif status == "MACHINE_CHECKED":
+        display = "正在写"
+        handler = "网页ChatGPT"
+        user_required = False
+        user_action = ""
+        plain = "当前候选正文已通过本轮服务器机器检查；尚未到十章正式入库边界，网页端可继续写下一章。"
     elif status == "IDLE":
         display = "已正式入库"
         handler = "网页ChatGPT"
