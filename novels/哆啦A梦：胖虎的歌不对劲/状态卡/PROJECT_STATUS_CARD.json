@@ -1,19 +1,19 @@
 {
+  "schema_version": "2.0",
   "project_id": "FANQIE-MALE-DORAEMON-GIAN-20260916-R1",
   "workflow_version": "4.1.0",
-  "current_phase": "P7_CHAPTER_PRODUCTION",
-  "completed": [
-    "P1立项确认",
-    "P1仓库落盘"
-  ],
-  "current_action": "生产控制面已激活，下一步创建CH001任务、合同和写作授权。",
-  "current_owner": "WEB_CHATGPT",
-  "why_stopped": null,
+  "display_status": "已阻塞",
+  "formal_until": 0,
+  "next_chapter": "CH001",
+  "affected_range": "CH001-CH010",
+  "plain_status": "检查发现需要修复的问题；正文没有正式入库，网页端修复后会重新交给服务器检查。",
+  "next_handler": "网页ChatGPT",
   "user_action_required": false,
-  "next_automatic_step": "BUILD_CH001_TASK_CONTRACT_AUTHORIZATION",
-  "internal_details_ref": "工程元数据/PROJECT_STATE.json",
-  "updated_at": "2026-09-16T12:06:14+08:00",
+  "user_action": "",
+  "details_ref": "工程元数据/PROJECT_STATE.json",
+  "machine_details_ref": "audits/AUTOMATION_STATUS.json",
+  "derived_from_project_state_sha256": "ee2ed5bd4445292bc42dc3ebbb2bb4ed2b5162a368b95288493ee7289b892363",
   "phase": "P7_CHAPTER_PRODUCTION",
-  "next_action": "正式启动CH001",
-  "plain_status": "P1-P6全部完成；正式生产分支与控制面已激活，正文仍为0章，下一步是CH001生产前置文件。"
+  "next_action": "WAIT_FOR_CODEX_QUOTA_THEN_RERUN_TEN_CHAPTER_ISOLATED_REVIEW",
+  "updated_at": "2026-09-17T07:26:56.203354+00:00"
 }

@@ -33,8 +33,8 @@
   "project_requirements_compliance": null,
   "chapter_title_gate": {
     "ref": "audits/CHAPTER_TITLE_GATE_CH001_CH010.json",
-    "sha256": "479d1ad4f53ac8ad80350c031ec57db62d5eb9602e4efd18e339f5d5b6d8d53b",
-    "result": "PASS",
+    "sha256": "8025812402a39808e6c20c2b17f7a55684620c9bfe2fbac7d756d95b9e098e02",
+    "result": "BLOCKED",
     "warning_count": 0
   },
   "ai_texture_scan": {
@@ -46,12 +46,21 @@
   "isolated_review": {
     "required": true,
     "reason": "BOUNDARY_CH010",
-    "deferred": true,
-    "evidence": null,
-    "status": "NOT_RUN_DUE_TO_CODEX_QUOTA_EXHAUSTED"
+    "deferred": false,
+    "evidence": null
   },
   "blocking_reasons": [
-    "CODEX_TEN_CHAPTER_REVIEW_NOT_RUN_QUOTA_EXHAUSTED"
+    "BATCH_WORKING_MEMORY_REVIEW_ORIGIN_INVALID:CH001:WEB_CHATGPT",
+    "BATCH_WORKING_MEMORY_REVIEW_ORIGIN_INVALID:CH002:WEB_CHATGPT",
+    "BATCH_WORKING_MEMORY_REVIEW_ORIGIN_INVALID:CH003:WEB_CHATGPT",
+    "BATCH_WORKING_MEMORY_REVIEW_ORIGIN_INVALID:CH004:WEB_CHATGPT",
+    "BATCH_WORKING_MEMORY_REVIEW_ORIGIN_INVALID:CH005:WEB_CHATGPT",
+    "BATCH_WORKING_MEMORY_REVIEW_ORIGIN_INVALID:CH006:WEB_CHATGPT",
+    "BATCH_WORKING_MEMORY_REVIEW_ORIGIN_INVALID:CH007:WEB_CHATGPT",
+    "BATCH_WORKING_MEMORY_REVIEW_ORIGIN_INVALID:CH008:WEB_CHATGPT",
+    "BATCH_WORKING_MEMORY_REVIEW_ORIGIN_INVALID:CH009:WEB_CHATGPT",
+    "BATCH_WORKING_MEMORY_REVIEW_ORIGIN_INVALID:CH010:WEB_CHATGPT",
+    "TITLE_CANDIDATE_STRUCTURE_DIVERSITY_LOW:CH006:3"
   ],
   "warnings": [],
   "chapter_sha256": {
@@ -66,8 +75,7 @@
     "CH009": "9cc758afa23bd6da5737eb2d36c2f17640529b946bddede689e6d39eb502e876",
     "CH010": "74f9e01ed8726e35d6f3e0799580661a383adc2ff2998f162adda1032ff54ff4"
   },
-  "correction_audit_ref": "audits/USER_CORRECTION_ERA_ROLE_AUDIT_CH001_CH010_20260916.json",
-  "generated_at": "2026-09-16T06:57:26Z",
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH010_PENDING_CODEX.json",
-  "receipt_sha256": "55184b9f94cf37bf3198b70c86d009e9ad4c7785bc4a47f2e2ce038713fff8c8"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH010_69ee53e85c3d5ae0.json",
+  "receipt_sha256": "c8fc8cd2459a6f4fde6a9e937b237123ee424519a93ca3b3953270ef0e158cc8",
+  "generated_at": "2026-09-17T07:26:56.185801+00:00"
 }

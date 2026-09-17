@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "policy_id": "CHAPTER_TITLE_GATE_V1",
-  "status": "PASS",
+  "policy_id": "CHAPTER_TITLE_GATE_V2",
+  "status": "BLOCKED",
   "chapters": [
     {
       "chapter": "CH001",
@@ -131,7 +131,9 @@
       ],
       "receipt_present": true,
       "score_total": 96,
-      "blocking_reasons": [],
+      "blocking_reasons": [
+        "TITLE_CANDIDATE_STRUCTURE_DIVERSITY_LOW:CH006:3"
+      ],
       "warnings": []
     },
     {
@@ -306,6 +308,7 @@
   "directory_rhythm": {
     "titles": [
       "胖虎的歌，机器也看不懂",
+      "胖虎的歌，机器也看不懂",
       "录音里少了一样东西",
       "未来资料库拒绝回答",
       "今天，不代表永远",
@@ -317,6 +320,7 @@
       "七秒，被处理了四次"
     ],
     "visible_lengths": [
+      11,
       11,
       9,
       9,
@@ -330,6 +334,7 @@
     ],
     "heuristic_types": [
       "标点节奏",
+      "标点节奏",
       "陈述",
       "陈述",
       "标点节奏",
@@ -341,8 +346,25 @@
       "标点节奏"
     ],
     "type_count": 4,
+    "structure_signatures": [
+      "COMMA_CONTRAST",
+      "COMMA_CONTRAST",
+      "NUMBER_OR_TIME_PLAIN",
+      "PLAIN",
+      "COMMA_TWO_CLAUSE",
+      "COMMA_TWO_CLAUSE",
+      "COMMA_CONTRAST",
+      "SHORT_PLAIN",
+      "PLAIN",
+      "PLAIN",
+      "COMMA_TWO_CLAUSE"
+    ],
+    "structure_type_count": 5,
+    "blocking_reasons": [],
     "warnings": []
   },
-  "blocking_reasons": [],
+  "blocking_reasons": [
+    "TITLE_CANDIDATE_STRUCTURE_DIVERSITY_LOW:CH006:3"
+  ],
   "warnings": []
 }
