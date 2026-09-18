@@ -57,12 +57,14 @@ def _structured_json_objects(text: str) -> list[dict[str, Any]]:
     return objects
 
 
-def _exact_post_validation_diagnostic(repo_root: Path) -> str | None:
+def _exact_post_validation_diagnostic(repo_root: Path, project_root: Path) -> str | None:
     """Re-run the canonical validator on the simulated promoted tree and capture its root blocker."""
     command = [
         sys.executable,
         str(repo_root / "scripts/novel_quality_runtime/validate_workflow.py"),
         str(repo_root),
+        "--project-path",
+        project_root.relative_to(repo_root).as_posix(),
     ]
     completed = subprocess.run(
         command,
@@ -247,7 +249,7 @@ def preflight_successful_promotion(
                     status_payload=status_payload,
                 )
             except Exception as exc:
-                exact = _exact_post_validation_diagnostic(repo_root)
+                exact = _exact_post_validation_diagnostic(repo_root, project_root)
                 detail = exact or str(exc)
                 raise PromotionPreflightError(
                     f"PROMOTION_PREFLIGHT_FAILED:{type(exc).__name__}:{detail}"

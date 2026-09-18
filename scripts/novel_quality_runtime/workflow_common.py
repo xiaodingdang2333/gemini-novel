@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 from typing import Any
@@ -91,11 +92,22 @@ def load_registry(root: Path, current: dict[str, Any] | None = None) -> dict[str
 
 def active_project_record(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     current = load_current(root)
+    registry = load_registry(root, current)
+    override = str(os.environ.get("NOVEL_VALIDATION_PROJECT_PATH") or "").strip()
+    if override:
+        wanted = Path(override).as_posix().strip("/")
+        matches = [
+            row for row in registry.get("projects", [])
+            if Path(str(row.get("project_path") or "")).as_posix().strip("/") == wanted
+        ]
+        if len(matches) != 1:
+            raise ValueError(f"VALIDATION_PROJECT_REGISTRY_COUNT:{wanted}:{len(matches)}")
+        return current, registry, matches[0]
+
     project_id = (current.get("system") or {}).get("active_project_id")
     task = current.get("current_task") or {}
     if not project_id:
         project_id = task.get("project_id")
-    registry = load_registry(root, current)
     matches = [row for row in registry.get("projects", []) if row.get("project_id") == project_id]
     if len(matches) != 1:
         raise ValueError(f"ACTIVE_PROJECT_REGISTRY_COUNT:{project_id}:{len(matches)}")

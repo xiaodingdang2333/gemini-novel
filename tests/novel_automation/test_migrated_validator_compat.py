@@ -27,6 +27,12 @@ class MigratedValidatorCompatTests(unittest.TestCase):
             ),
             20,
         )
+        self.assertEqual(
+            _production_progress_until(
+                state_version="4.1.0", formal_until=30, draft_until=39, book_complete=False
+            ),
+            39,
+        )
 
     def test_four_zero_candidate_window_is_bounded(self) -> None:
         with self.assertRaisesRegex(ValueError, "FOUR_ZERO_CANDIDATE_WINDOW_EXCEEDED"):
