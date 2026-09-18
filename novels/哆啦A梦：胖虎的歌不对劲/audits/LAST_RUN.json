@@ -3,18 +3,18 @@
   "project_id": "FANQIE-MALE-DORAEMON-GIAN-20260916-R1",
   "project_path": "novels/哆啦A梦：胖虎的歌不对劲",
   "branch": "novel/哆啦A梦：胖虎的歌不对劲",
-  "input_commit": "d56dc5bda3cf66f8f80f2f0683ab14daabaf9d16",
-  "source_commit": "d56dc5bda3cf66f8f80f2f0683ab14daabaf9d16",
+  "input_commit": "708beca67bd630ce73c03f4322ecb4c152445935",
+  "source_commit": "708beca67bd630ce73c03f4322ecb4c152445935",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.1.0",
   "validation_profile": "chinese-commercial-fiction",
-  "formal_until_before": 0,
-  "formal_until_after": 10,
-  "discovered_range": "CH001-CH010",
-  "requested_range": "CH001-CH010",
-  "processed_range": "CH001-CH010",
-  "promoted_range": "CH001-CH010",
+  "formal_until_before": 20,
+  "formal_until_after": 30,
+  "discovered_range": "CH021-CH030",
+  "requested_range": "CH021-CH030",
+  "processed_range": "CH021-CH030",
+  "promoted_range": "CH021-CH030",
   "status": "PASS",
   "first_blocked_chapter": null,
   "blocking_reasons": [],
@@ -22,27 +22,27 @@
   "batch_blocking_reasons": [],
   "chapter_results": [
     {
-      "chapter": "CH001",
-      "draft_path": "草稿/CH001_胖虎的歌，机器也看不懂.md",
-      "task_path": "章节合同/CH001_CONTRACT.json",
-      "authorization_path": "章节授权/CH001_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH001_LENGTH_CONTRACT.json",
+      "chapter": "CH021",
+      "draft_path": "草稿/CH021_报名表先别签.md",
+      "task_path": "章节合同/CH021_CONTRACT.json",
+      "authorization_path": "章节授权/CH021_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH021_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2573,
+        "measured": 2771,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "0c7155534a6a7a73a0d1001f814e4be9d43c00e053a6fdcde33581fb12a30629"
+        "body_sha256": "bdfb3073f501f6c5b26306e3659025cedd9cf104d17699578d7016a8d6954008"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2573,
+        "measured": 2771,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -54,393 +54,114 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "对话保持哆啦A梦人物口语感，叙事由动作、表情和设备变化承载，没有把悬疑写成说明书。"
+              "对白保持小学五年级口语，所谓风险边界均落在‘谁能走、机器记不记谁、有人不舒服怎么办、录音机怎么办’等具体问题，没有成人数据治理腔。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "严格从P5锁定的胖虎演唱会切入；只建立第一份客观异常，没有提前进入录音差异、盲测或22世纪禁用技术。"
+              "直接承接CH020陌生录音者与真实认可主题，并按STAGE04要求先处理舞台机会和安全底线，没有提前进入正式演出。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "胖虎依旧强势、爱面子、真心喜欢唱歌；要求检测来自不服气与求证，不是突然自卑。"
+              "胖虎第一反应仍是抢报名、嫌讨论麻烦，但最终愿意先问清楚；大雄担心、小夫补现实录音风险、静香守自愿、出木杉拆变量，角色功能稳定。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "开篇快速进入演唱会冲突，中段完成常规唱功检测，后段连续复测未知指标，章末形成明确调查钩子。"
+              "通知出现→胖虎要报名→伙伴拦下→拆演出/检测→录音风险再加压→胖虎拿表不签、去问老师，单章形成明确选择和CH022行动钩子。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "先承认胖虎确实唱得差，再新增独立异常变量，避免用超能力洗掉原作特征；灰色‘无法归类’栏构成可视化悬疑锚点。"
+              "用‘名字栏一直空着’和白纸分栏承载胖虎的延迟选择，成长通过动作表现而不是旁白宣布成熟。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "使用胖虎爱开演唱会等公开角色设定，但事件、检测器、实验步骤与对白均为本项目独立设计。"
+              "只使用既有哆啦A梦角色关系，联欢会报名、公开检测边界和录音风险均为本项目原创连续事件。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "没有穿越、系统、歌神外挂或‘未来实验体’反转；异常只作为待验证事实出现。"
+              "没有公开舞台一战成名、全员支持、万能防护道具或反派当场现身，舞台机会先转化为责任选择。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "短段落和对话适合移动端；常规评分与未分类结构两层信息区分清楚。"
+              "‘演出/检测’两栏让复杂边界容易理解，不需要声学或伦理专业知识。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "首章用高辨识度原作梗降低门槛，并在约2500非空白字符内完成类型翻转。"
+              "正文2771个有效非空白字符，段落已经重新整合，主问题集中且章末明确推进到向老师确认规则。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "胖虎再次筹备个人演唱会，并第一次明确拒绝使用让听众自动觉得好听的道具，只要求客观检测自己的唱歌问题。",
-            "未来综合声音检测器确认胖虎存在明显音准、节拍和气息控制问题。",
-            "检测器在胖虎演唱时额外检出一组无法归入标准声学模型的‘未分类结构’，在重启、自检、换姿势和放轻音量后仍可重复出现。",
-            "哆啦A梦、大雄和小夫尝试正常说话或哼唱时，未触发同一未分类结构。"
+            "学校张贴周末儿童联欢会纸质节目征集通知，地点为附近公民馆小礼堂，个人唱歌可报名但需家长签字。",
+            "胖虎第一反应是真心想报名公开唱歌，但在静香提醒后没有当场拿表签名，而是先与伙伴讨论公开演唱风险。",
+            "CH020陌生成年人携便携录音机打听胖虎是否唱歌的线索被带入公开舞台决策：节目时间地点公开后，潜在取样者更容易找到现场。",
+            "六人组明确把‘演出’和‘检测’拆开：普通观众拥有自然离场和不专心听的自由，不因入场自动成为个体检测对象。",
+            "哆啦A梦说明未来检测器可以只观察一整片区域的整体异常变化而不区分具体个人；若要记录个人G-01，必须另行问清楚。",
+            "团队提出公共演出的最低原则：个体检测不得偷记；明显不适需要停；是否携带检测器、现场录音规则均需先由老师/主办方同意。",
+            "胖虎拿到报名表后仍未签名，决定第二天先向老师问清规则；他没有因风险放弃舞台，也没有无视风险直接报名。"
           ],
           "debts_opened": [
-            "胖虎歌声中的未分类结构究竟是什么、为何只在部分演唱片段出现，当前未知。",
-            "未知结构是否与胖虎让听众难受的体验有关，当前尚未建立因果。"
-          ],
-          "debts_resolved": [],
-          "character_state_changes": [
-            "胖虎从单纯不服别人说他难听，推进到愿意接受唱功问题并要求把未知异常查清楚。",
-            "哆啦A梦从准备帮胖虎改善唱功，转为对检测器无法归类的数据产生警觉。"
-          ],
-          "relationship_state_changes": [
-            "大雄第一次在没有挨打的情况下向胖虎直说‘有点难听’，胖虎虽然恼火却转而追问具体原因。"
-          ],
-          "knowledge_changes": [
-            "六人组中的在场成员确认‘唱功差’与‘未知异常指标’是两件不同的事。",
-            "哆啦A梦确认设备自检正常，单次杂音已不足以解释重复出现的灰色异常栏。"
-          ],
-          "tasks_opened": [
-            "继续用对照实验排除设备故障、朋友偏见、音量和普通跑调等解释。",
-            "寻找现场演唱与其他声音样本的差异。"
-          ],
-          "tasks_resolved": [],
-          "foreshadowing_opened": [
-            "异常指标在某个拖长音附近重复出现，但强弱尚未与音量或唱功建立简单对应关系。"
-          ],
-          "foreshadowing_resolved": [],
-          "promises_opened": [
-            "后续会通过可重复实验而不是万能道具逐步解释胖虎声音的异常。"
-          ],
-          "promises_resolved": [],
-          "causal_links_added": [
-            "朋友无法说清‘哪里难听’促使胖虎要求客观检测；客观检测在承认唱功问题后又发现未知结构，从而把故事从日常演唱会笑点推入悬疑调查。"
-          ]
-        },
-        "required_revisions": [],
-        "limitation": null,
-        "receipt_path": "章节审查/CH001_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "79d3342f5ab0214d85b6225838d692f8d63d7b45f896d97afc12dcafe2e16c0c",
-        "draft_sha256": "da25fd1924003295d8e1a49838c884a56cac711eba706c057b244075a2132c40",
-        "owner_approval_status": "NOT_REQUIRED",
-        "owner_approval_scopes": [],
-        "approved_borderline_dimensions": []
-      },
-      "result": "PASS",
-      "reasons": []
-    },
-    {
-      "chapter": "CH002",
-      "draft_path": "草稿/CH002_录音里少了一样东西.md",
-      "task_path": "章节合同/CH002_CONTRACT.json",
-      "authorization_path": "章节授权/CH002_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH002_LENGTH_CONTRACT.json",
-      "retrospective_import": false,
-      "prewrite_authorization_claimed": true,
-      "length_exception_applied": false,
-      "migration_preserved_historical_candidate": false,
-      "length": {
-        "measured": 2505,
-        "minimum": 2300,
-        "maximum": 2800,
-        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "result": "PASS",
-        "reasons": [],
-        "body_sha256": "e9dc0ac0b432ccb513f9dcce6de50fd5affde4211dab2db3b614bbf1a370bb96"
-      },
-      "observed_length": {
-        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2505,
-        "contract_bound": true,
-        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
-      },
-      "semantic_review": {
-        "status": "PASS",
-        "review_mode": "GIT_REVIEW_RECEIPT",
-        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "实验规则通过出木杉的短句、纸上两列记录和角色互动自然展开，没有形成论文式说明。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "直接承接CH001灰色异常栏；没有提前做CH003盲测，也没有出现22世纪资料查询结果。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "胖虎仍急躁好胜，但愿意为了查清异常反复唱；出木杉谨慎限定结论，小夫保留爱面子和快速抓重点的性格。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "四组条件逐层增加信息，最大声却更弱形成中段反差，录音损失异常形成章末实质规则与下一章任务。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "同一段歌的常规唱功评分在录音里仍保留、未知结构却衰减，清楚拆开‘难听’和‘异常’两个变量。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "使用公开角色关系，不复刻原作事件；声音对照实验和媒介损失规则为本项目原创机制。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "没有把出木杉写成万能天才，也没有用未来数据库直接给答案。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "说话、轻哼、正常唱、大声唱、录音五个条件顺序清楚，读者无需专业声学知识即可理解结果。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "每轮实验都有新信息，不是重复测数据；章末盲测目标明确，连读动力成立。"
-            ]
-          }
-        },
-        "receipt_schema_version": "2.2",
-        "fact_delta": {
-          "facts_added": [
-            "出木杉加入调查，并提出一次只改变一个条件的最小对照思路。",
-            "胖虎正常说话和轻声哼唱没有稳定触发未分类结构，正常演唱能触发。",
-            "胖虎刻意把音量从正常演唱继续提高后，未知异常曲线反而明显减弱，证明异常强度不简单等于音量或‘越难听越强’。",
-            "同一段出现明显异常的现场演唱经普通录音机回放后，常规音准和节拍问题仍保留，但未分类结构只弱检出或无法稳定检出。"
-          ],
-          "debts_opened": [
-            "普通录音具体损失了未知结构的哪一部分，当前未知。",
-            "听众知道‘是胖虎在唱’形成的心理预期是否参与不适反应，仍需盲测排除。"
+            "学校/公民馆主办方是否同意胖虎报名以及是否允许携带只记录匿名整体声场的未来检测器尚未确认。",
+            "联欢会现场对普通便携录音机是否有规则、陌生录音者是否会出现仍未知。"
           ],
           "debts_resolved": [
-            "单纯设备一次性误报不足以解释异常，因为不同条件下异常呈现稳定差异。"
+            "CH020提出的‘进入更公开场景前先处理样本外泄风险’开始落实为具体报名和检测边界讨论。"
           ],
           "character_state_changes": [
-            "胖虎开始把‘唱功不好’和‘声音异常’主动分开，愿意配合重复实验而不是只争辩自己唱得好。",
-            "出木杉进入调查，但保持证据边界，只提出可验证假设，不把未知结构直接解释成未来技术。"
+            "胖虎第一次在真正可获得的公开舞台机会面前，没有先签报名表，而是主动接受‘先把规则问清楚’这一延迟。",
+            "胖虎明确承认若有人出现明显不适应当停唱，同时拒绝把风险等同于永久不能唱。"
           ],
           "relationship_state_changes": [
-            "胖虎对大雄等人评价自己歌声的态度从单纯威压，转为要求他们把主观感受与实验结果分开。"
+            "大雄能够把陌生录音者风险直接说给胖虎听，而胖虎没有把担忧理解成单纯嫌弃自己唱歌。",
+            "六人组对公开演出形成初步协商：静香守自愿与不适边界，出木杉拆分演出/检测，哆啦A梦限定未来道具使用，小夫补充现实录音风险。"
           ],
           "knowledge_changes": [
-            "团队首次确认未知结构具有条件性：说话、轻哼、正常演唱和大声演唱的结果不同。",
-            "团队首次确认传播媒介可能影响未知结构，普通录音不能完整保留现场异常。"
+            "团队明确公共演出本身不构成普通观众对个体G-01记录的授权。",
+            "未来检测器可采用不区分个人的整体场观察方式，为后续公共场景机器记录提供最低隐私边界。",
+            "公开节目表会让演出时间地点可预测，从而客观增加外部取样者接近现场的风险。"
           ],
           "tasks_opened": [
-            "进行隐藏歌手身份和实验目的的盲测，排除‘知道是胖虎’造成的心理预期。"
+            "CH022向老师/主办方确认报名、家长签字、检测器携带、明显不适处理和现场录音等规则，形成可执行的公开演出底线。"
           ],
           "tasks_resolved": [
-            "完成第一轮音量与普通录音对照。"
+            "完成STAGE04第一步：舞台机会出现后没有直接进入演出，而是先提出公开场景风险与最低边界。"
           ],
           "foreshadowing_opened": [
-            "异常对传播媒介敏感，为后续高保真编码能保留更多结构埋下规则基础。",
-            "更大音量反而可能更弱，为后续证明关键不在响度而在结构埋下证据。"
+            "节目时间地点公开后，CH020陌生录音者更容易接近现场，为后续样本外泄压力提供自然入口。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "下一章会用盲测第一次把听众主观预期与客观反应拆开。"
-          ],
-          "promises_resolved": [],
-          "causal_links_added": [
-            "CH001重复检出未知结构促使出木杉做单变量对照；对照发现音量不决定异常、普通录音会损失异常，因此下一步必须从听众端做盲测。"
-          ]
-        },
-        "required_revisions": [],
-        "limitation": null,
-        "receipt_path": "章节审查/CH002_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "0da07d0f01022d11a274aac816ce60be7949e15e71f1657b69c448efe742958d",
-        "draft_sha256": "24108179fb23697801d72eb9a11d23f90d0b0f6b52b1b02406a5a7e88285fa7c",
-        "owner_approval_status": "NOT_REQUIRED",
-        "owner_approval_scopes": [],
-        "approved_borderline_dimensions": []
-      },
-      "result": "PASS",
-      "reasons": []
-    },
-    {
-      "chapter": "CH003",
-      "draft_path": "草稿/CH003_未来资料库拒绝回答.md",
-      "task_path": "章节合同/CH003_CONTRACT.json",
-      "authorization_path": "章节授权/CH003_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH003_LENGTH_CONTRACT.json",
-      "retrospective_import": false,
-      "prewrite_authorization_claimed": true,
-      "length_exception_applied": false,
-      "migration_preserved_historical_candidate": false,
-      "length": {
-        "measured": 2571,
-        "minimum": 2300,
-        "maximum": 2800,
-        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "result": "PASS",
-        "reasons": [],
-        "body_sha256": "d06d4513f2f57c4219058caaef28603d8b876239d5006512c9599198596025ec"
-      },
-      "observed_length": {
-        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2571,
-        "contract_bound": true,
-        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
-      },
-      "semantic_review": {
-        "status": "PASS",
-        "review_mode": "GIT_REVIEW_RECEIPT",
-        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "盲测通过布帘、按钮和三轮换序展示，专业判断用短句约束，整体仍是故事而非实验报告。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "承接CH002‘下一步盲测’，保留普通录音媒介差异；本章只出现未来资料受限，没有提前出现共鸣协议名称。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "胖虎仍强硬主动；出木杉坚持证据边界；静香关注参与者安全。修订后儿童盲测增加成人授权/监督与事后说明，不改变人物既有知识边界。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "盲测三轮提供不同但可重复的异常，随后资料库权限警告完成更大一层悬念，前三章类型翻转成立。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "没有写成整齐精神控制，而让主观感受、是否按键和同一人跨轮次反应都不同，只保留统计时间聚集，规则更可信。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "实验场景与22世纪权限警告为项目原创结构，未复刻原作单集或其他同人案件。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "没有用神秘组织现身或未来人直接解释真相来制造悬念，而是通过权限边界扩大问题。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "五个按钮、红灯与绿灯构成清晰视觉锚点；结尾红字权限提示短而明确。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "在约2400非空白字符内完成盲测兑现、角色冲击和未来受限资料新钩子，前三章每章都有独立信息增量。"
-            ]
-          }
-        },
-        "receipt_schema_version": "2.2",
-        "fact_delta": {
-          "facts_added": [
-            "出木杉组织小范围盲测，来帮忙的是附近另一所小学科学小组的五个同学；带队老师/公民馆成人知情在场、家长事前同意，同学事前只不知道真正关注的是胖虎的声音。",
-            "胖虎现场样本触发未分类结构时，部分参与者在相近时间按下不适按钮，另有人漏按注意任务绿灯，但不同人的主观感受和每轮反应并不完全一致。",
-            "多轮换序后，检测器灰色曲线明显抬起时，参与者反应时间更容易聚集在同一短时间窗；曲线不明显时这种聚集较少。",
-            "哆啦A梦将三天结构数据输入22世纪资料终端，系统自动归入‘声音—认知反应关联资料’并提示民用权限不可访问，普通异常声学关键词也返回相关历史记录受限。"
-          ],
-          "debts_opened": [
-            "22世纪为什么限制声音—认知反应关联资料，当前未知。",
-            "未知结构与听众同步反应之间是否存在直接因果、具体通过什么机制生效，仍未证实。"
-          ],
-          "debts_resolved": [
-            "‘大家只是因为知道胖虎会唱难听所以提前害怕’不足以完整解释结果，因为不认识胖虎的同龄同学也出现了按键时间聚集。"
-          ],
-          "character_state_changes": [
-            "胖虎第一次被‘陌生人也会在某段声音出现时产生异常反应’真正刺到，开始在意别人的反应是否来自自己无法控制的东西。",
-            "哆啦A梦从谨慎调查升级为明确警觉：22世纪资料库并非不知道，而是存在权限限制。"
-          ],
-          "relationship_state_changes": [
-            "六人组对胖虎歌声的态度从原作式逃避转为共同调查；本章结束时没有人再建议简单把问题当笑话算了。"
-          ],
-          "knowledge_changes": [
-            "团队确认不同人对异常并非完全一致，未知结构不是一个让所有人执行同样反应的开关。",
-            "团队得到第一份听众侧证据：异常曲线与反应时间聚集可能有关，但只能视作统计异常而非控制证据。",
-            "团队确认22世纪资料库对相关方向存在明确受限分类。"
-          ],
-          "tasks_opened": [
-            "扩大样本并继续验证个体差异，防止把小样本相关性误判为确定因果。",
-            "研究更高保真传播条件，确认普通录音究竟丢失哪些结构。",
-            "在不触碰受限资料的前提下理解22世纪权限警告边界。"
-          ],
-          "tasks_resolved": [
-            "完成第一轮隐藏实验目的与声源身份的多样本盲测。"
-          ],
-          "foreshadowing_opened": [
-            "未来资料不是不存在而是受限，为后续22世纪共鸣技术封禁史埋下制度层伏笔。",
-            "同一个人不同轮次反应也不同，为后续‘只改变阈值而非绝对控制’埋下规则基础。"
-          ],
-          "foreshadowing_resolved": [],
-          "promises_opened": [
-            "后续会继续用扩大样本、媒介对照和可复核数据推进，而不会因为资料库受限就直接接受某个神秘解释。"
+            "下一章必须由学校/主办方而非六个孩子自己确认公共演出和检测边界，再决定正式报名。"
           ],
           "promises_resolved": [
-            "前三章必须让读者明确看到‘这不只是唱得难听’的类型翻转。"
+            "STAGE03结束时提出的‘公开场景要同时承受真实观众反馈与样本外泄风险’已经进入实际决策。"
           ],
           "causal_links_added": [
-            "CH002发现普通录音损失异常，迫使团队保留现场条件并改从听众侧做盲测；盲测出现时间聚集异常后，哆啦A梦才升级到22世纪资料查询，从而触发权限警告。"
+            "CH020确认自愿听众与陌生录音者同时存在→CH021学校/社区公共舞台机会出现→公开地点会放大真实认可机会也放大取样风险→胖虎选择暂缓签名，先把演出与检测规则问清楚。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH003_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "3de3936153a64a91b58ae7ec56f481232ceedc51cc46666b51ec41a75731bf94",
-        "draft_sha256": "064403c7a8648e174ab9096c1c004df0fa72084856876f6584a44c32c503618e",
+        "receipt_path": "章节审查/CH021_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "b0130e37c319a277924222ef52222324ab6350337cd1ef4651df553711135999",
+        "draft_sha256": "dfe28bb3a9c16e88a7241a531dd9c649348dde186efc3be24f7e1a88832a9988",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -449,27 +170,27 @@
       "reasons": []
     },
     {
-      "chapter": "CH004",
-      "draft_path": "草稿/CH004_今天，不代表永远.md",
-      "task_path": "章节合同/CH004_CONTRACT.json",
-      "authorization_path": "章节授权/CH004_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH004_LENGTH_CONTRACT.json",
+      "chapter": "CH022",
+      "draft_path": "草稿/CH022_先写规矩，再写名字.md",
+      "task_path": "章节合同/CH022_CONTRACT.json",
+      "authorization_path": "章节授权/CH022_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH022_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2510,
+        "measured": 2620,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "0f26aca5116574550a9a857a2f2e4c083a54b9eaefa285f088f7172f2c3e438a"
+        "body_sha256": "37d6cf3b1143842e9a5a3fbec5c25344646c3c5fe7b798994d2622971d5eeb8c"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2510,
+        "measured": 2620,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -481,109 +202,116 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "实验信息通过人物争论、记录卡和二次测试展开，段落承重稳定，没有恢复成前三章初稿的字幕式短段。"
+              "老师和工作人员只讨论能否离场、机器是否记个人、明显不适和录音带保管等现实问题，不被写成理解G-01理论的科研人员。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "严格承接CH003盲测；一号今天第一轮后退出，因此总结改为‘上次和今天第一轮都明显’，跨轮次记录与正文一致。"
+              "完整承接CH021空白报名表和三类问题，把规则交给成年人确认；未进入正式彩排或演出。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "胖虎仍强势但不再把不适者简单归为胆小；静香坚持退出规则；出木杉保持谨慎。新增成人授权/监督与结束确认后，儿童参与边界完整且不改变实验结果。"
+              "胖虎仍急着报名、嫌规矩多、会凶小夫，但能接受规则和真实风险；伙伴各自延续前章分工。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "首轮出现熟悉差异，第二轮由六号反应反转证明‘不是固定抗性’，章末用‘今天’分类形成清晰规则记忆点。"
+              "问老师→去公民馆→检测规则→录音规则→无法绝对防偷录→胖虎签名→把下一目标改成舞台彩排，单章有连续推进。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "没有把人物分成游戏式抗性等级，而把所有标签限定为当日观察，保护后续动态阈值设定。"
+              "三条规则实际写在报名表背面，再翻回正面写‘刚田武’，把责任与舞台欲望落在同一个物件上。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "实验细节、熟人对照与动态记录规则来自本项目机制，没有复刻原作单集结构。"
+              "公民馆联欢会、规则确认和录音带管理均为本项目原创连续事件，没有复刻原作连续桥段。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "避免催眠文常见的固定抗性等级和能力强弱升级，继续以统计边界而非超能力等级推进。"
+              "没有大人一听就懂全部异常、万能制度封死偷录或胖虎报名后立刻一战成名。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "八名参与者仅用编号，不引入无意义专名；读者能清楚区分首轮、休息、第二轮和最终分类。"
+              "规则用报名表背面三行文字呈现，普通读者无需理解G-01技术也能把握公共演出的边界。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "约2400正文字符完成新规则兑现、胖虎人物变化和CH005明确任务，信息增量足够。"
+              "正文2621个有效非空白字符，重排后段落结构正常，结尾明确把读者推向CH023彩排。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "第二轮扩大盲测使用八名编号同学，其中五人参加过上次实验、三人首次参加；八人均已获家长或学校同意，带队老师在公民馆现场监督，并增加测试前疲劳/紧张/自评状态记录。",
-            "同一段胖虎现场样本下出现明显烦躁、注意任务变慢和几乎无反应等多种结果。",
-            "上一轮反应很弱的参与者本轮可快速按红键；同一参与者休息后二次测试又可能不再按键，说明反应不是固定不变的个人属性。",
-            "团队建立安全规则：明显不适者立即退出，同一参与者一天最多接受两次胖虎现场样本。",
-            "大雄被明确定位为熟人长期对照，不能替代不知道声源身份的盲测参与者。"
+            "胖虎把空白报名表拿给老师，先询问观众离场、明显不适、检测器和录音规则，没有先签名。",
+            "老师明确公共联欢会规则不能由六个孩子自行决定，并带他们去附近公民馆向活动工作人员确认。",
+            "公民馆同意哆啦A梦未来检测器进入现场的前提是只记录不区分个人的整体场变化；任何个体记录必须另行问清楚。",
+            "主办方确认观众可正常离场；若出现明显身体不适，由老师和工作人员暂停节目，而不是由胖虎自行判断。",
+            "公民馆自己的活动记录磁带由办公室保管，不随便外借复制；儿童节目不允许未经同意专门录取其他孩子的表演。",
+            "主办方明确无法保证绝对杜绝藏在包里的便携录音机，外部偷录风险因此仍然存在。",
+            "规则确认后，胖虎在报名表写下自己的名字，但家长签字仍需补齐；节目名暂时留空。",
+            "胖虎把下一步训练目标从单纯‘怎么唱’推进到‘很多人在场时还能不能照规矩唱’。"
           ],
           "debts_opened": [
-            "个体和同一人跨轮次差异由哪些状态因素造成，当前只能记录，不能解释。"
+            "胖虎家长签字尚未完成，最终报名仍需家长确认。",
+            "节目名称尚未确定。",
+            "主办方无法保证杜绝隐蔽便携录音，陌生录音者风险继续开放。"
           ],
           "debts_resolved": [
-            "异常不是让所有听众一致响应的绝对开关；固定‘会受影响/不会受影响’二分法与现有结果不符。"
+            "学校/公民馆主办方已同意在明确边界下接受胖虎报名并允许整体场检测。",
+            "公开演出最低规则从孩子讨论升级为老师和主办方确认的可执行安排。"
           ],
           "character_state_changes": [
-            "胖虎第一次接受陌生人的不适反应不能简单归结为胆小，也主动询问未来练歌如何避免未知影响。",
-            "胖虎没有顺势强迫大雄继续当听众，人物开始出现对他人自主选择的早期变化。"
+            "胖虎愿意把规则写在自己名字之前，显示他仍强烈想上台，却开始接受公开演出需要承担额外责任。",
+            "胖虎听到主办方无法保证绝对杜绝偷录时没有发火，能够接受不漂亮但真实的风险答案。"
           ],
           "relationship_state_changes": [
-            "大雄自愿提出继续作为听众，被出木杉重新定义为熟人对照；胖虎与大雄的关系开始从被迫听歌向可协商参与实验移动。"
+            "老师和公民馆工作人员进入公开演出安全链，六人组不再独自决定公共场景规则。",
+            "胖虎与伙伴的协商从‘要不要报名’推进到‘怎么在不偷偷记录别人、不忽视不适的前提下报名’。"
           ],
           "knowledge_changes": [
-            "团队建立‘个体反应和当次状态可能共同影响结果’的工作假设，但疲劳/紧张等具体因素尚未得到证实。",
-            "声音侧灰色结构比听众侧反应稳定，后续可先研究声源条件再研究听众阈值。"
+            "公共场景可以采用整体场G-01观察而不记录具体个人；个体G-01记录必须另行取得明确同意。",
+            "公民馆可管理官方活动记录带和明面私人录音，但无法保证发现所有隐蔽便携录音设备。"
           ],
           "tasks_opened": [
-            "CH005使用当天分组记录作为稳定对照，进一步比较不同播放/录音设备的媒介损失。"
+            "CH023完成家长/报名收尾并进行第一次真正的舞台彩排，检验胖虎在麦克风、礼堂和座位压力下是否会重新靠音量压场。"
           ],
           "tasks_resolved": [
-            "完成个体差异和同一人跨轮次差异的第一轮扩大验证。"
+            "完成CH022纸面规则确认并让胖虎真正写下报名名字。"
           ],
           "foreshadowing_opened": [
-            "记录卡统一加注‘今天’，为后期‘影响的是动态阈值而非永久属性’建立早期证据。"
+            "公民馆无法杜绝隐蔽小录音机，为陌生取样者在公开活动附近出现保留现实可能。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "后续实验会区分声源条件与听众状态，不把任何一次反应当成永久标签。"
+            "CH023必须先做彩排，不直接进入正式公共演出，并检验麦克风环境下训练规则是否会失效。"
           ],
           "promises_resolved": [
-            "前三章留下的‘同一个人每次反应也不同’得到进一步验证。"
+            "CH021承诺由老师/主办方而非六个孩子自己确认公共演出与检测边界已经完成。"
           ],
           "causal_links_added": [
-            "CH003盲测发现反应不一致，促使团队扩大样本和重复同一参与者；结果证明个体差异与跨轮次波动是真实规则，从而需要先稳定声源和传播条件。"
+            "CH021空着报名表名字栏→CH022由老师和公民馆确认整体检测、不适暂停与录音边界→胖虎在规则之后写下名字→下一步转入真实舞台彩排。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH004_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "35cf1d32d683453b3252744d01537dcd89396bf022a129c5f9f84f261dbb7cb3",
-        "draft_sha256": "3473ef0177f83525cde5d89ba01128e2f88c156ea5b2eeca0af52b62479463e4",
+        "receipt_path": "章节审查/CH022_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "bb41db04333c0ffe4b4b5a98979ca94e378d07f01e4001aef9f28458e6def9d2",
+        "draft_sha256": "9f50219ec7b266119ca44d7f91ffa26ffc7b9f7fbaca5ef016ce9b4fd2fc0bba",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -592,27 +320,27 @@
       "reasons": []
     },
     {
-      "chapter": "CH005",
-      "draft_path": "草稿/CH005_丢掉的声音，播不回来.md",
-      "task_path": "章节合同/CH005_CONTRACT.json",
-      "authorization_path": "章节授权/CH005_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH005_LENGTH_CONTRACT.json",
+      "chapter": "CH023",
+      "draft_path": "草稿/CH023_麦克风不是让你更大声.md",
+      "task_path": "章节合同/CH023_CONTRACT.json",
+      "authorization_path": "章节授权/CH023_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH023_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2398,
+        "measured": 2394,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "d2c70d51a8b82af2b3fe10b88964409c7c728ca17e2cdf053de184766a88504e"
+        "body_sha256": "0a0d282d1e390f6a60b198ba09779ce7a5283fc0fb68b5bfac4842a12f180847"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2398,
+        "measured": 2394,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -624,111 +352,113 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "三条设备链通过桌面操作和角色追问呈现，没有堆参数；补充‘普通磁带接未来音箱’把前端损失与后端播放区分清楚。"
+              "麦克风、扩音器、红纸停止信号都通过人物动作解释，儿童对白自然，没有现代音频工程术语。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "承接CH004减少人体暴露和优先研究声音本身；未提前进入CH006发声变量实验或CH009旧录音证据。"
+              "承接CH022家长签字与公民馆规则，只做空场彩排；没有提前制造正式观众或群体异常。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "胖虎抓住‘别人是否可能拿旧录音研究’和‘我要练到能控制’两个直接问题；小夫最早想到旧录音风险，符合其传播/价值敏感。"
+              "胖虎仍嘴硬、自信、嫌规矩麻烦，但会承认舞台诱发老习惯并主动要求再练；母亲的强势提醒也符合家庭关系。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "普通链→高保真记录→高保真播放→低保真原始样本无法后期恢复，四步连续增加规则，结尾自然转向胖虎自身可控变量。"
+              "家长签字→麦克风啸叫→停止信号→第一遍旧习惯反弹→第二遍有限控制→空椅子压力，章内推进完整。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "把‘录音会丢’拆成记录端和播放端两层筛选，并限制后端设备不能凭空补回前端丢失信息，避免万能高科技漏洞。"
+              "把空椅子和被放大的自己声音变成胖虎‘想把礼堂塞满’的具体诱因，让抽象舞台压力落成动作。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "设备实验和媒介规则为本项目原创机制，未复刻哆啦A梦原作单集道具情节。"
+              "公民馆彩排、扩音器训练和红纸停止信号为项目原创推进。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "高保真设备没有一键复制完整异常，也没有成为万能解析器；旧录音风险被限定于原始采集质量。"
+              "没有一开麦克风就突然唱好、没有未来自动修音，也没有把安全停止信号写成异常反制技术。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "只保留三条链路和一条补充对照，读者无需声学背景即可理解‘每过一道差设备就少一点’。"
+              "读者能直观看懂‘麦克风已经送远，不必再吼’与训练旧习惯反弹，不依赖音乐专业知识。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "约2400正文字符完成媒介规则兑现、旧样本风险和CH006任务，信息密度稳定。"
+              "正文2394个有效非空白字符，重排后页面结构正常，章末直接推向正式公共演出。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "团队比较普通录音+普通播放、未来高保真记录+普通播放、未来高保真记录+高保真播放三条链路，同一段胖虎样本的未知结构保留程度依次提高。",
-            "普通录音仍能较完整保留音准、节拍等常规唱功问题，却只留下极少未知结构，进一步证明两者不是同一变量。",
-            "未来高保真记录能保存更多未知结构，但通过普通扬声器播放时仍会再次损失；高保真记录配合高保真播放最接近现场，但仍低于现场原声。",
-            "普通磁带即使后续接入未来高保真音箱，也无法恢复当初录制时已经丢失的未知结构。"
+            "胖虎母亲阅读报名表背面的三条规则后完成家长签字，并要求胖虎照规则做、别再扯着嗓子给人添麻烦。",
+            "CH023在公民馆空礼堂完成第一次正式舞台彩排，现场只有老师、工作人员和六人组等必要人员，没有普通观众。",
+            "有线麦克风和扩音器第一次启用时出现刺耳啸叫，工作人员明确麦克风已经负责把正常声音送到后排，不需要胖虎额外加大音量。",
+            "老师与工作人员使用红色厚纸作为简单停止信号；胖虎第一次停止略慢，第二次能在信号举起时立即停。",
+            "第一遍正式彩排中，胖虎听到自己的声音铺满礼堂后旧习惯反弹：肩膀抬起、音量上冲、节拍变快，但后半段自行压回。",
+            "第二遍彩排胖虎借助既有呼吸、节拍和身体记忆守住音量，从头到尾没有再次突然炸响，但仍有音准飘和尾句不稳，唱功没有飞跃。",
+            "哆啦A梦只确认整体场记录模式和设备运行正常；由于没有真实普通观众，团队拒绝用空礼堂对G-01做群体结论。"
           ],
           "debts_opened": [
-            "历史上是否存在从一开始就以更高保真方式保存胖虎声音的旧样本，当前未知。",
-            "现场原声始终比最高保真回放多出的那一部分结构究竟来自哪里，当前未知。"
+            "正式演出坐满观众后，胖虎能否继续克制‘把声音塞满礼堂’的冲动仍未知。"
           ],
           "debts_resolved": [
-            "普通录音并非绝对无法保存异常，而是录制和播放两个环节都会按设备能力损失结构；已经在前端丢失的信息不能靠后端好设备凭空恢复。"
+            "胖虎家长签字完成，公开联欢会报名的现实许可链闭合。",
+            "CH022制定的明显不适停止信号在彩排中得到实际演练。"
           ],
           "character_state_changes": [
-            "胖虎开始主动把唱功训练和异常结构控制视为两件都需要练习的事，不再只想证明自己唱得好。",
-            "胖虎意识到自己的声音样本可能在本人不知情时被更好设备保存和分析，对旧录音产生警觉。"
+            "胖虎第一次清楚意识到‘记住规则’和‘舞台上做到’不是一回事，并主动要求再来一次彩排。",
+            "胖虎在麦克风放大自己声音后能自行识别音量上冲，不再等别人全部指出才承认。"
           ],
           "relationship_state_changes": [
-            "静香认可胖虎主动避免让别人承担未知影响的练习动机；团队实验从听众暴露转向优先研究声源本身。"
+            "老师和工作人员从纸面规则确认进入实际彩排监督；胖虎接受成年人举停止信号可打断自己的演唱。"
           ],
           "knowledge_changes": [
-            "团队建立第一条媒介损失规则：音频链路越能保留细节，未知结构保留越多，但当前最高保真回放仍不能完全复现现场。",
-            "团队确认旧录音风险取决于原始采集质量，普通低保真磁带后期升级播放器并不能恢复已丢失结构。"
+            "舞台扩音环境本身会诱发胖虎旧的音量压场习惯，说明私人训练成果在公共舞台需要重新验证。",
+            "麦克风能把正常发声送到后排，增加自身音量并不能带来必要的传播收益。",
+            "空礼堂只能验证设备和胖虎唱功控制，不能替代真实观众条件下的G-01群体观察。"
           ],
           "tasks_opened": [
-            "CH006拆分音量、呼吸、拖音、发声位置等声源条件，寻找胖虎可以主动改变未知结构的变量。",
-            "后续排查是否存在从原始采集阶段就保存更完整的胖虎旧录音。"
+            "CH024进入正式联欢会当天，先写观众入场与胖虎上台前的真实压力，再开始第一场公共演出。"
           ],
           "tasks_resolved": [
-            "完成录制链和播放链对未知结构损失的第一轮量化比较。"
+            "完成STAGE04的第一次空场彩排和停止信号训练。"
           ],
           "foreshadowing_opened": [
-            "更高保真原始样本可能保留可分析结构，为CH009—CH010旧录音外泄与第三方分析埋下技术依据。",
-            "最高保真回放仍低于现场，为后续证明‘现场条件还有额外变量’留下空间。"
+            "空椅子已经能诱发胖虎唱大声的冲动，正式坐满人后同一压力会被放大。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "下一章将从媒介转向胖虎本人，寻找可主动改变异常结构的发声条件。"
+            "正式演出必须保留胖虎真实唱功失误和分散观众反应，不得把彩排成功直接升级成全场成功。"
           ],
           "promises_resolved": [
-            "CH002‘普通录音会损失异常’被细化为录制端和播放端都可能造成损失的可复验规则。"
+            "CH022承诺先彩排、不直接进入正式公共演出已经兑现。"
           ],
           "causal_links_added": [
-            "CH004确认听众反应动态变化，使团队减少人体暴露、转向稳定声源研究；CH005进一步证明音频链路本身会筛掉结构，因此CH006必须直接拆分胖虎的发声变量。"
+            "CH022规则确认并正式报名→CH023空礼堂彩排暴露麦克风/舞台对旧习惯的诱发→胖虎用已有训练规则有限纠正→正式演出风险从抽象担心变成可见行为压力。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH005_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "28258e418e4ef19d13bff088770a6b0a9574ff6839e76d38edcbe35bf6e943b7",
-        "draft_sha256": "317cfe10f400cb4ebbc068febd5477501c258b25240e353feceaea12d40058a9",
+        "receipt_path": "章节审查/CH023_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "a2140c6a26048cb9a7668b1eeba6b241adde3ff16f7df03a0c063d535c368de2",
+        "draft_sha256": "03651a2045dd15ecd8a1b63d2102d07fe3a34d4e827954337154016c04e59930",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -737,27 +467,27 @@
       "reasons": []
     },
     {
-      "chapter": "CH006",
-      "draft_path": "草稿/CH006_唱稳了，灰线反而更完整.md",
-      "task_path": "章节合同/CH006_CONTRACT.json",
-      "authorization_path": "章节授权/CH006_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH006_LENGTH_CONTRACT.json",
+      "chapter": "CH024",
+      "draft_path": "草稿/CH024_第一排有人皱眉.md",
+      "task_path": "章节合同/CH024_CONTRACT.json",
+      "authorization_path": "章节授权/CH024_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH024_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2348,
+        "measured": 2394,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "388f68260fd0207c919a542f13ac5c8ad409b8dd889fe4ee6d67b6334d239743"
+        "body_sha256": "087fdbb97167e72ff0319c9871a37c73ed2239da44a59a3f0d9d0ae7b154beed"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2348,
+        "measured": 2394,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -769,108 +499,114 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "动作、实验和人物反应承重充分，短段纹理已修正。"
+              "联欢会、节目单、折叠椅、有线麦克风和便携录音机都符合时代背景；观众对白和孩子反应生活化。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "承接CH005拆发声变量，只在结尾提出指纹候选。"
+              "完整承接CH023彩排与CH022现场规则，正式演出先建立普通观众基线，再在章末出现局部异常。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "胖虎仍强势好胜，没有突然变成成熟说教者。"
+              "胖虎仍在意别人是否认真听，也会因普通负面评价不爽，但能压住音量冲动和争辩冲动；成长有限且可信。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "大声更弱、稳定长音更完整、尾音对照、重复形状逐级推进。"
+              "候场→普通观众基线→开场守住音量→普通失误和负面评价→反应分散→局部突然安静，章末钩子明确。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "唱功轴与异常轴被拆开，避免简单线性能力升级。"
+              "用第一排皱眉、孩子去厕所、有人拍膝盖等普通反应保护真实感，再用右侧七八人的细碎杂音消失制造异常。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "实验机制与对白为本项目独立设计。"
+              "公共联欢会与局部群体异常均为本项目连续推进，不复制原作具体桥段。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "无系统、歌神外挂或能力等级。"
+              "没有一唱全场惊艳、整齐失神或万人鼓掌；真实进步、普通难听和异常候选同时存在。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "变量和结论均通过具体对照呈现。"
+              "无需理解G-01术语也能通过‘一小片突然比别处安静’理解异常信号。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "约2350字符完成规则与人物冲突双推进。"
+              "正文2351个有效非空白字符，段落重排后结构正常，章末直接把局部异常交给CH025。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "大声吼唱时未知结构并未增强。",
-            "稳定气息和长音时，未知结构曾连续保持接近两秒。",
-            "普通音准相近但尾音处理不同的两段样本，灰色结构分别连续与断开。",
-            "多轮样本出现相似灰色弯折顺序。"
+            "联欢会正式开始，礼堂约坐七八成，观众反应天然分散：有人聊天、翻节目单、陪孩子、进出和等其他节目。",
+            "现场存在多台昭和时代便携录音机，但哆啦A梦提醒不能因看见录音机就把普通家长当成CH020陌生取样者。",
+            "胖虎正式上台后守住CH023的麦克风音量规则，第一句没有靠吼压场，唱功比过去稳但仍出现尾音飘和一个较高音没站住。",
+            "第一排戴眼镜的阿姨给出普通负面评价：比想象中稳一点，但仍觉得声音偏冲；胖虎没有中断演唱争辩。",
+            "一名等待魔术节目的孩子中途离场去厕所，胖虎没有把离场自动解释为受不了自己的歌。",
+            "胖虎在公共场景里开始区分普通难听评价、普通离场与G-01异常，明确不能把所有不喜欢都算成异常。",
+            "出木杉只记录‘反应分散’，不把局部正面或负面反应宣布为成功或异常。",
+            "演出后半段，右侧中间约七八个人附近的细碎声响突然减少，哆啦A梦整体场灰色曲线出现局部收拢；左侧和后排仍有人活动，未形成全场同步。"
           ],
           "debts_opened": [
-            "决定未知结构成形的完整发声条件仍未知。"
+            "右侧约七八人突然安静是否属于G-01群体局部同步、持续多久、是否与具体唱段对应，尚未确认。",
+            "陌生录音者是否进入联欢会现场仍未知。"
           ],
           "debts_resolved": [
-            "响度不是主要变量，唱得更好也不等于异常必然更强。"
+            "正式公共演出中胖虎能够在开场守住麦克风音量控制，CH023空场训练获得第一层真实兑现。",
+            "公开观众反应被证实并不统一，真实场景存在明显中性、负面、无关反应。"
           ],
           "character_state_changes": [
-            "胖虎拒绝为了规避异常而故意唱差，并决定同时训练唱功和异常控制。"
+            "胖虎能在台上听到/察觉普通负面评价后继续把歌唱完，不再立刻把自尊冲突变成强迫听众。",
+            "胖虎开始把‘普通的不好听’与异常分开看，真实评价线进一步内化。"
           ],
           "relationship_state_changes": [
-            "大雄开始把胖虎的训练看作梦想与责任并行，而不只是害怕听歌。"
+            "伙伴在幕后不再替胖虎解读所有观众反应，而是各自只记录能确认的事实；胖虎也没有要求他们把普通负面评价改写成好评。"
           ],
           "knowledge_changes": [
-            "团队确认部分发声稳定性和尾音处理会影响灰色结构，但关系非线性。",
-            "重复弯折顺序可作为结构指纹候选。"
+            "公共场景中的正常观众噪声与G-01候选同步反应可以同时存在，不能用少数人安静代表全场。",
+            "整体场检测只提供不绑定个人身份的全场时间曲线；具体右侧区域来自现场肉眼观察，两者只能按时间对齐。"
           ],
           "tasks_opened": [
-            "CH007建立第一版结构指纹。"
+            "CH025继续同一场演出，核对右侧局部安静是否与具体唱段和整体场曲线同步，并保持其他区域正常分散。"
           ],
           "tasks_resolved": [
-            "完成第一轮音量、气息、长音和尾音变量拆分。"
+            "完成STAGE04第一次真正公共演出的开场与普通观众基线建立。"
           ],
           "foreshadowing_opened": [
-            "唱功改善可能与异常结构稳定化形成长期冲突。",
-            "重复灰线形状可用于后续识别旧样本。"
+            "右侧小片区域的突然安静与灰色曲线局部收拢可能是首个公共场景群体G-01迹象。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "下一章从样本中抽取可识别的结构指纹。"
+            "CH025必须验证‘局部同步安静’而非直接宣布全场被影响，并保留至少一部分观众继续说话、走动或注意别处。"
           ],
           "promises_resolved": [
-            "CH005提出的声源变量拆分得到兑现。"
+            "CH023承诺正式演出仍保留唱功失误和分散观众反应已经兑现。"
           ],
           "causal_links_added": [
-            "媒介损失规则促使团队研究声源，声源实验发现重复结构，直接推动CH007指纹建立。"
+            "CH023学会麦克风不等于更大声→CH024正式上台守住音量但仍有普通唱功缺陷→观众反应分散建立正常基线→右侧小片区域突然安静，首次出现公共场景局部同步候选。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH006_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "0780c9210a21ef8201d339f9267a9d14df31616f10ce196473adb4571aff809d",
-        "draft_sha256": "42c94336b5b422df0fad7837b02a5048fed47ab763c65562ba8dfe5eec014d0d",
+        "receipt_path": "章节审查/CH024_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "30c3e5bdb17842c16c092763ad969d5d767974deebe5b8f0ef119a840a53bb9a",
+        "draft_sha256": "9474f0939f60e73745b0f70ce7bf8418f606d9bbbec6abaeb6735324b188ea71",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -879,27 +615,27 @@
       "reasons": []
     },
     {
-      "chapter": "CH007",
-      "draft_path": "草稿/CH007_会漏的指纹.md",
-      "task_path": "章节合同/CH007_CONTRACT.json",
-      "authorization_path": "章节授权/CH007_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH007_LENGTH_CONTRACT.json",
+      "chapter": "CH025",
+      "draft_path": "草稿/CH025_最安静的时候，胖虎笑了.md",
+      "task_path": "章节合同/CH025_CONTRACT.json",
+      "authorization_path": "章节授权/CH025_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH025_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2357,
+        "measured": 2397,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "13c83f1af76aa5ed5e8f2b1b10340bc99e133e192e2923ded8e63996d6581942"
+        "body_sha256": "387ac465fb6a3d290ded7e74fcb291fc7f8da55f7a47c9c559f95d1835953ea5"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2357,
+        "measured": 2397,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -911,106 +647,115 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "实验步骤和盲测结果由角色操作承担，重排后无短段碎片。"
+              "‘安静’通过翻节目单、拍膝盖、说话等动作同时停止体现，没有依赖抽象技术术语；儿童对话自然。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "承接CH006指纹候选，只建立第一版筛查工具。"
+              "无缝接续CH024长音结束，同一场演出继续，局部区域、观众动作和整体场曲线均承接前章。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "胖虎关注名字与归因，小夫关注用途，出木杉坚持不把筛查写成定论。"
+              "胖虎会因有人主动认真听而高兴，符合真实认可主线；高兴时仍守住音量，成长来自既有训练。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "抽取特征、盲测、漏检、限制、历史扫描能力层层推进。"
+              "局部安静延续→老师是否停演→十余秒自然松开→后续更稳却不再同步→自然掌声→胖虎先误读成功，情绪线和悬疑线同时推进。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "故意保留漏检和潜在误报，避免万能识别器。"
+              "‘最安静的时候胖虎笑了’形成核心反差；异常不是恐怖失神，而是普通动作同时少了一点。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "结构指纹和实验均为本项目独立机制。"
+              "公共联欢会局部同步反应为本项目原创连续事件。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "没有系统识别率面板或万能未来数据库。"
+              "没有全场控制、集体鼓掌、集体失神，也没有把注意集中直接判成喜欢。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "三段指纹和十二样本结果清楚易懂。"
+              "读者无需理解检测器原理，也能通过右边一小片十余秒同时安静理解异常有限性。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "约2330字符完成工具里程碑并引出历史音频扫描。"
+              "正文2361个有效非空白字符，段落整理后正常，章末把情绪冲突明确推向后台复盘。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "团队从强异常样本中抽取‘窄聚集—展开—回折’三段重复结构，建立第一版G-01筛查指纹。",
-            "十二个未知样本盲测中，控制样本未误报，多数强异常样本命中，但一个经普通设备转录的胖虎样本漏检。",
-            "G-01明确不能单独证明声源身份，也暂不能排除后期加工或其他声源形成相似结构。"
+            "CH024章末出现的右侧局部安静在CH025被现场观察与整体场曲线同时确认，涉及约七八名观众，持续约十余秒。",
+            "局部区域内原本翻节目单、拍膝盖、说话和侧身的人短时同时减少动作，把注意力转向舞台；没有写成失神或木偶状态。",
+            "礼堂左侧、后排和侧门附近在同一时段仍存在说话、椅子声和人员活动，确认不是全场同步静默。",
+            "老师没有举红纸，因为没人出现明显身体不适；静香明确意识到‘异常安静’不等于‘明显不舒服’，现有停止规则未被触发。",
+            "哆啦A梦和出木杉只标记时间点、区域和整体场曲线变化，未在演出中打断胖虎或宣布异常结论。",
+            "局部安静约十余秒后自然松开，观众恢复翻节目单、说话和拍腿，没有失忆或突然苏醒表现。",
+            "胖虎在台上看到有人主动认真听，先把局部安静理解成自己终于把这一段唱好了，并因此真实高兴。",
+            "后续两句唱得更稳时局部同步没有继续，继续支持‘唱功改善不等于G-01一定更强’。",
+            "演出结束获得分散而自然的掌声；有人积极鼓掌、有人随手拍、有人根本没拍，反应仍不统一。"
           ],
           "debts_opened": [
-            "未来是否会出现G-01误报或人为伪造相似结构，当前未知。"
+            "胖虎认为局部安静来自唱功进步，但整体场数据是否显示同一时段G-01异常聚集尚未对本人说明。",
+            "局部同步为何只出现在某个短唱段、为何只影响右侧小区域仍未知。"
           ],
           "debts_resolved": [
-            "重复灰线可以形成第一版可筛查特征，但低保真会导致漏检。"
+            "CH024右侧局部安静确实不是偶然观察误差：现场右侧多人动作同步减少且同一时段全场整体曲线明显收拢。",
+            "公共场景首个群体G-01候选被限制在小区域、短时间内，没有扩大成全场控制。"
           ],
           "character_state_changes": [
-            "胖虎接受指纹不能以自己的名字命名，因为相似结构不等于本人身份。"
+            "胖虎第一次把‘有人自己安静下来听’当成比强迫整场坐着更有价值的反馈，因此更容易对这十几秒产生情感投入。",
+            "胖虎在高兴时仍能守住音量，没有因观众认真听就重新靠吼压场。"
           ],
           "relationship_state_changes": [
-            "团队从围着胖虎本人反复实验，推进到可以共同筛查学校、公民馆等公开旧录音。"
+            "伙伴暂时没有在幕布后直接打碎胖虎的高兴，而是决定等演出结束后再拿数据解释，减少公开场景中的羞辱感。"
           ],
           "knowledge_changes": [
-            "第一版结构指纹排除了普通音量、普通音准和歌词内容等特征。",
-            "G-01用于筛查而非身份定论，低保真或多次转录会漏检。"
+            "公共场景的现场局部群体同步可表现为注意力短时同向收拢，而不必伴随明显身体不适或全场静默。",
+            "现有安全停止规则只覆盖明显不适，不覆盖单纯注意力集中，因此异常影响与安全停演边界不是同一个判断。"
           ],
           "tasks_opened": [
-            "从学校、公民馆等公开活动留下的旧磁带/录音开始筛查。"
+            "CH026在演出结束后将普通观众评价、唱功表现和匿名整体场数据对齐，回答‘真实进步与异常是否同时存在’。"
           ],
           "tasks_resolved": [
-            "建立并盲测第一版结构指纹。"
+            "完成STAGE04首次公共群体局部同步异常的现场确认。"
           ],
           "foreshadowing_opened": [
-            "指纹可用于后续旧录音与伪造/复制声音识别。"
+            "最让胖虎高兴的十余秒很可能恰好也是整体场异常最明显的时段，为CH026的情感反差做准备。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "后续命中必须结合原始录音带、录制方式和时间验证。"
+            "CH026必须给胖虎一个复杂答案：掌声/部分好评可以是真的，异常也可以同时存在，不能简单判定所有认可都是假的。"
           ],
           "promises_resolved": [
-            "CH006重复灰线形状被推进为可实际使用的筛查工具。"
+            "CH024承诺局部异常要保持局部、短时并在CH025确认，已经兑现。"
           ],
           "causal_links_added": [
-            "CH006发现重复结构→CH007建立G-01→团队获得历史音频筛查能力。"
+            "CH024建立分散观众基线→右侧七八人突然安静→CH025现场动作与整体场曲线共同确认十余秒局部同步→胖虎误读为唱功成功→CH026需要把真实进步与异常同时摆到他面前。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH007_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "59087448bdefa852cc961566f078db5e974be8247bc6866f39b0f364d56fe668",
-        "draft_sha256": "68fa6d6643d9cc9d4feb0d180e2dd3f6fffdb7ef62d3ac1ba3e3e6e3a56457c5",
+        "receipt_path": "章节审查/CH025_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "040e9b1f959dac03f1290d1197ee09d191c14f1040abbaa2597d6da77e70e07f",
+        "draft_sha256": "f01ddfb8d1841597b29e4cc2d5658deeccf71d113a277dde6b0f498dc4f02b3f",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1019,27 +764,27 @@
       "reasons": []
     },
     {
-      "chapter": "CH008",
-      "draft_path": "草稿/CH008_未来连“复制”都要管.md",
-      "task_path": "章节合同/CH008_CONTRACT.json",
-      "authorization_path": "章节授权/CH008_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH008_LENGTH_CONTRACT.json",
+      "chapter": "CH026",
+      "draft_path": "草稿/CH026_掌声是真的，灰线也是真的.md",
+      "task_path": "章节合同/CH026_CONTRACT.json",
+      "authorization_path": "章节授权/CH026_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH026_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2348,
+        "measured": 2459,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "a5aa3c3a23693356aea710ae375fe533fb5e632620607d76f0523bdf646daf78"
+        "body_sha256": "4b03f72b73586ca4c36aeea1a60d5e344a3dfae9283b6e7455fd2c08d9e1ccf8"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2348,
+        "measured": 2459,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -1051,107 +796,117 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "监管信息由人物追问和屏幕摘要承载，没有变成法规说明书。"
+              "复盘通过纸张、两条线、具体观众话语展开，没有写成统计报告或研究论文。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "承接G-01和未来权限墙，不提前揭技术正式名称或历史真相。"
+              "承接CH025演出结束后的后台复盘，局部安静时段、唱功表现和外部录音风险均连续。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "胖虎问‘我的声音算违规吗’符合直接思维，并主动尊重家庭录像边界。"
+              "胖虎先抗拒最想相信的十几秒被异常污染，但没有陷入自卑，而是把自己的训练成绩和灰线分开算。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "部分相似→复制受限→来源者权益→历史样本任务，信息逐层升级。"
+              "唱功记录→自然评价→灰线重合→两个都是真的→自愿样本下一步→陌生录音者轻钩，信息与人物选择连续推进。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "把‘天然的人’与‘利用其声音的人’拆开，强化人性与权利主题。"
+              "用胖虎把写着‘唱得比以前稳’的纸拉到自己这边、把检测器留在原处的动作表现他如何给成绩划边界。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "监管设定和对话为本项目独立设计。"
+              "后台复盘与录音询问线均为本项目原创连续事件。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "没有破解数据库或一键得到完整答案。"
+              "没有把异常当作否定一切的反转，也没有靠一句‘都是真的’直接解决后续个体原因问题。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "公开摘要用少量条目呈现，随后由角色解释边界。"
+              "两条线‘唱得更稳/异常聚集’让复杂结论直观易懂。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "约2350字符完成权限升级与CH009明确任务。"
+              "正文2429个有效非空白字符，段落已整理，章末自然推向CH027自愿个体样本。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "G-01相似结构查询触发22世纪公开监管摘要，而不再只是简单不可访问。",
-            "公开摘要显示高保真复制、重建、合成相似结构及多人传播需要专门权限和风险评估。",
-            "自然发生的声音不因含相似结构自动被视为受控技术，主动提取、增强、复制和大规模传播才进入监管。",
-            "来源者是否知情、样本能否转交及用途是否超出原始同意范围被列入公开权益要求。"
+            "CH026演出结束后在公民馆后方小房间完成第一次公共舞台复盘。",
+            "出木杉确认胖虎本场唱功确有可验证进步：开头音量受控、部分节拍更稳，但仍有高音和尾句问题。",
+            "自然出现的普通观众反馈互不一致：有人觉得比想象中稳一点、有人仍觉得冲、有人没听完，真实评价并未统一。",
+            "哆啦A梦展示匿名整体场记录，确认CH025最安静的十余秒与同一时段全场整体曲线收拢在时间上重合。",
+            "后续唱得更稳的两句并未再次出现同样聚拢，继续支持唱功改善与G-01强度不是同一变量。",
+            "六人组明确形成‘两个都是真的’结论：胖虎唱得比以前稳是真的，局部异常同时存在也是真的。",
+            "胖虎把唱功进步认作自己的成绩，把灰线异常暂时排除出‘成功’计算，不让异常吞掉真实训练成果。",
+            "静香坚持不去逐个追问右侧七八名观众，因为他们没有同意个体检测；如需个体理由必须重新找自愿者。",
+            "胖虎主动提出下一轮找愿意被记录、愿意说明具体理由的人，不再满足于一句模糊‘好听’。",
+            "老师转告入口工作人员曾遇到一个成年人询问能否单独录‘刚田同学那一段’，对方未留姓名且工作人员未同意；官方活动记录带仍由公民馆保管。"
           ],
           "debts_opened": [
-            "未来为何形成这套监管、是否曾发生过重大事故仍未知。"
+            "入口处询问单独录胖虎表演的成年人身份、是否与CH020陌生录音者相同仍未知。",
+            "未来自愿个体样本中，‘觉得唱得更好’与‘突然想听下去’是否能被理由和G-01记录拆开仍待验证。"
           ],
           "debts_resolved": [
-            "22世纪限制的不只是查阅资料，也包括复制/合成/传播相似结构的行为。"
+            "胖虎正式得知最安静时段同时存在G-01异常聚集，CH025的情感误读被修正为复杂答案。",
+            "公共舞台第一次证明真实唱功进步、真实普通好评和G-01异常可以同时存在。"
           ],
           "character_state_changes": [
-            "胖虎第一次把家里私人录音的同意边界放在线索价值之前，并开始意识到别人利用自己声音与自己唱歌是两回事。"
+            "胖虎接受高兴也要分开算：唱功进步可以认作自己的成绩，异常反应不能直接算作成功。",
+            "胖虎主动要求下一次评价必须给出理由，真实认可线从‘有人留下/有人鼓掌’推进到‘为什么喜欢/为什么想听’。"
           ],
           "relationship_state_changes": [
-            "静香与胖虎在‘来源者知情/同意’问题上形成一致边界。"
+            "大雄、静香、小夫和出木杉没有用异常否定胖虎全部进步，伙伴关系从单纯审查风险转成帮助他保住真实成绩。",
+            "胖虎接受静香提出的自愿个体样本边界，没有要求把右侧七八人直接拉来问。"
           ],
           "knowledge_changes": [
-            "未来规则承认相似结构存在可复制/合成风险，但法规本身不能证明当前技术成熟度或具体机制。",
-            "团队明确不能把认知反应风险直接等同于精神控制。"
+            "公共舞台证明唱功进步与G-01异常能够在同一场演出同时成立，不能用任一方排除另一方。",
+            "匿名整体场数据只能确认时段异常；具体区域需靠现场观察，不能自动回答某个个体为何喜欢、为何安静。"
           ],
           "tasks_opened": [
-            "CH009用G-01从学校/公民馆公开旧录音开始筛查，并核查命中磁带的实体保存/翻录链。"
+            "CH027寻找少量明确自愿的听众做个体访谈和记录，拆分‘觉得唱得更顺’与‘说不清为什么想继续听’两类反馈。"
           ],
           "tasks_resolved": [
-            "获得比CH003更具体的未来监管边界。"
+            "完成STAGE04首次公共演出后的唱功/普通反馈/异常数据三线对齐。"
           ],
           "foreshadowing_opened": [
-            "未来社会对来源者权益和结构复制的监管，为后续声音所有权与滥用冲突埋下制度伏笔。"
+            "有人再次尝试单独获取胖虎表演录音，说明公开舞台确实增加样本外泄压力。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "下一章从未来权限转回当前历史音频证据。"
+            "CH027必须通过少量自愿样本给出具体理由差异，不能只重复‘有人喜欢有人不喜欢’。"
           ],
           "promises_resolved": [
-            "CH007提出的历史筛查能力正式进入实际使用阶段。"
+            "CH025承诺‘掌声/好评可能是真的，异常也可能同时存在’已明确兑现。"
           ],
           "causal_links_added": [
-            "G-01让未来查询从关键词升级为结构相似性检索→公开监管摘要说明复制/合成受限→团队转向追查当前旧样本。"
+            "CH025局部同步安静→CH026普通反馈和唱功记录确认真实进步→同一时段整体场异常聚拢→形成‘两个都是真的’→胖虎主动要求用自愿个体理由继续拆变量。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH008_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "d8da7aeb7fede656d79fa7c86fafe08019ebd8f9ababc6d66b7a1169da49ad77",
-        "draft_sha256": "fb13aef5848399a83bcb7d05a7a5504454ca3a2262ec97c815f2ca1e34ebd510",
+        "receipt_path": "章节审查/CH026_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "6560648c97e2996da532270569d995bd517c314fc9508a706105f67078798471",
+        "draft_sha256": "015fe44590555e098ff78ff0a3cb78ab6391c001810def4826101ca8ce0370ba",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1160,27 +915,27 @@
       "reasons": []
     },
     {
-      "chapter": "CH009",
-      "draft_path": "草稿/CH009_两年前就有灰线.md",
-      "task_path": "章节合同/CH009_CONTRACT.json",
-      "authorization_path": "章节授权/CH009_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH009_LENGTH_CONTRACT.json",
+      "chapter": "CH027",
+      "draft_path": "草稿/CH027_三张纸，不能混着算.md",
+      "task_path": "章节合同/CH027_CONTRACT.json",
+      "authorization_path": "章节授权/CH027_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH027_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2319,
+        "measured": 2300,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "40813333045d41e41b14f45865f7a0cbff39cb2409026793a38981ba5ff49e29"
+        "body_sha256": "cf655fa1e88179c57ebd5755c647d5a6e77de0f63fb7da5bd2bef904ea00ae3c"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2319,
+        "measured": 2300,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -1192,107 +947,113 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "旧录音筛查、公民馆柜子、开盘带和纸质登记簿构成具体场景，没有现代数字平台腔。"
+              "三栏用‘我怎么唱/别人怎么说/灰线怎么变’而非研究术语，符合小学生可理解语言。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "承接G-01与媒介损失规则，改用昭和时代实体磁带保存链而不改变‘两年前已存在异常’核心事实。"
+              "承接CH026‘两个都是真的’，没有重复后台数据复盘，而是把结论转成可执行方法。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "孩子们通过磁带盒、登记卡和管理员提问推进；出木杉只使用条件、记录等其身份可承受的词。"
+              "胖虎嫌表格麻烦、抗拒找不喜欢自己的人，但最终因为‘想听真的’接受不同样本，成长有限连续。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "多盘无命中→专业开盘带命中→本地复制带排除后期生成→外部研究编号逐层升级。"
+              "三栏实操→胖虎保护真实成绩→小夫偏差建议→确定三类样本→胖虎加‘必须说理由’规则，方法章也有明确推进。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "第三方线通过实体介质保管与翻录痕迹展开，更贴合原作昭和生活质感。"
+              "结尾三张纸之间留出空隙，直观对应三条因果不能互相覆盖。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "公民馆旧录音与纸质借调链为本项目原创情节。"
+              "三栏记录与自愿样本设计均为本项目连续方法推进。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "没有现代黑客、数字日志或匿名消息制造悬念。"
+              "没有用一个评分或一个未来工具自动判断真假喜欢，保留人类理由与异常数据的差异。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "开盘带、复制带、登记簿均用直观动作解释，不要求读者掌握专业档案知识。"
+              "三个极简单栏名让复杂规则一眼可懂。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "正文长度合规，重大证据与下一章纸质委托单钩子清晰。"
+              "正文2300个有效非空白字符，达到合同下限；段落已重排，章末明确进入CH028。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "G-01在两年前公民馆夏季联欢会的专业开盘带复制件中多次可信命中。",
-            "公民馆本地复制带在联欢会第二天就已登记入库，且从未参加后来区文化资料室的保存性翻录，因此外部翻录不是G-01结构的来源。",
-            "旧录音使用双麦克风和独立录音机，解释了其比普通家用磁带保留更多结构。",
-            "原始母带后来被送往区文化资料室做保存性翻录，并在纸质登记簿中出现同一外部研究用途的复制/借调编号。"
+            "出木杉建立三栏记录法：‘我怎么唱’、‘别人怎么说’、‘灰线怎么变’，要求唱功、普通反馈与G-01异常以后强制分开记录。",
+            "胖虎亲手把CH024—CH026事实分栏：音量受控/高音失误进唱功栏，戴眼镜阿姨评价和没听完进普通反馈栏，右侧十余秒聚拢进异常栏。",
+            "胖虎主动要求第一栏唱功表现独立保留，防止每次出现灰线就把真实训练成果全部否定。",
+            "胖虎同时承认普通鼓掌/好评也不能覆盖异常栏，三栏任何一栏都不能替其他栏回答问题。",
+            "胖虎开始把‘唱功栏’视为最干净的个人成绩：高音没站住可以继续练，节拍稳了就是练出来了，不依赖他人反应。",
+            "团队决定CH028重新找少量自愿样本，明确不能直接追问CH025右侧七八名已知异常区域观众。",
+            "小夫提出只找最喜欢胖虎的人，被静香和出木杉否决，因为样本不能只挑喜欢者。",
+            "下一轮候选反馈类型锁定为三类：明确觉得胖虎更稳、说不清原因但愿意继续听、态度中性或会挑毛病。",
+            "胖虎自己加规则：评价不允许只写‘好听’，要写具体理由；说突然想听也要问本人知不知道为什么。"
           ],
           "debts_opened": [
-            "外部研究单位为什么多次申请这盘母带、具体做过什么仍未知。"
+            "三类自愿听众能否找到合适对象、其具体理由与个体G-01记录是否一致仍待CH028验证。"
           ],
           "debts_resolved": [
-            "异常至少两年前已存在，早于当前检测实验和近期未来道具使用。",
-            "历史高质量旧样本确实存在，并通过实体翻录/借调链离开公民馆本地控制。"
+            "CH026‘两个都是真的’被转化成可持续的三栏记录方法，后续不再需要每次临时争论唱功、评价和异常该怎么分。"
           ],
           "character_state_changes": [
-            "胖虎开始把过去的演唱会视为可能留下长期声音样本，而非单纯舞台经历。"
+            "胖虎从被动接受复杂结论推进到主动建立评价规则，开始保护自己的真实训练成果，也主动防止自己拿异常反应冒充成绩。",
+            "胖虎对负面或中性样本的抗拒仍在，但为了听真的，最终接受不能只找喜欢自己的人。"
           ],
           "relationship_state_changes": [
-            "团队对公开旧录音的调查从可能性讨论进入纸质保存/翻录链核查。"
+            "团队在方法层形成更稳定分工：出木杉负责分类、静香守自愿边界、小夫暴露选择偏差、大雄提醒真实评价目标，胖虎开始参与规则设计。"
           ],
           "knowledge_changes": [
-            "G-01可在足够高质量的历史开盘带中检出；本地旧复制带可排除后来外部翻录才生成结构的解释。"
+            "三栏法明确任何单一信号都不能单独回答‘胖虎唱得好不好/别人为什么喜欢/是否发生异常’。",
+            "熟悉的朋友不适合作为下一轮主要样本，下一轮应优先选择不是每次都参加测试、反应类型不同的自愿听众。"
           ],
           "tasks_opened": [
-            "CH010查看遮去单位姓名的技术委托单，确认外部研究方是否反复只针对同一短片段。"
+            "CH028让三类少量自愿听众给出具体理由，并在明确授权下记录个体G-01，验证理由和异常是否可拆分。"
           ],
           "tasks_resolved": [
-            "找到第一份调查前的可信历史G-01样本及外部实体翻录/研究用复制路径。"
+            "完成公共演出后的三线记录规则固化。"
           ],
           "foreshadowing_opened": [
-            "同一外部研究编号留下多张技术委托单，为第三方重复分析埋下证据。"
+            "‘说不清为什么但就是愿意继续听’被单独列为样本类型，预示它可能与个体G-01更相关。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "下一章核对纸质委托单，不把正常保存翻录本身写成阴谋。"
+            "CH028必须出现具体且差异化的自愿个体理由，而不是三个人都说类似好评。"
           ],
           "promises_resolved": [
-            "CH008转向历史录音的任务得到关键命中。"
+            "CH026承诺下一次评价必须给出理由、不能只说‘好听’已变成正式记录规则。"
           ],
           "causal_links_added": [
-            "G-01筛查旧磁带→两年前样本命中→纸质登记追到区文化资料室与外部研究复制编号→CH010核对技术委托单。"
+            "CH026唱功/好评/异常同时成立→CH027建立三栏法防止互相覆盖→筛选三种不同反应类型自愿者→CH028可在授权前提下拆‘真实评价’与‘异常吸引’。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH009_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "3904e9282962692529b41fe22e03131787d7380d82d04680b42510ed86144440",
-        "draft_sha256": "9cc758afa23bd6da5737eb2d36c2f17640529b946bddede689e6d39eb502e876",
+        "receipt_path": "章节审查/CH027_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "b2f7fbcea740b89e53d15d64c9b7c3626008e819db17f5bb7e21bd0d34ec3aaa",
+        "draft_sha256": "90d0e82445f66ee1308ca6d911062f0fe446cc43f6c39d9706efcc4e02bbc861",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1301,27 +1062,27 @@
       "reasons": []
     },
     {
-      "chapter": "CH010",
-      "draft_path": "草稿/CH010_七秒，被处理了四次.md",
-      "task_path": "章节合同/CH010_CONTRACT.json",
-      "authorization_path": "章节授权/CH010_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH010_LENGTH_CONTRACT.json",
+      "chapter": "CH028",
+      "draft_path": "草稿/CH028_“好听”这两个字不够.md",
+      "task_path": "章节合同/CH028_CONTRACT.json",
+      "authorization_path": "章节授权/CH028_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH028_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2304,
+        "measured": 2365,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "979fb3a192288828d3554e36512ba7e422394c385155d8e3941232d7431ee121"
+        "body_sha256": "0083075fd265728c4c78938656dceb5e3c200547ab1dfd20fdfac9ab20717a59"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2304,
+        "measured": 2365,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -1333,107 +1094,407 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "四张纸质委托单由角色逐张看、问、比较，避免现代日志分析腔。"
+              "儿童理由是‘没以前那么吵/拍子没乱/后面刺耳/就是想听’，没有成人实验术语。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "严格承接CH009外部研究编号，完成STAGE02但继续隐藏第三方身份与动机。"
+              "承接CH027三种样本类型与‘必须说理由’，严格排除CH025已知异常区域观众。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "胖虎尊重管理员不公开身份的边界仍保留其强势性格；大雄、小夫、静香都用儿童口语理解证据。"
+              "胖虎会因具体好评高兴、因挑毛病脸臭，但能压住诱导和发火冲动，符合近期成长。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "七秒复制→声纹图→高质量重翻录→另一份样带比较，证据层层增强。"
+              "三名听众理由依次拉开→查看G-01→明确不能用高低判真假→提出换位置/时间，单章信息增量明确。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "‘不是最难听却被处理四次’将第三方针对性落在可比较事实，而非阴谋宣告。"
+              "胖虎把能落到具体训练上的小好评圈起来，表现他对真实认可标准的变化。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "纸质技术委托与声纹图线为本项目原创。"
+              "三名匿名自愿孩子和小规模试听均为本项目原创连续事件。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "没有幕后组织现身、匿名威胁或现代网络追踪。"
+              "没有把G-01变成测谎仪或真假喜欢仪，保留意愿与异常可同时存在的复杂性。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "正式技术词只出现在委托单/管理员资料中，孩子随后用自己的话理解。"
+              "三份理由/G-01并排，读者可直观看到差异。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "正文长度合规，十章收束明确留下‘另一份声音样带’强钩子。"
+              "正文2316个有效非空白字符，达到合同范围；章节结尾自然推向位置/时段对照。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "同一个外部研究单位在当前调查开始前四次申请处理旧联欢会录音中约七秒的特定片段，单位姓名在孩子可看的副本上被遮去。",
-            "该七秒区间与G-01最强‘窄聚集—展开—回折’完整重合，而整段节目中更响、更失真、更跑调的位置并未被反复复制或分析。",
-            "四张纸质委托单依次涉及指定区间复制、声纹图放大、用保存带重新高质量翻录，以及与另一份声音样带作图形比较。",
-            "团队只能确认第三方早于自己知道这段声音值得分析，无法从纸质委托副本证明身份、来源或恶意动机。"
+            "CH028使用三名重新招募、明确自愿且家长明确同意、老师知情且孩子本人再次同意的孩子做少量个体试听，没有使用CH025右侧七八人。",
+            "戴黄帽男孩能具体指出胖虎开头没以前那么冲、拍子较稳；其个体G-01仅轻微波动，支持真实唱功评价可以在低异常条件下存在。",
+            "短发女孩说不清哪里唱得好，但明确表示‘就是想继续听/还没听够’；其个体G-01比第一名更明显，但团队未据此判定她的意愿是假的。",
+            "戴眼镜男孩指出开头有改善、后段仍刺耳，继续听意愿一般；其G-01较低且短暂，提供中性/挑毛病样本。",
+            "胖虎克制了诱导式提问，没有问‘是不是比以前好很多’，改问‘听到什么/哪里好/哪里不好/为什么想继续听’。",
+            "胖虎发现能说清具体唱功变化的小好评，比一句笼统‘特别好听’更让他踏实，因为它能与唱功栏对应。",
+            "团队明确G-01高不能直接等于假喜欢，G-01低也不能直接等于真喜欢；机器记录和本人理由必须分开保留。",
+            "胖虎提出下一步更换位置和时间，检查‘说不清为什么却想听’是否稳定跟座位/唱段相关。"
           ],
           "debts_opened": [
-            "外部研究单位身份、动机、另一份用于图形比较的声音样带均未知。"
+            "短发女孩‘说不清为什么但想继续听’与较明显G-01是否受座位、时间或唱段影响，需CH029继续对照。"
           ],
           "debts_resolved": [
-            "外部第三方确实在六人组之前对G-01最关键旧片段做过重复针对性分析。"
+            "三类自愿样本首次给出明显不同的具体理由，CH027三栏法得到个体层验证。"
           ],
           "character_state_changes": [
-            "胖虎第一次主动担心调查本身扩大录音传播，并明确区分‘听我唱’与‘把我的声音剪下来研究’。"
+            "胖虎开始把能说清楚的小幅真实进步看得比笼统夸奖更重，真实认可标准进一步提高。",
+            "胖虎面对中性甚至负面评价仍能继续追问具体理由，没有用自尊打断测试。"
           ],
           "relationship_state_changes": [
-            "团队建立新的共同研究边界：公开旧带尽量就地检测、少翻录，G-01完整图不随意交给外人，家里私人录音继续不碰。"
+            "胖虎与三名自愿听众之间的互动从被评价转向主动听具体理由；伙伴不替参与者解释答案。"
           ],
           "knowledge_changes": [
-            "第三方选择目标无法用最大音量、最差音准或最明显失真解释，‘知道该看哪里’证据显著增强。",
-            "委托单写有与另一份声音样带作图形比较，说明对方至少还持有或看过另一份相关声音。"
+            "个体G-01强弱与具体唱功评价不总同步；至少本次小样本里，具体唱功好评可伴随轻微G-01，而原因不明的持续听意愿可伴随较明显G-01。",
+            "当前样本量太小且位置/时段未控制，不能据此建立真假喜欢判定规则。"
           ],
           "tasks_opened": [
-            "下一阶段在控制实体录音复制风险的前提下扩大公开旧录音筛查，并转入胖虎真实唱功训练与自愿听众验证。"
+            "CH029更换位置和时段，对比同一/不同听众反应，排除‘全场都被影响’和简单座位解释。"
           ],
           "tasks_resolved": [
-            "完成纸质借调/技术委托链核查，兑现STAGE02第三方观察者线。"
+            "完成少量授权个体理由与G-01并排记录。"
           ],
           "foreshadowing_opened": [
-            "与另一份声音样带作图形比较，为后续更多历史相似结构和外部研究网络埋伏笔。"
+            "‘我不知道为什么，就是想听’成为后续重点观察反馈类型。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "后续调查不会为了换线索而到处翻录、散播高质量胖虎声音样本。"
+            "CH029必须做位置/时段对照，而不是继续只增加更多口头评价。"
           ],
           "promises_resolved": [
-            "CH009外部研究编号被推进为针对G-01关键七秒的四次技术委托证据。"
+            "CH027承诺三类不同反应的自愿样本已完成。"
           ],
           "causal_links_added": [
-            "旧样本实体保存链→纸质技术委托单→七秒精准重合G-01→确认第三方早于六人组研究。"
+            "CH027三栏法→CH028三名授权自愿者给出不同理由→具体唱功好评与低G-01可并存、原因不明听意与较明显G-01可并存→CH029需要换位置/时段验证是否稳定。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH010_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "61b0d1d06a9b8da559e1cfd3f9f3c72641b5c0adfbc824155e99b2f189304b0f",
-        "draft_sha256": "74f9e01ed8726e35d6f3e0799580661a383adc2ff2998f162adda1032ff54ff4",
+        "receipt_path": "章节审查/CH028_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "68f3a07eb32f189ab5276af0ca6e822abcb4c6054f22468404a51a0797c5fa9f",
+        "draft_sha256": "fec46c2ec05b48ba6525c4008b4a47c2df017174b846758bb503c567d93252f3",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH029",
+      "draft_path": "草稿/CH029_灰线没跟着座位走.md",
+      "task_path": "章节合同/CH029_CONTRACT.json",
+      "authorization_path": "章节授权/CH029_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH029_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2485,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "d7cc6c19bf1d2d3452fce4d50f49f221555d33fa64294d8f2419edfbbb7cb5aa"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2485,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "对照通过搬椅子、左右纸条、休息后再听表达，没有复杂统计术语。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH028换位置/时间提议，同一批授权听众继续；没有扩大到未经授权群体。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎希望出现可一脚解决的简单答案，发现不是位置问题后烦躁但也松口气，符合其直接性格与近期成长。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "第一轮→交换座位→次日重新授权后的第三轮→排除简单位置→确认时段变化→价值分歧钩子，实验推进和人物推进并行。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘椅子当然什么都没做错’把技术排除结果落成人物动作与情绪。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "座位/时段对照为本项目原创连续实验。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有把反应归因为神秘座位、固定体质或全员控制，保留条件性和不确定性。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "‘不是全场、不是固定位置、也不是每次都一样’清楚总结边界。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2314个有效非空白字符，章末直接推向是否继续公开唱的分歧。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "CH029使用六名明确授权的小规模参与者做左右座位交换与短时重复试听，没有扩展到未经授权的大群体。",
+            "第一轮短发女孩坐右侧时仍有较明显G-01；同区域另有人几乎无反应，说明坐右边不等于一定出现异常。",
+            "第二轮交换座位后，短发女孩换到左侧仍有反应但强度下降；右侧新换入的孩子有人无反应、有人仅短暂波动。",
+            "团队明确排除‘礼堂右边/某把椅子本身就是异常源’的简单位置解释。",
+            "次日重新授权后第三轮同位置重复，戴黄帽男孩反应进一步减弱，短发女孩反应也比第一轮短，说明同一个人不同时间也会变化。",
+            "参与者本人理由同样随状态变化，例如戴黄帽男孩第三轮更想回家而非继续听，进一步证明听意愿不是固定属性。",
+            "六轮/多轮直观记录表明群体效应高度不均匀：不是全场、不是固定位置、也不是每次都一样。",
+            "胖虎意识到异常风险无法靠简单换座位、固定音量或永久禁唱中的任一种单一办法解决。",
+            "小夫提出既然不是所有人都会受影响，公开唱或许没那么危险；静香反驳‘不是所有人’不等于可以忽视会受影响的人。",
+            "章末核心问题从技术条件转向价值选择：如果只影响部分人、部分时候，公开演出到底在什么条件下才算可以继续。"
+          ],
+          "debts_opened": [
+            "部分人、部分时段为何更容易出现反应仍未知。",
+            "公开演出允许继续的最低条件尚未形成共识。"
+          ],
+          "debts_resolved": [
+            "‘右侧座位本身造成联欢会异常’被排除；‘胖虎一唱所有人都会受影响’也被排除。"
+          ],
+          "character_state_changes": [
+            "胖虎从寻找简单技术答案转向接受异常可能永远只能用条件和边界管理。",
+            "胖虎没有因‘不是所有人受影响’立刻站到继续公开唱一边，开始正视价值冲突。"
+          ],
+          "relationship_state_changes": [
+            "小夫与静香首次在公开演唱风险判断上出现清晰价值差异，六人组分歧从方法问题升级为‘是否可继续’。"
+          ],
+          "knowledge_changes": [
+            "G-01公共群体效应不依赖固定座位，且同一人隔日重新授权后的反应仍可变化。",
+            "群体效应高度不均匀，至少受个体状态、时段等位置以外因素影响，但尚不能锁定具体决定因素。"
+          ],
+          "tasks_opened": [
+            "CH030让六人组围绕是否继续公开演唱产生真实分歧，分别提出暂停、条件继续等立场。"
+          ],
+          "tasks_resolved": [
+            "完成STAGE04位置/时段对照，排除固定位置和全员必然反应两种简单模型。"
+          ],
+          "foreshadowing_opened": [
+            "异常只能条件管理而不能简单消除，为公开演唱伦理分歧与后续更严格底线做铺垫。"
+          ],
+          "foreshadowing_resolved": [],
+          "promises_opened": [
+            "CH030必须让分歧来自不同价值判断，而不是为了制造冲突而吵架。"
+          ],
+          "promises_resolved": [
+            "CH028承诺换位置/时段验证原因不明听意与G-01稳定性已经完成。"
+          ],
+          "causal_links_added": [
+            "CH028个体理由/G-01差异→CH029交换位置和时间重复→排除固定位置与全员必然模型→风险被限定为部分人部分时段→是否继续公开唱成为价值选择。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH029_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "7ddf0e9e8865b6d564dcfca1a9de67ecf5fa345426b028bb67a35a39cd4cffa8",
+        "draft_sha256": "123b367c860c0997c0690003483d31deee91f162f981d84c12be4284b6991e04",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH030",
+      "draft_path": "草稿/CH030_六个人第一次没站在一起.md",
+      "task_path": "章节合同/CH030_CONTRACT.json",
+      "authorization_path": "章节授权/CH030_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH030_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2379,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "7e685be9b16ca6f385230fc34c5c23b62b8505fbd5de436174901c2238b47e79"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2379,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "分歧用‘先别公开唱/不能一直不让他唱/要找条件’等小学生可理解表达展开，没有伦理学或风险管理术语。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "完整承接CH029章末‘到底什么条件才算可以唱’，没有另起实验线。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "大雄怕出事但承认进步；静香守自愿边界；小夫重视不抹掉真实成果；出木杉求证据条件；哆啦A梦担心未来/外泄；胖虎嘴硬但能听进去。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "各立场依次出现→外部录音风险加入→胖虎给出双重底线→空白‘条件’纸收章，为CH031直接续接。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "没有用一场吵架制造戏剧性，而是让同一组三张纸产生不同选择；空白条件纸作为阶段物件承接。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "公开演唱分歧为本项目连续人物冲突。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有让天才角色或未来道具替所有人做道德决定，保留角色立场与不确定性。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "暂停/条件/不能永久禁唱三个方向清楚，读者容易跟上。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2379个有效非空白字符，段落已整理；章末直接指向CH031条件清单。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "CH030不再做新实验，而是把CH024—CH029已确认事实摆在六人面前讨论是否继续公开演唱。",
+            "大雄倾向暂时停止公开演出，理由是仍不知道谁会受影响；他明确承认胖虎唱功进步，不是因为嫌难听。",
+            "静香同样偏谨慎，强调自由离场无法完全覆盖短时注意被改变的问题，因为受影响者当时是否仍会想到离开尚不明确。",
+            "小夫反对因部分、短时、非全员异常就把胖虎长期排除在公开舞台之外，指出真实唱功进步和真实好评不能被未知风险全部抹掉。",
+            "出木杉拒绝极端结论：现有证据既不能证明公开唱安全，也不能证明必须永久禁唱，只能说明风险非零且高度不均匀，因此需要条件。",
+            "哆啦A梦额外提出公开演出会增加声音样本外泄风险，结合CH020与联欢会入口两次陌生录音询问，不敢直接说‘没问题继续’。",
+            "胖虎明确表态：不接受‘有风险所以以后别唱’，也不接受装作G-01不存在；异常、唱功和普通反馈三条线都必须保留。",
+            "胖虎第一次没有用‘反正我要唱’压过伙伴意见，而是承认自己也不知道具体条件，主动把决定推迟到下一次讨论。",
+            "六人组首次在同一批事实下形成明显价值分歧，但没有翻脸；争论从技术解释升级为公开演唱权与观众选择/风险边界。"
+          ],
+          "debts_opened": [
+            "公开演出继续的具体条件仍为空白，需要CH031由胖虎和伙伴提出可执行边界。"
+          ],
+          "debts_resolved": [
+            "是否继续公开唱被明确识别为价值判断问题，不能再靠新增一次灰线实验直接决定。"
+          ],
+          "character_state_changes": [
+            "胖虎能听出大雄/静香的暂停主张并非嫌弃自己难听，小夫的继续主张也非否认风险，开始把朋友立场理解为同一事实下的不同取舍。",
+            "胖虎第一次在最关心的舞台权利问题上选择‘先想再答’，不靠强势立即拍板。"
+          ],
+          "relationship_state_changes": [
+            "六人组第一次形成清晰但不敌对的立场分化：暂停派、条件派、反对永久禁唱派并存。"
+          ],
+          "knowledge_changes": [
+            "现有证据只支持风险非零、高度不均匀和外泄风险存在，不足以推出‘继续必然安全’或‘永久禁唱’。"
+          ],
+          "tasks_opened": [
+            "CH031由胖虎提出自己的两条底线：不接受永久禁唱，也不装作无风险；六人开始把分歧转化为条件清单。"
+          ],
+          "tasks_resolved": [
+            "完成STAGE04从技术边界向公开演唱价值冲突的转折。"
+          ],
+          "foreshadowing_opened": [
+            "空白的‘条件’纸将成为CH031—CH032形成公开演唱底线的核心物件。"
+          ],
+          "foreshadowing_resolved": [],
+          "promises_opened": [
+            "CH031必须继续分歧，不得突然全员一致；CH032才形成阶段性条件决定。"
+          ],
+          "promises_resolved": [
+            "CH029承诺的价值分歧已落地，且各立场均来自既有事实。"
+          ],
+          "causal_links_added": [
+            "CH029确认风险只影响部分人部分时段→技术实验无法直接回答是否可继续公开唱→CH030六人基于同一事实形成价值分歧→胖虎拒绝永久禁唱和无视风险两端→下一步必须谈可执行条件。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH030_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "e2d5aeac31c3ea65aaa8f1676bd44d35cd6935e66704d5dd471e573e36c8aa21",
+        "draft_sha256": "c8547955c6b1dd3c914f5f19d94b1ac45c5ca0db8ad5fc08f9b6747702e258c8",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1444,27 +1505,27 @@
   ],
   "validation_results": [
     {
-      "chapter": "CH001",
-      "draft_path": "草稿/CH001_胖虎的歌，机器也看不懂.md",
-      "task_path": "章节合同/CH001_CONTRACT.json",
-      "authorization_path": "章节授权/CH001_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH001_LENGTH_CONTRACT.json",
+      "chapter": "CH021",
+      "draft_path": "草稿/CH021_报名表先别签.md",
+      "task_path": "章节合同/CH021_CONTRACT.json",
+      "authorization_path": "章节授权/CH021_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH021_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2573,
+        "measured": 2771,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "0c7155534a6a7a73a0d1001f814e4be9d43c00e053a6fdcde33581fb12a30629"
+        "body_sha256": "bdfb3073f501f6c5b26306e3659025cedd9cf104d17699578d7016a8d6954008"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2573,
+        "measured": 2771,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -1476,393 +1537,114 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "对话保持哆啦A梦人物口语感，叙事由动作、表情和设备变化承载，没有把悬疑写成说明书。"
+              "对白保持小学五年级口语，所谓风险边界均落在‘谁能走、机器记不记谁、有人不舒服怎么办、录音机怎么办’等具体问题，没有成人数据治理腔。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "严格从P5锁定的胖虎演唱会切入；只建立第一份客观异常，没有提前进入录音差异、盲测或22世纪禁用技术。"
+              "直接承接CH020陌生录音者与真实认可主题，并按STAGE04要求先处理舞台机会和安全底线，没有提前进入正式演出。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "胖虎依旧强势、爱面子、真心喜欢唱歌；要求检测来自不服气与求证，不是突然自卑。"
+              "胖虎第一反应仍是抢报名、嫌讨论麻烦，但最终愿意先问清楚；大雄担心、小夫补现实录音风险、静香守自愿、出木杉拆变量，角色功能稳定。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "开篇快速进入演唱会冲突，中段完成常规唱功检测，后段连续复测未知指标，章末形成明确调查钩子。"
+              "通知出现→胖虎要报名→伙伴拦下→拆演出/检测→录音风险再加压→胖虎拿表不签、去问老师，单章形成明确选择和CH022行动钩子。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "先承认胖虎确实唱得差，再新增独立异常变量，避免用超能力洗掉原作特征；灰色‘无法归类’栏构成可视化悬疑锚点。"
+              "用‘名字栏一直空着’和白纸分栏承载胖虎的延迟选择，成长通过动作表现而不是旁白宣布成熟。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "使用胖虎爱开演唱会等公开角色设定，但事件、检测器、实验步骤与对白均为本项目独立设计。"
+              "只使用既有哆啦A梦角色关系，联欢会报名、公开检测边界和录音风险均为本项目原创连续事件。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "没有穿越、系统、歌神外挂或‘未来实验体’反转；异常只作为待验证事实出现。"
+              "没有公开舞台一战成名、全员支持、万能防护道具或反派当场现身，舞台机会先转化为责任选择。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "短段落和对话适合移动端；常规评分与未分类结构两层信息区分清楚。"
+              "‘演出/检测’两栏让复杂边界容易理解，不需要声学或伦理专业知识。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "首章用高辨识度原作梗降低门槛，并在约2500非空白字符内完成类型翻转。"
+              "正文2771个有效非空白字符，段落已经重新整合，主问题集中且章末明确推进到向老师确认规则。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "胖虎再次筹备个人演唱会，并第一次明确拒绝使用让听众自动觉得好听的道具，只要求客观检测自己的唱歌问题。",
-            "未来综合声音检测器确认胖虎存在明显音准、节拍和气息控制问题。",
-            "检测器在胖虎演唱时额外检出一组无法归入标准声学模型的‘未分类结构’，在重启、自检、换姿势和放轻音量后仍可重复出现。",
-            "哆啦A梦、大雄和小夫尝试正常说话或哼唱时，未触发同一未分类结构。"
+            "学校张贴周末儿童联欢会纸质节目征集通知，地点为附近公民馆小礼堂，个人唱歌可报名但需家长签字。",
+            "胖虎第一反应是真心想报名公开唱歌，但在静香提醒后没有当场拿表签名，而是先与伙伴讨论公开演唱风险。",
+            "CH020陌生成年人携便携录音机打听胖虎是否唱歌的线索被带入公开舞台决策：节目时间地点公开后，潜在取样者更容易找到现场。",
+            "六人组明确把‘演出’和‘检测’拆开：普通观众拥有自然离场和不专心听的自由，不因入场自动成为个体检测对象。",
+            "哆啦A梦说明未来检测器可以只观察一整片区域的整体异常变化而不区分具体个人；若要记录个人G-01，必须另行问清楚。",
+            "团队提出公共演出的最低原则：个体检测不得偷记；明显不适需要停；是否携带检测器、现场录音规则均需先由老师/主办方同意。",
+            "胖虎拿到报名表后仍未签名，决定第二天先向老师问清规则；他没有因风险放弃舞台，也没有无视风险直接报名。"
           ],
           "debts_opened": [
-            "胖虎歌声中的未分类结构究竟是什么、为何只在部分演唱片段出现，当前未知。",
-            "未知结构是否与胖虎让听众难受的体验有关，当前尚未建立因果。"
-          ],
-          "debts_resolved": [],
-          "character_state_changes": [
-            "胖虎从单纯不服别人说他难听，推进到愿意接受唱功问题并要求把未知异常查清楚。",
-            "哆啦A梦从准备帮胖虎改善唱功，转为对检测器无法归类的数据产生警觉。"
-          ],
-          "relationship_state_changes": [
-            "大雄第一次在没有挨打的情况下向胖虎直说‘有点难听’，胖虎虽然恼火却转而追问具体原因。"
-          ],
-          "knowledge_changes": [
-            "六人组中的在场成员确认‘唱功差’与‘未知异常指标’是两件不同的事。",
-            "哆啦A梦确认设备自检正常，单次杂音已不足以解释重复出现的灰色异常栏。"
-          ],
-          "tasks_opened": [
-            "继续用对照实验排除设备故障、朋友偏见、音量和普通跑调等解释。",
-            "寻找现场演唱与其他声音样本的差异。"
-          ],
-          "tasks_resolved": [],
-          "foreshadowing_opened": [
-            "异常指标在某个拖长音附近重复出现，但强弱尚未与音量或唱功建立简单对应关系。"
-          ],
-          "foreshadowing_resolved": [],
-          "promises_opened": [
-            "后续会通过可重复实验而不是万能道具逐步解释胖虎声音的异常。"
-          ],
-          "promises_resolved": [],
-          "causal_links_added": [
-            "朋友无法说清‘哪里难听’促使胖虎要求客观检测；客观检测在承认唱功问题后又发现未知结构，从而把故事从日常演唱会笑点推入悬疑调查。"
-          ]
-        },
-        "required_revisions": [],
-        "limitation": null,
-        "receipt_path": "章节审查/CH001_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "79d3342f5ab0214d85b6225838d692f8d63d7b45f896d97afc12dcafe2e16c0c",
-        "draft_sha256": "da25fd1924003295d8e1a49838c884a56cac711eba706c057b244075a2132c40",
-        "owner_approval_status": "NOT_REQUIRED",
-        "owner_approval_scopes": [],
-        "approved_borderline_dimensions": []
-      },
-      "result": "PASS",
-      "reasons": []
-    },
-    {
-      "chapter": "CH002",
-      "draft_path": "草稿/CH002_录音里少了一样东西.md",
-      "task_path": "章节合同/CH002_CONTRACT.json",
-      "authorization_path": "章节授权/CH002_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH002_LENGTH_CONTRACT.json",
-      "retrospective_import": false,
-      "prewrite_authorization_claimed": true,
-      "length_exception_applied": false,
-      "migration_preserved_historical_candidate": false,
-      "length": {
-        "measured": 2505,
-        "minimum": 2300,
-        "maximum": 2800,
-        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "result": "PASS",
-        "reasons": [],
-        "body_sha256": "e9dc0ac0b432ccb513f9dcce6de50fd5affde4211dab2db3b614bbf1a370bb96"
-      },
-      "observed_length": {
-        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2505,
-        "contract_bound": true,
-        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
-      },
-      "semantic_review": {
-        "status": "PASS",
-        "review_mode": "GIT_REVIEW_RECEIPT",
-        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "实验规则通过出木杉的短句、纸上两列记录和角色互动自然展开，没有形成论文式说明。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "直接承接CH001灰色异常栏；没有提前做CH003盲测，也没有出现22世纪资料查询结果。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "胖虎仍急躁好胜，但愿意为了查清异常反复唱；出木杉谨慎限定结论，小夫保留爱面子和快速抓重点的性格。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "四组条件逐层增加信息，最大声却更弱形成中段反差，录音损失异常形成章末实质规则与下一章任务。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "同一段歌的常规唱功评分在录音里仍保留、未知结构却衰减，清楚拆开‘难听’和‘异常’两个变量。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "使用公开角色关系，不复刻原作事件；声音对照实验和媒介损失规则为本项目原创机制。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "没有把出木杉写成万能天才，也没有用未来数据库直接给答案。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "说话、轻哼、正常唱、大声唱、录音五个条件顺序清楚，读者无需专业声学知识即可理解结果。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "每轮实验都有新信息，不是重复测数据；章末盲测目标明确，连读动力成立。"
-            ]
-          }
-        },
-        "receipt_schema_version": "2.2",
-        "fact_delta": {
-          "facts_added": [
-            "出木杉加入调查，并提出一次只改变一个条件的最小对照思路。",
-            "胖虎正常说话和轻声哼唱没有稳定触发未分类结构，正常演唱能触发。",
-            "胖虎刻意把音量从正常演唱继续提高后，未知异常曲线反而明显减弱，证明异常强度不简单等于音量或‘越难听越强’。",
-            "同一段出现明显异常的现场演唱经普通录音机回放后，常规音准和节拍问题仍保留，但未分类结构只弱检出或无法稳定检出。"
-          ],
-          "debts_opened": [
-            "普通录音具体损失了未知结构的哪一部分，当前未知。",
-            "听众知道‘是胖虎在唱’形成的心理预期是否参与不适反应，仍需盲测排除。"
+            "学校/公民馆主办方是否同意胖虎报名以及是否允许携带只记录匿名整体声场的未来检测器尚未确认。",
+            "联欢会现场对普通便携录音机是否有规则、陌生录音者是否会出现仍未知。"
           ],
           "debts_resolved": [
-            "单纯设备一次性误报不足以解释异常，因为不同条件下异常呈现稳定差异。"
+            "CH020提出的‘进入更公开场景前先处理样本外泄风险’开始落实为具体报名和检测边界讨论。"
           ],
           "character_state_changes": [
-            "胖虎开始把‘唱功不好’和‘声音异常’主动分开，愿意配合重复实验而不是只争辩自己唱得好。",
-            "出木杉进入调查，但保持证据边界，只提出可验证假设，不把未知结构直接解释成未来技术。"
+            "胖虎第一次在真正可获得的公开舞台机会面前，没有先签报名表，而是主动接受‘先把规则问清楚’这一延迟。",
+            "胖虎明确承认若有人出现明显不适应当停唱，同时拒绝把风险等同于永久不能唱。"
           ],
           "relationship_state_changes": [
-            "胖虎对大雄等人评价自己歌声的态度从单纯威压，转为要求他们把主观感受与实验结果分开。"
+            "大雄能够把陌生录音者风险直接说给胖虎听，而胖虎没有把担忧理解成单纯嫌弃自己唱歌。",
+            "六人组对公开演出形成初步协商：静香守自愿与不适边界，出木杉拆分演出/检测，哆啦A梦限定未来道具使用，小夫补充现实录音风险。"
           ],
           "knowledge_changes": [
-            "团队首次确认未知结构具有条件性：说话、轻哼、正常演唱和大声演唱的结果不同。",
-            "团队首次确认传播媒介可能影响未知结构，普通录音不能完整保留现场异常。"
+            "团队明确公共演出本身不构成普通观众对个体G-01记录的授权。",
+            "未来检测器可采用不区分个人的整体场观察方式，为后续公共场景机器记录提供最低隐私边界。",
+            "公开节目表会让演出时间地点可预测，从而客观增加外部取样者接近现场的风险。"
           ],
           "tasks_opened": [
-            "进行隐藏歌手身份和实验目的的盲测，排除‘知道是胖虎’造成的心理预期。"
+            "CH022向老师/主办方确认报名、家长签字、检测器携带、明显不适处理和现场录音等规则，形成可执行的公开演出底线。"
           ],
           "tasks_resolved": [
-            "完成第一轮音量与普通录音对照。"
+            "完成STAGE04第一步：舞台机会出现后没有直接进入演出，而是先提出公开场景风险与最低边界。"
           ],
           "foreshadowing_opened": [
-            "异常对传播媒介敏感，为后续高保真编码能保留更多结构埋下规则基础。",
-            "更大音量反而可能更弱，为后续证明关键不在响度而在结构埋下证据。"
+            "节目时间地点公开后，CH020陌生录音者更容易接近现场，为后续样本外泄压力提供自然入口。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "下一章会用盲测第一次把听众主观预期与客观反应拆开。"
-          ],
-          "promises_resolved": [],
-          "causal_links_added": [
-            "CH001重复检出未知结构促使出木杉做单变量对照；对照发现音量不决定异常、普通录音会损失异常，因此下一步必须从听众端做盲测。"
-          ]
-        },
-        "required_revisions": [],
-        "limitation": null,
-        "receipt_path": "章节审查/CH002_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "0da07d0f01022d11a274aac816ce60be7949e15e71f1657b69c448efe742958d",
-        "draft_sha256": "24108179fb23697801d72eb9a11d23f90d0b0f6b52b1b02406a5a7e88285fa7c",
-        "owner_approval_status": "NOT_REQUIRED",
-        "owner_approval_scopes": [],
-        "approved_borderline_dimensions": []
-      },
-      "result": "PASS",
-      "reasons": []
-    },
-    {
-      "chapter": "CH003",
-      "draft_path": "草稿/CH003_未来资料库拒绝回答.md",
-      "task_path": "章节合同/CH003_CONTRACT.json",
-      "authorization_path": "章节授权/CH003_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH003_LENGTH_CONTRACT.json",
-      "retrospective_import": false,
-      "prewrite_authorization_claimed": true,
-      "length_exception_applied": false,
-      "migration_preserved_historical_candidate": false,
-      "length": {
-        "measured": 2571,
-        "minimum": 2300,
-        "maximum": 2800,
-        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "result": "PASS",
-        "reasons": [],
-        "body_sha256": "d06d4513f2f57c4219058caaef28603d8b876239d5006512c9599198596025ec"
-      },
-      "observed_length": {
-        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2571,
-        "contract_bound": true,
-        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
-      },
-      "semantic_review": {
-        "status": "PASS",
-        "review_mode": "GIT_REVIEW_RECEIPT",
-        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
-        "dimensions": {
-          "native_language_quality": {
-            "result": "PASS",
-            "findings": [
-              "盲测通过布帘、按钮和三轮换序展示，专业判断用短句约束，整体仍是故事而非实验报告。"
-            ]
-          },
-          "continuity": {
-            "result": "PASS",
-            "findings": [
-              "承接CH002‘下一步盲测’，保留普通录音媒介差异；本章只出现未来资料受限，没有提前出现共鸣协议名称。"
-            ]
-          },
-          "character_consistency": {
-            "result": "PASS",
-            "findings": [
-              "胖虎仍强硬主动；出木杉坚持证据边界；静香关注参与者安全。修订后儿童盲测增加成人授权/监督与事后说明，不改变人物既有知识边界。"
-            ]
-          },
-          "pacing_and_paid_hook": {
-            "result": "PASS",
-            "findings": [
-              "盲测三轮提供不同但可重复的异常，随后资料库权限警告完成更大一层悬念，前三章类型翻转成立。"
-            ]
-          },
-          "creative_craft": {
-            "result": "PASS",
-            "findings": [
-              "没有写成整齐精神控制，而让主观感受、是否按键和同一人跨轮次反应都不同，只保留统计时间聚集，规则更可信。"
-            ]
-          },
-          "source_contamination": {
-            "result": "PASS",
-            "findings": [
-              "实验场景与22世纪权限警告为项目原创结构，未复刻原作单集或其他同人案件。"
-            ]
-          },
-          "originality_risk": {
-            "result": "PASS",
-            "findings": [
-              "没有用神秘组织现身或未来人直接解释真相来制造悬念，而是通过权限边界扩大问题。"
-            ]
-          },
-          "chinese_readability": {
-            "result": "PASS",
-            "findings": [
-              "五个按钮、红灯与绿灯构成清晰视觉锚点；结尾红字权限提示短而明确。"
-            ]
-          },
-          "platform_readability": {
-            "result": "PASS",
-            "findings": [
-              "在约2400非空白字符内完成盲测兑现、角色冲击和未来受限资料新钩子，前三章每章都有独立信息增量。"
-            ]
-          }
-        },
-        "receipt_schema_version": "2.2",
-        "fact_delta": {
-          "facts_added": [
-            "出木杉组织小范围盲测，来帮忙的是附近另一所小学科学小组的五个同学；带队老师/公民馆成人知情在场、家长事前同意，同学事前只不知道真正关注的是胖虎的声音。",
-            "胖虎现场样本触发未分类结构时，部分参与者在相近时间按下不适按钮，另有人漏按注意任务绿灯，但不同人的主观感受和每轮反应并不完全一致。",
-            "多轮换序后，检测器灰色曲线明显抬起时，参与者反应时间更容易聚集在同一短时间窗；曲线不明显时这种聚集较少。",
-            "哆啦A梦将三天结构数据输入22世纪资料终端，系统自动归入‘声音—认知反应关联资料’并提示民用权限不可访问，普通异常声学关键词也返回相关历史记录受限。"
-          ],
-          "debts_opened": [
-            "22世纪为什么限制声音—认知反应关联资料，当前未知。",
-            "未知结构与听众同步反应之间是否存在直接因果、具体通过什么机制生效，仍未证实。"
-          ],
-          "debts_resolved": [
-            "‘大家只是因为知道胖虎会唱难听所以提前害怕’不足以完整解释结果，因为不认识胖虎的同龄同学也出现了按键时间聚集。"
-          ],
-          "character_state_changes": [
-            "胖虎第一次被‘陌生人也会在某段声音出现时产生异常反应’真正刺到，开始在意别人的反应是否来自自己无法控制的东西。",
-            "哆啦A梦从谨慎调查升级为明确警觉：22世纪资料库并非不知道，而是存在权限限制。"
-          ],
-          "relationship_state_changes": [
-            "六人组对胖虎歌声的态度从原作式逃避转为共同调查；本章结束时没有人再建议简单把问题当笑话算了。"
-          ],
-          "knowledge_changes": [
-            "团队确认不同人对异常并非完全一致，未知结构不是一个让所有人执行同样反应的开关。",
-            "团队得到第一份听众侧证据：异常曲线与反应时间聚集可能有关，但只能视作统计异常而非控制证据。",
-            "团队确认22世纪资料库对相关方向存在明确受限分类。"
-          ],
-          "tasks_opened": [
-            "扩大样本并继续验证个体差异，防止把小样本相关性误判为确定因果。",
-            "研究更高保真传播条件，确认普通录音究竟丢失哪些结构。",
-            "在不触碰受限资料的前提下理解22世纪权限警告边界。"
-          ],
-          "tasks_resolved": [
-            "完成第一轮隐藏实验目的与声源身份的多样本盲测。"
-          ],
-          "foreshadowing_opened": [
-            "未来资料不是不存在而是受限，为后续22世纪共鸣技术封禁史埋下制度层伏笔。",
-            "同一个人不同轮次反应也不同，为后续‘只改变阈值而非绝对控制’埋下规则基础。"
-          ],
-          "foreshadowing_resolved": [],
-          "promises_opened": [
-            "后续会继续用扩大样本、媒介对照和可复核数据推进，而不会因为资料库受限就直接接受某个神秘解释。"
+            "下一章必须由学校/主办方而非六个孩子自己确认公共演出和检测边界，再决定正式报名。"
           ],
           "promises_resolved": [
-            "前三章必须让读者明确看到‘这不只是唱得难听’的类型翻转。"
+            "STAGE03结束时提出的‘公开场景要同时承受真实观众反馈与样本外泄风险’已经进入实际决策。"
           ],
           "causal_links_added": [
-            "CH002发现普通录音损失异常，迫使团队保留现场条件并改从听众侧做盲测；盲测出现时间聚集异常后，哆啦A梦才升级到22世纪资料查询，从而触发权限警告。"
+            "CH020确认自愿听众与陌生录音者同时存在→CH021学校/社区公共舞台机会出现→公开地点会放大真实认可机会也放大取样风险→胖虎选择暂缓签名，先把演出与检测规则问清楚。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH003_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "3de3936153a64a91b58ae7ec56f481232ceedc51cc46666b51ec41a75731bf94",
-        "draft_sha256": "064403c7a8648e174ab9096c1c004df0fa72084856876f6584a44c32c503618e",
+        "receipt_path": "章节审查/CH021_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "b0130e37c319a277924222ef52222324ab6350337cd1ef4651df553711135999",
+        "draft_sha256": "dfe28bb3a9c16e88a7241a531dd9c649348dde186efc3be24f7e1a88832a9988",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1871,27 +1653,27 @@
       "reasons": []
     },
     {
-      "chapter": "CH004",
-      "draft_path": "草稿/CH004_今天，不代表永远.md",
-      "task_path": "章节合同/CH004_CONTRACT.json",
-      "authorization_path": "章节授权/CH004_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH004_LENGTH_CONTRACT.json",
+      "chapter": "CH022",
+      "draft_path": "草稿/CH022_先写规矩，再写名字.md",
+      "task_path": "章节合同/CH022_CONTRACT.json",
+      "authorization_path": "章节授权/CH022_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH022_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2510,
+        "measured": 2620,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "0f26aca5116574550a9a857a2f2e4c083a54b9eaefa285f088f7172f2c3e438a"
+        "body_sha256": "37d6cf3b1143842e9a5a3fbec5c25344646c3c5fe7b798994d2622971d5eeb8c"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2510,
+        "measured": 2620,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -1903,109 +1685,116 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "实验信息通过人物争论、记录卡和二次测试展开，段落承重稳定，没有恢复成前三章初稿的字幕式短段。"
+              "老师和工作人员只讨论能否离场、机器是否记个人、明显不适和录音带保管等现实问题，不被写成理解G-01理论的科研人员。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "严格承接CH003盲测；一号今天第一轮后退出，因此总结改为‘上次和今天第一轮都明显’，跨轮次记录与正文一致。"
+              "完整承接CH021空白报名表和三类问题，把规则交给成年人确认；未进入正式彩排或演出。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "胖虎仍强势但不再把不适者简单归为胆小；静香坚持退出规则；出木杉保持谨慎。新增成人授权/监督与结束确认后，儿童参与边界完整且不改变实验结果。"
+              "胖虎仍急着报名、嫌规矩多、会凶小夫，但能接受规则和真实风险；伙伴各自延续前章分工。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "首轮出现熟悉差异，第二轮由六号反应反转证明‘不是固定抗性’，章末用‘今天’分类形成清晰规则记忆点。"
+              "问老师→去公民馆→检测规则→录音规则→无法绝对防偷录→胖虎签名→把下一目标改成舞台彩排，单章有连续推进。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "没有把人物分成游戏式抗性等级，而把所有标签限定为当日观察，保护后续动态阈值设定。"
+              "三条规则实际写在报名表背面，再翻回正面写‘刚田武’，把责任与舞台欲望落在同一个物件上。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "实验细节、熟人对照与动态记录规则来自本项目机制，没有复刻原作单集结构。"
+              "公民馆联欢会、规则确认和录音带管理均为本项目原创连续事件，没有复刻原作连续桥段。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "避免催眠文常见的固定抗性等级和能力强弱升级，继续以统计边界而非超能力等级推进。"
+              "没有大人一听就懂全部异常、万能制度封死偷录或胖虎报名后立刻一战成名。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "八名参与者仅用编号，不引入无意义专名；读者能清楚区分首轮、休息、第二轮和最终分类。"
+              "规则用报名表背面三行文字呈现，普通读者无需理解G-01技术也能把握公共演出的边界。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "约2400正文字符完成新规则兑现、胖虎人物变化和CH005明确任务，信息增量足够。"
+              "正文2621个有效非空白字符，重排后段落结构正常，结尾明确把读者推向CH023彩排。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "第二轮扩大盲测使用八名编号同学，其中五人参加过上次实验、三人首次参加；八人均已获家长或学校同意，带队老师在公民馆现场监督，并增加测试前疲劳/紧张/自评状态记录。",
-            "同一段胖虎现场样本下出现明显烦躁、注意任务变慢和几乎无反应等多种结果。",
-            "上一轮反应很弱的参与者本轮可快速按红键；同一参与者休息后二次测试又可能不再按键，说明反应不是固定不变的个人属性。",
-            "团队建立安全规则：明显不适者立即退出，同一参与者一天最多接受两次胖虎现场样本。",
-            "大雄被明确定位为熟人长期对照，不能替代不知道声源身份的盲测参与者。"
+            "胖虎把空白报名表拿给老师，先询问观众离场、明显不适、检测器和录音规则，没有先签名。",
+            "老师明确公共联欢会规则不能由六个孩子自行决定，并带他们去附近公民馆向活动工作人员确认。",
+            "公民馆同意哆啦A梦未来检测器进入现场的前提是只记录不区分个人的整体场变化；任何个体记录必须另行问清楚。",
+            "主办方确认观众可正常离场；若出现明显身体不适，由老师和工作人员暂停节目，而不是由胖虎自行判断。",
+            "公民馆自己的活动记录磁带由办公室保管，不随便外借复制；儿童节目不允许未经同意专门录取其他孩子的表演。",
+            "主办方明确无法保证绝对杜绝藏在包里的便携录音机，外部偷录风险因此仍然存在。",
+            "规则确认后，胖虎在报名表写下自己的名字，但家长签字仍需补齐；节目名暂时留空。",
+            "胖虎把下一步训练目标从单纯‘怎么唱’推进到‘很多人在场时还能不能照规矩唱’。"
           ],
           "debts_opened": [
-            "个体和同一人跨轮次差异由哪些状态因素造成，当前只能记录，不能解释。"
+            "胖虎家长签字尚未完成，最终报名仍需家长确认。",
+            "节目名称尚未确定。",
+            "主办方无法保证杜绝隐蔽便携录音，陌生录音者风险继续开放。"
           ],
           "debts_resolved": [
-            "异常不是让所有听众一致响应的绝对开关；固定‘会受影响/不会受影响’二分法与现有结果不符。"
+            "学校/公民馆主办方已同意在明确边界下接受胖虎报名并允许整体场检测。",
+            "公开演出最低规则从孩子讨论升级为老师和主办方确认的可执行安排。"
           ],
           "character_state_changes": [
-            "胖虎第一次接受陌生人的不适反应不能简单归结为胆小，也主动询问未来练歌如何避免未知影响。",
-            "胖虎没有顺势强迫大雄继续当听众，人物开始出现对他人自主选择的早期变化。"
+            "胖虎愿意把规则写在自己名字之前，显示他仍强烈想上台，却开始接受公开演出需要承担额外责任。",
+            "胖虎听到主办方无法保证绝对杜绝偷录时没有发火，能够接受不漂亮但真实的风险答案。"
           ],
           "relationship_state_changes": [
-            "大雄自愿提出继续作为听众，被出木杉重新定义为熟人对照；胖虎与大雄的关系开始从被迫听歌向可协商参与实验移动。"
+            "老师和公民馆工作人员进入公开演出安全链，六人组不再独自决定公共场景规则。",
+            "胖虎与伙伴的协商从‘要不要报名’推进到‘怎么在不偷偷记录别人、不忽视不适的前提下报名’。"
           ],
           "knowledge_changes": [
-            "团队建立‘个体反应和当次状态可能共同影响结果’的工作假设，但疲劳/紧张等具体因素尚未得到证实。",
-            "声音侧灰色结构比听众侧反应稳定，后续可先研究声源条件再研究听众阈值。"
+            "公共场景可以采用整体场G-01观察而不记录具体个人；个体G-01记录必须另行取得明确同意。",
+            "公民馆可管理官方活动记录带和明面私人录音，但无法保证发现所有隐蔽便携录音设备。"
           ],
           "tasks_opened": [
-            "CH005使用当天分组记录作为稳定对照，进一步比较不同播放/录音设备的媒介损失。"
+            "CH023完成家长/报名收尾并进行第一次真正的舞台彩排，检验胖虎在麦克风、礼堂和座位压力下是否会重新靠音量压场。"
           ],
           "tasks_resolved": [
-            "完成个体差异和同一人跨轮次差异的第一轮扩大验证。"
+            "完成CH022纸面规则确认并让胖虎真正写下报名名字。"
           ],
           "foreshadowing_opened": [
-            "记录卡统一加注‘今天’，为后期‘影响的是动态阈值而非永久属性’建立早期证据。"
+            "公民馆无法杜绝隐蔽小录音机，为陌生取样者在公开活动附近出现保留现实可能。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "后续实验会区分声源条件与听众状态，不把任何一次反应当成永久标签。"
+            "CH023必须先做彩排，不直接进入正式公共演出，并检验麦克风环境下训练规则是否会失效。"
           ],
           "promises_resolved": [
-            "前三章留下的‘同一个人每次反应也不同’得到进一步验证。"
+            "CH021承诺由老师/主办方而非六个孩子自己确认公共演出与检测边界已经完成。"
           ],
           "causal_links_added": [
-            "CH003盲测发现反应不一致，促使团队扩大样本和重复同一参与者；结果证明个体差异与跨轮次波动是真实规则，从而需要先稳定声源和传播条件。"
+            "CH021空着报名表名字栏→CH022由老师和公民馆确认整体检测、不适暂停与录音边界→胖虎在规则之后写下名字→下一步转入真实舞台彩排。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH004_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "35cf1d32d683453b3252744d01537dcd89396bf022a129c5f9f84f261dbb7cb3",
-        "draft_sha256": "3473ef0177f83525cde5d89ba01128e2f88c156ea5b2eeca0af52b62479463e4",
+        "receipt_path": "章节审查/CH022_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "bb41db04333c0ffe4b4b5a98979ca94e378d07f01e4001aef9f28458e6def9d2",
+        "draft_sha256": "9f50219ec7b266119ca44d7f91ffa26ffc7b9f7fbaca5ef016ce9b4fd2fc0bba",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -2014,27 +1803,27 @@
       "reasons": []
     },
     {
-      "chapter": "CH005",
-      "draft_path": "草稿/CH005_丢掉的声音，播不回来.md",
-      "task_path": "章节合同/CH005_CONTRACT.json",
-      "authorization_path": "章节授权/CH005_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH005_LENGTH_CONTRACT.json",
+      "chapter": "CH023",
+      "draft_path": "草稿/CH023_麦克风不是让你更大声.md",
+      "task_path": "章节合同/CH023_CONTRACT.json",
+      "authorization_path": "章节授权/CH023_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH023_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2398,
+        "measured": 2394,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "d2c70d51a8b82af2b3fe10b88964409c7c728ca17e2cdf053de184766a88504e"
+        "body_sha256": "0a0d282d1e390f6a60b198ba09779ce7a5283fc0fb68b5bfac4842a12f180847"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2398,
+        "measured": 2394,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -2046,111 +1835,113 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "三条设备链通过桌面操作和角色追问呈现，没有堆参数；补充‘普通磁带接未来音箱’把前端损失与后端播放区分清楚。"
+              "麦克风、扩音器、红纸停止信号都通过人物动作解释，儿童对白自然，没有现代音频工程术语。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "承接CH004减少人体暴露和优先研究声音本身；未提前进入CH006发声变量实验或CH009旧录音证据。"
+              "承接CH022家长签字与公民馆规则，只做空场彩排；没有提前制造正式观众或群体异常。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "胖虎抓住‘别人是否可能拿旧录音研究’和‘我要练到能控制’两个直接问题；小夫最早想到旧录音风险，符合其传播/价值敏感。"
+              "胖虎仍嘴硬、自信、嫌规矩麻烦，但会承认舞台诱发老习惯并主动要求再练；母亲的强势提醒也符合家庭关系。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "普通链→高保真记录→高保真播放→低保真原始样本无法后期恢复，四步连续增加规则，结尾自然转向胖虎自身可控变量。"
+              "家长签字→麦克风啸叫→停止信号→第一遍旧习惯反弹→第二遍有限控制→空椅子压力，章内推进完整。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "把‘录音会丢’拆成记录端和播放端两层筛选，并限制后端设备不能凭空补回前端丢失信息，避免万能高科技漏洞。"
+              "把空椅子和被放大的自己声音变成胖虎‘想把礼堂塞满’的具体诱因，让抽象舞台压力落成动作。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "设备实验和媒介规则为本项目原创机制，未复刻哆啦A梦原作单集道具情节。"
+              "公民馆彩排、扩音器训练和红纸停止信号为项目原创推进。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "高保真设备没有一键复制完整异常，也没有成为万能解析器；旧录音风险被限定于原始采集质量。"
+              "没有一开麦克风就突然唱好、没有未来自动修音，也没有把安全停止信号写成异常反制技术。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "只保留三条链路和一条补充对照，读者无需声学背景即可理解‘每过一道差设备就少一点’。"
+              "读者能直观看懂‘麦克风已经送远，不必再吼’与训练旧习惯反弹，不依赖音乐专业知识。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "约2400正文字符完成媒介规则兑现、旧样本风险和CH006任务，信息密度稳定。"
+              "正文2394个有效非空白字符，重排后页面结构正常，章末直接推向正式公共演出。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "团队比较普通录音+普通播放、未来高保真记录+普通播放、未来高保真记录+高保真播放三条链路，同一段胖虎样本的未知结构保留程度依次提高。",
-            "普通录音仍能较完整保留音准、节拍等常规唱功问题，却只留下极少未知结构，进一步证明两者不是同一变量。",
-            "未来高保真记录能保存更多未知结构，但通过普通扬声器播放时仍会再次损失；高保真记录配合高保真播放最接近现场，但仍低于现场原声。",
-            "普通磁带即使后续接入未来高保真音箱，也无法恢复当初录制时已经丢失的未知结构。"
+            "胖虎母亲阅读报名表背面的三条规则后完成家长签字，并要求胖虎照规则做、别再扯着嗓子给人添麻烦。",
+            "CH023在公民馆空礼堂完成第一次正式舞台彩排，现场只有老师、工作人员和六人组等必要人员，没有普通观众。",
+            "有线麦克风和扩音器第一次启用时出现刺耳啸叫，工作人员明确麦克风已经负责把正常声音送到后排，不需要胖虎额外加大音量。",
+            "老师与工作人员使用红色厚纸作为简单停止信号；胖虎第一次停止略慢，第二次能在信号举起时立即停。",
+            "第一遍正式彩排中，胖虎听到自己的声音铺满礼堂后旧习惯反弹：肩膀抬起、音量上冲、节拍变快，但后半段自行压回。",
+            "第二遍彩排胖虎借助既有呼吸、节拍和身体记忆守住音量，从头到尾没有再次突然炸响，但仍有音准飘和尾句不稳，唱功没有飞跃。",
+            "哆啦A梦只确认整体场记录模式和设备运行正常；由于没有真实普通观众，团队拒绝用空礼堂对G-01做群体结论。"
           ],
           "debts_opened": [
-            "历史上是否存在从一开始就以更高保真方式保存胖虎声音的旧样本，当前未知。",
-            "现场原声始终比最高保真回放多出的那一部分结构究竟来自哪里，当前未知。"
+            "正式演出坐满观众后，胖虎能否继续克制‘把声音塞满礼堂’的冲动仍未知。"
           ],
           "debts_resolved": [
-            "普通录音并非绝对无法保存异常，而是录制和播放两个环节都会按设备能力损失结构；已经在前端丢失的信息不能靠后端好设备凭空恢复。"
+            "胖虎家长签字完成，公开联欢会报名的现实许可链闭合。",
+            "CH022制定的明显不适停止信号在彩排中得到实际演练。"
           ],
           "character_state_changes": [
-            "胖虎开始主动把唱功训练和异常结构控制视为两件都需要练习的事，不再只想证明自己唱得好。",
-            "胖虎意识到自己的声音样本可能在本人不知情时被更好设备保存和分析，对旧录音产生警觉。"
+            "胖虎第一次清楚意识到‘记住规则’和‘舞台上做到’不是一回事，并主动要求再来一次彩排。",
+            "胖虎在麦克风放大自己声音后能自行识别音量上冲，不再等别人全部指出才承认。"
           ],
           "relationship_state_changes": [
-            "静香认可胖虎主动避免让别人承担未知影响的练习动机；团队实验从听众暴露转向优先研究声源本身。"
+            "老师和工作人员从纸面规则确认进入实际彩排监督；胖虎接受成年人举停止信号可打断自己的演唱。"
           ],
           "knowledge_changes": [
-            "团队建立第一条媒介损失规则：音频链路越能保留细节，未知结构保留越多，但当前最高保真回放仍不能完全复现现场。",
-            "团队确认旧录音风险取决于原始采集质量，普通低保真磁带后期升级播放器并不能恢复已丢失结构。"
+            "舞台扩音环境本身会诱发胖虎旧的音量压场习惯，说明私人训练成果在公共舞台需要重新验证。",
+            "麦克风能把正常发声送到后排，增加自身音量并不能带来必要的传播收益。",
+            "空礼堂只能验证设备和胖虎唱功控制，不能替代真实观众条件下的G-01群体观察。"
           ],
           "tasks_opened": [
-            "CH006拆分音量、呼吸、拖音、发声位置等声源条件，寻找胖虎可以主动改变未知结构的变量。",
-            "后续排查是否存在从原始采集阶段就保存更完整的胖虎旧录音。"
+            "CH024进入正式联欢会当天，先写观众入场与胖虎上台前的真实压力，再开始第一场公共演出。"
           ],
           "tasks_resolved": [
-            "完成录制链和播放链对未知结构损失的第一轮量化比较。"
+            "完成STAGE04的第一次空场彩排和停止信号训练。"
           ],
           "foreshadowing_opened": [
-            "更高保真原始样本可能保留可分析结构，为CH009—CH010旧录音外泄与第三方分析埋下技术依据。",
-            "最高保真回放仍低于现场，为后续证明‘现场条件还有额外变量’留下空间。"
+            "空椅子已经能诱发胖虎唱大声的冲动，正式坐满人后同一压力会被放大。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "下一章将从媒介转向胖虎本人，寻找可主动改变异常结构的发声条件。"
+            "正式演出必须保留胖虎真实唱功失误和分散观众反应，不得把彩排成功直接升级成全场成功。"
           ],
           "promises_resolved": [
-            "CH002‘普通录音会损失异常’被细化为录制端和播放端都可能造成损失的可复验规则。"
+            "CH022承诺先彩排、不直接进入正式公共演出已经兑现。"
           ],
           "causal_links_added": [
-            "CH004确认听众反应动态变化，使团队减少人体暴露、转向稳定声源研究；CH005进一步证明音频链路本身会筛掉结构，因此CH006必须直接拆分胖虎的发声变量。"
+            "CH022规则确认并正式报名→CH023空礼堂彩排暴露麦克风/舞台对旧习惯的诱发→胖虎用已有训练规则有限纠正→正式演出风险从抽象担心变成可见行为压力。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH005_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "28258e418e4ef19d13bff088770a6b0a9574ff6839e76d38edcbe35bf6e943b7",
-        "draft_sha256": "317cfe10f400cb4ebbc068febd5477501c258b25240e353feceaea12d40058a9",
+        "receipt_path": "章节审查/CH023_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "a2140c6a26048cb9a7668b1eeba6b241adde3ff16f7df03a0c063d535c368de2",
+        "draft_sha256": "03651a2045dd15ecd8a1b63d2102d07fe3a34d4e827954337154016c04e59930",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -2159,27 +1950,27 @@
       "reasons": []
     },
     {
-      "chapter": "CH006",
-      "draft_path": "草稿/CH006_唱稳了，灰线反而更完整.md",
-      "task_path": "章节合同/CH006_CONTRACT.json",
-      "authorization_path": "章节授权/CH006_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH006_LENGTH_CONTRACT.json",
+      "chapter": "CH024",
+      "draft_path": "草稿/CH024_第一排有人皱眉.md",
+      "task_path": "章节合同/CH024_CONTRACT.json",
+      "authorization_path": "章节授权/CH024_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH024_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2348,
+        "measured": 2394,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "388f68260fd0207c919a542f13ac5c8ad409b8dd889fe4ee6d67b6334d239743"
+        "body_sha256": "087fdbb97167e72ff0319c9871a37c73ed2239da44a59a3f0d9d0ae7b154beed"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2348,
+        "measured": 2394,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -2191,108 +1982,114 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "动作、实验和人物反应承重充分，短段纹理已修正。"
+              "联欢会、节目单、折叠椅、有线麦克风和便携录音机都符合时代背景；观众对白和孩子反应生活化。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "承接CH005拆发声变量，只在结尾提出指纹候选。"
+              "完整承接CH023彩排与CH022现场规则，正式演出先建立普通观众基线，再在章末出现局部异常。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "胖虎仍强势好胜，没有突然变成成熟说教者。"
+              "胖虎仍在意别人是否认真听，也会因普通负面评价不爽，但能压住音量冲动和争辩冲动；成长有限且可信。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "大声更弱、稳定长音更完整、尾音对照、重复形状逐级推进。"
+              "候场→普通观众基线→开场守住音量→普通失误和负面评价→反应分散→局部突然安静，章末钩子明确。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "唱功轴与异常轴被拆开，避免简单线性能力升级。"
+              "用第一排皱眉、孩子去厕所、有人拍膝盖等普通反应保护真实感，再用右侧七八人的细碎杂音消失制造异常。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "实验机制与对白为本项目独立设计。"
+              "公共联欢会与局部群体异常均为本项目连续推进，不复制原作具体桥段。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "无系统、歌神外挂或能力等级。"
+              "没有一唱全场惊艳、整齐失神或万人鼓掌；真实进步、普通难听和异常候选同时存在。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "变量和结论均通过具体对照呈现。"
+              "无需理解G-01术语也能通过‘一小片突然比别处安静’理解异常信号。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "约2350字符完成规则与人物冲突双推进。"
+              "正文2351个有效非空白字符，段落重排后结构正常，章末直接把局部异常交给CH025。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "大声吼唱时未知结构并未增强。",
-            "稳定气息和长音时，未知结构曾连续保持接近两秒。",
-            "普通音准相近但尾音处理不同的两段样本，灰色结构分别连续与断开。",
-            "多轮样本出现相似灰色弯折顺序。"
+            "联欢会正式开始，礼堂约坐七八成，观众反应天然分散：有人聊天、翻节目单、陪孩子、进出和等其他节目。",
+            "现场存在多台昭和时代便携录音机，但哆啦A梦提醒不能因看见录音机就把普通家长当成CH020陌生取样者。",
+            "胖虎正式上台后守住CH023的麦克风音量规则，第一句没有靠吼压场，唱功比过去稳但仍出现尾音飘和一个较高音没站住。",
+            "第一排戴眼镜的阿姨给出普通负面评价：比想象中稳一点，但仍觉得声音偏冲；胖虎没有中断演唱争辩。",
+            "一名等待魔术节目的孩子中途离场去厕所，胖虎没有把离场自动解释为受不了自己的歌。",
+            "胖虎在公共场景里开始区分普通难听评价、普通离场与G-01异常，明确不能把所有不喜欢都算成异常。",
+            "出木杉只记录‘反应分散’，不把局部正面或负面反应宣布为成功或异常。",
+            "演出后半段，右侧中间约七八个人附近的细碎声响突然减少，哆啦A梦整体场灰色曲线出现局部收拢；左侧和后排仍有人活动，未形成全场同步。"
           ],
           "debts_opened": [
-            "决定未知结构成形的完整发声条件仍未知。"
+            "右侧约七八人突然安静是否属于G-01群体局部同步、持续多久、是否与具体唱段对应，尚未确认。",
+            "陌生录音者是否进入联欢会现场仍未知。"
           ],
           "debts_resolved": [
-            "响度不是主要变量，唱得更好也不等于异常必然更强。"
+            "正式公共演出中胖虎能够在开场守住麦克风音量控制，CH023空场训练获得第一层真实兑现。",
+            "公开观众反应被证实并不统一，真实场景存在明显中性、负面、无关反应。"
           ],
           "character_state_changes": [
-            "胖虎拒绝为了规避异常而故意唱差，并决定同时训练唱功和异常控制。"
+            "胖虎能在台上听到/察觉普通负面评价后继续把歌唱完，不再立刻把自尊冲突变成强迫听众。",
+            "胖虎开始把‘普通的不好听’与异常分开看，真实评价线进一步内化。"
           ],
           "relationship_state_changes": [
-            "大雄开始把胖虎的训练看作梦想与责任并行，而不只是害怕听歌。"
+            "伙伴在幕后不再替胖虎解读所有观众反应，而是各自只记录能确认的事实；胖虎也没有要求他们把普通负面评价改写成好评。"
           ],
           "knowledge_changes": [
-            "团队确认部分发声稳定性和尾音处理会影响灰色结构，但关系非线性。",
-            "重复弯折顺序可作为结构指纹候选。"
+            "公共场景中的正常观众噪声与G-01候选同步反应可以同时存在，不能用少数人安静代表全场。",
+            "整体场检测只提供不绑定个人身份的全场时间曲线；具体右侧区域来自现场肉眼观察，两者只能按时间对齐。"
           ],
           "tasks_opened": [
-            "CH007建立第一版结构指纹。"
+            "CH025继续同一场演出，核对右侧局部安静是否与具体唱段和整体场曲线同步，并保持其他区域正常分散。"
           ],
           "tasks_resolved": [
-            "完成第一轮音量、气息、长音和尾音变量拆分。"
+            "完成STAGE04第一次真正公共演出的开场与普通观众基线建立。"
           ],
           "foreshadowing_opened": [
-            "唱功改善可能与异常结构稳定化形成长期冲突。",
-            "重复灰线形状可用于后续识别旧样本。"
+            "右侧小片区域的突然安静与灰色曲线局部收拢可能是首个公共场景群体G-01迹象。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "下一章从样本中抽取可识别的结构指纹。"
+            "CH025必须验证‘局部同步安静’而非直接宣布全场被影响，并保留至少一部分观众继续说话、走动或注意别处。"
           ],
           "promises_resolved": [
-            "CH005提出的声源变量拆分得到兑现。"
+            "CH023承诺正式演出仍保留唱功失误和分散观众反应已经兑现。"
           ],
           "causal_links_added": [
-            "媒介损失规则促使团队研究声源，声源实验发现重复结构，直接推动CH007指纹建立。"
+            "CH023学会麦克风不等于更大声→CH024正式上台守住音量但仍有普通唱功缺陷→观众反应分散建立正常基线→右侧小片区域突然安静，首次出现公共场景局部同步候选。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH006_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "0780c9210a21ef8201d339f9267a9d14df31616f10ce196473adb4571aff809d",
-        "draft_sha256": "42c94336b5b422df0fad7837b02a5048fed47ab763c65562ba8dfe5eec014d0d",
+        "receipt_path": "章节审查/CH024_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "30c3e5bdb17842c16c092763ad969d5d767974deebe5b8f0ef119a840a53bb9a",
+        "draft_sha256": "9474f0939f60e73745b0f70ce7bf8418f606d9bbbec6abaeb6735324b188ea71",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -2301,27 +2098,27 @@
       "reasons": []
     },
     {
-      "chapter": "CH007",
-      "draft_path": "草稿/CH007_会漏的指纹.md",
-      "task_path": "章节合同/CH007_CONTRACT.json",
-      "authorization_path": "章节授权/CH007_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH007_LENGTH_CONTRACT.json",
+      "chapter": "CH025",
+      "draft_path": "草稿/CH025_最安静的时候，胖虎笑了.md",
+      "task_path": "章节合同/CH025_CONTRACT.json",
+      "authorization_path": "章节授权/CH025_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH025_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2357,
+        "measured": 2397,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "13c83f1af76aa5ed5e8f2b1b10340bc99e133e192e2923ded8e63996d6581942"
+        "body_sha256": "387ac465fb6a3d290ded7e74fcb291fc7f8da55f7a47c9c559f95d1835953ea5"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2357,
+        "measured": 2397,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -2333,106 +2130,115 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "实验步骤和盲测结果由角色操作承担，重排后无短段碎片。"
+              "‘安静’通过翻节目单、拍膝盖、说话等动作同时停止体现，没有依赖抽象技术术语；儿童对话自然。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "承接CH006指纹候选，只建立第一版筛查工具。"
+              "无缝接续CH024长音结束，同一场演出继续，局部区域、观众动作和整体场曲线均承接前章。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "胖虎关注名字与归因，小夫关注用途，出木杉坚持不把筛查写成定论。"
+              "胖虎会因有人主动认真听而高兴，符合真实认可主线；高兴时仍守住音量，成长来自既有训练。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "抽取特征、盲测、漏检、限制、历史扫描能力层层推进。"
+              "局部安静延续→老师是否停演→十余秒自然松开→后续更稳却不再同步→自然掌声→胖虎先误读成功，情绪线和悬疑线同时推进。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "故意保留漏检和潜在误报，避免万能识别器。"
+              "‘最安静的时候胖虎笑了’形成核心反差；异常不是恐怖失神，而是普通动作同时少了一点。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "结构指纹和实验均为本项目独立机制。"
+              "公共联欢会局部同步反应为本项目原创连续事件。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "没有系统识别率面板或万能未来数据库。"
+              "没有全场控制、集体鼓掌、集体失神，也没有把注意集中直接判成喜欢。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "三段指纹和十二样本结果清楚易懂。"
+              "读者无需理解检测器原理，也能通过右边一小片十余秒同时安静理解异常有限性。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "约2330字符完成工具里程碑并引出历史音频扫描。"
+              "正文2361个有效非空白字符，段落整理后正常，章末把情绪冲突明确推向后台复盘。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "团队从强异常样本中抽取‘窄聚集—展开—回折’三段重复结构，建立第一版G-01筛查指纹。",
-            "十二个未知样本盲测中，控制样本未误报，多数强异常样本命中，但一个经普通设备转录的胖虎样本漏检。",
-            "G-01明确不能单独证明声源身份，也暂不能排除后期加工或其他声源形成相似结构。"
+            "CH024章末出现的右侧局部安静在CH025被现场观察与整体场曲线同时确认，涉及约七八名观众，持续约十余秒。",
+            "局部区域内原本翻节目单、拍膝盖、说话和侧身的人短时同时减少动作，把注意力转向舞台；没有写成失神或木偶状态。",
+            "礼堂左侧、后排和侧门附近在同一时段仍存在说话、椅子声和人员活动，确认不是全场同步静默。",
+            "老师没有举红纸，因为没人出现明显身体不适；静香明确意识到‘异常安静’不等于‘明显不舒服’，现有停止规则未被触发。",
+            "哆啦A梦和出木杉只标记时间点、区域和整体场曲线变化，未在演出中打断胖虎或宣布异常结论。",
+            "局部安静约十余秒后自然松开，观众恢复翻节目单、说话和拍腿，没有失忆或突然苏醒表现。",
+            "胖虎在台上看到有人主动认真听，先把局部安静理解成自己终于把这一段唱好了，并因此真实高兴。",
+            "后续两句唱得更稳时局部同步没有继续，继续支持‘唱功改善不等于G-01一定更强’。",
+            "演出结束获得分散而自然的掌声；有人积极鼓掌、有人随手拍、有人根本没拍，反应仍不统一。"
           ],
           "debts_opened": [
-            "未来是否会出现G-01误报或人为伪造相似结构，当前未知。"
+            "胖虎认为局部安静来自唱功进步，但整体场数据是否显示同一时段G-01异常聚集尚未对本人说明。",
+            "局部同步为何只出现在某个短唱段、为何只影响右侧小区域仍未知。"
           ],
           "debts_resolved": [
-            "重复灰线可以形成第一版可筛查特征，但低保真会导致漏检。"
+            "CH024右侧局部安静确实不是偶然观察误差：现场右侧多人动作同步减少且同一时段全场整体曲线明显收拢。",
+            "公共场景首个群体G-01候选被限制在小区域、短时间内，没有扩大成全场控制。"
           ],
           "character_state_changes": [
-            "胖虎接受指纹不能以自己的名字命名，因为相似结构不等于本人身份。"
+            "胖虎第一次把‘有人自己安静下来听’当成比强迫整场坐着更有价值的反馈，因此更容易对这十几秒产生情感投入。",
+            "胖虎在高兴时仍能守住音量，没有因观众认真听就重新靠吼压场。"
           ],
           "relationship_state_changes": [
-            "团队从围着胖虎本人反复实验，推进到可以共同筛查学校、公民馆等公开旧录音。"
+            "伙伴暂时没有在幕布后直接打碎胖虎的高兴，而是决定等演出结束后再拿数据解释，减少公开场景中的羞辱感。"
           ],
           "knowledge_changes": [
-            "第一版结构指纹排除了普通音量、普通音准和歌词内容等特征。",
-            "G-01用于筛查而非身份定论，低保真或多次转录会漏检。"
+            "公共场景的现场局部群体同步可表现为注意力短时同向收拢，而不必伴随明显身体不适或全场静默。",
+            "现有安全停止规则只覆盖明显不适，不覆盖单纯注意力集中，因此异常影响与安全停演边界不是同一个判断。"
           ],
           "tasks_opened": [
-            "从学校、公民馆等公开活动留下的旧磁带/录音开始筛查。"
+            "CH026在演出结束后将普通观众评价、唱功表现和匿名整体场数据对齐，回答‘真实进步与异常是否同时存在’。"
           ],
           "tasks_resolved": [
-            "建立并盲测第一版结构指纹。"
+            "完成STAGE04首次公共群体局部同步异常的现场确认。"
           ],
           "foreshadowing_opened": [
-            "指纹可用于后续旧录音与伪造/复制声音识别。"
+            "最让胖虎高兴的十余秒很可能恰好也是整体场异常最明显的时段，为CH026的情感反差做准备。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "后续命中必须结合原始录音带、录制方式和时间验证。"
+            "CH026必须给胖虎一个复杂答案：掌声/部分好评可以是真的，异常也可以同时存在，不能简单判定所有认可都是假的。"
           ],
           "promises_resolved": [
-            "CH006重复灰线形状被推进为可实际使用的筛查工具。"
+            "CH024承诺局部异常要保持局部、短时并在CH025确认，已经兑现。"
           ],
           "causal_links_added": [
-            "CH006发现重复结构→CH007建立G-01→团队获得历史音频筛查能力。"
+            "CH024建立分散观众基线→右侧七八人突然安静→CH025现场动作与整体场曲线共同确认十余秒局部同步→胖虎误读为唱功成功→CH026需要把真实进步与异常同时摆到他面前。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH007_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "59087448bdefa852cc961566f078db5e974be8247bc6866f39b0f364d56fe668",
-        "draft_sha256": "68fa6d6643d9cc9d4feb0d180e2dd3f6fffdb7ef62d3ac1ba3e3e6e3a56457c5",
+        "receipt_path": "章节审查/CH025_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "040e9b1f959dac03f1290d1197ee09d191c14f1040abbaa2597d6da77e70e07f",
+        "draft_sha256": "f01ddfb8d1841597b29e4cc2d5658deeccf71d113a277dde6b0f498dc4f02b3f",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -2441,27 +2247,27 @@
       "reasons": []
     },
     {
-      "chapter": "CH008",
-      "draft_path": "草稿/CH008_未来连“复制”都要管.md",
-      "task_path": "章节合同/CH008_CONTRACT.json",
-      "authorization_path": "章节授权/CH008_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH008_LENGTH_CONTRACT.json",
+      "chapter": "CH026",
+      "draft_path": "草稿/CH026_掌声是真的，灰线也是真的.md",
+      "task_path": "章节合同/CH026_CONTRACT.json",
+      "authorization_path": "章节授权/CH026_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH026_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2348,
+        "measured": 2459,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "a5aa3c3a23693356aea710ae375fe533fb5e632620607d76f0523bdf646daf78"
+        "body_sha256": "4b03f72b73586ca4c36aeea1a60d5e344a3dfae9283b6e7455fd2c08d9e1ccf8"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2348,
+        "measured": 2459,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -2473,107 +2279,117 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "监管信息由人物追问和屏幕摘要承载，没有变成法规说明书。"
+              "复盘通过纸张、两条线、具体观众话语展开，没有写成统计报告或研究论文。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "承接G-01和未来权限墙，不提前揭技术正式名称或历史真相。"
+              "承接CH025演出结束后的后台复盘，局部安静时段、唱功表现和外部录音风险均连续。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "胖虎问‘我的声音算违规吗’符合直接思维，并主动尊重家庭录像边界。"
+              "胖虎先抗拒最想相信的十几秒被异常污染，但没有陷入自卑，而是把自己的训练成绩和灰线分开算。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "部分相似→复制受限→来源者权益→历史样本任务，信息逐层升级。"
+              "唱功记录→自然评价→灰线重合→两个都是真的→自愿样本下一步→陌生录音者轻钩，信息与人物选择连续推进。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "把‘天然的人’与‘利用其声音的人’拆开，强化人性与权利主题。"
+              "用胖虎把写着‘唱得比以前稳’的纸拉到自己这边、把检测器留在原处的动作表现他如何给成绩划边界。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "监管设定和对话为本项目独立设计。"
+              "后台复盘与录音询问线均为本项目原创连续事件。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "没有破解数据库或一键得到完整答案。"
+              "没有把异常当作否定一切的反转，也没有靠一句‘都是真的’直接解决后续个体原因问题。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "公开摘要用少量条目呈现，随后由角色解释边界。"
+              "两条线‘唱得更稳/异常聚集’让复杂结论直观易懂。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "约2350字符完成权限升级与CH009明确任务。"
+              "正文2429个有效非空白字符，段落已整理，章末自然推向CH027自愿个体样本。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "G-01相似结构查询触发22世纪公开监管摘要，而不再只是简单不可访问。",
-            "公开摘要显示高保真复制、重建、合成相似结构及多人传播需要专门权限和风险评估。",
-            "自然发生的声音不因含相似结构自动被视为受控技术，主动提取、增强、复制和大规模传播才进入监管。",
-            "来源者是否知情、样本能否转交及用途是否超出原始同意范围被列入公开权益要求。"
+            "CH026演出结束后在公民馆后方小房间完成第一次公共舞台复盘。",
+            "出木杉确认胖虎本场唱功确有可验证进步：开头音量受控、部分节拍更稳，但仍有高音和尾句问题。",
+            "自然出现的普通观众反馈互不一致：有人觉得比想象中稳一点、有人仍觉得冲、有人没听完，真实评价并未统一。",
+            "哆啦A梦展示匿名整体场记录，确认CH025最安静的十余秒与同一时段全场整体曲线收拢在时间上重合。",
+            "后续唱得更稳的两句并未再次出现同样聚拢，继续支持唱功改善与G-01强度不是同一变量。",
+            "六人组明确形成‘两个都是真的’结论：胖虎唱得比以前稳是真的，局部异常同时存在也是真的。",
+            "胖虎把唱功进步认作自己的成绩，把灰线异常暂时排除出‘成功’计算，不让异常吞掉真实训练成果。",
+            "静香坚持不去逐个追问右侧七八名观众，因为他们没有同意个体检测；如需个体理由必须重新找自愿者。",
+            "胖虎主动提出下一轮找愿意被记录、愿意说明具体理由的人，不再满足于一句模糊‘好听’。",
+            "老师转告入口工作人员曾遇到一个成年人询问能否单独录‘刚田同学那一段’，对方未留姓名且工作人员未同意；官方活动记录带仍由公民馆保管。"
           ],
           "debts_opened": [
-            "未来为何形成这套监管、是否曾发生过重大事故仍未知。"
+            "入口处询问单独录胖虎表演的成年人身份、是否与CH020陌生录音者相同仍未知。",
+            "未来自愿个体样本中，‘觉得唱得更好’与‘突然想听下去’是否能被理由和G-01记录拆开仍待验证。"
           ],
           "debts_resolved": [
-            "22世纪限制的不只是查阅资料，也包括复制/合成/传播相似结构的行为。"
+            "胖虎正式得知最安静时段同时存在G-01异常聚集，CH025的情感误读被修正为复杂答案。",
+            "公共舞台第一次证明真实唱功进步、真实普通好评和G-01异常可以同时存在。"
           ],
           "character_state_changes": [
-            "胖虎第一次把家里私人录音的同意边界放在线索价值之前，并开始意识到别人利用自己声音与自己唱歌是两回事。"
+            "胖虎接受高兴也要分开算：唱功进步可以认作自己的成绩，异常反应不能直接算作成功。",
+            "胖虎主动要求下一次评价必须给出理由，真实认可线从‘有人留下/有人鼓掌’推进到‘为什么喜欢/为什么想听’。"
           ],
           "relationship_state_changes": [
-            "静香与胖虎在‘来源者知情/同意’问题上形成一致边界。"
+            "大雄、静香、小夫和出木杉没有用异常否定胖虎全部进步，伙伴关系从单纯审查风险转成帮助他保住真实成绩。",
+            "胖虎接受静香提出的自愿个体样本边界，没有要求把右侧七八人直接拉来问。"
           ],
           "knowledge_changes": [
-            "未来规则承认相似结构存在可复制/合成风险，但法规本身不能证明当前技术成熟度或具体机制。",
-            "团队明确不能把认知反应风险直接等同于精神控制。"
+            "公共舞台证明唱功进步与G-01异常能够在同一场演出同时成立，不能用任一方排除另一方。",
+            "匿名整体场数据只能确认时段异常；具体区域需靠现场观察，不能自动回答某个个体为何喜欢、为何安静。"
           ],
           "tasks_opened": [
-            "CH009用G-01从学校/公民馆公开旧录音开始筛查，并核查命中磁带的实体保存/翻录链。"
+            "CH027寻找少量明确自愿的听众做个体访谈和记录，拆分‘觉得唱得更顺’与‘说不清为什么想继续听’两类反馈。"
           ],
           "tasks_resolved": [
-            "获得比CH003更具体的未来监管边界。"
+            "完成STAGE04首次公共演出后的唱功/普通反馈/异常数据三线对齐。"
           ],
           "foreshadowing_opened": [
-            "未来社会对来源者权益和结构复制的监管，为后续声音所有权与滥用冲突埋下制度伏笔。"
+            "有人再次尝试单独获取胖虎表演录音，说明公开舞台确实增加样本外泄压力。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "下一章从未来权限转回当前历史音频证据。"
+            "CH027必须通过少量自愿样本给出具体理由差异，不能只重复‘有人喜欢有人不喜欢’。"
           ],
           "promises_resolved": [
-            "CH007提出的历史筛查能力正式进入实际使用阶段。"
+            "CH025承诺‘掌声/好评可能是真的，异常也可能同时存在’已明确兑现。"
           ],
           "causal_links_added": [
-            "G-01让未来查询从关键词升级为结构相似性检索→公开监管摘要说明复制/合成受限→团队转向追查当前旧样本。"
+            "CH025局部同步安静→CH026普通反馈和唱功记录确认真实进步→同一时段整体场异常聚拢→形成‘两个都是真的’→胖虎主动要求用自愿个体理由继续拆变量。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH008_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "d8da7aeb7fede656d79fa7c86fafe08019ebd8f9ababc6d66b7a1169da49ad77",
-        "draft_sha256": "fb13aef5848399a83bcb7d05a7a5504454ca3a2262ec97c815f2ca1e34ebd510",
+        "receipt_path": "章节审查/CH026_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "6560648c97e2996da532270569d995bd517c314fc9508a706105f67078798471",
+        "draft_sha256": "015fe44590555e098ff78ff0a3cb78ab6391c001810def4826101ca8ce0370ba",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -2582,27 +2398,27 @@
       "reasons": []
     },
     {
-      "chapter": "CH009",
-      "draft_path": "草稿/CH009_两年前就有灰线.md",
-      "task_path": "章节合同/CH009_CONTRACT.json",
-      "authorization_path": "章节授权/CH009_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH009_LENGTH_CONTRACT.json",
+      "chapter": "CH027",
+      "draft_path": "草稿/CH027_三张纸，不能混着算.md",
+      "task_path": "章节合同/CH027_CONTRACT.json",
+      "authorization_path": "章节授权/CH027_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH027_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2319,
+        "measured": 2300,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "40813333045d41e41b14f45865f7a0cbff39cb2409026793a38981ba5ff49e29"
+        "body_sha256": "cf655fa1e88179c57ebd5755c647d5a6e77de0f63fb7da5bd2bef904ea00ae3c"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2319,
+        "measured": 2300,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -2614,107 +2430,113 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "旧录音筛查、公民馆柜子、开盘带和纸质登记簿构成具体场景，没有现代数字平台腔。"
+              "三栏用‘我怎么唱/别人怎么说/灰线怎么变’而非研究术语，符合小学生可理解语言。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "承接G-01与媒介损失规则，改用昭和时代实体磁带保存链而不改变‘两年前已存在异常’核心事实。"
+              "承接CH026‘两个都是真的’，没有重复后台数据复盘，而是把结论转成可执行方法。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "孩子们通过磁带盒、登记卡和管理员提问推进；出木杉只使用条件、记录等其身份可承受的词。"
+              "胖虎嫌表格麻烦、抗拒找不喜欢自己的人，但最终因为‘想听真的’接受不同样本，成长有限连续。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "多盘无命中→专业开盘带命中→本地复制带排除后期生成→外部研究编号逐层升级。"
+              "三栏实操→胖虎保护真实成绩→小夫偏差建议→确定三类样本→胖虎加‘必须说理由’规则，方法章也有明确推进。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "第三方线通过实体介质保管与翻录痕迹展开，更贴合原作昭和生活质感。"
+              "结尾三张纸之间留出空隙，直观对应三条因果不能互相覆盖。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "公民馆旧录音与纸质借调链为本项目原创情节。"
+              "三栏记录与自愿样本设计均为本项目连续方法推进。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "没有现代黑客、数字日志或匿名消息制造悬念。"
+              "没有用一个评分或一个未来工具自动判断真假喜欢，保留人类理由与异常数据的差异。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "开盘带、复制带、登记簿均用直观动作解释，不要求读者掌握专业档案知识。"
+              "三个极简单栏名让复杂规则一眼可懂。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "正文长度合规，重大证据与下一章纸质委托单钩子清晰。"
+              "正文2300个有效非空白字符，达到合同下限；段落已重排，章末明确进入CH028。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "G-01在两年前公民馆夏季联欢会的专业开盘带复制件中多次可信命中。",
-            "公民馆本地复制带在联欢会第二天就已登记入库，且从未参加后来区文化资料室的保存性翻录，因此外部翻录不是G-01结构的来源。",
-            "旧录音使用双麦克风和独立录音机，解释了其比普通家用磁带保留更多结构。",
-            "原始母带后来被送往区文化资料室做保存性翻录，并在纸质登记簿中出现同一外部研究用途的复制/借调编号。"
+            "出木杉建立三栏记录法：‘我怎么唱’、‘别人怎么说’、‘灰线怎么变’，要求唱功、普通反馈与G-01异常以后强制分开记录。",
+            "胖虎亲手把CH024—CH026事实分栏：音量受控/高音失误进唱功栏，戴眼镜阿姨评价和没听完进普通反馈栏，右侧十余秒聚拢进异常栏。",
+            "胖虎主动要求第一栏唱功表现独立保留，防止每次出现灰线就把真实训练成果全部否定。",
+            "胖虎同时承认普通鼓掌/好评也不能覆盖异常栏，三栏任何一栏都不能替其他栏回答问题。",
+            "胖虎开始把‘唱功栏’视为最干净的个人成绩：高音没站住可以继续练，节拍稳了就是练出来了，不依赖他人反应。",
+            "团队决定CH028重新找少量自愿样本，明确不能直接追问CH025右侧七八名已知异常区域观众。",
+            "小夫提出只找最喜欢胖虎的人，被静香和出木杉否决，因为样本不能只挑喜欢者。",
+            "下一轮候选反馈类型锁定为三类：明确觉得胖虎更稳、说不清原因但愿意继续听、态度中性或会挑毛病。",
+            "胖虎自己加规则：评价不允许只写‘好听’，要写具体理由；说突然想听也要问本人知不知道为什么。"
           ],
           "debts_opened": [
-            "外部研究单位为什么多次申请这盘母带、具体做过什么仍未知。"
+            "三类自愿听众能否找到合适对象、其具体理由与个体G-01记录是否一致仍待CH028验证。"
           ],
           "debts_resolved": [
-            "异常至少两年前已存在，早于当前检测实验和近期未来道具使用。",
-            "历史高质量旧样本确实存在，并通过实体翻录/借调链离开公民馆本地控制。"
+            "CH026‘两个都是真的’被转化成可持续的三栏记录方法，后续不再需要每次临时争论唱功、评价和异常该怎么分。"
           ],
           "character_state_changes": [
-            "胖虎开始把过去的演唱会视为可能留下长期声音样本，而非单纯舞台经历。"
+            "胖虎从被动接受复杂结论推进到主动建立评价规则，开始保护自己的真实训练成果，也主动防止自己拿异常反应冒充成绩。",
+            "胖虎对负面或中性样本的抗拒仍在，但为了听真的，最终接受不能只找喜欢自己的人。"
           ],
           "relationship_state_changes": [
-            "团队对公开旧录音的调查从可能性讨论进入纸质保存/翻录链核查。"
+            "团队在方法层形成更稳定分工：出木杉负责分类、静香守自愿边界、小夫暴露选择偏差、大雄提醒真实评价目标，胖虎开始参与规则设计。"
           ],
           "knowledge_changes": [
-            "G-01可在足够高质量的历史开盘带中检出；本地旧复制带可排除后来外部翻录才生成结构的解释。"
+            "三栏法明确任何单一信号都不能单独回答‘胖虎唱得好不好/别人为什么喜欢/是否发生异常’。",
+            "熟悉的朋友不适合作为下一轮主要样本，下一轮应优先选择不是每次都参加测试、反应类型不同的自愿听众。"
           ],
           "tasks_opened": [
-            "CH010查看遮去单位姓名的技术委托单，确认外部研究方是否反复只针对同一短片段。"
+            "CH028让三类少量自愿听众给出具体理由，并在明确授权下记录个体G-01，验证理由和异常是否可拆分。"
           ],
           "tasks_resolved": [
-            "找到第一份调查前的可信历史G-01样本及外部实体翻录/研究用复制路径。"
+            "完成公共演出后的三线记录规则固化。"
           ],
           "foreshadowing_opened": [
-            "同一外部研究编号留下多张技术委托单，为第三方重复分析埋下证据。"
+            "‘说不清为什么但就是愿意继续听’被单独列为样本类型，预示它可能与个体G-01更相关。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "下一章核对纸质委托单，不把正常保存翻录本身写成阴谋。"
+            "CH028必须出现具体且差异化的自愿个体理由，而不是三个人都说类似好评。"
           ],
           "promises_resolved": [
-            "CH008转向历史录音的任务得到关键命中。"
+            "CH026承诺下一次评价必须给出理由、不能只说‘好听’已变成正式记录规则。"
           ],
           "causal_links_added": [
-            "G-01筛查旧磁带→两年前样本命中→纸质登记追到区文化资料室与外部研究复制编号→CH010核对技术委托单。"
+            "CH026唱功/好评/异常同时成立→CH027建立三栏法防止互相覆盖→筛选三种不同反应类型自愿者→CH028可在授权前提下拆‘真实评价’与‘异常吸引’。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH009_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "3904e9282962692529b41fe22e03131787d7380d82d04680b42510ed86144440",
-        "draft_sha256": "9cc758afa23bd6da5737eb2d36c2f17640529b946bddede689e6d39eb502e876",
+        "receipt_path": "章节审查/CH027_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "b2f7fbcea740b89e53d15d64c9b7c3626008e819db17f5bb7e21bd0d34ec3aaa",
+        "draft_sha256": "90d0e82445f66ee1308ca6d911062f0fe446cc43f6c39d9706efcc4e02bbc861",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -2723,27 +2545,27 @@
       "reasons": []
     },
     {
-      "chapter": "CH010",
-      "draft_path": "草稿/CH010_七秒，被处理了四次.md",
-      "task_path": "章节合同/CH010_CONTRACT.json",
-      "authorization_path": "章节授权/CH010_PREWRITE_AUTHORIZATION.json",
-      "length_contract_path": "章节合同/CH010_LENGTH_CONTRACT.json",
+      "chapter": "CH028",
+      "draft_path": "草稿/CH028_“好听”这两个字不够.md",
+      "task_path": "章节合同/CH028_CONTRACT.json",
+      "authorization_path": "章节授权/CH028_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH028_LENGTH_CONTRACT.json",
       "retrospective_import": false,
       "prewrite_authorization_claimed": true,
       "length_exception_applied": false,
       "migration_preserved_historical_candidate": false,
       "length": {
-        "measured": 2304,
+        "measured": 2365,
         "minimum": 2300,
         "maximum": 2800,
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
         "result": "PASS",
         "reasons": [],
-        "body_sha256": "979fb3a192288828d3554e36512ba7e422394c385155d8e3941232d7431ee121"
+        "body_sha256": "0083075fd265728c4c78938656dceb5e3c200547ab1dfd20fdfac9ab20717a59"
       },
       "observed_length": {
         "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
-        "measured": 2304,
+        "measured": 2365,
         "contract_bound": true,
         "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
       },
@@ -2755,107 +2577,407 @@
           "native_language_quality": {
             "result": "PASS",
             "findings": [
-              "四张纸质委托单由角色逐张看、问、比较，避免现代日志分析腔。"
+              "儿童理由是‘没以前那么吵/拍子没乱/后面刺耳/就是想听’，没有成人实验术语。"
             ]
           },
           "continuity": {
             "result": "PASS",
             "findings": [
-              "严格承接CH009外部研究编号，完成STAGE02但继续隐藏第三方身份与动机。"
+              "承接CH027三种样本类型与‘必须说理由’，严格排除CH025已知异常区域观众。"
             ]
           },
           "character_consistency": {
             "result": "PASS",
             "findings": [
-              "胖虎尊重管理员不公开身份的边界仍保留其强势性格；大雄、小夫、静香都用儿童口语理解证据。"
+              "胖虎会因具体好评高兴、因挑毛病脸臭，但能压住诱导和发火冲动，符合近期成长。"
             ]
           },
           "pacing_and_paid_hook": {
             "result": "PASS",
             "findings": [
-              "七秒复制→声纹图→高质量重翻录→另一份样带比较，证据层层增强。"
+              "三名听众理由依次拉开→查看G-01→明确不能用高低判真假→提出换位置/时间，单章信息增量明确。"
             ]
           },
           "creative_craft": {
             "result": "PASS",
             "findings": [
-              "‘不是最难听却被处理四次’将第三方针对性落在可比较事实，而非阴谋宣告。"
+              "胖虎把能落到具体训练上的小好评圈起来，表现他对真实认可标准的变化。"
             ]
           },
           "source_contamination": {
             "result": "PASS",
             "findings": [
-              "纸质技术委托与声纹图线为本项目原创。"
+              "三名匿名自愿孩子和小规模试听均为本项目原创连续事件。"
             ]
           },
           "originality_risk": {
             "result": "PASS",
             "findings": [
-              "没有幕后组织现身、匿名威胁或现代网络追踪。"
+              "没有把G-01变成测谎仪或真假喜欢仪，保留意愿与异常可同时存在的复杂性。"
             ]
           },
           "chinese_readability": {
             "result": "PASS",
             "findings": [
-              "正式技术词只出现在委托单/管理员资料中，孩子随后用自己的话理解。"
+              "三份理由/G-01并排，读者可直观看到差异。"
             ]
           },
           "platform_readability": {
             "result": "PASS",
             "findings": [
-              "正文长度合规，十章收束明确留下‘另一份声音样带’强钩子。"
+              "正文2316个有效非空白字符，达到合同范围；章节结尾自然推向位置/时段对照。"
             ]
           }
         },
         "receipt_schema_version": "2.2",
         "fact_delta": {
           "facts_added": [
-            "同一个外部研究单位在当前调查开始前四次申请处理旧联欢会录音中约七秒的特定片段，单位姓名在孩子可看的副本上被遮去。",
-            "该七秒区间与G-01最强‘窄聚集—展开—回折’完整重合，而整段节目中更响、更失真、更跑调的位置并未被反复复制或分析。",
-            "四张纸质委托单依次涉及指定区间复制、声纹图放大、用保存带重新高质量翻录，以及与另一份声音样带作图形比较。",
-            "团队只能确认第三方早于自己知道这段声音值得分析，无法从纸质委托副本证明身份、来源或恶意动机。"
+            "CH028使用三名重新招募、明确自愿且家长明确同意、老师知情且孩子本人再次同意的孩子做少量个体试听，没有使用CH025右侧七八人。",
+            "戴黄帽男孩能具体指出胖虎开头没以前那么冲、拍子较稳；其个体G-01仅轻微波动，支持真实唱功评价可以在低异常条件下存在。",
+            "短发女孩说不清哪里唱得好，但明确表示‘就是想继续听/还没听够’；其个体G-01比第一名更明显，但团队未据此判定她的意愿是假的。",
+            "戴眼镜男孩指出开头有改善、后段仍刺耳，继续听意愿一般；其G-01较低且短暂，提供中性/挑毛病样本。",
+            "胖虎克制了诱导式提问，没有问‘是不是比以前好很多’，改问‘听到什么/哪里好/哪里不好/为什么想继续听’。",
+            "胖虎发现能说清具体唱功变化的小好评，比一句笼统‘特别好听’更让他踏实，因为它能与唱功栏对应。",
+            "团队明确G-01高不能直接等于假喜欢，G-01低也不能直接等于真喜欢；机器记录和本人理由必须分开保留。",
+            "胖虎提出下一步更换位置和时间，检查‘说不清为什么却想听’是否稳定跟座位/唱段相关。"
           ],
           "debts_opened": [
-            "外部研究单位身份、动机、另一份用于图形比较的声音样带均未知。"
+            "短发女孩‘说不清为什么但想继续听’与较明显G-01是否受座位、时间或唱段影响，需CH029继续对照。"
           ],
           "debts_resolved": [
-            "外部第三方确实在六人组之前对G-01最关键旧片段做过重复针对性分析。"
+            "三类自愿样本首次给出明显不同的具体理由，CH027三栏法得到个体层验证。"
           ],
           "character_state_changes": [
-            "胖虎第一次主动担心调查本身扩大录音传播，并明确区分‘听我唱’与‘把我的声音剪下来研究’。"
+            "胖虎开始把能说清楚的小幅真实进步看得比笼统夸奖更重，真实认可标准进一步提高。",
+            "胖虎面对中性甚至负面评价仍能继续追问具体理由，没有用自尊打断测试。"
           ],
           "relationship_state_changes": [
-            "团队建立新的共同研究边界：公开旧带尽量就地检测、少翻录，G-01完整图不随意交给外人，家里私人录音继续不碰。"
+            "胖虎与三名自愿听众之间的互动从被评价转向主动听具体理由；伙伴不替参与者解释答案。"
           ],
           "knowledge_changes": [
-            "第三方选择目标无法用最大音量、最差音准或最明显失真解释，‘知道该看哪里’证据显著增强。",
-            "委托单写有与另一份声音样带作图形比较，说明对方至少还持有或看过另一份相关声音。"
+            "个体G-01强弱与具体唱功评价不总同步；至少本次小样本里，具体唱功好评可伴随轻微G-01，而原因不明的持续听意愿可伴随较明显G-01。",
+            "当前样本量太小且位置/时段未控制，不能据此建立真假喜欢判定规则。"
           ],
           "tasks_opened": [
-            "下一阶段在控制实体录音复制风险的前提下扩大公开旧录音筛查，并转入胖虎真实唱功训练与自愿听众验证。"
+            "CH029更换位置和时段，对比同一/不同听众反应，排除‘全场都被影响’和简单座位解释。"
           ],
           "tasks_resolved": [
-            "完成纸质借调/技术委托链核查，兑现STAGE02第三方观察者线。"
+            "完成少量授权个体理由与G-01并排记录。"
           ],
           "foreshadowing_opened": [
-            "与另一份声音样带作图形比较，为后续更多历史相似结构和外部研究网络埋伏笔。"
+            "‘我不知道为什么，就是想听’成为后续重点观察反馈类型。"
           ],
           "foreshadowing_resolved": [],
           "promises_opened": [
-            "后续调查不会为了换线索而到处翻录、散播高质量胖虎声音样本。"
+            "CH029必须做位置/时段对照，而不是继续只增加更多口头评价。"
           ],
           "promises_resolved": [
-            "CH009外部研究编号被推进为针对G-01关键七秒的四次技术委托证据。"
+            "CH027承诺三类不同反应的自愿样本已完成。"
           ],
           "causal_links_added": [
-            "旧样本实体保存链→纸质技术委托单→七秒精准重合G-01→确认第三方早于六人组研究。"
+            "CH027三栏法→CH028三名授权自愿者给出不同理由→具体唱功好评与低G-01可并存、原因不明听意与较明显G-01可并存→CH029需要换位置/时段验证是否稳定。"
           ]
         },
         "required_revisions": [],
         "limitation": null,
-        "receipt_path": "章节审查/CH010_GIT_REVIEW_RECEIPT.json",
-        "receipt_sha256": "61b0d1d06a9b8da559e1cfd3f9f3c72641b5c0adfbc824155e99b2f189304b0f",
-        "draft_sha256": "74f9e01ed8726e35d6f3e0799580661a383adc2ff2998f162adda1032ff54ff4",
+        "receipt_path": "章节审查/CH028_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "68f3a07eb32f189ab5276af0ca6e822abcb4c6054f22468404a51a0797c5fa9f",
+        "draft_sha256": "fec46c2ec05b48ba6525c4008b4a47c2df017174b846758bb503c567d93252f3",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH029",
+      "draft_path": "草稿/CH029_灰线没跟着座位走.md",
+      "task_path": "章节合同/CH029_CONTRACT.json",
+      "authorization_path": "章节授权/CH029_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH029_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2485,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "d7cc6c19bf1d2d3452fce4d50f49f221555d33fa64294d8f2419edfbbb7cb5aa"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2485,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "对照通过搬椅子、左右纸条、休息后再听表达，没有复杂统计术语。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH028换位置/时间提议，同一批授权听众继续；没有扩大到未经授权群体。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎希望出现可一脚解决的简单答案，发现不是位置问题后烦躁但也松口气，符合其直接性格与近期成长。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "第一轮→交换座位→次日重新授权后的第三轮→排除简单位置→确认时段变化→价值分歧钩子，实验推进和人物推进并行。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘椅子当然什么都没做错’把技术排除结果落成人物动作与情绪。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "座位/时段对照为本项目原创连续实验。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有把反应归因为神秘座位、固定体质或全员控制，保留条件性和不确定性。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "‘不是全场、不是固定位置、也不是每次都一样’清楚总结边界。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2314个有效非空白字符，章末直接推向是否继续公开唱的分歧。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "CH029使用六名明确授权的小规模参与者做左右座位交换与短时重复试听，没有扩展到未经授权的大群体。",
+            "第一轮短发女孩坐右侧时仍有较明显G-01；同区域另有人几乎无反应，说明坐右边不等于一定出现异常。",
+            "第二轮交换座位后，短发女孩换到左侧仍有反应但强度下降；右侧新换入的孩子有人无反应、有人仅短暂波动。",
+            "团队明确排除‘礼堂右边/某把椅子本身就是异常源’的简单位置解释。",
+            "次日重新授权后第三轮同位置重复，戴黄帽男孩反应进一步减弱，短发女孩反应也比第一轮短，说明同一个人不同时间也会变化。",
+            "参与者本人理由同样随状态变化，例如戴黄帽男孩第三轮更想回家而非继续听，进一步证明听意愿不是固定属性。",
+            "六轮/多轮直观记录表明群体效应高度不均匀：不是全场、不是固定位置、也不是每次都一样。",
+            "胖虎意识到异常风险无法靠简单换座位、固定音量或永久禁唱中的任一种单一办法解决。",
+            "小夫提出既然不是所有人都会受影响，公开唱或许没那么危险；静香反驳‘不是所有人’不等于可以忽视会受影响的人。",
+            "章末核心问题从技术条件转向价值选择：如果只影响部分人、部分时候，公开演出到底在什么条件下才算可以继续。"
+          ],
+          "debts_opened": [
+            "部分人、部分时段为何更容易出现反应仍未知。",
+            "公开演出允许继续的最低条件尚未形成共识。"
+          ],
+          "debts_resolved": [
+            "‘右侧座位本身造成联欢会异常’被排除；‘胖虎一唱所有人都会受影响’也被排除。"
+          ],
+          "character_state_changes": [
+            "胖虎从寻找简单技术答案转向接受异常可能永远只能用条件和边界管理。",
+            "胖虎没有因‘不是所有人受影响’立刻站到继续公开唱一边，开始正视价值冲突。"
+          ],
+          "relationship_state_changes": [
+            "小夫与静香首次在公开演唱风险判断上出现清晰价值差异，六人组分歧从方法问题升级为‘是否可继续’。"
+          ],
+          "knowledge_changes": [
+            "G-01公共群体效应不依赖固定座位，且同一人隔日重新授权后的反应仍可变化。",
+            "群体效应高度不均匀，至少受个体状态、时段等位置以外因素影响，但尚不能锁定具体决定因素。"
+          ],
+          "tasks_opened": [
+            "CH030让六人组围绕是否继续公开演唱产生真实分歧，分别提出暂停、条件继续等立场。"
+          ],
+          "tasks_resolved": [
+            "完成STAGE04位置/时段对照，排除固定位置和全员必然反应两种简单模型。"
+          ],
+          "foreshadowing_opened": [
+            "异常只能条件管理而不能简单消除，为公开演唱伦理分歧与后续更严格底线做铺垫。"
+          ],
+          "foreshadowing_resolved": [],
+          "promises_opened": [
+            "CH030必须让分歧来自不同价值判断，而不是为了制造冲突而吵架。"
+          ],
+          "promises_resolved": [
+            "CH028承诺换位置/时段验证原因不明听意与G-01稳定性已经完成。"
+          ],
+          "causal_links_added": [
+            "CH028个体理由/G-01差异→CH029交换位置和时间重复→排除固定位置与全员必然模型→风险被限定为部分人部分时段→是否继续公开唱成为价值选择。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH029_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "7ddf0e9e8865b6d564dcfca1a9de67ecf5fa345426b028bb67a35a39cd4cffa8",
+        "draft_sha256": "123b367c860c0997c0690003483d31deee91f162f981d84c12be4284b6991e04",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH030",
+      "draft_path": "草稿/CH030_六个人第一次没站在一起.md",
+      "task_path": "章节合同/CH030_CONTRACT.json",
+      "authorization_path": "章节授权/CH030_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH030_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2379,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "7e685be9b16ca6f385230fc34c5c23b62b8505fbd5de436174901c2238b47e79"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2379,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "分歧用‘先别公开唱/不能一直不让他唱/要找条件’等小学生可理解表达展开，没有伦理学或风险管理术语。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "完整承接CH029章末‘到底什么条件才算可以唱’，没有另起实验线。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "大雄怕出事但承认进步；静香守自愿边界；小夫重视不抹掉真实成果；出木杉求证据条件；哆啦A梦担心未来/外泄；胖虎嘴硬但能听进去。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "各立场依次出现→外部录音风险加入→胖虎给出双重底线→空白‘条件’纸收章，为CH031直接续接。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "没有用一场吵架制造戏剧性，而是让同一组三张纸产生不同选择；空白条件纸作为阶段物件承接。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "公开演唱分歧为本项目连续人物冲突。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有让天才角色或未来道具替所有人做道德决定，保留角色立场与不确定性。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "暂停/条件/不能永久禁唱三个方向清楚，读者容易跟上。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2379个有效非空白字符，段落已整理；章末直接指向CH031条件清单。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "CH030不再做新实验，而是把CH024—CH029已确认事实摆在六人面前讨论是否继续公开演唱。",
+            "大雄倾向暂时停止公开演出，理由是仍不知道谁会受影响；他明确承认胖虎唱功进步，不是因为嫌难听。",
+            "静香同样偏谨慎，强调自由离场无法完全覆盖短时注意被改变的问题，因为受影响者当时是否仍会想到离开尚不明确。",
+            "小夫反对因部分、短时、非全员异常就把胖虎长期排除在公开舞台之外，指出真实唱功进步和真实好评不能被未知风险全部抹掉。",
+            "出木杉拒绝极端结论：现有证据既不能证明公开唱安全，也不能证明必须永久禁唱，只能说明风险非零且高度不均匀，因此需要条件。",
+            "哆啦A梦额外提出公开演出会增加声音样本外泄风险，结合CH020与联欢会入口两次陌生录音询问，不敢直接说‘没问题继续’。",
+            "胖虎明确表态：不接受‘有风险所以以后别唱’，也不接受装作G-01不存在；异常、唱功和普通反馈三条线都必须保留。",
+            "胖虎第一次没有用‘反正我要唱’压过伙伴意见，而是承认自己也不知道具体条件，主动把决定推迟到下一次讨论。",
+            "六人组首次在同一批事实下形成明显价值分歧，但没有翻脸；争论从技术解释升级为公开演唱权与观众选择/风险边界。"
+          ],
+          "debts_opened": [
+            "公开演出继续的具体条件仍为空白，需要CH031由胖虎和伙伴提出可执行边界。"
+          ],
+          "debts_resolved": [
+            "是否继续公开唱被明确识别为价值判断问题，不能再靠新增一次灰线实验直接决定。"
+          ],
+          "character_state_changes": [
+            "胖虎能听出大雄/静香的暂停主张并非嫌弃自己难听，小夫的继续主张也非否认风险，开始把朋友立场理解为同一事实下的不同取舍。",
+            "胖虎第一次在最关心的舞台权利问题上选择‘先想再答’，不靠强势立即拍板。"
+          ],
+          "relationship_state_changes": [
+            "六人组第一次形成清晰但不敌对的立场分化：暂停派、条件派、反对永久禁唱派并存。"
+          ],
+          "knowledge_changes": [
+            "现有证据只支持风险非零、高度不均匀和外泄风险存在，不足以推出‘继续必然安全’或‘永久禁唱’。"
+          ],
+          "tasks_opened": [
+            "CH031由胖虎提出自己的两条底线：不接受永久禁唱，也不装作无风险；六人开始把分歧转化为条件清单。"
+          ],
+          "tasks_resolved": [
+            "完成STAGE04从技术边界向公开演唱价值冲突的转折。"
+          ],
+          "foreshadowing_opened": [
+            "空白的‘条件’纸将成为CH031—CH032形成公开演唱底线的核心物件。"
+          ],
+          "foreshadowing_resolved": [],
+          "promises_opened": [
+            "CH031必须继续分歧，不得突然全员一致；CH032才形成阶段性条件决定。"
+          ],
+          "promises_resolved": [
+            "CH029承诺的价值分歧已落地，且各立场均来自既有事实。"
+          ],
+          "causal_links_added": [
+            "CH029确认风险只影响部分人部分时段→技术实验无法直接回答是否可继续公开唱→CH030六人基于同一事实形成价值分歧→胖虎拒绝永久禁唱和无视风险两端→下一步必须谈可执行条件。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH030_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "e2d5aeac31c3ea65aaa8f1676bd44d35cd6935e66704d5dd471e573e36c8aa21",
+        "draft_sha256": "c8547955c6b1dd3c914f5f19d94b1ac45c5ca0db8ad5fc08f9b6747702e258c8",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -2864,19 +2986,19 @@
       "reasons": []
     }
   ],
-  "fingerprint": "4f5ca7849278bc06923bfa9f2b3936d797273c591a00de2bf4fa14cc36ac402a",
+  "fingerprint": "a3922e08a88ffd28fdf63e95e2889c05a08b2467b287c3798dfe0f4cf2b4cb63",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-17T13:32:56.232375+00:00",
+  "checked_at": "2026-09-18T09:50:56.249812+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "39a6c077943617e31bcb3bb6a5956b0d29a7077d1259f9a53b6a730372e56357",
+  "project_state_sha256": "162fce23a5a98bf59ad03ec1cfaa9a0041474ce8dfd526fbf3e8737f93fc0d59",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
     "schema_version": "1.0",
     "quality_extension_version": "quality-extension-1.0.0",
     "status": "PASS",
-    "range": "CH001_CH010",
+    "range": "CH021_CH030",
     "legacy_default": false,
     "chapter_title_gate_required": true,
     "config": {
@@ -2906,44 +3028,44 @@
     "project_requirements_effective_sha256": "bae96ba67c8a5b01e7288ed0a424b9d973b2e8ddc734259bd83368d2021984fa",
     "project_requirements_compliance": null,
     "chapter_title_gate": {
-      "ref": "audits/CHAPTER_TITLE_GATE_CH001_CH010.json",
-      "sha256": "d1fc844c7c59a80dd3e0cb3fa94078791e710b87b2d02751f1a7ec76594f1183",
+      "ref": "audits/CHAPTER_TITLE_GATE_CH021_CH030.json",
+      "sha256": "a339b1f1a937384c2ec76f8c2d5eca98ddb105398b1d3418f327c97aeb262d52",
       "result": "PASS",
       "warning_count": 0
     },
     "ai_texture_scan": {
-      "ref": "audits/AI_TEXTURE_SCAN_CH001_CH010.json",
-      "sha256": "18bee7946e7307d6c581998adb843c083f7910f67a677dec725d5b6ca68de7b0",
+      "ref": "audits/AI_TEXTURE_SCAN_CH021_CH030.json",
+      "sha256": "29a5c08e865453088eca8e212c4df8ba18190525c681c28ddd5e38f9530f2930",
       "result": "PASS",
       "warning_count": 0
     },
     "isolated_review": {
       "required": true,
-      "reason": "BOUNDARY_CH010",
+      "reason": "STABLE_BOUNDARY_CH030",
       "deferred": false,
       "evidence": {
-        "ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH010.json",
-        "sha256": "2d21f14b38d2601cabe954fe6ca5a00b66228c8d54d4487960ca6d8a040c2a82",
+        "ref": "audits/ISOLATED_CODEX_REVIEW_CH021_CH030.json",
+        "sha256": "9356d9e7212de508e7352b26166e03d44a11c3c4907a450e295264daa7b4ace5",
         "result": "PASS",
-        "review_reason": "BOUNDARY_CH010",
-        "executor": "codex-cli-0.153.4:gpt-5.6-luna:reasoning-max"
+        "review_reason": "STABLE_BOUNDARY_CH030",
+        "executor": "codex-cli-0.155.0:gpt-5.6-luna:reasoning-max"
       }
     },
     "blocking_reasons": [],
     "warnings": [],
     "chapter_sha256": {
-      "CH001": "da25fd1924003295d8e1a49838c884a56cac711eba706c057b244075a2132c40",
-      "CH002": "24108179fb23697801d72eb9a11d23f90d0b0f6b52b1b02406a5a7e88285fa7c",
-      "CH003": "064403c7a8648e174ab9096c1c004df0fa72084856876f6584a44c32c503618e",
-      "CH004": "3473ef0177f83525cde5d89ba01128e2f88c156ea5b2eeca0af52b62479463e4",
-      "CH005": "317cfe10f400cb4ebbc068febd5477501c258b25240e353feceaea12d40058a9",
-      "CH006": "42c94336b5b422df0fad7837b02a5048fed47ab763c65562ba8dfe5eec014d0d",
-      "CH007": "68fa6d6643d9cc9d4feb0d180e2dd3f6fffdb7ef62d3ac1ba3e3e6e3a56457c5",
-      "CH008": "fb13aef5848399a83bcb7d05a7a5504454ca3a2262ec97c815f2ca1e34ebd510",
-      "CH009": "9cc758afa23bd6da5737eb2d36c2f17640529b946bddede689e6d39eb502e876",
-      "CH010": "74f9e01ed8726e35d6f3e0799580661a383adc2ff2998f162adda1032ff54ff4"
+      "CH021": "dfe28bb3a9c16e88a7241a531dd9c649348dde186efc3be24f7e1a88832a9988",
+      "CH022": "9f50219ec7b266119ca44d7f91ffa26ffc7b9f7fbaca5ef016ce9b4fd2fc0bba",
+      "CH023": "03651a2045dd15ecd8a1b63d2102d07fe3a34d4e827954337154016c04e59930",
+      "CH024": "9474f0939f60e73745b0f70ce7bf8418f606d9bbbec6abaeb6735324b188ea71",
+      "CH025": "f01ddfb8d1841597b29e4cc2d5658deeccf71d113a277dde6b0f498dc4f02b3f",
+      "CH026": "015fe44590555e098ff78ff0a3cb78ab6391c001810def4826101ca8ce0370ba",
+      "CH027": "90d0e82445f66ee1308ca6d911062f0fe446cc43f6c39d9706efcc4e02bbc861",
+      "CH028": "fec46c2ec05b48ba6525c4008b4a47c2df017174b846758bb503c567d93252f3",
+      "CH029": "123b367c860c0997c0690003483d31deee91f162f981d84c12be4284b6991e04",
+      "CH030": "c8547955c6b1dd3c914f5f19d94b1ac45c5ca0db8ad5fc08f9b6747702e258c8"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH001_CH010_52fa12667519122c.json",
-    "receipt_sha256": "1d7f198e02bd50932ff78890a208b1416b45f12a5b2a70d31c2a78ee955e6d2e"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH021_CH030_847979fb464f2a4d.json",
+    "receipt_sha256": "c435d826a1d43f46064bc4b7ecbdac388fe4b046ef5cbab45ee2552de16397ec"
   }
 }
