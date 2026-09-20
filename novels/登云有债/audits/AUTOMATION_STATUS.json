@@ -3,8 +3,8 @@
   "project_id": "FANQIE-MALE-TRAD-FANTASY-20260915-R1",
   "project_path": "novels/登云有债",
   "branch": "novel/登云有债",
-  "input_commit": "779db460014f1742deb38d70decbd6a6c7880dc1",
-  "source_commit": "779db460014f1742deb38d70decbd6a6c7880dc1",
+  "input_commit": "dc6491f0771c54f7977f871f07e28b3a254b8b63",
+  "source_commit": "dc6491f0771c54f7977f871f07e28b3a254b8b63",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.1.0",
@@ -18,15 +18,11 @@
   "status": "BLOCKED",
   "first_blocked_chapter": "CH031",
   "blocking_reasons": [
-    "ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH",
-    "ISOLATED_REVIEW_CIRCUIT_OPENED",
-    "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "batch_first_blocked_chapter": "CH031",
   "batch_blocking_reasons": [
-    "ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH",
-    "ISOLATED_REVIEW_CIRCUIT_OPENED",
-    "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"
+    "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
   ],
   "chapter_results": [],
   "validation_results": [
@@ -1434,10 +1430,10 @@
       "reasons": []
     }
   ],
-  "fingerprint": "c90bebd9482e6785bfb69c5a26d10766377e4bbdfea7a885b060e32d8d3f048f",
+  "fingerprint": "c9e84cb6b6ac9763b43705f7fe93af1e70b51ed46d01f8a95fb85849387d76af",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-20T02:08:24.671485+00:00",
+  "checked_at": "2026-09-20T02:15:36.542648+00:00",
   "needs_owner_action": false,
   "retryable": true,
   "project_state_sha256": "e720533c4eccaa3827b67351a3aabf8eefcc0e1c06ecf4610d4c7a6c344d9c87",
@@ -1491,12 +1487,16 @@
       "required": true,
       "reason": "STABLE_BOUNDARY_CH040",
       "deferred": false,
-      "evidence": null
+      "evidence": {
+        "ref": "audits/ISOLATED_CODEX_REVIEW_CH031_CH040.json",
+        "sha256": "3851eb45b1e9d61bf3efc2093c13ca940fdf06501511b0625c23af4b7e6b6fe2",
+        "result": "TARGETED_REVISION_REQUIRED",
+        "review_reason": "STABLE_BOUNDARY_CH040",
+        "executor": "codex-cli-0.153.4:gpt-5.6-luna:reasoning-max"
+      }
     },
     "blocking_reasons": [
-      "ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH",
-      "ISOLATED_REVIEW_CIRCUIT_OPENED",
-      "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"
+      "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"
     ],
     "warnings": [],
     "chapter_sha256": {
@@ -1511,7 +1511,7 @@
       "CH039": "aee72d1d528261fd16c9677e41bba5380affaf96de6df0aa4b491b913362fcd2",
       "CH040": "9fe4da08de4bc5fdf6f665a3196ce897a3ea7ef09f410e97efc1a72cf28369d1"
     },
-    "receipt_ref": "audits/QUALITY_EXTENSION_CH031_CH040_440dde864eb8fea1.json",
-    "receipt_sha256": "bffec2ff44731844d123fa8b1e22e12160fcc16d43154e01340f90bc1cc28ec4"
+    "receipt_ref": "audits/QUALITY_EXTENSION_CH031_CH040_f0b956a498bf500d.json",
+    "receipt_sha256": "1e18ae142b7ac17e27ba81b28e05e8dfe3c6acd2127f8e1ce18dd0326448cb19"
   }
 }
