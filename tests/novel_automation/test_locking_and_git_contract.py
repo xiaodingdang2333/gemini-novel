@@ -73,6 +73,26 @@ class GitContractTests(unittest.TestCase):
         git("checkout", "-q", "main")
         return replacement
 
+    def test_promoted_commit_must_be_reachable_from_origin_main(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, backend = self._worktree_fixture(root)
+
+            def git(*args: str) -> str:
+                return subprocess.check_output(["git", *args], cwd=source, text=True).strip()
+
+            promoted = git("rev-parse", "origin/novel/book")
+            with self.assertRaisesRegex(GitBackendError, "PROMOTED_COMMIT_NOT_ON_MAIN"):
+                backend.assert_promoted_commit_on_main(commit=promoted, branch="novel/book")
+
+            git("checkout", "-q", "novel/book")
+            git("push", "origin", "HEAD:main")
+            git("checkout", "-q", "main")
+            self.assertEqual(
+                backend.assert_promoted_commit_on_main(commit=promoted, branch="novel/book"),
+                promoted,
+            )
+
     def test_prepare_worktree_rebuilds_clean_diverged_cache(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

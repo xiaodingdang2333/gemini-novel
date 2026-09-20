@@ -648,6 +648,19 @@ class SubprocessGitBackend:
         self._git("push", self.remote, f"HEAD:{snapshot.branch}", cwd=worktree)
         return output_commit
 
+    def assert_promoted_commit_on_main(self, *, commit: str, branch: str) -> str:
+        """Fail closed unless the exact promoted commit is reachable from origin/main."""
+        self.fetch()
+        main_now = self._git("rev-parse", f"{self.remote}/main").stdout.strip()
+        ancestor = self._git("merge-base", "--is-ancestor", commit, main_now, check=False)
+        if ancestor.returncode == 1:
+            raise GitBackendError(f"PROMOTED_COMMIT_NOT_ON_MAIN:{branch}:{commit}:{main_now}")
+        if ancestor.returncode != 0:
+            raise GitBackendError(
+                f"PROMOTED_COMMIT_MAIN_VERIFY_FAILED:{branch}:{commit}:{ancestor.stderr.strip()}"
+            )
+        return main_now
+
     def fast_forward_main_from_snapshot(self, *, snapshot: BranchSnapshot, expected_main_commit: str) -> str:
         self.fetch()
         main_now = self._git("rev-parse", f"{self.remote}/main").stdout.strip()
@@ -660,4 +673,5 @@ class SubprocessGitBackend:
         if ancestor.returncode != 0:
             raise GitBackendError(f"MAIN_FAST_FORWARD_CHECK_FAILED:{ancestor.stderr.strip()}")
         self._git("push", self.remote, "HEAD:main", cwd=snapshot.worktree)
+        self.assert_promoted_commit_on_main(commit=head, branch=snapshot.branch)
         return head
