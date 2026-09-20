@@ -363,7 +363,8 @@
     "inactive_project_ignored": true,
     "origin_main_must_be_ancestor_before_write": true,
     "origin_main_must_be_ancestor_before_promotion": true,
-    "auto_integrate_promoted_commit_to_main": true
+    "auto_integrate_promoted_commit_to_main": true,
+    "promotion_success_requires_main_contains_promoted_commit": true
   },
   "reliability_hardening": {
     "clean_diverged_dispatcher_worktree": "AUTO_REBUILD",
@@ -378,6 +379,7 @@
     "isolated_review_circuit_breaker": true,
     "production_maintenance_boundary": "MAINTENANCE_REQUIRED_STATUS",
     "promotion_remote_atomicity": true,
+    "promotion_completion_gate": "PROMOTED_COMMIT_MUST_BE_REACHABLE_FROM_ORIGIN_MAIN_BEFORE_PASS",
     "promotion_story_stage_rollover": true,
     "promotion_post_validation": true,
     "immutable_artifact_patch_compatibility": true,
