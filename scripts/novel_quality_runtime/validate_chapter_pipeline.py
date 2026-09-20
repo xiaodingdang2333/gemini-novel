@@ -441,6 +441,24 @@ def validate_semantic_source(
         # that its parsed JSON is semantically identical to that exact blob.
         accepted_receipt_sha = actual_sha
 
+    accepted_prior_draft_sha256 = None
+    try:
+        receipt_payload = read_json(path)
+    except Exception:
+        receipt_payload = {}
+    declared_draft_sha = str(receipt_payload.get("draft_sha256") or "")
+    if (
+        declared_draft_sha
+        and declared_draft_sha != sha256_file(prose)
+        and title_only_formal_sha_compatible(
+            project_root=project,
+            chapter=chapter,
+            prose=prose,
+            prior_full_sha256=declared_draft_sha,
+        )
+    ):
+        accepted_prior_draft_sha256 = declared_draft_sha
+
     result = load_and_validate_receipt(
         project_root=project,
         manifest=manifest,
@@ -451,6 +469,7 @@ def validate_semantic_source(
         semantic_review_executor=_semantic_review_executor_for_chapter(
             manifest=manifest, state=state, chapter=chapter,
         ),
+        accepted_prior_draft_sha256=accepted_prior_draft_sha256,
     )
     if result.status != "PASS":
         fail("SEMANTIC_SOURCE_RECEIPT_BLOCKED", {"chapter": chapter, "reasons": list(result.required_revisions)})
