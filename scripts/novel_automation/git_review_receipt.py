@@ -127,7 +127,9 @@ def _finding_messages(value: Any, *, require_nonempty: bool = True) -> list[str]
     return messages
 
 
-def _validate_review_execution(payload: Any, draft_bytes: bytes) -> list[str]:
+def _validate_review_execution(
+    payload: Any, draft_bytes: bytes, *, allow_source_byte_count_mismatch: bool = False
+) -> list[str]:
     reasons: list[str] = []
     if not isinstance(payload, dict):
         return ["SEMANTIC_REVIEW_EXECUTION_MISSING"]
@@ -139,7 +141,7 @@ def _validate_review_execution(payload: Any, draft_bytes: bytes) -> list[str]:
         reasons.append("SEMANTIC_REVIEW_EXECUTION_SCHEMA_INVALID")
     if payload.get("full_text_read") is not True:
         reasons.append("SEMANTIC_REVIEW_FULL_TEXT_NOT_ATTESTED")
-    if payload.get("source_byte_count") != len(draft_bytes):
+    if payload.get("source_byte_count") != len(draft_bytes) and not allow_source_byte_count_mismatch:
         reasons.append("SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH")
     try:
         line_count = len(draft_bytes.decode("utf-8-sig").splitlines())
@@ -224,6 +226,7 @@ def load_and_validate_receipt(
     required_dimensions: tuple[str, ...],
     receipt_path: Path | None = None,
     semantic_review_executor: str | None = None,
+    accepted_prior_draft_sha256: str | None = None,
 ) -> SemanticReviewResult:
     """Fail-closed validation of a chapter-specific semantic review receipt."""
     try:
@@ -278,11 +281,18 @@ def load_and_validate_receipt(
     if payload.get("chapter") != chapter:
         reasons.append("SEMANTIC_REVIEW_CHAPTER_MISMATCH")
     declared_sha = payload.get("draft_sha256")
+    title_only_prior_binding = (
+        isinstance(declared_sha, str)
+        and _SHA256_RE.fullmatch(declared_sha) is not None
+        and isinstance(accepted_prior_draft_sha256, str)
+        and declared_sha == accepted_prior_draft_sha256
+        and declared_sha != current_draft_sha
+    )
     if not isinstance(declared_sha, str) or not _SHA256_RE.fullmatch(declared_sha):
         reasons.append("SEMANTIC_REVIEW_DRAFT_SHA_INVALID")
-    elif declared_sha != current_draft_sha:
+    elif declared_sha != current_draft_sha and not title_only_prior_binding:
         reasons.append("SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH")
-    if payload.get("draft_byte_count") != len(draft_bytes):
+    if payload.get("draft_byte_count") != len(draft_bytes) and not title_only_prior_binding:
         reasons.append("SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH")
     effective_executor = semantic_review_executor or manifest.get("semantic_review_executor")
     expected_reviewer_type = SERVER_REVIEWER_TYPE if effective_executor == "SERVER_CODEX" else REVIEWER_TYPE
@@ -292,14 +302,25 @@ def load_and_validate_receipt(
     reviewed_at = _parse_timestamp(payload.get("reviewed_at"))
     if reviewed_at is None:
         reasons.append("SEMANTIC_REVIEW_REVIEWED_AT_INVALID")
-    reasons.extend(_validate_review_execution(payload.get("review_execution"), draft_bytes))
     execution = payload.get("review_execution") if isinstance(payload.get("review_execution"), dict) else {}
+    if (
+        title_only_prior_binding
+        and execution
+        and payload.get("draft_byte_count") != execution.get("source_byte_count")
+    ):
+        reasons.append("SEMANTIC_REVIEW_TITLE_ONLY_PRIOR_BYTE_COUNT_INCONSISTENT")
+    reasons.extend(_validate_review_execution(
+        payload.get("review_execution"),
+        draft_bytes,
+        allow_source_byte_count_mismatch=title_only_prior_binding,
+    ))
     completed_at = _parse_timestamp(execution.get("completed_at"))
     if reviewed_at is not None and completed_at is not None and reviewed_at != completed_at:
         reasons.append("SEMANTIC_REVIEW_REVIEWED_AT_MISMATCH")
 
     approval_reasons, approval_status, approval_scopes = _validate_owner_approval(
-        payload.get("owner_approval"), current_draft_sha256=current_draft_sha
+        payload.get("owner_approval"),
+        current_draft_sha256=declared_sha if title_only_prior_binding else current_draft_sha,
     )
     reasons.extend(approval_reasons)
 

@@ -127,6 +127,44 @@ class GitReviewReceiptTests(unittest.TestCase):
         self.assertIn("SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH", result.required_revisions)
         self.assertIn("SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH", result.required_revisions)
 
+    def test_audited_title_only_prior_sha_can_preserve_semantic_receipt(self) -> None:
+        payload = self._receipt()
+        prior_sha = payload["draft_sha256"]
+        self._write_receipt(payload)
+        original = self.draft.read_bytes()
+        newline = original.find(b"\n")
+        body = original[newline + 1:]
+        self.draft.write_bytes(b"# CH001 renamed title\n" + body)
+        result = load_and_validate_receipt(
+            project_root=self.project,
+            manifest=self.manifest,
+            chapter="CH001",
+            draft_path=self.draft,
+            required_dimensions=ALL_DIMS,
+            accepted_prior_draft_sha256=prior_sha,
+        )
+        self.assertEqual(result.status, "PASS")
+        self.assertNotIn("SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH", result.required_revisions)
+        self.assertNotIn("SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH", result.required_revisions)
+        self.assertNotIn("SEMANTIC_REVIEW_SOURCE_BYTE_COUNT_MISMATCH", result.required_revisions)
+
+    def test_unproven_prior_sha_does_not_preserve_semantic_receipt(self) -> None:
+        payload = self._receipt()
+        self._write_receipt(payload)
+        original = self.draft.read_bytes()
+        newline = original.find(b"\n")
+        self.draft.write_bytes(b"# CH001 renamed title\n" + original[newline + 1:])
+        result = load_and_validate_receipt(
+            project_root=self.project,
+            manifest=self.manifest,
+            chapter="CH001",
+            draft_path=self.draft,
+            required_dimensions=ALL_DIMS,
+            accepted_prior_draft_sha256="0" * 64,
+        )
+        self.assertIn("SEMANTIC_REVIEW_DRAFT_SHA_MISMATCH", result.required_revisions)
+        self.assertIn("SEMANTIC_REVIEW_DRAFT_BYTE_COUNT_MISMATCH", result.required_revisions)
+
     def test_server_receipt_requires_server_project_and_keeps_real_identity(self) -> None:
         self._write_receipt(self._receipt(reviewer_type="SERVER_CODEX_CHAPTER_REVIEW"))
         self.assertIn("SEMANTIC_REVIEW_REVIEWER_TYPE_INVALID", self._validate().required_revisions)
