@@ -551,7 +551,17 @@ def validate_modern_artifacts(
         fail("CURRENT_EVIDENCE_WORKFLOW_OR_RULESET_MISMATCH", chapter)
     if bundle.get("project_id") != state.get("project_id") or bundle.get("chapter") != chapter:
         fail("CURRENT_EVIDENCE_ID_MISMATCH", chapter)
-    if bundle.get("formal_ref") != prose.relative_to(project).as_posix() or bundle.get("formal_utf8_sha256") != prose_sha:
+    current_formal_ref = prose.relative_to(project).as_posix()
+    if (
+        bundle.get("formal_ref") != current_formal_ref
+        or bundle.get("formal_utf8_sha256") != prose_sha
+    ) and not title_only_formal_sha_compatible(
+        project_root=project,
+        chapter=chapter,
+        prose=prose,
+        prior_full_sha256=str(bundle.get("formal_utf8_sha256") or ""),
+        prior_formal_ref=str(bundle.get("formal_ref") or ""),
+    ):
         fail("CURRENT_EVIDENCE_FORMAL_BINDING_MISMATCH", chapter)
     if bundle.get("contract_ref") != f"章节合同/{chapter}_CONTRACT.json" or bundle.get("contract_content_sha256") != actual_contract_sha or bundle.get("authorization_ref") != f"章节授权/{chapter}_PREWRITE_AUTHORIZATION.json":
         fail("CURRENT_EVIDENCE_TASK_OR_AUTH_BINDING_MISMATCH", chapter)
@@ -612,7 +622,17 @@ def validate_legacy_artifacts(
     if bundle.get("workflow_version") != project_workflow_version or bundle.get("ruleset_id") not in compatible_rulesets:
         fail("LEGACY_EVIDENCE_WORKFLOW_OR_RULESET_MISMATCH", chapter)
     formal_ref = str(bundle.get("formal_path") or bundle.get("formal_ref") or "")
-    if formal_ref != prose.relative_to(project).as_posix() or bundle.get("formal_utf8_sha256") != prose_sha:
+    current_formal_ref = prose.relative_to(project).as_posix()
+    if (
+        formal_ref != current_formal_ref
+        or bundle.get("formal_utf8_sha256") != prose_sha
+    ) and not title_only_formal_sha_compatible(
+        project_root=project,
+        chapter=chapter,
+        prose=prose,
+        prior_full_sha256=str(bundle.get("formal_utf8_sha256") or ""),
+        prior_formal_ref=formal_ref,
+    ):
         fail("LEGACY_EVIDENCE_FORMAL_BINDING_MISMATCH", chapter)
     if bundle.get("contract_ref") and bundle.get("contract_ref") != f"章节合同/{chapter}_CONTRACT.json":
         fail("LEGACY_EVIDENCE_CONTRACT_REF_MISMATCH", chapter)
@@ -779,7 +799,18 @@ def main() -> None:
             fail("P0_PROSE_BLOCKED", {"chapter": chapter, "metrics": metrics})
         if ledger.get("status") != "COMMITTED" or transaction.get("status") != "COMMITTED":
             fail("LEDGER_OR_TRANSACTION_NOT_COMMITTED", chapter)
-        if transaction.get("formal_utf8_sha256") != prose_sha:
+        transaction_formal_ref = str(transaction.get("formal_path") or transaction.get("formal_ref") or "")
+        current_formal_ref = prose.relative_to(project).as_posix()
+        if (
+            transaction.get("formal_utf8_sha256") != prose_sha
+            or (transaction_formal_ref and transaction_formal_ref != current_formal_ref)
+        ) and not title_only_formal_sha_compatible(
+            project_root=project,
+            chapter=chapter,
+            prose=prose,
+            prior_full_sha256=str(transaction.get("formal_utf8_sha256") or ""),
+            prior_formal_ref=transaction_formal_ref or None,
+        ):
             fail("TRANSACTION_PROSE_SHA_MISMATCH", chapter)
         entry = index_entries.get(chapter)
         if not entry or entry.get("formal_utf8_sha256") != prose_sha or entry.get("bundle_sha256") != sha256_file(bundle_path):
