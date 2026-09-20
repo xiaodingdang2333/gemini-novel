@@ -254,12 +254,12 @@ def _historical_targeted_changed_chapters(project_root: Path, review_path: Path)
 def _targeted_revision_dynamic_binding_compatibility(
     *, project_root: Path, chapter: str, draft_directory: str
 ) -> bool:
-    """Allow only downstream dynamic prewrite bindings to go stale after a server-required targeted revision.
+    """Allow downstream dynamic prewrite bindings to go stale after a server-required scoped revision.
 
     The original immutable contract and write authorization remain untouched and must still validate.
     Compatibility applies only when a SERVER_CODEX_CONTEXT_ISOLATED receipt for the current ten-chapter
-    range explicitly required targeted revisions, every changed chapter is within the review's declared
-    revision scope, and the current chapter is downstream of at least one such changed chapter.
+    range explicitly identifies revision findings (including a BLOCKED verdict), every changed chapter is
+    within the review's declared revision scope, and the current chapter is downstream of such a change.
     """
     try:
         number = int(chapter[2:])
@@ -276,7 +276,7 @@ def _targeted_revision_dynamic_binding_compatibility(
         if (
             payload.get("reviewer_type") != "SERVER_CODEX_CONTEXT_ISOLATED"
             or payload.get("context_isolation") is not True
-            or payload.get("result") not in {"TARGETED_REVISION_REQUIRED", "PASS"}
+            or payload.get("result") not in {"TARGETED_REVISION_REQUIRED", "BLOCKED", "PASS"}
         ):
             continue
         chapter_sha = payload.get("chapter_sha256")
