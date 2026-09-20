@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "quality_extension_version": "quality-extension-1.0.0",
+  "status": "BLOCKED",
+  "range": "CH011_CH017",
+  "legacy_default": false,
+  "chapter_title_gate_required": true,
+  "config": {
+    "opening_review_required": false,
+    "initial_boundaries": [
+      10
+    ],
+    "stable_interval": 10,
+    "recent_formal_window": 20,
+    "hard_warning_codes": [],
+    "web_session_handoff_interval": 0
+  },
+  "project_requirements": {
+    "schema_version": "1.0",
+    "policy_version": "project-requirements-1.0.0",
+    "status": "PASS",
+    "enabled": true,
+    "is_empty": true,
+    "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "source_files": [],
+    "structured_overrides": {},
+    "blocking_reasons": [],
+    "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
+    "project_id": "FANQIE-MALE-DORAEMON-GIAN-20260916-R1"
+  },
+  "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+  "project_requirements_effective_sha256": "bae96ba67c8a5b01e7288ed0a424b9d973b2e8ddc734259bd83368d2021984fa",
+  "project_requirements_compliance": null,
+  "chapter_title_gate": {
+    "ref": "audits/CHAPTER_TITLE_GATE_CH011_CH017.json",
+    "sha256": "940d562b044d52af5c13ad80cd6776701b0fdd81d3cff36f752e8163c6f24c64",
+    "result": "PASS",
+    "warning_count": 0
+  },
+  "ai_texture_scan": {
+    "ref": "audits/AI_TEXTURE_SCAN_CH011_CH017.json",
+    "sha256": "8328849ab37470f35f0e520ca6f0ca8a0663007891ba04cf4eca5b62e15a76b6",
+    "result": "BLOCKED",
+    "warning_count": 0
+  },
+  "isolated_review": {
+    "required": false,
+    "reason": null,
+    "deferred": false,
+    "evidence": null
+  },
+  "blocking_reasons": [
+    "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH017"
+  ],
+  "warnings": [],
+  "chapter_sha256": {
+    "CH011": "b39521a8aafca0a9669fc46124d102607342ba3933aa0d00f4e9dc5897ded620",
+    "CH012": "243d09447857831f2f3d639aeb95cee809efd1dde9bf62a89ee532d9639ba9fa",
+    "CH013": "65416ec71f6a695fcffddd2aec7ad0c06812bd3e24161613bd653b3616cc3a71",
+    "CH014": "cc80f25f94eefa262ee74a9c77711b98513b11b7f53da1d5c627dc4122b2839f",
+    "CH015": "293ffaf08ba79ed92e23d57a18d72faa8ae730d949a38d5e17a6c3f87543890b",
+    "CH016": "0c32d8b344b2b91793611d7ee8b8ca106fa8cab6a1637814aa9a7e21290296a2",
+    "CH017": "fd6ac54154d9ea68294bf34cec40e4d24004141709e644c100757f3a72e862d4"
+  }
+}

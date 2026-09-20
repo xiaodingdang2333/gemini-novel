@@ -80,6 +80,45 @@ class PromotionFinalizeTests(unittest.TestCase):
             self.assertEqual(after["phase"], "P7_CHAPTER_PRODUCTION")
             self.assertTrue(after["chapter_production_authorized"])
 
+    def test_four_one_boundary_refreshes_post_promotion_status(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            project = self._project(Path(td))
+            state = {
+                "workflow_version": "4.1.0",
+                "phase": "P7_CHAPTER_PRODUCTION",
+                "formal_until": 0,
+                "draft_until": 10,
+                "chapter_production_authorized": True,
+                "current_volume_id": "VOL01",
+                "current_volume_ref": "L1_卷层/CURRENT_VOLUME.json",
+                "current_story_stage_id": "VOL01_STAGE01",
+                "current_story_stage_ref": "L2_故事阶段/VOL01_STAGE01.json",
+                "status": "CH001_CH009_CANDIDATE_MACHINE_CHECKED_READY_FOR_CH010",
+                "status_中文": "旧候选状态",
+                "current_candidate_chapter": "CH009",
+                "current_candidate_title": "旧标题",
+                "current_candidate_ref": "草稿/CH009_旧标题.md",
+                "codex_review_status": "NOT_DUE_UNTIL_CH010",
+                "promotion_allowed": True,
+            }
+            after = _state_after_chapter(project, state, 10)
+            self.assertEqual(
+                after["status"],
+                "FORMAL_PROMOTION_COMPLETED_THROUGH_CH010_READY_FOR_CH011",
+            )
+            self.assertEqual(
+                after["status_中文"],
+                "CH001–CH010 已完成十章强审并正式晋升，准备 CH011。",
+            )
+            self.assertEqual(
+                after["codex_review_status"],
+                "PASSED_CH001_CH010_NEXT_DUE_CH020",
+            )
+            self.assertFalse(after["promotion_allowed"])
+            self.assertNotIn("current_candidate_chapter", after)
+            self.assertNotIn("current_candidate_title", after)
+            self.assertNotIn("current_candidate_ref", after)
+
     def test_terminal_volume_end_marks_book_complete_without_next_volume(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             project = self._project(Path(td))

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -32,7 +33,7 @@ def fail(code: str, detail: object = None) -> None:
 
 
 def _production_progress_until(*, state_version: str, formal_until: int, draft_until: int, book_complete: bool = False) -> int:
-    if book_complete or state_version != "4.0.0":
+    if book_complete or state_version not in {"4.0.0", "4.1.0"}:
         return formal_until
     if draft_until < formal_until:
         raise ValueError("DRAFT_UNTIL_BEFORE_FORMAL")
@@ -58,7 +59,8 @@ def main() -> None:
     compatible_versions = compatible_project_workflow_versions(version)
     current, _, active = active_project_record(root); system = current["system"]
     state_ref = active.get("project_state_ref")
-    if not state_ref or state_ref != system.get("project_state_ref"):
+    project_override = str(os.environ.get("NOVEL_VALIDATION_PROJECT_PATH") or "").strip()
+    if not state_ref or (not project_override and state_ref != system.get("project_state_ref")):
         fail("ACTIVE_PROJECT_STATE_REF_MISMATCH", {"registry": state_ref, "current": system.get("project_state_ref")})
     state = read_json(root / state_ref)
     if state.get("project_id") != active.get("project_id"): fail("PROJECT_STATE_ID_MISMATCH")

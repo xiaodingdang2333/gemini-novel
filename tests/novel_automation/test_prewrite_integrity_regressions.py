@@ -462,6 +462,13 @@ class PrewriteIntegrityRegressionTests(unittest.TestCase):
                 project_state={"formal_until":0}, four_zero_project=True, formal_directory="正文", draft_directory="草稿",
             ), [])
 
+            review["result"] = "BLOCKED"
+            review_path.write_text(json.dumps(review, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(validate_prewrite_integrity(
+                project_root=project, chapter="CH002", contract_path=contract_path, authorization_path=auth_path,
+                project_state={"formal_until":0}, four_zero_project=True, formal_directory="正文", draft_directory="草稿",
+            ), [])
+
             review["findings"][0]["chapter"] = "CH002"
             review["findings"][0]["location"] = "CH002结尾"
             review["findings"][0]["minimal_revision"] = "仅修改CH002"

@@ -239,6 +239,53 @@ class Workflow314QualityConvergenceTests(unittest.TestCase):
             self.assertEqual(state["status"], "PASS")
             self.assertEqual(state["targeted_rechecks_completed"], 1)
 
+    def test_targeted_rechecks_accumulate_changed_chapters_across_rounds(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "audits").mkdir()
+            old = self._isolated_chapters(root)
+            self._write_isolated_receipt(root, old)
+
+            round_one = self._isolated_chapters(root, changed_27=True)
+
+            def first_run(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
+                payload = self._isolated_payload(round_one, result="TARGETED_REVISION_REQUIRED")
+                return subprocess.CompletedProcess(args[0], 0, stdout=json.dumps(payload), stderr="")
+
+            reasons, _ = self._run_isolated_with_fake_reviewer(root, round_one, first_run)
+            self.assertEqual(reasons, ["ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"])
+
+            state_path = root / "audits/ISOLATED_REVIEW_CONVERGENCE_CH026_CH030.json"
+            first_state = json.loads(state_path.read_text(encoding="utf-8"))
+            self.assertEqual(first_state["changed_chapters"], ["CH027"])
+            self.assertEqual(first_state["targeted_rechecks_completed"], 1)
+
+            round_two = [
+                self._isolated_chapter(
+                    root,
+                    number,
+                    (
+                        "正文 27 已修改"
+                        if number == 27
+                        else ("正文 28 第二轮修改" if number == 28 else f"正文 {number}")
+                    ),
+                )
+                for number in range(26, 31)
+            ]
+
+            def second_run(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
+                payload = self._isolated_payload(round_two, result="PASS", findings=[])
+                return subprocess.CompletedProcess(args[0], 0, stdout=json.dumps(payload), stderr="")
+
+            reasons, evidence = self._run_isolated_with_fake_reviewer(root, round_two, second_run)
+            self.assertEqual(reasons, [])
+            self.assertIsNotNone(evidence)
+
+            final_state = json.loads(state_path.read_text(encoding="utf-8"))
+            self.assertEqual(final_state["status"], "PASS")
+            self.assertEqual(final_state["targeted_rechecks_completed"], 2)
+            self.assertEqual(final_state["changed_chapters"], ["CH027", "CH028"])
+
     def test_targeted_recheck_rejects_unrelated_new_finding(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

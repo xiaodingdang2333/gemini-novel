@@ -693,11 +693,17 @@ def run_isolated_review(
     evidence = _evidence(project_root=project_root, receipt_path=receipt_path, payload=payload, review_reason=review_reason)
     if review_mode == "TARGETED_RECHECK" and state is not None and targeted_round is not None:
         state = dict(state)
+        prior_changed = [
+            str(chapter)
+            for chapter in (state.get("changed_chapters") or [])
+            if isinstance(chapter, str)
+        ]
+        cumulative_changed = sorted(set(prior_changed).union(changed_chapters))
         state.update({
             "last_batch_sha256": metadata["batch_sha256"],
             "last_receipt_sha256": evidence["sha256"],
             "targeted_rechecks_completed": targeted_round,
-            "changed_chapters": changed_chapters,
+            "changed_chapters": cumulative_changed,
         })
         if payload["result"] == "PASS":
             state["status"] = "PASS"
