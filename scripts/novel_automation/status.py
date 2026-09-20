@@ -162,6 +162,52 @@ def _title_only_formal_evidence_compatible(
     return False
 
 
+def title_only_formal_sha_compatible(
+    *, project_root: Path, chapter: str, prose: Path, prior_full_sha256: str
+) -> bool:
+    """Accept an old full-file SHA only when a signed-by-repository audit proves title-only change."""
+    audits = project_root / "audits"
+    if not audits.is_dir() or len(prior_full_sha256) != 64:
+        return False
+    current_ref = prose.relative_to(project_root).as_posix()
+    current_raw = prose.read_bytes()
+    current_sha = hashlib.sha256(current_raw).hexdigest()
+    newline = current_raw.find(b"\n")
+    current_body_sha = hashlib.sha256(current_raw[newline + 1:] if newline >= 0 else b"").hexdigest()
+    for audit_path in sorted(audits.glob("CHAPTER_TITLE_ONLY_REVISION_*.json"), reverse=True):
+        try:
+            payload = json.loads(audit_path.read_text(encoding="utf-8-sig"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        rows = payload.get("chapters")
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            if not isinstance(row, dict) or row.get("chapter") != chapter:
+                continue
+            if row.get("scope") != "FORMAL_AND_DRAFT_TITLE_ONLY" or row.get("body_unchanged") is not True:
+                continue
+            old_sha = str(row.get("old_full_sha256") or "")
+            new_sha = str(row.get("new_full_sha256") or "")
+            body_before = str(row.get("body_sha256_before") or "")
+            body_after = str(row.get("body_sha256_after") or "")
+            new_title = row.get("new_title")
+            if not all(len(value) == 64 for value in (old_sha, new_sha, body_before, body_after)):
+                continue
+            if not isinstance(new_title, str) or not new_title:
+                continue
+            expected_new_ref = (prose.parent.relative_to(project_root) / f"{chapter}_{new_title}.md").as_posix()
+            if (
+                prior_full_sha256 == old_sha
+                and current_sha == new_sha
+                and current_ref == expected_new_ref
+                and body_before == body_after
+                and current_body_sha == body_after
+            ):
+                return True
+    return False
+
+
 def validate_formal_state_consistency(*, project_root: Path, manifest: dict[str, Any], project_state: dict[str, Any]) -> tuple[str, ...]:
     """Recompute the formal boundary without inventing legacy evidence.
 

@@ -30,6 +30,7 @@ from scripts.novel_quality_runtime.workflow_common import (
     sha256_file,
 )
 from scripts.novel_automation.historical_contract_hash import accepts_historical_contract_hash
+from scripts.novel_automation.status import title_only_formal_sha_compatible
 
 OLD_PATTERNS = [
     "P0_DIALOGUE_VISUAL_CH*.json", "P0_SEMANTIC_SURFACE_CH*.json",
@@ -471,8 +472,17 @@ def quality_candidate_paths(project: Path, payload: dict[str, Any]) -> list[Path
         path = formal_path(project, chapter)
         rows.append(path)
         actual[chapter] = sha256_file(path)
-    if actual != sha_map:
-        fail("QUALITY_RECEIPT_FORMAL_SHA_MISMATCH")
+        expected = str(sha_map.get(chapter) or "")
+        if actual[chapter] != expected and not title_only_formal_sha_compatible(
+            project_root=project,
+            chapter=chapter,
+            prose=path,
+            prior_full_sha256=expected,
+        ):
+            fail(
+                "QUALITY_RECEIPT_FORMAL_SHA_MISMATCH",
+                {"chapter": chapter, "expected": expected, "actual": actual[chapter]},
+            )
     return rows
 
 
@@ -491,10 +501,16 @@ def validate_quality_source(
     payload = read_json(path)
     if payload.get("status") != "PASS" or payload.get("range") != binding.get("range"):
         fail("QUALITY_SOURCE_RECEIPT_NOT_PASS", ref)
+    candidate_paths = quality_candidate_paths(project, payload)
+    validation_payload = dict(payload)
+    validation_payload["chapter_sha256"] = {
+        chapter: sha256_file(candidate)
+        for chapter, candidate in zip(sorted(payload.get("chapter_sha256") or {}), candidate_paths)
+    }
     reasons = validate_quality_extension_evidence(
         project_root=project,
-        candidate_paths=quality_candidate_paths(project, payload),
-        payload=payload,
+        candidate_paths=candidate_paths,
+        payload=validation_payload,
     )
     if reasons:
         fail("QUALITY_SOURCE_RECEIPT_INVALID", {"ref": ref, "reasons": reasons})
