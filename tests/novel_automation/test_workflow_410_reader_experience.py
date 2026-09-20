@@ -66,7 +66,13 @@ def main() -> None:
             "reader_state_change_target": "读者第一次确认异常不是单纯设备误差。",
         }
         assert validate_chapter_reader_experience_binding(contract, stage=s41, project=project, project_id="demo") == []
+        contract["stage_payoff_role"] = "PUBLIC_COMBAT_PAYOFF"
+        assert validate_chapter_reader_experience_binding(contract, stage=s41, project=project, project_id="demo") == []
+        contract["stage_payoff_role"] = "METHOD_DISCOVERY"
+        assert validate_chapter_reader_experience_binding(contract, stage=s41, project=project, project_id="demo") == []
         contract["stage_payoff_role"] = "ALL_SHOCKED"
+        assert "CHAPTER_STAGE_PAYOFF_ROLE_INVALID" in validate_chapter_reader_experience_binding(contract, stage=s41, project=project, project_id="demo")
+        contract["stage_payoff_role"] = "freeform role"
         assert "CHAPTER_STAGE_PAYOFF_ROLE_INVALID" in validate_chapter_reader_experience_binding(contract, stage=s41, project=project, project_id="demo")
 
         # 4.0/3.x locked stages remain exempt and require no backfill card.
