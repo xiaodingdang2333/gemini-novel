@@ -163,7 +163,12 @@ def _title_only_formal_evidence_compatible(
 
 
 def title_only_formal_sha_compatible(
-    *, project_root: Path, chapter: str, prose: Path, prior_full_sha256: str
+    *,
+    project_root: Path,
+    chapter: str,
+    prose: Path,
+    prior_full_sha256: str,
+    prior_formal_ref: str | None = None,
 ) -> bool:
     """Accept an old full-file SHA only when a signed-by-repository audit proves title-only change."""
     audits = project_root / "audits"
@@ -191,14 +196,21 @@ def title_only_formal_sha_compatible(
             new_sha = str(row.get("new_full_sha256") or "")
             body_before = str(row.get("body_sha256_before") or "")
             body_after = str(row.get("body_sha256_after") or "")
+            old_title = row.get("old_title")
             new_title = row.get("new_title")
             if not all(len(value) == 64 for value in (old_sha, new_sha, body_before, body_after)):
                 continue
-            if not isinstance(new_title, str) or not new_title:
+            if (
+                not isinstance(old_title, str) or not old_title
+                or not isinstance(new_title, str) or not new_title
+            ):
                 continue
-            expected_new_ref = (prose.parent.relative_to(project_root) / f"{chapter}_{new_title}.md").as_posix()
+            base = prose.parent.relative_to(project_root)
+            expected_old_ref = (base / f"{chapter}_{old_title}.md").as_posix()
+            expected_new_ref = (base / f"{chapter}_{new_title}.md").as_posix()
             if (
                 prior_full_sha256 == old_sha
+                and (prior_formal_ref is None or prior_formal_ref == expected_old_ref)
                 and current_sha == new_sha
                 and current_ref == expected_new_ref
                 and body_before == body_after
