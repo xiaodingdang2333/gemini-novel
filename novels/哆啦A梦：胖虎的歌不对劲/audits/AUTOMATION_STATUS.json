@@ -3,17 +3,17 @@
   "project_id": "FANQIE-MALE-DORAEMON-GIAN-20260916-R1",
   "project_path": "novels/哆啦A梦：胖虎的歌不对劲",
   "branch": "novel/哆啦A梦：胖虎的歌不对劲",
-  "input_commit": "57c76ad3fa2eb103a825b4b26fa2f4910d745f35",
-  "source_commit": "57c76ad3fa2eb103a825b4b26fa2f4910d745f35",
+  "input_commit": "0e007783fe285e80b203db8160f06045764df903",
+  "source_commit": "0e007783fe285e80b203db8160f06045764df903",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.1.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 0,
   "formal_until_after": 0,
-  "discovered_range": "CH001-CH002",
-  "requested_range": "CH001-CH002",
-  "processed_range": "CH001-CH002",
+  "discovered_range": "CH001-CH003",
+  "requested_range": "CH001-CH003",
+  "processed_range": "CH001-CH003",
   "promoted_range": null,
   "status": "MACHINE_CHECKED",
   "first_blocked_chapter": null,
@@ -306,6 +306,154 @@
         "receipt_path": "章节审查/CH002_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "84bdf7e21b4a8bc426fc1312b3bfeefa7da4960c6d5e0403652b686bbae10ed4",
         "draft_sha256": "66222e452422e4c0faccbf4b9f94593150386f4c1a6f14a0d1295cfdafdc6487",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH003",
+      "draft_path": "草稿/CH003_两年前，胖虎的歌被借了四次.md",
+      "task_path": "章节合同/CH003_CONTRACT.json",
+      "authorization_path": "章节授权/CH003_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH003_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2608,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "96b203f62679496272892f6c1cf56f6d743de809b5f5382e606d97b86a658960"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2608,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "纸质查档、柜台问答和儿童反应交错推进，关键结论均通过具体借调栏、复写件和查询回执呈现，没有把本章写成资料摘要。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH002假交接单和编号去区文化资料室核验；没有回到空地重做实验，也没有凭空恢复被盗当前磁带。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎强势、急于追问但仍是小学生式直接反应；得知旧录音需手续后接受去办，没有被写成成人侦探或突然沉郁。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "从假单格式确认推进到两年前旧录音，再升级到四次定向借调和‘与前次相同片段’，每一层都改变外部关注的时间尺度与性质。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章用现实纸质档案把当前事件和历史外部行动咬合，兑现‘事件先于规则’；没有独立拆章验证声音参数。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "仅借用原作角色和生活背景；旧借调体系、夏演二号—17、四次用途及具体事件均为本项目原创结构。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "悬疑依赖昭和纸质档案和借调流程，不使用现代网络、监控或未来全知检索捷径。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "用途词和记录信息均被人物动作拆开呈现，段落长短有变化，技术词数量受控。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "约2600有效字符内完成‘假单源自旧格式→两年前旧录音→四次借调→同一指定短段’的大幅升级，第三章给出明确阶段兑现。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "CH002冒名者使用的‘音响技术确认’交接单仿照区文化资料室两三年前使用的旧格式，但当前三位编号并不属于当天正常出库序列。",
+            "区文化资料室两年前的纸质借调簿记录了一盘来自附近公民馆的夏季儿童联欢会‘录音二号’，其中第四项儿童独唱对应胖虎。",
+            "该旧录音在联欢会结束后半年多内被外部单位连续借调四次，分别留下音响波形确认、片段复核、高保真转录申请、对照资料制作等用途记录。",
+            "四次借调都不是整盘随意借阅，而是指向胖虎独唱节目中的同一指定短段；旧复写件明确写有‘与前次相同片段’。",
+            "资料室因外部借调隐私没有向孩子公开单位名称和经办人，但提供了可公开的查询回执和旧录音编号‘夏演二号—17’。",
+            "团队确认对胖虎声音的定向关注至少早于CH001当前事故两年，无法再解释为有人看到这两天异常后临时起意。"
+          ],
+          "debts_opened": [
+            "两年前四次借调胖虎旧录音的外部单位真实身份和目的仍未知。",
+            "两年前被反复指定的具体短段为何值得四次借调、是否包含与当前未分类结构相同现象仍未知。",
+            "CH002冒名取走当前磁带的人与两年前外部借调单位是否同一方或有关联，目前没有证据。",
+            "资料室总档中的两年前母带尚未获准播放，需要补公民馆活动记录和监护人同意。"
+          ],
+          "debts_resolved": [
+            "CH002假交接单为何看起来像真的获得部分解释：它仿照区文化资料室过去真实使用的旧式交接格式。"
+          ],
+          "character_state_changes": [
+            "胖虎从追查‘谁拿走昨天磁带’进一步推进到追问‘为什么两年前就有人反复指定我的歌’，开始把外部关注视为长期问题。",
+            "胖虎在得知儿童旧录音不能随意播放后没有强抢或要求破例，而是接受按现实手续申请。"
+          ],
+          "relationship_state_changes": [
+            "胖虎主动把唯一纸质查询回执交给哆啦A梦保管，表现出在样本和证据已失控后开始愿意把关键线索交给伙伴共同保存。"
+          ],
+          "knowledge_changes": [
+            "团队知道外部关注并非始于当前事故；至少两年前已有单位以正式借调链反复处理胖虎独唱的同一短段。",
+            "团队仍只知道‘反复指定同一短段’这一事实，不能据此断言两年前研究者已经掌握当前未知结构或未来技术。"
+          ],
+          "tasks_opened": [
+            "按资料室要求补齐公民馆活动记录和监护人同意，申请试听两年前‘夏演二号—17’母带。",
+            "继续追查旧借调四次的纸质手续、被遮去的外部单位以及其与CH002冒名者的关联。"
+          ],
+          "tasks_resolved": [
+            "CH002提出的‘次日携带复写单和编号到区文化资料室核验格式与来源’已完成。"
+          ],
+          "foreshadowing_opened": [
+            "旧借调用途从波形确认逐步升级到高保真转录和对照资料制作，暗示外部方不是普通保存录音，而是在长期做结构性处理。",
+            "四次记录都指向同一短段，为后续‘七秒关键片段’及第二样本比较提供历史根基。"
+          ],
+          "foreshadowing_resolved": [],
+          "promises_opened": [
+            "后续会通过取得旧母带、继续追纸质借调记录来揭示为什么同一短段被反复处理，而不是立刻用未来资料库给出完整答案。",
+            "当前冒名取带事件会和两年前正式借调历史逐步汇合，外部势力不再只是无名一次性偷带者。"
+          ],
+          "promises_resolved": [],
+          "causal_links_added": [
+            "CH002假单使用旧格式促使资料室工作人员查两年前纸质借调簿；这一查找发现胖虎在两年前夏季联欢会的旧录音曾被同一外部方向反复指定短段借调，从而把当前失窃事件升级为至少持续两年的外部关注线。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH003_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "aeab17382179713567ef1b870403fd0780fe3d3cff8c6e8e79a6021da3d21874",
+        "draft_sha256": "6720dea4f25588d7df2d38139bd9675dd8a98a7c76716a7c44357d939940aa02",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -606,18 +754,166 @@
       },
       "result": "PASS",
       "reasons": []
+    },
+    {
+      "chapter": "CH003",
+      "draft_path": "草稿/CH003_两年前，胖虎的歌被借了四次.md",
+      "task_path": "章节合同/CH003_CONTRACT.json",
+      "authorization_path": "章节授权/CH003_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH003_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2608,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "96b203f62679496272892f6c1cf56f6d743de809b5f5382e606d97b86a658960"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2608,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "纸质查档、柜台问答和儿童反应交错推进，关键结论均通过具体借调栏、复写件和查询回执呈现，没有把本章写成资料摘要。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH002假交接单和编号去区文化资料室核验；没有回到空地重做实验，也没有凭空恢复被盗当前磁带。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎强势、急于追问但仍是小学生式直接反应；得知旧录音需手续后接受去办，没有被写成成人侦探或突然沉郁。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "从假单格式确认推进到两年前旧录音，再升级到四次定向借调和‘与前次相同片段’，每一层都改变外部关注的时间尺度与性质。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章用现实纸质档案把当前事件和历史外部行动咬合，兑现‘事件先于规则’；没有独立拆章验证声音参数。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "仅借用原作角色和生活背景；旧借调体系、夏演二号—17、四次用途及具体事件均为本项目原创结构。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "悬疑依赖昭和纸质档案和借调流程，不使用现代网络、监控或未来全知检索捷径。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "用途词和记录信息均被人物动作拆开呈现，段落长短有变化，技术词数量受控。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "约2600有效字符内完成‘假单源自旧格式→两年前旧录音→四次借调→同一指定短段’的大幅升级，第三章给出明确阶段兑现。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "CH002冒名者使用的‘音响技术确认’交接单仿照区文化资料室两三年前使用的旧格式，但当前三位编号并不属于当天正常出库序列。",
+            "区文化资料室两年前的纸质借调簿记录了一盘来自附近公民馆的夏季儿童联欢会‘录音二号’，其中第四项儿童独唱对应胖虎。",
+            "该旧录音在联欢会结束后半年多内被外部单位连续借调四次，分别留下音响波形确认、片段复核、高保真转录申请、对照资料制作等用途记录。",
+            "四次借调都不是整盘随意借阅，而是指向胖虎独唱节目中的同一指定短段；旧复写件明确写有‘与前次相同片段’。",
+            "资料室因外部借调隐私没有向孩子公开单位名称和经办人，但提供了可公开的查询回执和旧录音编号‘夏演二号—17’。",
+            "团队确认对胖虎声音的定向关注至少早于CH001当前事故两年，无法再解释为有人看到这两天异常后临时起意。"
+          ],
+          "debts_opened": [
+            "两年前四次借调胖虎旧录音的外部单位真实身份和目的仍未知。",
+            "两年前被反复指定的具体短段为何值得四次借调、是否包含与当前未分类结构相同现象仍未知。",
+            "CH002冒名取走当前磁带的人与两年前外部借调单位是否同一方或有关联，目前没有证据。",
+            "资料室总档中的两年前母带尚未获准播放，需要补公民馆活动记录和监护人同意。"
+          ],
+          "debts_resolved": [
+            "CH002假交接单为何看起来像真的获得部分解释：它仿照区文化资料室过去真实使用的旧式交接格式。"
+          ],
+          "character_state_changes": [
+            "胖虎从追查‘谁拿走昨天磁带’进一步推进到追问‘为什么两年前就有人反复指定我的歌’，开始把外部关注视为长期问题。",
+            "胖虎在得知儿童旧录音不能随意播放后没有强抢或要求破例，而是接受按现实手续申请。"
+          ],
+          "relationship_state_changes": [
+            "胖虎主动把唯一纸质查询回执交给哆啦A梦保管，表现出在样本和证据已失控后开始愿意把关键线索交给伙伴共同保存。"
+          ],
+          "knowledge_changes": [
+            "团队知道外部关注并非始于当前事故；至少两年前已有单位以正式借调链反复处理胖虎独唱的同一短段。",
+            "团队仍只知道‘反复指定同一短段’这一事实，不能据此断言两年前研究者已经掌握当前未知结构或未来技术。"
+          ],
+          "tasks_opened": [
+            "按资料室要求补齐公民馆活动记录和监护人同意，申请试听两年前‘夏演二号—17’母带。",
+            "继续追查旧借调四次的纸质手续、被遮去的外部单位以及其与CH002冒名者的关联。"
+          ],
+          "tasks_resolved": [
+            "CH002提出的‘次日携带复写单和编号到区文化资料室核验格式与来源’已完成。"
+          ],
+          "foreshadowing_opened": [
+            "旧借调用途从波形确认逐步升级到高保真转录和对照资料制作，暗示外部方不是普通保存录音，而是在长期做结构性处理。",
+            "四次记录都指向同一短段，为后续‘七秒关键片段’及第二样本比较提供历史根基。"
+          ],
+          "foreshadowing_resolved": [],
+          "promises_opened": [
+            "后续会通过取得旧母带、继续追纸质借调记录来揭示为什么同一短段被反复处理，而不是立刻用未来资料库给出完整答案。",
+            "当前冒名取带事件会和两年前正式借调历史逐步汇合，外部势力不再只是无名一次性偷带者。"
+          ],
+          "promises_resolved": [],
+          "causal_links_added": [
+            "CH002假单使用旧格式促使资料室工作人员查两年前纸质借调簿；这一查找发现胖虎在两年前夏季联欢会的旧录音曾被同一外部方向反复指定短段借调，从而把当前失窃事件升级为至少持续两年的外部关注线。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH003_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "aeab17382179713567ef1b870403fd0780fe3d3cff8c6e8e79a6021da3d21874",
+        "draft_sha256": "6720dea4f25588d7df2d38139bd9675dd8a98a7c76716a7c44357d939940aa02",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "cf00ee08db354388c7200a7d4d9f159c89e9a5221bb476805b4a190d40c0cd96",
+  "fingerprint": "7d44da052980a2c01ef65cf21c179b0c1a93db53d80039e50b10e37ee722cc6e",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-21T13:36:16.081494+00:00",
+  "checked_at": "2026-09-21T13:44:28.575402+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "b8359da41dea50016ae05528834476a9a027238469158faa4881c7c9dc638ee2",
+  "project_state_sha256": "1e7bf7163845d4f2d6286893cb918c0e8da52078c402b9b0b03952522cb1fc1d",
   "runner_version": "unified-novel-dispatcher-0.2.0",
-  "machine_checkpoint_kind": "IN_PROGRESS",
-  "machine_checkpoint_due": false,
+  "machine_checkpoint_kind": "OPENING_THREE",
+  "machine_checkpoint_due": true,
   "server_codex_due": false,
   "formal_promotion_deferred": true
 }
