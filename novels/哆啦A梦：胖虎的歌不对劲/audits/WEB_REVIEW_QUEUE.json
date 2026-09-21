@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.1",
+  "project_id": "FANQIE-MALE-DORAEMON-GIAN-20260916-R1",
+  "branch": "novel/哆啦A梦：胖虎的歌不对劲",
+  "status": "READY_FOR_WEB_REVIEW",
+  "review_range": "CH001-CH010",
+  "context_range": "CH001-CH011",
+  "batch_size": 10,
+  "previous_batch_result": {
+    "source_commit": "e358b8a9d69a7a785c3a050e8a1d57c64522f240",
+    "fingerprint": "01c590969b0e077c81e18ad90ca0a27beb34a6ff9aa7556936b2cbef3ee4db9a",
+    "requested_range": "CH001-CH001",
+    "promoted_range": null,
+    "formal_until": 0,
+    "first_blocked_chapter": null,
+    "blocking_reasons": []
+  },
+  "evidence_binding": {
+    "schema_version": "1.0",
+    "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
+    "repair_required": false,
+    "chapter_bindings": {
+      "CH001": {
+        "draft_ref": "草稿/CH001_胖虎一开口，有人忘了转弯.md",
+        "status": "BOUND",
+        "raw_sha256": "49ccb55c30d9df48013742748b78e074745483689de1220e2ce55f5ece960fe6",
+        "byte_count": 7329,
+        "line_count": 227
+      }
+    },
+    "chapter_sha256": {
+      "CH001": "49ccb55c30d9df48013742748b78e074745483689de1220e2ce55f5ece960fe6"
+    },
+    "candidate_batch_sha256": "04fe5c4f06765b49e2447823caa5fc5416e42c3da75d7354476802f84e63aa38",
+    "requirements_sha256": null,
+    "expected_project_requirements_compliance": null,
+    "expected_web_session_handoffs": [],
+    "repair_order": [
+      "chapter_review_receipts",
+      "project_requirements_compliance",
+      "web_session_handoff",
+      "isolated_review"
+    ],
+    "rule": "Bind web evidence only after the final candidate draft bytes are committed; any later draft change invalidates downstream evidence."
+  }
+}

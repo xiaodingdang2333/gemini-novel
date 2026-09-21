@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
-  "status": "READY",
-  "range": null,
+  "status": "PASS",
+  "range": "CH001",
   "legacy_default": false,
   "chapter_title_gate_required": true,
   "config": {
@@ -31,8 +31,18 @@
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
   "project_requirements_effective_sha256": "bae96ba67c8a5b01e7288ed0a424b9d973b2e8ddc734259bd83368d2021984fa",
   "project_requirements_compliance": null,
-  "chapter_title_gate": null,
-  "ai_texture_scan": null,
+  "chapter_title_gate": {
+    "ref": "audits/CHAPTER_TITLE_GATE_CH001.json",
+    "sha256": "04f150c0ce88ce106d0fb7fb1b867527ea649bd1de801f4582fc5ee3707a2f9a",
+    "result": "PASS",
+    "warning_count": 0
+  },
+  "ai_texture_scan": {
+    "ref": "audits/AI_TEXTURE_SCAN_CH001.json",
+    "sha256": "655512690d0461f2a4f5846a1e7479b1de0f047ff1a408dac7757fbeea1a2a1a",
+    "result": "PASS",
+    "warning_count": 0
+  },
   "isolated_review": {
     "required": false,
     "reason": null,
@@ -41,8 +51,10 @@
   },
   "blocking_reasons": [],
   "warnings": [],
-  "chapter_sha256": {},
-  "receipt_ref": null,
-  "receipt_sha256": null,
-  "generated_at": "2026-09-21T12:25:55.665984+00:00"
+  "chapter_sha256": {
+    "CH001": "49ccb55c30d9df48013742748b78e074745483689de1220e2ce55f5ece960fe6"
+  },
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH001_50866fb8e4e8904e.json",
+  "receipt_sha256": "1282478a3370bca07d0150da4e833169ee70e71433ddc09db709dea6a7ed644f",
+  "generated_at": "2026-09-21T12:45:23.700915+00:00"
 }
