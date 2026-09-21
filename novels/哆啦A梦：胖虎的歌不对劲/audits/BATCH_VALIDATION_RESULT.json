@@ -2,9 +2,9 @@
   "schema_version": "1.1",
   "project_id": "FANQIE-MALE-DORAEMON-GIAN-20260916-R1",
   "branch": "novel/哆啦A梦：胖虎的歌不对劲",
-  "source_commit": "1bcc6f352c0f6ef083653f72f882a114031127ec",
-  "fingerprint": "28394cf4bb02e3859fb93937381bba1a3ac908d9339df2b24428d70740354a2c",
-  "requested_range": "CH001-CH004",
+  "source_commit": "1e8ebdd0485194a289a1c7c18f3e356c8db3eb32",
+  "fingerprint": "7f17d0e297c07eca57ead05a85f71dd454358b778ba13bc07dcae63d1020db14",
+  "requested_range": "CH001-CH005",
   "promoted_range": null,
   "formal_until_before": 0,
   "formal_until_after": 0,
@@ -633,9 +633,173 @@
         "byte_count": 7551,
         "line_count": 281
       }
+    },
+    {
+      "chapter": "CH005",
+      "draft_path": "草稿/CH005_胖虎只拿到一个“预留”.md",
+      "task_path": "章节合同/CH005_CONTRACT.json",
+      "authorization_path": "章节授权/CH005_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH005_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2355,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "08880a03559200ab819f788f17ee45893d136b91e314461e281e6dfdf6c3e8c9"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2355,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "训练信息通过报名条件、节拍器冲突、吹纸失败和大雄真实反馈承载，没有连续理论讲解；短段预扫已主动压到硬阈值以下。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH004胖虎主动询问节拍器与‘不能想唱就唱’，把这两个变化直接转化为现实小舞台资格目标，没有回退到强迫演唱会模式。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎仍急着上台、好面子、会瞪人和举拳头，但愿意按条件练习；拒绝自动修音的理由是‘站台上的是我’，符合其自尊而非突然高尚。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开篇立刻给节目空缺，中段出现资格限制与拒绝捷径，后半训练只做一次小进步，章末以‘预留’和后天复核形成倒计时。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "训练不以知识点为目标，而由现实节目位驱动；普通唱功、选择权和异常旁侧观察开始形成三线张力。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "机械节拍器、纸条练气和公民馆活动均为常识性场景；具体小舞台、复核条件、对话和行动为本项目原创。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有系统训练面板、数值升级或一键变强；一天内只有非常有限的节拍和气息改善。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "训练动作直观，儿童对白符合角色，专业术语极少；段落经过预扫调整后移动端可读。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "约2350有效字符内完成‘机会出现→安全条件→拒绝捷径→有限训练进步→预留节目位’完整推进，并挂出明确复核时间。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "公民馆周六儿童小舞台因一个节目临时取消空出一个位置，允许当天现场报名。",
+            "胖虎主动要求报名唱歌，管理员没有永久禁止，而是提出后天下午四点半复核三项基本条件：控制开头音量、跟住基本节拍、别人喊停时立即停。",
+            "儿童小舞台允许观众自由进出，静香确认听众不愿意听可以直接离开。",
+            "哆啦A梦提出未来自动音程修正夹可帮助上台，胖虎因不愿让道具替自己唱对而主动拒绝，只接受指出错误和普通训练。",
+            "胖虎开始使用木壳机械节拍器、薄纸条和秒表练普通唱功；第一天暴露开头过冲、抢拍、气息提前用完等问题。",
+            "胖虎在训练中能遵守哆啦A梦的‘停’指令，管理员因此确认最基本的安全停止能力已经具备。",
+            "第五次短句练习中，胖虎仍明显跑调，但开头没有直接冲出去、第二拍没有继续抢、气息能撑到末尾，出现有限真实进步。",
+            "大雄对胖虎说‘还没有好听’，但补充这次能听见节拍；胖虎没有强迫大雄把评价改成好听。",
+            "管理员在报名纸上写下‘预留’，只要胖虎后天下午复核时唱完半首、音量不失控、拍子不全乱、喊停就停，就保留周六节目位。",
+            "胖虎主动要求普通训练时先不看检测器灰色未分类栏，先把唱歌本身练好，异常由伙伴在旁侧记录。"
+          ],
+          "debts_opened": [
+            "胖虎是否能在后天下午复核前把当前有限进步稳定下来，尚未确定。",
+            "真实唱功改善与未分类结构是否存在稳定关系，当前刻意不在训练中追结论。",
+            "周六演出若最终成行，观众真实反应与异常影响如何区分成为新的阶段压力。"
+          ],
+          "debts_resolved": [
+            "CH004提出的‘胖虎接下来如何保留唱歌欲望又控制场合’获得具体行动答案：为现实演出资格进行普通唱功训练。",
+            "普通训练是否会被自动修音捷径替代得到否定答案：胖虎明确拒绝。"
+          ],
+          "character_state_changes": [
+            "胖虎从‘不能想唱就唱’进一步推进到‘为了真正上台，愿意接受明确安全条件并认真练普通唱功’。",
+            "胖虎第一次把‘别人说还不好听’作为可用反馈保留下来，而不是逼朋友改口。",
+            "胖虎开始主动把异常观察与唱功训练分开，先关注自己是否真的唱得更稳。"
+          ],
+          "relationship_state_changes": [
+            "管理员从单纯担心胖虎歌声风险转为给出可达成的上台条件，形成现实监督而非禁止。",
+            "大雄开始承担真实反馈者角色，敢直接说‘还没有好听’，胖虎虽不爽但接受。",
+            "哆啦A梦从提供未来捷径转为按胖虎要求只做普通训练辅助和旁侧检测。"
+          ],
+          "knowledge_changes": [
+            "团队确认胖虎的普通唱功问题可以通过常规训练拆成开头音量、节拍和气息等具体部分，而且一天内只能取得有限改善。",
+            "胖虎能在训练场景中按口头指令立即停下，为未来安全演唱提供一个可观察的普通行为基础。"
+          ],
+          "tasks_opened": [
+            "后天下午四点半完成公民馆上台资格复核，争取把‘预留’变成正式节目位。",
+            "继续普通训练并寻找不被强迫留下的真实听众反馈。"
+          ],
+          "tasks_resolved": [
+            "STAGE02开始条件完成：胖虎获得现实演出目标并正式进入普通唱功训练。"
+          ],
+          "foreshadowing_opened": [
+            "报名纸上的‘预留’形成明确倒计时，训练必须服务现实复核而不是无限拉长。",
+            "胖虎主动不看灰线，为后续真实唱功进步与异常效果可能不同步埋下对照。"
+          ],
+          "foreshadowing_resolved": [
+            "CH004文具店机械节拍器伏笔已兑现为CH005普通训练工具。"
+          ],
+          "promises_opened": [
+            "下一章将出现一份非强迫、非实验性质的真实听众反馈，而不是继续整章训练教程。",
+            "STAGE02的普通唱功成长会保持有限，不会短期把胖虎写成专业歌手。"
+          ],
+          "promises_resolved": [],
+          "causal_links_added": [
+            "CH004手推车险情使胖虎接受不能随时随地唱；公民馆小舞台空缺又保留了他的歌手欲望；管理员给出安全复核条件后，胖虎拒绝自动修音并开始普通训练，从而把风险限制转化成现实成长目标。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH005_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "905ccb57656ccc27fb8effae5ba9708f32f1dcfcfc72c07fdea287d7f4d795c3",
+        "draft_sha256": "43342cd560f24b98c3ee38fbcc69c7bdf940317f980ede209fe6d69b9e3e969e",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": [],
+      "draft_binding": {
+        "draft_ref": "草稿/CH005_胖虎只拿到一个“预留”.md",
+        "status": "BOUND",
+        "raw_sha256": "43342cd560f24b98c3ee38fbcc69c7bdf940317f980ede209fe6d69b9e3e969e",
+        "byte_count": 7375,
+        "line_count": 305
+      }
     }
   ],
-  "checked_at": "2026-09-21T16:01:12.859502+00:00",
+  "checked_at": "2026-09-21T16:07:55.257194+00:00",
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
@@ -668,15 +832,23 @@
         "raw_sha256": "0cfe0b375cbada7caea107a4e458b79367642a79654350926036229bc6f5e894",
         "byte_count": 7551,
         "line_count": 281
+      },
+      "CH005": {
+        "draft_ref": "草稿/CH005_胖虎只拿到一个“预留”.md",
+        "status": "BOUND",
+        "raw_sha256": "43342cd560f24b98c3ee38fbcc69c7bdf940317f980ede209fe6d69b9e3e969e",
+        "byte_count": 7375,
+        "line_count": 305
       }
     },
     "chapter_sha256": {
       "CH001": "49ccb55c30d9df48013742748b78e074745483689de1220e2ce55f5ece960fe6",
       "CH002": "66222e452422e4c0faccbf4b9f94593150386f4c1a6f14a0d1295cfdafdc6487",
       "CH003": "6720dea4f25588d7df2d38139bd9675dd8a98a7c76716a7c44357d939940aa02",
-      "CH004": "0cfe0b375cbada7caea107a4e458b79367642a79654350926036229bc6f5e894"
+      "CH004": "0cfe0b375cbada7caea107a4e458b79367642a79654350926036229bc6f5e894",
+      "CH005": "43342cd560f24b98c3ee38fbcc69c7bdf940317f980ede209fe6d69b9e3e969e"
     },
-    "candidate_batch_sha256": "9f6c2943f577177272a997b0200af91f13d12365c1bc58ddc1ce44679e6be630",
+    "candidate_batch_sha256": "b10fc8b047c03f35451de91acd6a2600a2d3d160132efe8929457eb1a0753d1a",
     "requirements_sha256": null,
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],
