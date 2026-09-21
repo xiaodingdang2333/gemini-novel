@@ -164,9 +164,11 @@
       "forbids": [
         "total_word_count_hard_gate",
         "total_volume_count_hard_gate",
-        "total_chapter_count_hard_gate"
+        "total_chapter_count_hard_gate",
+        "padding_story_to_reach_current_volume_planned_chapter_to"
       ],
-      "first_100k_story_engine_policy_ref": "workflow/current/FIRST_100K_STORY_ENGINE_POLICY.json"
+      "first_100k_story_engine_policy_ref": "workflow/current/FIRST_100K_STORY_ENGINE_POLICY.json",
+      "current_volume_chapter_range_semantics": "ROLLING_DETAIL_HORIZON_ONLY"
     },
     "STORY_STAGE": {
       "before": "CHAPTER_TASKS_FOR_STAGE",

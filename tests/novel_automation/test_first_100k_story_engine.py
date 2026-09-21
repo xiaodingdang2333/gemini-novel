@@ -88,6 +88,9 @@ class First100kStoryEngineTests(unittest.TestCase):
         policy=json.loads((ROOT/'workflow/current/ROLLING_PLAN_POLICY.json').read_text(encoding='utf-8'))
         self.assertNotIn('volume_count_range', policy['whole_book']['required'])
         self.assertEqual(set(policy['whole_book']['forbidden_hard_gates']), {'total_word_count','total_volume_count','total_chapter_count'})
+        self.assertEqual(policy['current_volume']['chapter_range_semantics'], 'ROLLING_DETAIL_HORIZON_NOT_VOLUME_LENGTH_QUOTA')
+        self.assertTrue(policy['current_volume']['no_padding_to_reach_planned_chapter_to'])
+        self.assertTrue(policy['current_volume']['unused_planned_chapters_may_be_discarded_when_story_goal_completes'])
 
 
 if __name__ == '__main__':

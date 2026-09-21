@@ -31,7 +31,11 @@
       "preferred": "每章在当前卷详细计划中显式给出 min/max",
       "machine_pointer_fallback": "current_volume.default_chapter_target_length",
       "fallback_rule": "仅当章节详细计划缺少重复的逐章数值时使用；必须显式给出有效 min/max，章节合同必须与解析后的有效范围一致。"
-    }
+    },
+    "chapter_range_semantics": "ROLLING_DETAIL_HORIZON_NOT_VOLUME_LENGTH_QUOTA",
+    "no_padding_to_reach_planned_chapter_to": true,
+    "unused_planned_chapters_may_be_discarded_when_story_goal_completes": true,
+    "rule": "当前卷逐章范围只是滚动细化窗口，用于给近期章节提供具体任务，不代表这一卷必须写满这些章节；若卷目标提前完成，应立即重规划并停止填充，禁止为了到达 chapter_to 而增加实验、解释、过渡或重复剧情。"
   },
   "next_volume": {
     "lock": "GROUP_LEVEL_LOCK",
