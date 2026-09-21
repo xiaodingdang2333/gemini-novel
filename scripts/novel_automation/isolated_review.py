@@ -144,6 +144,7 @@ def _find_optional_context(
         project_root / "工程元数据/BOOK_VOICE_CARD.json", project_root / "工程元数据/PUBLICATION_PACKAGE.json",
         project_root / "工程元数据/CONTINUITY_STATE.json", project_root / "工程元数据/长期记忆.json",
         project_root / "工程元数据/批次工作记忆.json", project_root / "全书总纲.md",
+        project_root / "工程元数据/FIRST_100K_STORY_ENGINE.json",
         project_root / "L1_卷层/CURRENT_VOLUME.json",
         project_root / "发布资料/简介.md", project_root / "发布资料/书名与作者.md",
     ]
@@ -239,6 +240,7 @@ def _review_instruction(
 必须同时检查人物状态和关系、人物知识边界、未完成任务、未回收伏笔、重要承诺、重大因果链、节奏拖沓或冲刺失衡、重复套路、爽点与承诺兑现、原创风险、来源污染、机械化文字，以及同人项目适用时的人物还原度。
 
 若资料包包含 `L2_读者体验` 阶段体验卡，必须在现有 promise_delivery 与 pacing_and_repetition 维度内完成期待—兑现账：明确本阶段让读者期待什么、通过哪些实质信号推进、当前十章兑现了什么、哪些问题有充分因果理由延后、读者看完后知道/相信/担心/判断发生了什么变化，以及下一期待是否自然。不得强迫所有题材使用隐藏底牌、打脸、围观震惊或每章反转模板。
+若资料包包含 `工程元数据/FIRST_100K_STORY_ENGINE.json`，必须把它当作前10万字剧情密度硬约束，在 causality_progression 与 pacing_and_repetition 中逐章检查：每章除增加知识外是否还改变了故事状态；是否出现连续两章以上以实验、查资料、看记录、解释规则为主体却没有实质事件；规则证明是否依附真实事件而非独立成章；外部人物/世界是否能主动制造压力；十章内是否有多个实质兑现而不只是铺垫。若某章删掉后只会少知道一条设定而人物目标、关系、风险、资源、线索控制权和外部局势都不变，应视为剧情推进不足；若连续出现此类章节，pacing_and_repetition 不得 PASS。
 chapter_title_quality（章节标题质量）是强制维度：必须把当前十章标题单独作为目录并排审查，再回看对应完整正文，检查标题是否真实抓住本章值得记忆的事件/冲突/异常/反差/结果，是否具有区分度与点击欲，长短与句式是否自然错落，是否出现摘要腔、会议纪要腔、连续同模板、标题党或严重剧透。标题问题不能被其他维度高质量抵消。
 如果正文无独立问题而仅标题失败，minimal_revision 只能要求修改标题，不得要求重写已经通过的正文。
 若当前节点同时是卷末，不得请求新增服务器智能审核，应把卷末深审范围并入本次审核。

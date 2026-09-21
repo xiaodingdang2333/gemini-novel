@@ -45,7 +45,6 @@
       "required_hard_constraints_after_blank_slate_gate": [
         "target_platform",
         "channel",
-        "minimum_word_count",
         "forbidden_elements",
         "success_definition"
       ],
@@ -105,7 +104,10 @@
       "owner": "EXECUTOR_THEN_USER",
       "human_decision": "MASTER_PLAN_CONFIRMATION",
       "blank_slate_concrete_core_required": true,
-      "creative_core_unresolved_result": "FAIL_CLOSED"
+      "creative_core_unresolved_result": "FAIL_CLOSED",
+      "first_100k_story_engine_gate_required": true,
+      "first_100k_story_engine_policy_ref": "workflow/current/FIRST_100K_STORY_ENGINE_POLICY.json",
+      "total_word_volume_chapter_count_gates_forbidden": true
     },
     {
       "id": "P5",
@@ -171,10 +173,12 @@
     "project_brief_immutable_after_bootstrap": true
   },
   "planning_lock": {
-    "whole_book": "STRONG_CORE_LOCK",
+    "whole_book": "CORE_ROUTE_LOCK_NO_TOTAL_COUNT",
     "current_volume": "STRONG_CHAPTER_LOCK",
     "next_volume": "GROUP_LEVEL_LOCK",
-    "future_volumes": "DIRECTION_ONLY_LOCK"
+    "future_volumes": "DIRECTION_ONLY_LOCK",
+    "first_100k_story_engine": "HARD_TRACTION_AND_ENGINE_LOCK",
+    "total_word_volume_chapter_counts": "NON_BINDING_ESTIMATE_ONLY_OR_OMITTED"
   },
   "seven_step_location": "P5_CURRENT_VOLUME_STORY_STAGE_DESIGN",
   "seven_step_groups": [
@@ -457,5 +461,6 @@
       "NO_MANDATORY_CROWD_SHOCK_REACTION",
       "NO_ARTIFICIAL_ANSWER_DELAY_FOR_RETENTION"
     ]
-  }
+  },
+  "first_100k_story_engine_policy": "workflow/current/FIRST_100K_STORY_ENGINE_POLICY.json"
 }

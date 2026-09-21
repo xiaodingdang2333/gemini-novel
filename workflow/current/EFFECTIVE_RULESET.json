@@ -21,7 +21,7 @@
     "server-integration/schemas/server-write-request.schema.json",
     "server-integration/schemas/project-upload-fields.schema.json"
   ],
-  "required_rule_file_count": 207,
+  "required_rule_file_count": 212,
   "required_rule_files": [
     {
       "path": ".github/workflows/long-batch-execution-policy.yml",
@@ -131,7 +131,7 @@
     {
       "path": "scripts/novel_automation/isolated_review.py",
       "role": "runtime",
-      "git_blob_sha": "a25df2e638d482863a975869114dec09cd74c0bc"
+      "git_blob_sha": "295eba60d301a719d79c1f2ee8e1f4ef7ea0dcf6"
     },
     {
       "path": "scripts/novel_automation/isolated_review_resilience.py",
@@ -244,6 +244,11 @@
       "git_blob_sha": "d037720f84a79dc5e7d16f888724634879c45290"
     },
     {
+      "path": "scripts/novel_quality_runtime/first_100k_story_engine.py",
+      "role": "runtime",
+      "git_blob_sha": "0d954af7a7ac2e18b9a0276afdf17fc3f11b90f9"
+    },
+    {
       "path": "scripts/novel_quality_runtime/isolated_codex_cli.py",
       "role": "runtime",
       "git_blob_sha": "6924fff39790fcfb21e2a4dc8027f3d3a39bf942"
@@ -266,7 +271,7 @@
     {
       "path": "scripts/novel_quality_runtime/rebuild_effective_ruleset.py",
       "role": "runtime",
-      "git_blob_sha": "f7e6dd2a01d461d209f4ce8b95cec72513abadc0"
+      "git_blob_sha": "e13f56317943500d6abf51e26bb0478350223bf6"
     },
     {
       "path": "scripts/novel_quality_runtime/review_evidence.py",
@@ -349,6 +354,11 @@
       "git_blob_sha": "4fa27ae2f65c4313203db886b443d408606bc2e9"
     },
     {
+      "path": "scripts/novel_quality_runtime/validate_first_100k_story_engine.py",
+      "role": "runtime",
+      "git_blob_sha": "89838b9c2959cbee4aefadbc78f58cfd8fd380d6"
+    },
+    {
       "path": "scripts/novel_quality_runtime/validate_long_batch_execution_policy.py",
       "role": "runtime",
       "git_blob_sha": "56f242bdc005e04e6e0de6108ea55522dc9fa399"
@@ -371,12 +381,12 @@
     {
       "path": "scripts/novel_quality_runtime/validate_master_plan_lock.py",
       "role": "runtime",
-      "git_blob_sha": "5c66dde7d59e5f3dad2d47e18f932133bf1270c3"
+      "git_blob_sha": "902cc1341e68ea5065a1119bd940cbcad5c0b398"
     },
     {
       "path": "scripts/novel_quality_runtime/validate_project_phase_gate.py",
       "role": "runtime",
-      "git_blob_sha": "74ba16629380f630c95cf10eb6e5aa806f49c307"
+      "git_blob_sha": "226c4d01fe2c44afebf53a82826e1d35d90a0594"
     },
     {
       "path": "scripts/novel_quality_runtime/validate_project_state.py",
@@ -532,6 +542,11 @@
       "path": "tests/novel_automation/test_editorial_readiness.py",
       "role": "test",
       "git_blob_sha": "aaedb5bcc07a483761d120526b193dffceaf91b2"
+    },
+    {
+      "path": "tests/novel_automation/test_first_100k_story_engine.py",
+      "role": "test",
+      "git_blob_sha": "074a9b0e9e657605f503109559308fa6b541dbf3"
     },
     {
       "path": "tests/novel_automation/test_git_review_receipt.py",
@@ -794,6 +809,16 @@
       "git_blob_sha": "5a9e91478cbe8151ba9a1f70d62b1a1d7396e2b2"
     },
     {
+      "path": "workflow/current/FIRST_100K_STORY_ENGINE.schema.json",
+      "role": "schema",
+      "git_blob_sha": "4e40c2395260ffe7a3d364f90e4f077e4bcbc3af"
+    },
+    {
+      "path": "workflow/current/FIRST_100K_STORY_ENGINE_POLICY.json",
+      "role": "machine_policy",
+      "git_blob_sha": "341245608b8653efc3b4b90537d23a1e6261ca31"
+    },
+    {
       "path": "workflow/current/GIT_REVIEW_RECEIPT.schema.json",
       "role": "schema",
       "git_blob_sha": "ff09f1cbc69834873a9dd89f0b19da081b950ecf"
@@ -806,7 +831,7 @@
     {
       "path": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
       "role": "policy",
-      "git_blob_sha": "a00a203288e951c46b554316c72d9616330c80ea"
+      "git_blob_sha": "9031bd9e833ef09281418428c54053591700b57b"
     },
     {
       "path": "workflow/current/ISOLATED_CODEX_REVIEW_RECEIPT.schema.json",
@@ -856,7 +881,7 @@
     {
       "path": "workflow/current/MACHINE_GATES.json",
       "role": "machine_gates",
-      "git_blob_sha": "69441c0011914b012c2fdb5d723b62b60c62079c"
+      "git_blob_sha": "1e049b8fe7e910718cfbd235d5bcdb8a4226194a"
     },
     {
       "path": "workflow/current/MARKET_KB_COVERAGE_GATE.json",
@@ -881,7 +906,7 @@
     {
       "path": "workflow/current/MASTER_PLAN_LOCK.schema.json",
       "role": "schema",
-      "git_blob_sha": "8fa2bc4054333e445769095fd8d55a4d23518559"
+      "git_blob_sha": "0167a9b05f20ac4bd4a54305995a35152f42ff85"
     },
     {
       "path": "workflow/current/MIGRATION_RECEIPT.schema.json",
@@ -916,7 +941,7 @@
     {
       "path": "workflow/current/PROJECT_BRIEF.schema.json",
       "role": "schema",
-      "git_blob_sha": "515a2e4f3b2912051966b3746ec3a8426bbf9f36"
+      "git_blob_sha": "1eb36b720d757709aff400ac6dfde4c016ca86e3"
     },
     {
       "path": "workflow/current/PROJECT_LAYOUT_STANDARD.json",
@@ -986,7 +1011,7 @@
     {
       "path": "workflow/current/ROLLING_PLAN_POLICY.json",
       "role": "policy",
-      "git_blob_sha": "e4ce3d9bbab55bae45d73708d10eb93aa14dd2b2"
+      "git_blob_sha": "0496e161a15b86758207349b85c944ab54f7747a"
     },
     {
       "path": "workflow/current/SAMPLE_COVERAGE_CHECK.schema.json",
@@ -1031,12 +1056,12 @@
     {
       "path": "workflow/current/WORKFLOW_CURRENT.json",
       "role": "machine_workflow_entry",
-      "git_blob_sha": "0de1c5607d104061c316841db7e9fcf3ebca4520"
+      "git_blob_sha": "ae2a1b03d43d3ec815762f9a99deefda09de5ea7"
     },
     {
       "path": "workflow/current/WORKFLOW_CURRENT.md",
       "role": "human_workflow_entry",
-      "git_blob_sha": "6b847d322e3a1c7179318f1009a13261bd6d520d"
+      "git_blob_sha": "85b81cff67da05c7a1793869a076f03b08c05ed9"
     },
     {
       "path": "workflow/current/WORKFLOW_MIGRATION_POLICY.json",
@@ -1046,7 +1071,7 @@
     {
       "path": "workflow/current/WORKFLOW_STATE_MACHINE.json",
       "role": "workflow_state_machine",
-      "git_blob_sha": "becf4bbece1fd3dc3a989ae09f349699ecbc88b5"
+      "git_blob_sha": "a6241fed2f5184e5fa92ef0c5a3a448eddd2655c"
     },
     {
       "path": "workflow/current/当前流程.md",

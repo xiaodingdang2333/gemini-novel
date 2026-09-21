@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "FIRST_100K_STORY_ENGINE_1_0",
+  "workflow_version": "4.1.0",
+  "status": "CANONICAL_ACTIVE",
+  "effective_at": "2026-09-21T00:00:00+08:00",
+  "purpose": "把长篇规划门禁从总字数/总卷数/总章节数改为前10万字的剧情吸引力与可持续故事发动机。10万字是开篇规划检查窗口，不是全书目标字数。",
+  "artifact_ref": "工程元数据/FIRST_100K_STORY_ENGINE.json",
+  "applicability": {
+    "new_projects_confirmed_at_or_after_effective_at": "REQUIRED",
+    "older_projects": "REQUIRED_WHEN_EXPLICITLY_REPLANNED_OR_ARTIFACT_OPTED_IN",
+    "total_word_count_gate": "FORBIDDEN",
+    "total_volume_count_gate": "FORBIDDEN",
+    "total_chapter_count_gate": "FORBIDDEN"
+  },
+  "planning_horizon": {
+    "words": 100000,
+    "semantics": "EARLY_STORY_QUALITY_WINDOW_NOT_TOTAL_BOOK_TARGET",
+    "bands": [
+      "0-20000",
+      "20000-40000",
+      "40000-60000",
+      "60000-80000",
+      "80000-100000"
+    ]
+  },
+  "hard_story_rules": {
+    "every_chapter_must_change_story_state": true,
+    "max_consecutive_analysis_or_experiment_dominant_chapters": 1,
+    "pure_rule_proof_chapter_forbidden": true,
+    "setting_or_rule_proof_must_ride_on_story_event": true,
+    "five_chapter_window_min_irreversible_or_external_event": 1,
+    "ten_chapter_window_requires_multiple_payoffs_not_setup_only": true,
+    "external_actor_or_world_must_be_able_to_initiate_events": true
+  },
+  "required_engine_dimensions": [
+    "core_loop",
+    "external_pressure_source",
+    "escalation_rule",
+    "character_cost_rule",
+    "event_over_explanation_rule"
+  ],
+  "required_band_fields": [
+    "dominant_event_chain",
+    "story_state_change",
+    "new_pressure",
+    "payoff_or_reversal",
+    "reader_pull"
+  ],
+  "engine_sufficiency_test_required_true": [
+    "can_generate_conflict_without_exposition_only_chapters",
+    "external_actor_can_initiate_events",
+    "protagonist_choices_create_costs",
+    "relationship_or_goal_changes_recur",
+    "first_100k_has_multiple_payoffs_not_only_setup"
+  ],
+  "planning_principle": "宁可故事自然结束在几十万字，也不为满足体量拆章、重复验证或灌水。章节数量和总字数只能由剧情完成度自然产生。"
+}

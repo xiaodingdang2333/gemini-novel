@@ -11,6 +11,7 @@ from typing import Any
 
 from workflow_common import compatible_project_workflow_versions, load_version, project_workflow_version, read_json
 from reader_experience import validate_stage_reader_experience_file, validate_chapter_reader_experience_binding
+from first_100k_story_engine import load_and_validate as validate_first_100k_story_engine
 
 
 def sha256(path: Path) -> str:
@@ -122,15 +123,37 @@ def main() -> int:
     outline = project / outline_ref
     add("MASTER_OUTLINE_EXISTS", outline.is_file(), outline_ref)
     refs = lock.get("volume_plan_refs") or []
-    add("VOLUME_REF_COUNT", isinstance(refs, list) and len(refs) == int(lock.get("planned_total_volumes", -1)), refs)
+    add(
+        "VOLUME_REFS_VALID_PLANNING_HORIZON",
+        isinstance(refs, list) and bool(refs) and all(isinstance(ref, str) and bool(ref.strip()) for ref in refs),
+        refs,
+    )
     for ref in refs if isinstance(refs, list) else []:
         add(f"VOLUME_EXISTS:{ref}", (project / ref).is_file(), ref)
-    word_range = lock.get("planned_total_word_count_range") or {}
-    add("TOTAL_WORD_RANGE_VALID", int(word_range.get("min", 0) or 0) > 0 and int(word_range.get("max", 0) or 0) >= int(word_range.get("min", 0) or 0), word_range)
-    add("PLANNED_TOTAL_CHAPTERS_VALID", int(lock.get("planned_total_chapters", 0) or 0) > 0, lock.get("planned_total_chapters"))
+
+    # Total book size fields are legacy/non-binding metadata only. They are intentionally
+    # not validated as gates: no minimum/target total words, volume count, or chapter count.
+    brief_path = project / "工程元数据/PROJECT_BRIEF.json"
+    brief = read_json(brief_path) if brief_path.is_file() else {}
+    first_100k_ref, first_100k_errors = validate_first_100k_story_engine(
+        root=root,
+        project=project,
+        project_id=project_id,
+        project_workflow_version=project_version,
+        brief=brief,
+        master_lock=lock,
+        static=project_json,
+    )
+    add(
+        "FIRST_100K_STORY_ENGINE_PASS",
+        not first_100k_errors,
+        {"ref": first_100k_ref, "errors": first_100k_errors},
+    )
 
     locked = lock.get("locked_file_sha256") or {}
     expected_refs = [outline_ref, *refs]
+    if first_100k_ref:
+        expected_refs.append(first_100k_ref)
     for ref in expected_refs:
         if not ref:
             continue
@@ -198,16 +221,23 @@ def main() -> int:
         expected_next = refs[current_index + 1] if current_index + 1 < len(refs) else ""
         expected_future = refs[current_index + 2:]
         terminal_volume = current.get("terminal_volume") is True
-        if expected_next:
-            add("CURRENT_VOLUME_NOT_TERMINAL_BEFORE_LAST_LOCKED_VOLUME", not terminal_volume, terminal_volume)
-            add("NEXT_VOLUME_PLAN_EXISTS", bool(next_ref) and (project / next_ref).is_file(), next_ref)
-            add("NEXT_VOLUME_DETAIL_LEVEL_ACCEPTED", next_volume.get("detail_level") in {"GROUP_LEVEL_LOCK","LEGACY_FULL_DETAIL_SUPERSET_OF_GROUP_LOCK"}, next_volume.get("detail_level"))
-        else:
-            add("FINAL_LOCKED_VOLUME_EXPLICIT_TERMINAL", terminal_volume, terminal_volume)
+
+        if terminal_volume:
             add("TERMINAL_VOLUME_NEXT_VOLUME_EMPTY", raw_next_volume is None, raw_next_volume)
             add("TERMINAL_VOLUME_FUTURE_VOLUMES_EMPTY", not future_refs, future_refs)
-        add("NEXT_VOLUME_REF_FOLLOWS_CURRENT", next_ref == expected_next, {"expected": expected_next, "actual": next_ref})
-        add("FUTURE_VOLUME_REFS_EXACT", future_refs == expected_future, {"expected": expected_future, "actual": future_refs})
+        elif expected_next:
+            add("CURRENT_VOLUME_NOT_TERMINAL_WITH_KNOWN_NEXT_VOLUME", True, terminal_volume)
+            add("NEXT_VOLUME_PLAN_EXISTS", bool(next_ref) and (project / next_ref).is_file(), next_ref)
+            add("NEXT_VOLUME_DETAIL_LEVEL_ACCEPTED", next_volume.get("detail_level") in {"GROUP_LEVEL_LOCK","LEGACY_FULL_DETAIL_SUPERSET_OF_GROUP_LOCK"}, next_volume.get("detail_level"))
+            add("NEXT_VOLUME_REF_FOLLOWS_CURRENT", next_ref == expected_next, {"expected": expected_next, "actual": next_ref})
+            add("FUTURE_VOLUME_REFS_EXACT", future_refs == expected_future, {"expected": expected_future, "actual": future_refs})
+        else:
+            # The planning horizon may intentionally stop at the current volume. This is
+            # not a declaration that the book must end here and does not create a total-volume gate.
+            add("OPEN_ENDED_PLANNING_HORIZON_ALLOWED", raw_next_volume is None and not future_refs, {
+                "next_volume": raw_next_volume,
+                "future_volumes": future_refs,
+            })
 
     stage_files = sorted((project / "L2_故事阶段").glob(f"{current.get('volume_id')}_STAGE*.json")) if (project / "L2_故事阶段").is_dir() else []
     add("CURRENT_VOLUME_STORY_STAGES_EXIST", bool(stage_files), [path.name for path in stage_files])

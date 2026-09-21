@@ -52,6 +52,7 @@
     "long_term_memory",
     "batch_working_memory",
     "locked_master_plan",
+    "first_100k_story_engine_plan",
     "current_volume_plan",
     "current_story_stage",
     "current_story_stage_reader_experience",
@@ -196,5 +197,29 @@
     "override_authority": "OWNER_EXPLICIT_INSTRUCTION_REQUIRED",
     "receipt_must_record_actual_profile": true,
     "purpose": "All novels use Luna/max for isolated strong review by default; a different profile is permitted only when the owner explicitly instructs it for that review."
+  },
+  "first_100k_story_progression_review": {
+    "applies_when_artifact_present": true,
+    "extra_model_call": false,
+    "fold_into_dimensions": [
+      "causality_progression",
+      "pacing_and_repetition",
+      "promise_delivery"
+    ],
+    "must_block_when": [
+      "two_or_more_consecutive_chapters_are_analysis_experiment_or_record_review_dominant_without_material_story_event",
+      "a_chapter_exists_only_to_prove_a_setting_rule_and_removing_it_changes_only_reader_knowledge_not_story_state",
+      "ten_chapter_range_is_setup_or_rule_validation_heavy_without_multiple_material_payoffs",
+      "external_pressure_never_initiates_events_and_protagonists_only_run_self_designed_tests"
+    ],
+    "must_assess": [
+      "each_chapter_material_story_state_change",
+      "event_density",
+      "external_actor_or_world_initiated_pressure",
+      "irreversible_consequence_or_relationship_goal_change",
+      "rule_exposition_embedded_in_story_events",
+      "reader_pull_at_chapter_end",
+      "first_100k_engine_sufficiency"
+    ]
   }
 }
