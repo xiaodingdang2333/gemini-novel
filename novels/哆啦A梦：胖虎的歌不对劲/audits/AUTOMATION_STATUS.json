@@ -3,17 +3,17 @@
   "project_id": "FANQIE-MALE-DORAEMON-GIAN-20260916-R1",
   "project_path": "novels/哆啦A梦：胖虎的歌不对劲",
   "branch": "novel/哆啦A梦：胖虎的歌不对劲",
-  "input_commit": "a8ce4eb870f568c93e44761fd1d45e1b7c23782e",
-  "source_commit": "a8ce4eb870f568c93e44761fd1d45e1b7c23782e",
+  "input_commit": "d40169b4c5640e2e6dd7fe3de087de5124df1c8a",
+  "source_commit": "d40169b4c5640e2e6dd7fe3de087de5124df1c8a",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.1.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 0,
   "formal_until_after": 0,
-  "discovered_range": "CH001-CH006",
-  "requested_range": "CH001-CH006",
-  "processed_range": "CH001-CH006",
+  "discovered_range": "CH001-CH007",
+  "requested_range": "CH001-CH007",
+  "processed_range": "CH001-CH007",
   "promoted_range": null,
   "status": "MACHINE_CHECKED",
   "first_blocked_chapter": null,
@@ -918,6 +918,167 @@
         "receipt_path": "章节审查/CH006_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "0ee400da6bfb114a2f75e33716ab165e713abe431a54aad56178e6ee8bf2e0e3",
         "draft_sha256": "91a1f6f95383a1bfe6599864548e0f626838f561956c0655ebf6dba06fe43ad1",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH007",
+      "draft_path": "草稿/CH007_四次借调都只要七秒.md",
+      "task_path": "章节合同/CH007_CONTRACT.json",
+      "authorization_path": "章节授权/CH007_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH007_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2323,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "d32d5a66a5f10b22a5c7d78ae3554f5b6da13144f834706f5389d2f4b3ccf3de"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2323,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "旧母带先提供可听见的七秒现场变化，四张处理副联随后出现，信息由声音事件和纸面证据双重承载，没有写成单纯档案摘要。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "准确承接CH003旧母带申请任务和四次借调记录，同时不打断CH005-006真实练歌线；本章没有让胖虎现场重唱或重新做实验。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎听旧录音会因小夫评价恼火，但没有长时间纠缠；发现七秒和B后立刻把注意力转到‘为什么是我的’和证据记录，符合当前成长轨迹。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "前半用母带七秒异常安静形成感官兑现，后半四次处理单逐级升级，最终以‘对照样带B’抛出新悬念，章节状态变化明确。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "调查不是再测参数，而是让两年前的真实现场录音重新发生一次；七秒数字来自普通秒表和旧纸面记录，保留昭和时代质感。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "七秒旧母带、四次处理用途、对照样带B和具体对话均为本项目原创事件链。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有直接套用超能力研究所或实验体揭密模板；第二样本只以纸面备注出现，不越级揭露。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "处理单密集段已合并为正常叙事段落，最长连续短段11，术语控制在读者可直接理解范围。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "约2320有效字符内兑现母带试听、七秒异常安静、四次定向处理和第二样本四级升级，悬疑推进显著。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "胖虎取得家长同意书和公民馆活动记录后，区文化资料室允许六人组在现场试听两年前母带‘夏演二号—17’，原带不得带出。",
+            "两年前录音中，胖虎演唱到第四项中段时，原本持续存在的说话声、椅子声和小动作在约七秒内同时显著减少，但胖虎自己的歌声始终连续，没有断带或突然加大音量。",
+            "资料室用普通机械秒表确认该异常安静持续约七秒多一点，第二次播放时同一现场变化再次清楚出现。",
+            "母带袋内保存四次旧借调处理副联，四次全部锁定同一段七秒，而非整首歌曲。",
+            "四次处理用途依次包含指定段复制、波形放大确认、高保真重新转录，以及最后一次的指定段对照图。",
+            "第四次处理副联首次出现手写备注‘与对照样带B并列’，证明外部方曾把胖虎的七秒片段与另一份声音样带做并列比较。",
+            "资料室现有副联没有写对照样带B来源，且无法确认该样带是否保存在本资料室。",
+            "出木杉做出最小证据判断：四次都锁同一七秒，说明外部方关注的不是胖虎整首歌的难听程度，而是该短段中某个值得重复比较的特征。",
+            "大雄在本子上记录‘七秒’‘四次’‘对照样带B’，调查目标正式从单纯追冒名取带者升级到追查七秒特征与第二样本。"
+          ],
+          "debts_opened": [
+            "对照样带B的来源、声音内容、持有人与胖虎样本的关系完全未知。",
+            "外部方为什么对同一七秒连续进行复制、放大、高保真转录和对照，真实研究目标仍未知。",
+            "两年前现场约七秒异常安静与当前未分类结构是否属于同一现象，尚未由未来检测器直接比对确认。",
+            "CH002冒名取走当前磁带的人是否知道七秒与对照样带B，目前只有胖虎的合理怀疑，没有直接证据。"
+          ],
+          "debts_resolved": [
+            "CH003‘两年前四次借调究竟是否都指同一短段’获得确认：四次处理副联全部锁定同一七秒。",
+            "CH003‘旧母带是否能取得并试听’任务完成。"
+          ],
+          "character_state_changes": [
+            "胖虎面对自己两年前旧录音时仍会因被说难听而恼火，但很快把注意力转向七秒和第二样本，没有把章节重新拉回自尊争吵。",
+            "胖虎对证据记录变得更认真，主动要求大雄把‘与对照样带B并列’‘七秒’和‘四次’一个字都别抄错。"
+          ],
+          "relationship_state_changes": [
+            "出木杉首次在当前R2主线中承担简短证据判断角色，但只帮助压缩结论，不接管调查。",
+            "大雄继续承担纸面记录者角色，胖虎开始依赖其准确保存关键外部证据。"
+          ],
+          "knowledge_changes": [
+            "团队确认两年前现场就存在一次可直接从母带听出的约七秒集体安静，时间早于当前所有调查。",
+            "团队确认外部研究对象是被精确切出的同一七秒，而不是胖虎整首歌或一般录音质量。",
+            "团队首次知道外部方曾将胖虎七秒片段与另一份声音样带并列比较，但不知道第二样本任何来源信息。"
+          ],
+          "tasks_opened": [
+            "追查‘对照样带B’在旧借调链中的来源、编号或去向。",
+            "继续寻找能够把当前失窃磁带与两年前七秒研究链直接连接起来的纸质证据。",
+            "在不现场复现的前提下，后续找机会比较两年前七秒与当前异常记录是否存在同源特征。"
+          ],
+          "tasks_resolved": [
+            "完成两年前‘夏演二号—17’母带试听。",
+            "确认四次旧借调处理是否集中同一短段。"
+          ],
+          "foreshadowing_opened": [
+            "‘对照样带B’成为第二声音样本的首个实体纸面证据，为后续外部研究链扩展到不止胖虎一人埋下伏笔。",
+            "七秒现场异常安静与当前注意偏移事件形成跨两年的现象呼应，但暂不宣称机制相同。"
+          ],
+          "foreshadowing_resolved": [
+            "CH003关于四次借调都指向同一短段的伏笔被兑现为明确七秒。",
+            "CH003关于‘对照资料制作’的含糊记录被兑现为‘与对照样带B并列’。"
+          ],
+          "promises_opened": [
+            "后续外部研究线将围绕‘七秒里有什么’和‘B是什么’推进，而不是再重复证明胖虎声音有异常。",
+            "第二样本会逐步揭露来源，但不会在本阶段立刻给出完整身份或机制。"
+          ],
+          "promises_resolved": [
+            "STAGE02承诺CH007把外部研究从模糊借调升级为定向七秒与第二样本，已完成。"
+          ],
+          "causal_links_added": [
+            "CH003发现四次旧借调后，团队补齐手续取得母带试听资格；现场七秒异常安静与母带袋内四张处理副联互相印证，最终从第四张‘与对照样带B并列’把调查目标升级到七秒特征和第二样本。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH007_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "260125064786acf198198f7ad3d9804242b413d51b9391c5ec2ed3db3c6a24d8",
+        "draft_sha256": "ce36626996261a13cae787a48094ce492ddade74c2a6dfe8e3c0cd6b9ce16434",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -1830,15 +1991,176 @@
       },
       "result": "PASS",
       "reasons": []
+    },
+    {
+      "chapter": "CH007",
+      "draft_path": "草稿/CH007_四次借调都只要七秒.md",
+      "task_path": "章节合同/CH007_CONTRACT.json",
+      "authorization_path": "章节授权/CH007_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH007_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2323,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "d32d5a66a5f10b22a5c7d78ae3554f5b6da13144f834706f5389d2f4b3ccf3de"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2323,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "旧母带先提供可听见的七秒现场变化，四张处理副联随后出现，信息由声音事件和纸面证据双重承载，没有写成单纯档案摘要。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "准确承接CH003旧母带申请任务和四次借调记录，同时不打断CH005-006真实练歌线；本章没有让胖虎现场重唱或重新做实验。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎听旧录音会因小夫评价恼火，但没有长时间纠缠；发现七秒和B后立刻把注意力转到‘为什么是我的’和证据记录，符合当前成长轨迹。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "前半用母带七秒异常安静形成感官兑现，后半四次处理单逐级升级，最终以‘对照样带B’抛出新悬念，章节状态变化明确。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "调查不是再测参数，而是让两年前的真实现场录音重新发生一次；七秒数字来自普通秒表和旧纸面记录，保留昭和时代质感。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "七秒旧母带、四次处理用途、对照样带B和具体对话均为本项目原创事件链。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有直接套用超能力研究所或实验体揭密模板；第二样本只以纸面备注出现，不越级揭露。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "处理单密集段已合并为正常叙事段落，最长连续短段11，术语控制在读者可直接理解范围。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "约2320有效字符内兑现母带试听、七秒异常安静、四次定向处理和第二样本四级升级，悬疑推进显著。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "胖虎取得家长同意书和公民馆活动记录后，区文化资料室允许六人组在现场试听两年前母带‘夏演二号—17’，原带不得带出。",
+            "两年前录音中，胖虎演唱到第四项中段时，原本持续存在的说话声、椅子声和小动作在约七秒内同时显著减少，但胖虎自己的歌声始终连续，没有断带或突然加大音量。",
+            "资料室用普通机械秒表确认该异常安静持续约七秒多一点，第二次播放时同一现场变化再次清楚出现。",
+            "母带袋内保存四次旧借调处理副联，四次全部锁定同一段七秒，而非整首歌曲。",
+            "四次处理用途依次包含指定段复制、波形放大确认、高保真重新转录，以及最后一次的指定段对照图。",
+            "第四次处理副联首次出现手写备注‘与对照样带B并列’，证明外部方曾把胖虎的七秒片段与另一份声音样带做并列比较。",
+            "资料室现有副联没有写对照样带B来源，且无法确认该样带是否保存在本资料室。",
+            "出木杉做出最小证据判断：四次都锁同一七秒，说明外部方关注的不是胖虎整首歌的难听程度，而是该短段中某个值得重复比较的特征。",
+            "大雄在本子上记录‘七秒’‘四次’‘对照样带B’，调查目标正式从单纯追冒名取带者升级到追查七秒特征与第二样本。"
+          ],
+          "debts_opened": [
+            "对照样带B的来源、声音内容、持有人与胖虎样本的关系完全未知。",
+            "外部方为什么对同一七秒连续进行复制、放大、高保真转录和对照，真实研究目标仍未知。",
+            "两年前现场约七秒异常安静与当前未分类结构是否属于同一现象，尚未由未来检测器直接比对确认。",
+            "CH002冒名取走当前磁带的人是否知道七秒与对照样带B，目前只有胖虎的合理怀疑，没有直接证据。"
+          ],
+          "debts_resolved": [
+            "CH003‘两年前四次借调究竟是否都指同一短段’获得确认：四次处理副联全部锁定同一七秒。",
+            "CH003‘旧母带是否能取得并试听’任务完成。"
+          ],
+          "character_state_changes": [
+            "胖虎面对自己两年前旧录音时仍会因被说难听而恼火，但很快把注意力转向七秒和第二样本，没有把章节重新拉回自尊争吵。",
+            "胖虎对证据记录变得更认真，主动要求大雄把‘与对照样带B并列’‘七秒’和‘四次’一个字都别抄错。"
+          ],
+          "relationship_state_changes": [
+            "出木杉首次在当前R2主线中承担简短证据判断角色，但只帮助压缩结论，不接管调查。",
+            "大雄继续承担纸面记录者角色，胖虎开始依赖其准确保存关键外部证据。"
+          ],
+          "knowledge_changes": [
+            "团队确认两年前现场就存在一次可直接从母带听出的约七秒集体安静，时间早于当前所有调查。",
+            "团队确认外部研究对象是被精确切出的同一七秒，而不是胖虎整首歌或一般录音质量。",
+            "团队首次知道外部方曾将胖虎七秒片段与另一份声音样带并列比较，但不知道第二样本任何来源信息。"
+          ],
+          "tasks_opened": [
+            "追查‘对照样带B’在旧借调链中的来源、编号或去向。",
+            "继续寻找能够把当前失窃磁带与两年前七秒研究链直接连接起来的纸质证据。",
+            "在不现场复现的前提下，后续找机会比较两年前七秒与当前异常记录是否存在同源特征。"
+          ],
+          "tasks_resolved": [
+            "完成两年前‘夏演二号—17’母带试听。",
+            "确认四次旧借调处理是否集中同一短段。"
+          ],
+          "foreshadowing_opened": [
+            "‘对照样带B’成为第二声音样本的首个实体纸面证据，为后续外部研究链扩展到不止胖虎一人埋下伏笔。",
+            "七秒现场异常安静与当前注意偏移事件形成跨两年的现象呼应，但暂不宣称机制相同。"
+          ],
+          "foreshadowing_resolved": [
+            "CH003关于四次借调都指向同一短段的伏笔被兑现为明确七秒。",
+            "CH003关于‘对照资料制作’的含糊记录被兑现为‘与对照样带B并列’。"
+          ],
+          "promises_opened": [
+            "后续外部研究线将围绕‘七秒里有什么’和‘B是什么’推进，而不是再重复证明胖虎声音有异常。",
+            "第二样本会逐步揭露来源，但不会在本阶段立刻给出完整身份或机制。"
+          ],
+          "promises_resolved": [
+            "STAGE02承诺CH007把外部研究从模糊借调升级为定向七秒与第二样本，已完成。"
+          ],
+          "causal_links_added": [
+            "CH003发现四次旧借调后，团队补齐手续取得母带试听资格；现场七秒异常安静与母带袋内四张处理副联互相印证，最终从第四张‘与对照样带B并列’把调查目标升级到七秒特征和第二样本。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH007_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "260125064786acf198198f7ad3d9804242b413d51b9391c5ec2ed3db3c6a24d8",
+        "draft_sha256": "ce36626996261a13cae787a48094ce492ddade74c2a6dfe8e3c0cd6b9ce16434",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "fa9c8dbe26a6b941d455a00c66a79bc1537647cca4d87142572d72a42808e8ec",
+  "fingerprint": "e234bf6b40a3dbd7fbe775acf967f08ab59a5f713547fc932721671a3ed4c2c5",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-21T16:15:17.981407+00:00",
+  "checked_at": "2026-09-21T16:33:02.588633+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "feceb707c1dc64ebbd3d78c7088e71105f75f59c94f9fd97544076328a42fb5a",
+  "project_state_sha256": "42d4953273ab83364f3c53e7a7a52a403db32ea7ad77345e5817c86794be2a43",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "machine_checkpoint_kind": "IN_PROGRESS",
   "machine_checkpoint_due": false,
