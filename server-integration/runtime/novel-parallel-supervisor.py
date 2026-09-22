@@ -507,6 +507,30 @@ def sync_main(branch: str) -> tuple[bool, str]:
         git('worktree','remove','--force',str(wd),cwd=p); git('worktree','prune',cwd=p)
 
 
+def verify_promoted_commit_on_main(branch: str, result: dict[str, Any]) -> tuple[bool, str]:
+    """Do not report promotion complete until canonical main contains the promoted commit."""
+    p = promotion_clone()
+    cp = git('fetch', '--prune', 'origin', cwd=p)
+    if cp.returncode:
+        return False, 'PROMOTION_MAIN_GATE_FETCH_FAILED:' + cp.stderr.strip()
+    promoted = str(result.get('output_commit') or result.get('main_commit') or '').strip()
+    if not promoted:
+        cp = git('rev-parse', f'origin/{branch}', cwd=p)
+        if cp.returncode:
+            return False, 'PROMOTION_MAIN_GATE_BRANCH_HEAD_MISSING:' + cp.stderr.strip()
+        promoted = cp.stdout.strip()
+    cp = git('rev-parse', 'origin/main', cwd=p)
+    if cp.returncode:
+        return False, 'PROMOTION_MAIN_GATE_MAIN_HEAD_MISSING:' + cp.stderr.strip()
+    main_head = cp.stdout.strip()
+    ancestor = git('merge-base', '--is-ancestor', promoted, 'origin/main', cwd=p)
+    if ancestor.returncode == 1:
+        return False, f'PROMOTED_COMMIT_NOT_ON_MAIN:{branch}:{promoted}:{main_head}'
+    if ancestor.returncode != 0:
+        return False, 'PROMOTION_MAIN_GATE_VERIFY_FAILED:' + ancestor.stderr.strip()
+    return True, f'PASS:{promoted}:{main_head}'
+
+
 def promote_branch(branch: str, project_path: str, validation_result: dict[str, Any], summary: dict[str, Any]) -> tuple[bool, bool]:
     promotion_fd = PROMO_LOCK.open('a+'); fcntl.flock(promotion_fd.fileno(), fcntl.LOCK_EX)
     try:
@@ -523,6 +547,10 @@ def promote_branch(branch: str, project_path: str, validation_result: dict[str, 
         reasons = {str(x) for x in (result.get('blocking_reasons') or [])}
         if result.get('status') != 'PASS' or reasons:
             slot['retry_needed'] = True; return False, True
+        main_gate_ok, main_gate_detail = verify_promoted_commit_on_main(branch, result)
+        slot['main_integration_gate'] = main_gate_detail
+        if not main_gate_ok:
+            slot['retry_needed'] = True; log(f'promotion incomplete {branch}: {main_gate_detail}'); return False, True
         slot['retry_needed'] = False; return True, False
     finally:
         fcntl.flock(promotion_fd.fileno(), fcntl.LOCK_UN); promotion_fd.close()

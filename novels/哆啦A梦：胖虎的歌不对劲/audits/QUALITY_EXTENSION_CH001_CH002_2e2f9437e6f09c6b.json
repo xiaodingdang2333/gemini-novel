@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "quality_extension_version": "quality-extension-1.0.0",
+  "status": "BLOCKED",
+  "range": "CH001_CH002",
+  "legacy_default": false,
+  "chapter_title_gate_required": true,
+  "config": {
+    "opening_review_required": false,
+    "initial_boundaries": [
+      10
+    ],
+    "stable_interval": 10,
+    "recent_formal_window": 20,
+    "hard_warning_codes": [],
+    "web_session_handoff_interval": 0
+  },
+  "project_requirements": {
+    "schema_version": "1.0",
+    "policy_version": "project-requirements-1.0.0",
+    "status": "PASS",
+    "enabled": true,
+    "is_empty": true,
+    "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "source_files": [],
+    "structured_overrides": {},
+    "blocking_reasons": [],
+    "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
+    "project_id": "FANQIE-MALE-DORAEMON-GIAN-20260916-R1"
+  },
+  "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+  "project_requirements_effective_sha256": "bae96ba67c8a5b01e7288ed0a424b9d973b2e8ddc734259bd83368d2021984fa",
+  "project_requirements_compliance": null,
+  "chapter_title_gate": {
+    "ref": "audits/CHAPTER_TITLE_GATE_CH001_CH002.json",
+    "sha256": "9940bc3345164f29e1e5a0881017171ab64c7e872126ff7fbbb358ce49d0528d",
+    "result": "PASS",
+    "warning_count": 0
+  },
+  "ai_texture_scan": {
+    "ref": "audits/AI_TEXTURE_SCAN_CH001_CH002.json",
+    "sha256": "ae480afdd3d54cc4d452dc2d118bcca3758ef5f32925943a5c25d34f9161653e",
+    "result": "BLOCKED",
+    "warning_count": 0
+  },
+  "isolated_review": {
+    "required": false,
+    "reason": null,
+    "deferred": false,
+    "evidence": null
+  },
+  "blocking_reasons": [
+    "AI_TEXTURE:VISUAL_PAGE_FRAGMENTATION:CH002"
+  ],
+  "warnings": [],
+  "chapter_sha256": {
+    "CH001": "49ccb55c30d9df48013742748b78e074745483689de1220e2ce55f5ece960fe6",
+    "CH002": "8ede5cc584c4b00e454de19a61ed4da786402685abe6be0c557aa65e633d5357"
+  }
+}

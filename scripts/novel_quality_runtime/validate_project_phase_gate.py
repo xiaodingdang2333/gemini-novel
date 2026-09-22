@@ -8,6 +8,7 @@ from pathlib import Path
 
 from validate_character_name_gate import validate_character_name_gate
 from reader_experience import validate_stage_reader_experience_file
+from first_100k_story_engine import load_and_validate as validate_first_100k_story_engine
 
 from workflow_common import (
     active_project_record,
@@ -448,7 +449,7 @@ def main() -> None:
         brief = require_file(project, "工程元数据/PROJECT_BRIEF.json", "PROJECT_BRIEF_MISSING")
         if brief.get("project_id") != project_id or brief.get("workflow_version") != project_version or brief.get("human_confirmed") is not True:
             fail("PROJECT_BRIEF_INVALID")
-        for key_brief in ["genre", "target_platform", "minimum_word_count", "main_line", "romance_level", "forbidden_elements", "success_definition", "confirmed_at"]:
+        for key_brief in ["genre", "target_platform", "main_line", "romance_level", "forbidden_elements", "success_definition", "confirmed_at"]:
             if missing(brief.get(key_brief)):
                 fail("PROJECT_BRIEF_FIELD_MISSING", key_brief)
         confirmed_at = parse_confirmation_time(brief.get("confirmed_at"))
@@ -507,10 +508,25 @@ def main() -> None:
         except ValueError as exc:
             print(str(exc))
             raise SystemExit(1)
+    first_100k_story_engine_ref = None
     if rank >= 5:
         lock = require_file(project, "工程元数据/MASTER_PLAN_LOCK.json", "MASTER_PLAN_LOCK_MISSING")
         if lock.get("status") != "HUMAN_CONFIRMED_LOCKED" or lock.get("project_id") != project_id:
             fail("MASTER_PLAN_NOT_HUMAN_CONFIRMED")
+        first_100k_story_engine_ref, first_100k_errors = validate_first_100k_story_engine(
+            root=root,
+            project=project,
+            project_id=project_id,
+            project_workflow_version=project_version,
+            brief=brief or {},
+            master_lock=lock,
+            static=static,
+        )
+        if first_100k_errors:
+            fail("FIRST_100K_STORY_ENGINE_BLOCKED", {
+                "ref": first_100k_story_engine_ref,
+                "errors": first_100k_errors,
+            })
         require_file(project, "L1_卷层/CURRENT_VOLUME.json", "CURRENT_VOLUME_POINTER_MISSING")
     if rank >= 6:
         ref = state.get("current_story_stage_ref")
@@ -546,6 +562,7 @@ def main() -> None:
         "market_kb_coverage": market_kb_coverage,
         "research": research,
         "current_story_stage": stage.get("stage_id") if stage else None,
+        "first_100k_story_engine_ref": first_100k_story_engine_ref,
         "new_project_3_1_artifacts_required": created_current,
     }, ensure_ascii=False, indent=2))
 

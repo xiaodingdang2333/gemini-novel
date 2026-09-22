@@ -98,6 +98,14 @@
     "production_resumes_only_after_maintenance_change_is_validated_and_deployed": true,
     "reason": "Prevent an in-progress chapter production task from expanding into open-ended repository refactoring and consuming model quota or operator time."
   },
+  "promotion_main_integration_gate": {
+    "required": true,
+    "success_condition": "PROMOTED_COMMIT_IS_REACHABLE_FROM_ORIGIN_MAIN",
+    "verification_timing": "AFTER_REMOTE_MAIN_PUSH_BEFORE_REPORTING_PROMOTION_SUCCESS",
+    "missing_from_main": "FAIL_CLOSED_RETRY_REQUIRED",
+    "force_push_forbidden": true,
+    "reason": "A formal promotion is incomplete until the exact promoted commit is present in canonical origin/main."
+  },
   "post_incident_recurrence_review": {
     "required_after_problem_is_resolved": true,
     "questions": [

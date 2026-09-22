@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "quality_extension_version": "quality-extension-1.0.0",
+  "status": "BLOCKED",
+  "range": "CH001_CH004",
+  "legacy_default": false,
+  "chapter_title_gate_required": true,
+  "config": {
+    "opening_review_required": false,
+    "initial_boundaries": [
+      10
+    ],
+    "stable_interval": 10,
+    "recent_formal_window": 20,
+    "hard_warning_codes": [],
+    "web_session_handoff_interval": 0
+  },
+  "project_requirements": {
+    "schema_version": "1.0",
+    "policy_version": "project-requirements-1.0.0",
+    "status": "PASS",
+    "enabled": true,
+    "is_empty": true,
+    "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "source_files": [],
+    "structured_overrides": {},
+    "blocking_reasons": [],
+    "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
+    "project_id": "FANQIE-MALE-DORAEMON-GIAN-20260916-R1"
+  },
+  "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+  "project_requirements_effective_sha256": "bae96ba67c8a5b01e7288ed0a424b9d973b2e8ddc734259bd83368d2021984fa",
+  "project_requirements_compliance": null,
+  "chapter_title_gate": {
+    "ref": "audits/CHAPTER_TITLE_GATE_CH001_CH004.json",
+    "sha256": "2d9d8b131747f4a3eb411607ce5f41220bcd2cf8412236962b72ec9e4402153f",
+    "result": "BLOCKED",
+    "warning_count": 0
+  },
+  "ai_texture_scan": {
+    "ref": "audits/AI_TEXTURE_SCAN_CH001_CH004.json",
+    "sha256": "f25dbe5d058219d8bb488396fcf1fa7122f08cfedff0a5f6c131f002079d228f",
+    "result": "PASS",
+    "warning_count": 0
+  },
+  "isolated_review": {
+    "required": false,
+    "reason": null,
+    "deferred": false,
+    "evidence": null
+  },
+  "blocking_reasons": [
+    "TITLE_SELECTED_CANDIDATE_MISMATCH:CH004"
+  ],
+  "warnings": [],
+  "chapter_sha256": {
+    "CH001": "49ccb55c30d9df48013742748b78e074745483689de1220e2ce55f5ece960fe6",
+    "CH002": "66222e452422e4c0faccbf4b9f94593150386f4c1a6f14a0d1295cfdafdc6487",
+    "CH003": "6720dea4f25588d7df2d38139bd9675dd8a98a7c76716a7c44357d939940aa02",
+    "CH004": "0cfe0b375cbada7caea107a4e458b79367642a79654350926036229bc6f5e894"
+  }
+}

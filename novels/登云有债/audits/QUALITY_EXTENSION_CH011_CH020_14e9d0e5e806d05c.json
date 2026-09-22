@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "quality_extension_version": "quality-extension-1.0.0",
+  "status": "BLOCKED",
+  "range": "CH011_CH020",
+  "legacy_default": false,
+  "chapter_title_gate_required": true,
+  "config": {
+    "opening_review_required": false,
+    "initial_boundaries": [
+      10
+    ],
+    "stable_interval": 10,
+    "recent_formal_window": 20,
+    "hard_warning_codes": [],
+    "web_session_handoff_interval": 0
+  },
+  "project_requirements": {
+    "schema_version": "1.0",
+    "policy_version": "project-requirements-1.0.0",
+    "status": "PASS",
+    "enabled": true,
+    "is_empty": true,
+    "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "source_files": [],
+    "structured_overrides": {},
+    "blocking_reasons": [],
+    "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
+    "project_id": "FANQIE-MALE-TRAD-FANTASY-20260915-R1"
+  },
+  "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+  "project_requirements_effective_sha256": "992866cc7d5160aafedd0c293e74f7c78985bac527ba2c70f45702112bb2ca4b",
+  "project_requirements_compliance": null,
+  "chapter_title_gate": {
+    "ref": "audits/CHAPTER_TITLE_GATE_CH011_CH020.json",
+    "sha256": "2d231945859985160b137cc768b7878ade5b01ceccc0e7f8550a893bf474cde7",
+    "result": "BLOCKED",
+    "warning_count": 0
+  },
+  "ai_texture_scan": {
+    "ref": "audits/AI_TEXTURE_SCAN_CH011_CH020.json",
+    "sha256": "3f7d9b59ac089eaa2667dc969bf8557227b30b5d79d24f0e3d270b02b863da38",
+    "result": "PASS",
+    "warning_count": 0
+  },
+  "isolated_review": {
+    "required": true,
+    "reason": "STABLE_BOUNDARY_CH020",
+    "deferred": false,
+    "evidence": null
+  },
+  "blocking_reasons": [
+    "TITLE_FILENAME_HEADING_MISMATCH:CH016",
+    "TITLE_FILENAME_HEADING_MISMATCH:CH017",
+    "TITLE_FILENAME_HEADING_MISMATCH:CH018",
+    "TITLE_FILENAME_HEADING_MISMATCH:CH019",
+    "TITLE_FILENAME_HEADING_MISMATCH:CH020"
+  ],
+  "warnings": [],
+  "chapter_sha256": {
+    "CH011": "3b3057d82ba114f629fcd9c878d306b4c06b95089b0cb3727d24e11579b138cc",
+    "CH012": "530e5772a79c31498c107e46aedb1c09c3b7ffb87dd97aa73aa6b3e20d7da51e",
+    "CH013": "5f81008783d5fab8693fb0150be518f899617a921036aae17718abfbce9ee255",
+    "CH014": "88d8da6b51329a17e981231bef33cb7e5321c579a82335653d48f3d06de0f9f8",
+    "CH015": "1e27aa591e0ea8d7aced6ec81bf04724b732b5f17c8bc764eb638146238f5542",
+    "CH016": "7dc6c6bca93ca3f433fc39515bae5de279f3b312a59a7b0ab329f002f641e206",
+    "CH017": "32d6635a2750eafe7bfae84ffbf40b6f0cd47c8a58b0b178da28a75b8f9bb4e1",
+    "CH018": "da0961d132ad9c2ed8dfad4560696de250d1cbb9f49fac335b413f707a2eeef4",
+    "CH019": "3ec3fda6acbc77c5b1910f5481e937a007290d011724f797553218c2b38392db",
+    "CH020": "12a292799aeaff83266941a3ba5fa4dae581a488e8231c319a0bc4a358d88f48"
+  }
+}

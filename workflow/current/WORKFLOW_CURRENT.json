@@ -45,7 +45,6 @@
       "required_hard_constraints_after_blank_slate_gate": [
         "target_platform",
         "channel",
-        "minimum_word_count",
         "forbidden_elements",
         "success_definition"
       ],
@@ -105,7 +104,10 @@
       "owner": "EXECUTOR_THEN_USER",
       "human_decision": "MASTER_PLAN_CONFIRMATION",
       "blank_slate_concrete_core_required": true,
-      "creative_core_unresolved_result": "FAIL_CLOSED"
+      "creative_core_unresolved_result": "FAIL_CLOSED",
+      "first_100k_story_engine_gate_required": true,
+      "first_100k_story_engine_policy_ref": "workflow/current/FIRST_100K_STORY_ENGINE_POLICY.json",
+      "total_word_volume_chapter_count_gates_forbidden": true
     },
     {
       "id": "P5",
@@ -171,10 +173,14 @@
     "project_brief_immutable_after_bootstrap": true
   },
   "planning_lock": {
-    "whole_book": "STRONG_CORE_LOCK",
-    "current_volume": "STRONG_CHAPTER_LOCK",
+    "whole_book": "CORE_ROUTE_LOCK_NO_TOTAL_COUNT",
+    "current_volume": "STRONG_ROLLING_CHAPTER_HORIZON_NOT_LENGTH_QUOTA",
     "next_volume": "GROUP_LEVEL_LOCK",
-    "future_volumes": "DIRECTION_ONLY_LOCK"
+    "future_volumes": "DIRECTION_ONLY_LOCK",
+    "first_100k_story_engine": "HARD_TRACTION_AND_ENGINE_LOCK",
+    "total_word_volume_chapter_counts": "NON_BINDING_ESTIMATE_ONLY_OR_OMITTED",
+    "current_volume_chapter_range_semantics": "ROLLING_DETAIL_HORIZON_ONLY",
+    "no_padding_to_reach_planned_chapter_to": true
   },
   "seven_step_location": "P5_CURRENT_VOLUME_STORY_STAGE_DESIGN",
   "seven_step_groups": [
@@ -363,7 +369,8 @@
     "inactive_project_ignored": true,
     "origin_main_must_be_ancestor_before_write": true,
     "origin_main_must_be_ancestor_before_promotion": true,
-    "auto_integrate_promoted_commit_to_main": true
+    "auto_integrate_promoted_commit_to_main": true,
+    "promotion_success_requires_main_contains_promoted_commit": true
   },
   "reliability_hardening": {
     "clean_diverged_dispatcher_worktree": "AUTO_REBUILD",
@@ -378,6 +385,7 @@
     "isolated_review_circuit_breaker": true,
     "production_maintenance_boundary": "MAINTENANCE_REQUIRED_STATUS",
     "promotion_remote_atomicity": true,
+    "promotion_completion_gate": "PROMOTED_COMMIT_MUST_BE_REACHABLE_FROM_ORIGIN_MAIN_BEFORE_PASS",
     "promotion_story_stage_rollover": true,
     "promotion_post_validation": true,
     "immutable_artifact_patch_compatibility": true,
@@ -455,5 +463,6 @@
       "NO_MANDATORY_CROWD_SHOCK_REACTION",
       "NO_ARTIFICIAL_ANSWER_DELAY_FOR_RETENTION"
     ]
-  }
+  },
+  "first_100k_story_engine_policy": "workflow/current/FIRST_100K_STORY_ENGINE_POLICY.json"
 }

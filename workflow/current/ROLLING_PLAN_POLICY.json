@@ -1,15 +1,20 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "workflow_version": "4.1.0",
   "whole_book": {
-    "lock": "STRONG_CORE_LOCK",
+    "lock": "CORE_ROUTE_LOCK_NO_TOTAL_COUNT",
     "required": [
       "theme",
       "ending",
       "core_character_endings",
-      "main_business_or_power_route",
-      "volume_count_range"
-    ]
+      "main_business_or_power_route"
+    ],
+    "forbidden_hard_gates": [
+      "total_word_count",
+      "total_volume_count",
+      "total_chapter_count"
+    ],
+    "rule": "锁主题、终局、核心人物终局与主路线；不预设必须达到的总字数、总卷数或总章节数，故事完成即允许完结。"
   },
   "current_volume": {
     "lock": "STRONG_CHAPTER_LOCK",
@@ -26,7 +31,11 @@
       "preferred": "每章在当前卷详细计划中显式给出 min/max",
       "machine_pointer_fallback": "current_volume.default_chapter_target_length",
       "fallback_rule": "仅当章节详细计划缺少重复的逐章数值时使用；必须显式给出有效 min/max，章节合同必须与解析后的有效范围一致。"
-    }
+    },
+    "chapter_range_semantics": "ROLLING_DETAIL_HORIZON_NOT_VOLUME_LENGTH_QUOTA",
+    "no_padding_to_reach_planned_chapter_to": true,
+    "unused_planned_chapters_may_be_discarded_when_story_goal_completes": true,
+    "rule": "当前卷逐章范围只是滚动细化窗口，用于给近期章节提供具体任务，不代表这一卷必须写满这些章节；若卷目标提前完成，应立即重规划并停止填充，禁止为了到达 chapter_to 而增加实验、解释、过渡或重复剧情。"
   },
   "next_volume": {
     "lock": "GROUP_LEVEL_LOCK",
@@ -35,7 +44,8 @@
       "chapter_groups",
       "major_events",
       "volume_result"
-    ]
+    ],
+    "optional_until_known": true
   },
   "future_volumes": {
     "lock": "DIRECTION_ONLY_LOCK",
@@ -44,7 +54,8 @@
       "volume_goal",
       "main_conflict",
       "expected_result"
-    ]
+    ],
+    "optional_until_known": true
   },
   "legacy_full_detail_superset": {
     "accepted": true,
@@ -70,14 +81,14 @@
     "CORE_CHARACTER_ROUTE_CHANGE",
     "MAIN_BUSINESS_OR_POWER_ROUTE_CHANGE",
     "CURRENT_VOLUME_RESULT_CHANGE",
-    "MAJOR_VOLUME_COUNT_CHANGE",
     "IMPORTANT_CHARACTER_ENTRY_ORDER_CHANGE"
   ],
   "terminal_volume": {
     "marker": "current_volume.terminal_volume == true",
-    "meaning": "当前卷就是已锁定全书的最后一卷；卷末正式晋升后不得再生成下一章任务。",
+    "meaning": "当前剧情已经完成核心终局并明确决定本卷收束全书；完结由故事完成度触发，不由预设总卷数/总章节数触发。",
     "requires": [
-      "current_volume.plan_ref is the final volume_plan_ref in MASTER_PLAN_LOCK",
+      "core_ending_conditions_reached",
+      "current_volume.terminal_volume == true",
       "next_volume == null",
       "future_volumes == []"
     ],

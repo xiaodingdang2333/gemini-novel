@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -8,6 +9,26 @@ PAYOFF_ROLES = {
     "SETUP", "PRESSURE", "CLUE", "MISDIRECTION",
     "PARTIAL_PAYOFF", "CORE_PAYOFF", "AFTERMATH", "NEXT_EXPECTATION",
 }
+DESCRIPTIVE_PAYOFF_ROLE_FUNCTION_TOKENS = {
+    "SETUP", "PRESSURE", "CLUE", "MISDIRECTION", "PAYOFF", "EXPECTATION",
+    "PROGRESS", "DISCOVERY", "METHOD", "COST", "SUCCESS", "CLOSURE",
+    "CONFIRMATION", "REVEAL", "INFORMATION", "OPENING", "VALIDATION",
+    "CHOICE", "CONFLICT", "MILESTONE", "RULE", "BUILD", "RETURN",
+    "CONDITION", "SURPRISE", "COMPARISON", "HINT", "REFRAME",
+    "CONSOLIDATION", "EXPLANATION", "BOUNDARY", "RECONCILIATION",
+    "VARIATION", "GATE", "LOCK", "REASON", "TEMPTATION", "BACKLASH",
+    "CROSSLINK", "RECLAMATION", "CHECK", "BORROWING", "DIAGNOSIS",
+    "EXPOSURE", "CALIBRATION", "COUNTERARGUMENT", "ALIGNMENT", "SIGNAL",
+}
+_DESCRIPTIVE_PAYOFF_ROLE_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){0,7}$")
+
+
+def valid_stage_payoff_role(value: object) -> bool:
+    if value in PAYOFF_ROLES:
+        return True
+    if not isinstance(value, str) or len(value) > 80 or not _DESCRIPTIVE_PAYOFF_ROLE_RE.fullmatch(value):
+        return False
+    return bool(set(value.split("_")) & DESCRIPTIVE_PAYOFF_ROLE_FUNCTION_TOKENS)
 EXPECTATION_MODES = {
     "MYSTERY_INFORMATION_GAP", "GROWTH_PAYOFF", "REVENGE_REVERSAL", "RELATIONSHIP_CHANGE",
     "SURVIVAL_PRESSURE", "IDENTITY_REVEAL", "CAREER_PROGRESS", "DISCOVERY_EXPLORATION", "OTHER",
@@ -104,7 +125,7 @@ def validate_chapter_reader_experience_binding(
         return errors
     if contract.get("reader_experience_ref") != ref:
         errors.append("CHAPTER_READER_EXPERIENCE_REF_MISMATCH")
-    if contract.get("stage_payoff_role") not in PAYOFF_ROLES:
+    if not valid_stage_payoff_role(contract.get("stage_payoff_role")):
         errors.append("CHAPTER_STAGE_PAYOFF_ROLE_INVALID")
     target = str(contract.get("reader_state_change_target") or "").strip()
     if len(target) < 6 or target in {"推进剧情", "制造悬念", "同上", "略"}:

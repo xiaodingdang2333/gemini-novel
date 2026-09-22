@@ -97,6 +97,15 @@ CURRENT_ADDITIONS = {
     "workflow/current/PRODUCTION_CONTROL_PLANE_ACTIVATION_POLICY.md": "human_policy",
     "scripts/novel_automation/production_control_plane_activation.py": "runtime",
     "tests/novel_automation/test_production_control_plane_activation.py": "test",
+
+    # Story-length decoupling and first-100k traction authority. These replace
+    # total word/volume/chapter hard gates with an event-density and story-engine
+    # planning gate for the opening 100k words.
+    "workflow/current/FIRST_100K_STORY_ENGINE_POLICY.json": "machine_policy",
+    "workflow/current/FIRST_100K_STORY_ENGINE.schema.json": "schema",
+    "scripts/novel_quality_runtime/first_100k_story_engine.py": "runtime",
+    "scripts/novel_quality_runtime/validate_first_100k_story_engine.py": "runtime",
+    "tests/novel_automation/test_first_100k_story_engine.py": "test",
 }
 HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")
 MUTABLE_OPERATIONAL_REFS = {

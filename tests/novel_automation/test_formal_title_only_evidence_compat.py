@@ -1,7 +1,8 @@
 from __future__ import annotations
 import hashlib, json, tempfile, unittest
 from pathlib import Path
-from scripts.novel_automation.status import validate_formal_state_consistency
+from scripts.novel_automation.status import title_only_formal_sha_compatible, validate_formal_state_consistency
+from scripts.novel_quality_runtime.validate_chapter_pipeline import quality_candidate_paths
 
 class FormalTitleOnlyEvidenceCompatTests(unittest.TestCase):
     def fixture(self, root: Path):
@@ -22,6 +23,39 @@ class FormalTitleOnlyEvidenceCompatTests(unittest.TestCase):
     def test_body_change_still_blocks(self):
         with tempfile.TemporaryDirectory() as td:
             project,new=self.fixture(Path(td)); new.write_text(new.read_text(encoding='utf-8')+'正文变化。\n',encoding='utf-8'); reasons=validate_formal_state_consistency(project_root=project,manifest={'formal_directory':'正文'},project_state={'formal_until':1}); self.assertIn('FORMAL_EVIDENCE_SHA_MISMATCH:CH001',reasons)
+
+    def test_quality_receipt_sha_survives_proven_title_only_revision(self):
+        with tempfile.TemporaryDirectory() as td:
+            project,new=self.fixture(Path(td))
+            audit=json.loads((project/'audits/CHAPTER_TITLE_ONLY_REVISION_TEST.json').read_text(encoding='utf-8'))
+            old_sha=audit['chapters'][0]['old_full_sha256']
+            self.assertEqual(
+                quality_candidate_paths(project, {'chapter_sha256': {'CH001': old_sha}}),
+                [new],
+            )
+
+    def test_quality_receipt_sha_does_not_survive_body_change(self):
+        with tempfile.TemporaryDirectory() as td:
+            project,new=self.fixture(Path(td))
+            audit=json.loads((project/'audits/CHAPTER_TITLE_ONLY_REVISION_TEST.json').read_text(encoding='utf-8'))
+            old_sha=audit['chapters'][0]['old_full_sha256']
+            new.write_text(new.read_text(encoding='utf-8')+'正文变化。\n',encoding='utf-8')
+            with self.assertRaises(SystemExit):
+                quality_candidate_paths(project, {'chapter_sha256': {'CH001': old_sha}})
+
+    def test_old_formal_ref_must_match_title_only_audit(self):
+        with tempfile.TemporaryDirectory() as td:
+            project,new=self.fixture(Path(td))
+            audit=json.loads((project/'audits/CHAPTER_TITLE_ONLY_REVISION_TEST.json').read_text(encoding='utf-8'))
+            old_sha=audit['chapters'][0]['old_full_sha256']
+            self.assertTrue(title_only_formal_sha_compatible(
+                project_root=project, chapter='CH001', prose=new,
+                prior_full_sha256=old_sha, prior_formal_ref='正文/CH001_旧标题.md',
+            ))
+            self.assertFalse(title_only_formal_sha_compatible(
+                project_root=project, chapter='CH001', prose=new,
+                prior_full_sha256=old_sha, prior_formal_ref='正文/CH001_伪造旧标题.md',
+            ))
 
     def test_wrong_scope_does_not_bypass(self):
         with tempfile.TemporaryDirectory() as td:

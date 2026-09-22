@@ -1,73 +1,84 @@
 {
   "schema_version": "1.0",
-  "policy_id": "CHAPTER_TITLE_GATE_V1",
+  "policy_id": "CHAPTER_TITLE_GATE_V2",
   "status": "PASS",
   "chapters": [
     {
       "chapter": "CH001",
-      "final_title": "机器说：无法归类",
-      "visible_length": 8,
-      "heading_title": "机器说：无法归类",
+      "final_title": "胖虎一开口，有人忘了转弯",
+      "visible_length": 12,
+      "heading_title": "胖虎一开口，有人忘了转弯",
       "recent_titles": [],
       "receipt_present": true,
-      "score_total": 96,
+      "score_total": 99,
       "blocking_reasons": [],
       "warnings": []
     },
     {
       "chapter": "CH002",
-      "final_title": "录音里少了一样东西",
-      "visible_length": 9,
-      "heading_title": "录音里少了一样东西",
+      "final_title": "有人知道那盘磁带在哪",
+      "visible_length": 10,
+      "heading_title": "有人知道那盘磁带在哪",
       "recent_titles": [
         {
           "chapter": "CH001",
-          "title": "机器说：无法归类"
+          "title": "胖虎一开口，有人忘了转弯"
         }
       ],
       "receipt_present": true,
-      "score_total": 96,
+      "score_total": 99,
       "blocking_reasons": [],
       "warnings": []
     },
     {
       "chapter": "CH003",
-      "final_title": "未来资料库拒绝回答",
-      "visible_length": 9,
-      "heading_title": "未来资料库拒绝回答",
+      "final_title": "两年前，胖虎的歌被借了四次",
+      "visible_length": 13,
+      "heading_title": "两年前，胖虎的歌被借了四次",
       "recent_titles": [
         {
           "chapter": "CH001",
-          "title": "机器说：无法归类"
+          "title": "胖虎一开口，有人忘了转弯"
         },
         {
           "chapter": "CH002",
-          "title": "录音里少了一样东西"
+          "title": "有人知道那盘磁带在哪"
         }
       ],
       "receipt_present": true,
-      "score_total": 97,
+      "score_total": 99,
       "blocking_reasons": [],
       "warnings": []
     }
   ],
   "directory_rhythm": {
     "titles": [
-      "机器说：无法归类",
-      "录音里少了一样东西",
-      "未来资料库拒绝回答"
+      "胖虎一开口，有人忘了转弯",
+      "胖虎一开口，有人忘了转弯",
+      "有人知道那盘磁带在哪",
+      "两年前，胖虎的歌被借了四次"
     ],
     "visible_lengths": [
-      8,
-      9,
-      9
+      12,
+      12,
+      10,
+      13
     ],
     "heuristic_types": [
       "标点节奏",
+      "标点节奏",
       "陈述",
-      "陈述"
+      "标点节奏"
     ],
     "type_count": 2,
+    "structure_signatures": [
+      "COMMA_TWO_CLAUSE",
+      "COMMA_TWO_CLAUSE",
+      "PLAIN",
+      "COMMA_TWO_CLAUSE"
+    ],
+    "structure_type_count": 2,
+    "blocking_reasons": [],
     "warnings": []
   },
   "blocking_reasons": [],

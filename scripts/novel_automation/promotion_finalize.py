@@ -221,6 +221,40 @@ def _state_after_chapter(project_root: Path, base: dict[str, Any], number: int) 
             state["current_story_stage_id"] = stage_id
             state["current_story_stage_ref"] = stage_ref
             state["next_action"] = f"BUILD_CH{number + 1:03d}_TASK_FROM_CURRENT_STORY_STAGE"
+    workflow = str(state.get("workflow_migration_version") or state.get("workflow_version") or "")
+    if workflow in {"4.0.0", "4.1.0"}:
+        for key in ("current_candidate_chapter", "current_candidate_title", "current_candidate_ref"):
+            state.pop(key, None)
+        state["promotion_allowed"] = False
+
+        if state.get("book_complete") is True:
+            state["status"] = f"FORMAL_PROMOTION_COMPLETED_THROUGH_CH{number:03d}_BOOK_COMPLETE"
+            state["status_中文"] = f"已正式晋升至 CH{number:03d}，全书已完成。"
+        elif state.get("phase") == "P8_ROLLING_DETAIL":
+            state["status"] = f"FORMAL_PROMOTION_COMPLETED_THROUGH_CH{number:03d}_ROLLING_DETAIL_REQUIRED"
+            state["status_中文"] = (
+                f"已正式晋升至 CH{number:03d}；下一章为 CH{number + 1:03d}，"
+                "需先完成下一卷滚动细化。"
+            )
+        else:
+            state["status"] = f"FORMAL_PROMOTION_COMPLETED_THROUGH_CH{number:03d}_READY_FOR_CH{number + 1:03d}"
+            if number % 10 == 0:
+                start = number - 9
+                state["status_中文"] = (
+                    f"CH{start:03d}–CH{number:03d} 已完成十章强审并正式晋升，"
+                    f"准备 CH{number + 1:03d}。"
+                )
+            else:
+                state["status_中文"] = (
+                    f"已正式晋升至 CH{number:03d}，准备 CH{number + 1:03d}。"
+                )
+
+        if number % 10 == 0:
+            start = number - 9
+            state["codex_review_status"] = (
+                f"PASSED_CH{start:03d}_CH{number:03d}_NEXT_DUE_CH{number + 10:03d}"
+            )
+
     state["updated_at"] = _now()
     return state
 
@@ -785,6 +819,8 @@ def finalize_promoted_project(
         sys.executable,
         str(repo_root / "scripts/novel_quality_runtime/validate_workflow.py"),
         str(repo_root),
+        "--project-path",
+        project_root.relative_to(repo_root).as_posix(),
     ], cwd=repo_root)
 
     return [

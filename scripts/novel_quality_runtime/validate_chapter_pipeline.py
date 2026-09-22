@@ -30,6 +30,7 @@ from scripts.novel_quality_runtime.workflow_common import (
     sha256_file,
 )
 from scripts.novel_automation.historical_contract_hash import accepts_historical_contract_hash
+from scripts.novel_automation.status import title_only_formal_sha_compatible
 
 OLD_PATTERNS = [
     "P0_DIALOGUE_VISUAL_CH*.json", "P0_SEMANTIC_SURFACE_CH*.json",
@@ -440,6 +441,24 @@ def validate_semantic_source(
         # that its parsed JSON is semantically identical to that exact blob.
         accepted_receipt_sha = actual_sha
 
+    accepted_prior_draft_sha256 = None
+    try:
+        receipt_payload = read_json(path)
+    except Exception:
+        receipt_payload = {}
+    declared_draft_sha = str(receipt_payload.get("draft_sha256") or "")
+    if (
+        declared_draft_sha
+        and declared_draft_sha != sha256_file(prose)
+        and title_only_formal_sha_compatible(
+            project_root=project,
+            chapter=chapter,
+            prose=prose,
+            prior_full_sha256=declared_draft_sha,
+        )
+    ):
+        accepted_prior_draft_sha256 = declared_draft_sha
+
     result = load_and_validate_receipt(
         project_root=project,
         manifest=manifest,
@@ -450,6 +469,7 @@ def validate_semantic_source(
         semantic_review_executor=_semantic_review_executor_for_chapter(
             manifest=manifest, state=state, chapter=chapter,
         ),
+        accepted_prior_draft_sha256=accepted_prior_draft_sha256,
     )
     if result.status != "PASS":
         fail("SEMANTIC_SOURCE_RECEIPT_BLOCKED", {"chapter": chapter, "reasons": list(result.required_revisions)})
@@ -471,8 +491,17 @@ def quality_candidate_paths(project: Path, payload: dict[str, Any]) -> list[Path
         path = formal_path(project, chapter)
         rows.append(path)
         actual[chapter] = sha256_file(path)
-    if actual != sha_map:
-        fail("QUALITY_RECEIPT_FORMAL_SHA_MISMATCH")
+        expected = str(sha_map.get(chapter) or "")
+        if actual[chapter] != expected and not title_only_formal_sha_compatible(
+            project_root=project,
+            chapter=chapter,
+            prose=path,
+            prior_full_sha256=expected,
+        ):
+            fail(
+                "QUALITY_RECEIPT_FORMAL_SHA_MISMATCH",
+                {"chapter": chapter, "expected": expected, "actual": actual[chapter]},
+            )
     return rows
 
 
@@ -491,10 +520,16 @@ def validate_quality_source(
     payload = read_json(path)
     if payload.get("status") != "PASS" or payload.get("range") != binding.get("range"):
         fail("QUALITY_SOURCE_RECEIPT_NOT_PASS", ref)
+    candidate_paths = quality_candidate_paths(project, payload)
+    validation_payload = dict(payload)
+    validation_payload["chapter_sha256"] = {
+        chapter: sha256_file(candidate)
+        for chapter, candidate in zip(sorted(payload.get("chapter_sha256") or {}), candidate_paths)
+    }
     reasons = validate_quality_extension_evidence(
         project_root=project,
-        candidate_paths=quality_candidate_paths(project, payload),
-        payload=payload,
+        candidate_paths=candidate_paths,
+        payload=validation_payload,
     )
     if reasons:
         fail("QUALITY_SOURCE_RECEIPT_INVALID", {"ref": ref, "reasons": reasons})
@@ -535,7 +570,17 @@ def validate_modern_artifacts(
         fail("CURRENT_EVIDENCE_WORKFLOW_OR_RULESET_MISMATCH", chapter)
     if bundle.get("project_id") != state.get("project_id") or bundle.get("chapter") != chapter:
         fail("CURRENT_EVIDENCE_ID_MISMATCH", chapter)
-    if bundle.get("formal_ref") != prose.relative_to(project).as_posix() or bundle.get("formal_utf8_sha256") != prose_sha:
+    current_formal_ref = prose.relative_to(project).as_posix()
+    if (
+        bundle.get("formal_ref") != current_formal_ref
+        or bundle.get("formal_utf8_sha256") != prose_sha
+    ) and not title_only_formal_sha_compatible(
+        project_root=project,
+        chapter=chapter,
+        prose=prose,
+        prior_full_sha256=str(bundle.get("formal_utf8_sha256") or ""),
+        prior_formal_ref=str(bundle.get("formal_ref") or ""),
+    ):
         fail("CURRENT_EVIDENCE_FORMAL_BINDING_MISMATCH", chapter)
     if bundle.get("contract_ref") != f"章节合同/{chapter}_CONTRACT.json" or bundle.get("contract_content_sha256") != actual_contract_sha or bundle.get("authorization_ref") != f"章节授权/{chapter}_PREWRITE_AUTHORIZATION.json":
         fail("CURRENT_EVIDENCE_TASK_OR_AUTH_BINDING_MISMATCH", chapter)
@@ -596,7 +641,17 @@ def validate_legacy_artifacts(
     if bundle.get("workflow_version") != project_workflow_version or bundle.get("ruleset_id") not in compatible_rulesets:
         fail("LEGACY_EVIDENCE_WORKFLOW_OR_RULESET_MISMATCH", chapter)
     formal_ref = str(bundle.get("formal_path") or bundle.get("formal_ref") or "")
-    if formal_ref != prose.relative_to(project).as_posix() or bundle.get("formal_utf8_sha256") != prose_sha:
+    current_formal_ref = prose.relative_to(project).as_posix()
+    if (
+        formal_ref != current_formal_ref
+        or bundle.get("formal_utf8_sha256") != prose_sha
+    ) and not title_only_formal_sha_compatible(
+        project_root=project,
+        chapter=chapter,
+        prose=prose,
+        prior_full_sha256=str(bundle.get("formal_utf8_sha256") or ""),
+        prior_formal_ref=formal_ref,
+    ):
         fail("LEGACY_EVIDENCE_FORMAL_BINDING_MISMATCH", chapter)
     if bundle.get("contract_ref") and bundle.get("contract_ref") != f"章节合同/{chapter}_CONTRACT.json":
         fail("LEGACY_EVIDENCE_CONTRACT_REF_MISMATCH", chapter)
@@ -763,7 +818,18 @@ def main() -> None:
             fail("P0_PROSE_BLOCKED", {"chapter": chapter, "metrics": metrics})
         if ledger.get("status") != "COMMITTED" or transaction.get("status") != "COMMITTED":
             fail("LEDGER_OR_TRANSACTION_NOT_COMMITTED", chapter)
-        if transaction.get("formal_utf8_sha256") != prose_sha:
+        transaction_formal_ref = str(transaction.get("formal_path") or transaction.get("formal_ref") or "")
+        current_formal_ref = prose.relative_to(project).as_posix()
+        if (
+            transaction.get("formal_utf8_sha256") != prose_sha
+            or (transaction_formal_ref and transaction_formal_ref != current_formal_ref)
+        ) and not title_only_formal_sha_compatible(
+            project_root=project,
+            chapter=chapter,
+            prose=prose,
+            prior_full_sha256=str(transaction.get("formal_utf8_sha256") or ""),
+            prior_formal_ref=transaction_formal_ref or None,
+        ):
             fail("TRANSACTION_PROSE_SHA_MISMATCH", chapter)
         entry = index_entries.get(chapter)
         if not entry or entry.get("formal_utf8_sha256") != prose_sha or entry.get("bundle_sha256") != sha256_file(bundle_path):
