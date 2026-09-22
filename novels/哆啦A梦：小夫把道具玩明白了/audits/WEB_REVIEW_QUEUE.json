@@ -7,32 +7,28 @@
   "context_range": "CH040-CH051",
   "batch_size": 10,
   "previous_batch_result": {
-    "source_commit": "19974b9f5ba45a9d1ca9e7514dfb3d219ce71cc6",
-    "fingerprint": "3312e3ea333c5c9dda08785c56bc71dd5650e6e5351a8c1fa6a0bc3a42c59a67",
-    "requested_range": "CH041-CH041",
+    "source_commit": "57ad220dc0fc9dd1c5a3531af6d9b97fe2dd1438",
+    "fingerprint": "a28065ae112e2353beb607a0d419ca90e58afdd66a06a9bed9bc03f1f542d750",
+    "requested_range": null,
     "promoted_range": null,
     "formal_until": 40,
     "first_blocked_chapter": null,
-    "blocking_reasons": []
+    "blocking_reasons": [
+      "FORMAL_EVIDENCE_SHA_MISMATCH:CH006",
+      "FORMAL_EVIDENCE_SHA_MISMATCH:CH025",
+      "FORMAL_EVIDENCE_SHA_MISMATCH:CH032",
+      "FORMAL_EVIDENCE_SHA_MISMATCH:CH035",
+      "FORMAL_EVIDENCE_SHA_MISMATCH:CH039"
+    ]
   },
   "evidence_binding": {
     "schema_version": "1.0",
     "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
     "repair_required": false,
-    "chapter_bindings": {
-      "CH041": {
-        "draft_ref": "草稿/CH041_地图上多了六个红圈.md",
-        "status": "BOUND",
-        "raw_sha256": "6a8920e35843df7e18bb6a808183f3ea4b8edc9c3a72481942649f8574517fb9",
-        "byte_count": 10515,
-        "line_count": 328
-      }
-    },
-    "chapter_sha256": {
-      "CH041": "6a8920e35843df7e18bb6a808183f3ea4b8edc9c3a72481942649f8574517fb9"
-    },
-    "candidate_batch_sha256": "9d724f662856f09fa24601894bd4539aac983be72ba1a25c341f724f689d7819",
-    "requirements_sha256": null,
+    "chapter_bindings": {},
+    "chapter_sha256": {},
+    "candidate_batch_sha256": null,
+    "requirements_sha256": "61ee696116c5cae4cf82e2c80d860ff08e44e277d0d92b724d292230d3725a89",
     "expected_project_requirements_compliance": null,
     "expected_web_session_handoffs": [],
     "repair_order": [
