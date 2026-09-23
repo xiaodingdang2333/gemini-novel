@@ -16,7 +16,7 @@ RECEIPT_SCHEMA = ROOT / "workflow/current/ISOLATED_CODEX_REVIEW_RECEIPT.schema.j
 
 
 class IsolatedCodexCliTests(unittest.TestCase):
-    def make_fake_codex(self, root: Path, *, expected_model: str = "gpt-5.6-luna", expected_effort: str = "max") -> Path:
+    def make_fake_codex(self, root: Path, *, expected_model: str = "gpt-6-luna", expected_effort: str = "max") -> Path:
         path = root / "fake-codex"
         template = textwrap.dedent("""\
             #!/usr/bin/env python3
@@ -85,7 +85,7 @@ class IsolatedCodexCliTests(unittest.TestCase):
             self.assertEqual(completed.returncode, 0, completed.stderr)
             payload = json.loads(completed.stdout)
             self.assertEqual(payload['choice'], 'A')
-            self.assertEqual(payload['executor'], 'codex-cli-0.146.0-test:gpt-5.6-luna:reasoning-max')
+            self.assertEqual(payload['executor'], 'codex-cli-0.146.0-test:gpt-6-luna:reasoning-max')
             self.assertGreaterEqual(len(payload['reason']), 8)
 
     def test_review_profile_defaults_to_luna_max_and_ignores_legacy_model_env(self) -> None:
@@ -108,7 +108,7 @@ class IsolatedCodexCliTests(unittest.TestCase):
             )
             self.assertEqual(completed.returncode, 0, completed.stderr)
             payload = json.loads(completed.stdout)
-            self.assertEqual(payload['executor'], 'codex-cli-0.146.0-test:gpt-5.6-luna:reasoning-max')
+            self.assertEqual(payload['executor'], 'codex-cli-0.146.0-test:gpt-6-luna:reasoning-max')
 
     def test_explicit_owner_override_environment_changes_model_and_effort(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
