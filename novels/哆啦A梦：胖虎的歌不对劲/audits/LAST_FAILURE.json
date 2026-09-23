@@ -3,8 +3,8 @@
   "project_id": "FANQIE-MALE-DORAEMON-GIAN-20260916-R1",
   "project_path": "novels/哆啦A梦：胖虎的歌不对劲",
   "branch": "novel/哆啦A梦：胖虎的歌不对劲",
-  "input_commit": "78a26b5cee7855824eea9744ddc849f17cde847a",
-  "source_commit": "78a26b5cee7855824eea9744ddc849f17cde847a",
+  "input_commit": "bd059d21b0065e521f2109c46d3353ffb3573e80",
+  "source_commit": "bd059d21b0065e521f2109c46d3353ffb3573e80",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.1.0",
@@ -13,18 +13,1632 @@
   "formal_until_after": 20,
   "discovered_range": "CH021-CH030",
   "requested_range": "CH021-CH030",
-  "processed_range": null,
+  "processed_range": "CH021-CH030",
   "promoted_range": null,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH021",
+  "first_blocked_chapter": null,
   "blocking_reasons": [
-    "PROMOTION_PREFLIGHT_FAILED:PromotionFinalizeError:CURRENT_TASK_READER_EXPERIENCE_INVALID:{\"chapter\":\"CH027\",\"errors\":[\"CHAPTER_STAGE_PAYOFF_ROLE_INVALID\"]}"
+    "PROMOTION_DISABLED_BY_MODE"
   ],
-  "batch_first_blocked_chapter": "CH021",
-  "batch_blocking_reasons": [
-    "PROMOTION_PREFLIGHT_FAILED:PromotionFinalizeError:CURRENT_TASK_READER_EXPERIENCE_INVALID:{\"chapter\":\"CH027\",\"errors\":[\"CHAPTER_STAGE_PAYOFF_ROLE_INVALID\"]}"
+  "batch_first_blocked_chapter": null,
+  "batch_blocking_reasons": [],
+  "chapter_results": [
+    {
+      "chapter": "CH021",
+      "draft_path": "草稿/CH021_有人来认领17-B.md",
+      "task_path": "章节合同/CH021_CONTRACT.json",
+      "authorization_path": "章节授权/CH021_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH021_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2619,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "25f90a49c950d8b82405ea3cb1f526b153eac8d94f0c9b707b382ff77c31a4d0"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2619,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "整章由后台看守、认领对峙和转移封存三个动作场景推进，证据通过回收单和旧章自然出现，没有变成资料讲解。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH020保住的17-B对照成品和禁止随意播放的风险；保留17-B与B-17尚未证实等同的边界。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎仍本能想把磁带攥在自己手里，但最终接受成年人共同保管，并主动强调先别让磁带再响，成长来自责任而非性格软化。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开篇即处理高风险实物，陌生人迅速上门认领形成冲突，中段所有权争议升级，章末旧章把线索推向三年前朗读活动。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章不通过播放磁带获取新规则，而把危险样本本身变成争夺物和伦理压力，延续事件驱动而非科研验证。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "回收单、文整-3-17和旧式协力章均从本项目既有A/B案件链自然延伸，没有借用外部作品专有情节。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "外部方使用看似正规的所有权手续而非神秘暴力抢夺，威胁来自现实制度缝隙，保持昭和背景可信。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2619有效字符，关键对白之间有动作和判断承接，没有长串机械问答；信息量集中但易于跟随。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章明确改变资源控制权：危险磁带从孩子手里转入成年人双人封存，同时留下直接通往B来源的新纸面钩子。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "CH020夺回的17-B对照成品在本章开始前一直处于纸袋封存状态，没有被六人主动重播。",
+            "一名约四十岁的浅褐夹克男人持‘活动音响物料临时回收单’来主张该磁带为遗失私人物料，并准确说出正面B/A及背面‘17-B对照成品’标记。",
+            "回收单自称来自‘中央文化音响协力处’，没有电话或地址，表单编号为‘文整-3-17’，盖有方形蓝章。",
+            "来人无法证明单位与活动主办方的正式委托关系，也无法仅凭知道标记证明合法所有权，因此活动负责人拒绝当场交付。",
+            "蓝章下沿包含‘第三届少年朗读交流会·资料整理协力’字样，把当前回收手续与三年前少年朗读活动形成现实纸面连接。",
+            "17-B对照成品最终被套入新的牛皮纸资料袋，由活动负责人和公民馆管理员共同签封，注明禁止播放及任何取用需两名成年人共同登记。",
+            "胖虎与大雄只作为见证人签名，没有成为磁带个人保管人。"
+          ],
+          "debts_opened": [
+            "‘中央文化音响协力处’是真实旧单位、临时称呼还是伪造名称仍未知。",
+            "‘文整-3-17’编号与17-B/B-17之间是否存在正式编码关系仍未知。",
+            "来认领者本人身份、上级和当前委托方仍未核实。",
+            "三年前少年朗读活动为何使用同一枚资料整理协力章仍需查节目册和活动材料。"
+          ],
+          "debts_resolved": [
+            "CH020之后17-B对照成品如何安全保管得到阶段解决：实物从孩子临时看守转入成年人双人封存。",
+            "外部方是否会主动回收CH020留下的实体成品得到肯定：活动结束后即有人持手续来索要。"
+          ],
+          "character_state_changes": [
+            "胖虎从‘重要证据必须抓在自己手里’进一步转为接受危险实物由更合适的成年人共同保管。",
+            "胖虎明确把‘不要再让这盘响’置于自己继续掌握磁带和立即追人的冲动之前。"
+          ],
+          "relationship_state_changes": [
+            "活动负责人和公民馆管理员正式进入高风险样本共同保管链，责任不再只压在六个孩子身上。",
+            "团队内部对证据所有权形成更成熟边界：知道标记、发现磁带和合法拥有是三件不同的事。"
+          ],
+          "knowledge_changes": [
+            "团队确认当前外部执行链不仅使用A/B成品，还会在实物落入他人手里后主动主张回收。",
+            "当前回收手续与三年前第三届少年朗读交流会存在同一旧式章印连接。"
+          ],
+          "tasks_opened": [
+            "查找第三届少年朗读交流会的节目册、合影和资料整理记录，追B-17现实人物范围。",
+            "核实‘中央文化音响协力处’和‘文整-3-17’是否在三年前活动材料中真实存在。"
+          ],
+          "tasks_resolved": [
+            "阻止来源和所有权无法核验的来人带走17-B对照成品。",
+            "完成17-B成品的成年人双人封存与禁止播放登记。"
+          ],
+          "foreshadowing_opened": [
+            "第三届少年朗读交流会旧章为CH022通过节目册、照片和老师旁证寻找B本人提供直接入口。",
+            "外部方对17-B实体的迅速认领表明一旦B身份线索继续浮出，对方还可能继续主动干预。"
+          ],
+          "foreshadowing_resolved": [
+            "CH020留下的17-B实体成品没有变成新的实验材料，而是立即成为双方争夺和保护的现实资源。"
+          ],
+          "promises_opened": [
+            "CH022将追三年前少年朗读活动留下的现实人物材料，而不是播放17-B成品查身份。",
+            "后续寻找B本人必须优先保护其知情权和选择权，不允许为了答案要求再次复现七秒。"
+          ],
+          "promises_resolved": [
+            "STAGE06要求‘外部方主动索要CH020成品且团队升级实物保护’已在本章完成。"
+          ],
+          "causal_links_added": [
+            "CH020公开A/B播放失败并遗留17-B对照成品后，外部方立即以遗失物料名义尝试回收；团队拒绝播放验证并转入成年人共同封存，同时从认领手续的旧章反向获得三年前少年朗读活动入口。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH021_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "6ddacd49819ce9b58599673c7e8eaf98197a1aa448d1f86174dbb29e305802ff",
+        "draft_sha256": "4bd17b5e7af727aeea0ea790f2b0abe57ad6f8ee49271a0933361d5811fb37f0",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH022",
+      "draft_path": "草稿/CH022_第17个孩子还在照片里.md",
+      "task_path": "章节合同/CH022_CONTRACT.json",
+      "authorization_path": "章节授权/CH022_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH022_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2591,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "73bcd371ce97e6ba16b8850b6e5d68e17652ad38c5ecc30849d899efa9d88f1c"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2591,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "节目册、照片和老师记忆都通过现场翻找与问答推进，关键线索伴随人物判断出现，没有连续大段档案摘录。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH021旧章与CH018 B-17残留编号；保留17-B与B-17尚未完全等同的证据边界，也没有提前公开B姓名。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎对找到B很急，但明确阻止‘再读一遍验证’，把另一个孩子的选择权放到答案速度之前，人物成长延续CH020—21。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "先找到节目册B-17，再通过合影锁定人物，随后抛出井上已来过、家里已接到电话的压力，信息层层改变行动目标。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章让身份揭露依赖普通活动材料和老师生活记忆，而非声纹、未来数据库或重播实验，使悬疑从样本编号自然变成保护具体的人。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "第三届少年朗读交流会、B组编号、候场照和旧录音整理电话均沿本项目原创案件链发展。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "B不是神秘天才或隐藏实验体，而是三年前未获奖的普通朗读学生，反而强化未经授权取样的现实感。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2591有效字符，资料查找、照片辨认和外部抢先接触三段清晰，角色分工自然，移动端阅读没有过密说明。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "读者获得明确阶段回报‘B是照片里的真实孩子’，同时章末升级为对方已联系其家庭，下一章有直接行动需求。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "第三届少年朗读交流会资料保存在河原町第二小学旧纸箱中，活动节目册按A/B两组和顺序编号。",
+            "节目册明确存在B-17条目，对应一名当年参加朗读活动的真实女孩；团队为保护隐私没有抄出她的姓名。",
+            "藤井老师确认B-17女孩当年不是获奖者或特殊选手，只是声音清楚、朗读不急的普通参赛学生。",
+            "老师回忆活动结束后曾有音响工作人员让数名孩子额外补录一句话，称现场部分声音太乱需要资料整理。",
+            "B组候场照片中保留B-13至B-20八名孩子，藤井老师凭曾教过该女孩确认B-17对应照片中的一名低马尾女孩。",
+            "一周前已有一名自称井上的男人来查过同一批旧资料并询问B组第17位。",
+            "B-17女孩家长近期也接到过以‘整理三年前活动录音’为由的电话，对方已能直接联系其家庭。",
+            "藤井老师同意先由成年人联系家长、说明情况并征得同意后再决定是否让六人见面。"
+          ],
+          "debts_opened": [
+            "井上如何获得B-17家庭当前联系电话仍未知。",
+            "当年活动结束后的额外补录究竟是否就是后来B样本的来源尚未由本人确认。",
+            "B-17与17-B是否属于同一编码体系仍保留问号。",
+            "外部方近期联系B家庭的真实目的和是否已经取得新录音未知。"
+          ],
+          "debts_resolved": [
+            "B-17不再只是残缺纸脊编号：三年前正式节目册证明这一活动编号确实存在并对应真实少女。",
+            "B的现实人物范围得到第一层锁定，不再需要通过播放声音反查身份。"
+          ],
+          "character_state_changes": [
+            "胖虎明确拒绝为了验证身份让B再朗读一次，把另一名声源的选择权视为与自己同样重要。",
+            "胖虎在知道姓名就在节目册里时接受先不抄出名字，开始把隐私保护纳入调查边界。"
+          ],
+          "relationship_state_changes": [
+            "藤井老师从资料保管人转为成年人联络桥梁，负责先与B家长沟通而不是直接把未成年人联系方式交给孩子。",
+            "六人形成一致原则：身份确认可以依赖纸面和当事人经历，不能以复现异常为代价。"
+          ],
+          "knowledge_changes": [
+            "团队确认B来自三年前真实少年朗读活动中的普通参赛女孩，而非机器合成、科研录音或公开名人。",
+            "团队确认外部方已经先一步追到B-17的现实身份，并至少尝试联系其家庭。",
+            "当年活动存在‘结束后补录一句’的普通工作环节，为B七秒来源提供现实可查入口。"
+          ],
+          "tasks_opened": [
+            "由藤井老师先联系B-17监护人，确认家长是否愿意说明近期来电和三年前补录经历。",
+            "若监护人同意，再与B本人核对她是否授权旧录音利用以及是否记得额外补录。",
+            "继续查明井上如何获得家庭联系方式及是否代表同一外部执行链。"
+          ],
+          "tasks_resolved": [
+            "通过节目册和合影在不播放任何录音的前提下锁定B-17现实人物范围。",
+            "确认外部方近期已经主动查过同一人物并接触其家庭。"
+          ],
+          "foreshadowing_opened": [
+            "三年前活动结束后的额外补录将成为CH023由B本人确认七秒来源的关键经历。",
+            "外部方已联系B家意味着接下来保护本人比继续翻档案更紧迫。"
+          ],
+          "foreshadowing_resolved": [
+            "CH021旧章指向的第三届少年朗读交流会兑现为实际节目册、候场合影和B-17人物入口。"
+          ],
+          "promises_opened": [
+            "CH023将在监护人同意下接触B本人，但不会要求她复现声音。",
+            "下一步优先确认授权与经历，而不是继续测声音效果。"
+          ],
+          "promises_resolved": [
+            "STAGE06关于‘通过纸质节目册、合影和老师旁证锁定B现实人物范围’的承诺已经完成。"
+          ],
+          "causal_links_added": [
+            "CH021认领单旧章把团队带到三年前少年朗读活动；节目册和合影锁定B-17真实女孩，同时老师证实井上已先来查过且其家庭收到旧录音整理电话，使调查目标从找身份立即升级为保护当事人。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH022_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "0d4c6bfb95f2895dcd47fd98086562d99319d8a888f13f73bf2790a475836fc3",
+        "draft_sha256": "3181d7c8303d37ce0f6741335b42e528d7fd3319e8c4f3337451a6505ff77dcb",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH023",
+      "draft_path": "草稿/CH023_她从没同意过那七秒.md",
+      "task_path": "章节合同/CH023_CONTRACT.json",
+      "authorization_path": "章节授权/CH023_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH023_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2446,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "31a146439a1105d7f8d211b2f307ce9c96cc89cbf3abb8790ea4fb0e962e0da4"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2446,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "整章通过家长会室面对面确认、旧信封实物和当事人回忆推进，关键事实都由具体人物说出或展示，没有写成档案摘要。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH022由藤井老师先联系监护人的安排，也延续B-17/17-B不得过度等同的证据边界；没有主动播放17-B成品。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎会急着确认，但最先阻止让女孩再次朗读，并把证明责任推回未经授权利用者，成长延续CH020—22且仍保持强硬性格。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "身份确认、补录记忆、家长近期来电、旧补录通知、表格‘反应’字段依次改变行动目标，信息推进不是单点重复。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "第二样本不是靠声纹扫描揭晓，而是通过普通人的记忆、家长同意和旧活动材料变成人物，悬疑同时增加伦理压力。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "少年朗读交流会、B-17补录通知和表格字段均沿本项目原创案件链自然延伸，没有借用外部作品专有设定。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "B被写成普通参赛女孩而非特殊实验体；关键冲突是未授权取样和现实资料整理流程被滥用，保持生活化可信度。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2446有效字符，见面、回忆、旧纸条、章末关键词四段清楚；对白有动作和证据承接，没有机械问答堆叠。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "读者获得明确阶段回报‘B本人未授权且当年确有补录’，同时‘反应’字段和旧材料争夺自然引向CH024。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "藤井老师在B-17监护人同意下安排六人与B本人见面，并事先明确不需要唱歌或重新朗读。",
+            "B本人确认三年前节目册中的B-17就是自己，但从未听说17-B这一标记。",
+            "B本人从未授权旧七秒录音被用于A/B对照、公共试音或其他当前用途。",
+            "她记得三年前朗读活动结束后曾被非学校老师的工作人员要求单独补录一句很短的话，理由是现场杂音影响资料整理。",
+            "本人只记得补录一句且只有一遍，无法确认准确时长；大雄因此把未经证实的‘约七秒’从记录中划掉。",
+            "B监护人保留一张活动后补录通知，明确列出B组若干序号，其中包含B-17。",
+            "近期来电者曾询问B家庭是否还保留当年节目单、通知单和旧录音材料。",
+            "B本人回忆补录结束时曾看见一张三列表格，其中第二列可能写有‘反应’。"
+          ],
+          "debts_opened": [
+            "B-17当年的补录是否就是后续外部B样本来源仍需现实链进一步确认。",
+            "补录现场三列表格的第三列内容仍未知。",
+            "外部方为何近期主动寻找B家庭保存的旧材料仍未知。",
+            "B-17与17-B是否属于同一正式编码体系仍未完全证实。"
+          ],
+          "debts_resolved": [
+            "B是否知情授权当前七秒利用得到明确否定：本人和监护人均未授权。",
+            "B-17现实人物身份得到本人、监护人、节目册和藤井老师四方一致确认。",
+            "三年前B-17确实存在活动后额外补录环节得到本人记忆与旧补录通知双重支持。"
+          ],
+          "character_state_changes": [
+            "胖虎明确把B本人的选择权放到调查速度之前，反对任何为了验证身份而要求她再次朗读。",
+            "胖虎进一步接受‘不知道就写不知道’，不允许把本人无法确认的补录时长硬写成七秒。"
+          ],
+          "relationship_state_changes": [
+            "B本人和监护人从被调查对象转为有明确同意边界的合作当事人。",
+            "藤井老师继续作为成年人联络和材料保管桥梁，避免孩子直接持有B家庭隐私材料。"
+          ],
+          "knowledge_changes": [
+            "团队确认B是一名被未经授权长期利用的普通真实人物，而非自愿参与研究者。",
+            "团队确认三年前补录流程可能已经记录‘反应’类字段，幕后关注点开始从录音质量显露为人群/行为反应。",
+            "团队确认外部方近期正主动寻找当年原始通知与节目材料。"
+          ],
+          "tasks_opened": [
+            "保护B家庭和学校现存的旧补录通知、节目材料，防止外部方取走。",
+            "继续查找与当年三列表格、‘反应’字段相关的旧纸面记录。",
+            "在不要求B复现声音的前提下确认补录样本后续流转路径。"
+          ],
+          "tasks_resolved": [
+            "在监护人同意且不复现声音的前提下完成B本人授权事实和当年补录经历核对。",
+            "把B本人姓名继续留在受保护范围，没有写入团队公开调查记录。"
+          ],
+          "foreshadowing_opened": [
+            "补录通知成为CH024外部方可能争夺的现实旧材料。",
+            "三列表格中的‘反应’字段为下一章出现‘群体/反应/同步’研究关键词提前建立记忆支点。"
+          ],
+          "foreshadowing_resolved": [
+            "CH022承诺由成年人先联系B家庭并在同意后见面得到兑现。",
+            "CH022提出不能通过让B再读一次验证身份的边界得到实际执行。"
+          ],
+          "promises_opened": [
+            "CH024将围绕保护B旧材料和外部回收行动推进，不回到声音实验。",
+            "下一阶段研究方向将从普通录音整理进一步暴露为对群体反应的关注。"
+          ],
+          "promises_resolved": [
+            "STAGE06关于‘确认B本人未授权并补出当年额外补录记忆’的承诺完成。"
+          ],
+          "causal_links_added": [
+            "CH022通过节目册和照片锁定B-17后，藤井老师先征得监护人同意；CH023本人确认未授权且当年确有额外补录，并提供旧通知与‘反应’字段记忆，使外部方近期寻找旧材料的目的更具现实风险。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH023_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "b213642ba16b1367202babbf06f1be35e38d94c5b225c0e67a25f8214182bd2e",
+        "draft_sha256": "4a82b956d71f5e33eca66273cccda2027db2d1853b7d642d91b3bd269cf9c54d",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH024",
+      "draft_path": "草稿/CH024_他们来拿的不是磁带.md",
+      "task_path": "章节合同/CH024_CONTRACT.json",
+      "authorization_path": "章节授权/CH024_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH024_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2477,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "eedac9023e049131509ad0a2c05bd7ba76a1cc07c23580f6693aebbfcfa723fa"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2477,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "本章由资料回收人员上门、手续对峙、撤离遗纸和家长来电四个现实动作推进，关键词通过现场证据出现，没有写成科研讲解。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "CH024已明确把现实“群体/反应/同步”作为新证据，只与CH010既有“声音—认知反应结构”类别建立待核对联想，不再追溯性声称CH010已知群体反应记录。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎仍冲动追问，但会先把关键纸片交给老师保管，并明确‘别再拿她的声音试’，成长落在保护他人选择权上。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开篇即有人上门回收旧材料，中段手续冲突后快速撤离，纸片关键词和B家同步被接触继续升级，章末自然转向下一阶段。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "外部方从抢磁带转为清理纸质身份链，威胁类型发生变化；‘群体/反应/同步’是行动遗留证据而非作者说明。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "回收单、资料柜、撕裂复写纸和关键词都沿本项目原创A/B案件链发展，没有借用外部作品专属组织或术语。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "外部执行者依赖看似正常的资料归档手续而非暴力或黑科技，现实制度缝隙继续作为威胁来源。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2451有效字符，手续对峙、纸片发现、B家来电和未来目录最小连接四段清晰，信息密度可控。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章完成STAGE06核心回报：B旧材料保住且幕后方向明确推进到群体反应/同步研究，下一阶段目标清楚。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "一名成年人持‘旧活动资料整理回收单’到学校索取第三届少年朗读交流会节目册、候场合影、补录通知和现场记录表。",
+            "回收手续无法证明原主办方正式委托，藤井老师和校务主任拒绝交付B相关旧材料。",
+            "来人撤离时文件夹中的一角复写工作纸被撕落，纸上可辨认‘群体’、‘反应’和‘同步’三个栏目词。",
+            "同一时间段内另有人到B家要求回收三年前活动通知和旧照片，但监护人因材料已转交学校而未交出。",
+            "胖虎要求以后任何人都不要再让B为验证目的复现声音。",
+            "现实“群体/反应/同步”关键词让哆啦A梦联想到CH010已知的“声音—认知反应结构”类别，但两者尚未证实属于同一项目。"
+          ],
+          "debts_opened": [
+            "撕裂工作纸的完整表格内容和所属单位仍未知。",
+            "‘群体/反应/同步’与未来受限声音—认知项目之间的正式历史关系仍待确认。",
+            "外部方为何同时清理B家庭与学校的旧材料仍未知。"
+          ],
+          "debts_resolved": [
+            "STAGE06要求外部方围绕B身份旧材料主动干预得到兑现。",
+            "幕后研究是否超出普通录音整理得到第一层现实纸面证据：表格明确出现群体、反应、同步栏目。",
+            "B相关旧补录通知和节目材料在本章成功保住并转入成年人登记保管。"
+          ],
+          "character_state_changes": [
+            "胖虎把保护B本人不再被试验明确说出口，责任从自己的声音扩展到另一名声源的选择权。",
+            "胖虎捡到关键证据后不再坚持自己保管，而是主动交给学校成年人封存。"
+          ],
+          "relationship_state_changes": [
+            "藤井老师、校务主任和B监护人形成更明确的成人保护链，对外部回收请求采用核验后拒绝。",
+            "六人与B家庭的关系从调查者和线索提供者转向共同防止未经授权材料流出。"
+          ],
+          "knowledge_changes": [
+            "团队确认外部研究记录至少包含群体、反应、同步等方向词，而非仅关注录音质量。",
+            "团队确认外部方正在主动清理与B身份和当年补录有关的纸质证据。",
+            "现实“群体/反应/同步”关键词让哆啦A梦联想到CH010已知的“声音—认知反应结构”类别，但两者尚未证实属于同一项目。"
+          ],
+          "tasks_opened": [
+            "沿群体/反应/同步关键词调查真正委托方及其历史研究方向。",
+            "查询未来受限项目为何包含群体反应记录，但禁止通过重新播放A/B测参数。",
+            "继续保护B本人和旧材料，防止外部方再次回收。"
+          ],
+          "tasks_resolved": [
+            "阻止来源无法核验的回收人员带走B相关旧节目和补录材料。",
+            "获得第一批直接指向群体反应研究的现实纸面关键词。"
+          ],
+          "foreshadowing_opened": [
+            "现实‘群体/反应/同步’关键词将成为CH025以后追未来封禁历史和真实委托方的入口。",
+            "外部方同时到学校和B家清理材料，预示其对身份链暴露高度敏感。"
+          ],
+          "foreshadowing_resolved": [
+            "CH023旧补录通知成为外部方实际争夺目标，而非无后果道具。",
+            "CH023对补录表‘反应’字段的模糊记忆在本章被撕裂工作纸的栏目词部分验证。"
+          ],
+          "promises_opened": [
+            "下一阶段将追真正委托方和未来封禁历史，而不是继续验证声音效果。",
+            "群体反应研究方向将通过现实文档与未来公开安全记录双线推进。"
+          ],
+          "promises_resolved": [
+            "STAGE06关于‘外部取材行动失败但留下群体/反应/同步关键词’的承诺完成。"
+          ],
+          "causal_links_added": [
+            "CH023确认B本人未授权并保存旧补录通知后，外部方立即同时到学校与B家清理材料；回收失败时遗留的复写纸暴露群体/反应/同步栏目，并与CH010未来安全摘要形成下一阶段可追的跨时间连接。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH024_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "a14ada76ea08891996927948ea5db7ba3317e587bc6ce4902e23831311a77562",
+        "draft_sha256": "722978e0e5df2dabbdff84be70a6910705bfb833fed5b68f9a98bfd4cd88d544",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH025",
+      "draft_path": "草稿/CH025_未来档案里终于有了名字.md",
+      "task_path": "章节合同/CH025_CONTRACT.json",
+      "authorization_path": "章节授权/CH025_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH025_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2536,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "2a6ee408c4096d3285f04d51c6dcda373c3de064390289003f5eefaf0427b229"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2536,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "会议室保管决策、未来公开查询和资料室回电三段连续推进，设定说明始终服务当前行动，没有脱离情境做百科科普。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH024群体/反应/同步关键词与17-B保管问题，也回扣CH010自然声源风险类别；未越级揭露现实幕后组织或完整技术史。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎得到正式名称后没有兴奋升级，而是立刻关注未来已禁、现实却仍有人做，延续其把风险责任放在认可欲望之前的成长。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "本章先有保管现实需求，再通过受限公开摘要给出大答案，随后以外部方提前询问转移路径制造新的现实压力，答案不是静态终点。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "‘共鸣协议’不是数据库万能识别结果，而由已有现实关键词逐步缩小查询命中；同时成年人保管决策让世界观答案产生即时现实后果。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "共鸣协议、公共安全摘要与现实录音链均来自本项目既有原创设定，没有借用外部作品专属组织、术语或事件。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "未来资料只提供高层风险和禁用状态，不输出技术参数；B本人明确不被标危险，避免能力/危险源标签化俗套。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2536有效字符，查询结果简洁，人物对话区分明确；大段设定均被会议决策与现实回电打断，移动端可读性良好。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "读者获得正式名称与禁用状态两项大兑现，章末又确认外部方已盯上转移路径，下一章现实旧证人线有明确动力。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "学校、藤井老师与B监护人因17-B成品无法继续按普通旧资料保存，要求获得最小风险类别依据以决定长期保管方式。",
+            "哆啦A梦使用22世纪公共历史与民用安全摘要查询端，仅输入群体、反应、同步、声音、自然声源等关键词，没有上传任何录音样本。",
+            "关键词交叉查询首次命中正式历史条目‘共鸣协议’。",
+            "公开摘要标记共鸣协议为历史受限项目、民用传播禁用，并说明其涉及多人注意、判断与信任趋同以及群体自主判断风险。",
+            "公开摘要明确自然声源也可能形成高兼容载体，但没有给出具体人物判定、制作方法或完整历史。",
+            "学校会议记录明确限制对象是未经授权的高风险录音及其流转，不对B本人作危险标记。",
+            "学校决定将17-B成品及B旧材料转入更安全、禁止播放且需双人提取登记的公共文化资料保管流程。",
+            "公共资料保管室回电称此前已有陌生人询问同一届儿童活动旧录音移交后的提取规则。"
+          ],
+          "debts_opened": [
+            "共鸣协议完整历史、发明者和关键事故仍受限未知。",
+            "现实外部研究链与未来共鸣协议之间是否为直接同一技术体系仍需更多现实证据。",
+            "提前询问公共档案提取规则的陌生人身份未知。",
+            "胖虎是否属于公开摘要所说的天然高兼容声源尚未由现实旧记录确认。"
+          ],
+          "debts_resolved": [
+            "CH024现实群体/反应/同步关键词与未来风险类别之间获得正式名称级连接：公开摘要命中共鸣协议。",
+            "17-B是否需要比普通学校档案更严格保管得到现实处置答案。",
+            "B本人是否应被视为危险人物得到明确否定，风险对象被限定为录音及未经授权利用。"
+          ],
+          "character_state_changes": [
+            "胖虎面对‘共鸣协议’正式名称没有将其视为强大能力标签，而是更重视未来已封禁而现实仍有人使用的危险。",
+            "胖虎继续把B从样本概念中剥离，坚持限制录音而不是限制当事人。"
+          ],
+          "relationship_state_changes": [
+            "学校、B监护人与六人对风险处置形成共同原则：保护当事人、限制高风险录音和提取流程。",
+            "公共文化资料保管室正式进入实物保护链，样本保管从学校内部升级为可核验公共流程。"
+          ],
+          "knowledge_changes": [
+            "团队首次知道声音—群体影响历史类别的正式名称为‘共鸣协议’。",
+            "团队确认该协议在22世纪公开记录中已被禁止民用传播。",
+            "团队得知未来公开安全记录认为自然声源也可能成为高兼容载体。",
+            "团队确认现实外部方已经提前关注旧录音转入公共档案后的提取方式。"
+          ],
+          "tasks_opened": [
+            "核实现实三年前记录是否已经出现自然声源适配概念，以判断当前研究链与共鸣协议的真实关系。",
+            "在17-B转移前完善公共档案点禁止播放和双人提取限制。",
+            "追查提前询问同届儿童活动录音移交规则的人。"
+          ],
+          "tasks_resolved": [
+            "使用不接触A/B样本的方式获得风险类别正式名称与未来禁用状态。",
+            "为17-B成品和B旧材料确定更严格的后续保管方向。"
+          ],
+          "foreshadowing_opened": [
+            "公开摘要中的‘自然声源高兼容载体’为CH026三年前旧记录出现自然声源适配铺路。",
+            "陌生人提前询问档案提取规则，为后续现实提取/回收冲突埋下直接压力。"
+          ],
+          "foreshadowing_resolved": [
+            "CH024群体/反应/同步关键词终于在未来公开历史里命中正式风险名称。",
+            "CH010只给类别边界而不给正式历史名称的延迟答案在本章获得阶段兑现。"
+          ],
+          "promises_opened": [
+            "CH026将用当前时代旧证人和纸面记录回答胖虎为什么持续被追逐，而不是再测一次声音。",
+            "后续会逐步确认未来封禁历史，但仍不开放可操作技术细节。"
+          ],
+          "promises_resolved": [
+            "STAGE07关于‘首次得到共鸣协议正式名称与禁用标记’的首个核心承诺完成。"
+          ],
+          "causal_links_added": [
+            "CH024取得群体/反应/同步现实关键词后，学校为17-B保管需要类别依据，促使哆啦A梦用公开关键词查询未来安全摘要；共鸣协议名称和禁用状态随即改变现实保管方式，而档案点回电又证明外部方已提前关注转移路径。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH025_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "9abf2782d03b58aea1e9000972190caf051e363b0a41e886c6e2f571abe96542",
+        "draft_sha256": "114d10fe5e8f3955d11aec228e1cba5d09eb218eaa53e923e9dcc655293182fc",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH026",
+      "draft_path": "草稿/CH026_三年前，他们写过“自然声源”.md",
+      "task_path": "章节合同/CH026_CONTRACT.json",
+      "authorization_path": "章节授权/CH026_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH026_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2318,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "8f9d57d4948092753985d4d9a9dac40521c97a262181d77ef99928668a18b12e"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2318,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "田边到场、旧纸展示、处理要求、电话干预和证据交接连续推进，所有设定都通过现实证人与文件出现，没有脱离场景做长篇解释。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "A精确绑定夏演二号—17/第四项/指定短段，B绑定朗读组B-17，和CH003、CH007、CH018既有纸面链一致；CH016‘干净新样本’也得到历史要求照应。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎听见高适配后没有把它当夸奖，而是先问自己是否更容易被利用；面对RP残痕也接受‘待核对’而非直接宣布证明完成。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "旧证人主动来访先给硬答案，随后噤声电话把静态档案转成现实压力，最后RP/共鸣残痕继续推CH027，章节状态持续变化。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "胖虎天然高兼容不是通过新实验测出来，而由三年前旧工作记录和未来公开概念互证，既兑现大谜题又避免能力升级套路。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "田边、自然声源适配、A/B复写页和RP残痕均沿本项目原创证据链发展，没有借用外部作品专有组织或技术名词。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "证人只是普通音响协力人员，不掌握完整阴谋；外部方通过电话和手续压力压制证词，现实感高于黑衣人式暴力威胁。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2318有效字符，纸面信息被人物反应和电话事件分隔，术语数量受控；关键结论均用普通语言复述，移动端易跟。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章明确回答‘为什么胖虎一直被追’的一层核心问题，并以即时噤声电话和RP残痕打开下一事件，兑现与钩子兼具。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "三年前参与少年朗读交流会及区内儿童活动音响协力的田边先生在原主办方联系后主动到学校说明旧项目。",
+            "田边私人保留的工作复写副页包含‘自然声源适配’字段。",
+            "旧表A行绑定‘夏演二号—17 / 第四项 / 指定短段’，并标注‘高适配’；B行绑定‘朗读组 / B-17 / 补录短段’，标注‘复核’。",
+            "三年前外部委托明确要求保留自然原声、禁止自动修音、禁止降噪替换主体、不得以重制声覆盖原声源。",
+            "田边表示正常录音整理更常记录信噪比、失真和磁带状态，因此‘自然声源适配’在当年就属于异常工作要求。",
+            "田边会面期间接到匿名电话，对方要求他不要再讨论旧项目，并声称适配字段只是临时测试词、容易引起误会。",
+            "面对噤声电话，田边仍将私人副页交给校务主任等成年人登记保管。",
+            "最底层复写副页背面出现‘RP’及残缺‘共鸣’铅笔压痕。"
+          ],
+          "debts_opened": [
+            "RP与共鸣残痕是否直接指向‘共鸣协议’正式缩写仍待现实证据确认。",
+            "匿名噤声来电者如何得知田边当日到校及其身份仍未知。",
+            "B样本为何仅标‘复核’以及后续适配结论未知。",
+            "真正下达三年前自然声源适配工作要求的委托方仍未知。"
+          ],
+          "debts_resolved": [
+            "胖虎为何持续被外部方追逐获得第一层现实硬答案：三年前旧表已将其A样本标为高适配。",
+            "未来公开摘要‘自然声源可高兼容’不再只有未来概念，当前时代旧工作记录已存在对应的自然声源适配分类。",
+            "CH016外部方坚持索取未经修音的干净新样本得到历史因果支撑：三年前即要求保留原始自然声音。"
+          ],
+          "character_state_changes": [
+            "胖虎面对‘高适配’标签没有把它视为强项，而是优先理解为自己更容易被当作可利用样本。",
+            "胖虎继续接受RP/共鸣残痕只能记作待核对，不因答案接近而放弃证据边界。"
+          ],
+          "relationship_state_changes": [
+            "田边从旧活动外围技术人员转为愿意承担风险提供历史证据的现实证人。",
+            "成年人证据保管链进一步扩展，孩子继续不直接持有高价值旧复写原件。"
+          ],
+          "knowledge_changes": [
+            "团队确认三年前现实研究已经使用‘自然声源适配’概念，并对胖虎A样本给出高适配判断。",
+            "团队确认研究者从一开始就重视未经修饰的自然原声，而非普通音质修复。",
+            "团队首次在当前时代旧纸上看到可能与未来‘共鸣协议’相关的RP/共鸣残痕。"
+          ],
+          "tasks_opened": [
+            "核对RP/共鸣残痕是否属于三年前正式工作体系，而非无关铅笔印。",
+            "查明谁在田边作证后立即打电话施压。",
+            "保护田边和旧副页，防止外部方通过合同或纠正手续撤回证据。"
+          ],
+          "tasks_resolved": [
+            "通过历史工作记录而非新实验确认胖虎A样本曾被标为高适配。",
+            "确认旧研究对自然原声的特殊处理要求。"
+          ],
+          "foreshadowing_opened": [
+            "噤声电话将直接触发CH027外部方要求撤回/纠正旧副页的现实行动。",
+            "RP与‘共鸣’残痕为现实时代术语与未来共鸣协议正式相碰预埋证据。"
+          ],
+          "foreshadowing_resolved": [
+            "CH025公开摘要中‘自然声源高兼容’在CH026获得三年前现实旧纸‘自然声源适配 / A高适配’的对应支撑。",
+            "CH016‘干净新样本’的特殊要求与三年前保留原始自然声的规定形成前后闭环。"
+          ],
+          "promises_opened": [
+            "CH027将处理外部方对田边旧证据的主动撤回/纠正行动。",
+            "下一步继续通过现实手续冲突确认RP/共鸣关联，不会重新测试胖虎适配度。"
+          ],
+          "promises_resolved": [
+            "STAGE07第二项核心承诺‘现实旧记录确认胖虎天然高适配方向’已经完成。"
+          ],
+          "causal_links_added": [
+            "CH025未来摘要提出自然声源高兼容概念后，主办方追到三年前普通音响协力人员；田边旧复写页随即把胖虎A标为高适配并暴露原声保留要求，而即时噤声电话说明外部方仍在主动控制这段历史证据。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH026_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "b8172e34a64bcfedf054c98280cf70967b7133b89e233e3eb2247805bcee9723",
+        "draft_sha256": "cb30128f7bbe72f08853fdb9e468992b1190a5432b0688acfcfa84fb95d310a0",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH027",
+      "draft_path": "草稿/CH027_他们要田边把“高适配”改掉.md",
+      "task_path": "章节合同/CH027_CONTRACT.json",
+      "authorization_path": "章节授权/CH027_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH027_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2558,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "97cae7b90b6d76edf3c471db83f7589cfb489c90576fa20b39caffe87fb8d34d"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2558,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "外部人员到校、订正书交锋、保密条款争议、RP（共鸣）暴露和田边拒签连续推进，信息全部嵌在现实手续冲突中。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH026噤声电话、田边旧副页和RP残痕，也连接CH021中央文化音响协力处与旧章印；没有提前宣布现实项目与未来协议完全等同。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎会强硬追问，却在最适合抢文件的时刻主动停手，接受通过记录、权属和证人说明留证，成长连续且不软化。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "外部方直接上门清理证据形成强开局，中段订正/保密争议升级，后段RP（共鸣）纸面碰撞给硬回报，章末立即指向17-B转移冲突。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章把‘现实共鸣术语’放进对方自己试图修改证据的订正材料里出现，答案与对抗同源，比被动翻档案更有戏剧因果。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "中央文化音响协力处、误记订正书、RP共鸣字段均为本项目既有原创证据链延展，没有套用外部作品专属组织桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "对方用合同、保密和订正手续施压而非暴力威胁；田边也只坚持自己能负责的工作记忆，现实可信度保持。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2558有效字符，手续内容有角色解释承接，术语集中于关键冲突节点；大量对白仍有动作与判断隔开。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章兑现现实时代RP/共鸣直接关联，同时保留完整含义和幕后身份未知，并以次日17-B转移建立即时下一章压力。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "一名中年男人以‘中央文化音响协力处｜资料整理担当’身份到校，并持三年前旧协力合同与‘内部表单误记订正书’。",
+            "订正书要求将‘自然声源适配 / A—高适配’改为‘原声质量确认’，并声称原字段只是临时测试用词误填。",
+            "校务主任指出旧协力合同仅限制活动个人信息、原始录音和设备资料，不能直接证明田边不得向原主办方说明工作字段争议。",
+            "田边拒绝签署订正书，坚持三年前确实见过自然声源适配、高适配和原声保留要求。",
+            "外部方另一张内部说明右上角明确印有‘RP字段纠正表’，括号中出现‘共鸣’二字。",
+            "文件复写残印进一步留下‘RP（共鸣）…字段’痕迹，证明现场人员没有看错。",
+            "外部人员离开前以‘保留这些东西对谁都没好处’施加现实压力，但没有暴力抢夺。",
+            "田边正式签署学校制作的补充确认，记录旧工作事实、今日订正要求以及自己拒绝订正。",
+            "17-B计划于次日下午转入区公共文化资料保管室，校务主任决定旧授权章和旧协力链一律不能单独提取。"
+          ],
+          "debts_opened": [
+            "RP（共鸣）在当前时代完整项目名称和含义仍未知。",
+            "中央文化音响协力处是否真实长期单位、临时壳名或多方共用名仍未知。",
+            "外部方为何必须在17-B转移前清理田边旧适配记录仍需继续追查。",
+            "旧授权章可能被用于公共档案提取的具体方式仍未知。"
+          ],
+          "debts_resolved": [
+            "CH026旧副页背面的RP/共鸣残痕得到更强现实证据：外部订正材料直接把RP和共鸣并列。",
+            "田边是否会因电话压力撤回旧证词得到否定，他正式签署坚持原工作记忆的说明。",
+            "外部方是否主动清理‘高适配’证据得到明确肯定。"
+          ],
+          "character_state_changes": [
+            "胖虎面对可疑文件没有使用强抢手段，开始真正依赖可复核手续和证人记录保存事实。",
+            "胖虎继续区分‘当前纸面出现RP（共鸣）’与‘已证明完整未来共鸣协议完全同一’，证据边界稳定。"
+          ],
+          "relationship_state_changes": [
+            "田边与学校从临时证人关系升级为正式书面证言与保管关系。",
+            "校务主任、藤井老师与六人对外部旧授权链的信任进一步下降，形成转移时拒绝旧授权的共同规则。"
+          ],
+          "knowledge_changes": [
+            "团队确认当前时代外部研究链内部已经使用RP并与‘共鸣’一词直接关联。",
+            "团队确认外部方有能力和动机通过订正、保密和作废手续主动改写历史证据。",
+            "团队确认三年前旧协力合同和当前回收/订正行为至少属于同一类现实文书链。"
+          ],
+          "tasks_opened": [
+            "确保17-B转移时旧授权和旧方章不能绕过新保管规则。",
+            "继续核对现实RP（共鸣）与未来共鸣协议是否属于同一技术历史。",
+            "查明中央文化音响协力处背后的真正委托关系。"
+          ],
+          "tasks_resolved": [
+            "阻止田边旧副页被收回、销毁或被订正为普通音质记录。",
+            "取得田边正式拒绝订正并坚持原工作记忆的书面说明。"
+          ],
+          "foreshadowing_opened": [
+            "旧章印与次日17-B转移形成CH028提取冲突入口。",
+            "RP（共鸣）现实纸面将与未来公开共鸣协议摘要在CH028完成进一步交叉确认。"
+          ],
+          "foreshadowing_resolved": [
+            "CH026噤声电话升级为CH027真人上门的订正行动，外部干预从电话压力变成现实手续冲突。",
+            "CH026 RP/共鸣残痕在CH027得到明确印刷字段支持。"
+          ],
+          "promises_opened": [
+            "CH028将处理17-B转移中的旧授权提取冲突，并进一步确认未来封禁原因和天然高兼容风险。",
+            "现实与未来两条证据线将在下一章完成前10万字第一轮大闭环。"
+          ],
+          "promises_resolved": [
+            "STAGE07关于‘外部方主动撤回旧证据并暴露现实RP/共鸣关联’的承诺完成。"
+          ],
+          "causal_links_added": [
+            "CH026田边公开高适配旧记录并遭电话噤声后，外部方CH027直接持订正和保密手续上门清理；清理过程中自己的文件反而暴露RP（共鸣）字段，使现实研究链与未来协议名称第一次发生直接纸面碰撞。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH027_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "004036a58b7d33ba96140b2222f97a997ab00714b28c826486ce3147fef242c7",
+        "draft_sha256": "2a6efb7efcaab83bb758959cc6274fdfbe2d4e5880adbcaec2d36b174923c0fe",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH028",
+      "draft_path": "草稿/CH028_旧授权没能带走17-B.md",
+      "task_path": "章节合同/CH028_CONTRACT.json",
+      "authorization_path": "章节授权/CH028_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH028_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2360,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "726e3b107d5effc2542a7575d2d4c9118f2d3a703c6154045c25ccaf4fef2c7d"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2360,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "17-B档案转移、旧授权冲突、未来安全摘要和胖虎人物反应四段连续推进，设定回答被现实手续与人物选择承载，没有写成结论清单。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "旧方章承接CH021/CH027，RP-CARRIER承接现实RP共鸣链；未来摘要延续CH025公开条目与CH026 A高适配旧记录，证据链完整。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎在旧授权现场主动后退让成年人处理，面对高兼容结论又明确宁愿别人真实嫌难听，责任与真实认可主线进一步收束。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "未来查询已压缩CH025重复的禁用理由，只保留本章新增的“未经同意使用高兼容自然声源”与“声源本人不承担危险主体责任”两条边界。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "CH028把未来资料限定为对当前授权争议的新边界补充，没有重复展开CH025已经兑现的基础禁用说明。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "RP-CARRIER、共鸣协议安全摘要、档案提取规则均来自本项目原创设定延伸，没有借用外部作品专有术语或组织。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "高兼容明确被写成被利用风险而非超能力奖励；未来制度保护声源本人而限制传播行为，避免能力升级与危险人物标签化。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2414有效字符，现实冲突和未来信息分段清楚；术语集中在纸面与摘要中，并由人物用普通语言复述，阅读负担可控。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章完成前期正式名称、封禁事实、胖虎天然高兼容三项大兑现，并将下一阶段问题清晰转为谁在收集天然声源以及准备如何传播。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "17-B成品由藤井老师与校务主任按新封存规则正式送往区公共文化资料保管室，六人只作为见证人。",
+            "一名外部人员提前持旧项目提取函和旧协力方章在档案点等待，要求17-B入库前按原项目链直接移交。",
+            "新附页明确禁止播放、提取需当前权利关系可核验和双人登记，并规定历史协力/旧项目章不能单独作为提取依据。",
+            "外部人员无法提供当前委托单位地址、联系人或原主办方盖章，因此旧授权提取失败。",
+            "其提取函内页短暂可见‘RP-CARRIER’与手写‘自然源’字样。",
+            "17-B正式入库并标注禁止播放、任何提取双人登记、未成年人声音授权争议。",
+            "未来公开安全说明进一步明确：共鸣协议因多人注意、判断与信任趋同以及群体自主判断风险，被禁止民用实施、复制与传播。",
+            "公开摘要明确未经同意使用高兼容自然声源属于重点禁止情形，同时高兼容声源本人不承担危险主体责任。",
+            "CH026三年前A高适配记录与未来高兼容自然声源类别形成跨时间互证，支持胖虎天然声音长期被当作高适配载体。",
+            "胖虎明确表示如果高兼容意味着更容易影响别人，他宁愿听到别人真实嫌自己难听。"
+          ],
+          "debts_opened": [
+            "真正收集天然高兼容声源的当前委托方仍未知。",
+            "除A与B之外是否存在更多自然声源样本未知。",
+            "现实研究链计划将共鸣结构接入何种传播系统仍未知。",
+            "RP-CARRIER完整字段和当前时代项目架构仍未知。",
+            "现实RP研究与未来共鸣协议的完整历史同一性仍未公开。"
+          ],
+          "debts_resolved": [
+            "17-B公共转移是否会被旧授权链直接提取的问题得到阶段解决：新规则成功阻止。",
+            "共鸣协议未来处理结果得到明确硬答案：全面禁止民用实施、复制与传播。",
+            "胖虎为何持续被追逐获得更完整答案：三年前A高适配与未来天然高兼容类别方向一致。",
+            "高兼容自然声源本人是否被未来制度视作危险主体得到明确否定。"
+          ],
+          "character_state_changes": [
+            "胖虎面对高兼容结论明确拒绝把它当成能让别人喜欢自己的优势，真实认可目标进一步定型。",
+            "胖虎在档案提取冲突中接受由成年人和制度处理旧授权，不再把所有风险处置都压到自己动手阻拦上。"
+          ],
+          "relationship_state_changes": [
+            "公共文化资料保管室正式成为17-B长期实物保护节点，与学校和监护人形成可核验成人保管链。",
+            "团队与B家庭对高兼容概念形成共同边界：保护人，限制未经授权录音与传播行为。"
+          ],
+          "knowledge_changes": [
+            "团队确认共鸣协议后来因群体自主判断与信任趋同风险被全面禁止民用传播。",
+            "团队确认未来制度将天然高兼容声源列为需要授权保护的对象，而非危险责任主体。",
+            "团队确认当前现实外部提取链仍使用RP-CARRIER/自然源方向术语。",
+            "团队首次拥有足够跨时间证据判断胖虎属于天然高适配方向，而非后天获得异常能力。"
+          ],
+          "tasks_opened": [
+            "追查当前时代谁在系统性寻找天然声源及其样本名单。",
+            "确认是否存在A/B之外更多高兼容自然声源。",
+            "调查外部研究准备把共鸣结构接入何种公共或大规模传播系统。",
+            "继续追中央文化音响协力处与真正委托方的关系。"
+          ],
+          "tasks_resolved": [
+            "完成17-B成品安全入库并阻止旧授权提取。",
+            "用现实历史记录与未来公开安全摘要完成正式名称、未来封禁和胖虎天然高兼容三层答案闭环。"
+          ],
+          "foreshadowing_opened": [
+            "RP-CARRIER/自然源字样为下一阶段追天然声源收集范围和传播系统提供直接现实入口。",
+            "旧授权方在公共档案点提前等待，证明对方对样本流转路径有持续监控能力。"
+          ],
+          "foreshadowing_resolved": [
+            "CH025共鸣协议正式名称在本章获得全面禁用原因补充。",
+            "CH026 A高适配与未来天然高兼容概念在本章形成跨时间互证。",
+            "CH027旧授权章风险在本章转化为真实提取冲突并被新规则挡住。"
+          ],
+          "promises_opened": [
+            "CH029以后主线从‘这是什么’切换为‘谁在收集天然声源、收集了多少、准备怎样传播’。",
+            "后续不再重复证明胖虎声音异常或重新测适配度。"
+          ],
+          "promises_resolved": [
+            "STAGE07关于正式名称、未来封禁、胖虎天然高兼容三层大揭示的全部核心承诺完成。"
+          ],
+          "causal_links_added": [
+            "CH027外部方暴露RP（共鸣）并留下旧授权章风险后，CH028在17-B转移现场真正尝试用旧项目链提取；新规则挡住实物失控，而未来公开摘要与A高适配旧表随后完成跨时间互证，使主线从证明异常彻底转向追当前天然声源收集与传播计划。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH028_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "ce48e57ac304ff3d5947156d30be943f32ee0f9f54394270a804fc69cca6b72f",
+        "draft_sha256": "a16774e7af79474cf42926c826312910c0afaa5a59b23e7f20dfd09be1d09a5b",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH029",
+      "draft_path": "草稿/CH029_索引箱里不止A和B.md",
+      "task_path": "章节合同/CH029_CONTRACT.json",
+      "authorization_path": "章节授权/CH029_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH029_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2304,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "9599fa9f2c72a369229b385c0faf331eeeccb96e02d0adcfea27f64fd18e09d3"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2304,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "档案员来电、现场开箱、授权核验、冻结出库和取件人提前到场连续推进，索引信息始终附着在现实动作上。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "A-17、B-17与既有夏演/朗读链一致，RP-CARRIER承接CH028提取函；新增C/D/F仅作为编码和来源类型，不越级公开身份。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎面对更大索引没有因自己不是唯一而放松，而是先想到其他被编号者是否知情，并在确认清理风险后主动要求停止翻卡、先保住箱子。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开篇旧索引箱直接扩大规模，中段回拨主办方把‘可疑清理’升级为无授权争议，结尾取件人提前到场无缝进入CH030。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "A/B不再是唯一的结论来自公共档案资源争夺，而非未来数据库一次列出完整名单；低匹配/待确认卡也避免把所有样本写成同质高兼容。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "RP-CARRIER索引、争议冻结和整箱清理预约均沿本项目原创证据链延伸，没有借用外部作品专属组织或套路。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "更多自然源并未被立即写成同一受害模板，正文只暴露编码和来源类型；档案流程和权利核验承担冲突，现实感保持。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2304有效字符，卡片示例数量有限且状态区分明显；关键程序由人物口语说明，不形成表格堆砌阅读负担。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章给出规模升级硬答案‘A/B只是索引中的两项’，并把整箱索引变成下一章马上争夺的高价值资源。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "17-B入库后，公共文化资料保管室在旧项目附属资料中重新发现一只标有‘RP-CARRIER / 手工登记’的纸质载体索引箱。",
+            "索引卡除A-17和B-17外，还出现C-04儿童合唱领唱、D-09少年播音练习、F-02校庆主持等不同来源编码。",
+            "索引状态并不统一：A为高适配、B为复核，其他卡存在待确认、低匹配、复核等不同状态。",
+            "索引箱约有四十多张卡，但档案员明确说明卡数不等于人数，同一来源可能存在多张处理卡。",
+            "档案点当天已有‘旧项目资料清理取件预约’，目标为RP-CARRIER纸质索引及关联附页整箱。",
+            "整箱清理预约登记时间早于17-B正式入库，说明外部方提前知道该索引箱及其潜在重新关联风险。",
+            "校务主任当场回拨三年前活动原主办方，确认本周从未发出旧索引整箱清理授权。",
+            "预约备注写明取件后统一销毁重复索引副页、原箱不返还。",
+            "档案员将索引箱改为争议冻结、暂停出库，并要求当前权利关系核验。",
+            "预约取件人在四点前提前到达大厅，直接要求提取RP-CARRIER索引箱。"
+          ],
+          "debts_opened": [
+            "索引箱内完整自然声源编码数量与实际人数未知。",
+            "C/D/F等编码对应当事人是否知情或授权未知。",
+            "预约取件人身份与真正委托方未知。",
+            "为何外部方在17-B入库前就决定销毁/清理整箱索引未知。",
+            "RP-CARRIER索引与传播设备计划之间的关系尚未揭露。"
+          ],
+          "debts_resolved": [
+            "A/B是否只是两个孤立天然声源样本得到否定：现实索引箱中存在更多自然源编码。",
+            "索引内所有样本是否都高兼容得到否定：明确存在低匹配、待确认等状态。",
+            "本次整箱清理是否得到原主办方授权得到明确否定。"
+          ],
+          "character_state_changes": [
+            "胖虎从关注自己和B进一步转向担心更多不知情声源被编号。",
+            "面对更多卡片时胖虎主动停止继续翻看，优先保护整箱证据与他人隐私。"
+          ],
+          "relationship_state_changes": [
+            "公共档案员与学校形成更强共同保管关系，主动通过原主办方回拨核验旧项目预约。",
+            "六人对潜在其他声源形成统一边界：只记录编码和来源类型，不查看姓名。"
+          ],
+          "knowledge_changes": [
+            "团队确认RP-CARRIER是一套系统化自然声源索引，而非只记录A/B两项。",
+            "团队确认索引体系同时保存高适配、低匹配、复核和待确认等筛选状态。",
+            "团队确认外部方正试图通过旧项目清理名义销毁或带走整箱载体索引。"
+          ],
+          "tasks_opened": [
+            "阻止预约取件人带走RP-CARRIER索引箱。",
+            "确认整箱资料中是否存在传播设备或线路相关流转页。",
+            "在不公开个人身份的前提下查明天然声源索引的规模和用途。"
+          ],
+          "tasks_resolved": [
+            "确认A/B并非唯一被系统性编号的自然声源。",
+            "将索引箱从普通旧项目资料转入争议冻结状态。"
+          ],
+          "foreshadowing_opened": [
+            "取件人提前到场直接触发CH030面对面资源争夺。",
+            "整箱‘关联附页’可能包含天然声源从索引转向设备/线路的流转信息。"
+          ],
+          "foreshadowing_resolved": [
+            "CH028提出‘是否还有更多天然声源’的问题在本章得到明确肯定。",
+            "CH028 RP-CARRIER/自然源字样升级为完整纸质索引体系。"
+          ],
+          "promises_opened": [
+            "CH030将让外部取件人实际争夺索引箱，并暴露公共广播/放送线路方向。",
+            "CH030后先做CH021—CH030 GPT-6 Luna/max隔离强审，再继续CH031。"
+          ],
+          "promises_resolved": [
+            "STAGE08首个承诺‘确认A/B不是唯一天然声源’完成。"
+          ],
+          "causal_links_added": [
+            "CH028 17-B入库使档案系统重新关联旧项目资料，从而翻出RP-CARRIER整箱索引；外部方早已预约销毁式清理整箱，主办方核验又证明该预约无当前授权，于是资源争夺在同日下午直接爆发。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH029_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "a94954c12c6316079403f1867e121eebf77f097654adf58bf38398c2dafe749e",
+        "draft_sha256": "b28630a81027b52875411f9fd6c80cfec44e6bbbeb60196f9752627811460d91",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH030",
+      "draft_path": "草稿/CH030_取件单背后写着“公共广播”.md",
+      "task_path": "章节合同/CH030_CONTRACT.json",
+      "authorization_path": "章节授权/CH030_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH030_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2329,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "08cf021942ef514bc24d59697c4404a9e43500804534696c260e8080a6a649a1"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2329,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "CH030已合并附件复印、线路用途揭示和收束处的连续短段，保留关键单句强调同时恢复叙述连贯性。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH029取件人提前到场、争议冻结和索引箱；公共广播方向与CH011/CH014/CH020既有公开播放事件形成后见因果连接。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎面对取件人没有堵门或抢文件，接受成年人制度处置；得知公共传播方向后关注风险扩大而非能力规模升级。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开篇即资源争夺，中段旧附件暴露传播接口，后段三年前时间证据加深预谋感，章末主动停在强审边界，节奏明确。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "传播系统不是未来数据库直接告诉，而是对方为证明取件权主动提交的现实旧流转页反向暴露，答案来自冲突本身。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "RP-CARRIER、放送线路适配、公共广播与移动扩音均为本项目原创证据链延伸，没有套用外部作品专有组织或装置。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "公共传播方向只到用途级，不给危险技术参数；冲突依靠档案权利和拒绝出库流程，避免黑帮抢夺套路。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "CH030正文2329有效字符；解释性短段已合并，公共广播/移动扩音/多点扬声的揭示仍清晰但页面不再碎片化。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章给出明显规模升级回报‘天然载体正在被接向公共广播/移动扩音’，并停在十章强审边界，下一阶段方向清晰。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "CH029预约取件人提前到档案点，持旧项目章、RP-CARRIER整箱清理确认单和支持附件要求提走索引箱。",
+            "档案员依据争议冻结、原主办方否认授权、当前权利关系无法核验三项事实拒绝出库。",
+            "取件人声称索引箱主要是内部设备测试记录，不属于个人声音资料，并提交旧流转附件作为支持。",
+            "按拒绝出库留档程序，档案员复印支持附件后返还原件，因此团队获得可保留的现实纸面证据。",
+            "旧附件标题为‘RP-CARRIER后续处理流转’，并包含载体代码、线路用途、设备方向三栏。",
+            "线路用途明确出现‘放送线路适配’，设备方向出现‘公共广播、移动扩音、多点扬声’。",
+            "附件底部写有‘载体筛选完成后，转线路测试’及手写‘优先公共场所’。",
+            "流转页日期位于三年前少年朗读活动结束后第二周，证明公共场所传播方向早于CH011近期玩具店事故。",
+            "取件人最终因无法证明当前权利关系空手离开，RP-CARRIER索引箱继续冻结保管。",
+            "流转页标注一个现实去向‘区文化器材仓库’，成为强审通过后的下一行动入口。"
+          ],
+          "debts_opened": [
+            "区文化器材仓库是否仍保存或出租与RP项目相关设备未知。",
+            "外部方是否已经将天然载体实际接入更多公共广播/移动扩音场景未知。",
+            "真正委托方及其公共传播规模未知。",
+            "CH021—CH030是否存在长线重复、标题节奏或人物一致性问题等待隔离强审。"
+          ],
+          "debts_resolved": [
+            "外部研究是否只收集自然声源而无传播目标得到否定：现实旧流转页明确连接放送线路与公共广播设备。",
+            "CH029预约取件人是否能带走索引箱得到否定，新规则成功挡住。",
+            "公共传播方向是否是近期事故后临时起意得到否定：三年前旧页已写优先公共场所。"
+          ],
+          "character_state_changes": [
+            "胖虎在资源争夺现场继续用可核验规则而非暴力解决问题，行动成熟度进一步稳定。",
+            "面对传播规模扩大，胖虎关注更多人可能被影响而不是自己能力可以覆盖更多人。"
+          ],
+          "relationship_state_changes": [
+            "档案员、学校与六人的共同处置进一步制度化，拒绝出库材料也会留档，外部旧项目链更难通过口头手续绕过。",
+            "团队形成新的节奏纪律：到十章边界即使下一线索已经出现，也先强审前文再继续。"
+          ],
+          "knowledge_changes": [
+            "团队确认RP-CARRIER载体索引与‘放送线路适配’属于同一现实工作流。",
+            "团队确认外部研究至少计划过公共广播、移动扩音、多点扬声等公共传播接口。",
+            "团队确认公共场所传播方向三年前已经存在，并非近期外流事故后的临时利用。",
+            "团队获得区文化器材仓库这一现实设备链入口。"
+          ],
+          "tasks_opened": [
+            "完成CH021—CH030 GPT-6 Luna/max隔离强审并修复任何定向问题。",
+            "强审通过后核查区文化器材仓库的设备预约和旧项目流转记录。",
+            "继续追公共广播/移动扩音传播计划的现实执行者和真正委托方。"
+          ],
+          "tasks_resolved": [
+            "阻止RP-CARRIER整箱索引被旧项目链取走。",
+            "取得可留档的放送线路/公共广播方向现实纸面证据。"
+          ],
+          "foreshadowing_opened": [
+            "区文化器材仓库将成为CH031现实设备拦截入口。",
+            "公共广播、移动扩音、多点扬声预示外部方目标已从样本收集升级为可复制传播系统。"
+          ],
+          "foreshadowing_resolved": [
+            "CH029承诺取件人会实际到场争夺索引箱在本章兑现。",
+            "CH029提出索引箱关联附页可能连接传播设备在本章得到明确证明。"
+          ],
+          "promises_opened": [
+            "CH030结束后暂停后续正文，先完成CH021—CH030隔离强审。",
+            "只有强审收敛通过后才继续CH031器材仓库行动。"
+          ],
+          "promises_resolved": [
+            "STAGE08关于‘索引箱争夺中获得放送线路/公共广播方向并进入十章强审边界’的承诺完成。"
+          ],
+          "causal_links_added": [
+            "CH029整箱索引被争议冻结后，预约取件人CH030为证明内部设备属性主动提交旧流转附件；该附件反而暴露载体筛选到公共广播线路的现实工作流，并将下一行动入口指向区文化器材仓库。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH030_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "8d5a164f504af8fb81cea09418cdeaffc0c8f0fd56aa4bbcc320adb2c1c1e313",
+        "draft_sha256": "64ca599c94c68b71db81afc7d8279514271ee9b80333ecb274673ffb4c02e02c",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    }
   ],
-  "chapter_results": [],
   "validation_results": [
     {
       "chapter": "CH021",
@@ -1642,12 +3256,12 @@
       "reasons": []
     }
   ],
-  "fingerprint": "a49f605f3812bf43b54f76e92c84193f219fad568d254208a7f82804f26005f2",
+  "fingerprint": "0b6ed5c1e023789841d1a74dad18f5a7cbd4e6a4efe186596d824d97a5609c51",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-23T09:07:49.226796+00:00",
+  "checked_at": "2026-09-23T09:10:08.088268+00:00",
   "needs_owner_action": false,
-  "retryable": true,
+  "retryable": false,
   "project_state_sha256": "e5824af8297db5e77ffa946a084857d98c0e913fc8ff1747a046659d510e99d3",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
