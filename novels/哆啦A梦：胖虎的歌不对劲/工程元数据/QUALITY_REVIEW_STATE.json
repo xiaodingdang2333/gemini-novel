@@ -46,13 +46,17 @@
   "isolated_review": {
     "required": true,
     "reason": "STABLE_BOUNDARY_CH020",
-    "deferred": true,
-    "evidence": null
+    "deferred": false,
+    "evidence": {
+      "ref": "audits/ISOLATED_CODEX_REVIEW_CH011_CH020.json",
+      "sha256": "a5f96b9fdfc66a3427e260d3d73a1615b5a44d18a9db705f8a5b24850a617756",
+      "result": "PASS",
+      "review_reason": "STABLE_BOUNDARY_CH020",
+      "executor": "codex-cli-0.153.4:gpt-5.6-luna:reasoning-max"
+    }
   },
   "blocking_reasons": [],
-  "warnings": [
-    "ISOLATED_REVIEW_DEFERRED_UNTIL_BASE_GATES_PASS"
-  ],
+  "warnings": [],
   "chapter_sha256": {
     "CH011": "1bc727e933dc2e686797776338a08acd5095cc4d70de3f301b111a58f27e7644",
     "CH012": "968ad99d0dccc7573cc81ff20839b5dc43aaad29ec079a0a133ca5e02ed1a258",
@@ -65,7 +69,7 @@
     "CH019": "d45d642c6a6d4fe3decc587f4bb1c40f2dcedf83a2aa13b01a42b0e51c829495",
     "CH020": "f0793a4101c17344a71a7afbb08260101097bc7d43add9e30c2468d625f7a593"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH011_CH020_3f91868514a0daf0.json",
-  "receipt_sha256": "2bdbffae2f04d7bb51c0284b8e68057ff6c63e743feb247d35d838b30de6c6d8",
-  "generated_at": "2026-09-22T17:34:00.181828+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH011_CH020_e2c8ed27d5018262.json",
+  "receipt_sha256": "da846a27c079ca947620e533339fc7db277db2465292426b79cc22d651aaa758",
+  "generated_at": "2026-09-23T02:45:58.186192+00:00"
 }
