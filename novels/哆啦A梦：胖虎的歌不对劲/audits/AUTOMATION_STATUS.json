@@ -3,17 +3,17 @@
   "project_id": "FANQIE-MALE-DORAEMON-GIAN-20260916-R1",
   "project_path": "novels/哆啦A梦：胖虎的歌不对劲",
   "branch": "novel/哆啦A梦：胖虎的歌不对劲",
-  "input_commit": "c416f4674242197fdec48a2790f55a800cdf9400",
-  "source_commit": "c416f4674242197fdec48a2790f55a800cdf9400",
+  "input_commit": "9726bf025ec7faf7d59d8328bca8e54d1b1d335a",
+  "source_commit": "9726bf025ec7faf7d59d8328bca8e54d1b1d335a",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.1.0",
   "validation_profile": "chinese-commercial-fiction",
   "formal_until_before": 20,
   "formal_until_after": 20,
-  "discovered_range": "CH021-CH021",
-  "requested_range": "CH021-CH021",
-  "processed_range": "CH021-CH021",
+  "discovered_range": "CH021-CH022",
+  "requested_range": "CH021-CH022",
+  "processed_range": "CH021-CH022",
   "promoted_range": null,
   "status": "MACHINE_CHECKED",
   "first_blocked_chapter": null,
@@ -170,6 +170,165 @@
         "receipt_path": "章节审查/CH021_GIT_REVIEW_RECEIPT.json",
         "receipt_sha256": "6ddacd49819ce9b58599673c7e8eaf98197a1aa448d1f86174dbb29e305802ff",
         "draft_sha256": "4bd17b5e7af727aeea0ea790f2b0abe57ad6f8ee49271a0933361d5811fb37f0",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH022",
+      "draft_path": "草稿/CH022_第17个孩子还在照片里.md",
+      "task_path": "章节合同/CH022_CONTRACT.json",
+      "authorization_path": "章节授权/CH022_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH022_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2591,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "73bcd371ce97e6ba16b8850b6e5d68e17652ad38c5ecc30849d899efa9d88f1c"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2591,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "节目册、照片和老师记忆都通过现场翻找与问答推进，关键线索伴随人物判断出现，没有连续大段档案摘录。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH021旧章与CH018 B-17残留编号；保留17-B与B-17尚未完全等同的证据边界，也没有提前公开B姓名。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎对找到B很急，但明确阻止‘再读一遍验证’，把另一个孩子的选择权放到答案速度之前，人物成长延续CH020—21。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "先找到节目册B-17，再通过合影锁定人物，随后抛出井上已来过、家里已接到电话的压力，信息层层改变行动目标。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章让身份揭露依赖普通活动材料和老师生活记忆，而非声纹、未来数据库或重播实验，使悬疑从样本编号自然变成保护具体的人。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "第三届少年朗读交流会、B组编号、候场照和旧录音整理电话均沿本项目原创案件链发展。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "B不是神秘天才或隐藏实验体，而是三年前未获奖的普通朗读学生，反而强化未经授权取样的现实感。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2591有效字符，资料查找、照片辨认和外部抢先接触三段清晰，角色分工自然，移动端阅读没有过密说明。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "读者获得明确阶段回报‘B是照片里的真实孩子’，同时章末升级为对方已联系其家庭，下一章有直接行动需求。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "第三届少年朗读交流会资料保存在河原町第二小学旧纸箱中，活动节目册按A/B两组和顺序编号。",
+            "节目册明确存在B-17条目，对应一名当年参加朗读活动的真实女孩；团队为保护隐私没有抄出她的姓名。",
+            "藤井老师确认B-17女孩当年不是获奖者或特殊选手，只是声音清楚、朗读不急的普通参赛学生。",
+            "老师回忆活动结束后曾有音响工作人员让数名孩子额外补录一句话，称现场部分声音太乱需要资料整理。",
+            "B组候场照片中保留B-13至B-20八名孩子，藤井老师凭曾教过该女孩确认B-17对应照片中的一名低马尾女孩。",
+            "一周前已有一名自称井上的男人来查过同一批旧资料并询问B组第17位。",
+            "B-17女孩家长近期也接到过以‘整理三年前活动录音’为由的电话，对方已能直接联系其家庭。",
+            "藤井老师同意先由成年人联系家长、说明情况并征得同意后再决定是否让六人见面。"
+          ],
+          "debts_opened": [
+            "井上如何获得B-17家庭当前联系电话仍未知。",
+            "当年活动结束后的额外补录究竟是否就是后来B样本的来源尚未由本人确认。",
+            "B-17与17-B是否属于同一编码体系仍保留问号。",
+            "外部方近期联系B家庭的真实目的和是否已经取得新录音未知。"
+          ],
+          "debts_resolved": [
+            "B-17不再只是残缺纸脊编号：三年前正式节目册证明这一活动编号确实存在并对应真实少女。",
+            "B的现实人物范围得到第一层锁定，不再需要通过播放声音反查身份。"
+          ],
+          "character_state_changes": [
+            "胖虎明确拒绝为了验证身份让B再朗读一次，把另一名声源的选择权视为与自己同样重要。",
+            "胖虎在知道姓名就在节目册里时接受先不抄出名字，开始把隐私保护纳入调查边界。"
+          ],
+          "relationship_state_changes": [
+            "藤井老师从资料保管人转为成年人联络桥梁，负责先与B家长沟通而不是直接把未成年人联系方式交给孩子。",
+            "六人形成一致原则：身份确认可以依赖纸面和当事人经历，不能以复现异常为代价。"
+          ],
+          "knowledge_changes": [
+            "团队确认B来自三年前真实少年朗读活动中的普通参赛女孩，而非机器合成、科研录音或公开名人。",
+            "团队确认外部方已经先一步追到B-17的现实身份，并至少尝试联系其家庭。",
+            "当年活动存在‘结束后补录一句’的普通工作环节，为B七秒来源提供现实可查入口。"
+          ],
+          "tasks_opened": [
+            "由藤井老师先联系B-17监护人，确认家长是否愿意说明近期来电和三年前补录经历。",
+            "若监护人同意，再与B本人核对她是否授权旧录音利用以及是否记得额外补录。",
+            "继续查明井上如何获得家庭联系方式及是否代表同一外部执行链。"
+          ],
+          "tasks_resolved": [
+            "通过节目册和合影在不播放任何录音的前提下锁定B-17现实人物范围。",
+            "确认外部方近期已经主动查过同一人物并接触其家庭。"
+          ],
+          "foreshadowing_opened": [
+            "三年前活动结束后的额外补录将成为CH023由B本人确认七秒来源的关键经历。",
+            "外部方已联系B家意味着接下来保护本人比继续翻档案更紧迫。"
+          ],
+          "foreshadowing_resolved": [
+            "CH021旧章指向的第三届少年朗读交流会兑现为实际节目册、候场合影和B-17人物入口。"
+          ],
+          "promises_opened": [
+            "CH023将在监护人同意下接触B本人，但不会要求她复现声音。",
+            "下一步优先确认授权与经历，而不是继续测声音效果。"
+          ],
+          "promises_resolved": [
+            "STAGE06关于‘通过纸质节目册、合影和老师旁证锁定B现实人物范围’的承诺已经完成。"
+          ],
+          "causal_links_added": [
+            "CH021认领单旧章把团队带到三年前少年朗读活动；节目册和合影锁定B-17真实女孩，同时老师证实井上已先来查过且其家庭收到旧录音整理电话，使调查目标从找身份立即升级为保护当事人。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH022_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "0d4c6bfb95f2895dcd47fd98086562d99319d8a888f13f73bf2790a475836fc3",
+        "draft_sha256": "3181d7c8303d37ce0f6741335b42e528d7fd3319e8c4f3337451a6505ff77dcb",
         "owner_approval_status": "NOT_REQUIRED",
         "owner_approval_scopes": [],
         "approved_borderline_dimensions": []
@@ -334,15 +493,174 @@
       },
       "result": "PASS",
       "reasons": []
+    },
+    {
+      "chapter": "CH022",
+      "draft_path": "草稿/CH022_第17个孩子还在照片里.md",
+      "task_path": "章节合同/CH022_CONTRACT.json",
+      "authorization_path": "章节授权/CH022_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH022_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2591,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "73bcd371ce97e6ba16b8850b6e5d68e17652ad38c5ecc30849d899efa9d88f1c"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2591,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "节目册、照片和老师记忆都通过现场翻找与问答推进，关键线索伴随人物判断出现，没有连续大段档案摘录。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH021旧章与CH018 B-17残留编号；保留17-B与B-17尚未完全等同的证据边界，也没有提前公开B姓名。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎对找到B很急，但明确阻止‘再读一遍验证’，把另一个孩子的选择权放到答案速度之前，人物成长延续CH020—21。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "先找到节目册B-17，再通过合影锁定人物，随后抛出井上已来过、家里已接到电话的压力，信息层层改变行动目标。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章让身份揭露依赖普通活动材料和老师生活记忆，而非声纹、未来数据库或重播实验，使悬疑从样本编号自然变成保护具体的人。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "第三届少年朗读交流会、B组编号、候场照和旧录音整理电话均沿本项目原创案件链发展。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "B不是神秘天才或隐藏实验体，而是三年前未获奖的普通朗读学生，反而强化未经授权取样的现实感。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2591有效字符，资料查找、照片辨认和外部抢先接触三段清晰，角色分工自然，移动端阅读没有过密说明。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "读者获得明确阶段回报‘B是照片里的真实孩子’，同时章末升级为对方已联系其家庭，下一章有直接行动需求。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "第三届少年朗读交流会资料保存在河原町第二小学旧纸箱中，活动节目册按A/B两组和顺序编号。",
+            "节目册明确存在B-17条目，对应一名当年参加朗读活动的真实女孩；团队为保护隐私没有抄出她的姓名。",
+            "藤井老师确认B-17女孩当年不是获奖者或特殊选手，只是声音清楚、朗读不急的普通参赛学生。",
+            "老师回忆活动结束后曾有音响工作人员让数名孩子额外补录一句话，称现场部分声音太乱需要资料整理。",
+            "B组候场照片中保留B-13至B-20八名孩子，藤井老师凭曾教过该女孩确认B-17对应照片中的一名低马尾女孩。",
+            "一周前已有一名自称井上的男人来查过同一批旧资料并询问B组第17位。",
+            "B-17女孩家长近期也接到过以‘整理三年前活动录音’为由的电话，对方已能直接联系其家庭。",
+            "藤井老师同意先由成年人联系家长、说明情况并征得同意后再决定是否让六人见面。"
+          ],
+          "debts_opened": [
+            "井上如何获得B-17家庭当前联系电话仍未知。",
+            "当年活动结束后的额外补录究竟是否就是后来B样本的来源尚未由本人确认。",
+            "B-17与17-B是否属于同一编码体系仍保留问号。",
+            "外部方近期联系B家庭的真实目的和是否已经取得新录音未知。"
+          ],
+          "debts_resolved": [
+            "B-17不再只是残缺纸脊编号：三年前正式节目册证明这一活动编号确实存在并对应真实少女。",
+            "B的现实人物范围得到第一层锁定，不再需要通过播放声音反查身份。"
+          ],
+          "character_state_changes": [
+            "胖虎明确拒绝为了验证身份让B再朗读一次，把另一名声源的选择权视为与自己同样重要。",
+            "胖虎在知道姓名就在节目册里时接受先不抄出名字，开始把隐私保护纳入调查边界。"
+          ],
+          "relationship_state_changes": [
+            "藤井老师从资料保管人转为成年人联络桥梁，负责先与B家长沟通而不是直接把未成年人联系方式交给孩子。",
+            "六人形成一致原则：身份确认可以依赖纸面和当事人经历，不能以复现异常为代价。"
+          ],
+          "knowledge_changes": [
+            "团队确认B来自三年前真实少年朗读活动中的普通参赛女孩，而非机器合成、科研录音或公开名人。",
+            "团队确认外部方已经先一步追到B-17的现实身份，并至少尝试联系其家庭。",
+            "当年活动存在‘结束后补录一句’的普通工作环节，为B七秒来源提供现实可查入口。"
+          ],
+          "tasks_opened": [
+            "由藤井老师先联系B-17监护人，确认家长是否愿意说明近期来电和三年前补录经历。",
+            "若监护人同意，再与B本人核对她是否授权旧录音利用以及是否记得额外补录。",
+            "继续查明井上如何获得家庭联系方式及是否代表同一外部执行链。"
+          ],
+          "tasks_resolved": [
+            "通过节目册和合影在不播放任何录音的前提下锁定B-17现实人物范围。",
+            "确认外部方近期已经主动查过同一人物并接触其家庭。"
+          ],
+          "foreshadowing_opened": [
+            "三年前活动结束后的额外补录将成为CH023由B本人确认七秒来源的关键经历。",
+            "外部方已联系B家意味着接下来保护本人比继续翻档案更紧迫。"
+          ],
+          "foreshadowing_resolved": [
+            "CH021旧章指向的第三届少年朗读交流会兑现为实际节目册、候场合影和B-17人物入口。"
+          ],
+          "promises_opened": [
+            "CH023将在监护人同意下接触B本人，但不会要求她复现声音。",
+            "下一步优先确认授权与经历，而不是继续测声音效果。"
+          ],
+          "promises_resolved": [
+            "STAGE06关于‘通过纸质节目册、合影和老师旁证锁定B现实人物范围’的承诺已经完成。"
+          ],
+          "causal_links_added": [
+            "CH021认领单旧章把团队带到三年前少年朗读活动；节目册和合影锁定B-17真实女孩，同时老师证实井上已先来查过且其家庭收到旧录音整理电话，使调查目标从找身份立即升级为保护当事人。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH022_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "0d4c6bfb95f2895dcd47fd98086562d99319d8a888f13f73bf2790a475836fc3",
+        "draft_sha256": "3181d7c8303d37ce0f6741335b42e528d7fd3319e8c4f3337451a6505ff77dcb",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
     }
   ],
-  "fingerprint": "8ea2a6df80911c2c19f74ba3b5a649b76c48ea06e5e99dc01de717c7916fa30a",
+  "fingerprint": "fcb05a6da5f2024723c08d38cace4b921008bc2903b76c76eade8d9a095b0482",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-23T03:08:45.571256+00:00",
+  "checked_at": "2026-09-23T03:11:25.631146+00:00",
   "needs_owner_action": false,
   "retryable": true,
-  "project_state_sha256": "4008b9ba4639ec2a93c9e66577fa4b5f1d71500cae43f67b3e19bb3d964c9de8",
+  "project_state_sha256": "7d746fababcef0701eb57289b5f2bcfb9c4eb3200d9e78b120c0d88a051eeb5c",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "machine_checkpoint_kind": "IN_PROGRESS",
   "machine_checkpoint_due": false,
