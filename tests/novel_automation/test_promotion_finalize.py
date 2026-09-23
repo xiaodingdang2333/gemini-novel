@@ -218,6 +218,33 @@ class PromotionFinalizeTests(unittest.TestCase):
                 "next_chapter": "CH041",
             })
 
+    def test_rolling_detail_horizon_does_not_require_next_volume(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            project = self._project(Path(td))
+            pointer_path = project / "L1_卷层/CURRENT_VOLUME.json"
+            pointer = json.loads(pointer_path.read_text(encoding="utf-8"))
+            pointer["current_volume"]["chapter_to"] = 10
+            pointer["current_volume"]["chapter_range_semantics"] = "ROLLING_DETAIL_HORIZON_NOT_VOLUME_LENGTH_QUOTA"
+            pointer["next_volume"] = None
+            pointer_path.write_text(json.dumps(pointer, ensure_ascii=False), encoding="utf-8")
+            state = {
+                "phase": "P7_CHAPTER_PRODUCTION",
+                "formal_until": 9,
+                "draft_until": 10,
+                "chapter_production_authorized": True,
+                "current_volume_id": "VOL01",
+                "current_volume_ref": "L1_卷层/CURRENT_VOLUME.json",
+                "current_story_stage_id": "VOL01_STAGE01",
+                "current_story_stage_ref": "L2_故事阶段/VOL01_STAGE01.json",
+            }
+            after = _state_after_chapter(project, state, 10)
+            self.assertEqual(after["formal_until"], 10)
+            self.assertEqual(after["next_chapter"], "CH011")
+            self.assertEqual(after["current_volume_id"], "VOL01")
+            self.assertEqual(after["current_story_stage_id"], "VOL01_STAGE02")
+            self.assertEqual(after["phase"], "P7_CHAPTER_PRODUCTION")
+            self.assertTrue(after["chapter_production_authorized"])
+
     def test_volume_rollover_requires_contiguous_next_volume(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             project = self._project(Path(td))

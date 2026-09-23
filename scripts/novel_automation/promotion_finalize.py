@@ -119,6 +119,15 @@ def _volume_rollover_transition(
     current_volume = pointer.get("current_volume") or {}
     if current_volume.get("volume_id") != state.get("current_volume_id"):
         raise PromotionFinalizeError("PROMOTION_CURRENT_VOLUME_ID_MISMATCH")
+    # For rolling-detail projects, chapter_to is only the current planning horizon,
+    # not an actual volume boundary. Reaching it must continue inside the same
+    # volume and resolve the next story stage instead of demanding next_volume.
+    range_semantics = str(current_volume.get("chapter_range_semantics") or "")
+    if range_semantics in {
+        "ROLLING_DETAIL_HORIZON_NOT_VOLUME_LENGTH_QUOTA",
+        "ROLLING_DETAIL_HORIZON_ONLY",
+    }:
+        return None
     try:
         volume_to = int(current_volume.get("chapter_to", 0) or 0)
     except (TypeError, ValueError):
