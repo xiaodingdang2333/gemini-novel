@@ -70,6 +70,8 @@ def main() -> None:
         assert validate_chapter_reader_experience_binding(contract, stage=s41, project=project, project_id="demo") == []
         contract["stage_payoff_role"] = "METHOD_DISCOVERY"
         assert validate_chapter_reader_experience_binding(contract, stage=s41, project=project, project_id="demo") == []
+        contract["stage_payoff_role"] = "CURRENT_ERA_RESONANCE_TERM_COLLISION"
+        assert validate_chapter_reader_experience_binding(contract, stage=s41, project=project, project_id="demo") == []
         contract["stage_payoff_role"] = "ALL_SHOCKED"
         assert "CHAPTER_STAGE_PAYOFF_ROLE_INVALID" in validate_chapter_reader_experience_binding(contract, stage=s41, project=project, project_id="demo")
         contract["stage_payoff_role"] = "freeform role"
