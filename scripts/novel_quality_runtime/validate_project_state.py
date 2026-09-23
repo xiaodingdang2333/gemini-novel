@@ -44,8 +44,11 @@ def _production_progress_until(*, state_version: str, formal_until: int, draft_u
 
 def _next_chapter_within_scope(
     *, phase: str, formal_until: int, first: int, last: int, terminal_complete: bool = False,
+    rolling_detail_horizon: bool = False,
 ) -> bool:
     next_number = formal_until + 1
+    if rolling_detail_horizon and next_number >= first:
+        return True
     if first <= next_number <= last:
         return True
     if terminal_complete and formal_until == last and next_number == last + 1:
@@ -144,9 +147,14 @@ def main() -> None:
                 fail("BOOK_COMPLETE_TERMINAL_VOLUME_HAS_NEXT_VOLUME")
             if list(volume_pointer.get("future_volumes") or []):
                 fail("BOOK_COMPLETE_TERMINAL_VOLUME_HAS_FUTURE_VOLUMES")
+        range_semantics = str(current_volume.get("chapter_range_semantics") or "")
+        rolling_detail_horizon = range_semantics in {
+            "ROLLING_DETAIL_HORIZON_NOT_VOLUME_LENGTH_QUOTA",
+            "ROLLING_DETAIL_HORIZON_ONLY",
+        }
         if rank >= 7 and not _next_chapter_within_scope(
             phase=phase, formal_until=progress_until, first=volume_from, last=volume_to,
-            terminal_complete=book_complete,
+            terminal_complete=book_complete, rolling_detail_horizon=rolling_detail_horizon,
         ):
             fail("NEXT_CHAPTER_OUTSIDE_CURRENT_VOLUME", {"next": formal_until + 1, "volume": current_volume})
         if phase == "P8_ROLLING_DETAIL":

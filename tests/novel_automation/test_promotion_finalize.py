@@ -276,6 +276,14 @@ class PromotionFinalizeTests(unittest.TestCase):
             phase="P8_ROLLING_DETAIL", formal_until=39, first=1, last=38,
         ))
         self.assertTrue(_next_chapter_within_scope(
+            phase="P7_CHAPTER_PRODUCTION", formal_until=30, first=1, last=24,
+            rolling_detail_horizon=True,
+        ))
+        self.assertFalse(_next_chapter_within_scope(
+            phase="P7_CHAPTER_PRODUCTION", formal_until=30, first=1, last=24,
+            rolling_detail_horizon=False,
+        ))
+        self.assertTrue(_next_chapter_within_scope(
             phase="P7_CHAPTER_PRODUCTION", formal_until=10, first=1, last=10,
             terminal_complete=True,
         ))
