@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
   "status": "PASS",
-  "range": "CH021_CH030",
+  "range": "CH023_CH030",
   "legacy_default": false,
   "chapter_title_gate_required": true,
   "config": {
@@ -32,44 +32,39 @@
   "project_requirements_effective_sha256": "bae96ba67c8a5b01e7288ed0a424b9d973b2e8ddc734259bd83368d2021984fa",
   "project_requirements_compliance": null,
   "chapter_title_gate": {
-    "ref": "audits/CHAPTER_TITLE_GATE_CH021_CH030.json",
-    "sha256": "55754035e4d88093e119d6c0b0507a4d3427022fac6977fa4f2b2640aeee4e90",
+    "ref": "audits/CHAPTER_TITLE_GATE_FORMAL_REPAIR_CH023_CH030.json",
+    "sha256": "2997f9c79a921d7f1c6d6c5be9c4fe8a6b407791cb2e07f75a90e954c66991b3",
     "result": "PASS",
     "warning_count": 0
   },
   "ai_texture_scan": {
-    "ref": "audits/AI_TEXTURE_SCAN_CH021_CH030.json",
-    "sha256": "0c2dd9706abf9e5874f020d71a11a6203d18f99b4d84fb4ad300fded030efc17",
+    "ref": "audits/AI_TEXTURE_SCAN_FORMAL_REPAIR_CH023_CH030.json",
+    "sha256": "a02f56a57d0ef424a98ee7f5308f6f63c448380b7ba2e2ab1911657765b551ca",
     "result": "PASS",
-    "warning_count": 0
+    "warning_count": 2
   },
   "isolated_review": {
-    "required": true,
-    "reason": "STABLE_BOUNDARY_CH030",
+    "required": false,
+    "reason": "FORMAL_EDIT_TARGETED_MACHINE_REVIEW_AFTER_EXISTING_CH021_CH030_ISOLATED_PASS",
     "deferred": false,
-    "evidence": {
-      "ref": "audits/ISOLATED_CODEX_REVIEW_CH021_CH030.json",
-      "sha256": "5ededb1b8dd3ec290d96cf7ca8ab5a9501dee16be4ac940265208f103c4e03c0",
-      "result": "PASS",
-      "review_reason": "STABLE_BOUNDARY_CH030",
-      "executor": "codex-cli-0.156.1:gpt-6-luna:reasoning-max"
-    }
+    "evidence": null
   },
   "blocking_reasons": [],
-  "warnings": [],
+  "warnings": [
+    "AI_TEXTURE_WARNING:DIALOGUE_DENSITY_HIGH:CH027",
+    "AI_TEXTURE_WARNING:DIALOGUE_DENSITY_HIGH:CH027"
+  ],
   "chapter_sha256": {
-    "CH021": "4bd17b5e7af727aeea0ea790f2b0abe57ad6f8ee49271a0933361d5811fb37f0",
-    "CH022": "3181d7c8303d37ce0f6741335b42e528d7fd3319e8c4f3337451a6505ff77dcb",
-    "CH023": "4a82b956d71f5e33eca66273cccda2027db2d1853b7d642d91b3bd269cf9c54d",
-    "CH024": "722978e0e5df2dabbdff84be70a6910705bfb833fed5b68f9a98bfd4cd88d544",
-    "CH025": "114d10fe5e8f3955d11aec228e1cba5d09eb218eaa53e923e9dcc655293182fc",
-    "CH026": "cb30128f7bbe72f08853fdb9e468992b1190a5432b0688acfcfa84fb95d310a0",
-    "CH027": "2a6efb7efcaab83bb758959cc6274fdfbe2d4e5880adbcaec2d36b174923c0fe",
-    "CH028": "a16774e7af79474cf42926c826312910c0afaa5a59b23e7f20dfd09be1d09a5b",
-    "CH029": "b28630a81027b52875411f9fd6c80cfec44e6bbbeb60196f9752627811460d91",
-    "CH030": "64ca599c94c68b71db81afc7d8279514271ee9b80333ecb274673ffb4c02e02c"
+    "CH023": "fa8efa08b10772cd299265f31b7dc7068fb721ab44947086c7b5626a8040a9e3",
+    "CH024": "2f27c3728f2c0341d481667149ec70f1889ac38c33e7b56443777f0b7afb9620",
+    "CH025": "3b00617773138aa2cf5e04af38e036719c97a419fb4c6263e4b583d82dcecf15",
+    "CH026": "b62e403b3a5f2c54edc2ad41002b1066dcad3d9373d18c20fd5b7278f1780b22",
+    "CH027": "6046c070ee268b8af301c990cb4dcac1947c20c3ff484988b2058afa27eeb882",
+    "CH028": "ca9b5b20dc9b6ae30b296e72511a83fd6960d1ad03c3dd178fdf7577fa1c208c",
+    "CH029": "098aeac4378e6586ed8bc524b0dec821657b961d3f16de8af5a154eb3cfb653e",
+    "CH030": "e662feed51d73f44f760d3fbfb1fc07d2f3e33d73c4444f8283604fc65350354"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH021_CH030_8b9b450f15d53b2a.json",
-  "receipt_sha256": "87dedb02b56adb5968f5ca4092e39742dc5953fae669922f0793b1619c9eacb5",
-  "generated_at": "2026-09-23T08:57:30.238567+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_FORMAL_REPAIR_CH023_CH030_0350b297a18b70d9.json",
+  "receipt_sha256": "68f4e4c6a5bc953cb3029d143a2aed8905eda311e57a3ce52eef4691ca014497",
+  "generated_at": "2026-09-23T14:56:10.231452Z"
 }
