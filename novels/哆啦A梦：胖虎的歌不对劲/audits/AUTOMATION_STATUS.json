@@ -3,8 +3,8 @@
   "project_id": "FANQIE-MALE-DORAEMON-GIAN-20260916-R1",
   "project_path": "novels/哆啦A梦：胖虎的歌不对劲",
   "branch": "novel/哆啦A梦：胖虎的歌不对劲",
-  "input_commit": "1d7237b33bf7bbbeb60a7a6b4117b0ee63b31685",
-  "source_commit": "1d7237b33bf7bbbeb60a7a6b4117b0ee63b31685",
+  "input_commit": "9ddd5b1ec0598aa3293da38191589ec95aa2af59",
+  "source_commit": "9ddd5b1ec0598aa3293da38191589ec95aa2af59",
   "output_commit": null,
   "output_commit_protocol": "TWO_PHASE_GIT_RESULT",
   "workflow_version": "4.1.0",
@@ -13,18 +13,1618 @@
   "formal_until_after": 10,
   "discovered_range": "CH011-CH020",
   "requested_range": "CH011-CH020",
-  "processed_range": null,
+  "processed_range": "CH011-CH020",
   "promoted_range": null,
   "status": "BLOCKED",
-  "first_blocked_chapter": "CH011",
+  "first_blocked_chapter": null,
   "blocking_reasons": [
-    "PROMOTION_PREFLIGHT_FAILED:PromotionFinalizeError:CURRENT_STORY_STAGE_READER_EXPERIENCE_INVALID:[\"READER_EXPERIENCE_MODE_INVALID\"]"
+    "PROMOTION_DISABLED_BY_MODE"
   ],
-  "batch_first_blocked_chapter": "CH011",
-  "batch_blocking_reasons": [
-    "PROMOTION_PREFLIGHT_FAILED:PromotionFinalizeError:CURRENT_STORY_STAGE_READER_EXPERIENCE_INVALID:[\"READER_EXPERIENCE_MODE_INVALID\"]"
+  "batch_first_blocked_chapter": null,
+  "batch_blocking_reasons": [],
+  "chapter_results": [
+    {
+      "chapter": "CH011",
+      "draft_path": "草稿/CH011_这次出事胖虎根本没在场.md",
+      "task_path": "章节合同/CH011_CONTRACT.json",
+      "authorization_path": "章节授权/CH011_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH011_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2385,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "e7e35be048bbeff39e3e2f37b6dadf4513a05ce5b16cfd768d20bc5df9def84b"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2385,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "公共混乱通过路人绕开、部分聚集、送货受阻、货架倾倒和停播后逐步散开呈现；没有把事件写成规则说明。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH009缺失副本与CH010复制风险类别结论；胖虎本人在事件形成时明确处于远处打棒球，满足STAGE03核心因果要求。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎仍会吼店老板、捏拳头，但第一行动是停播和疏通；看到17-B也没有直接认定B样本，成长体现在行动责任而非突然温和。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开篇孩子跑来报事，快速切入商店街正在发生的外部事件；中段处理混乱，后段追磁带来源并抛出北町音响服务所/17-B实体线索。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "CH011不重复自行车险情或实验：核心后果是人群异常聚集和公共通行混乱，而且发生在胖虎不在场时。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "玩具店促销、活动磁带外流、北町音响服务所与17-B均为本项目原创案件链。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "未使用现代监控、手机定位或万能未来追踪；线索依赖实体磁带、纸套、店主证词和手写编号。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "段落预扫已将连续短段峰值压至8，公共场景动作和对话清晰，移动端不碎。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "约2390有效字符内完成‘胖虎不在场→录音公共误用→聚集混乱→主动处置→实体来源线索’完整推进，本章事件性强。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "CH011开篇时胖虎本人正在远离商店街的空地打棒球，一名低年级孩子专程跑来报告商店街有人播放胖虎的歌且玩具店门口堵了很多人。",
+            "商店街玩具店使用门口木箱扬声器播放一盘白色日期标签的普通透明壳磁带，播放内容正是周六儿童小舞台的胖虎节目。",
+            "播放期间现场反应明显分化：有路人皱眉绕开、有人笑着继续走，也有一部分靠近店门的人停步、回头或离开后重新靠近扬声器。",
+            "店门前的异常聚集造成狭窄通道堵塞、送货自行车无法通行、行人与店员争执以及一只铁皮玩具展示架被碰倒，但没有重大伤亡。",
+            "胖虎赶到现场时聚集和混乱已经形成；他本人在事件形成前从未到过该处，也没有现场演唱。",
+            "胖虎到场后的第一选择是要求店老板立即停止磁带并与伙伴一起清理通道、扶货架，而不是要求继续播放验证效果。",
+            "停止播放后人群没有瞬间失忆或统一恢复，而是在十几秒到更长时间里逐步重新流动；仍有人嫌难听、有人继续购物、有人询问为何停播。",
+            "哆啦A梦只在录音正在播放的事件窗口被动打开检测器，记录到播放段仍存在未分类结构；没有停带后重播复测。",
+            "店老板说明磁带由一名不认识的年轻男人前一天下午送来，对方称这是儿童小舞台节目带，可拿来给儿童玩具折扣活动增加热闹气氛。",
+            "该磁带只有周六小舞台日期标签，与公民馆工作副本外观和时间相似，但当前仍不能确认就是CH009缺失的那一盘。",
+            "老板保留的灰白纸套左下角盖有‘北町音响服务所’淡印，旁边有蓝铅笔手写‘整理 17-B’，成为CH012可追的实体来源线索。",
+            "店老板对送带年轻人的描述包含二十多岁、深色上衣等特征，与CH009接触纸盒的陌生青年相似，但没有姓名、照片或其他证据证明为同一人。",
+            "胖虎在拿走或处理磁带前主动要求先登记送带时间、送带者特征、播放次数和来源纸套信息，开始把样本追查当作需要可核对记录的责任。"
+          ],
+          "debts_opened": [
+            "玩具店这盘磁带是否就是CH009缺失的工作副本，仍需通过翻录代际、标签或来源链进一步确认。",
+            "‘北町音响服务所’与手写‘整理 17-B’究竟是正常整理编号、外部研究编号还是人为伪装，目前未知。",
+            "CH009陌生青年与CH011送带青年是否为同一人，目前只有外貌描述相似，缺少身份硬证据。",
+            "播放事件中哪些个体停步或回头由未分类结构造成、哪些只是围观或促销环境影响，仍不能逐人归因。",
+            "外流磁带是否在到达玩具店前后被继续复制，目前未知。"
+          ],
+          "debts_resolved": [
+            "STAGE03核心问题‘胖虎本人不在场时外流录音是否仍可能伴随未分类结构造成现实影响’得到首次现实事件级肯定：聚集形成时胖虎人在别处，播放磁带本身仍记录到未分类结构。",
+            "CH010承诺‘下一步用现实后果而不是继续翻未来资料推进’已兑现。"
+          ],
+          "character_state_changes": [
+            "胖虎从此前主要管理自己何时唱、在哪里唱，进一步推进到主动承担别人播放自己录音所造成后果的处理责任。",
+            "胖虎面对纸套上的‘17-B’没有因为看到B就立即认定等同于CH007对照样带B，而是接受出木杉提醒先追来源再下结论。",
+            "胖虎第一次在疑似外流样本重新出现时没有立刻把磁带抢走，而是要求先完成实体来源和播放历史登记。"
+          ],
+          "relationship_state_changes": [
+            "伙伴分工从围绕胖虎本人安全演唱转向案件处理：胖虎负责停播和疏通，哆啦A梦只做被动检测，大雄记录来源，静香照顾被挤到路边的孩子，出木杉压住过早结论。",
+            "店老板从把磁带视为不值钱的普通活动录音，转为配合说明来源并保留纸套，成为现实追查链的新证人。"
+          ],
+          "knowledge_changes": [
+            "团队确认未分类结构至少能够随某份普通活动录音离开胖虎本人而继续被检测到，风险处置不能只限制胖虎现场演唱。",
+            "团队获得第一条外流磁带的实体来源线索：北町音响服务所与‘整理 17-B’手写标记。",
+            "团队仍只能确认现场聚集与含未分类结构的播放同时发生，不能把每一个人的停步、回头或争执全部归因于声音结构。"
+          ],
+          "tasks_opened": [
+            "前往北町音响服务所核对纸套来源、‘整理 17-B’编号含义和送带者身份。",
+            "把玩具店磁带与公民馆现存工作副本、CH009缺失副本的复制代际和标签信息进行现实链核对。",
+            "确认外流磁带在到达玩具店前后是否还被继续翻录。"
+          ],
+          "tasks_resolved": [
+            "立即停止玩具店继续公开播放该磁带并恢复商店街基本通行。",
+            "获得外流磁带当前实物、播放次数与来源纸套的第一手证人信息。"
+          ],
+          "foreshadowing_opened": [
+            "纸套‘北町音响服务所 / 整理 17-B’为CH012把当前外流链追回类似旧研究编号提供实体入口。",
+            "‘17-B’与CH007‘对照样带B’形成可疑但尚未证实的字母呼应，下一章需要通过纸质记录而不是猜测确认关系。"
+          ],
+          "foreshadowing_resolved": [
+            "CH009关于缺失副本可能脱离胖虎本人进入公共使用的风险，在CH011玩具店播放事件中得到现实兑现。",
+            "CH010关于普通复制不能因音质下降就当绝对安全的类别警告，首次得到现实外流场景支持。"
+          ],
+          "promises_opened": [
+            "CH012将沿北町音响服务所和17-B纸质来源继续追查，不会重新回到让胖虎现场唱歌做实验。",
+            "下一步将确认当前外流样本与两年前定向研究链是否真正汇合，同时继续保留研究单位和第二样本身份的分层揭露。"
+          ],
+          "promises_resolved": [
+            "STAGE03关于‘最糟糕的不是胖虎又唱出问题，而是他根本不在场问题仍发生’的核心惊讶已兑现。"
+          ],
+          "causal_links_added": [
+            "CH008公共演出产生可复制录音，CH009工作副本链失控，CH010未来目录确认多代复制不能视为绝对安全；随后一盘与周六活动时间相符的磁带被陌生青年送到玩具店公开播放，在胖虎完全不在场时形成异常聚集和通行混乱，从而把风险正式从个人演唱升级为外部传播案件。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH011_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "0602e33449ebe91493e2abe4da237deaa8b018652b6c79b51549afe825a7600f",
+        "draft_sha256": "1bc727e933dc2e686797776338a08acd5095cc4d70de3f301b111a58f27e7644",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH012",
+      "draft_path": "草稿/CH012_17-B不是玩具店写的.md",
+      "task_path": "章节合同/CH012_CONTRACT.json",
+      "authorization_path": "章节授权/CH012_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH012_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2774,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "20606910e6730eb33533778288704fad1fd7b34ee70a400c0849f1e26aa78095"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2774,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "信息通过到店核纸套、翻纸质工作单、追问取件和试转带去向推进；没有把服务所写成科研实验室，压缩后长度与段落节奏均在门禁范围。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH011北町音响服务所/17-B纸套；工作单中的夏演二号—17与CH003/CH007旧母带编号一致，A/B对照与旧B样带线连续。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎会发火、追问，但没有抢资料；能接受‘符合不等于证明’，并把双人取样规则也约束到自己，成长保持渐进。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "17-B非店号→A/B两输入→夏演二号—17硬连接→源带与成品已取走→试转带可能流向玩具店→样本管理规则，连续改变证据状态。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "服务所只做昭和时代可实现的磁带高质量转录；真正悬疑来自客户指定旧编号和匿名B样带，而非未来设备给答案。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "北町音响服务所、北町-482、17-B客户标记和A/B转录工作单均为本项目原创案件链。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "没有神秘实验室直接揭密，调查依赖纸套、复写单、客户标记和普通服务商证词。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "有效正文2798字符；最长连续短段11，信息密集但对白与纸面证据交替，移动端可读。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章完成STAGE03硬兑现，同时保留代送者、B身份、成品磁带去向三条下一阶段悬念，不在阶段末一次性揭穿。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "六人带着CH011灰白纸套和‘整理 17-B’标记前往北町音响服务所，店主确认纸套属于本店，但17-B不是本店内部工作编号。",
+            "北町音响服务所店主说明‘整理 17-B’是前一天送带年轻人要求照抄保留的客户标记。",
+            "服务所保存的浅黄色复写工作单日期为周六小舞台后的第二天，客户栏只写‘代送’，没有真实姓名或单位。",
+            "工作单输入A明确写‘儿童小舞台工作带’，并指定‘第四项，中段约七秒’，对应胖虎周六演出录音中的指定短段。",
+            "工作单输入B写‘客户自带样带’，没有姓名、来源或身份标签，只要求按客户铅笔标记取指定段。",
+            "处理要求为把A指定段与B指定段依次进行高质量转录，制作一盘对照用磁带；北町服务所只承担普通音响转录，没有进行结构研究。",
+            "工作单参考栏精确写有‘夏演二号—17’，与CH003/CH007两年前区文化资料室胖虎旧母带内部编号完全一致。",
+            "店主证实‘夏演二号—17’也是送带年轻人明确要求照写的参考编号，说明当前委托者掌握两年前旧样本链中的内部编号。",
+            "源带A、源带B和完成的对照带均已由同一名送带年轻人在昨天下午取走，取件栏只写‘代取’和潦草记号。",
+            "第一次A段试转因电平不合适被重做；试转带原准备报废，但年轻人坚持一并拿走，称‘还能用’。该时间链与CH011玩具店磁带来源相符，但仍未形成同一盘的硬证明。",
+            "北町服务所真正内部工作编号为‘北町-482’，进一步确认17-B属于客户自带标记而非服务所编号。",
+            "送带/取带年轻人描述仍为二十多岁、深色上衣等普通特征，与CH009/CH011可疑人物描述相似，但仍无姓名、照片或足够证据认定为同一人。",
+            "胖虎提出今后他们能够控制的原始或关键磁带必须纸面登记取用人、时间和去向，并至少两名伙伴同时取用，连胖虎本人也不得单独拿走。"
+          ],
+          "debts_opened": [
+            "无名B样带的真实声音内容、来源、持有人和被选择作为对照对象的原因仍完全未知。",
+            "代送年轻人的真实身份、所属单位及其与CH002冒名者、CH009/CH011可疑青年之间的关系仍未证实。",
+            "北町服务所被取走的A/B对照成品磁带当前去向未知。",
+            "CH011玩具店磁带是否就是北町服务所那盘第一次试转A带，只能判断时间和来源符合，仍缺少独立编号或物理同一性证据。",
+            "客户标记17-B与CH007旧记录中的‘对照样带B’是否为同一命名体系已高度可疑，但现阶段仍不能仅凭字母B直接等同。"
+          ],
+          "debts_resolved": [
+            "CH011‘北町音响服务所’纸套来源得到确认：纸套确为该店耗材。",
+            "CH011‘整理 17-B’是否为玩具店或服务所自行编号得到否定答案：它是客户要求照抄的外部标记。",
+            "当前外流链是否与两年前旧研究编号相连得到硬证据：同一工作单精确引用‘夏演二号—17’。",
+            "STAGE03关于外部人员是否仍在把胖虎样本与另一份无名声音样带做定向比较得到确认：当前A/B高质量对照转录再次发生。"
+          ],
+          "character_state_changes": [
+            "胖虎在看到B和旧编号后虽明显愤怒，但没有抢工作单、逼店主交资料，而是优先问编号来源、取件方式和样带去向。",
+            "胖虎开始主动区分‘符合’与‘已经证明’，接受不能把试转带直接认定为CH011玩具店磁带。",
+            "胖虎把责任进一步制度化：关键样本从此不允许任何一个人单独取用，并明确把自己也纳入限制。"
+          ],
+          "relationship_state_changes": [
+            "出木杉继续承担最少必要证据边界角色，阻止团队把‘时间能接上’误写成已经证明同一盘。",
+            "大雄继续担任纸质记录者，完整记录A/B、夏演二号—17、北町-482及代送者信息。",
+            "团队对样本控制形成新的共同规则：至少两人同时取用、纸面登记、没有个人例外。"
+          ],
+          "knowledge_changes": [
+            "团队确认当前外部方不仅知道胖虎新录音，还知道两年前旧母带‘夏演二号—17’这一内部编号。",
+            "团队确认外部方再次把胖虎约七秒样本与另一份匿名B样带做定向高质量对照，说明持续研究方向并非偶然。",
+            "团队确认北町音响服务所只是普通转录服务商，不是结构研究机构；真正的研究判断发生在未知委托方一侧。",
+            "团队仍不知道B样带身份、幕后单位名称和正式历史名称。"
+          ],
+          "tasks_opened": [
+            "追查代送/代取年轻人的真实身份及其背后的实际委托方。",
+            "追踪已被取走的A/B对照成品磁带去向。",
+            "在下一滚动窗口调查B样带真实来源及为何被长期与胖虎七秒样本并列比较。",
+            "落实关键样本双人取用和纸面登记规则到公民馆及团队当前可控样本。"
+          ],
+          "tasks_resolved": [
+            "完成北町音响服务所纸套、17-B和昨日转录工作单的现实核对。",
+            "完成当前外流链与两年前‘夏演二号—17’旧研究编号的硬连接。",
+            "完成STAGE03‘当前样本再次与匿名B样带做定向比较’的阶段兑现。"
+          ],
+          "foreshadowing_opened": [
+            "17-B作为客户主动保留标记，可能属于未知委托方自身样本/整理体系，为后续追研究链编码规则留下入口。",
+            "已被取走的A/B对照成品带将成为下一滚动窗口继续追‘谁在利用’的实体目标。",
+            "胖虎样本与匿名B样带跨两年重复并列，为后续第二样本身份和正式历史揭露建立连续证据。"
+          ],
+          "foreshadowing_resolved": [
+            "CH011北町音响服务所纸套伏笔兑现为真实服务商。",
+            "CH011‘整理17-B’伏笔兑现为客户外部标记，而非店内编号。",
+            "CH007‘与对照样带B并列’伏笔在当前A/B高质量对照委托中获得跨时间重复验证。"
+          ],
+          "promises_opened": [
+            "下一滚动窗口将围绕真实委托方、B样带身份和外部利用方式推进，而不再重复证明胖虎声音是否异常。",
+            "样本管理规则会成为后续案件资源约束，关键录音不再允许任何单人随意带走。"
+          ],
+          "promises_resolved": [
+            "STAGE03承诺‘当前磁带链与两年前研究编号汇合并再次指向第二样本’已经完成。",
+            "VOLUME_01当前CH001—CH012滚动窗口承诺‘确认外部研究链不是偶然；胖虎同时进入真实练歌和防止声音被利用两条行动线’已经完成。"
+          ],
+          "causal_links_added": [
+            "CH011玩具店纸套提供北町音响服务所和17-B实体入口；北町纸质工作单进一步显示当前A为胖虎周六第四项七秒、B为匿名客户样带，并精确引用两年前‘夏演二号—17’；因此当前外流事件、两年前旧研究和持续A/B对照被串成同一长期外部研究方向，迫使团队建立更严格的样本共同保管规则。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH012_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "3ce832eef3e8d4b6f8eda73e878fb0af0edf38e288b426b1f1a692378bb344a7",
+        "draft_sha256": "968ad99d0dccc7573cc81ff20839b5dc43aaad29ec079a0a133ca5e02ed1a258",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH013",
+      "draft_path": "草稿/CH013_谁来取最后两盘？.md",
+      "task_path": "章节合同/CH013_CONTRACT.json",
+      "authorization_path": "章节授权/CH013_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH013_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2663,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "d18e1cf58c9b5251580684fc9c54a20f5e84a30dfff4330abd7f508da032a68b"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2663,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "场景由管理员骑车报信、走廊对峙、封存登记和固定电话核验连续推进，信息都附着在人物动作上，没有写成调查报告。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH012的双人取样规则、北町-482与第四项七秒线索；两盘剩余节目带和河原町临时音响线没有改写既有事实。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎仍会挡门、追问和发火，但在最想追人的瞬间选择先执行自己提出的保管规则，成长来自行动约束而非性格软化。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开篇来人取带立即形成冲突，中段482口误把关联推硬，后段河原町会馆和第四项问题继续抛出可执行下一步，章节状态持续变化。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章没有重复测声音，而是把上一章建立的制度放进真实对抗中检验，让保管规则既成为人物成长也成为剧情机关。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "公民馆回收单、北町-482口误、河原町会馆临时音响室均沿本项目原创案件链发展，没有借用外部作品的专有事件结构。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "外部方以普通纸质手续和公共场所工作流程回收样本，威胁来自日常系统漏洞而不是神秘组织突然现身或万能追踪。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "对话短而有区分，关键名词只在冲突节点出现；删去重复调侃后正文约2643有效字符，移动端节奏紧凑。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章兑现一个明确事件‘挡住取带’，同时留下河原町会馆和第四项完整性两个钩子，读者无需理解额外技术设定即可跟进。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "公民馆收到一张名为‘儿童节目带临时回收确认’的纸质手续，一名二十多岁深色上衣年轻人到场要求取走周六小舞台剩余两盘节目带。",
+            "CH012建立的双人登记规则使管理员没有直接交出磁带，两盘节目副本在本章结束时仍封存在公民馆器材柜。",
+            "取带人听到小夫提‘北町-482’时下意识说出‘482跟这次回收’的半句话，证明他至少知道北町音响服务所当前工作单编号。",
+            "管理员补充取带人到场后曾特别询问剩余两盘里是否还有未剪过的完整节目带，以及第四项节目是否完整。",
+            "回收单联系电话实际接入河原町会馆临时音响室；该处当天下午仍有活动撤场和临时音响人员工作。"
+          ],
+          "debts_opened": [
+            "回收单经手人‘井上’是否真实姓名、取带人的真实身份及其所属单位仍未知。",
+            "河原町会馆临时音响组与当前A/B样本链的具体关系仍未知。",
+            "取带人为何急于确认第四项是否完整、是否准备继续制作新的七秒样本仍待确认。"
+          ],
+          "debts_resolved": [
+            "CH012提出的双人取样/纸面登记规则第一次在真实外部取带事件中生效，并成功阻止两盘样本再次直接流失。",
+            "当前取带人被证明掌握北町-482和第四项信息，因此与北町A/B转录链存在直接知识关联，不再只是外貌相似。"
+          ],
+          "character_state_changes": [
+            "胖虎在取带人离开时放弃立即追赶，先完成两盘磁带的共同登记和封存，第一次主动让规则约束自己的冲动。",
+            "胖虎对证据边界继续保持克制，没有因为外貌相似就宣布来人等同于此前所有可疑青年。"
+          ],
+          "relationship_state_changes": [
+            "公民馆管理员开始把六人提出的样本保管规则当成实际工作要求，而不是孩子们的临时请求。",
+            "大雄与胖虎第一次共同作为保管确认人签下‘无取出’，样本责任从胖虎个人问题变成团队共同管理。"
+          ],
+          "knowledge_changes": [
+            "团队确认外部方已经开始主动回收当前样本，而不是只在旧档案和服务所委托中留下痕迹。",
+            "团队获得河原町会馆临时音响室这一当天仍可行动的现实入口。"
+          ],
+          "tasks_opened": [
+            "在河原町会馆撤场结束前核实临时音响人员和回收单联系电话的实际经手人。",
+            "继续确认来取带年轻人与CH009、CH011及北町代送者是否为同一执行者。"
+          ],
+          "tasks_resolved": [
+            "阻止公民馆剩余两盘节目带在手续无法核验的情况下被外部人员取走。",
+            "完成两盘样本当前时间、保管状态和在场人的纸面登记。"
+          ],
+          "foreshadowing_opened": [
+            "河原町会馆仍在使用的临时音响设备为CH014出现B样本现实播放事件提供入口。",
+            "取带人对‘第四项是否完整’的关注继续指向胖虎节目中那段约七秒的目标片段。"
+          ],
+          "foreshadowing_resolved": [
+            "CH012刚提出的双人保管规则不再只是口头人物成长，本章首次实际挡住一次外部样本回收。"
+          ],
+          "promises_opened": [
+            "下一章将沿河原町会馆的现实音响线行动，不回到房间里继续查纸面参数。",
+            "外部方已经知道六人在保护样本，后续冲突将从单向调查升级为双方互相反应。"
+          ],
+          "promises_resolved": [
+            "CH012关于‘谁在利用’将成为下一滚动窗口主线的承诺得到兑现：对方第一次主动来取仍在六人控制范围内的样本。"
+          ],
+          "causal_links_added": [
+            "CH012北町工作单把当前样本与旧研究链硬连接后，外部方随即试图通过看似普通的节目带回收手续取走公民馆剩余副本；CH012建立的双人登记规则因此第一次改变事件结果，并把行动线推向河原町会馆。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH013_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "20dd601b62b81f74ec9387506f0af9a999be473f3b27b3ab43355109db2d0b54",
+        "draft_sha256": "7145b7fc9fd8efbf23cdd18431d7d22d5879dfe432fb3cc6de5214570c96bfed",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH014",
+      "draft_path": "草稿/CH014_B只响了七秒.md",
+      "task_path": "章节合同/CH014_CONTRACT.json",
+      "authorization_path": "章节授权/CH014_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH014_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2797,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "470b5bf845f346e37f5ae53ee1f3c2ab7ec7aa78d4023ce0ade9ff3f17b0e6e6"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2797,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "正文先让陌生女声在撤场现场突然响起，再通过走廊反应、追到空音响室和工作人员证词补信息，设定始终附着于事件。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH013河原町会馆电话和‘井上’线索；B仍保持匿名，只新增自然女声、七秒试音和现实反应，不越级揭露身份。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎优先追播放者但没有要求重放B，之后还能接受‘不知道是谁’并把B视为可能同样被利用的人，成长连续且不突兀。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "B突响是开篇硬事件，追人失败后立即落到现场纸证和同姓关联，结尾再抛胖虎节目调整通知，避免一章只完成一个信息点。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "B的效果没有复制A的聚集模式，而是表现为部分人同步中断当前注意；同类风险通过不同现实后果呈现，避免重复实验感。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "河原町会馆、临时试音表、B自然女声和‘井上’经手链均来自本项目已有原创设定延伸，没有借用外部作品独有谜题。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "未知执行者借撤场临时人手和普通试音流程使用样本，威胁通过现实组织漏洞发生，没有使用神秘黑科技或万能监控。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2799有效字符，信息段与动作段交替；合并了部分过碎段落，保留移动端节奏但避免长串单句问答。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "读者本章获得明确硬兑现‘B是真实自然人声且被主动外放’，同时仍保留身份、来源和幕后用途三个后续问题。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "六人沿CH013回收单电话赶到河原町会馆时，一段陌生年轻女声通过二楼扬声器播放约七秒。",
+            "B播放期间部分正在说话、搬桌和离场的人出现同步停顿、噤声或朝扬声器回头，但也有人完全照常行动。",
+            "哆啦A梦只在播放正在发生时被动记录到与胖虎样本同类但表现不完全相同的未分类结构，没有要求复播。",
+            "临时音响人员证实播放者自称做撤场试音，带来一盘白标签磁带，只要求播放标记B的约七秒片段。",
+            "会馆临时试音登记纸留下‘二楼右侧扬声器｜B｜七秒’，播放者在六人接近时从消防门撤离并带走磁带。",
+            "工作人员回忆播放者似乎自称‘井上’，与CH013回收单经手姓一致。"
+          ],
+          "debts_opened": [
+            "B自然女声的具体人物姓名、年龄、来源活动和本人是否知情仍未知。",
+            "外部方为何选择在河原町会馆短暂外放B，以及是否在比较不同人群反应仍未知。",
+            "自称井上的播放者是否就是CH013取带人以及更早几次代送/代取者仍需进一步证据。"
+          ],
+          "debts_resolved": [
+            "CH012以来‘B是否只是技术代号或机器样本’的疑问得到第一层回答：B至少是一段真实自然人声录音。",
+            "CH013河原町会馆线索得到现实兑现，电话确实连接到外部执行者正在使用的临时音响场景。"
+          ],
+          "character_state_changes": [
+            "胖虎第一次实际听见被长期拿来与自己比较的B，却没有把它当成竞争对手，而是意识到对方也可能在不知情时被利用。",
+            "胖虎继续坚持不重放样本、不把一次现象直接写成完整规则。"
+          ],
+          "relationship_state_changes": [
+            "河原町会馆工作人员从把七秒播放当普通试音转为同意保留记录并提醒晚班核验类似请求。",
+            "六人对B的态度从抽象‘第二样本’转为保护另一名可能真实存在且不知情的人。"
+          ],
+          "knowledge_changes": [
+            "团队确认B为自然女声/女孩式朗读录音，并且外部方能将其带到普通公共音响系统中播放。",
+            "团队确认B造成的可观察反应与A不完全相同，不能把两者简单视为同一种统一控制效果。",
+            "‘井上’这一经手称呼连续出现在回收和试音两个主动事件中。"
+          ],
+          "tasks_opened": [
+            "调查B录音的现实来源，但避免立刻回到纯档案调查，先处理外部方对胖虎本人的下一步动作。",
+            "继续确认‘井上’是否为固定假名、真实姓氏或多人共用经手名。"
+          ],
+          "tasks_resolved": [
+            "在不复播B的情况下完成河原町会馆现场记录和纸质试音痕迹保存。",
+            "确认B样本已被外部方用于真实公共空间而非只留在北町内部对照带上。"
+          ],
+          "foreshadowing_opened": [
+            "胖虎口袋里的社区节目调整通知将把外部录音事故的后果转回他自己的现实生活。",
+            "B女声的朗读性质为后续追到少年朗读活动来源预埋方向，但本章不直接揭露。"
+          ],
+          "foreshadowing_resolved": [
+            "CH013河原町会馆音响室入口兑现为一次正在发生的B样本现实播放，而不是又一张纸面记录。"
+          ],
+          "promises_opened": [
+            "下一章切回胖虎真实演出机会受损的代价，不连续追查B档案。",
+            "后续将区分A与B的现实影响，但不会通过主角团主动反复播放来测参数。"
+          ],
+          "promises_resolved": [
+            "STAGE04关于‘B样本要在现实事件中短暂出现’的承诺已经兑现。"
+          ],
+          "causal_links_added": [
+            "CH013取带失败迫使外部执行者转向河原町会馆临时音响；六人沿电话赶到时撞见B七秒正在被播放，因此第二样本从纸面代号升级为真实自然人声和现实使用事件。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH014_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "4c3d25cf60636384edeeb42aa9d7df9a3fbc30e6a60e34cf34989a2143479cfd",
+        "draft_sha256": "5ca743fd237de577f967f723f95ce7e71054747f18565edd83040ef23a56e7a4",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH015",
+      "draft_path": "草稿/CH015_节目单上少了胖虎.md",
+      "task_path": "章节合同/CH015_CONTRACT.json",
+      "authorization_path": "章节授权/CH015_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH015_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2673,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "30ea04d1d998bf36e17b7924428e3fcbecd16db79e39dc1bf0d98a2ec1b04e66"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2673,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "取消节目通过负责人、家长意见纸和现场对话落地，随后切到空地普通练唱和匿名信封，没有把人物代价写成抽象说明。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH014章末节目调整通知，也回扣CH006真实反馈孩子和胖虎普通练唱线；没有推进B档案，符合阶段节奏切换。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎会争辩、发火、踢石子，但没有靠异常反应为自己辩护；失去舞台后仍继续练唱并决定去活动现场帮忙，性格硬但成长连续。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开篇节目删除形成现实损失，中段真实反馈给人物线小回报，结尾匿名‘七秒换位置’立刻把损失变成下一章诱饵。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "本章完全不做异常测试，用‘明明唱得更稳却不能上台’制造反差，让悬疑主线真正侵蚀人物最在意的现实目标。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "社区节目取消、节拍器普通练唱和匿名七秒交换均沿本项目原创人物发动机展开，无外部作品专属情节搬用。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "冲突来自主办方合理安全责任而非刻板恶人；诱饵精准利用胖虎想要真实舞台的欲望，外部方行动具有因果针对性。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2677有效字符，社区冲突、练唱和信封三段区分清楚；对白服务人物冲突，不需要额外技术解释即可理解。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章既有明确不可逆损失‘演出取消’，也有普通唱功进步回报和强章末钩子，避免调查章节连续堆叠。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "社区周末活动因玩具店聚集事故、来路不明的胖虎录音和家长对现场安全的担忧，暂时取消胖虎原定独唱项目。",
+            "活动负责人明确承认胖虎近期唱得比以前稳定，取消并非因单纯难听，而是无法保证外部录音不会再次被人使用。",
+            "胖虎询问哆啦A梦是否有办法让主办方放心，但没有使用任何强迫信任、自动修音或修改决定的未来道具。",
+            "CH006曾嫌难听又回来听的孩子再次旁听普通练唱，具体指出胖虎最后一句用力过猛，并认为调整后的第三遍最好。",
+            "胖虎决定即使不能演唱也仍参加周末社区活动帮忙并盯住音响。",
+            "章末一名不知情骑车少年转交匿名信封，纸条写‘还想把周末的位置拿回来吗？七秒就够’，并约明天下午四点在旧运动器材仓库旁见面。"
+          ],
+          "debts_opened": [
+            "匿名约见者如何如此快知道胖虎的演出被取消、是否能实际影响节目安排仍未知。",
+            "‘七秒换位置’具体要求是重新录制胖虎样本、接受A/B对照还是其他用途尚未明说。",
+            "外部方是否已经开始直接把胖虎个人目标当作招募筹码仍待CH016确认。"
+          ],
+          "debts_resolved": [
+            "CH014章末的节目调整通知得到明确结果：胖虎原定周末演出确实被取消。",
+            "胖虎普通唱功是否仍有真实进步再次得到非异常、非强迫的具体反馈支持。"
+          ],
+          "character_state_changes": [
+            "胖虎第一次因为别人滥用自己录音而失去真正想要的舞台，却没有用异常影响或未来道具强行拿回机会。",
+            "失去舞台后胖虎仍继续普通练唱，并能把第三遍的具体改进当成比统一掌声更可信的反馈。",
+            "胖虎决定在不能演唱的情况下仍去社区活动帮忙并关注音响安全，责任范围进一步扩大。"
+          ],
+          "relationship_state_changes": [
+            "社区活动负责人虽取消胖虎节目，却明确认可其唱功进步，使双方冲突保持为安全责任而非敌意。",
+            "CH006孩子与胖虎形成可重复的真实反馈关系，成为异常掌声之外的普通评价来源。"
+          ],
+          "knowledge_changes": [
+            "团队确认外流录音事件已经产生现实声誉和机会成本，‘本人不在场’不能阻止后果反噬胖虎。",
+            "外部方显然能很快获知胖虎的演出变动，并可能利用这一信息设计针对性条件。"
+          ],
+          "tasks_opened": [
+            "按约前往旧运动器材仓库附近确认‘七秒换位置’的提出者和具体条件。",
+            "周末社区活动即使胖虎不演唱，也需要防止外部人员再次向音响系统塞入样本。"
+          ],
+          "tasks_resolved": [
+            "确认社区节目调整通知的具体内容和取消原因。",
+            "在不使用任何异常测试的情况下继续推进胖虎普通唱功练习和真实反馈。"
+          ],
+          "foreshadowing_opened": [
+            "‘七秒就够’纸条把胖虎刚失去的舞台与长期七秒样本链直接连接，为CH016招募/交换事件铺路。",
+            "胖虎决定周末仍去社区活动并关注音响，为后续公开场合A/B利用事件保留自然入口。"
+          ],
+          "foreshadowing_resolved": [
+            "CH014章末的节目调整通知兑现为胖虎真实个人代价，而非一张无后果的悬念纸条。",
+            "CH006真实反馈线再次兑现，证明胖虎想要的‘真喜欢/真评价’主线没有被悬疑调查吞掉。"
+          ],
+          "promises_opened": [
+            "CH016将直接处理匿名七秒交换条件，不绕去继续查B档案。",
+            "胖虎能否为了拿回舞台拒绝异常捷径，将成为下一章核心人物选择。"
+          ],
+          "promises_resolved": [
+            "STAGE04要求‘外流事故要直接让胖虎失去现实演出机会’已经完成。"
+          ],
+          "causal_links_added": [
+            "CH011玩具店外流事故和之后持续不明样本活动引发家长/主办方安全担忧，导致胖虎失去周末舞台；外部方随即利用这一损失，以‘七秒换位置’向胖虎投递精准诱饵。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH015_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "e700525c1aa90cbdf4156cb78b4f1097c59b600ae9a2d2b4ba7dc9e83aac37bb",
+        "draft_sha256": "bf98f4e5ae8239a29b45a95b22a2dc5a1cfa87bb61fd0efc7fc85dd685caee2b",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH016",
+      "draft_path": "草稿/CH016_“再唱七秒，位置还你”.md",
+      "task_path": "章节合同/CH016_CONTRACT.json",
+      "authorization_path": "章节授权/CH016_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH016_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2736,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "1cc741ef416379361c15d32ac8ad9ad32aa2ec159a74eaee487b4d12adcc36f5"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2736,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "场景由约见、节目表诱惑、条件交涉、真实动摇和拒绝组成，信息通过面对面冲突释放，没有变成幕后组织说明会。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "精准承接CH015匿名‘七秒换位置’，同时引用第四项、北町-482、B和被取消舞台；没有越级揭晓组织或B身份。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎不是秒拒而是真被更大舞台打动，之后因为‘这仍是拿异常换认可’才拒绝，符合他既好面子又逐步建立责任边界的连续成长。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开篇赴约迅速进入谈判，中段舞台诱惑与B知情问题加压，后段‘旧录音已经够多’把拒绝后的局势继续推难。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "把长期七秒样本线与胖虎最现实的欲望——舞台和认可——正面相撞，让设定冲突转化为人物选择而非继续测参数。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "旧器材仓库、节目草稿、A新录/B现有回执和现实中间人招募均沿本项目原创链发展，无外部作品专有桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "对方承诺的是现实可操作的替补舞台而非控制所有主办方；威胁来自掌握资源和信息的不对称，保持可信。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2727有效字符，约见、诱惑、拒绝、余压四段清晰；对白紧张但有动作与内心选择承托，不是纯对话剧本。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章完成阶段级人物兑现‘拒绝七秒换舞台’，同时抛出‘旧录音已经足够’这一更大风险，付费阅读钩子明确。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "胖虎按匿名纸条在旧运动器材仓库旁赴约，一名灰夹克年轻执行者代表未知委托方前来谈条件。",
+            "执行者掌握第四项、北町-482、B以及胖虎刚失去周末演出位置等内部信息，证明其与当前A/B链直接相关。",
+            "对方提出只要胖虎重新录制指定约七秒，并允许与现有B样本按相同电平做高质量并列转录，就能安排邻区更大的儿童文化活动舞台。",
+            "胖虎明显被新舞台吸引，甚至接过节目草稿，但最终在背面写下‘不录’，拒绝用新七秒交换位置。",
+            "执行者把B称为‘样本编号’，拒绝回答B本人是否知情。",
+            "执行者临走前说明即使胖虎不合作，外面已经有足够多旧录音，只是会少一个干净的新样本。",
+            "现场留下一张经对方允许保留的小回执，写有‘A新录：待定 / B：现有 / 并列转录：待定’。"
+          ],
+          "debts_opened": [
+            "外部方实际掌握多少旧录音、哪些来源仍未知。",
+            "对方能影响或安排哪些现实演出资源、背后是谁在提供这些资源仍未知。",
+            "B本人是否知情以及为何被长期作为现有样本继续使用仍未知。"
+          ],
+          "debts_resolved": [
+            "CH015匿名‘七秒换位置’的含义得到明确：条件就是重新录制胖虎指定七秒并与B做新一轮并列转录。",
+            "外部方是否会直接接触并招募胖虎得到肯定答案。"
+          ],
+          "character_state_changes": [
+            "胖虎第一次面对真正能立即满足自己舞台欲望的异常捷径，经过动摇后主动拒绝提供新样本。",
+            "胖虎明确把‘别人因为我唱得好才想听’与‘因为样本价值给我位置’区分开，真实认可目标进一步清晰。"
+          ],
+          "relationship_state_changes": [
+            "六人第一次与代表未知委托方的执行者进行明确条件交涉，双方从互相观察进入公开敌对/拒绝合作关系。",
+            "哆啦A梦没有替胖虎做决定，也没有用安全版七秒替代，胖虎本人承担了最终选择。"
+          ],
+          "knowledge_changes": [
+            "团队确认外部方当前确实希望获得胖虎新的干净七秒样本，而非只依赖历史录音。",
+            "团队确认现有B仍被当作可直接用于并列转录的稳定样本。",
+            "团队确认即使拒绝新录，外部方仍声称已有大量旧录音可继续推进。"
+          ],
+          "tasks_opened": [
+            "评估现有旧录音外流范围并防止继续被替换、回收或用于现实场合。",
+            "追查A新录/B现有回执所对应的实际转录或使用地点。"
+          ],
+          "tasks_resolved": [
+            "拒绝未知委托方提出的新七秒录制与并列转录条件。",
+            "确认匿名约见并非单纯威胁，而是一次有现实舞台资源支撑的直接招募。"
+          ],
+          "foreshadowing_opened": [
+            "‘旧录音已经够多’为CH017受控样本被调包和后续外部方继续行动提供直接压力。",
+            "A新录/B现有回执为CH020公开A/B成品利用留下纸面连续证据。"
+          ],
+          "foreshadowing_resolved": [
+            "CH015‘七秒就够’的匿名诱饵兑现为现实面对面交换条件。",
+            "STAGE04关于‘对方会直接给胖虎开条件’的阶段承诺完成。"
+          ],
+          "promises_opened": [
+            "下一阶段不再讨论胖虎是否愿意合作，而是面对对方在他拒绝后仍凭旧录音继续行动。",
+            "后续冲突将出现真实样本损失和公开A/B利用，而非回到静态调查。"
+          ],
+          "promises_resolved": [
+            "胖虎能否为了拿回舞台拒绝异常捷径这一人物问题得到明确回答：他选择拒绝。"
+          ],
+          "causal_links_added": [
+            "CH015演出取消让胖虎处于最容易被舞台诱惑的时刻，外部方随即用新位置交换指定七秒；胖虎因意识到这种认可仍建立在被当作样本使用上而拒绝，迫使外部方转向已有旧录音继续行动。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH016_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "e4284d8c0afffdb6fed2c97615bbf30e47e577d055e722e21a168b230e0a1579",
+        "draft_sha256": "e4f2cfd2e1d84eb456cd3d97cfd0d021eace65684407753234807227313bccbd",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH017",
+      "draft_path": "草稿/CH017_柜子里只剩一盘空白带.md",
+      "task_path": "章节合同/CH017_CONTRACT.json",
+      "authorization_path": "章节授权/CH017_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH017_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2384,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "5d2f45b1045c471feed8a120b60f91ded3d94a0f5133acc02c86ee6b2405d48b"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2384,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "本章以发现调包、核对物理标记、查钥匙流程和发现旧纸脊连续推进，没有用抽象解释代替现场动作。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "直接承接CH013两盘封存、CH016拒绝合作和外部方已有旧录音的压力；失去的是当前公民馆受控副本，既有事实保持一致。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎先质疑规则没用，但最终能区分规则边界并主动把钥匙借用纳入管理，没有突然变成冷静侦探。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开篇即确认柜内异常，中段明确资源丢失与多人工作漏洞，末段旧纸脊把线索推进到三年前少年朗读，事件与新钩子都落地。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "外部威胁第一次通过公共机构正常权限绕过孩子们的制度，团队实际输掉一盘样本，避免主角永远无损拿答案。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "器材柜、旧纸脊、少年朗读批次和临时帮手均来自本项目原创现实调查链，无外部作品专属装置或桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "调包依赖日常钥匙管理与多人撤场，而非高科技入侵；既制造压迫感又保持昭和时代现实性。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2378有效字符，段落长度较前几章更稳定；短对白与说明段交替，没有连续碎段硬伤。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章给出清晰损失‘真带被换走’，同时提供B来源第一层实体入口，让读者感到局势恶化而非仅新增知识。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "公民馆剩余两盘周六小舞台节目带中一盘保留原盒与标签，但内部磁带已被换成空白带。",
+            "登记本显示CH013以后六人和管理员没有按正式流程取出该带，双人登记规则没有被内部主动违反。",
+            "公民馆器材柜主钥匙在清洁、书法班搬架和昨晚音响线整理等正常工作中可被临时借用，形成外部可利用的权限漏洞。",
+            "昨晚音响整理负责人回忆有一名不认识的二十多岁年轻人以临时帮忙名义搬过功放箱，器材柜当时处于多人进出且打开的状态，但无法确认其直接调包。",
+            "替代空白带盒内旧纸脊留下‘三年前 / 少年朗读 / 整理批次4’以及残缺‘…B-17’痕迹。"
+          ],
+          "debts_opened": [
+            "被调包走的胖虎节目副本当前去向未知。",
+            "昨晚临时帮手是否就是执行者、谁让他进入整理现场仍未知。",
+            "旧纸脊上的残缺B-17与17-B是否属于同一编号体系仍未证实。",
+            "三年前少年朗读活动中具体哪一盘、哪一名参与者对应B仍未知。"
+          ],
+          "debts_resolved": [
+            "CH016‘即使胖虎不合作外部方仍会继续行动’得到现实兑现：受控样本在拒绝后仍被调包取走。",
+            "双人保管规则的有效边界被明确：能阻止正式取用，但不能覆盖公共设施所有正常钥匙与多人工作流程。"
+          ],
+          "character_state_changes": [
+            "胖虎从‘规则没用’转为理解规则只覆盖己方流程，并主动推动把柜锁和钥匙交接纳入管理。",
+            "面对B-17残片时胖虎没有直接宣告等同于17-B，而是接受继续按实体来源追查。"
+          ],
+          "relationship_state_changes": [
+            "公民馆管理员接受更严格的关键样本柜和主钥匙借用登记，六人的风险处置开始影响公共场所实际管理。",
+            "团队第一次共同承认外部方在当前对抗中赢下一次资源争夺，内部判断更现实。"
+          ],
+          "knowledge_changes": [
+            "团队确认外部方有能力利用普通公共设施流程接近受控样本，并非只能靠冒名正式取件。",
+            "B线首次获得三年前少年朗读活动这一现实来源方向。"
+          ],
+          "tasks_opened": [
+            "沿三年前少年朗读活动与整理批次4核对B来源。",
+            "梳理昨晚器材整理实际在场人员与临时帮手来源，但不得把无法确认的证词写成身份结论。",
+            "升级剩余一盘关键样本的物理保管和钥匙登记。"
+          ],
+          "tasks_resolved": [
+            "确认柜内异常不是简单倒带位置变化，而是一盘真实活动副本已被空白磁带替换。",
+            "确认六人内部没有违反双人取用规则。"
+          ],
+          "foreshadowing_opened": [
+            "旧纸脊‘三年前少年朗读/批次4/B-17’为CH018追到真实朗读活动来源提供入口。",
+            "外部方能绕过正常保管说明后续仍可能争夺纸质名单和其他身份材料。"
+          ],
+          "foreshadowing_resolved": [
+            "CH016‘旧录音已经够多、拒绝合作并不能阻止行动’在本章通过样本调包得到兑现。"
+          ],
+          "promises_opened": [
+            "下一章将把B推进到现实活动来源，但仍保留具体姓名不揭晓。",
+            "后续样本保护不再只靠六人自律，而要处理现实公共设施权限漏洞。"
+          ],
+          "promises_resolved": [
+            "STAGE05要求团队明确输掉一次样本资源已经完成。"
+          ],
+          "causal_links_added": [
+            "胖虎拒绝提供干净新样本后，外部方利用公民馆正常钥匙与音响整理流程绕过双人取用制度，调包走一盘现有节目副本；替代空白带的旧纸脊反而把调查推向三年前少年朗读批次。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH017_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "799328748f147f0a1734193c5e2e67d83cac8a865f7bdd8fceba3f8440677961",
+        "draft_sha256": "dc021f8827d22680ae59349b40ea163f7ff757683583b21bb41965325d1a2810",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH018",
+      "draft_path": "草稿/CH018_B是谁？三年前的名单少了一页.md",
+      "task_path": "章节合同/CH018_CONTRACT.json",
+      "authorization_path": "章节授权/CH018_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH018_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2480,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "d68e5c24fa0ef76fff230c3895796548b2fae8ceb4d9d5e5ec13a06bc1b8f0e7"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2480,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "本章通过翻活动册、核整理表、发现缺页和工作人员当场回忆推进，信息都附着在具体纸档和追人动作上，没有写成资料汇报。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "旧纸脊的“三年前/少年朗读/批次4/B-17”被逐项核实；河原町听到的年轻女声与少年组记录高度吻合，但尚未完成直接录音匹配，姓名仍未揭晓。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎虽然急着追刚离开的可疑人，仍先忍住确认B最有力的现实来源线索，并把关注点从竞争转向另一个人是否知情。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开篇闭馆前赶档案，中段B的最有力来源获得硬线索却立即发现姓名页被取走，结尾确认来访者刚走并直接冲出后门，节奏持续升级。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "把B的第一层来源方向与“关键姓名页刚被抢先拿走”绑定，既兑现读者问题又保留直接匹配缺口，同时产生新的行动冲突。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "少年朗读活动、批次4-A/B、B-17纸档和员工后门追踪均来自本项目原创调查链。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "纸档缺页、旧磁带重复利用和临近闭馆的现实追查符合时代环境，没有借助未来数据库或现代检索捷径。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2414有效字符，纸档信息被拆入对话和动作；关键编号数量有限，读者无需记忆复杂参数。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章把B最有力的来源推进到真实少年朗读参赛者B-17，同时明确尚缺直接匹配；缺页与刚离开的可疑人把下一章追逐直接接上。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "区文化资料室确认三年前确有‘第三届少年朗读交流会’，录音整理批次4对应少年组A/B两列。",
+            "当年批次4-B编号从01延续到18，B-17属于该活动的一份真实少年组参赛者朗读录音。",
+            "B-13至B-18对应的关键姓名页已从纸质档案装订处整页缺失，因此B-17具体姓名、学校和联系方式仍未知。",
+            "另一份录音内容登记保留B-17为‘女 / 少年组 / 普通朗读 / 约2分10秒 / 内部留档：同意’，与CH014听到的年轻女声相符。",
+            "旧活动工作副本原本会拆标签后重复利用，因此CH017替代空白带保留三年前少年朗读纸脊具有现实来源可能。",
+            "资料室工作人员回忆一名二十多岁深色上衣、似乎自称井上的年轻人当天下午刚以整理旧档为由查过该档案，最多十分钟前从员工后门离开。"
+          ],
+          "debts_opened": [
+            "B-17参赛者具体姓名、学校和本人当前情况仍未知。",
+            "姓名页是否确由刚离开的井上取走、其目的是否是保护身份或清除证据仍需确认。",
+            "B-17与外部客户标记17-B之间具体编号转换关系仍未证明。",
+            "当年B录音何时、通过谁流入外部研究链仍未知。"
+          ],
+          "debts_resolved": [
+            "B的最有力现实来源获得新支持：B-17本身是三年前少年朗读活动的真实参赛者普通朗读录音，但尚未完成与河原町B七秒的直接匹配。",
+            "CH017旧纸脊的少年朗读/批次4来源得到纸档印证。",
+            "CH014女声听感与现存B-17性别/少年组记录形成一致支持。"
+          ],
+          "character_state_changes": [
+            "胖虎对B的关注从‘另一份样本到底是什么’转向‘另一个真实的人是否知道自己的录音被使用’。",
+            "胖虎在追人冲动前仍先确认关键事实，继续维持证据边界。"
+          ],
+          "relationship_state_changes": [
+            "资料室工作人员因连续出现旧档被查和页面缺失，开始把六人的担忧视为真实档案安全问题。",
+            "团队对B的目标从单纯识别样本转为保护可能对应B来源、且可能不知情的真实参赛者。"
+          ],
+          "knowledge_changes": [
+            "团队确认存在一个与B高度吻合的真实来源候选B-17；纸脊、编号、性别与朗读类型能够接上，但尚不能证明河原町B七秒就是从该录音截取。",
+            "团队确认外部方正在与他们同步争夺能够把样本连接到具体人的纸质身份资料。",
+            "‘井上’这一称呼第三次出现在主动外部行动现场。"
+          ],
+          "tasks_opened": [
+            "立即追踪刚从资料室员工后门离开的深色上衣年轻人。",
+            "寻找不依赖缺失姓名页的B来源旁证，同时避免公开扩散可能涉及未成年人身份的信息。",
+            "继续确认17-B与B-17编号体系之间的关系。"
+          ],
+          "tasks_resolved": [
+            "核实CH017旧纸脊对应的三年前少年朗读活动和批次4编号体系。",
+            "确认B-17对应真实女性少年组普通朗读录音，而非机器或专门实验样本。"
+          ],
+          "foreshadowing_opened": [
+            "可疑来访者刚走且从员工后门离开，直接触发CH019现实追逐。",
+            "缺失姓名页将迫使团队从执行者或其他旁证处继续追B身份，而不能在档案室一次查完。"
+          ],
+          "foreshadowing_resolved": [
+            "CH017旧纸脊‘三年前少年朗读/批次4/B-17’在本章兑现为真实活动来源。"
+          ],
+          "promises_opened": [
+            "CH019将从‘人刚走’直接进入近距离追踪，而不是继续翻档案。",
+            "B具体姓名仍延后，不在当前窗口一次性揭完。"
+          ],
+          "promises_resolved": [
+            "STAGE05要求把B推进到现实活动来源的第一层线索已经完成，但具体直接匹配仍留待后续。"
+          ],
+          "causal_links_added": [
+            "CH017调包留下的旧纸脊把六人带到三年前少年朗读档案；他们确认B-17原本是普通参赛者录音，却发现对应姓名页已被刚来过的‘井上’一方取走，调查因此从档案核对立即转为现实追逐。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH018_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "39e7fd5265b7d7de92d6ceb6109110ffabc7e22288220f2e5b8dd64d5ce24d54",
+        "draft_sha256": "5815d269179d35cb308d7aca4df8582e8e204030f76b687be2d1299bace3b25e",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH019",
+      "draft_path": "草稿/CH019_门刚关上，人已经不见了.md",
+      "task_path": "章节合同/CH019_CONTRACT.json",
+      "authorization_path": "章节授权/CH019_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH019_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2313,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "c24cb823e94dc98a17c3c8739917a386cc177540f3b65352289db4c8fee5153c"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2313,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "本章从后门追逐直接开场，以河堤路、巷口、公交站的连续动作推进，证据和对白都发生在追人过程中，没有变成复盘说明。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH018刚离开的‘井上’线索，并让对方亲口说出17-B及B-17不是一回事；仍未揭B姓名或组织名。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎追得最凶但没有殴打或强抢文件夹，能在证据不足时继续写‘疑似’而非把装订孔直接当成缺页实锤。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "追逐—短暂对峙—17-B口误—公交脱身—掉落音响纸角一气呵成，章末直接把下一场公开活动风险推出。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "执行者第一次成为可见对手，同时只给半步答案‘B-17不是17-B’，既兑现人物接触又避免反派站着讲设定。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "河堤路追逐、公交站对峙、缺页装订孔和音响交接纸角均沿本项目原创案件链发展。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "追踪依靠目视、街区和公交，不使用未来定位工具；执行者借人流和公共交通逃脱符合现实限制。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2311有效字符，动作段和短对白交替，关键编号只保留17-B/B-17两组，读者负担可控。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章明确兑现‘碰到执行者’和‘17-B由外部人物亲口确认’，同时把CH020公开音响风险变成迫近事件。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "六人从资料室员工后门即时追出，在河堤路和旧商店区附近近距离追上一名二十多岁深色上衣年轻人。",
+            "该年轻人携带薄牛皮纸文件夹，风吹开时露出一张具有六个旧装订孔和撕裂毛边的纸页，与资料室缺页规格相似但无法确认同一页。",
+            "执行者在对峙中主动说出‘你们最好别继续找17-B’，使17-B首次由外部人物亲口确认。",
+            "执行者明确说三年前档案里的B-17‘不是一回事’，否定六人直接倒置编号的简单假设。",
+            "执行者拒绝解释17-B含义、B身份与组织，但上车前提示‘周末去看音响’和‘你本来要唱的地方’。",
+            "执行者逃离时掉落一块复写纸角，残留‘周末活动 / 音响交接 / A / B / 11:30’等信息，背面格式与CH016 A新录/B现有小回执相似但未证实同源。"
+          ],
+          "debts_opened": [
+            "执行者文件夹内是否确实装着CH018缺失姓名页仍未证实。",
+            "17-B具体含义及其与B-17旧活动编号的关系仍未知。",
+            "周末活动音响交接中A/B将如何被使用仍未知。",
+            "执行者真实姓名、组织归属及与此前多次‘井上’身份的关系仍未知。"
+          ],
+          "debts_resolved": [
+            "17-B不再只是玩具店/北町纸面客户标记，外部执行者本人明确使用这一称呼。",
+            "B-17与17-B可直接视为同一编号的猜测被执行者明确否定。",
+            "CH018‘刚走的人是否与当前链直接相关’得到强确认：其掌握17-B并携带周末A/B音响交接材料。"
+          ],
+          "character_state_changes": [
+            "胖虎在第一次近距离面对执行者时控制住暴力冲动，选择追问和保留证据而非强抢。",
+            "胖虎把重点从追到人本身转向阻止周末音响事件，开始按风险优先级行动。"
+          ],
+          "relationship_state_changes": [
+            "六人与外部执行者首次形成正面对峙关系，双方明确知道对方在追什么。",
+            "团队分工从档案核对转入现场追踪：静香注意道路安全，出木杉控制证据边界，大雄即时记录外部原话。"
+          ],
+          "knowledge_changes": [
+            "团队确认17-B是外部当前使用的独立标记，而不是他们对B-17的倒置猜测。",
+            "团队确认外部方下一步与胖虎原本要参加的周末社区活动音响存在直接联系。",
+            "团队获得A/B与11:30音响交接这一具体时间/场地风险线索。"
+          ],
+          "tasks_opened": [
+            "在周末活动音响交接前到场核查A/B材料并阻止未经授权播放。",
+            "继续寻找B身份旁证，同时避免为了姓名放弃即将发生的公共风险。",
+            "核实掉落纸角与CH016回执是否同一套外部工作单。"
+          ],
+          "tasks_resolved": [
+            "完成对刚离开资料室执行者的第一次现实追踪和近距离接触。",
+            "确认17-B由外部执行者实际使用，并确认B-17不能简单等同17-B。"
+          ],
+          "foreshadowing_opened": [
+            "周末活动音响交接、A/B和11:30直接预告CH020公开A/B利用事件。",
+            "执行者文件夹中的疑似缺页说明B身份材料仍在外部方控制中。"
+          ],
+          "foreshadowing_resolved": [
+            "CH018‘人刚走’的即时追踪承诺在本章兑现为真实追逐和面对面对话。"
+          ],
+          "promises_opened": [
+            "CH020必须优先处理周末公开活动现场，不再继续追执行者或翻更多档案。",
+            "公开场合将检验外部方是否已把A/B从研究/整理真正升级为现实使用。"
+          ],
+          "promises_resolved": [
+            "STAGE05要求执行者从证词影子变为现实对手，并亲口说出17-B的阶段目标已经完成。"
+          ],
+          "causal_links_added": [
+            "CH018发现B姓名页刚被取走后，六人立即追上可疑执行者；对方在近距离对峙中暴露17-B称呼，并掉落周末A/B音响交接纸角，把调查从身份追踪直接推向即将发生的公开使用事件。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH019_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "7478a2e01e965e9291ef303cadca44590dfa30b25ac023b2a02a008bf94b2c32",
+        "draft_sha256": "d45d642c6a6d4fe3decc587f4bb1c40f2dcedf83a2aa13b01a42b0e51c829495",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    },
+    {
+      "chapter": "CH020",
+      "draft_path": "草稿/CH020_胖虎自己拔了音响线.md",
+      "task_path": "章节合同/CH020_CONTRACT.json",
+      "authorization_path": "章节授权/CH020_PREWRITE_AUTHORIZATION.json",
+      "length_contract_path": "章节合同/CH020_LENGTH_CONTRACT.json",
+      "retrospective_import": false,
+      "prewrite_authorization_claimed": true,
+      "length_exception_applied": false,
+      "migration_preserved_historical_candidate": false,
+      "length": {
+        "measured": 2303,
+        "minimum": 2300,
+        "maximum": 2800,
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "result": "PASS",
+        "reasons": [],
+        "body_sha256": "7e11cd5801ae6609b5a857ed947f1dc634c5bc139062850ad79918e41cd6cfc4"
+      },
+      "observed_length": {
+        "measurement": "BODY_NON_WHITESPACE_CHARACTERS",
+        "measured": 2303,
+        "contract_bound": true,
+        "contract_source": "IMMUTABLE_CHAPTER_CONTRACT"
+      },
+      "semantic_review": {
+        "status": "PASS",
+        "review_mode": "GIT_REVIEW_RECEIPT",
+        "executor": "WEB_CHATGPT_CHAPTER_REVIEW",
+        "dimensions": {
+          "native_language_quality": {
+            "result": "PASS",
+            "findings": [
+              "本章从普通场务和意外补位切入，再让A/B成品在真实音响交接中突然播放；设定全部通过现场动作、有限反应和设备处置呈现。"
+            ]
+          },
+          "continuity": {
+            "result": "PASS",
+            "findings": [
+              "承接CH015取消节目、CH016拒绝七秒交换、CH019周末音响/11:30线索；A/B播放、17-B成品和胖虎未在场的A效果均与前文一致。"
+            ]
+          },
+          "character_consistency": {
+            "result": "PASS",
+            "findings": [
+              "胖虎先因真实补位高兴，再在自己即将上台时主动切断播放并接受补位再次取消，选择建立在他一贯强烈舞台欲望上的真实代价。"
+            ]
+          },
+          "pacing_and_paid_hook": {
+            "result": "PASS",
+            "findings": [
+              "开篇给真实补位回报，11:31迅速转为B/A公开播放，中段切线止险并追临时帮手，后段实体成品与舞台再次失去形成双重兑现。"
+            ]
+          },
+          "creative_craft": {
+            "result": "PASS",
+            "findings": [
+              "把人物最想要的真实舞台与外部方首次公开A/B利用叠在同一场事件中，规则、悬疑和人物成长通过一次不可逆选择合流。"
+            ]
+          },
+          "source_contamination": {
+            "result": "PASS",
+            "findings": [
+              "社区活动、临时补位、B/A试音带和17-B对照成品均沿本项目原创事件链发展，无外部作品专属桥段。"
+            ]
+          },
+          "originality_risk": {
+            "result": "PASS",
+            "findings": [
+              "现场风险来自普通音响交接和临时工作人员流程，而非万能科技；反应分化、无重大伤亡，保持有限现实感。"
+            ]
+          },
+          "chinese_readability": {
+            "result": "PASS",
+            "findings": [
+              "正文2301有效字符，场务—补位—异常播放—切断—后果五段清晰，关键纸面和设备信息不密集堆叠。"
+            ]
+          },
+          "platform_readability": {
+            "result": "PASS",
+            "findings": [
+              "本章完成十章窗口大兑现：A/B已被现实使用、胖虎主动放弃真实舞台、团队获得实体成品，下一阶段目标自然升级。"
+            ]
+          }
+        },
+        "receipt_schema_version": "2.2",
+        "fact_delta": {
+          "facts_added": [
+            "社区周末活动当天，胖虎虽然原节目被取消仍按承诺来帮忙搬椅子和盯音响。",
+            "原定口琴节目临时缺席后，活动负责人基于胖虎真实练唱进步和现场帮忙，临时在节目表写回‘刚田武｜补位一首’，且没有任何七秒或外部交换条件。",
+            "11:31左右一盘白标签写有‘B / A’的透明壳磁带被以普通试音/备用节目带方式接入公开音响。",
+            "B七秒播放时部分人同步停话、回头，但有人继续工作；随后A胖虎七秒播放时一部分人停步、靠近或重新注意音响，也有人照常行动。",
+            "胖虎本人在A播放时尚未上台且没有开口，再次证明其录音可脱离本人产生有限现实反应。",
+            "胖虎主动拔掉录音机到功放的输入线中止播放，现场在十几秒后逐步恢复普通流动。",
+            "负责交接的可疑临时帮手趁现场混乱撤离，团队未抓到执行者。",
+            "团队保住一盘实体磁带，背面铅笔标有‘17-B 对照成品’。",
+            "因音响必须重新检查，胖虎刚获得的普通补位机会被再次取消，负责人擦掉节目表上的名字。"
+          ],
+          "debts_opened": [
+            "17-B对照成品的制作地点、制作批次和实际用途仍未知。",
+            "公开活动现场的临时帮手真实身份及与此前井上/执行者关系仍未知。",
+            "B-17具体姓名、本人与当前17-B利用链的关系仍未知。",
+            "外部方还掌握多少A/B成品和旧录音仍未知。"
+          ],
+          "debts_resolved": [
+            "CH019‘周末去看音响’得到完整兑现：外部方确实在胖虎原定活动场地接入A/B成品。",
+            "外部研究链是否只收集/比较样本得到否定答案：对方已经把A/B组合用于真实公开人群。",
+            "胖虎是否会在真正的普通舞台机会面前优先终止异常影响得到明确回答：他主动切断并接受再次失去演出。",
+            "团队首次获得一盘标明17-B对照成品的实物证据。"
+          ],
+          "character_state_changes": [
+            "胖虎第一次得到完全不靠异常交换的真实补位机会，又主动为了现场安全放弃它，‘真实认可高于异常优势’完成阶段性兑现。",
+            "胖虎能够坦白自己很想唱，而不是用强硬掩盖损失；但仍坚持切断未经授权的自己声音。"
+          ],
+          "relationship_state_changes": [
+            "社区负责人从因安全取消胖虎节目，到基于真实表现重新给机会，再在事故后理解胖虎切线的必要性，双方关系从单纯风险防范变为有限信任。",
+            "六人的现场分工进一步成熟：静香疏通通道、小夫追执行者、大雄拿纸证、哆啦A梦只被动检测、胖虎直接止险。"
+          ],
+          "knowledge_changes": [
+            "团队确认外部方已从样本收集和A/B转录升级到公共场合现实使用。",
+            "团队确认17-B至少与一盘可实际播放的A/B对照成品直接绑定。",
+            "A与B在同一公开场合依次播放时仍呈现有限且不同的注意反应，而非全员统一控制。"
+          ],
+          "tasks_opened": [
+            "保护17-B对照成品并分析其物理来源链，不主动重播制造新实验。",
+            "下一阶段优先寻找B具体身份并保护本人，防止继续未经授权使用。",
+            "追真正委托方和公开使用目的，而不是继续证明异常是否存在。"
+          ],
+          "tasks_resolved": [
+            "及时终止社区活动现场未经授权A/B播放，避免进一步聚集或更严重混乱。",
+            "保住一盘A/B对照成品作为后续实物证据。",
+            "完成CH011—CH020从外流样本到主动外部利用的事件升级闭环。"
+          ],
+          "foreshadowing_opened": [
+            "17-B实体成品将成为CH021以后追制作来源和真正委托方的物理入口。",
+            "B本人可能仍不知情，后续保护第二声源将从谜题升级为人物目标。"
+          ],
+          "foreshadowing_resolved": [
+            "CH019掉落纸角中的周末活动/A/B/11:30全部在本章公开音响事件中兑现。",
+            "CH015胖虎即使不能唱也要来盯音响的承诺在本章成为阻止公开使用的关键行动。",
+            "CH016‘旧录音已经够多’得到现实证明：即使没有胖虎新录七秒，对方仍能制作并使用A/B成品。"
+          ],
+          "promises_opened": [
+            "CH021以后主线转向保护B本人、追17-B成品来源与真正委托方，而不再重复证明胖虎声音异常。",
+            "胖虎普通唱功和真实舞台线仍保留，但不会用异常效果为其背书。"
+          ],
+          "promises_resolved": [
+            "STAGE05公开A/B利用高潮、胖虎主动切断音响并放弃演出、团队获得成品带三项阶段承诺全部完成。",
+            "CH013—CH020事件驱动窗口完成：外部方从主动回收到直接招募、调包、清档、追逐和公开使用连续升级。"
+          ],
+          "causal_links_added": [
+            "CH019执行者留下周末音响/A/B/11:30线索后，外部方在社区活动音响交接时实际接入B/A对照成品；胖虎因CH015—CH016已经把真实认可与异常捷径分开，最终主动拔线并接受再次失去真实补位机会，使调查目标从‘谁在研究’升级为‘阻止现实使用并保护B本人’。"
+          ]
+        },
+        "required_revisions": [],
+        "limitation": null,
+        "receipt_path": "章节审查/CH020_GIT_REVIEW_RECEIPT.json",
+        "receipt_sha256": "7e55c1f3a91a3f24842ef97297b11de130598b34f2733bef7ee54c5fff1ca2d2",
+        "draft_sha256": "f0793a4101c17344a71a7afbb08260101097bc7d43add9e30c2468d625f7a593",
+        "owner_approval_status": "NOT_REQUIRED",
+        "owner_approval_scopes": [],
+        "approved_borderline_dimensions": []
+      },
+      "result": "PASS",
+      "reasons": []
+    }
   ],
-  "chapter_results": [],
   "validation_results": [
     {
       "chapter": "CH011",
@@ -1628,12 +3228,12 @@
       "reasons": []
     }
   ],
-  "fingerprint": "d4e8d1a4622389c3963756715f48a417f126fd739ab2bd7cb020b238fc3c379c",
+  "fingerprint": "472cb0f9756fdab212a1afeec1ad44106158487df2a670f5f1dd353359bf3e71",
   "started_at": null,
   "finished_at": null,
-  "checked_at": "2026-09-23T02:46:11.443532+00:00",
+  "checked_at": "2026-09-23T02:47:46.042125+00:00",
   "needs_owner_action": false,
-  "retryable": true,
+  "retryable": false,
   "project_state_sha256": "ab4ccabf1cf1eba973b7fa7f0796d2414f54da31be381f2d30950a9e4fbf4423",
   "runner_version": "unified-novel-dispatcher-0.2.0",
   "quality_extension_results": {
