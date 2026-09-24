@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/current/QUALITY_POLICY_REBASELINE.schema.json",
+  "title": "Quality-policy epoch rebaseline receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "workflow_version",
+    "quality_policy_epoch",
+    "baseline_through",
+    "formal_chapter_sha256",
+    "first_100k_story_engine_ref",
+    "first_100k_story_engine_sha256",
+    "windows",
+    "result",
+    "completed_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "workflow_version": {"type": "string", "minLength": 1},
+    "quality_policy_epoch": {"type": "string", "minLength": 1},
+    "baseline_through": {"type": "integer", "minimum": 1},
+    "formal_chapter_sha256": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    },
+    "first_100k_story_engine_ref": {"const": "工程元数据/FIRST_100K_STORY_ENGINE.json"},
+    "first_100k_story_engine_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "windows": {"type": "array", "minItems": 1},
+    "result": {"const": "PASS"},
+    "completed_at": {"type": "string", "format": "date-time"}
+  }
+}

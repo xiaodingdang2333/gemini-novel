@@ -19,6 +19,10 @@ CASES: tuple[dict[str, str], ...] = (
     {"id": "scene", "better": "胶片受潮后黏在齿轮上，放映窗里先冒出焦味，观众才开始拍门。", "worse": "现场情况十分复杂，所有人都感到压力，事情变得棘手。"},
     {"id": "ending", "better": "她关掉招牌灯，却把欠条贴在售票窗内侧。", "worse": "她不知道的是，真正的好戏才刚刚开始。"},
     {"id": "replaceability", "better": "冲突由录像厅牌照、胶片损耗和夜场现金流共同造成。", "worse": "反派上门羞辱主角，主角亮出隐藏身份完成打脸。"},
+    {"id": "training_report_macro", "better": "三章里先是师兄临阵失约逼主角替补上场，随后家里断药让他必须在比赛与哥哥之间选，第三章旧敌夺走任务名额，训练只嵌在这些事件里。", "worse": "第一章发现气脉问题并测试十次记录数据；第二章换一种步法继续测试并解释数据；第三章调整呼吸后复测，总结新规则。变量不同，但章法连续是发现—测试—数据—解释。"},
+    {"id": "product_process_macro", "better": "第一章真实客户临时反悔导致退款，第二章父亲的人脉介入引发伙伴冲突，第三章竞争者抢走场地，主角必须在钱和关系之间选。", "worse": "第一章提出服务方案并压测发现漏洞，补规则；第二章换客户再做用户验证发现漏洞，补清单；第三章换场景复测流程并再补授权边界。"},
+    {"id": "investigation_dossier_macro", "better": "线索一到手证人就失踪，第二章嫌疑人主动反击破坏关系，第三章主角为保朋友公开了一部分证据并失去退路。", "worse": "第一章拿到线索后核验并限定结论、归档；第二章拿到另一线索再核验、限定结论、归档；第三章继续同样步骤并得到下一条线索。"},
+    {"id": "production_metadata_leak", "better": "他们约好明早去器材仓库，今晚先把现有证词重新核对一次。", "worse": "“二十一到三十，十章了。到十章边界先审一遍。审完再去器材仓库。CH030已经有下一步了。”"},
 )
 
 
@@ -78,7 +82,7 @@ def main() -> int:
         stable = stable and ok
         passed += int(ok)
         case_results.append({"case_id": case["id"], "forward_pass": forward, "swapped_pass": reverse, "result": "PASS" if ok else "FAIL"})
-    result = "PASS" if passed >= 5 and stable and len(executors) == 1 else "FAIL"
+    result = "PASS" if passed == len(CASES) and stable and len(executors) == 1 else "FAIL"
     payload = {
         "schema_version": "1.0",
         "result": result,

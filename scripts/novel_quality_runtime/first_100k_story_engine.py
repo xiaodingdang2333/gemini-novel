@@ -155,7 +155,7 @@ def load_and_validate(
     master_lock: dict[str, Any] | None,
     static: dict[str, Any] | None = None,
 ) -> tuple[str | None, list[str]]:
-    if not gate_required(brief=brief, master_lock=master_lock, static=static):
+    if project_workflow_version not in {"4.0.0", "4.1.0"} and not gate_required(brief=brief, master_lock=master_lock, static=static):
         return None, []
 
     lock = master_lock or {}

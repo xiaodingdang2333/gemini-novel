@@ -9,6 +9,7 @@ from typing import Any
 
 from scripts.novel_quality_runtime.workflow_common import canonical_sha256
 from scripts.novel_automation.historical_contract_hash import accepts_historical_contract_hash
+from scripts.novel_automation.quality_policy_rebaseline import validate_quality_policy_rebaseline
 from scripts.novel_automation.workflow_400_cycle import (
     BATCH_WORKING_MEMORY_REF,
     LONG_TERM_MEMORY_REF,
@@ -345,6 +346,12 @@ def validate_prewrite_integrity(
     path rather than being retroactively rebound.
     """
     reasons: list[str] = []
+    if four_zero_project:
+        reasons.extend(validate_quality_policy_rebaseline(
+            project_root=project_root,
+            project_state=project_state or {},
+            formal_directory=formal_directory,
+        ))
     if not contract_path.is_file() or not authorization_path.is_file():
         return reasons
     try:

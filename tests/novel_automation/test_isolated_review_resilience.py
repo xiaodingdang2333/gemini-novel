@@ -126,7 +126,7 @@ class FourZeroHistoricalContextTests(unittest.TestCase):
             self.assertIn("全书总纲.md", refs)
             self.assertIn("L1_卷层/卷一.md", refs)
             self.assertIn("L2_故事阶段/阶段二.json", refs)
-            self.assertIn("audits/ISOLATED_CODEX_REVIEW_CH001_CH010.json", refs)
+            self.assertNotIn("audits/ISOLATED_CODEX_REVIEW_CH001_CH010.json", refs)
 
             legacy_packet = root / "legacy-packet"
             legacy_packet.mkdir()
@@ -295,34 +295,34 @@ class WebFallbackTests(unittest.TestCase):
             self.assertEqual(evidence["reviewer_type"], "WEB_CHATGPT_APPROVED_FALLBACK")
             self.assertEqual(evidence["owner_authorization_sha256"], sha256(root / "audits/WEB_ISOLATED_REVIEW_AUTHORIZATION_CH010.json"))
 
-    def test_four_zero_web_fallback_requires_expanded_dimensions(self) -> None:
+    def test_four_zero_web_fallback_cannot_replace_server_review(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             chapter = make_chapter(root, 10)
             requirements = {"requirements_sha256": "b" * 64}
             self._artifacts(root, chapter, four_zero_project=True)
-            reasons, evidence = run_resilient_isolated_review(
-                project_root=root,
-                chapters=[chapter],
-                requirements=requirements,
-                receipt_directory="audits",
-                review_reason="BOUNDARY_CH010",
-                four_zero_project=True,
-            )
-            self.assertEqual(reasons, [])
-            self.assertIsNotNone(evidence)
-
-            _, receipt_path = self._artifacts(root, chapter, four_zero_project=False)
-            reasons, evidence = run_resilient_isolated_review(
-                project_root=root,
-                chapters=[chapter],
-                requirements=requirements,
-                receipt_directory="audits",
-                review_reason="BOUNDARY_CH010",
-                four_zero_project=True,
-            )
+            with (
+                patch(
+                    "scripts.novel_automation.isolated_review_resilience.run_isolated_review",
+                    return_value=(["ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED"], None),
+                ) as reviewer,
+                patch(
+                    "scripts.novel_automation.isolated_review_resilience._breaker_path",
+                    return_value=root / "breaker.json",
+                ),
+            ):
+                reasons, evidence = run_resilient_isolated_review(
+                    project_root=root,
+                    chapters=[chapter],
+                    requirements=requirements,
+                    receipt_directory="audits",
+                    review_reason="BOUNDARY_CH010",
+                    four_zero_project=True,
+                )
+            reviewer.assert_called_once()
             self.assertIsNone(evidence)
-            self.assertIn("WEB_ISOLATED_REVIEW_DIMENSIONS_INVALID", reasons)
+            self.assertIn("ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED", reasons)
+            self.assertIn("ISOLATED_REVIEW_MAINTENANCE_REQUIRED", reasons)
 
     def test_web_fallback_cannot_claim_context_isolation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

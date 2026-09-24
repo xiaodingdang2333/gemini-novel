@@ -41,7 +41,8 @@ more noise
             "scripts.novel_automation.promotion_preflight.subprocess.run",
             return_value=completed,
         ):
-            diagnostic = _exact_post_validation_diagnostic(Path(td))
+            root = Path(td)
+            diagnostic = _exact_post_validation_diagnostic(root, root)
         self.assertEqual(diagnostic, "IMMUTABLE_CONTRACT_HASH_MISMATCH:CH046")
 
 

@@ -8,10 +8,11 @@
   "artifact_ref": "工程元数据/FIRST_100K_STORY_ENGINE.json",
   "applicability": {
     "new_projects_confirmed_at_or_after_effective_at": "REQUIRED",
-    "older_projects": "REQUIRED_WHEN_EXPLICITLY_REPLANNED_OR_ARTIFACT_OPTED_IN",
+    "older_projects": "REQUIRED_BEFORE_NEXT_PRODUCTION_WHEN_WORKFLOW_IS_4_X",
     "total_word_count_gate": "FORBIDDEN",
     "total_volume_count_gate": "FORBIDDEN",
-    "total_chapter_count_gate": "FORBIDDEN"
+    "total_chapter_count_gate": "FORBIDDEN",
+    "historical_artifacts": "DO_NOT_REWRITE_HISTORY_BUT_CURRENT_PRODUCTION_MUST_REBASELINE"
   },
   "planning_horizon": {
     "words": 100000,

@@ -19,7 +19,19 @@ from .workflow_400_cycle import HISTORICAL_REREAD_SECTIONS, LONG_TERM_MEMORY_REF
 
 DEFAULT_MAX_TARGETED_RECHECKS = 3
 _CONVERGENCE_STATUSES = {"TARGETED_RECHECK_REQUIRED", "PASS", "MANUAL_ADJUDICATION_REQUIRED"}
-_METADATA_BINDING_KEYS = ("review_reason", "range", "batch_sha256", "chapter_sha256", "requirements_sha256")
+_METADATA_BINDING_KEYS = (
+    "review_reason", "range", "batch_sha256", "chapter_sha256", "requirements_sha256",
+    "review_policy_sha256", "review_runtime_sha256", "review_instruction_contract_sha256",
+    "review_context_sha256", "review_contract_sha256",
+)
+_FORBIDDEN_STRUCTURAL_SIGNATURES = {
+    "DISCOVER_TEST_DATA_EXPLAIN_SUMMARIZE",
+    "PLAN_STRESS_TEST_LOOPHOLE_RULE_RETEST",
+    "CLUE_VERIFY_LIMIT_CONCLUSION_ARCHIVE_NEXT",
+}
+_ANALYSIS_DOMINANT_MODES = {
+    "TRAINING_EXPERIMENT", "RULE_VALIDATION", "INVESTIGATION_EVIDENCE", "PRODUCT_PROCESS",
+}
 LEGACY_REVIEW_DIMENSIONS = (
     "promise_delivery",
     "causality_progression",
@@ -108,7 +120,7 @@ def _calibration_receipt(command: str) -> tuple[list[str], dict[str, Any] | None
         reasons.append("ISOLATED_REVIEW_CALIBRATION_NOT_PASS")
     if payload.get("reviewer_command_sha256") != _sha256_text(command):
         reasons.append("ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH")
-    if int(payload.get("cases_total", 0)) < 6 or int(payload.get("cases_passed", 0)) < 5:
+    if int(payload.get("cases_total", 0)) < 10 or int(payload.get("cases_passed", 0)) < 10:
         reasons.append("ISOLATED_REVIEW_CALIBRATION_CASES_INSUFFICIENT")
     if payload.get("order_swap_stable") is not True:
         reasons.append("ISOLATED_REVIEW_CALIBRATION_ORDER_UNSTABLE")
@@ -190,15 +202,6 @@ def _find_optional_context(
         if chapters:
             title_gate_ref = project_root / receipt_directory / f"CHAPTER_TITLE_GATE_{_chapter_range_name(chapters)}.json"
             candidates.append(title_gate_ref)
-            previous_end = chapters[0].number - 1
-            if previous_end >= 10:
-                previous_start = previous_end - 9
-                previous_range = f"CH{previous_start:03d}_CH{previous_end:03d}"
-                audit_root = project_root / receipt_directory
-                candidates.extend([
-                    audit_root / f"ISOLATED_CODEX_REVIEW_{previous_range}.json",
-                    audit_root / f"ISOLATED_WEB_REVIEW_{previous_range}.json",
-                ])
     result: list[Path] = []
     seen: set[str] = set()
     for candidate in candidates:
@@ -236,8 +239,15 @@ def _review_instruction(
 
 ## 四点一零/四点零零十章强审附加要求
 
-当前资料包中的十章完整正文是本轮直接审查对象。长期记忆、批次工作记忆、总纲、当前卷、当前故事阶段和上一轮十章审核结论是长程一致性依据。
+当前资料包中的十章完整正文是本轮直接审查对象。长期记忆、批次工作记忆、总纲、当前卷和当前故事阶段是长程一致性依据。FULL_REVIEW 不读取上一轮十章质量 PASS 结论，避免旧结论对本轮形成锚定。
 必须同时检查人物状态和关系、人物知识边界、未完成任务、未回收伏笔、重要承诺、重大因果链、节奏拖沓或冲刺失衡、重复套路、爽点与承诺兑现、原创风险、来源污染、机械化文字，以及同人项目适用时的人物还原度。
+
+必须完成逐章 structural_audit。结构判断看“读者实际经历的章法”，不能看表面变量是否变化：不同训练项目、不同客户、不同线索、不同数字，不自动构成结构变化。以下三类连续循环是明确高风险模式：
+1. 修炼实验报告化：发现/假设 → 测试 → 数据 → 解释 → 总结或再测；
+2. 产品经理/服务设计案例化：方案 → 压测/用户验证 → 漏洞 → 新规则/清单 → 复测；
+3. 调查卷宗/证据链化：线索 → 核验 → 限定可得结论 → 记录/归档 → 下一线索。
+如果十章主要靠这些循环推进，即使每章变量、地点或对象不同，也不得以“功能不同”为理由 PASS。必须检查外部事件是否主动打断主角自设流程、人物关系/目标/资源/风险是否产生不可逆变化、是否有真正兑现而非只增加知识。
+正文与生产系统必须硬隔离：CHxxx、十章边界、审核/审稿、晋级/正式入库、门禁、批次工作记忆、审核回执等生产元信息一旦进入小说正文，必须报告，不能被其他优点抵消。
 
 若资料包包含 `L2_读者体验` 阶段体验卡，必须在现有 promise_delivery 与 pacing_and_repetition 维度内完成期待—兑现账：明确本阶段让读者期待什么、通过哪些实质信号推进、当前十章兑现了什么、哪些问题有充分因果理由延后、读者看完后知道/相信/担心/判断发生了什么变化，以及下一期待是否自然。不得强迫所有题材使用隐藏底牌、打脸、围观震惊或每章反转模板。
 若资料包包含 `工程元数据/FIRST_100K_STORY_ENGINE.json`，必须把它当作前10万字剧情密度硬约束，在 causality_progression 与 pacing_and_repetition 中逐章检查：每章除增加知识外是否还改变了故事状态；是否出现连续两章以上以实验、查资料、看记录、解释规则为主体却没有实质事件；规则证明是否依附真实事件而非独立成章；外部人物/世界是否能主动制造压力；十章内是否有多个实质兑现而不只是铺垫。若某章删掉后只会少知道一条设定而人物目标、关系、风险、资源、线索控制权和外部局势都不变，应视为剧情推进不足；若连续出现此类章节，pacing_and_repetition 不得 PASS。
@@ -258,12 +268,13 @@ chapter_title_quality（章节标题质量）是强制维度：必须把当前�
 本轮正文发生变化的章节仅为：{changed}。
 
 收敛规则：
-1. 禁止重新从头自由扫描整批正文并挖掘上一轮已经存在、但上一轮没有提出的新问题。
-2. 已经 PASS 的维度不得无理由重新打开。只有当本轮改动直接造成清晰的新回归时，才允许新增 finding。
-3. 新增 finding 必须位于本轮发生变化的章节，并且必须是本轮修改直接造成的回归；不能把旧稿中早已存在但上一轮漏掉的问题当作新问题。
-4. 禁止为了修复当前文本而倒推、发明或补写此前并不存在的培训、资质、器械能力、人物经历、历史事实或作者解释。若正文当前条件不足，应要求修改当前可见文本，而不是虚构前史。
-5. 若上一轮 findings 均已解决，且本轮修改没有产生直接回归，应返回 PASS，不得为了“再保险”继续追加改稿要求。
-6. 仍需修改时，只保留未解决的旧问题和本轮修改直接造成的回归，并给出最小修改范围。
+1. 一般问题仍以上一轮 findings 为收敛范围，不得借复核无限扩张普通审稿意见。
+2. 不可冻结的硬底线例外：无论上一轮是否漏报、章节本轮是否修改，正文生产元信息泄漏、叙事/生产世界混入、连续知识型空转，以及 structural_audit 发现的修炼实验报告化、产品/服务设计案例化、调查卷宗/证据链化宏观同构，都必须重新检查；发现后必须新增 HARD finding，不能因为上一轮 PASS 而忽略。
+3. 已经 PASS 的普通维度只有在本轮改动直接造成清晰新回归时才重新打开；上述不可冻结硬底线不受此限制。
+4. 新增普通 finding 必须位于本轮变化章节；新增 HARD finding 可以位于未改章节，但必须属于上述不可冻结硬底线，且给出明确原文证据。
+5. 禁止为了修复当前文本而倒推、发明或补写此前并不存在的培训、资质、器械能力、人物经历、历史事实或作者解释。若正文当前条件不足，应要求修改当前可见文本，而不是虚构前史。
+6. 若上一轮 findings 均已解决，且本轮没有直接回归或不可冻结硬底线问题，应返回 PASS，不得为了再保险继续追加普通改稿要求。
+7. 仍需修改时，只保留未解决旧问题、直接回归以及不可冻结硬底线问题，并给出最小修改范围。
 """
     base += """
 
@@ -272,13 +283,82 @@ chapter_title_quality（章节标题质量）是强制维度：必须把当前�
     return base
 
 
-def _current_metadata(*, chapters: list[ChapterInput], requirements: dict[str, Any], review_reason: str) -> dict[str, Any]:
+def _review_contract_metadata(
+    *, project_root: Path, chapters: list[ChapterInput], requirements: dict[str, Any],
+    review_reason: str, receipt_directory: str, four_zero_project: bool,
+    formal_directory: str = "正文",
+) -> dict[str, Any]:
+    repo_root = Path(__file__).resolve().parents[2]
+    policy_path = repo_root / "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json"
+    runtime_paths = [
+        Path(__file__).resolve(),
+        repo_root / "scripts/novel_quality_runtime/isolated_codex_cli.py",
+    ]
+    context_rows = []
+    for source in _find_optional_context(
+        project_root,
+        chapters=chapters,
+        receipt_directory=receipt_directory,
+        four_zero_project=four_zero_project,
+        formal_directory=formal_directory,
+    ):
+        context_rows.append({
+            "ref": _safe_relative(project_root, source),
+            "sha256": _sha256_bytes(source.read_bytes()),
+        })
+    for row in requirements.get("source_files", []):
+        source = project_root / str(row.get("path") or "")
+        if source.is_file():
+            context_rows.append({
+                "ref": str(row.get("path")),
+                "sha256": _sha256_bytes(source.read_bytes()),
+                "kind": "project_requirement",
+            })
+    context_rows.sort(key=lambda row: (str(row.get("kind") or ""), str(row.get("ref") or "")))
+    instruction_contract = _review_instruction(
+        review_reason=review_reason,
+        requirements_present=not requirements.get("is_empty", True),
+        review_mode="FULL_REVIEW",
+        four_zero_project=four_zero_project,
+    )
+    policy_sha = _sha256_bytes(policy_path.read_bytes())
+    runtime_sha = _canonical_sha256({
+        path.relative_to(repo_root).as_posix(): _sha256_bytes(path.read_bytes())
+        for path in runtime_paths
+    })
+    instruction_contract_sha = _sha256_text(instruction_contract)
+    context_sha = _canonical_sha256({
+        "context_files": context_rows,
+        "requirements_sha256": requirements.get("requirements_sha256"),
+    })
+    contract_sha = _canonical_sha256({
+        "policy_version": ISOLATED_REVIEW_POLICY_VERSION,
+        "policy_sha256": policy_sha,
+        "runtime_sha256": runtime_sha,
+        "instruction_contract_sha256": instruction_contract_sha,
+        "context_sha256": context_sha,
+        "four_zero_project": four_zero_project,
+    })
+    return {
+        "review_policy_sha256": policy_sha,
+        "review_runtime_sha256": runtime_sha,
+        "review_instruction_contract_sha256": instruction_contract_sha,
+        "review_context_sha256": context_sha,
+        "review_contract_sha256": contract_sha,
+    }
+
+
+def _current_metadata(
+    *, chapters: list[ChapterInput], requirements: dict[str, Any], review_reason: str,
+    contract_metadata: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     return {
         "review_reason": review_reason,
         "range": _chapter_range_name(chapters),
         "batch_sha256": _combined_batch_sha(chapters),
         "chapter_sha256": {chapter.chapter: chapter.raw_sha256 for chapter in chapters},
         "requirements_sha256": requirements.get("requirements_sha256"),
+        **(contract_metadata or {}),
     }
 
 
@@ -291,7 +371,7 @@ def _build_review_packet(
 ) -> dict[str, Any]:
     text_parts = [f"\n\n<!-- {chapter.chapter} -->\n\n{chapter.text.strip()}\n" for chapter in chapters]
     (temp_root / "ANONYMIZED_TEXT.md").write_text("".join(text_parts), encoding="utf-8")
-    (temp_root / "REVIEW_INSTRUCTION.md").write_text(_review_instruction(
+    instruction_text = _review_instruction(
         review_reason=review_reason,
         requirements_present=not requirements.get("is_empty", True),
         review_mode=review_mode,
@@ -299,7 +379,8 @@ def _build_review_packet(
         targeted_round=targeted_round,
         max_targeted_rechecks=max_targeted_rechecks,
         four_zero_project=four_zero_project,
-    ), encoding="utf-8")
+    )
+    (temp_root / "REVIEW_INSTRUCTION.md").write_text(instruction_text, encoding="utf-8")
     context_files: list[dict[str, str]] = []
     for source in _find_optional_context(
         project_root,
@@ -321,9 +402,18 @@ def _build_review_packet(
         if prior_review is None:
             raise ValueError("TARGETED_RECHECK_PRIOR_REVIEW_REQUIRED")
         _atomic_write_json(temp_root / "PRIOR_ISOLATED_REVIEW.json", prior_review)
+    contract_metadata = _review_contract_metadata(
+        project_root=project_root, chapters=chapters, requirements=requirements,
+        review_reason=review_reason, receipt_directory=receipt_directory,
+        four_zero_project=four_zero_project, formal_directory=formal_directory,
+    )
     metadata = {
-        "schema_version": "1.0", "policy_version": ISOLATED_REVIEW_POLICY_VERSION,
-        **_current_metadata(chapters=chapters, requirements=requirements, review_reason=review_reason),
+        "schema_version": "2.0", "policy_version": ISOLATED_REVIEW_POLICY_VERSION,
+        **_current_metadata(
+            chapters=chapters, requirements=requirements, review_reason=review_reason,
+            contract_metadata=contract_metadata,
+        ),
+        "review_instruction_sha256": _sha256_text(instruction_text),
         "requirements_present": not requirements.get("is_empty", True), "context_files": context_files,
         "historical_prose_refs": [
             row["source_ref"] for row in context_files
@@ -361,7 +451,13 @@ def _validate_isolated_payload(
     four_zero_project: bool = False,
 ) -> list[str]:
     reasons: list[str] = []
-    allowed = {"schema_version", "reviewer_type", "executor", "context_isolation", "repository_access", "review_reason", "range", "batch_sha256", "chapter_sha256", "requirements_sha256", "result", "dimensions", "findings", "completed_at"}
+    allowed = {
+        "schema_version", "reviewer_type", "executor", "context_isolation", "repository_access",
+        "review_reason", "range", "batch_sha256", "chapter_sha256", "requirements_sha256",
+        "review_policy_sha256", "review_runtime_sha256", "review_instruction_contract_sha256",
+        "review_context_sha256", "review_contract_sha256", "review_instruction_sha256",
+        "review_mode", "result", "dimensions", "structural_audit", "findings", "completed_at",
+    }
     if set(payload) - allowed or payload.get("schema_version") != "1.0": reasons.append("ISOLATED_REVIEW_SCHEMA_INVALID")
     if payload.get("reviewer_type") != "SERVER_CODEX_CONTEXT_ISOLATED": reasons.append("ISOLATED_REVIEW_REVIEWER_TYPE_INVALID")
     if payload.get("executor") != calibration.get("executor"): reasons.append("ISOLATED_REVIEW_EXECUTOR_NOT_CALIBRATED")
@@ -381,7 +477,85 @@ def _validate_isolated_payload(
             reasons.append(f"ISOLATED_REVIEW_DIMENSION_SCHEMA_INVALID:{name}"); continue
         if row.get("result") not in {"PASS", "WARNING", "BLOCKED"}: reasons.append(f"ISOLATED_REVIEW_DIMENSION_RESULT_INVALID:{name}")
         blocked_dimension = blocked_dimension or row.get("result") == "BLOCKED"
-        if not isinstance(row.get("findings"), list): reasons.append(f"ISOLATED_REVIEW_DIMENSION_FINDINGS_INVALID:{name}")
+        if not isinstance(row.get("findings"), list) or not row.get("findings"):
+            reasons.append(f"ISOLATED_REVIEW_DIMENSION_FINDINGS_INVALID:{name}")
+
+    structural = payload.get("structural_audit")
+    expected_chapters = list(metadata.get("chapter_sha256") or {})
+    if not isinstance(structural, dict):
+        reasons.append("ISOLATED_REVIEW_STRUCTURAL_AUDIT_MISSING")
+    else:
+        ledger = structural.get("chapter_ledger")
+        macro = structural.get("macro_repetition")
+        if not isinstance(ledger, list):
+            reasons.append("ISOLATED_REVIEW_STRUCTURAL_LEDGER_INVALID")
+            ledger = []
+        actual_chapters = [row.get("chapter") for row in ledger if isinstance(row, dict)]
+        if actual_chapters != expected_chapters or len(set(actual_chapters)) != len(actual_chapters):
+            reasons.append("ISOLATED_REVIEW_STRUCTURAL_LEDGER_CHAPTER_COVERAGE_INVALID")
+        signatures = []
+        modes = []
+        weak_run = 0
+        max_weak_run = 0
+        for index, row in enumerate(ledger):
+            required_structural = {
+                "chapter", "dominant_mode", "structural_signature", "material_event",
+                "story_state_change", "external_pressure", "irreversible_or_relationship_consequence",
+                "reader_payoff", "deletion_test", "production_metadata_leakage",
+            }
+            if not isinstance(row, dict) or set(row) != required_structural:
+                reasons.append(f"ISOLATED_REVIEW_STRUCTURAL_LEDGER_ROW_INVALID:{index}")
+                continue
+            signature = row.get("structural_signature")
+            mode = row.get("dominant_mode")
+            signatures.append(signature)
+            modes.append(mode)
+            if row.get("deletion_test") not in {"MATERIAL_CHANGE", "KNOWLEDGE_ONLY", "NO_MATERIAL_CHANGE"}:
+                reasons.append(f"ISOLATED_REVIEW_STRUCTURAL_DELETION_TEST_INVALID:{index}")
+            if not isinstance(row.get("production_metadata_leakage"), bool):
+                reasons.append(f"ISOLATED_REVIEW_STRUCTURAL_PRODUCTION_LEAK_FIELD_INVALID:{index}")
+            for key in (
+                "material_event", "story_state_change", "external_pressure",
+                "irreversible_or_relationship_consequence", "reader_payoff",
+            ):
+                if not isinstance(row.get(key), str) or not row[key].strip():
+                    reasons.append(f"ISOLATED_REVIEW_STRUCTURAL_EVIDENCE_EMPTY:{index}:{key}")
+            if row.get("deletion_test") in {"KNOWLEDGE_ONLY", "NO_MATERIAL_CHANGE"}:
+                weak_run += 1
+                max_weak_run = max(max_weak_run, weak_run)
+            else:
+                weak_run = 0
+        if result == "PASS":
+            if any(isinstance(row, dict) and row.get("production_metadata_leakage") for row in ledger):
+                reasons.append("ISOLATED_REVIEW_PASS_WITH_PRODUCTION_METADATA_LEAK")
+            if max_weak_run >= 2:
+                reasons.append("ISOLATED_REVIEW_PASS_WITH_CONSECUTIVE_KNOWLEDGE_ONLY_CHAPTERS")
+            for signature in _FORBIDDEN_STRUCTURAL_SIGNATURES:
+                indices = [i for i, value in enumerate(signatures) if value == signature]
+                if len(indices) >= 3:
+                    reasons.append(f"ISOLATED_REVIEW_REPEATED_STRUCTURAL_SIGNATURE:{signature}")
+                if any(signatures[i] == signatures[i + 1] == signature for i in range(max(0, len(signatures) - 1))):
+                    reasons.append(f"ISOLATED_REVIEW_CONSECUTIVE_STRUCTURAL_SIGNATURE:{signature}")
+            if len(modes) >= 5 and sum(mode in _ANALYSIS_DOMINANT_MODES for mode in modes) * 2 >= len(modes):
+                reasons.append("ISOLATED_REVIEW_ANALYSIS_DOMINANT_TEN_CHAPTER_WINDOW")
+        if not isinstance(macro, dict) or set(macro) != {"result", "repeated_pattern_chapters", "reason"}:
+            reasons.append("ISOLATED_REVIEW_MACRO_REPETITION_INVALID")
+        else:
+            if macro.get("result") not in {"PASS", "BLOCKED"}:
+                reasons.append("ISOLATED_REVIEW_MACRO_REPETITION_RESULT_INVALID")
+            if not isinstance(macro.get("repeated_pattern_chapters"), list):
+                reasons.append("ISOLATED_REVIEW_MACRO_REPETITION_CHAPTERS_INVALID")
+            if not isinstance(macro.get("reason"), str) or not macro["reason"].strip():
+                reasons.append("ISOLATED_REVIEW_MACRO_REPETITION_REASON_EMPTY")
+            if result == "PASS" and macro.get("result") != "PASS":
+                reasons.append("ISOLATED_REVIEW_RESULT_INCONSISTENT_WITH_MACRO_REPETITION")
+
+    if payload.get("review_mode") not in {"FULL_REVIEW", "TARGETED_RECHECK"}:
+        reasons.append("ISOLATED_REVIEW_MODE_INVALID")
+    instruction_sha = payload.get("review_instruction_sha256")
+    if not isinstance(instruction_sha, str) or not re.fullmatch(r"[0-9a-f]{64}", instruction_sha):
+        reasons.append("ISOLATED_REVIEW_INSTRUCTION_SHA_INVALID")
+
     findings = payload.get("findings")
     if not isinstance(findings, list):
         reasons.append("ISOLATED_REVIEW_FINDINGS_INVALID")
@@ -539,7 +713,9 @@ def _validate_targeted_output(payload: dict[str, Any], changed_chapters: list[st
             allowed_chapters.add(finding["chapter"])
     findings = payload.get("findings") or []
     for finding in findings:
-        if isinstance(finding, dict) and finding.get("chapter") not in allowed_chapters:
+        if not isinstance(finding, dict):
+            continue
+        if finding.get("chapter") not in allowed_chapters and finding.get("severity") != "HARD":
             reasons.append(f"ISOLATED_REVIEW_TARGETED_FINDING_OUTSIDE_CONVERGENCE_SCOPE:{finding.get('chapter')}")
     if payload.get("result") == "TARGETED_REVISION_REQUIRED" and not findings:
         reasons.append("ISOLATED_REVIEW_TARGETED_RESULT_WITHOUT_FINDINGS")
@@ -570,7 +746,15 @@ def run_isolated_review(
 
     range_name = _chapter_range_name(chapters)
     receipt_path = project_root / receipt_directory / f"ISOLATED_CODEX_REVIEW_{range_name}.json"
-    metadata = _current_metadata(chapters=chapters, requirements=requirements, review_reason=review_reason)
+    contract_metadata = _review_contract_metadata(
+        project_root=project_root, chapters=chapters, requirements=requirements,
+        review_reason=review_reason, receipt_directory=receipt_directory,
+        four_zero_project=four_zero_project, formal_directory=formal_directory,
+    )
+    metadata = _current_metadata(
+        chapters=chapters, requirements=requirements, review_reason=review_reason,
+        contract_metadata=contract_metadata,
+    )
     convergence_path = _convergence_path(project_root=project_root, receipt_directory=receipt_directory, range_name=range_name)
     maximum = _max_targeted_rechecks()
 

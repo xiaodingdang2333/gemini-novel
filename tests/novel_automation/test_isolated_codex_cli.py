@@ -46,10 +46,38 @@ class IsolatedCodexCliTests(unittest.TestCase):
                 if 'ANONYMIZED_TEXT.md' not in prompt or '正文。' not in prompt:
                     raise SystemExit(19)
                 dims = {
-                    key: {'result': 'PASS', 'findings': ['该维度未发现需要阻断的具体问题。']}
+                    key: {'result': 'PASS', 'findings': ['已按完整正文核对，该维度有明确证据且未发现阻断问题。']}
                     for key in props['dimensions']['properties']
                 }
-                payload = {'result': 'PASS', 'dimensions': dims, 'findings': []}
+                row_schema = props['structural_audit']['properties']['chapter_ledger']['items']['properties']
+                chapter_enum = row_schema['chapter'].get('enum') or ['CH001']
+                ledger = []
+                for ch in chapter_enum:
+                    ledger.append({
+                        'chapter': ch,
+                        'dominant_mode': 'EVENT_CONFLICT',
+                        'structural_signature': 'CONFLICT_CHOICE_CONSEQUENCE',
+                        'material_event': '外部事件迫使人物立即行动。',
+                        'story_state_change': '人物目标或风险状态发生实质变化。',
+                        'external_pressure': '外部人物主动制造压力。',
+                        'irreversible_or_relationship_consequence': '选择造成不可逆代价或关系变化。',
+                        'reader_payoff': '本章兑现了前序期待并建立新问题。',
+                        'deletion_test': 'MATERIAL_CHANGE',
+                        'production_metadata_leakage': False,
+                    })
+                payload = {
+                    'result': 'PASS',
+                    'dimensions': dims,
+                    'structural_audit': {
+                        'chapter_ledger': ledger,
+                        'macro_repetition': {
+                            'result': 'PASS',
+                            'repeated_pattern_chapters': [],
+                            'reason': '逐章主导事件与因果后果不同，未由同一验证循环主导。',
+                        },
+                    },
+                    'findings': [],
+                }
             with open(out, 'w', encoding='utf-8') as handle:
                 json.dump(payload, handle, ensure_ascii=False)
             print('event stream ignored')
@@ -142,6 +170,13 @@ class IsolatedCodexCliTests(unittest.TestCase):
                 'schema_version': '1.0', 'review_reason': 'BOUNDARY_CH010', 'range': 'CH006_CH010',
                 'batch_sha256': 'a' * 64, 'chapter_sha256': {'CH006': 'b' * 64},
                 'requirements_sha256': 'c' * 64,
+                'review_policy_sha256': '1' * 64,
+                'review_runtime_sha256': '2' * 64,
+                'review_instruction_contract_sha256': '3' * 64,
+                'review_context_sha256': '4' * 64,
+                'review_contract_sha256': '5' * 64,
+                'review_instruction_sha256': '6' * 64,
+                'review_mode': 'FULL_REVIEW',
             }
             (packet / 'PACKET_METADATA.json').write_text(json.dumps(metadata), encoding='utf-8')
             (packet / 'REVIEW_INSTRUCTION.md').write_text('只审正文。', encoding='utf-8')

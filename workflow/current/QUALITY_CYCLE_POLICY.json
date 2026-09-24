@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "2.1",
   "workflow_version": "4.1.0",
   "status": "CANONICAL_ACTIVE",
   "policy_id": "DUAL_ENDPOINT_TEN_CHAPTER_QUALITY_CYCLE_4_1_0",
@@ -29,6 +29,8 @@
     "length_contract",
     "schema_and_artifact_completeness",
     "prompt_or_metadata_leakage",
+    "fiction_body_production_control_metadata_absent",
+    "fiction_body_internal_chapter_id_absent",
     "long_paragraph_reuse_against_batch_and_recent_formal_chapters",
     "batch_working_memory_continuity",
     "long_term_memory_base_binding",
@@ -68,8 +70,9 @@
       "current_volume_plan",
       "current_story_stage",
       "project_requirements",
-      "prior_ten_chapter_review_conclusions",
-      "current_story_stage_reader_experience_when_applicable"
+      "current_story_stage_reader_experience_when_applicable",
+      "auditable_per_chapter_structural_ledger",
+      "macro_repetition_verdict"
     ],
     "semantic_dimensions": [
       "promise_delivery",
@@ -97,16 +100,37 @@
       "title-only failures require title revision only unless the prose independently fails another dimension",
       "promise_delivery includes an expectation-to-payoff ledger: what the reader was led to expect, how it materially advanced, what was paid off, what is intentionally deferred, and what next expectation replaced it",
       "pacing_and_repetition includes stage-structure repetition: repeated pressure-clue-payoff or equivalent stage engines must be flagged even when names and surface events differ",
-      "reader-experience evaluation adapts to the project genre_delivery_card and must not force hidden-trump-card, face-slapping, crowd-shock or reversal templates onto genres that do not need them"
+      "reader-experience evaluation adapts to the project genre_delivery_card and must not force hidden-trump-card, face-slapping, crowd-shock or reversal templates onto genres that do not need them",
+      "surface variation in variables, customers, clues, locations or numbers does not by itself count as structural variation",
+      "structural audit must classify and block dominant training-report, product-process-casebook and investigation-dossier loops",
+      "each chapter must state material event, story-state change, external pressure, irreversible-or-relationship consequence, reader payoff and deletion test",
+      "a PASS requires nonempty evidence in every semantic dimension and complete structural ledger coverage",
+      "FULL_REVIEW excludes prior ten-chapter PASS verdicts to prevent anchoring"
+    ],
+    "review_contract_binding": [
+      "exact_chapter_sha256",
+      "requirements_sha256",
+      "isolated_review_policy_sha256",
+      "isolated_review_runtime_sha256",
+      "review_instruction_contract_sha256",
+      "whitelist_context_sha256",
+      "combined_review_contract_sha256"
     ]
   },
   "targeted_recheck": {
     "after_targeted_revision": true,
-    "previous_findings_are_closed_scope": true,
-    "unchanged_unrelated_new_findings_forbidden": true,
+    "previous_findings_are_closed_scope": "ORDINARY_FINDINGS_ONLY",
+    "unchanged_unrelated_new_findings_forbidden": "EXCEPT_HARD_NON_FREEZABLE_INVARIANTS",
     "direct_revision_regressions_may_be_added": true,
     "max_rounds": 3,
-    "after_limit": "MANUAL_ADJUDICATION_REQUIRED"
+    "after_limit": "MANUAL_ADJUDICATION_REQUIRED",
+    "non_freezable_hard_invariants": [
+      "fiction_body_production_metadata_leakage",
+      "consecutive_knowledge_only_story_stagnation",
+      "macro_training_experiment_reportification",
+      "macro_product_service_casebookification",
+      "macro_investigation_dossierification"
+    ]
   },
   "volume_end": {
     "owner": "WEB_CHATGPT",
@@ -156,7 +180,9 @@
   "dependency_invalidation": {
     "changed_prose_invalidates_own_prose_review_working_memory_and_downstream_prewrite_prose_bindings": true,
     "changed_fact_delta_invalidates_downstream_working_memory_prefix_bindings": true,
-    "unchanged_fact_delta_does_not_invalidate_semantic_memory_prefix": true
+    "unchanged_fact_delta_does_not_invalidate_semantic_memory_prefix": true,
+    "review_policy_or_whitelist_context_change_invalidates_isolated_review_pass": true,
+    "formal_prose_byte_change_invalidates_prior_quality_evidence_until_revalidation": true
   },
   "chapter_title_gate_policy_ref": "workflow/current/CHAPTER_TITLE_GATE.json",
   "per_chapter_title_review": {
@@ -169,5 +195,24 @@
     "receipt_schema_ref": "workflow/current/CHAPTER_TITLE_REVIEW.schema.json",
     "exact_prose_sha256_binding": true,
     "cannot_be_disabled_by_project_requirements": true
+  },
+  "quality_policy_rebaseline": {
+    "before_next_4x_production_when_formal_text_exists": true,
+    "receipt_ref": "工程元数据/QUALITY_POLICY_REBASELINE.json",
+    "current_quality_policy_epoch_required": true,
+    "first_100k_story_engine_required": true,
+    "formal_sha_map_exact_binding_required": true,
+    "each_existing_ten_chapter_window_requires_current_ai_texture_pass": true,
+    "each_existing_ten_chapter_window_requires_current_server_full_review_pass": true,
+    "web_fallback_cannot_satisfy_4x_rebaseline": true
+  },
+  "formal_edit_revalidation": {
+    "any_already_formal_prose_or_title_byte_change_requires_fresh_revalidation": true,
+    "receipt_pattern": "章节审查/CHxxx_FORMAL_EDIT_REVALIDATION.json",
+    "approval_schema": "workflow/current/FORMAL_EDIT_APPROVAL.schema.json",
+    "revalidation_schema": "workflow/current/FORMAL_EDIT_REVALIDATION.schema.json",
+    "current_ai_texture_exact_sha_pass_required": true,
+    "current_isolated_review_exact_sha_pass_required": true,
+    "conversation_only_evidence_forbidden": true
   }
 }

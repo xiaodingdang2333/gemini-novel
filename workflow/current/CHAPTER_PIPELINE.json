@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "2.1",
   "pipeline_id": "DUAL_ENDPOINT_WORKING_MEMORY_TEN_CHAPTER_ATOMIC_PROMOTION",
   "workflow_version": "4.1.0",
   "integrity_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
@@ -17,6 +17,7 @@
     "LOAD_CURRENT_BATCH_WORKING_MEMORY",
     "LOAD_LOCKED_MASTER_PLAN_CURRENT_VOLUME_AND_STORY_STAGE",
     "LOAD_PROJECT_REQUIREMENTS_WHEN_ENABLED",
+    "VERIFY_CURRENT_QUALITY_POLICY_REBASELINE_BEFORE_NEW_4X_PRODUCTION",
     "CREATE_IMMUTABLE_CHAPTER_TASK_AND_WRITE_AUTHORIZATION",
     "WEB_READ_LONG_TERM_AND_WORKING_MEMORY_BEFORE_EACH_CHAPTER",
     "WEB_DRAFT_PROSE",
@@ -27,9 +28,11 @@
     "WEB_APPEND_BATCH_WORKING_MEMORY_BEFORE_NEXT_CHAPTER",
     "COMMIT_CANDIDATE_PROSE_WEB_SELF_REVIEW_TITLE_REVIEW_AND_WORKING_MEMORY_TO_PRODUCTION_BRANCH",
     "SERVER_RUN_MANDATORY_CHAPTER_TITLE_DETERMINISTIC_GATE",
+    "SERVER_HARD_BLOCK_FICTION_BODY_PRODUCTION_METADATA_AND_INTERNAL_CHAPTER_IDS",
     "SERVER_RECOMPUTE_EXACT_BYTES_AND_RUN_ALL_DETERMINISTIC_CHECKS",
     "SERVER_WRITE_MACHINE_CHECKPOINT_AT_CH003_AND_EVERY_FIVE_CHAPTER_BOUNDARY",
     "RUN_DETERMINISTIC_PROMOTION_CLOSURE_PREFLIGHT_BEFORE_ANY_TEN_CHAPTER_CODEX_CALL",
+    "REQUIRE_AUDITABLE_PER_CHAPTER_STRUCTURAL_LEDGER_AND_MACRO_REPETITION_VERDICT",
     "RUN_CALIBRATED_CONTEXT_ISOLATED_CODEX_REVIEW_ONLY_AT_TEN_CHAPTER_BOUNDARY",
     "IF_CODEX_TARGETED_REVISION_WEB_EDITS_AND_SERVER_RECHECKS_AFFECTED_DEPENDENCIES_AND_CLOSURE_PREFLIGHT",
     "RUN_POST_REVIEW_PROMOTION_DRY_RUN_USING_THE_SAME_DECLARED_REQUIREMENTS",
@@ -48,7 +51,7 @@
   "human_status_card_role": "DERIVED_DISPLAY_ONLY",
   "single_evidence_bundle_pattern": "evidence/CHxxx/CHAPTER_EVIDENCE_BUNDLE.json",
   "quality_extension_state": "工程元数据/QUALITY_REVIEW_STATE.json",
-  "historical_chapter_policy": "3.0.1 historical evidence remains immutable and valid. Quality extension applies prospectively to the next candidate batch; no retroactive opening block or project-requirements directory is imposed.",
+  "historical_chapter_policy": "Historical artifacts remain immutable, but any 4.x project with formal prose must obtain a current quality-policy rebaseline over exact formal bytes before the next production chapter.",
   "new_project_required_artifacts": [
     "工程元数据/CREATIVE_CORE.json",
     "项目级要求/",
@@ -118,7 +121,13 @@
     "mandatory_title_review_receipt_binds_exact_candidate_prose_sha256",
     "final_title_matches_candidate_filename_and_chapter_h1",
     "title_gate_passes_before_server_machine_check_pass",
-    "ten_chapter_review_includes_directory_level_title_quality"
+    "ten_chapter_review_includes_directory_level_title_quality",
+    "fiction_body_contains_no_internal_CHxxx_or_production_control_metadata",
+    "ten_chapter_isolated_review_binds_policy_runtime_instruction_context_and_exact_prose_hashes",
+    "ten_chapter_isolated_review_contains_complete_per_chapter_structural_ledger",
+    "surface_variable_customer_or_clue_changes_do_not_excuse_macro_structural_repetition",
+    "4.x_new_production_requires_current_quality_policy_rebaseline",
+    "editing_already_formal_text_requires_exact_proposed_sha_ai_texture_and_isolated_review_revalidation"
   ],
   "writing_upload_separation": true,
   "candidate_validation_never_authorizes_prose": true,
@@ -241,7 +250,9 @@
     "opening_machine_checkpoint": 3,
     "promotion_only_at_cycle_end": true,
     "deterministic_promotion_closure_preflight_before_codex": true,
-    "post_review_dry_run_may_not_introduce_new_requirements": true
+    "post_review_dry_run_may_not_introduce_new_requirements": true,
+    "quality_policy_epoch_rebaseline_before_next_production": true,
+    "four_x_web_fallback_may_replace_server_review": false
   },
   "four_zero_write_authorization_required_fields": [
     "long_term_memory_ref",
@@ -286,5 +297,12 @@
     "self_review_requires_reader_state_change": true,
     "five_chapter_check": "DETERMINISTIC_BINDING_AND_COMPLETENESS_ONLY",
     "ten_chapter_check": "SEMANTIC_EXPECTATION_PAYOFF_AND_STAGE_REPETITION_WITHIN_EXISTING_REVIEW_CALL"
+  },
+  "formal_edit_policy": {
+    "approval_schema": "workflow/current/FORMAL_EDIT_APPROVAL.schema.json",
+    "revalidation_schema": "workflow/current/FORMAL_EDIT_REVALIDATION.schema.json",
+    "revalidation_runtime": "scripts/novel_automation/formal_edit_revalidation.py",
+    "git_gate_runtime": "scripts/novel_automation/formal_change_gate.py",
+    "conversation_only_evidence_forbidden": true
   }
 }

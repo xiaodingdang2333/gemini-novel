@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.3",
+  "schema_version": "2.0",
   "workflow_version": "4.1.0",
   "policy_id": "ISOLATED_CODEX_REVIEW",
-  "runtime_policy_version": "isolated-codex-review-4.x-compatible-4.1.0",
+  "runtime_policy_version": "isolated-codex-review-2.0.0-macro-auditable",
   "purpose": "Only run one independent strong review at each ten-chapter quality boundary after all deterministic checks pass; use long-term memory for long-range consistency and selective historical reread when needed.",
   "preferred_reviewer": "SERVER_CODEX_CONTEXT_ISOLATED",
   "isolation_boundary": {
@@ -57,7 +57,6 @@
     "current_story_stage",
     "current_story_stage_reader_experience",
     "effective_project_requirements",
-    "prior_ten_chapter_review_conclusions",
     "prior_isolated_review_findings_for_targeted_recheck",
     "selectively_requested_historical_chapter_text",
     "chapter_title_gate_receipt"
@@ -76,13 +75,20 @@
     "changed_chapters_derived_from_exact_sha_map": true,
     "previous_findings_remain_in_scope": true,
     "new_findings_allowed_only_for_direct_revision_regression": true,
-    "new_findings_on_unchanged_unrelated_chapters_forbidden": true,
-    "previously_passed_dimensions_reopen_only_for_direct_regression": true,
+    "new_findings_on_unchanged_unrelated_chapters_forbidden": "EXCEPT_HARD_NON_FREEZABLE_INVARIANTS",
+    "previously_passed_dimensions_reopen_only_for_direct_regression": "EXCEPT_HARD_NON_FREEZABLE_INVARIANTS",
     "retroactive_training_qualification_device_capability_character_history_or_author_explanation_invention_forbidden": true,
     "max_targeted_rechecks": 3,
     "after_max_targeted_rechecks": "MANUAL_ADJUDICATION_REQUIRED",
     "model_reinvocation_after_manual_adjudication_required": false,
-    "legacy_targeted_receipt_bootstrap": true
+    "legacy_targeted_receipt_bootstrap": true,
+    "non_freezable_hard_invariants": [
+      "fiction_body_production_metadata_leakage",
+      "consecutive_knowledge_only_story_stagnation",
+      "macro_training_experiment_reportification",
+      "macro_product_service_casebookification",
+      "macro_investigation_dossierification"
+    ]
   },
   "web_chatgpt_fallback": {
     "enabled": true,
@@ -101,7 +107,10 @@
     "may_impersonate_codex": false,
     "may_claim_context_isolation": false,
     "review_dimensions_identical_to_preferred_reviewer": true,
-    "exact_hash_binding_required": true
+    "exact_hash_binding_required": true,
+    "legacy_only": true,
+    "formal_promotion_authority_for_4x": false,
+    "four_x_dependency_failure_result": "MAINTENANCE_REQUIRED_NO_WEB_SUBSTITUTION"
   },
   "external_dependency_circuit_breaker": {
     "enabled": true,
@@ -135,10 +144,11 @@
     "check_open_tasks_foreshadowing_relationships_knowledge_and_promises": true,
     "selective_historical_reread_allowed": true,
     "full_history_reload_default": false,
-    "prior_ten_chapter_review_conclusions_required_after_first_cycle": true,
+    "prior_ten_chapter_review_conclusions_required_after_first_cycle": false,
     "current_story_stage_required": true,
     "volume_end_scope_folded_into_due_review": true,
-    "hundred_chapter_global_scope_folded_into_due_review": true
+    "hundred_chapter_global_scope_folded_into_due_review": true,
+    "prior_quality_verdict_excluded_from_full_review": true
   },
   "chapter_title_quality": {
     "mandatory": true,
@@ -221,5 +231,41 @@
       "reader_pull_at_chapter_end",
       "first_100k_engine_sufficiency"
     ]
+  },
+  "quality_policy_epoch": "2026-09-24-macro-structural-audit-v2",
+  "receipt_binding": {
+    "exact_chapter_sha256_required": true,
+    "requirements_sha256_required": true,
+    "policy_sha256_required": true,
+    "runtime_sha256_required": true,
+    "instruction_contract_sha256_required": true,
+    "context_sha256_required": true,
+    "combined_review_contract_sha256_required": true,
+    "policy_or_context_change_invalidates_prior_pass": true
+  },
+  "auditable_structural_review": {
+    "required_for_every_review": true,
+    "chapter_ledger_exact_coverage_required": true,
+    "pass_dimensions_require_nonempty_evidence": true,
+    "surface_variation_does_not_count_as_structural_variation": true,
+    "hard_risk_signatures": [
+      "DISCOVER_TEST_DATA_EXPLAIN_SUMMARIZE",
+      "PLAN_STRESS_TEST_LOOPHOLE_RULE_RETEST",
+      "CLUE_VERIFY_LIMIT_CONCLUSION_ARCHIVE_NEXT"
+    ],
+    "consecutive_knowledge_only_chapters_forbidden": true,
+    "production_metadata_leakage_forbidden": true
+  },
+  "policy_rebaseline": {
+    "required_when_quality_policy_epoch_changes": true,
+    "old_pass_has_no_presumption_of_current_quality": true,
+    "mode": "FULL_REVIEW",
+    "scope": "EXISTING_FORMAL_TEN_CHAPTER_WINDOWS_BEFORE_NEXT_PRODUCTION",
+    "targeted_recheck_cannot_satisfy_policy_rebaseline": true
+  },
+  "full_review_anti_anchoring": {
+    "prior_ten_chapter_pass_receipt_excluded_from_packet": true,
+    "prior_quality_verdict_has_no_presumption": true,
+    "long_range_facts_come_from_long_term_memory_and_current_authorities": true
   }
 }

@@ -106,6 +106,22 @@ CURRENT_ADDITIONS = {
     "scripts/novel_quality_runtime/first_100k_story_engine.py": "runtime",
     "scripts/novel_quality_runtime/validate_first_100k_story_engine.py": "runtime",
     "tests/novel_automation/test_first_100k_story_engine.py": "test",
+
+    # 2026-09-24 structural-quality hardening. These files close the exact
+    # defects that allowed production metadata, stale formal-edit evidence,
+    # policy-stale PASS receipts, and macro report/casebook/dossier repetition.
+    "scripts/novel_automation/formal_change_gate.py": "runtime",
+    "scripts/novel_automation/formal_edit_revalidation.py": "runtime",
+    "scripts/novel_automation/quality_policy_rebaseline.py": "runtime",
+    "workflow/current/FORMAL_EDIT_APPROVAL.schema.json": "schema",
+    "workflow/current/FORMAL_EDIT_REVALIDATION.schema.json": "schema",
+    "workflow/current/QUALITY_POLICY_REBASELINE.schema.json": "schema",
+    "tests/novel_automation/test_formal_change_gate.py": "test",
+    "tests/novel_automation/test_isolated_structural_audit.py": "test",
+    "tests/novel_automation/test_quality_policy_rebaseline.py": "test",
+    "tests/novel_automation/test_isolated_codex_cli.py": "test",
+    "tests/novel_automation/test_isolated_review_resilience.py": "test",
+    "tests/novel_automation/test_quality_extensions.py": "test",
 }
 HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")
 MUTABLE_OPERATIONAL_REFS = {

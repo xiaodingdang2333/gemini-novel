@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.8",
+  "schema_version": "1.9",
   "workflow_version": "4.1.0",
   "failure_mode": "FAIL_CLOSED_WITH_PLAIN_LANGUAGE_STATUS_CARD",
   "integrity_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
@@ -286,7 +286,9 @@
         "recent_formal_window_recorded",
         "no_prompt_leak",
         "no_long_paragraph_reuse",
-        "configured_project_warning_escalations_applied"
+        "configured_project_warning_escalations_applied",
+        "no_internal_chapter_id_in_fiction_body",
+        "no_production_control_metadata_in_fiction_body"
       ],
       "ordinary_warning_result": "DO_NOT_BLOCK_UNLESS_PROJECT_ESCALATED",
       "policy_ref": "workflow/current/AI_TEXTURE_SCAN_POLICY.json"
@@ -304,7 +306,13 @@
         "batch_working_memory_binding",
         "review_scope_includes_long_range_consistency",
         "chapter_title_quality_dimension_pass",
-        "pass_result"
+        "pass_result",
+        "review_policy_runtime_instruction_context_contract_hashes_bound",
+        "every_dimension_has_nonempty_evidence",
+        "complete_per_chapter_structural_audit_ledger",
+        "macro_repetition_verdict_pass",
+        "no_dominant_training_report_product_casebook_or_investigation_dossier_loop",
+        "no_production_metadata_leakage"
       ],
       "opening_ch001_ch003_review": false,
       "five_chapter_review": false,
@@ -330,7 +338,10 @@
       ],
       "post_review_promotion_dry_run_may_not_introduce_new_file_requirements": true,
       "unavailable_dependency_result": "MAINTENANCE_REQUIRED_WITH_CIRCUIT_BREAKER",
-      "ordinary_and_five_chapter_dependency_on_server_codex": false
+      "ordinary_and_five_chapter_dependency_on_server_codex": false,
+      "four_x_web_fallback_formal_authority": false,
+      "full_review_prior_pass_verdict_context": "EXCLUDED_TO_PREVENT_ANCHORING",
+      "targeted_recheck_hard_invariants_reopen_even_if_previously_missed": true
     },
     "ENGLISH_NATIVE_REVIEW": {
       "before": "FORMAL_PROMOTION",
@@ -488,7 +499,7 @@
       ],
       "opening_policy": "NO_RETROACTIVE_BLOCK_AFTER_CH003;NEXT_VOLUME_LIGHT_GATE",
       "project_requirements_policy": "NO_RETROACTIVE_DIRECTORY_OR_COMPLIANCE_GATE",
-      "quality_extension_policy": "DETERMINISTIC_SCAN_ON_NEXT_TOUCH;ISOLATED_REVIEW_AT_NEXT_FUTURE_BOUNDARY",
+      "quality_extension_policy": "HISTORICAL_ARTIFACTS_IMMUTABLE; 4.x PROJECT MUST CURRENT-POLICY REBASELINE BEFORE NEXT PRODUCTION",
       "english_native_review_policy": "APPLY_ON_NEXT_TOUCHED_CHAPTER;REQUIRE_BEFORE_NEW_RANGE_QUALITY_CLAIM"
     },
     "CREATIVE_CORE": {
@@ -657,6 +668,44 @@
       "schema_ref": "workflow/current/STORY_STAGE_READER_EXPERIENCE.schema.json",
       "policy_ref": "workflow/current/STORY_STAGE_READER_EXPERIENCE_POLICY.md",
       "historical_locked_stage_retroactive_requirement": false
+    },
+    "QUALITY_POLICY_REBASELINE": {
+      "before": [
+        "NEXT_NEW_CHAPTER_TASK",
+        "NEW_PROSE"
+      ],
+      "applies_when": [
+        "workflow_4x",
+        "formal_until_gte_1",
+        "quality_policy_epoch_changed_or_receipt_missing_or_stale"
+      ],
+      "requires": [
+        "first_100k_story_engine_present",
+        "current_quality_policy_epoch_bound",
+        "exact_formal_sha_map_bound",
+        "all_existing_formal_ten_chapter_windows_ai_texture_pass",
+        "all_existing_formal_ten_chapter_windows_server_full_review_pass",
+        "review_contract_hashes_current"
+      ],
+      "receipt_ref": "工程元数据/QUALITY_POLICY_REBASELINE.json",
+      "runtime": "scripts/novel_automation/quality_policy_rebaseline.py",
+      "failure_result": "BLOCK_NEW_PRODUCTION"
+    },
+    "FORMAL_EDIT_REVALIDATION": {
+      "before": "MERGE_ANY_EDIT_TO_EXISTING_FORMAL_CHAPTER",
+      "requires": [
+        "formal_edit_approval_v2",
+        "approval_evidence_ref_is_repository_json_not_conversation",
+        "proposed_formal_sha256_exact",
+        "fresh_ai_texture_receipt_pass_bound_to_proposed_sha",
+        "fresh_isolated_review_pass_bound_to_proposed_sha",
+        "isolated_review_contract_sha_current",
+        "formal_edit_revalidation_receipt_hash_bound"
+      ],
+      "approval_schema_ref": "workflow/current/FORMAL_EDIT_APPROVAL.schema.json",
+      "revalidation_schema_ref": "workflow/current/FORMAL_EDIT_REVALIDATION.schema.json",
+      "runtime": "scripts/novel_automation/formal_change_gate.py",
+      "ordinary_delete_result": "BLOCK_REQUIRE_MANUAL_MIGRATION"
     }
   },
   "creative_core_schema_ref": "workflow/current/CREATIVE_CORE.schema.json",

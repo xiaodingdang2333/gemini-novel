@@ -315,17 +315,20 @@ def run_resilient_isolated_review(
     receipt_directory: str, review_reason: str, four_zero_project: bool = False,
     formal_directory: str = "正文",
 ) -> tuple[list[str], dict[str, Any] | None]:
-    fallback_reasons, fallback_evidence = _existing_web_fallback(
-        project_root=project_root,
-        receipt_directory=receipt_directory,
-        chapters=chapters,
-        requirements=requirements,
-        review_reason=review_reason,
-        four_zero_project=four_zero_project,
-    )
-    if fallback_evidence is not None or fallback_reasons:
-        return fallback_reasons, fallback_evidence
+    if not four_zero_project:
+        fallback_reasons, fallback_evidence = _existing_web_fallback(
+            project_root=project_root,
+            receipt_directory=receipt_directory,
+            chapters=chapters,
+            requirements=requirements,
+            review_reason=review_reason,
+            four_zero_project=four_zero_project,
+        )
+        if fallback_evidence is not None or fallback_reasons:
+            return fallback_reasons, fallback_evidence
 
+    # 4.x formal promotion requires the actual server context-isolated reviewer.
+    # Web fallback remains legacy-only and cannot satisfy the strong-review authority.
     metadata = _metadata(chapters=chapters, requirements=requirements, review_reason=review_reason)
     breaker_path = _breaker_path()
     key = _breaker_key(metadata)

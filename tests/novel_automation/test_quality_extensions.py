@@ -38,6 +38,29 @@ class TextureTests(unittest.TestCase):
             self.assertIn("EXACT_PARAGRAPH_REUSE", codes)
             self.assertIn("PROMPT_LEAK_WEB_REVIEWER", codes)
 
+    def test_fiction_body_internal_chapter_id_and_review_boundary_block(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = write_chapter(
+                root, "草稿", 30,
+                "他们翻到旧登记表。和CH021那张认领单很像。\n\n二十一到三十，十章了。到十章边界，先把这一整段重新审一遍。审完再去器材仓库。",
+            )
+            report = scan_ai_texture(project_root=root, candidate_chapters=[chapter(path)])
+            codes = {row["code"] for row in report["hard_findings"]}
+            self.assertEqual(report["result"], "BLOCKED")
+            self.assertIn("PRODUCTION_LEAK_CHAPTER_ID", codes)
+            self.assertIn("PRODUCTION_LEAK_TEN_CHAPTER_BOUNDARY", codes)
+
+    def test_heading_chapter_number_does_not_trigger_body_purity_gate(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "草稿/CH030_Test.md"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("# CH030 第三十章 取件单\n\n他们翻到旧登记表，决定明天去器材仓库。\n", encoding="utf-8")
+            report = scan_ai_texture(project_root=root, candidate_chapters=[chapter(path)])
+            codes = {row["code"] for row in report["hard_findings"]}
+            self.assertNotIn("PRODUCTION_LEAK_CHAPTER_ID", codes)
+
     def test_warning_only_does_not_block_unless_escalated(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -175,10 +198,18 @@ class EndToEndTests(unittest.TestCase):
             }, ensure_ascii=False), encoding="utf-8")
             paths = [write_chapter(root, "草稿", n, f"第{n}章拥有不同现场、选择和长期后果。" * 25) for n in (1,2,3)]
             manifest = {"project_id":"book","formal_directory":"正文","draft_directory":"草稿","receipt_directory":"audits","quality_extension":{"enabled":True,"opening_review_required":True,"initial_boundaries":[10,20,30],"stable_interval":20},"project_requirements":{"enabled":True}}
-            with patch.dict("os.environ", {"NOVEL_ISOLATED_REVIEW_COMMAND": ""}, clear=False):
+            with patch.dict(
+                "os.environ",
+                {
+                    "NOVEL_ISOLATED_REVIEW_COMMAND": "",
+                    "NOVEL_ISOLATED_REVIEW_BREAKER_STATE": str(root / "breaker.json"),
+                },
+                clear=False,
+            ):
                 result = run_quality_extensions(project_root=root, manifest=manifest, project_state={"formal_until":0}, candidate_paths=paths)
             self.assertEqual(result.status, "BLOCKED")
             self.assertIn("ISOLATED_REVIEW_COMMAND_NOT_CONFIGURED", result.blocking_reasons)
+            self.assertIn("ISOLATED_REVIEW_MAINTENANCE_REQUIRED", result.blocking_reasons)
 
 
 if __name__ == "__main__":

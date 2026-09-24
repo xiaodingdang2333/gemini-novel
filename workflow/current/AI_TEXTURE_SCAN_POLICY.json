@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "workflow_version": "4.1.0",
   "policy_id": "AI_TEXTURE_SCAN",
-  "purpose": "Use deterministic, non-model checks to find prompt leakage, long paragraph reuse, repeated chapter-end structures, dialogue fragmentation, visual fragmentation and mechanical short-QA chains before formal promotion. External AI-detector percentages are observation-only and never a standalone pass/block authority.",
+  "purpose": "Use deterministic, non-model checks to block fiction/production-boundary leakage, prompt leakage, long paragraph reuse, repeated chapter-end structures, dialogue fragmentation, visual fragmentation and mechanical short-QA chains before formal promotion. External AI-detector percentages are observation-only and never a standalone pass/block authority.",
   "execution": {
     "server_side": true,
     "model_tokens_required": false,
@@ -11,6 +11,8 @@
     "receipt_pattern": "audits/AI_TEXTURE_SCAN_CHxxx[_CHyyy].json"
   },
   "hard_blocks": [
+    "fiction_body_production_control_language_leakage",
+    "fiction_body_internal_chapter_id_leakage",
     "prompt_or_workflow_metadata_leakage",
     "exact_long_paragraph_reuse",
     "high_confidence_near_long_paragraph_reuse",
@@ -40,5 +42,18 @@
     "exact_candidate_sha256_required": true,
     "recent_formal_sha256_recorded": true,
     "receipt_change_invalidates_promotion": true
+  },
+  "fiction_body_purity": {
+    "heading_excluded_from_scan": true,
+    "hard_block_internal_chapter_id_pattern": "CH\\d{3}",
+    "hard_block_production_control_concepts": [
+      "ten_chapter_boundary",
+      "review_or_recheck_flow",
+      "promotion_or_formal_intake",
+      "quality_gate_or_receipt",
+      "batch_working_memory_or_internal_review_artifact"
+    ],
+    "natural_in_world_reference_required": true,
+    "semantic_pass_cannot_override": true
   }
 }

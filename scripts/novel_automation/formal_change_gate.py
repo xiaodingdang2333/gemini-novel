@@ -83,19 +83,14 @@ def _valid_past_timestamp(value: object) -> bool:
 
 
 def _validate_approval_schema_fallback(approval: dict) -> None:
-    """Enforce the checked-in FORMAL_EDIT_APPROVAL schema without third-party packages.
-
-    This is intentionally specific rather than a partial generic JSON-Schema engine: if the
-    checked-in schema changes, the jsonschema-backed path or the duplicated contract below
-    must be updated in the same change, so CI never silently skips validation.
-    """
     required = {
         "schema_version", "project_id", "chapter", "scope", "approved_by",
-        "approved_at", "evidence_ref", "prior_sha256", "proposed_sha256",
+        "approved_at", "edit_kind", "evidence_ref", "evidence_sha256",
+        "prior_sha256", "proposed_sha256",
     }
     if set(approval) != required:
         raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
-    if approval.get("schema_version") != "1.0" or approval.get("scope") != APPROVAL_SCOPE:
+    if approval.get("schema_version") != "2.0" or approval.get("scope") != APPROVAL_SCOPE or approval.get("edit_kind") != "FORMAL_PROSE_OR_TITLE_EDIT":
         raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
     project_id = approval.get("project_id")
     if not isinstance(project_id, str) or len(project_id) < 3 or not PROJECT_ID_RE.fullmatch(project_id):
@@ -107,13 +102,16 @@ def _validate_approval_schema_fallback(approval: dict) -> None:
         value = approval.get(key)
         if not isinstance(value, str) or not value:
             raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
+    evidence_ref = approval.get("evidence_ref")
+    if evidence_ref.startswith("/") or evidence_ref.startswith("conversation:") or ".." in Path(evidence_ref).parts or not evidence_ref.endswith(".json"):
+        raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
+    if not isinstance(approval.get("evidence_sha256"), str) or not SHA_RE.fullmatch(approval["evidence_sha256"]):
+        raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
     if not _valid_past_timestamp(approval.get("approved_at")):
         raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
-    prior = approval.get("prior_sha256")
-    proposed = approval.get("proposed_sha256")
-    if not isinstance(prior, str) or not SHA_RE.fullmatch(prior):
+    if not isinstance(approval.get("prior_sha256"), str) or not SHA_RE.fullmatch(approval["prior_sha256"]):
         raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
-    if proposed != "DELETED" and (not isinstance(proposed, str) or not SHA_RE.fullmatch(proposed)):
+    if not isinstance(approval.get("proposed_sha256"), str) or not SHA_RE.fullmatch(approval["proposed_sha256"]):
         raise FormalChangeGateError("FORMAL_EDIT_APPROVAL_SCHEMA_INVALID")
 
 
@@ -164,34 +162,88 @@ def _validate_added(head: str, project_root: str, chapter: str, path: str, *, pr
         raise FormalChangeGateError(f"EVIDENCE_FINAL_DECISION_NOT_PASS:{chapter}")
 
 
+def _validate_formal_edit_revalidation(
+    head: str, project_root: str, chapter: str, proposed_sha256: str, approval: dict,
+    *, project_id: str | None = None,
+) -> None:
+    ref = str(approval.get("evidence_ref") or "")
+    if ref.startswith("/") or ref.startswith("conversation:") or ".." in Path(ref).parts or not ref.endswith(".json"):
+        raise FormalChangeGateError(f"FORMAL_EDIT_EVIDENCE_REF_INVALID:{chapter}")
+    evidence_path = f"{project_root}/{ref}" if not ref.startswith(f"{project_root}/") else ref
+    raw = _git_bytes(head, evidence_path)
+    if raw is None:
+        raise FormalChangeGateError(f"FORMAL_EDIT_EVIDENCE_MISSING:{chapter}")
+    if _sha256(raw) != approval.get("evidence_sha256"):
+        raise FormalChangeGateError(f"FORMAL_EDIT_EVIDENCE_SHA_MISMATCH:{chapter}")
+    try:
+        evidence = json.loads(raw.decode("utf-8-sig"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise FormalChangeGateError(f"FORMAL_EDIT_EVIDENCE_INVALID_JSON:{chapter}") from exc
+    required = {
+        "schema_version", "project_id", "chapter", "prior_sha256", "proposed_sha256",
+        "result", "ai_texture_scan", "isolated_review", "completed_at",
+    }
+    if not isinstance(evidence, dict) or set(evidence) != required or evidence.get("schema_version") != "1.0" or evidence.get("result") != "PASS":
+        raise FormalChangeGateError(f"FORMAL_EDIT_EVIDENCE_SCHEMA_INVALID:{chapter}")
+    if project_id is not None and evidence.get("project_id") != project_id:
+        raise FormalChangeGateError(f"FORMAL_EDIT_EVIDENCE_PROJECT_MISMATCH:{chapter}")
+    if evidence.get("chapter") != chapter or evidence.get("proposed_sha256") != proposed_sha256:
+        raise FormalChangeGateError(f"FORMAL_EDIT_EVIDENCE_PROPOSED_SHA_MISMATCH:{chapter}")
+    if evidence.get("prior_sha256") != approval.get("prior_sha256"):
+        raise FormalChangeGateError(f"FORMAL_EDIT_EVIDENCE_PRIOR_SHA_MISMATCH:{chapter}")
+
+    scan = evidence.get("ai_texture_scan")
+    review = evidence.get("isolated_review")
+    for label, row in (("AI_TEXTURE", scan), ("ISOLATED_REVIEW", review)):
+        if not isinstance(row, dict) or row.get("result") != "PASS" or row.get("chapter_sha256") != proposed_sha256:
+            raise FormalChangeGateError(f"FORMAL_EDIT_{label}_NOT_EXACT_PASS:{chapter}")
+        evidence_ref = row.get("ref")
+        evidence_sha = row.get("sha256")
+        if not isinstance(evidence_ref, str) or evidence_ref.startswith("/") or ".." in Path(evidence_ref).parts:
+            raise FormalChangeGateError(f"FORMAL_EDIT_{label}_REF_INVALID:{chapter}")
+        target_path = f"{project_root}/{evidence_ref}" if not evidence_ref.startswith(f"{project_root}/") else evidence_ref
+        target_raw = _git_bytes(head, target_path)
+        if target_raw is None or _sha256(target_raw) != evidence_sha:
+            raise FormalChangeGateError(f"FORMAL_EDIT_{label}_SHA_MISMATCH:{chapter}")
+        try:
+            target = json.loads(target_raw.decode("utf-8-sig"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise FormalChangeGateError(f"FORMAL_EDIT_{label}_INVALID_JSON:{chapter}") from exc
+        if target.get("result") != "PASS" or (target.get("chapter_sha256") or {}).get(chapter) != proposed_sha256:
+            raise FormalChangeGateError(f"FORMAL_EDIT_{label}_CURRENT_SHA_NOT_PASS:{chapter}")
+    if not isinstance(review.get("review_contract_sha256"), str) or not SHA_RE.fullmatch(review["review_contract_sha256"]):
+        raise FormalChangeGateError(f"FORMAL_EDIT_ISOLATED_REVIEW_CONTRACT_MISSING:{chapter}")
+    review_ref = str(review.get("ref") or "")
+    review_path = f"{project_root}/{review_ref}" if not review_ref.startswith(f"{project_root}/") else review_ref
+    review_raw = _git_bytes(head, review_path)
+    review_payload = json.loads(review_raw.decode("utf-8-sig")) if review_raw is not None else {}
+    if review_payload.get("review_contract_sha256") != review.get("review_contract_sha256"):
+        raise FormalChangeGateError(f"FORMAL_EDIT_ISOLATED_REVIEW_CONTRACT_MISMATCH:{chapter}")
+
+
 def _validate_edit_or_delete(base: str, head: str, project_root: str, chapter: str, path: str, *, new_path: str | None = None, project_id: str | None = None) -> None:
     before = _git_bytes(base, path)
     after_path = new_path if new_path is not None else path
     after = _git_bytes(head, after_path)
+    if after is None:
+        raise FormalChangeGateError(f"FORMAL_EDIT_DELETE_REQUIRES_MANUAL_MIGRATION:{chapter}")
     approval_path = f"{project_root}/章节审查/{chapter}_FORMAL_EDIT_APPROVAL.json"
     approval = _load_json(head, approval_path)
     _validate_approval_schema(approval)
-    required = {"schema_version", "project_id", "chapter", "scope", "approved_by", "approved_at", "evidence_ref", "prior_sha256", "proposed_sha256"}
-    if set(approval) != required or approval.get("schema_version") != "1.0":
-        raise FormalChangeGateError(f"FORMAL_EDIT_APPROVAL_SCHEMA_INVALID:{chapter}")
     if project_id is not None and approval.get("project_id") != project_id:
         raise FormalChangeGateError(f"FORMAL_EDIT_APPROVAL_PROJECT_MISMATCH:{chapter}")
     if approval.get("chapter") != chapter or approval.get("scope") != APPROVAL_SCOPE:
         raise FormalChangeGateError(f"FORMAL_EDIT_APPROVAL_SCOPE_INVALID:{chapter}")
-    if not all(isinstance(approval.get(k), str) and approval[k].strip() for k in ("approved_by", "evidence_ref")):
-        raise FormalChangeGateError(f"FORMAL_EDIT_APPROVAL_EVIDENCE_MISSING:{chapter}")
-    if not _valid_past_timestamp(approval.get("approved_at")):
-        raise FormalChangeGateError(f"FORMAL_EDIT_APPROVAL_TIME_INVALID:{chapter}")
-    if not isinstance(approval.get("prior_sha256"), str) or not SHA_RE.fullmatch(approval["prior_sha256"]):
-        raise FormalChangeGateError(f"FORMAL_EDIT_PRIOR_SHA_INVALID:{chapter}")
+    if approval.get("edit_kind") != "FORMAL_PROSE_OR_TITLE_EDIT":
+        raise FormalChangeGateError(f"FORMAL_EDIT_KIND_INVALID:{chapter}")
     if approval.get("prior_sha256") != _sha256(before):
         raise FormalChangeGateError(f"FORMAL_EDIT_PRIOR_SHA_MISMATCH:{chapter}")
-    expected_after = _sha256(after) if after is not None else "DELETED"
-    proposed = approval.get("proposed_sha256")
-    if proposed != "DELETED" and (not isinstance(proposed, str) or not SHA_RE.fullmatch(proposed)):
-        raise FormalChangeGateError(f"FORMAL_EDIT_PROPOSED_SHA_INVALID:{chapter}")
-    if proposed != expected_after:
+    expected_after = _sha256(after)
+    if approval.get("proposed_sha256") != expected_after:
         raise FormalChangeGateError(f"FORMAL_EDIT_PROPOSED_SHA_MISMATCH:{chapter}")
+    _validate_formal_edit_revalidation(
+        head, project_root, chapter, expected_after, approval, project_id=project_id,
+    )
 
 
 def validate_formal_changes(base: str, head: str) -> None:

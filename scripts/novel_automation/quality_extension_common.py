@@ -11,8 +11,8 @@ from pathlib import Path
 from typing import Any, Iterable
 
 QUALITY_EXTENSION_VERSION = "quality-extension-1.0.0"
-AI_TEXTURE_SCANNER_VERSION = "ai-texture-scanner-1.0.0"
-ISOLATED_REVIEW_POLICY_VERSION = "isolated-codex-review-1.1.0"
+AI_TEXTURE_SCANNER_VERSION = "ai-texture-scanner-1.2.0"
+ISOLATED_REVIEW_POLICY_VERSION = "isolated-codex-review-2.0.0"
 PROJECT_REQUIREMENTS_POLICY_VERSION = "project-requirements-1.0.0"
 
 NON_DEGRADABLE_DIRECTIVES = {
@@ -30,6 +30,13 @@ _HARD_LEAK_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("PROMPT_LEAK_PROJECT_STATE", re.compile(r'"formal_until"\s*:\s*\d+.*"next_action"', re.I | re.S)),
     ("PROMPT_LEAK_TASK_CARD", re.compile(r'CHAPTER_TASK|WRITE_AUTHORIZATION|GIT_REVIEW_RECEIPT', re.I)),
     ("PROMPT_LEAK_ASSISTANT_PREFACE", re.compile(r'(?:根据你的要求|下面是(?:第|本批)|我将继续(?:创作|写作)).{0,40}(?:章节|正文)', re.I)),
+    # Fiction-body purity: internal production identifiers and control-plane language
+    # must never appear in publishable prose. The heading is stripped before these run.
+    ("PRODUCTION_LEAK_CHAPTER_ID", re.compile(r'(?<![A-Za-z0-9])CH\d{3}(?![A-Za-z0-9])', re.I)),
+    ("PRODUCTION_LEAK_TEN_CHAPTER_BOUNDARY", re.compile(r'(?:十章|10章).{0,12}(?:边界|周期|强审|审核|审稿|复核|晋级|入库|门禁)', re.I)),
+    ("PRODUCTION_LEAK_REVIEW_FLOW", re.compile(r'(?:先审|审完再|重新审一遍|先审核|审核完再).{0,36}(?:章|剧情|正文|标题|器材|继续|下一步)', re.I)),
+    ("PRODUCTION_LEAK_AUTHORING_CONTROL", re.compile(r'(?:下一章|上一章|本章|正文).{0,24}(?:审核|审稿|复核|晋级|入库|门禁|批次|继续写|重写)', re.I)),
+    ("PRODUCTION_LEAK_INTERNAL_TERM", re.compile(r'(?:正式入库|正式晋级|质量门禁|标题门禁|十章强审|隔离强审|批次工作记忆|长期记忆基线|审核回执|质量回执|AI_TEXTURE_SCAN|ISOLATED_CODEX_REVIEW|QUALITY_EXTENSION)', re.I)),
 )
 
 _WARNING_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (

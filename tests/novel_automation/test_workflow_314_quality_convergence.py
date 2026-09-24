@@ -137,6 +137,15 @@ class Workflow314QualityConvergenceTests(unittest.TestCase):
             for number in range(26, 31)
         ]
 
+    def _isolated_contract_metadata(self) -> dict[str, str]:
+        return {
+            "review_policy_sha256": "1" * 64,
+            "review_runtime_sha256": "2" * 64,
+            "review_instruction_contract_sha256": "3" * 64,
+            "review_context_sha256": "4" * 64,
+            "review_contract_sha256": "5" * 64,
+        }
+
     def _isolated_payload(
         self,
         chapters: list[ChapterInput],
@@ -145,7 +154,7 @@ class Workflow314QualityConvergenceTests(unittest.TestCase):
         findings: list[dict[str, str]] | None = None,
     ) -> dict[str, object]:
         dimensions = {
-            name: {"result": "PASS", "findings": []}
+            name: {"result": "PASS", "findings": [f"{name} 已核对并有具体证据。"]}
             for name in (
                 "promise_delivery",
                 "causality_progression",
@@ -165,6 +174,18 @@ class Workflow314QualityConvergenceTests(unittest.TestCase):
                 "minimal_revision": "只修当前问题。",
                 "preserve": "保留既有剧情结果。",
             }]
+        ledger = [{
+            "chapter": chapter.chapter,
+            "dominant_mode": "EVENT_CONFLICT",
+            "structural_signature": "CONFLICT_CHOICE_CONSEQUENCE",
+            "material_event": "人物面对外部事件并采取行动。",
+            "story_state_change": "目标或风险发生实质变化。",
+            "external_pressure": "外部人物主动施加压力。",
+            "irreversible_or_relationship_consequence": "选择造成不可逆后果。",
+            "reader_payoff": "本章兑现前序期待。",
+            "deletion_test": "MATERIAL_CHANGE",
+            "production_metadata_leakage": False,
+        } for chapter in chapters]
         return {
             "schema_version": "1.0",
             "reviewer_type": "SERVER_CODEX_CONTEXT_ISOLATED",
@@ -176,8 +197,19 @@ class Workflow314QualityConvergenceTests(unittest.TestCase):
             "batch_sha256": _combined_batch_sha(chapters),
             "chapter_sha256": {chapter.chapter: chapter.raw_sha256 for chapter in chapters},
             "requirements_sha256": "requirements-sha",
+            **self._isolated_contract_metadata(),
+            "review_instruction_sha256": "6" * 64,
+            "review_mode": "FULL_REVIEW",
             "result": result,
             "dimensions": dimensions,
+            "structural_audit": {
+                "chapter_ledger": ledger,
+                "macro_repetition": {
+                    "result": "PASS",
+                    "repeated_pattern_chapters": [],
+                    "reason": "逐章事件和后果不同，没有同一验证循环主导。",
+                },
+            },
             "findings": findings or [],
             "completed_at": datetime.now(timezone.utc).isoformat(),
         }
@@ -201,6 +233,10 @@ class Workflow314QualityConvergenceTests(unittest.TestCase):
             patch(
                 "scripts.novel_automation.isolated_review._calibration_receipt",
                 return_value=([], {"executor": "test-executor"}),
+            ),
+            patch(
+                "scripts.novel_automation.isolated_review._review_contract_metadata",
+                return_value=self._isolated_contract_metadata(),
             ),
             patch("scripts.novel_automation.isolated_review.subprocess.run", side_effect=fake_run),
         ):
@@ -345,6 +381,10 @@ class Workflow314QualityConvergenceTests(unittest.TestCase):
                     "scripts.novel_automation.isolated_review._calibration_receipt",
                     return_value=([], {"executor": "test-executor"}),
                 ),
+                patch(
+                    "scripts.novel_automation.isolated_review._review_contract_metadata",
+                    return_value=self._isolated_contract_metadata(),
+                ),
                 patch("scripts.novel_automation.isolated_review.subprocess.run") as reviewer,
             ):
                 reasons, evidence = run_isolated_review(
@@ -371,6 +411,10 @@ class Workflow314QualityConvergenceTests(unittest.TestCase):
                 patch(
                     "scripts.novel_automation.isolated_review._calibration_receipt",
                     return_value=([], {"executor": "test-executor"}),
+                ),
+                patch(
+                    "scripts.novel_automation.isolated_review._review_contract_metadata",
+                    return_value=self._isolated_contract_metadata(),
                 ),
                 patch("scripts.novel_automation.isolated_review.subprocess.run") as reviewer,
             ):

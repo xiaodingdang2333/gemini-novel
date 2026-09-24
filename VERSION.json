@@ -1,15 +1,15 @@
 {
   "schema_version": "3.0",
   "canonical_workflow_version": "4.1.0",
-  "release_type": "MINOR",
-  "released_at": "2026-09-13",
+  "release_type": "PATCH",
+  "released_at": "2026-09-24",
   "version_authority": "VERSION.json",
   "workflow_storage_path": "workflow/current",
   "human_entry": "workflow/current/当前流程.md",
   "machine_entry": "workflow/current/WORKFLOW_CURRENT.json",
   "machine_entry_中文说明": "当前流程机器定义，仅供程序兼容；用户默认阅读 workflow/current/当前流程.md",
   "effective_ruleset_manifest": "workflow/current/EFFECTIVE_RULESET.json",
-  "effective_ruleset_id": "NOVEL_WORKFLOW_4_1_0_EFFECTIVE_RULESET_20260913_READER_EXPERIENCE",
+  "effective_ruleset_id": "NOVEL_WORKFLOW_4_1_0_EFFECTIVE_RULESET_20260924_MACRO_STRUCTURAL_HARDENING",
   "chinese_first_policy": "workflow/current/中文优先规范.json",
   "chinese_first_policy_human": "workflow/current/中文优先规范.md",
   "chinese_first_policy_effective_at": "2026-09-03T09:51:00+08:00",
@@ -78,7 +78,15 @@
     "reject unrelated newly discovered findings on unchanged chapters during targeted recheck unless the current revision directly caused the regression",
     "stop isolated semantic revision churn after three targeted rechecks and require manual adjudication instead of reinvoking the model indefinitely",
     "make Chinese the default human-facing language for workflow files, new-project readable artifacts and user-visible statuses while preserving English only where machine compatibility requires it",
-    "require all future workflow updates to inherit the Chinese-first policy unless the user explicitly approves changing that policy"
+    "require all future workflow updates to inherit the Chinese-first policy unless the user explicitly approves changing that policy",
+    "hard-block internal CHxxx and production-control metadata from publishable fiction bodies",
+    "require auditable per-chapter structural ledgers in ten-chapter server reviews and reject macro report/casebook/dossier repetition",
+    "bind isolated-review PASS to current policy runtime instruction context and exact prose hashes",
+    "exclude prior ten-chapter PASS verdicts from FULL_REVIEW context to prevent quality anchoring",
+    "keep production-metadata and macro-structural defects reopenable as HARD invariants during targeted recheck",
+    "require current-policy exact-byte rebaseline before any 4.x project with formal prose continues production",
+    "forbid Web fallback from satisfying 4.x server isolated-review authority",
+    "require exact-byte AI-texture and isolated-review revalidation after any post-promotion formal-text edit"
   ],
   "historical_records_policy": "Existing project receipts, past audit filenames and committed chapter evidence are immutable historical records and are not renamed, including for localization.",
   "completed_task_workflow_policy": "Completed project-specific, chapter-range, batch, migration, export and hotfix workflows are archived by Git history and do not remain active GitHub Actions.",
@@ -113,9 +121,10 @@
     "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260805",
     "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260810_CONVERGENCE",
     "NOVEL_WORKFLOW_4_0_0_EFFECTIVE_RULESET_20260911_DUAL_ENDPOINT_TEN_CHAPTER",
-    "NOVEL_WORKFLOW_4_1_0_EFFECTIVE_RULESET_20260913_READER_EXPERIENCE"
+    "NOVEL_WORKFLOW_4_1_0_EFFECTIVE_RULESET_20260913_READER_EXPERIENCE",
+    "NOVEL_WORKFLOW_4_1_0_EFFECTIVE_RULESET_20260924_MACRO_STRUCTURAL_HARDENING"
   ],
-  "project_compatibility_policy": "3.x and 4.0.0 projects plus immutable historical evidence remain valid. 4.1.0 reader-experience cards are required only for story stages authored under 4.1.0 or later; historical prose, contracts, reviews and already locked story stages are not rewritten merely to adopt 4.1.0.",
+  "project_compatibility_policy": "Historical prose and receipts remain immutable records, but 4.x projects with existing formal prose must pass current-policy exact-byte rebaseline before new production; old quality PASS does not automatically carry across a quality-policy epoch.",
   "major_features": [
     "web_writer_owns_prose_and_per_chapter_semantic_self_review",
     "server_deterministic_machine_checkpoint_every_five_chapters",

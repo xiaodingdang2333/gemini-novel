@@ -11,24 +11,64 @@
     "scope",
     "approved_by",
     "approved_at",
+    "edit_kind",
     "evidence_ref",
+    "evidence_sha256",
     "prior_sha256",
     "proposed_sha256"
   ],
   "properties": {
-    "schema_version": {"const": "1.0"},
-    "project_id": {"type": "string", "minLength": 3, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
-    "chapter": {"type": "string", "pattern": "^CH[0-9]{3}$"},
-    "scope": {"const": "PUBLISHED_FORMAL_EDIT"},
-    "approved_by": {"type": "string", "minLength": 1},
-    "approved_at": {"type": "string", "format": "date-time"},
-    "evidence_ref": {"type": "string", "minLength": 1},
-    "prior_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "schema_version": {
+      "const": "2.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "chapter": {
+      "type": "string",
+      "pattern": "^CH[0-9]{3}$"
+    },
+    "scope": {
+      "const": "PUBLISHED_FORMAL_EDIT"
+    },
+    "approved_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!conversation:)(?!/)(?!.*\\.\\.).+\\.json$"
+    },
+    "prior_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
     "proposed_sha256": {
       "oneOf": [
-        {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-        {"const": "DELETED"}
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "const": "DELETED"
+        }
       ]
+    },
+    "edit_kind": {
+      "enum": [
+        "FORMAL_PROSE_OR_TITLE_EDIT"
+      ]
+    },
+    "evidence_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
     }
   }
 }

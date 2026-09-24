@@ -1,9 +1,9 @@
 {
-  "schema_version": "2.1",
+  "schema_version": "2.2",
   "workflow_version": "4.1.0",
   "status": "CANONICAL_ACTIVE",
   "version_authority": "VERSION.json",
-  "human_entry": "workflow/current/WORKFLOW_CURRENT.md",
+  "human_entry": "workflow/current/当前流程.md",
   "effective_ruleset": "workflow/current/EFFECTIVE_RULESET.json",
   "state_machine": "workflow/current/WORKFLOW_STATE_MACHINE.json",
   "machine_gates": "workflow/current/MACHINE_GATES.json",
@@ -277,7 +277,17 @@
     "promotion_binding": "EXACT_BYTES_AND_COMPLETE_TEN_CHAPTER_QUALITY_CYCLE",
     "chapter_title_gate_policy_ref": "workflow/current/CHAPTER_TITLE_GATE.json",
     "chapter_title_gate_runtime": "scripts/novel_automation/chapter_title_gate.py",
-    "chapter_title_gate_mandatory": true
+    "chapter_title_gate_mandatory": true,
+    "fiction_body_purity_hard_gate": true,
+    "internal_chapter_id_in_body_forbidden": true,
+    "production_control_metadata_in_body_forbidden": true,
+    "isolated_review_contract_hash_binding_required": true,
+    "auditable_per_chapter_structural_ledger_required": true,
+    "macro_structural_repetition_gate_required": true,
+    "four_x_web_fallback_formal_authority": false,
+    "quality_policy_rebaseline_runtime": "scripts/novel_automation/quality_policy_rebaseline.py",
+    "quality_policy_rebaseline_receipt": "工程元数据/QUALITY_POLICY_REBASELINE.json",
+    "formal_edit_revalidation_runtime": "scripts/novel_automation/formal_edit_revalidation.py"
   },
   "evidence_binding": {
     "source": "COMMITTED_CANDIDATE_BYTES_VERIFIED_BY_SERVER",
@@ -291,7 +301,9 @@
       "batch_working_memory",
       "deterministic_machine_checkpoint",
       "ten_chapter_codex_review_when_due"
-    ]
+    ],
+    "review_policy_or_context_change_invalidates_isolated_review_pass": true,
+    "post_promotion_formal_edit_requires_fresh_exact_revalidation": true
   },
   "english_native_review": {
     "auto_enable_for_english_projects": true,
@@ -464,5 +476,13 @@
       "NO_ARTIFICIAL_ANSWER_DELAY_FOR_RETENTION"
     ]
   },
-  "first_100k_story_engine_policy": "workflow/current/FIRST_100K_STORY_ENGINE_POLICY.json"
+  "first_100k_story_engine_policy": "workflow/current/FIRST_100K_STORY_ENGINE_POLICY.json",
+  "formal_edit_approval_schema": "workflow/current/FORMAL_EDIT_APPROVAL.schema.json",
+  "formal_edit_revalidation_schema": "workflow/current/FORMAL_EDIT_REVALIDATION.schema.json",
+  "quality_policy_rebaseline_schema": "workflow/current/QUALITY_POLICY_REBASELINE.schema.json",
+  "quality_policy_epoch_behavior": {
+    "4x_existing_formal_prose_requires_rebaseline_before_next_production": true,
+    "historical_receipts_remain_immutable_records": true,
+    "old_quality_pass_has_no_current_presumption": true
+  }
 }
