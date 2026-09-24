@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "quality_extension_version": "quality-extension-1.0.0",
   "status": "PASS",
-  "range": "CH031_CH040",
+  "range": "CH041",
   "legacy_default": false,
   "chapter_title_gate_required": true,
   "config": {
@@ -21,12 +21,17 @@
     "status": "PASS",
     "enabled": true,
     "is_empty": false,
-    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "requirements_sha256": "61ee696116c5cae4cf82e2c80d860ff08e44e277d0d92b724d292230d3725a89",
     "source_files": [
       {
         "path": "项目级要求/同人版权与角色一致性要求.md",
         "sha256": "b3dcf88cdf416d37e7a367b0814f19cc93ee763898d3be60e8309980bb032f2c",
         "byte_count": 1458
+      },
+      {
+        "path": "项目级要求/时代背景与小学生角色口吻要求.md",
+        "sha256": "02f796285fcc8ee5b953487e3bb7cb24eb6da17551e086b19c397e6e61cff88f",
+        "byte_count": 5184
       },
       {
         "path": "项目级要求/经营与未来道具边界要求.md",
@@ -40,63 +45,39 @@
     "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1"
   },
   "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
-  "project_requirements_effective_sha256": "8bc65e09aaed0dbcc2a2bcea80a02c9b3dc6225bed01dd63298a17fa4edd5b8a",
+  "project_requirements_effective_sha256": "1488d79a3ac0ad60c754f9b3c96b655e45140b73a3246b3044d3c7d4d5657795",
   "project_requirements_compliance": {
-    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH031_CH040.json",
-    "sha256": "292fae7a2e3a98cc8361a3571367805143c94f279c60965caafb128968c23e16",
-    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "ref": "audits/PROJECT_REQUIREMENTS_COMPLIANCE_CH041.json",
+    "sha256": "242db87c721720f2779471902940b72291164959a1d9bfd431e291f3a8218987",
+    "requirements_sha256": "61ee696116c5cae4cf82e2c80d860ff08e44e277d0d92b724d292230d3725a89",
     "chapter_sha256": {
-      "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
-      "CH032": "5397eeb11ce8fe844e3dabc6c69d0a4d49ef0d51dea13740b40116fbdceaec66",
-      "CH033": "e98eb2f96dfdacf3eafb712c0e07a7f836f1f0731abcdba02d204b4234eb49b9",
-      "CH034": "b688c483ad474d99c8bd7afb23101ebdda1630449f0585338fb725c7f4b0f83d",
-      "CH035": "ce79626f6e87aaacf49c9d7bc23b88a7c5d23459258f0cb502810efcd8518151",
-      "CH036": "b7c6a418764b7dc1d60f32b1a5fc7f38f5067c86b4550cc7e580a00e27eb9b82",
-      "CH037": "4f67327592a8b5d89aca4171c7d5bdf1656019ec6e2c33e6c588652a3bd4dc1c",
-      "CH038": "742f66a312d84c27f017b9755d88e661589cbcdcf977fe7c1abbeb3501dd3739",
-      "CH039": "c8667d0ce70d42d7ae7aa4b1d1fe88cb009c80e61fb536d257b0dbb5caea36b8",
-      "CH040": "9e712b7b4cdb101c75cb144f743f55181bb6607dae77861b5257920a543865a1"
+      "CH041": "6a8920e35843df7e18bb6a808183f3ea4b8edc9c3a72481942649f8574517fb9"
     }
   },
   "chapter_title_gate": {
-    "ref": "audits/CHAPTER_TITLE_GATE_CH031_CH040.json",
-    "sha256": "218eecf16f2d4f448b50e871b0486d012e3fbca02d164bcf5b1c2f61c029c9e2",
+    "ref": "audits/CHAPTER_TITLE_GATE_CH041.json",
+    "sha256": "47982398d9822a0511b5ddf5b9ef730554e39a6e8e0f69b894e04562e94005a2",
     "result": "PASS",
     "warning_count": 0
   },
   "ai_texture_scan": {
-    "ref": "audits/AI_TEXTURE_SCAN_CH031_CH040.json",
-    "sha256": "5ddeb0e404069c118e87e934e0c09e260159e96270a469b9c10e0f5aee5febc5",
+    "ref": "audits/AI_TEXTURE_SCAN_CH041.json",
+    "sha256": "661b28acb6b1df537499db222e1eab090fcbe670a773ac699d385de6642fc940",
     "result": "PASS",
     "warning_count": 0
   },
   "isolated_review": {
-    "required": true,
-    "reason": "STABLE_BOUNDARY_CH040",
+    "required": false,
+    "reason": null,
     "deferred": false,
-    "evidence": {
-      "ref": "audits/ISOLATED_CODEX_REVIEW_CH031_CH040.json",
-      "sha256": "c58ed21e2cb39bf1b5771273be521ddb07efd3f576751d395cfa5e69fd957fbe",
-      "result": "PASS",
-      "review_reason": "STABLE_BOUNDARY_CH040",
-      "executor": "codex-cli-0.153.4:configured-default-model"
-    }
+    "evidence": null
   },
   "blocking_reasons": [],
   "warnings": [],
   "chapter_sha256": {
-    "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
-    "CH032": "5397eeb11ce8fe844e3dabc6c69d0a4d49ef0d51dea13740b40116fbdceaec66",
-    "CH033": "e98eb2f96dfdacf3eafb712c0e07a7f836f1f0731abcdba02d204b4234eb49b9",
-    "CH034": "b688c483ad474d99c8bd7afb23101ebdda1630449f0585338fb725c7f4b0f83d",
-    "CH035": "ce79626f6e87aaacf49c9d7bc23b88a7c5d23459258f0cb502810efcd8518151",
-    "CH036": "b7c6a418764b7dc1d60f32b1a5fc7f38f5067c86b4550cc7e580a00e27eb9b82",
-    "CH037": "4f67327592a8b5d89aca4171c7d5bdf1656019ec6e2c33e6c588652a3bd4dc1c",
-    "CH038": "742f66a312d84c27f017b9755d88e661589cbcdcf977fe7c1abbeb3501dd3739",
-    "CH039": "c8667d0ce70d42d7ae7aa4b1d1fe88cb009c80e61fb536d257b0dbb5caea36b8",
-    "CH040": "9e712b7b4cdb101c75cb144f743f55181bb6607dae77861b5257920a543865a1"
+    "CH041": "6a8920e35843df7e18bb6a808183f3ea4b8edc9c3a72481942649f8574517fb9"
   },
-  "receipt_ref": "audits/QUALITY_EXTENSION_CH031_CH040_8c239d0daf52e4df.json",
-  "receipt_sha256": "dabcd3439e0eafb015b0c9c8bbba248ca36727dfcca8f2daffc67c86b2a7bae3",
-  "generated_at": "2026-09-15T04:01:42.217774+00:00"
+  "receipt_ref": "audits/QUALITY_EXTENSION_CH041_0daceb02b65dd93a.json",
+  "receipt_sha256": "cc16454be9496b8cd46c715d5e20c750660d8972f9c0592e6593afc3ab215953",
+  "generated_at": "2026-09-23T08:50:55.165349+00:00"
 }
