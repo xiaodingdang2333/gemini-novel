@@ -118,11 +118,17 @@
       "ISOLATED_REVIEW_EXECUTOR_EXIT:*",
       "ISOLATED_REVIEW_EXECUTOR_ERROR:*"
     ],
-    "scope": "EXACT_CANDIDATE_AND_REVIEWER_COMMAND_FINGERPRINT",
+    "scope": "EXACT_CANDIDATE_AND_REVIEWER_RUNTIME_FINGERPRINT",
     "state_location": "SERVER_LOCAL_NON_REPOSITORY_STATE",
     "default_retry_policy": "MANUAL_RESET_REQUIRED",
     "same_fingerprint_must_not_reinvoke_model_while_open": true,
-    "production_may_continue_only_with_valid_preexisting_review_evidence_or_owner_approved_fallback": true
+    "production_may_continue_only_with_valid_preexisting_review_evidence_or_owner_approved_fallback": true,
+    "runtime_fingerprint_binds": [
+      "reviewer_command_string",
+      "actual_command_file_bytes",
+      "isolated_review_policy_version"
+    ],
+    "old_runtime_breaker_does_not_block_new_runtime": true
   },
   "allowed_results": [
     "PASS",

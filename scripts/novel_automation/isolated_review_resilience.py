@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import shlex
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -13,6 +14,7 @@ from .isolated_review import (
     run_isolated_review,
 )
 from .quality_extension_common import (
+    ISOLATED_REVIEW_POLICY_VERSION,
     ChapterInput,
     _atomic_write_json,
     _canonical_sha256,
@@ -82,10 +84,33 @@ def _breaker_path() -> Path:
     return Path.home() / ".local/state/novel-production-dispatcher/isolated-review-breaker.json"
 
 
+def _reviewer_runtime_fingerprint() -> str:
+    command = os.environ.get("NOVEL_ISOLATED_REVIEW_COMMAND", "").strip()
+    file_hashes: dict[str, str] = {}
+    try:
+        parts = shlex.split(command)
+    except ValueError:
+        parts = []
+    # Hash actual command-side files (interpreter/wrapper/script) so a stable
+    # path with changed bytes cannot inherit an obsolete circuit breaker.
+    for part in parts:
+        path = Path(part)
+        if path.is_absolute() and path.is_file():
+            try:
+                file_hashes[str(path)] = _sha256_bytes(path.read_bytes())
+            except OSError:
+                continue
+    return _canonical_sha256({
+        "command_sha256": _sha256_text(command),
+        "command_file_sha256": file_hashes,
+        "isolated_review_policy_version": ISOLATED_REVIEW_POLICY_VERSION,
+    })
+
+
 def _breaker_key(metadata: dict[str, Any]) -> str:
     return _canonical_sha256({
         "metadata": metadata,
-        "reviewer_command_sha256": _sha256_text(os.environ.get("NOVEL_ISOLATED_REVIEW_COMMAND", "").strip()),
+        "reviewer_runtime_fingerprint": _reviewer_runtime_fingerprint(),
     })
 
 

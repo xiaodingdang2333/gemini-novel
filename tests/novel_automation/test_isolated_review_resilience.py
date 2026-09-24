@@ -11,6 +11,7 @@ from unittest.mock import patch
 from scripts.novel_automation.isolated_review import _build_review_packet
 from scripts.novel_automation.isolated_review_resilience import (
     _metadata,
+    _reviewer_runtime_fingerprint,
     run_resilient_isolated_review,
 )
 from scripts.novel_automation.quality_extension_common import ChapterInput
@@ -146,6 +147,17 @@ class FourZeroHistoricalContextTests(unittest.TestCase):
 
 
 class CircuitBreakerTests(unittest.TestCase):
+    def test_runtime_fingerprint_changes_when_reviewer_script_bytes_change(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / "reviewer.py"
+            script.write_text("print('v1')\n", encoding="utf-8")
+            command = f"/usr/bin/python3 {script}"
+            with patch.dict("os.environ", {"NOVEL_ISOLATED_REVIEW_COMMAND": command}, clear=False):
+                first = _reviewer_runtime_fingerprint()
+                script.write_text("print('v2')\n", encoding="utf-8")
+                second = _reviewer_runtime_fingerprint()
+            self.assertNotEqual(first, second)
+
     def test_nonzero_executor_opens_breaker_and_next_run_does_not_call_executor(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
