@@ -57,7 +57,7 @@ def validate_quality_policy_rebaseline(
         or ""
     )
     formal_until = int(project_state.get("formal_until", 0) or 0)
-    if workflow_version not in {"4.0.0", "4.1.0"} or formal_until < 1:
+    if workflow_version not in {"4.0.0", "4.1.0", "4.2.0"} or formal_until < 1:
         return []
 
     path = project_root / RECEIPT_REF
@@ -156,8 +156,10 @@ def run_quality_policy_rebaseline(project_root: Path) -> dict[str, Any]:
         for path in all_paths
     }
     windows: list[dict[str, Any]] = []
-    for start in range(1, formal_until + 1, 10):
-        end = min(start + 9, formal_until)
+    workflow_version = str(state.get("workflow_migration_version") or state.get("workflow_version") or manifest.get("workflow_version") or "")
+    window_size = 5 if workflow_version == "4.2.0" else 10
+    for start in range(1, formal_until + 1, window_size):
+        end = min(start + window_size - 1, formal_until)
         paths = _formal_paths(project_root, formal_directory, start, end)
         chapters = _load_chapters(paths)
         range_name = chapters[0].chapter if len(chapters) == 1 else f"{chapters[0].chapter}_{chapters[-1].chapter}"

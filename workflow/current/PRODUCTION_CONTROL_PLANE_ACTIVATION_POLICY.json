@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "policy_id": "PRODUCTION_CONTROL_PLANE_ACTIVATION_BEFORE_FIRST_PROSE",
   "workflow_version": "4.1.0",
-  "status": "CANONICAL_ACTIVE",
+  "status": "HISTORICAL_DEPRECATED_FOR_4_2_0",
   "gate_effective_at": "2026-08-14T10:18:00+08:00",
   "applies_to": "PROJECTS_CONFIRMED_AT_OR_AFTER_GATE_EFFECTIVE_AT",
   "required_before": [
@@ -48,5 +48,7 @@
     "existing_projects_confirmed_before_gate_effective_at": "NOT_REQUIRED",
     "backfilled_receipt_cannot_rewrite_history": true
   },
-  "failure_mode": "BLOCK_P7_AND_FORMAL_PROMOTION"
+  "failure_mode": "BLOCK_P7_AND_FORMAL_PROMOTION",
+  "deprecated_by": "workflow/current/WEB_SERVER_BATCH_POLICY.json",
+  "active_for_new_production": false
 }

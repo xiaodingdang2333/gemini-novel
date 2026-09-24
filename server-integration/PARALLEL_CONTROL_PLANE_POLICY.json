@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "workflow_version": "3.1.4",
-  "status": "CANONICAL_ACTIVE",
+  "workflow_version": "4.2.0",
+  "status": "HISTORICAL_DEPRECATED_FOR_4_2_0",
   "policy_id": "PARALLEL_VALIDATE_SERIAL_PROMOTE_CONTROL_PLANE_20260902",
   "purpose": "Keep multi-book deterministic validation parallel while serializing all remote promotion writes.",
   "scheduler": {
-    "authoritative_timer": "novel-production-dispatcher-autowatch.timer",
+    "authoritative_timer": "NONE_DISABLED",
     "direct_dispatcher_timer_role": "FALLBACK_ONLY_DISABLED_WHEN_PARALLEL_CONTROL_PLANE_ACTIVE",
     "parallel_supervisor_boot_enable": "FORBIDDEN",
     "validation_concurrency": "UP_TO_2_ACTIVE_PROJECTS",
@@ -13,9 +13,9 @@
     "per_project_concurrency": 1
   },
   "execution": {
-    "validation_mode": "BLOCKED_ONLY",
+    "validation_mode": "HISTORICAL_ONLY",
     "promotion_readiness": "REMOTE_AUTOMATION_STATUS_BLOCKED_ONLY_BY_PROMOTION_DISABLED_BY_MODE",
-    "promotion_mode": "FULL",
+    "promotion_mode": "HISTORICAL_ONLY",
     "promotion_serial_lock_required": true,
     "main_sync_before_promotion": "FF_OR_SAFE_MERGE_WITH_CURRENT_JSON_PRESERVED_ONLY",
     "force_push": "FORBIDDEN"
@@ -78,5 +78,8 @@
     "resume_action": "CONTINUE_FROM_REMOTE_PROJECT_STATE",
     "pause_cleanup": "WAIT_CURRENT_RUN_THEN_REMOVE_CLEAN_MANAGED_CACHES",
     "dirty_or_in_use_cleanup": "PRESERVE_AND_BLOCK"
-  }
+  },
+  "active_for_new_production": false,
+  "replacement_policy": "workflow/current/WEB_SERVER_BATCH_POLICY.json",
+  "replacement_runtime": "scripts/novel_automation/server_batch_intake.py"
 }

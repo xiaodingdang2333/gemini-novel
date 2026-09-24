@@ -231,7 +231,7 @@ def _state_after_chapter(project_root: Path, base: dict[str, Any], number: int) 
             state["current_story_stage_ref"] = stage_ref
             state["next_action"] = f"BUILD_CH{number + 1:03d}_TASK_FROM_CURRENT_STORY_STAGE"
     workflow = str(state.get("workflow_migration_version") or state.get("workflow_version") or "")
-    if workflow in {"4.0.0", "4.1.0"}:
+    if workflow in {"4.0.0", "4.1.0", "4.2.0"}:
         for key in ("current_candidate_chapter", "current_candidate_title", "current_candidate_ref"):
             state.pop(key, None)
         state["promotion_allowed"] = False
@@ -739,7 +739,7 @@ def finalize_promoted_project(
     state = _read_json(project_state_path)
     four_zero_project = is_four_zero(manifest, state)
     if four_zero_project:
-        if canonical_version not in {"4.0.0", "4.1.0"}:
+        if canonical_version not in {"4.0.0", "4.1.0", "4.2.0"}:
             raise PromotionFinalizeError("PROMOTION_FOUR_X_RUNTIME_NOT_CANONICAL")
         effective_workflow_version = project_effective_workflow_version(manifest, state)
         if effective_workflow_version == "4.1.0":

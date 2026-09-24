@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "4.2.0",
+  "status": "CANONICAL_ACTIVE",
+  "policy_id": "DRC_SERVER_REVIEW_FIVE_CHAPTER_BATCH_4_2_0",
+  "transport": {
+    "web_to_server": "DRC_DIRECT_UPLOAD_TO_SERVER_REVIEW_WORKSPACE",
+    "web_to_github": "FORBIDDEN",
+    "github_before_server_review": "FORBIDDEN_FOR_NEW_BATCH",
+    "server_to_github_after_pass": "REQUIRED",
+    "github_authoritative_scope": "SERVER_APPROVED_HISTORY_ONLY",
+    "server_uncommitted_scope": "CURRENT_FIVE_CHAPTER_REVIEW_BATCH_ONLY",
+    "git_polling_or_autowatch": "DISABLED"
+  },
+  "batch": {
+    "size": 5,
+    "must_be_exactly_five_consecutive_chapters": true,
+    "first_batch_also_five": true,
+    "opening_three_special_batch_removed": true,
+    "next_batch_requires_previous_status": "PASS_AND_PUSHED",
+    "cross_web_session_unsubmitted_batch": "FORBIDDEN",
+    "on_web_context_loss": "DISCARD_UNSUBMITTED_BATCH_AND_RESTART_FROM_LAST_SERVER_APPROVED_GIT_BOUNDARY"
+  },
+  "web": {
+    "reads_before_batch": [
+      "origin/main approved PROJECT_STATE",
+      "long-term memory",
+      "current volume",
+      "current story stage",
+      "project requirements",
+      "recent approved prose"
+    ],
+    "writes_five_chapters_in_same_web_context": true,
+    "light_self_check_after_each_chapter": true,
+    "self_check_must_pass_before_next_chapter_or_batch_submission": true,
+    "self_check_pass_declaration_required_in_batch_package": true,
+    "self_check_is_formal_quality_evidence": false,
+    "self_check_receipt_required": false,
+    "maintain_batch_local_memory_after_each_chapter": true,
+    "later_chapter_reads_prior_unsubmitted_chapter_and_batch_local_memory": true,
+    "may_continue_beyond_five_before_server_pass": false,
+    "may_modify_after_server_findings": true
+  },
+  "server": {
+    "review_workspace": "ONE_DETACHED_LOCAL_WORKTREE_PER_NOVEL_BASED_ON_APPROVED_ORIGIN_MAIN",
+    "unreviewed_bytes_must_not_be_committed_or_pushed": true,
+    "deterministic_checks_before_model": true,
+    "isolated_codex_review_every_batch": true,
+    "isolated_codex_review_batch_size": 5,
+    "isolated_codex_may_modify_prose": false,
+    "isolated_codex_model_default": "gpt-6-luna",
+    "isolated_codex_reasoning_default": "max",
+    "revision_loop": "WEB_MODIFIES_SERVER_REVIEW_WORKSPACE_THEN_SERVER_TARGETED_RECHECK",
+    "max_targeted_rechecks": 3,
+    "on_pass": [
+      "promote exact five drafts to formal",
+      "merge batch-local memory into long-term memory",
+      "write exact-byte server review evidence",
+      "commit approved batch",
+      "push commit to origin/main",
+      "verify origin/main contains exact reviewed bytes"
+    ],
+    "success_requires_exactly_five_chapter_pass_results": true,
+    "success_status_only_after_push_verification": "PASS_AND_PUSHED"
+  },
+  "integrity": {
+    "removed_as_redundant": [
+      "web-created production branch transport",
+      "GitHub Git Data API web batch upload",
+      "candidate branch versus server branch batch SHA reconciliation",
+      "web semantic review receipt SHA binding",
+      "production branch contains latest main before web writing",
+      "server Git polling of novel production branches",
+      "per-chapter prewrite authorization SHA chain used only to reconcile dual Git endpoints"
+    ],
+    "retained": [
+      "base_main_commit_at_batch_start",
+      "server_computed_exact_chapter_sha256_map",
+      "isolated_review_policy_runtime_instruction_context_hashes",
+      "server_review_receipt_sha256",
+      "approved_git_commit_sha",
+      "post_push_exact_blob_verification"
+    ],
+    "reason": "Retained hashes bind review and publication to exact bytes; they no longer reconcile two independently mutated Git copies."
+  },
+  "memory": {
+    "approved_history_source": "origin/main formal prose plus long-term memory",
+    "unsubmitted_batch_source": "current web context plus batch-local memory",
+    "batch_memory_uploaded_with_five_chapters": true,
+    "server_merges_memory_only_after_review_pass": true,
+    "next_batch_requires_five_server_chapter_results": "ALL_PASS"
+  }
+}

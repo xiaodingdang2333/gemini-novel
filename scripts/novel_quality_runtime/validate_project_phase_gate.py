@@ -430,11 +430,26 @@ def main() -> None:
     status = require_file(project, "状态卡/PROJECT_STATUS_CARD.json", "PLAIN_STATUS_CARD_MISSING")
     if status.get("project_id") != project_id or status.get("workflow_version") not in compatible:
         fail("PLAIN_STATUS_CARD_INVALID")
+    planning_artifact_workflow_version = str(state.get("workflow_version") or static.get("workflow_version") or project_version)
+    if planning_artifact_workflow_version not in compatible:
+        fail("PROJECT_ARTIFACT_WORKFLOW_VERSION_INCOMPATIBLE", planning_artifact_workflow_version)
     if migration:
         ref = state.get("workflow_migration_ref")
         receipt = require_file(project, str(ref or ""), "LEGACY_MIGRATION_RECEIPT_MISSING")
-        if receipt.get("project_id") != project_id or receipt.get("to_workflow") != project_version or receipt.get("story_change") is not False or receipt.get("migration_boundary") != migration:
+        receipt_from = receipt.get("from_workflow") or receipt.get("from_workflow_version")
+        receipt_to = receipt.get("to_workflow") or receipt.get("to_workflow_version")
+        historical_project_version = state.get("workflow_version") or static.get("workflow_version")
+        effective_migration_version = state.get("workflow_migration_version") or receipt_to
+        if (
+            receipt.get("project_id") != project_id
+            or receipt_from != historical_project_version
+            or receipt_to not in compatible
+            or effective_migration_version not in compatible
+            or receipt.get("story_change") is not False
+            or receipt.get("migration_boundary") != migration
+        ):
             fail("LEGACY_MIGRATION_RECEIPT_MISMATCH")
+        planning_artifact_workflow_version = receipt_to
         mode = "COMPATIBLE_MIGRATED_EXISTING_PROJECT"
         rank = max(rank, 7)
     else:
@@ -447,7 +462,7 @@ def main() -> None:
     brief = None
     if rank >= 2 and not migration:
         brief = require_file(project, "工程元数据/PROJECT_BRIEF.json", "PROJECT_BRIEF_MISSING")
-        if brief.get("project_id") != project_id or brief.get("workflow_version") != project_version or brief.get("human_confirmed") is not True:
+        if brief.get("project_id") != project_id or brief.get("workflow_version") != planning_artifact_workflow_version or brief.get("human_confirmed") is not True:
             fail("PROJECT_BRIEF_INVALID")
         for key_brief in ["genre", "target_platform", "main_line", "romance_level", "forbidden_elements", "success_definition", "confirmed_at"]:
             if missing(brief.get(key_brief)):
@@ -468,7 +483,7 @@ def main() -> None:
                 project=project,
                 registry_record=active,
                 project_id=project_id,
-                project_version=project_version,
+                project_version=planning_artifact_workflow_version,
                 brief=brief,
                 state=state,
                 static=static,
@@ -481,20 +496,20 @@ def main() -> None:
             root=root,
             project=project,
             project_id=project_id,
-            project_version=project_version,
+            project_version=planning_artifact_workflow_version,
             brief=brief or {},
             static=static,
         )
         risk = require_file(project, "工程元数据/RESEARCH_RISK_RECEIPT.json", "RESEARCH_RISK_RECEIPT_MISSING")
-        if risk.get("project_id") != project_id or risk.get("workflow_version") != project_version or risk.get("selected_level") not in {"LIGHT", "STANDARD", "ENHANCED"}:
+        if risk.get("project_id") != project_id or risk.get("workflow_version") != planning_artifact_workflow_version or risk.get("selected_level") not in {"LIGHT", "STANDARD", "ENHANCED"}:
             fail("RESEARCH_RISK_RECEIPT_INVALID")
-        research = validate_research_coverage(project, project_id, project_version, project_ruleset_id, risk)
+        research = validate_research_coverage(project, project_id, planning_artifact_workflow_version, project_ruleset_id, risk)
         require_file(project, "工程元数据/RESEARCH_REPORT.md", "RESEARCH_REPORT_MISSING")
         require_file(project, "工程元数据/BOOK_DIRECTION_OPTIONS.md", "BOOK_DIRECTION_OPTIONS_MISSING")
     if rank >= 4 and not migration:
         decision = require_file(project, "audits/BOOK_DIRECTION_DECISION.json", "BOOK_DIRECTION_DECISION_MISSING")
         ids = decision.get("option_ids") or []
-        if decision.get("project_id") != project_id or decision.get("workflow_version") != project_version or decision.get("human_confirmed") is not True or not (2 <= int(decision.get("option_count", 0)) <= 3) or len(ids) != int(decision.get("option_count", 0)) or decision.get("selected_option_id") not in ids:
+        if decision.get("project_id") != project_id or decision.get("workflow_version") != planning_artifact_workflow_version or decision.get("human_confirmed") is not True or not (2 <= int(decision.get("option_count", 0)) <= 3) or len(ids) != int(decision.get("option_count", 0)) or decision.get("selected_option_id") not in ids:
             fail("BOOK_DIRECTION_DECISION_INVALID")
         if created_current:
             validate_creative_core(project, project_id, brief or {})
@@ -502,7 +517,7 @@ def main() -> None:
     if rank >= 4 and not migration:
         try:
             validate_character_name_gate(
-                root=root, project=project, project_id=project_id, project_version=project_version,
+                root=root, project=project, project_id=project_id, project_version=planning_artifact_workflow_version,
                 brief=brief or {}, static=static,
             )
         except ValueError as exc:
@@ -517,7 +532,7 @@ def main() -> None:
             root=root,
             project=project,
             project_id=project_id,
-            project_workflow_version=project_version,
+            project_workflow_version=planning_artifact_workflow_version,
             brief=brief or {},
             master_lock=lock,
             static=static,

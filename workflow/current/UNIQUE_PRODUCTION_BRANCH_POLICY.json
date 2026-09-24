@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1",
   "workflow_version": "4.1.0",
-  "status": "CANONICAL_ACTIVE",
+  "status": "HISTORICAL_DEPRECATED_FOR_4_2_0",
   "policy_id": "ONE_NOVEL_ONE_BOOK_TITLE_BRANCH_20260902",
   "rule": "ONE_NOVEL_AT_MOST_ONE_ACTIVE_PRODUCTION_BRANCH",
   "production_branch_prefix": "novel/",
@@ -95,5 +95,7 @@
     "inactive_project_without_branch_allowed": true,
     "deleted_branch_must_not_be_recreated_by_dispatcher": true,
     "create_task_branch_for_long_batch": false
-  }
+  },
+  "deprecated_by": "workflow/current/WEB_SERVER_BATCH_POLICY.json",
+  "active_for_new_production": false
 }

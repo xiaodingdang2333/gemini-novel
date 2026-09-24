@@ -120,7 +120,10 @@ def validate_payload(payload: dict[str, Any], *, project_id: str, project_workfl
             min_external = 0
         if min_external < 1:
             errors.append("FIVE_CHAPTER_IRREVERSIBLE_OR_EXTERNAL_EVENT")
-        if density.get("ten_chapter_window_requires_multiple_payoffs_not_setup_only") is not True:
+        if project_workflow_version == "4.2.0":
+            if density.get("five_chapter_batch_requires_material_progress_and_payoff_not_setup_only") is not True:
+                errors.append("FIVE_CHAPTER_BATCH_MATERIAL_PROGRESS_AND_PAYOFF")
+        elif density.get("ten_chapter_window_requires_multiple_payoffs_not_setup_only") is not True:
             errors.append("TEN_CHAPTER_MULTIPLE_PAYOFFS")
 
     test = payload.get("engine_sufficiency_test")
@@ -155,7 +158,7 @@ def load_and_validate(
     master_lock: dict[str, Any] | None,
     static: dict[str, Any] | None = None,
 ) -> tuple[str | None, list[str]]:
-    if project_workflow_version not in {"4.0.0", "4.1.0"} and not gate_required(brief=brief, master_lock=master_lock, static=static):
+    if project_workflow_version not in {"4.0.0", "4.1.0", "4.2.0"} and not gate_required(brief=brief, master_lock=master_lock, static=static):
         return None, []
 
     lock = master_lock or {}

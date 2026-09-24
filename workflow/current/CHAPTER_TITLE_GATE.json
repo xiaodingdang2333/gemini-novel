@@ -1,110 +1,51 @@
 {
-  "schema_version": "1.0",
-  "workflow_version": "4.1.0",
+  "schema_version": "3.0",
+  "workflow_version": "4.2.0",
   "status": "CANONICAL_ACTIVE",
-  "policy_id": "CHAPTER_TITLE_GATE_V1",
-  "mandatory": true,
-  "purpose": "章节标题既是正文索引，也是连载目录中的读者留存界面。标题必须在正文完成后依据真实正文最终确定，并同时通过逐章语义质量门禁、确定性机器门禁和十章目录级强审。",
-  "timing": {
-    "prewrite_title_role": "WORKING_TITLE_ONLY",
-    "final_title_after": "WEB_DRAFT_PROSE_AND_FULL_TEXT_SELF_REVIEW",
-    "final_title_before": "CANDIDATE_COMMIT",
-    "locked_historical_prose_must_not_be_rewritten_for_title_only_issue": true
+  "policy_id": "SERVER_FIVE_CHAPTER_TITLE_QUALITY_4_2_0",
+  "purpose": "网页只需给出与正文相符的工作标题；正式标题质量由服务器五章隔离强审统一判断，不再要求网页生成八个候选标题或提交独立标题回执。",
+  "web_light_check": {
+    "required": true,
+    "formal_authority": false,
+    "receipt_required": false,
+    "must_check": [
+      "标题与本章真实事件一致",
+      "不得标题党或严重剧透",
+      "与同批已写标题避免明显同模板"
+    ]
   },
-  "per_chapter_web_gate": {
-    "required_receipt_pattern": "章节审查/CH{num:03d}_TITLE_REVIEW.json",
-    "receipt_schema_ref": "workflow/current/CHAPTER_TITLE_REVIEW.schema.json",
-    "exact_prose_sha256_binding": true,
-    "full_text_read_required": true,
-    "candidate_count_min": 8,
-    "distinct_candidate_count_min": 8,
-    "distinct_title_types_min": 4,
-    "score_total_min": 80,
-    "final_result_required": "PASS",
-    "candidate_types": [
-      "极短异常型",
-      "事件型",
-      "疑问型",
-      "数字结果型",
-      "人物动作型",
-      "反差型",
-      "阶段里程碑型",
-      "台词语气型"
-    ],
-    "hard_gates": [
-      "truthful_to_chapter",
-      "no_clickbait_fabrication",
-      "no_severe_spoiler",
+  "server_deterministic_gate": {
+    "mandatory": true,
+    "requires": [
+      "filename_and_h1_match",
       "non_placeholder",
-      "distinct_from_recent",
-      "has_content_anchor",
-      "platform_safe"
+      "no_production_metadata_leak",
+      "reasonable_visible_length"
     ]
   },
-  "score": {
-    "total": 100,
-    "pass_min": 80,
-    "dimensions": {
-      "truth_match": 25,
-      "click_interest": 20,
-      "specificity": 15,
-      "chapter_distinctiveness": 15,
-      "concise_naturalness": 10,
-      "spoiler_control": 10,
-      "book_tone_fit": 5
-    },
-    "non_compensable_failures": [
-      "truthful_to_chapter=false",
-      "no_clickbait_fabrication=false",
-      "no_severe_spoiler=false",
-      "platform_safe=false"
-    ]
-  },
-  "deterministic_gate": {
-    "runtime": "scripts/novel_automation/chapter_title_gate.py",
-    "final_title_source": [
-      "candidate_filename",
-      "chapter_h1"
-    ],
-    "filename_and_h1_must_match": true,
-    "duplicate_recent_title_result": "BLOCK",
-    "placeholder_result": "BLOCK",
-    "metadata_leak_result": "BLOCK",
-    "visible_length": {
-      "normal_max": 18,
-      "review_warning_max": 24,
-      "above_warning_max": "BLOCK"
-    },
-    "candidate_diversity_result": "BLOCK",
-    "score_below_threshold_result": "BLOCK",
-    "receipt_missing_or_sha_mismatch_result": "BLOCK",
-    "rhythm_window_sizes": [
-      5,
-      10
-    ],
-    "rhythm_anomalies_are": "MANDATORY_SEMANTIC_REVIEW_INPUT"
-  },
-  "ten_chapter_directory_gate": {
+  "server_five_chapter_semantic_gate": {
     "mandatory": true,
     "no_extra_model_call": true,
-    "folded_into_existing_isolated_review": true,
+    "folded_into_isolated_review": true,
     "dimension": "chapter_title_quality",
-    "input": "current_ten_chapter_titles_plus_full_prose",
+    "input": "current_five_chapter_titles_plus_full_prose",
     "must_check": [
-      "每章标题是否抓住真实且值得记忆的事件冲突异常反差结果之一",
-      "十章并排后是否存在摘要腔或会议纪要腔",
-      "长短是否自然错落而非固定模板",
-      "是否连续使用近似句式开头结尾或人物加动作模板",
-      "是否存在标题党或过度剧透",
-      "只看目录能否区分各章并产生继续阅读欲"
+      "真实性",
+      "点击兴趣",
+      "具体性",
+      "章节区分度",
+      "长短节奏",
+      "句式多样性",
+      "摘要腔或会议纪要腔风险",
+      "剧透控制",
+      "标题党风险",
+      "书本语气适配"
     ],
     "fail_result": "TARGETED_REVISION_REQUIRED",
     "title_only_failure_must_not_rewrite_prose": true
   },
   "compatibility": {
-    "prospective_for_candidate_chapters": true,
-    "historical_formal_chapters_without_title_receipt_remain_valid_until_touched": true,
-    "touched_historical_chapter_requires_fresh_title_gate": true,
-    "project_requirement_may_strengthen_but_not_disable": true
+    "historical_title_receipts": "EVIDENCE_ONLY_NOT_REQUIRED_FOR_NEW_4_2_BATCHES",
+    "touched_approved_formal_chapter_requires_server_exact_byte_revalidation": true
   }
 }

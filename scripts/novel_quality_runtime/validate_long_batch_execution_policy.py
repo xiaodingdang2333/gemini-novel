@@ -12,9 +12,11 @@ POLICY_REF = Path("workflow/current/LONG_BATCH_EXECUTION_POLICY.json")
 UNIQUE_POLICY_REF = Path("workflow/current/UNIQUE_PRODUCTION_BRANCH_POLICY.json")
 REQUIRED_FILES = (
     UNIQUE_POLICY_REF,
-    Path("scripts/maintenance/cleanup_remote_branches.py"),
-    Path(".github/workflows/remote-branch-lifecycle.yml"),
-    Path(".github/workflows/long-batch-execution-policy.yml"),
+    Path("workflow/current/WEB_SERVER_BATCH_POLICY.json"),
+    Path("workflow/current/WEB_BATCH_PACKAGE.schema.json"),
+    Path("workflow/current/SERVER_BATCH_REVIEW_RESULT.schema.json"),
+    Path("scripts/novel_automation/server_batch_intake.py"),
+    Path("tests/novel_automation/test_server_batch_intake.py"),
 )
 PRODUCTION_PHASES = {
     "P6_CHAPTER_PRODUCTION", "P7_CHAPTER_PRODUCTION", "CURRENT_VOLUME_READY",
@@ -35,113 +37,47 @@ def require(condition: bool, code: str) -> None:
 def validate_config(data: dict[str, Any], workflow_version: str) -> None:
     require(data.get("workflow_version") == workflow_version, "POLICY_WORKFLOW_VERSION_MISMATCH")
     require(data.get("status") == "CANONICAL_EXECUTION_POLICY", "POLICY_NOT_CANONICAL")
-    require(data.get("applies_to") == "ALL_CURRENT_AND_MIGRATED_NOVEL_PROJECTS", "SCOPE_NOT_CURRENT")
-    require(data.get("quality_ruleset_relationship") == "EXECUTION_TRANSPORT_ONLY_DOES_NOT_WEAKEN_CURRENT_QUALITY_GATES", "QUALITY_GATES_MAY_BE_WEAKENED")
-    require(data.get("branch_policy_ref") == UNIQUE_POLICY_REF.as_posix(), "UNIQUE_BRANCH_POLICY_REF_MISMATCH")
+    require(data.get("policy_id") == "DRC_FIVE_CHAPTER_BATCH_EXECUTION_4_2_0", "POLICY_ID_INVALID")
 
-    long_task = data.get("long_task", {})
-    require(long_task.get("minimum_chapter_count") == 6, "LONG_TASK_THRESHOLD_MUST_BE_6")
-    require(long_task.get("default_batch_size") == 5, "BATCH_SIZE_MUST_BE_5")
-    require(long_task.get("one_book_one_production_branch") is True, "ONE_BOOK_ONE_PRODUCTION_BRANCH_REQUIRED")
-    for key in (
-        "one_task_one_branch",
-        "one_task_one_pull_request",
-        "task_branch_creation",
-        "task_pull_request_creation",
-        "open_draft_pull_request_immediately",
-        "full_ci_only_when_pull_request_ready",
-        "auto_merge_after_required_ci_passes",
-        "delete_task_branch_after_pull_request_closed",
-    ):
-        require(long_task.get(key) is False, f"NOVEL_TASK_BRANCH_OR_PR_MUST_BE_DISABLED:{key}")
-    require(long_task.get("full_ci_on_registered_production_branch") is True, "FULL_CI_MUST_RUN_ON_REGISTERED_PRODUCTION_BRANCH")
-    for key in (
-        "each_chapter_keeps_independent_task_authorization_evidence_and_transaction",
-        "batch_commit_does_not_merge_chapter_evidence",
-    ):
-        require(long_task.get(key) is True, f"LONG_TASK_FLAG_REQUIRED:{key}")
+    batch = data.get("batch", {})
+    require(batch.get("size") == 5 and batch.get("exact") is True, "BATCH_MUST_BE_EXACTLY_FIVE")
+    require(batch.get("web_same_context_required") is True, "WEB_SAME_CONTEXT_REQUIRED")
+    require(batch.get("each_chapter_self_check_must_pass_before_advance") is True, "WEB_SELF_CHECK_PASS_GATE_REQUIRED")
+    require(batch.get("server_pass_and_push_required_before_next") is True, "SERVER_PASS_AND_PUSH_GATE_REQUIRED")
+    require(batch.get("five_server_chapter_pass_results_required_before_next") is True, "FIVE_CHAPTER_PASS_RESULTS_REQUIRED")
 
-    transport = data.get("git_transport", {})
-    require(transport.get("mode") == "GITHUB_GIT_DATA_API", "GIT_DATA_API_REQUIRED")
-    require(transport.get("batch_target") == "REGISTERED_ACTIVE_PRODUCTION_BRANCH", "BATCH_TARGET_MUST_BE_REGISTERED_PRODUCTION_BRANCH")
-    require(transport.get("forbid_per_file_commits_for_long_tasks") is True, "PER_FILE_LONG_TASK_COMMITS_NOT_FORBIDDEN")
-    require(transport.get("forbid_task_branch_creation") is True, "TASK_BRANCH_CREATION_NOT_FORBIDDEN")
-    require(
-        transport.get("per_batch_sequence") == [
-            "CREATE_BLOBS",
-            "CREATE_TREE_FROM_CURRENT_PRODUCTION_TREE",
-            "CREATE_ONE_COMMIT_FOR_BATCH",
-            "MOVE_REGISTERED_PRODUCTION_BRANCH_REF",
-        ],
-        "INVALID_BATCH_GIT_SEQUENCE",
-    )
+    transport = data.get("transport", {})
+    require(transport.get("web_to_server") == "REMOTE_DESKTOP_COMMANDER_DIRECT", "DRC_DIRECT_TRANSPORT_REQUIRED")
+    require(transport.get("candidate_git_transport") == "FORBIDDEN", "CANDIDATE_GIT_TRANSPORT_MUST_BE_FORBIDDEN")
+    require(transport.get("server_to_git_after_pass") == "DIRECT_PUSH_ORIGIN_MAIN", "SERVER_GIT_TARGET_INVALID")
+    require(transport.get("git_autowatch") == "DISABLED", "GIT_AUTOWATCH_MUST_BE_DISABLED")
 
-    context = data.get("context_window", {})
-    require(context.get("recent_full_chapter_count") == 5, "RECENT_FULL_CHAPTER_COUNT_MUST_BE_5")
-    require(context.get("hot_state_refresh_every_chapters") == 5, "HOT_STATE_REFRESH_MUST_BE_5")
-    require(context.get("machine_checkpoint_every_chapters") == 5, "MACHINE_CHECKPOINT_MUST_BE_5")
-    require(context.get("server_codex_review_every_chapters") == 10, "SERVER_CODEX_REVIEW_MUST_BE_10")
-    require(context.get("web_session_handoff_every_chapters_for_new_projects") == 0, "MID_CYCLE_WEB_HANDOFF_MUST_BE_DISABLED")
-    require(context.get("volume_deep_review_at_volume_end") is True, "VOLUME_DEEP_REVIEW_REQUIRED")
-    require(context.get("full_book_review_every_chapters") == 100, "FULL_BOOK_REVIEW_MUST_BE_100")
-    require(context.get("reload_all_historical_prose_for_normal_continuation") is False, "FULL_HISTORY_RELOAD_MUST_BE_DISABLED")
-    expected_context = {
-        "VERSION_AND_CURRENT_RULESET", "PROJECT_STATE", "LOCKED_MASTER_PLAN",
-        "CURRENT_VOLUME_PLAN", "CURRENT_STORY_STAGE", "PROJECT_REQUIREMENTS_WHEN_ENABLED",
-        "BOOK_VOICE_CARD_WHEN_AVAILABLE", "HOT_STATE", "PREVIOUS_FORMAL_CHAPTER",
-        "FACT_LEDGER", "OPEN_DEBTS", "CHARACTER_KNOWLEDGE_BOUNDARIES",
-        "FORESHADOWING_REGISTRY", "LONG_TERM_MEMORY", "BATCH_WORKING_MEMORY",
-    }
-    require(expected_context.issubset(set(context.get("required_current_context") or [])), "LONG_BATCH_CONTEXT_INCOMPLETE")
-
-    lifecycle = data.get("branch_lifecycle", {})
-    require(lifecycle.get("default_branch") == "main", "DEFAULT_BRANCH_MUST_BE_MAIN")
-    require(lifecycle.get("active_task_definition") == "REGISTERED_ACTIVE_PRODUCTION_BRANCH", "ACTIVE_TASK_BRANCH_DEFINITION_INVALID")
-    require(lifecycle.get("registered_active_production_branches_source") == "workflow/PROJECT_REGISTRY.json", "REGISTERED_PRODUCTION_SOURCE_INVALID")
-    require(lifecycle.get("allowed_non_default_branches_when_idle") == "REGISTERED_ACTIVE_PRODUCTION_BRANCHES_ONLY", "IDLE_REGISTERED_PRODUCTION_BRANCH_POLICY_INVALID")
-    require(lifecycle.get("allowed_non_default_branches_while_running") == "REGISTERED_ACTIVE_PRODUCTION_BRANCHES_ONLY", "RUNNING_BRANCH_POLICY_MUST_REMAIN_ONE_BOOK_ONE_BRANCH")
-    require(lifecycle.get("temporary_task_branch_action") == "FORBIDDEN_AND_DELETE_AFTER_SHA_VERIFIED_MIGRATION", "TEMPORARY_TASK_BRANCH_ACTION_INVALID")
-    require(lifecycle.get("registered_active_production_branch_action") == "KEEP_UNTIL_PROJECT_INACTIVE_OR_REBOUND", "REGISTERED_PRODUCTION_BRANCH_LIFECYCLE_INVALID")
-
-    publication = data.get("publication", {})
-    require(publication.get("default_mode") == "MANUAL_USER_UPLOAD", "MANUAL_UPLOAD_MUST_BE_DEFAULT")
-    require(publication.get("auto_upload_to_drafts") is False, "AUTO_UPLOAD_MUST_BE_FALSE")
-    require(publication.get("publication_readiness_is_not_a_prose_quality_blocker") is True, "PUBLICATION_MUST_NOT_BLOCK_PROSE_READY")
-    require(publication.get("upload_source_must_be_formal_validated_exact_blob") is True, "UPLOAD_SOURCE_MUST_BE_VALIDATED_FORMAL")
-    require(publication.get("public_publish_requires_separate_user_authorization") is True, "PUBLIC_PUBLISH_AUTHORIZATION_REQUIRED")
+    context = data.get("web_context", {})
+    require(context.get("load_from_git_once_per_batch") is True, "BATCH_BASELINE_LOAD_REQUIRED")
+    require(context.get("recent_full_formal_chapters") == 5, "RECENT_FULL_CHAPTER_COUNT_MUST_BE_5")
+    require(context.get("maintain_in_memory_batch_fact_delta_each_chapter") is True, "IN_BATCH_MEMORY_REQUIRED")
+    require(context.get("cross_session_unsubmitted_batch_forbidden") is True, "CROSS_SESSION_UNSUBMITTED_BATCH_MUST_BE_FORBIDDEN")
+    require(context.get("on_context_loss") == "RESTART_FROM_LAST_APPROVED_MAIN_BOUNDARY", "CONTEXT_LOSS_POLICY_INVALID")
 
     codex = data.get("server_codex", {})
-    require(codex.get("server_writing_requires_explicit_user_authorization") is True, "SERVER_WRITING_CODEX_AUTHORIZATION_REQUIRED")
-    require(codex.get("isolated_quality_review_authorized_by_workflow_and_project_manifest") is True, "ISOLATED_REVIEW_NOT_AUTHORIZED")
+    require(codex.get("review_every_chapters") == 5, "SERVER_CODEX_REVIEW_INTERVAL_MUST_BE_5")
     require(codex.get("isolated_quality_review_may_modify_prose") is False, "ISOLATED_REVIEW_PROSE_EDIT_FORBIDDEN")
-    require(codex.get("isolated_quality_review_requires_calibration") is True, "ISOLATED_REVIEW_CALIBRATION_REQUIRED")
-    require(codex.get("isolated_quality_review_uses_whitelist_packet_only") is True, "ISOLATED_REVIEW_WHITELIST_REQUIRED")
-    require(codex.get("review_every_chapters") == 10, "SERVER_CODEX_REVIEW_INTERVAL_MUST_BE_10")
-    require(codex.get("ordinary_chapter_review_forbidden") is True, "SERVER_CODEX_ORDINARY_CHAPTER_REVIEW_NOT_FORBIDDEN")
-    require(codex.get("opening_ch001_ch003_review_forbidden") is True, "SERVER_CODEX_OPENING_REVIEW_NOT_FORBIDDEN")
-    require(codex.get("five_chapter_review_forbidden") is True, "SERVER_CODEX_FIVE_CHAPTER_REVIEW_NOT_FORBIDDEN")
-    require(data.get("fallback", {}).get("small_task_max_chapters") == 5, "SMALL_TASK_MAX_MUST_BE_5")
+    require(codex.get("ordinary_per_chapter_call_forbidden") is True, "ORDINARY_PER_CHAPTER_MODEL_CALL_MUST_BE_FORBIDDEN")
+    require(codex.get("model") == "gpt-6-luna", "SERVER_REVIEW_MODEL_MUST_BE_GPT_6_LUNA")
+    require(codex.get("reasoning") == "max", "SERVER_REVIEW_REASONING_MUST_BE_MAX")
+
+    git = data.get("git", {})
+    require(git.get("approved_history_branch") == "main", "APPROVED_HISTORY_BRANCH_MUST_BE_MAIN")
+    require(git.get("production_branch_transport") == "DEPRECATED_NOT_USED", "PRODUCTION_BRANCH_TRANSPORT_MUST_BE_DEPRECATED")
+    require(git.get("web_git_writes") == "FORBIDDEN", "WEB_GIT_WRITES_MUST_BE_FORBIDDEN")
+    require(git.get("server_commit_scope") == "ONE_APPROVED_FIVE_CHAPTER_BATCH", "SERVER_COMMIT_SCOPE_INVALID")
 
 
 def validate_unique_branch_alignment(unique: dict[str, Any], long_batch: dict[str, Any], workflow_version: str) -> None:
-    require(unique.get("workflow_version") == workflow_version, "UNIQUE_POLICY_WORKFLOW_VERSION_MISMATCH")
-    require(unique.get("status") == "CANONICAL_ACTIVE", "UNIQUE_POLICY_NOT_CANONICAL")
-    require(unique.get("rule") == "ONE_NOVEL_AT_MOST_ONE_ACTIVE_PRODUCTION_BRANCH", "UNIQUE_POLICY_RULE_INVALID")
-    require(unique.get("production_branch_name_formula") == "novel/<confirmed_book_title>", "PRODUCTION_BRANCH_FORMULA_INVALID")
-    require(unique.get("long_batch_execution_policy_ref") == POLICY_REF.as_posix(), "UNIQUE_POLICY_LONG_BATCH_REF_MISMATCH")
-    web = unique.get("web_chatgpt_rules", {})
-    require(web.get("batch_branch_creation") == "FORBIDDEN", "UNIQUE_POLICY_BATCH_BRANCH_NOT_FORBIDDEN")
-    require(web.get("chapter_range_in_branch_name") == "FORBIDDEN", "UNIQUE_POLICY_CHAPTER_RANGE_BRANCH_NOT_FORBIDDEN")
-    require(web.get("review_fix_qa_branch_creation") == "FORBIDDEN", "UNIQUE_POLICY_REVIEW_FIX_QA_BRANCH_NOT_FORBIDDEN")
-    invariants = unique.get("long_batch_invariants", {})
-    require(invariants.get("batch_branch_creation") == "FORBIDDEN", "UNIQUE_LONG_BATCH_BATCH_BRANCH_NOT_FORBIDDEN")
-    require(invariants.get("task_branch_creation") == "FORBIDDEN", "UNIQUE_LONG_BATCH_TASK_BRANCH_NOT_FORBIDDEN")
-    require(invariants.get("task_pull_request_creation") == "FORBIDDEN_FOR_NOVEL_PRODUCTION", "UNIQUE_LONG_BATCH_TASK_PR_NOT_FORBIDDEN")
-    require(invariants.get("batch_target") == "REGISTERED_ACTIVE_PRODUCTION_BRANCH", "UNIQUE_LONG_BATCH_TARGET_INVALID")
-    require((unique.get("server_rules") or {}).get("create_task_branch_for_long_batch") is False, "SERVER_TASK_BRANCH_CREATION_MUST_BE_FALSE")
-    require((long_batch.get("long_task") or {}).get("one_book_one_production_branch") is True, "CROSS_POLICY_ONE_BOOK_ONE_BRANCH_MISMATCH")
-    require((long_batch.get("long_task") or {}).get("task_branch_creation") is False, "CROSS_POLICY_TASK_BRANCH_MISMATCH")
-    require((long_batch.get("git_transport") or {}).get("batch_target") == invariants.get("batch_target"), "CROSS_POLICY_BATCH_TARGET_MISMATCH")
+    require(unique.get("status") == "HISTORICAL_DEPRECATED_FOR_4_2_0", "LEGACY_BRANCH_POLICY_MUST_BE_DEPRECATED")
+    require(unique.get("active_for_new_production") is False, "LEGACY_BRANCH_POLICY_MUST_BE_INACTIVE")
+    require(unique.get("deprecated_by") == "workflow/current/WEB_SERVER_BATCH_POLICY.json", "LEGACY_BRANCH_REPLACEMENT_MISMATCH")
+    require((long_batch.get("git") or {}).get("production_branch_transport") == "DEPRECATED_NOT_USED", "CURRENT_POLICY_STILL_USES_PRODUCTION_BRANCH")
 
 
 def validate_project_upload_defaults(state: dict[str, Any]) -> None:
@@ -218,11 +154,10 @@ def validate_repository(root: Path) -> dict[str, Any]:
     state = read_json(root / active["project_state_ref"])
     require(state.get("project_id") == active_project_id, "ACTIVE_PROJECT_STATE_MISMATCH")
     validate_publication_default_migration(root, state)
-    registered = {
+    legacy_registered = {
         row.get("production_branch") for row in registry.get("projects", [])
         if isinstance(row, dict) and row.get("project_status") == "ACTIVE_PRODUCTION" and row.get("production_branch")
     }
-    require(active.get("production_branch") in registered, "ACTIVE_PROJECT_PRODUCTION_BRANCH_NOT_REGISTERED")
     validate_project_upload_defaults(state)
     ruleset = read_json(root / version["effective_ruleset_manifest"])
     require(ruleset.get("workflow_version") == workflow_version, "RULESET_WORKFLOW_VERSION_MISMATCH")
@@ -231,13 +166,14 @@ def validate_repository(root: Path) -> dict[str, Any]:
         "result": "PASS",
         "workflow_version": workflow_version,
         "policy_id": data["policy_id"],
-        "branch_policy_id": unique["policy_id"],
-        "one_book_one_production_branch": True,
-        "long_task_minimum_chapters": 6,
+        "legacy_branch_policy_id": unique["policy_id"],
+        "legacy_branch_policy_status": unique["status"],
         "batch_size": 5,
-        "recent_full_chapters": 5,
+        "transport": data["transport"]["web_to_server"],
+        "server_review_model": data["server_codex"]["model"],
+        "server_review_every_chapters": data["server_codex"]["review_every_chapters"],
         "active_project_id": active_project_id,
-        "registered_active_production_branches": sorted(registered),
+        "legacy_registered_production_branches": sorted(legacy_registered),
         "project_phase": state.get("phase"),
     }
 

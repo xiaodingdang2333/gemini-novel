@@ -215,47 +215,62 @@ def _find_optional_context(
     return result
 
 
+def _review_profile(chapters: list[ChapterInput], four_zero_project: bool) -> str:
+    if not four_zero_project:
+        return "LEGACY"
+    return "FOUR_X_FIVE_CHAPTER" if len(chapters) == 5 else "FOUR_ZERO_TEN_CHAPTER"
+
+
 def _review_instruction(
     *, review_reason: str, requirements_present: bool, review_mode: str = "FULL_REVIEW",
     changed_chapters: list[str] | None = None, targeted_round: int | None = None,
     max_targeted_rechecks: int | None = None, four_zero_project: bool = False,
+    review_profile: str = "LEGACY",
 ) -> str:
     priority = "项目级要求是本书的最高创作与质量要求；与通用创作建议冲突时，以项目级要求为准。" if requirements_present else "本项目没有额外项目级要求。"
     dimensions = "、".join(_required_review_dimensions(four_zero_project))
+    cadence = "4.2.0 当前流程采用每五章一个服务器独立审稿批次" if review_profile == "FOUR_X_FIVE_CHAPTER" else "当前资料包按其声明的历史兼容审稿范围执行"
     base = f"""# 隔离式商业小说审稿任务
 
-你只能依据本目录中的匿名正文和白名单上下文审稿。四点一零版沿用四点零零的十章审稿模型，白名单可以包含长期记忆、批次工作记忆、总纲、当前卷、当前故事阶段与对应读者体验卡；它们用于检查几十章跨度的设定、伏笔、任务、人物关系和知识边界。发现长期记忆中的历史疑点时，只能根据白名单提供的相关旧章定向复核，不得自由浏览仓库或其他小说。
+你只能依据本目录中的匿名正文和白名单上下文审稿。{cadence}。白名单可以包含长期记忆、批次工作记忆、总纲、当前卷、当前故事阶段与对应读者体验卡；它们用于检查几十章跨度的设定、伏笔、任务、人物关系和知识边界。发现长期记忆中的历史疑点时，只能根据白名单提供的相关旧章定向复核，不得自由浏览仓库或其他小说。
 
 触发原因：{review_reason}
 
 {priority}
 
-不可被项目要求覆盖的底线：不得抄袭或复制受保护内容；不得伪造真人、平台、服务器或模型执行结果；回执必须绑定当前正文哈希；不得绕过Git并发、远端前进、原子晋升、强推限制或公开发布授权。
+不可被项目要求覆盖的底线：不得抄袭或复制受保护内容；不得伪造真人、平台、服务器或模型执行结果；回执必须绑定当前正文哈希；候选正文不得在服务器 PASS 前写入 Git；审核通过后的 Git 提交必须保持远端前进、精确字节绑定、禁止强推，并保持公开发布需单独授权。
 
 必须完整检查以下维度：{dimensions}。
 """
-    if four_zero_project:
+    if four_zero_project and review_profile == "FOUR_X_FIVE_CHAPTER":
         base += """
 
-## 四点一零/四点零零十章强审附加要求
+## 4.2.0 五章服务器强审附加要求
 
-当前资料包中的十章完整正文是本轮直接审查对象。长期记忆、批次工作记忆、总纲、当前卷和当前故事阶段是长程一致性依据。FULL_REVIEW 不读取上一轮十章质量 PASS 结论，避免旧结论对本轮形成锚定。
+当前资料包中的五章完整正文是本轮直接审查对象。长期记忆、批次工作记忆、总纲、当前卷和当前故事阶段是长程一致性依据。FULL_REVIEW 不读取上一轮五章质量 PASS 结论，避免旧结论对本轮形成锚定。
 必须同时检查人物状态和关系、人物知识边界、未完成任务、未回收伏笔、重要承诺、重大因果链、节奏拖沓或冲刺失衡、重复套路、爽点与承诺兑现、原创风险、来源污染、机械化文字，以及同人项目适用时的人物还原度。
 
 必须完成逐章 structural_audit。结构判断看“读者实际经历的章法”，不能看表面变量是否变化：不同训练项目、不同客户、不同线索、不同数字，不自动构成结构变化。以下三类连续循环是明确高风险模式：
 1. 修炼实验报告化：发现/假设 → 测试 → 数据 → 解释 → 总结或再测；
 2. 产品经理/服务设计案例化：方案 → 压测/用户验证 → 漏洞 → 新规则/清单 → 复测；
 3. 调查卷宗/证据链化：线索 → 核验 → 限定可得结论 → 记录/归档 → 下一线索。
-如果十章主要靠这些循环推进，即使每章变量、地点或对象不同，也不得以“功能不同”为理由 PASS。必须检查外部事件是否主动打断主角自设流程、人物关系/目标/资源/风险是否产生不可逆变化、是否有真正兑现而非只增加知识。
-正文与生产系统必须硬隔离：CHxxx、十章边界、审核/审稿、晋级/正式入库、门禁、批次工作记忆、审核回执等生产元信息一旦进入小说正文，必须报告，不能被其他优点抵消。
+如果当前五章主要靠这些循环推进，即使每章变量、地点或对象不同，也不得以“功能不同”为理由 PASS。必须检查外部事件是否主动打断主角自设流程、人物关系/目标/资源/风险是否产生不可逆变化、是否有真正兑现而非只增加知识。
+正文与生产系统必须硬隔离：CHxxx、批次边界、审核/审稿、晋级/正式入库、门禁、批次工作记忆、审核回执等生产元信息一旦进入小说正文，必须报告，不能被其他优点抵消。
 
-若资料包包含 `L2_读者体验` 阶段体验卡，必须在现有 promise_delivery 与 pacing_and_repetition 维度内完成期待—兑现账：明确本阶段让读者期待什么、通过哪些实质信号推进、当前十章兑现了什么、哪些问题有充分因果理由延后、读者看完后知道/相信/担心/判断发生了什么变化，以及下一期待是否自然。不得强迫所有题材使用隐藏底牌、打脸、围观震惊或每章反转模板。
-若资料包包含 `工程元数据/FIRST_100K_STORY_ENGINE.json`，必须把它当作前10万字剧情密度硬约束，在 causality_progression 与 pacing_and_repetition 中逐章检查：每章除增加知识外是否还改变了故事状态；是否出现连续两章以上以实验、查资料、看记录、解释规则为主体却没有实质事件；规则证明是否依附真实事件而非独立成章；外部人物/世界是否能主动制造压力；十章内是否有多个实质兑现而不只是铺垫。若某章删掉后只会少知道一条设定而人物目标、关系、风险、资源、线索控制权和外部局势都不变，应视为剧情推进不足；若连续出现此类章节，pacing_and_repetition 不得 PASS。
-chapter_title_quality（章节标题质量）是强制维度：必须把当前十章标题单独作为目录并排审查，再回看对应完整正文，检查标题是否真实抓住本章值得记忆的事件/冲突/异常/反差/结果，是否具有区分度与点击欲，长短与句式是否自然错落，是否出现摘要腔、会议纪要腔、连续同模板、标题党或严重剧透。标题问题不能被其他维度高质量抵消。
+若资料包包含 `L2_读者体验` 阶段体验卡，必须在现有 promise_delivery 与 pacing_and_repetition 维度内完成期待—兑现账：明确本阶段让读者期待什么、通过哪些实质信号推进、当前五章兑现了什么、哪些问题有充分因果理由延后、读者看完后知道/相信/担心/判断发生了什么变化，以及下一期待是否自然。不得强迫所有题材使用隐藏底牌、打脸、围观震惊或每章反转模板。
+若资料包包含 `工程元数据/FIRST_100K_STORY_ENGINE.json`，必须把它当作前10万字剧情密度硬约束，在 causality_progression 与 pacing_and_repetition 中逐章检查：每章除增加知识外是否还改变了故事状态；是否出现连续两章以上以实验、查资料、看记录、解释规则为主体却没有实质事件；规则证明是否依附真实事件而非独立成章；外部人物/世界是否能主动制造压力；五章内是否有足够的实质推进和兑现而不只是铺垫。若某章删掉后只会少知道一条设定而人物目标、关系、风险、资源、线索控制权和外部局势都不变，应视为剧情推进不足；若连续出现此类章节，pacing_and_repetition 不得 PASS。
+chapter_title_quality（章节标题质量）是强制维度：必须把当前五章标题单独作为目录并排审查，再回看对应完整正文，检查标题是否真实抓住本章值得记忆的事件/冲突/异常/反差/结果，是否具有区分度与点击欲，长短与句式是否自然错落，是否出现摘要腔、会议纪要腔、连续同模板、标题党或严重剧透。标题问题不能被其他维度高质量抵消。
 如果正文无独立问题而仅标题失败，minimal_revision 只能要求修改标题，不得要求重写已经通过的正文。
 若当前节点同时是卷末，不得请求新增服务器智能审核，应把卷末深审范围并入本次审核。
 若当前节点是第一百章、第二百章等百章边界，不得请求新增服务器智能审核，应把本次升级为全书级审计，重点检查主线漂移、开篇承诺、长期伏笔、人物关系、世界规则、重大任务、重复套路和结局可达性。
 只允许依据白名单资料形成结论；如果白名单中包含由长期记忆索引选出的旧章节原文，可用它们做定向历史复核，不得自行扩大读取范围。
+"""
+    elif four_zero_project:
+        base += """
+
+## 历史 4.0/4.1 十章兼容强审
+
+当前资料包属于旧十章流程兼容路径。按十章完整范围检查长程一致性、结构重复、标题质量、人物关系与知识边界；不得把旧十章兼容路径误写成当前 4.2.0 的新生产规则。
 """
     if review_mode == "TARGETED_RECHECK":
         changed = "、".join(changed_chapters or []) or "（无）"
@@ -315,11 +330,13 @@ def _review_contract_metadata(
                 "kind": "project_requirement",
             })
     context_rows.sort(key=lambda row: (str(row.get("kind") or ""), str(row.get("ref") or "")))
+    review_profile = _review_profile(chapters, four_zero_project)
     instruction_contract = _review_instruction(
         review_reason=review_reason,
         requirements_present=not requirements.get("is_empty", True),
         review_mode="FULL_REVIEW",
         four_zero_project=four_zero_project,
+        review_profile=review_profile,
     )
     policy_sha = _sha256_bytes(policy_path.read_bytes())
     runtime_sha = _canonical_sha256({
@@ -338,6 +355,7 @@ def _review_contract_metadata(
         "instruction_contract_sha256": instruction_contract_sha,
         "context_sha256": context_sha,
         "four_zero_project": four_zero_project,
+        "review_profile": review_profile,
     })
     return {
         "review_policy_sha256": policy_sha,
@@ -371,6 +389,7 @@ def _build_review_packet(
 ) -> dict[str, Any]:
     text_parts = [f"\n\n<!-- {chapter.chapter} -->\n\n{chapter.text.strip()}\n" for chapter in chapters]
     (temp_root / "ANONYMIZED_TEXT.md").write_text("".join(text_parts), encoding="utf-8")
+    review_profile = _review_profile(chapters, four_zero_project)
     instruction_text = _review_instruction(
         review_reason=review_reason,
         requirements_present=not requirements.get("is_empty", True),
@@ -379,6 +398,7 @@ def _build_review_packet(
         targeted_round=targeted_round,
         max_targeted_rechecks=max_targeted_rechecks,
         four_zero_project=four_zero_project,
+        review_profile=review_profile,
     )
     (temp_root / "REVIEW_INSTRUCTION.md").write_text(instruction_text, encoding="utf-8")
     context_files: list[dict[str, str]] = []
@@ -419,7 +439,7 @@ def _build_review_packet(
             row["source_ref"] for row in context_files
             if str(row.get("source_ref") or "").startswith(f"{formal_directory.rstrip('/')}/CH")
         ],
-        "review_profile": "FOUR_ZERO_TEN_CHAPTER" if four_zero_project else "LEGACY",
+        "review_profile": review_profile,
         "review_mode": review_mode,
         "targeted_recheck_round": targeted_round if review_mode == "TARGETED_RECHECK" else None,
         "max_targeted_rechecks": max_targeted_rechecks if review_mode == "TARGETED_RECHECK" else None,
@@ -537,7 +557,12 @@ def _validate_isolated_payload(
                 if any(signatures[i] == signatures[i + 1] == signature for i in range(max(0, len(signatures) - 1))):
                     reasons.append(f"ISOLATED_REVIEW_CONSECUTIVE_STRUCTURAL_SIGNATURE:{signature}")
             if len(modes) >= 5 and sum(mode in _ANALYSIS_DOMINANT_MODES for mode in modes) * 2 >= len(modes):
-                reasons.append("ISOLATED_REVIEW_ANALYSIS_DOMINANT_TEN_CHAPTER_WINDOW")
+                code = (
+                    "ISOLATED_REVIEW_ANALYSIS_DOMINANT_FIVE_CHAPTER_WINDOW"
+                    if metadata.get("review_profile") == "FOUR_X_FIVE_CHAPTER"
+                    else "ISOLATED_REVIEW_ANALYSIS_DOMINANT_TEN_CHAPTER_WINDOW"
+                )
+                reasons.append(code)
         if not isinstance(macro, dict) or set(macro) != {"result", "repeated_pattern_chapters", "reason"}:
             reasons.append("ISOLATED_REVIEW_MACRO_REPETITION_INVALID")
         else:

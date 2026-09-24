@@ -110,16 +110,19 @@ def main() -> int:
     if publication_gate.get("cover_pending_may_not_enter_chapter_production") is True:
         errors.append("MACHINE_GATE_BLOCKS_ALLOWED_COVER_PENDING")
 
-    # Fallback and preferred isolated reviewer have different truthful constraints.
+    # 4.2 uses server Codex only; Web fallback is no longer formal review authority.
     isolated_gate = (machine.get("gates") or {}).get("ISOLATED_CODEX_REVIEW") or {}
     common_requires = set(isolated_gate.get("requires") or [])
     for codex_only in ("repository_access_false", "calibration_receipt_pass", "review_command_hash_match", "whitelist_packet"):
         if codex_only in common_requires:
-            errors.append(f"ISOLATED_GATE_COMMON_REQUIREMENT_BREAKS_WEB_FALLBACK:{codex_only}")
+            errors.append(f"ISOLATED_GATE_COMMON_REQUIREMENT_INVALID:{codex_only}")
     if not isolated_gate.get("preferred_codex_path_requires"):
         errors.append("ISOLATED_GATE_CODEX_PATH_REQUIREMENTS_MISSING")
-    if not isolated_gate.get("web_fallback_path_requires"):
-        errors.append("ISOLATED_GATE_WEB_FALLBACK_REQUIREMENTS_MISSING")
+    fallback = isolated_policy.get("web_chatgpt_fallback") or {}
+    if fallback.get("enabled") is not False:
+        errors.append("WEB_FALLBACK_MUST_BE_DISABLED_IN_4_2")
+    if isolated_gate.get("web_fallback_path_requires"):
+        errors.append("ISOLATED_GATE_WEB_FALLBACK_MUST_BE_EMPTY")
 
     # Structural schemas must not become a second current-version authority.
     write_props = server_schema.get("properties") or {}
@@ -133,45 +136,31 @@ def main() -> int:
         if isinstance(spec, dict) and "enum" in spec:
             errors.append(f"PROJECT_STATE_SCHEMA_HARDCODES_COMPATIBILITY:{field}")
 
-    # Semantic reviews must not duplicate objective machine truth.
-    semantic_dims = quality.get("per_chapter_semantic_review")
-    expected_dims = [
-        "native_language_quality", "continuity", "character_consistency",
-        "pacing_and_paid_hook", "creative_craft", "source_contamination",
-        "originality_risk", "chinese_readability", "platform_readability",
-    ]
-    if semantic_dims != expected_dims:
-        errors.append("SEMANTIC_REVIEW_SCOPE_INVALID")
-    objective_names = {"length_contract", "chapter_task", "write_authorization", "exact_numeric_metrics"}
-    if objective_names.intersection(semantic_dims or []):
-        errors.append("SEMANTIC_REVIEW_DUPLICATES_MACHINE_FACTS")
+    # In 4.2 Web self-check is deliberately non-authoritative.
+    web_self = quality.get("web_self_review") or {}
+    if (web_self.get("required") is not True
+            or web_self.get("formal_quality_authority") is not False
+            or web_self.get("receipt_required") is not False
+            or web_self.get("sha_binding_required") is not False):
+        errors.append("WEB_SELF_REVIEW_AUTHORITY_INVALID")
 
-    # Chapter-title quality is a non-degradable 4.0.0 gate.
-    if workflow.get("chapter_title_gate_policy") != "workflow/current/CHAPTER_TITLE_GATE.json":
-        errors.append("CHAPTER_TITLE_GATE_WORKFLOW_REF_INVALID")
-    if workflow.get("chapter_title_review_schema") != "workflow/current/CHAPTER_TITLE_REVIEW.schema.json":
-        errors.append("CHAPTER_TITLE_REVIEW_SCHEMA_REF_INVALID")
-    if title_policy.get("mandatory") is not True:
-        errors.append("CHAPTER_TITLE_GATE_NOT_MANDATORY")
-    web_title = quality.get("per_chapter_title_review") or {}
-    if (
-        web_title.get("mandatory") is not True
-        or web_title.get("minimum_candidates") != 8
-        or web_title.get("minimum_title_types") != 4
-        or web_title.get("minimum_score") != 80
-        or web_title.get("cannot_be_disabled_by_project_requirements") is not True
-    ):
-        errors.append("CHAPTER_TITLE_WEB_GATE_POLICY_INVALID")
+    server_review = quality.get("server_isolated_review") or {}
+    if (server_review.get("every_batch") is not True
+            or server_review.get("interval") != 5
+            or server_review.get("read_only") is not True):
+        errors.append("SERVER_FIVE_CHAPTER_REVIEW_POLICY_INVALID")
+    semantic_dims = server_review.get("semantic_dimensions") or []
+    if "chapter_title_quality" not in semantic_dims:
+        errors.append("CHAPTER_TITLE_SERVER_REVIEW_DIMENSION_MISSING")
+    if "chapter_title_quality" not in (isolated_policy.get("review_dimensions") or []):
+        errors.append("CHAPTER_TITLE_ISOLATED_REVIEW_DIMENSION_MISSING")
+    title_server = title_policy.get("server_five_chapter_semantic_gate") or {}
+    if (title_server.get("mandatory") is not True
+            or title_server.get("dimension") != "chapter_title_quality"):
+        errors.append("CHAPTER_TITLE_SERVER_GATE_POLICY_INVALID")
     machine_title = (machine.get("gates") or {}).get("CHAPTER_TITLE_QUALITY") or {}
     if machine_title.get("mandatory") is not True or machine_title.get("owner_override_forbidden") is not True:
         errors.append("CHAPTER_TITLE_MACHINE_GATE_NOT_HARD")
-    ten_dims = ((quality.get("ten_chapter_server_codex_review") or {}).get("semantic_dimensions") or [])
-    if "chapter_title_quality" not in ten_dims:
-        errors.append("CHAPTER_TITLE_TEN_CHAPTER_DIMENSION_MISSING")
-    if "chapter_title_quality" not in (isolated_policy.get("review_dimensions") or []):
-        errors.append("CHAPTER_TITLE_ISOLATED_REVIEW_DIMENSION_MISSING")
-    if ((isolated_policy.get("chapter_title_quality") or {}).get("mandatory")) is not True:
-        errors.append("CHAPTER_TITLE_ISOLATED_REVIEW_NOT_MANDATORY")
 
     # Current ruleset must contain active code, not one-off historical patch machinery.
     ruleset_paths = [row.get("path") for row in ruleset.get("required_rule_files") or [] if isinstance(row, dict)]

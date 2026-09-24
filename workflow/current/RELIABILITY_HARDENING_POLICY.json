@@ -1,10 +1,10 @@
 {
   "schema_version": "1.3",
-  "workflow_version": "4.1.0",
+  "workflow_version": "4.2.0",
   "status": "CANONICAL_ACTIVE",
-  "policy_id": "NOVEL_RELIABILITY_HARDENING_4_0_0_20260911",
+  "policy_id": "NOVEL_RELIABILITY_HARDENING_4_2_0_DRC_FIVE_CHAPTER",
   "active_dynamic_state_source": "PROJECT_STATE_ONLY",
-  "project_registry_role": "STATIC_DISCOVERY_IDENTITY_AND_BRANCH_ROUTING_ONLY",
+  "project_registry_role": "STATIC_DISCOVERY_AND_PROJECT_IDENTITY_ONLY;PRODUCTION_BRANCH_FIELDS_ARE_LEGACY_COMPATIBILITY",
   "state_authority_and_presentation": {
     "dynamic_authority": "工程元数据/PROJECT_STATE.json",
     "human_status_card_role": "DERIVED_DISPLAY_ONLY",
@@ -25,47 +25,46 @@
     ]
   },
   "web_server_quality_handoff": {
-    "web_story_planning_prose_and_semantic_owner": true,
+    "web_story_planning_prose_and_light_self_review_owner": true,
     "server_story_decision_authority": "NONE_IN_WEB_ORIGIN",
     "server_may_modify_prose_in_web_origin": false,
     "normal_sequence": [
-      "WEB_WRITES_SELF_REVIEWS_AND_UPDATES_WORKING_MEMORY",
-      "WEB_COMMITS_CURRENT_BATCH_ONCE",
+      "WEB_WRITES_ONE_CHAPTER",
+      "WEB_SELF_CHECK_MUST_PASS_BEFORE_ADVANCE",
+      "WEB_REPEATS_UNTIL_EXACTLY_FIVE_CHAPTERS_PASS_SELF_CHECK",
+      "DRC_UPLOADS_FIVE_CHAPTERS_AND_WEB_BATCH_PACKAGE_TO_SERVER",
       "SERVER_RUNS_DETERMINISTIC_CHECKS",
-      "SERVER_RUNS_CODEX_ONLY_IF_TEN_CHAPTER_BOUNDARY_AND_ALL_MACHINE_CHECKS_PASS",
-      "SERVER_PROMOTES_ONLY_COMPLETE_TEN_CHAPTER_CYCLE"
+      "SERVER_RUNS_ONE_CONTEXT_ISOLATED_GPT_6_LUNA_MAX_REVIEW",
+      "ON_FINDINGS_WEB_REVISES_SERVER_REVIEW_WORKSPACE_AND_SERVER_RECHECKS",
+      "ON_PASS_SERVER_FORMALIZES_EXACT_FIVE_AND_WRITES_FIVE_CHAPTER_PASS_RESULTS",
+      "SERVER_COMMITS_AND_PUSHES_APPROVED_BATCH_TO_ORIGIN_MAIN",
+      "SERVER_VERIFIES_ORIGIN_MAIN_EXACT_REVIEWED_BLOBS",
+      "WEB_MAY_START_NEXT_BATCH_ONLY_AFTER_PASS_AND_PUSHED"
     ],
-    "mid_cycle_server_to_web_evidence_roundtrip_required": false,
+    "candidate_git_before_server_pass": false,
     "user_intervention_between_normal_steps": "NOT_REQUIRED"
   },
   "dispatcher_worktree_recovery": {
     "clean_diverged_cache": "AUTO_REBUILD_FROM_REMOTE_PRODUCTION_BRANCH",
     "dirty_diverged_cache": "FAIL_CLOSED_PRESERVE_FOR_OPERATOR_REVIEW",
-    "force_push": "FORBIDDEN"
+    "force_push": "FORBIDDEN",
+    "status": "HISTORICAL_COMPATIBILITY_ONLY"
   },
   "web_evidence_binding": {
-    "source": "SERVER_DETERMINISTIC_CURRENT_DRAFT_BYTES",
-    "required_fields": [
-      "raw_sha256",
-      "byte_count",
-      "line_count",
-      "candidate_batch_sha256"
-    ],
-    "bind_after_final_candidate_commit": true,
-    "draft_change_invalidates_downstream_evidence": true,
-    "repair_order": [
-      "chapter_review_receipts",
-      "project_requirements_compliance",
-      "web_session_handoff",
-      "isolated_review"
-    ]
+    "source": "SERVER_RECEIVED_DRC_BATCH_BYTES",
+    "base_main_commit_required": true,
+    "server_recomputes_exact_chapter_sha256": true,
+    "web_self_check_is_non_authoritative": true,
+    "web_self_check_pass_declaration_required": true,
+    "server_review_binds_exact_received_bytes": true,
+    "post_push_exact_blob_verification_required": true
   },
   "server_runtime": {
-    "repository_managed_environment": "server-integration/systemd/novel-production-dispatcher.env",
-    "ff_only_source_refresh_before_dispatch": true,
-    "runtime_preflight_required": true,
-    "stale_unit_contract_code": "SERVER_RUNTIME_OUTDATED:DISPATCHER_UNIT_CONTRACT",
-    "unit_contract_policy": "INDEPENDENT_FROM_WORKFLOW_PATCH_VERSION"
+    "current_entrypoint": "scripts/novel_automation/server_batch_intake.py",
+    "legacy_dispatcher_units": "DISABLED",
+    "git_polling": "DISABLED",
+    "source_baseline": "origin/main",
+    "one_review_workspace_per_project": true
   },
   "workflow_upgrade_migration": {
     "policy_ref": "workflow/current/WORKFLOW_MIGRATION_POLICY.json",
@@ -83,9 +82,9 @@
     "same_candidate_failure_must_not_repeat_model_invocation": true,
     "breaker_default": "MANUAL_RESET_REQUIRED",
     "breaker_state_must_be_server_local": true,
-    "owner_approved_web_chatgpt_fallback": true,
-    "fallback_must_not_impersonate_codex_or_claim_context_isolation": true,
-    "fallback_requires_exact_candidate_hash_binding": true
+    "web_chatgpt_fallback_for_4_2_server_review": false,
+    "required_default_model": "gpt-6-luna",
+    "required_default_reasoning_effort": "max"
   },
   "production_maintenance_boundary": {
     "production_goal": "VALIDATE_AND_PROMOTE_CURRENT_NOVEL_MATERIAL",
@@ -100,11 +99,10 @@
   },
   "promotion_main_integration_gate": {
     "required": true,
-    "success_condition": "PROMOTED_COMMIT_IS_REACHABLE_FROM_ORIGIN_MAIN",
-    "verification_timing": "AFTER_REMOTE_MAIN_PUSH_BEFORE_REPORTING_PROMOTION_SUCCESS",
-    "missing_from_main": "FAIL_CLOSED_RETRY_REQUIRED",
-    "force_push_forbidden": true,
-    "reason": "A formal promotion is incomplete until the exact promoted commit is present in canonical origin/main."
+    "success_condition": "ORIGIN_MAIN_EQUALS_APPROVED_COMMIT_AND_CONTAINS_EXACT_REVIEWED_FORMAL_BLOBS",
+    "verification_timing": "AFTER_REMOTE_MAIN_PUSH_BEFORE_REPORTING_PASS_AND_PUSHED",
+    "missing_or_mismatched": "FAIL_CLOSED_RETRY_REQUIRED",
+    "force_push_forbidden": true
   },
   "post_incident_recurrence_review": {
     "required_after_problem_is_resolved": true,
@@ -120,30 +118,28 @@
     "one_off_external_failure": "DOCUMENT_AND_CONTINUE_WITHOUT_FORCED_WORKFLOW_CHANGE"
   },
   "non_degradable_baselines": [
-    "exact_current_text_hash_binding",
+    "server_review_exact_current_text_hash_binding",
     "no_forged_human_platform_server_or_model_evidence",
     "no_force_push_or_destructive_overwrite",
-    "git_remote_advance_and_atomic_promotion_safety",
+    "post_pass_git_main_exact_blob_verification",
     "explicit_publication_authorization_required"
   ],
   "promotion_atomicity": {
-    "remote_commit_only_after_full_finalize": true,
-    "project_tree_rollback_on_failure": true,
-    "state_stage_evidence_transaction_integrity_postcheck_required": true
+    "git_commit_only_after_server_review_pass": true,
+    "project_tree_rollback_on_finalize_failure": true,
+    "post_push_origin_main_exact_blob_verification_required": true
   },
   "model_call_budget": {
     "ordinary_chapter_server_codex_calls": 0,
-    "five_chapter_checkpoint_server_codex_calls": 0,
-    "ten_chapter_boundary_normal_server_codex_calls": 1,
-    "opening_ch001_ch003_server_codex_calls": 0,
+    "five_chapter_server_batch_normal_codex_calls": 1,
     "machine_failure_before_codex_result": "DO_NOT_CALL_MODEL",
     "dependency_failure_same_candidate_retry": "FORBIDDEN_UNTIL_RESOLVED"
   },
   "promotion_closure": {
-    "single_preflight_must_discover_all_required_artifacts": true,
-    "finalizer_may_introduce_new_prerequisite_after_preflight": false,
-    "five_chapter_checkpoint_may_promote": false,
-    "ten_chapter_cycle_atomicity": true
+    "batch_size": 5,
+    "server_review_pass_required": true,
+    "git_write_before_review_pass": false,
+    "five_chapter_cycle_atomicity": true
   },
   "project_fault_isolation": {
     "one_project_failure_must_not_mutate_other_projects": true,

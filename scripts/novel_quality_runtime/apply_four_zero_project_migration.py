@@ -158,7 +158,7 @@ def build_four_zero_migration_payloads(
 
     version = _read_json(root / "VERSION.json")
     target_version = str(version.get("canonical_workflow_version") or "")
-    if target_version not in {"4.0.0", "4.1.0"}:
+    if target_version not in {"4.0.0", "4.1.0", "4.2.0"}:
         raise FourZeroMigrationError("MIGRATION_REQUIRES_CANONICAL_FOUR_X_RUNTIME")
     ruleset_id = str(version.get("effective_ruleset_id") or "")
     if not ruleset_id:
@@ -179,7 +179,10 @@ def build_four_zero_migration_payloads(
         raise FourZeroMigrationError("PROJECT_ALREADY_MIGRATED_TO_CURRENT_FOUR_X")
 
     formal_until = int(state.get("formal_until", 0) or 0)
-    if formal_until < 0 or formal_until % 10 != 0:
+    batch_boundary = 5 if target_version == "4.2.0" else 10
+    if formal_until < 0 or formal_until % batch_boundary != 0:
+        if target_version == "4.2.0":
+            raise FourZeroMigrationError(f"FOUR_TWO_MIGRATION_REQUIRES_FORMAL_FIVE_BOUNDARY:{formal_until}")
         raise FourZeroMigrationError(f"FOUR_ZERO_MIGRATION_REQUIRES_FORMAL_TEN_BOUNDARY:{formal_until}")
 
     draft_directory = str(manifest.get("draft_directory") or "草稿")
@@ -189,7 +192,9 @@ def build_four_zero_migration_payloads(
         expected = list(range(formal_until + 1, candidate_numbers[-1] + 1))
         if candidate_numbers != expected:
             raise FourZeroMigrationError("MIGRATION_CANDIDATE_RANGE_NOT_CONTIGUOUS")
-        if candidate_numbers[-1] - formal_until > 10:
+        if candidate_numbers[-1] - formal_until > batch_boundary:
+            if target_version == "4.2.0":
+                raise FourZeroMigrationError("MIGRATION_CANDIDATE_CROSSES_FIVE_CHAPTER_BOUNDARY")
             raise FourZeroMigrationError("MIGRATION_CANDIDATE_CROSSES_TEN_CHAPTER_BOUNDARY")
     last_historical = candidate_numbers[-1] if candidate_numbers else formal_until
     if last_historical < 1:

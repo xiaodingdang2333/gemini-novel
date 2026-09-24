@@ -17,22 +17,57 @@
     "engine_sufficiency_test"
   ],
   "properties": {
-    "schema_version": {"const": "1.0"},
-    "project_id": {"type": "string", "minLength": 1},
-    "workflow_version": {"type": "string", "minLength": 1},
-    "status": {"const": "PASS"},
-    "planning_horizon_words": {"const": 100000},
-    "scope_rule": {"const": "FIRST_100K_ONLY_NOT_TOTAL_BOOK_TARGET"},
+    "schema_version": {
+      "const": "1.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workflow_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "const": "PASS"
+    },
+    "planning_horizon_words": {
+      "const": 100000
+    },
+    "scope_rule": {
+      "const": "FIRST_100K_ONLY_NOT_TOTAL_BOOK_TARGET"
+    },
     "story_engine": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["core_loop", "external_pressure_source", "escalation_rule", "character_cost_rule", "event_over_explanation_rule"],
+      "required": [
+        "core_loop",
+        "external_pressure_source",
+        "escalation_rule",
+        "character_cost_rule",
+        "event_over_explanation_rule"
+      ],
       "properties": {
-        "core_loop": {"type": "string", "minLength": 12},
-        "external_pressure_source": {"type": "string", "minLength": 12},
-        "escalation_rule": {"type": "string", "minLength": 12},
-        "character_cost_rule": {"type": "string", "minLength": 12},
-        "event_over_explanation_rule": {"type": "string", "minLength": 12}
+        "core_loop": {
+          "type": "string",
+          "minLength": 12
+        },
+        "external_pressure_source": {
+          "type": "string",
+          "minLength": 12
+        },
+        "escalation_rule": {
+          "type": "string",
+          "minLength": 12
+        },
+        "character_cost_rule": {
+          "type": "string",
+          "minLength": 12
+        },
+        "event_over_explanation_rule": {
+          "type": "string",
+          "minLength": 12
+        }
       }
     },
     "story_bands": {
@@ -42,14 +77,49 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["band", "dominant_event_chain", "story_state_change", "new_pressure", "payoff_or_reversal", "reader_pull"],
+        "required": [
+          "band",
+          "dominant_event_chain",
+          "story_state_change",
+          "new_pressure",
+          "payoff_or_reversal",
+          "reader_pull"
+        ],
         "properties": {
-          "band": {"type": "string", "enum": ["0-20000", "20000-40000", "40000-60000", "60000-80000", "80000-100000"]},
-          "dominant_event_chain": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 8}},
-          "story_state_change": {"type": "string", "minLength": 12},
-          "new_pressure": {"type": "string", "minLength": 12},
-          "payoff_or_reversal": {"type": "string", "minLength": 12},
-          "reader_pull": {"type": "string", "minLength": 12}
+          "band": {
+            "type": "string",
+            "enum": [
+              "0-20000",
+              "20000-40000",
+              "40000-60000",
+              "60000-80000",
+              "80000-100000"
+            ]
+          },
+          "dominant_event_chain": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 8
+            }
+          },
+          "story_state_change": {
+            "type": "string",
+            "minLength": 12
+          },
+          "new_pressure": {
+            "type": "string",
+            "minLength": 12
+          },
+          "payoff_or_reversal": {
+            "type": "string",
+            "minLength": 12
+          },
+          "reader_pull": {
+            "type": "string",
+            "minLength": 12
+          }
         }
       }
     },
@@ -62,15 +132,28 @@
         "pure_rule_proof_chapter_forbidden",
         "setting_or_rule_proof_must_ride_on_story_event",
         "five_chapter_window_min_irreversible_or_external_event",
-        "ten_chapter_window_requires_multiple_payoffs_not_setup_only"
+        "five_chapter_batch_requires_material_progress_and_payoff_not_setup_only"
       ],
       "properties": {
-        "every_chapter_must_change_story_state": {"const": true},
-        "max_consecutive_analysis_or_experiment_dominant_chapters": {"const": 1},
-        "pure_rule_proof_chapter_forbidden": {"const": true},
-        "setting_or_rule_proof_must_ride_on_story_event": {"const": true},
-        "five_chapter_window_min_irreversible_or_external_event": {"type": "integer", "minimum": 1},
-        "ten_chapter_window_requires_multiple_payoffs_not_setup_only": {"const": true}
+        "every_chapter_must_change_story_state": {
+          "const": true
+        },
+        "max_consecutive_analysis_or_experiment_dominant_chapters": {
+          "const": 1
+        },
+        "pure_rule_proof_chapter_forbidden": {
+          "const": true
+        },
+        "setting_or_rule_proof_must_ride_on_story_event": {
+          "const": true
+        },
+        "five_chapter_window_min_irreversible_or_external_event": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "five_chapter_batch_requires_material_progress_and_payoff_not_setup_only": {
+          "const": true
+        }
       }
     },
     "engine_sufficiency_test": {
@@ -85,12 +168,24 @@
         "first_100k_has_multiple_payoffs_not_only_setup"
       ],
       "properties": {
-        "result": {"const": "PASS"},
-        "can_generate_conflict_without_exposition_only_chapters": {"const": true},
-        "external_actor_can_initiate_events": {"const": true},
-        "protagonist_choices_create_costs": {"const": true},
-        "relationship_or_goal_changes_recur": {"const": true},
-        "first_100k_has_multiple_payoffs_not_only_setup": {"const": true}
+        "result": {
+          "const": "PASS"
+        },
+        "can_generate_conflict_without_exposition_only_chapters": {
+          "const": true
+        },
+        "external_actor_can_initiate_events": {
+          "const": true
+        },
+        "protagonist_choices_create_costs": {
+          "const": true
+        },
+        "relationship_or_goal_changes_recur": {
+          "const": true
+        },
+        "first_100k_has_multiple_payoffs_not_only_setup": {
+          "const": true
+        }
       }
     }
   }

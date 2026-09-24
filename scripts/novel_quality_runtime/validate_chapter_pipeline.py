@@ -146,7 +146,7 @@ def validate_due_reviews(
     project_workflow_version: str,
 ) -> None:
     recorded = transaction.get("due_cycle_reviews")
-    if project_workflow_version in {"4.0.0", "4.1.0"}:
+    if project_workflow_version in {"4.0.0", "4.1.0", "4.2.0"}:
         if recorded != {}:
             fail("FOUR_ZERO_LEGACY_DUE_CYCLE_REVIEW_FORBIDDEN", chapter)
         return
@@ -260,7 +260,7 @@ def validate_contract_and_authorization(
 ) -> dict[str, Any]:
     require_fields(contract, pipeline["current_chapter_task_required_fields"], "CURRENT_TASK_FIELDS_MISSING", chapter)
     require_fields(authorization, pipeline["current_write_authorization_required_fields"], "CURRENT_AUTHORIZATION_FIELDS_MISSING", chapter)
-    if project_workflow_version in {"4.0.0", "4.1.0"}:
+    if project_workflow_version in {"4.0.0", "4.1.0", "4.2.0"}:
         require_fields(
             authorization,
             pipeline["four_zero_write_authorization_required_fields"],
@@ -389,7 +389,7 @@ def _semantic_review_executor_for_chapter(
     *, manifest: dict[str, Any], state: dict[str, Any], chapter: str,
 ) -> str:
     boundary = state.get("migration_boundary") or {}
-    if effective_workflow_version(manifest, state) in {"4.0.0", "4.1.0"}:
+    if effective_workflow_version(manifest, state) in {"4.0.0", "4.1.0", "4.2.0"}:
         first = str(boundary.get("first_current_workflow_chapter") or "")
         try:
             first_number = int(first[2:]) if first.startswith("CH") else 0
@@ -697,7 +697,7 @@ def main() -> None:
     index = read_json(index_path)
     index_entries = {entry["chapter"]: entry for entry in index.get("chapters", [])}
     formal_until = int(state.get("formal_until", 0) or 0)
-    four_zero = project_workflow_version in {"4.0.0", "4.1.0"}
+    four_zero = project_workflow_version in {"4.0.0", "4.1.0", "4.2.0"}
     if int(index.get("formal_until", -1)) != formal_until or len(index_entries) != formal_until:
         fail("EVIDENCE_INDEX_FORMAL_RANGE_MISMATCH", {"state": formal_until, "index": index.get("formal_until"), "entries": len(index_entries)})
 

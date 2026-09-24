@@ -67,6 +67,7 @@ def _build_public_status_card(
     formal_until = int(state.get("formal_until", status_payload.get("formal_until_after", 0)) or 0)
     next_chapter = str(state.get("next_chapter") or f"CH{formal_until + 1:03d}")
     affected_range = status_payload.get("processed_range") or status_payload.get("discovered_range")
+    effective_workflow = str(state.get("workflow_migration_version") or state.get("workflow_version") or "")
 
     if status == "PASS":
         display = "已正式入库"
@@ -81,11 +82,15 @@ def _build_public_status_card(
         user_action = ""
         plain = "候选正文已经交给服务器，正在进行确定性检查；正文尚未正式入库。"
     elif status == "MACHINE_CHECKED":
-        display = "正在写"
-        handler = "网页ChatGPT"
+        display = "正在检查" if effective_workflow == "4.2.0" else "正在写"
+        handler = "服务器" if effective_workflow == "4.2.0" else "网页ChatGPT"
         user_required = False
         user_action = ""
-        plain = "当前候选正文已通过本轮服务器机器检查；尚未到十章正式入库边界，网页端可继续写下一章。"
+        plain = (
+            "当前五章候选正文已通过服务器机器检查，仍需完成本批 Luna/max 隔离强审；审核并推送 main 前网页不得继续下一批。"
+            if effective_workflow == "4.2.0"
+            else "当前候选正文已通过本轮服务器机器检查；尚未到十章正式入库边界，网页端可继续写下一章。"
+        )
     elif status == "IDLE":
         display = "已正式入库"
         handler = "网页ChatGPT"

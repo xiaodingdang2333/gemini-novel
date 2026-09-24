@@ -1,308 +1,67 @@
 {
-  "schema_version": "2.1",
-  "pipeline_id": "DUAL_ENDPOINT_WORKING_MEMORY_TEN_CHAPTER_ATOMIC_PROMOTION",
-  "workflow_version": "4.1.0",
-  "integrity_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
-  "ai_texture_scan_policy_ref": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
-  "prose_authenticity_policy_ref": "workflow/current/CORE_POLICIES.md#正文真实感硬门禁",
-  "isolated_review_policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
-  "project_requirements_policy_ref": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
-  "candidate_fact_packet": {
-    "user_visible_name": "服务器机器检查结果",
-    "source": "SERVER_RECOMPUTED_COMMITTED_CANDIDATE_BYTES",
-    "rule": "网页正文、自审回执和批次工作记忆同批提交；服务器只重新计算客观事实并验证绑定，不再要求一次服务器到网页再回服务器的中间人工交接。"
-  },
+  "schema_version": "3.0",
+  "pipeline_id": "DRC_SERVER_REVIEW_FIVE_CHAPTER_ATOMIC_GIT_PUBLICATION",
+  "workflow_version": "4.2.0",
+  "status": "CANONICAL_ACTIVE",
+  "policy_ref": "workflow/current/WEB_SERVER_BATCH_POLICY.json",
+  "runtime": "scripts/novel_automation/server_batch_intake.py",
   "steps": [
-    "LOAD_PROJECT_STATE_AND_LATEST_LONG_TERM_MEMORY",
-    "LOAD_CURRENT_BATCH_WORKING_MEMORY",
-    "LOAD_LOCKED_MASTER_PLAN_CURRENT_VOLUME_AND_STORY_STAGE",
-    "LOAD_PROJECT_REQUIREMENTS_WHEN_ENABLED",
-    "VERIFY_CURRENT_QUALITY_POLICY_REBASELINE_BEFORE_NEW_4X_PRODUCTION",
-    "CREATE_IMMUTABLE_CHAPTER_TASK_AND_WRITE_AUTHORIZATION",
-    "WEB_READ_LONG_TERM_AND_WORKING_MEMORY_BEFORE_EACH_CHAPTER",
-    "WEB_DRAFT_PROSE",
-    "WEB_SELF_REVIEW_AND_EXTRACT_FACT_DELTA",
-    "WEB_GENERATE_EIGHT_PLUS_DIVERSE_TITLE_CANDIDATES_FROM_FINAL_PROSE",
-    "WEB_SELECT_FINAL_TITLE_AND_PASS_MANDATORY_TITLE_GATE",
-    "WEB_WRITE_HASH_BOUND_CHAPTER_TITLE_REVIEW_RECEIPT",
-    "WEB_APPEND_BATCH_WORKING_MEMORY_BEFORE_NEXT_CHAPTER",
-    "COMMIT_CANDIDATE_PROSE_WEB_SELF_REVIEW_TITLE_REVIEW_AND_WORKING_MEMORY_TO_PRODUCTION_BRANCH",
-    "SERVER_RUN_MANDATORY_CHAPTER_TITLE_DETERMINISTIC_GATE",
-    "SERVER_HARD_BLOCK_FICTION_BODY_PRODUCTION_METADATA_AND_INTERNAL_CHAPTER_IDS",
-    "SERVER_RECOMPUTE_EXACT_BYTES_AND_RUN_ALL_DETERMINISTIC_CHECKS",
-    "SERVER_WRITE_MACHINE_CHECKPOINT_AT_CH003_AND_EVERY_FIVE_CHAPTER_BOUNDARY",
-    "RUN_DETERMINISTIC_PROMOTION_CLOSURE_PREFLIGHT_BEFORE_ANY_TEN_CHAPTER_CODEX_CALL",
-    "REQUIRE_AUDITABLE_PER_CHAPTER_STRUCTURAL_LEDGER_AND_MACRO_REPETITION_VERDICT",
-    "RUN_CALIBRATED_CONTEXT_ISOLATED_CODEX_REVIEW_ONLY_AT_TEN_CHAPTER_BOUNDARY",
-    "IF_CODEX_TARGETED_REVISION_WEB_EDITS_AND_SERVER_RECHECKS_AFFECTED_DEPENDENCIES_AND_CLOSURE_PREFLIGHT",
-    "RUN_POST_REVIEW_PROMOTION_DRY_RUN_USING_THE_SAME_DECLARED_REQUIREMENTS",
-    "ATOMIC_PROMOTION_ONLY_AFTER_COMPLETE_TEN_CHAPTER_QUALITY_CYCLE",
-    "MERGE_BATCH_WORKING_MEMORY_INTO_FORMAL_LONG_TERM_MEMORY",
-    "UPDATE_DERIVED_PLAIN_STATUS_CARD"
+    "WEB_LOAD_LAST_PASS_AND_PUSHED_MAIN_STATE",
+    "WEB_WRITE_FIVE_CHAPTERS_IN_ONE_CONTEXT",
+    "WEB_SELF_CHECK_PASS_AND_FACT_DELTA_REQUIRED_AFTER_EACH_CHAPTER",
+    "SERVER_PREPARE_LOCAL_REVIEW_WORKSPACE_FROM_ORIGIN_MAIN",
+    "DRC_UPLOAD_EXACT_FIVE_CHAPTERS_AND_WEB_BATCH_PACKAGE",
+    "SERVER_DETERMINISTIC_CHECK",
+    "SERVER_CONTEXT_ISOLATED_LUNA_MAX_FULL_REVIEW",
+    "IF_REVISION_REQUIRED_WEB_EDITS_SERVER_WORKSPACE_AND_TARGETED_RECHECK",
+    "ON_PASS_PROMOTE_FIVE_CHAPTERS_AND_MERGE_LONG_TERM_MEMORY",
+    "SERVER_COMMIT_APPROVED_BATCH",
+    "SERVER_PUSH_ORIGIN_MAIN",
+    "VERIFY_ORIGIN_MAIN_EXACT_REVIEWED_BLOBS",
+    "WRITE_FIVE_SERVER_CHAPTER_PASS_RESULTS",
+    "RETURN_PASS_AND_PUSHED_ONLY_WITH_FIVE_CHAPTER_PASS_RESULTS"
   ],
   "normal_user_visible_sequence": [
-    "网页逐章写、自审并完成标题强制门禁",
-    "每五章服务器机器检查",
-    "每十章服务器智能强审",
-    "通过后十章质量周期正式入库"
+    "网页连续写五章并轻量自检",
+    "DRC一次上传五章到服务器",
+    "服务器机器检查 + Luna/max独立审核",
+    "通过后服务器上传Git",
+    "Git验证成功后网页继续下一批"
   ],
-  "normal_user_intervention_between_machine_steps": false,
-  "single_dynamic_state": "工程元数据/PROJECT_STATE.json",
-  "human_status_card_role": "DERIVED_DISPLAY_ONLY",
-  "single_evidence_bundle_pattern": "evidence/CHxxx/CHAPTER_EVIDENCE_BUNDLE.json",
-  "quality_extension_state": "工程元数据/QUALITY_REVIEW_STATE.json",
-  "historical_chapter_policy": "Historical artifacts remain immutable, but any 4.x project with formal prose must obtain a current quality-policy rebaseline over exact formal bytes before the next production chapter.",
-  "new_project_required_artifacts": [
-    "工程元数据/CREATIVE_CORE.json",
-    "项目级要求/",
-    "工程元数据/BOOK_VOICE_CARD.json before CH004",
-    "工程元数据/长期记忆.json before 4.x chapter production",
-    "工程元数据/批次工作记忆.json before 4.x chapter production"
-  ],
-  "current_chapter_task_required_fields": [
-    "workflow_version",
-    "effective_ruleset_id",
-    "project_id",
-    "chapter_id",
-    "title",
-    "chapter_jobs",
-    "master_plan_lock_ref",
-    "volume_plan_ref",
-    "story_stage_ref",
-    "planned_chapter_id",
-    "planned_chapter_summary",
-    "planned_target_length",
-    "plan_alignment_status",
-    "continuity_state_ref",
-    "previous_transaction_ref",
-    "inherited_open_debts",
-    "contract_state",
-    "contract_content_sha256"
-  ],
-  "current_write_authorization_required_fields": [
-    "workflow_version",
-    "effective_ruleset_id",
-    "project_id",
-    "chapter",
-    "immutable_contract_ref",
-    "authorized_contract_sha256",
-    "authorized_state_ref",
-    "authorized_state_fingerprint",
-    "volume_plan_ref",
-    "story_stage_ref",
-    "write_authorized",
-    "result",
-    "created_at"
-  ],
-  "current_chapter_binding_rules": [
-    "task_workflow_and_ruleset_match_project_authority",
-    "task_volume_plan_is_immutable_and_exists",
-    "task_story_stage_contains_chapter",
-    "task_contains_integer_min_max_length_contract",
-    "authorization_binds_exact_task_and_immutable_prewrite_state_snapshot",
-    "evidence_binds_exact_formal_blob_and_current_task",
-    "evidence_exact_metrics_equal_runtime_metrics",
-    "length_contract_passes_or_exact_blob_human_exception_passes",
-    "web_final_semantic_review_binds_server_exact_candidate_fact_packet_before_promotion",
-    "prose_authenticity_semantic_review_rejects_dialogue_transcript_mode_narrative_carrier_deficit_and_padding_only_content",
-    "server_scan_blocks_dialogue_fragmentation_visual_page_fragmentation_and_mechanical_short_qa_chain",
-    "third_party_ai_detector_score_is_observation_only_not_promotion_authority",
-    "quality_extension_passes_before_promotion",
-    "transaction_binds_immutable_before_and_after_state_snapshots",
-    "applicable_project_version_review_evidence_is_recorded",
-    "current_blob_change_invalidates_authorization_evidence_exception_and_quality_receipts",
-    "immutable_task_and_authorization_match_project_workflow_authority_not_runtime_patch",
-    "post_write_evidence_and_transaction_runtime_authority_must_be_in_VERSION_compatible_sets",
-    "applicable_quality_cycle_review_evidence_exists_before_remote_promotion_commit",
-    "promotion_post_validation_failure_restores_pre_promotion_project_tree",
-    "4.x authorization binds exact formal long-term memory and exact prior batch-working-memory prefix read before prose writing",
-    "chapter_task_title_is_working_title_only",
-    "final_title_is_selected_after_full_prose_review",
-    "mandatory_title_review_receipt_binds_exact_candidate_prose_sha256",
-    "final_title_matches_candidate_filename_and_chapter_h1",
-    "title_gate_passes_before_server_machine_check_pass",
-    "ten_chapter_review_includes_directory_level_title_quality",
-    "fiction_body_contains_no_internal_CHxxx_or_production_control_metadata",
-    "ten_chapter_isolated_review_binds_policy_runtime_instruction_context_and_exact_prose_hashes",
-    "ten_chapter_isolated_review_contains_complete_per_chapter_structural_ledger",
-    "surface_variable_customer_or_clue_changes_do_not_excuse_macro_structural_repetition",
-    "4.x_new_production_requires_current_quality_policy_rebaseline",
-    "editing_already_formal_text_requires_exact_proposed_sha_ai_texture_and_isolated_review_revalidation"
-  ],
-  "writing_upload_separation": true,
-  "candidate_validation_never_authorizes_prose": true,
-  "server_quality_autowatch_never_owns_story_or_prose_in_web_origin": true,
-  "public_publish_requires_separate_user_authorization": true,
-  "numeric_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
-  "quality_cycle_policy_ref": "workflow/current/QUALITY_CYCLE_POLICY.json",
+  "web_self_review_formal_authority": false,
+  "server_review_formal_authority": true,
+  "candidate_git_before_server_pass": false,
   "evidence_bundle_models": {
-    "3.0": {
-      "status": "HISTORICAL_IMMUTABLE_COMPATIBILITY"
-    },
-    "3.1": {
+    "4.2": {
       "status": "CURRENT",
       "required_fields": [
         "schema_version",
         "workflow_version",
-        "ruleset_id",
         "project_id",
         "chapter",
-        "draft_ref",
         "formal_ref",
         "formal_utf8_sha256",
-        "contract_ref",
-        "contract_content_sha256",
-        "authorization_ref",
-        "numeric",
-        "semantic_review",
-        "quality_extension",
-        "validation_fingerprint"
-      ],
-      "forbidden_alias_fields": [
-        "formal_path",
-        "task_ref",
-        "review_receipt_ref",
-        "review_receipt_sha256",
-        "length",
-        "semantic",
-        "continuity",
-        "creative_craft",
-        "source_contamination",
-        "quality_extension_evidence",
-        "final_decision"
+        "server_batch_review_ref",
+        "server_batch_review_sha256",
+        "server_chapter_review_ref",
+        "server_chapter_review_sha256",
+        "base_main_commit",
+        "result"
       ]
-    }
-  },
-  "transaction_models": {
-    "3.0": {
-      "status": "HISTORICAL_IMMUTABLE_COMPATIBILITY"
     },
     "3.1": {
       "status": "HISTORICAL_IMMUTABLE_COMPATIBILITY"
     },
-    "3.2": {
-      "status": "CURRENT",
-      "required_fields": [
-        "schema_version",
-        "commit_id",
-        "chapter",
-        "formal_version",
-        "status",
-        "formal_path",
-        "formal_utf8_sha256",
-        "state_before_ref",
-        "state_before_sha256",
-        "state_after_ref",
-        "state_after_sha256",
-        "authorization_ref",
-        "authorization_sha256",
-        "evidence_bundle_ref",
-        "evidence_bundle_sha256",
-        "ledger_ref",
-        "ledger_sha256",
-        "project_state_ref",
-        "workflow_version",
-        "ruleset_id",
-        "due_cycle_reviews"
-      ]
-    }
-  },
-  "ledger_models": {
-    "1.1": {
+    "3.0": {
       "status": "HISTORICAL_IMMUTABLE_COMPATIBILITY"
-    },
-    "1.2": {
-      "status": "CURRENT",
-      "required_fields": [
-        "schema_version",
-        "ledger_id",
-        "chapter",
-        "formal_path",
-        "formal_utf8_sha256",
-        "fact_delta",
-        "open_debts",
-        "semantic_review_ref",
-        "semantic_review_sha256",
-        "semantic_fact_delta_mode",
-        "status"
-      ]
     }
   },
-  "source_evidence_rule": "FORMAL_PASS_MUST_BE_REDERIVED_FROM_ORIGINAL_HASH_BOUND_RECEIPTS",
-  "four_zero_memory_model": {
-    "formal_long_term_memory_ref": "工程元数据/长期记忆.json",
-    "batch_working_memory_ref": "工程元数据/批次工作记忆.json",
-    "web_self_review_updates_working_memory_each_chapter": true,
-    "server_promotion_merges_working_memory_into_formal_memory": true,
-    "selective_old_chapter_reread_on_conflict": true,
-    "formal_long_term_memory_schema_ref": "workflow/current/LONG_TERM_MEMORY.schema.json",
-    "batch_working_memory_schema_ref": "workflow/current/BATCH_WORKING_MEMORY.schema.json",
-    "prewrite_authorization_binds_memory_inputs": true,
-    "batch_prefix_binding_rule": "CHxxx authorization binds the semantic working-memory prefix through CH(xxx-1), using only chapter id plus fact_delta. Draft/review provenance is validated independently for each chapter, so unchanged fact_delta does not invalidate later authorizations while changed fact_delta does.",
-    "dependency_invalidation_rule": "A changed chapter always invalidates its own draft/review/working-memory evidence. Later chapter authorizations are invalidated only when the prior semantic memory projection (chapter plus fact_delta) changes.",
-    "prewrite_recent_prose_binding": "Every 4.x write authorization binds the exact last up-to-10 formal chapter blob set and every prior candidate prose blob in the current ten-chapter cycle.",
-    "prose_dependency_invalidation_rule": "If prior prose bytes change, later prewrite authorizations that read those bytes become stale even when fact_delta is unchanged; semantic-memory hashes remain valid when their fact_delta projection is unchanged."
-  },
-  "formal_quality_cycle": {
-    "size": 10,
-    "machine_checkpoint_every": 5,
-    "codex_review_every": 10,
-    "opening_machine_checkpoint": 3,
-    "promotion_only_at_cycle_end": true,
-    "deterministic_promotion_closure_preflight_before_codex": true,
-    "post_review_dry_run_may_not_introduce_new_requirements": true,
-    "quality_policy_epoch_rebaseline_before_next_production": true,
-    "four_x_web_fallback_may_replace_server_review": false
-  },
-  "four_zero_write_authorization_required_fields": [
-    "long_term_memory_ref",
-    "long_term_memory_sha256",
-    "batch_working_memory_ref",
-    "batch_working_memory_prefix_sha256",
-    "batch_working_memory_read_through",
-    "memory_inputs_read_before_write",
-    "recent_formal_prose_sha256",
-    "prior_candidate_prose_sha256"
-  ],
-  "chapter_title_gate_policy_ref": "workflow/current/CHAPTER_TITLE_GATE.json",
-  "chapter_task_title_semantics": {
-    "task_title_role": "WORKING_TITLE_ONLY",
-    "working_title_may_differ_from_final_title": true,
-    "final_title_source": "POST_PROSE_CHAPTER_TITLE_GATE",
-    "final_title_must_be_fixed_before_candidate_commit": true
-  },
-  "reader_experience_binding": {
-    "activation": "STORY_STAGE_WORKFLOW_VERSION_4_1_0_OR_LATER",
-    "historical_contract_retroactive_requirement": false,
-    "stage_card_directory": "L2_读者体验",
-    "required_contract_fields": [
-      "reader_experience_ref",
-      "stage_payoff_role",
-      "reader_state_change_target"
-    ],
-    "allowed_stage_payoff_roles": [
-      "SETUP",
-      "PRESSURE",
-      "CLUE",
-      "MISDIRECTION",
-      "PARTIAL_PAYOFF",
-      "CORE_PAYOFF",
-      "AFTERMATH",
-      "NEXT_EXPECTATION"
-    ],
-    "descriptive_stage_payoff_roles_allowed": true,
-    "descriptive_stage_payoff_role_format": "UPPER_SNAKE_CASE",
-    "descriptive_stage_payoff_role_max_length": 80,
-    "descriptive_stage_payoff_role_requires_controlled_function_token": true,
-    "self_review_requires_reader_state_change": true,
-    "five_chapter_check": "DETERMINISTIC_BINDING_AND_COMPLETENESS_ONLY",
-    "ten_chapter_check": "SEMANTIC_EXPECTATION_PAYOFF_AND_STAGE_REPETITION_WITHIN_EXISTING_REVIEW_CALL"
-  },
-  "formal_edit_policy": {
-    "approval_schema": "workflow/current/FORMAL_EDIT_APPROVAL.schema.json",
-    "revalidation_schema": "workflow/current/FORMAL_EDIT_REVALIDATION.schema.json",
-    "revalidation_runtime": "scripts/novel_automation/formal_edit_revalidation.py",
-    "git_gate_runtime": "scripts/novel_automation/formal_change_gate.py",
-    "conversation_only_evidence_forbidden": true
+  "next_batch_gate": {
+    "batch_status": "PASS_AND_PUSHED",
+    "origin_main_verified": true,
+    "server_chapter_results": {
+      "count": 5,
+      "required_result": "PASS"
+    }
   }
 }

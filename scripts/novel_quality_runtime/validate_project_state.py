@@ -33,11 +33,12 @@ def fail(code: str, detail: object = None) -> None:
 
 
 def _production_progress_until(*, state_version: str, formal_until: int, draft_until: int, book_complete: bool = False) -> int:
-    if book_complete or state_version not in {"4.0.0", "4.1.0"}:
+    if book_complete or state_version not in {"4.0.0", "4.1.0", "4.2.0"}:
         return formal_until
     if draft_until < formal_until:
         raise ValueError("DRAFT_UNTIL_BEFORE_FORMAL")
-    if draft_until - formal_until > 10:
+    max_candidate_window = 5 if state_version == "4.2.0" else 10
+    if draft_until - formal_until > max_candidate_window:
         raise ValueError("FOUR_ZERO_CANDIDATE_WINDOW_EXCEEDED")
     return draft_until
 
@@ -214,13 +215,23 @@ def main() -> None:
         migration_ref = state.get("workflow_migration_ref")
         if not migration_ref or not (project / migration_ref).is_file(): fail("WORKFLOW_MIGRATION_RECEIPT_MISSING", migration_ref)
         receipt = read_json(project / migration_ref)
-        if receipt.get("project_id") != state.get("project_id") or receipt.get("to_workflow") != state_version: fail("WORKFLOW_MIGRATION_RECEIPT_VERSION_MISMATCH")
+        receipt_from = receipt.get("from_workflow") or receipt.get("from_workflow_version")
+        receipt_to = receipt.get("to_workflow") or receipt.get("to_workflow_version")
+        historical_version = str(state.get("workflow_version") or static.get("workflow_version") or "")
+        if (
+            receipt.get("project_id") != state.get("project_id")
+            or receipt_from != historical_version
+            or receipt_to not in compatible_versions
+            or receipt.get("migration_boundary") != boundary
+        ):
+            fail("WORKFLOW_MIGRATION_RECEIPT_VERSION_MISMATCH")
         if origin_ref: fail("PROJECT_CANNOT_HAVE_BOTH_MIGRATION_AND_CURRENT_ORIGIN")
     elif origin_ref:
         origin_path = project / str(origin_ref)
         if not origin_path.is_file(): fail("CURRENT_ORIGIN_RECEIPT_MISSING", origin_ref)
         origin = read_json(origin_path)
-        if origin.get("receipt_type") != "CURRENT_WORKFLOW_PROJECT_ORIGIN" or origin.get("project_id") != state.get("project_id") or origin.get("workflow_version") != state_version or origin.get("first_current_workflow_chapter") != "CH001" or origin.get("created_from_current_workflow") is not True: fail("CURRENT_ORIGIN_RECEIPT_INVALID")
+        historical_version = str(state.get("workflow_version") or static.get("workflow_version") or state_version)
+        if origin.get("receipt_type") != "CURRENT_WORKFLOW_PROJECT_ORIGIN" or origin.get("project_id") != state.get("project_id") or origin.get("workflow_version") != historical_version or origin.get("first_current_workflow_chapter") != "CH001" or origin.get("created_from_current_workflow") is not True: fail("CURRENT_ORIGIN_RECEIPT_INVALID")
     elif formal_until > 0 or rank >= 7:
         fail("PROJECT_WITHOUT_MIGRATION_OR_CURRENT_ORIGIN_RECEIPT")
 

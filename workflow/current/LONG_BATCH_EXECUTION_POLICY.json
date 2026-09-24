@@ -1,117 +1,40 @@
 {
-  "schema_version": "2.3",
-  "policy_id": "LONG_BATCH_EXECUTION_DUAL_ENDPOINT_4_1_0",
-  "workflow_version": "4.1.0",
+  "schema_version": "3.0",
+  "policy_id": "DRC_FIVE_CHAPTER_BATCH_EXECUTION_4_2_0",
+  "workflow_version": "4.2.0",
   "status": "CANONICAL_EXECUTION_POLICY",
-  "applies_to": "ALL_CURRENT_AND_MIGRATED_NOVEL_PROJECTS",
-  "quality_ruleset_relationship": "EXECUTION_TRANSPORT_ONLY_DOES_NOT_WEAKEN_CURRENT_QUALITY_GATES",
-  "branch_policy_ref": "workflow/current/UNIQUE_PRODUCTION_BRANCH_POLICY.json",
-  "long_task": {
-    "minimum_chapter_count": 6,
-    "default_batch_size": 5,
-    "one_book_one_production_branch": true,
-    "one_task_one_branch": false,
-    "one_task_one_pull_request": false,
-    "task_branch_creation": false,
-    "task_pull_request_creation": false,
-    "open_draft_pull_request_immediately": false,
-    "full_ci_on_registered_production_branch": true,
-    "full_ci_only_when_pull_request_ready": false,
-    "auto_merge_after_required_ci_passes": false,
-    "delete_task_branch_after_pull_request_closed": false,
-    "each_chapter_keeps_independent_task_authorization_evidence_and_transaction": true,
-    "batch_commit_does_not_merge_chapter_evidence": true
+  "batch": {
+    "size": 5,
+    "exact": true,
+    "web_same_context_required": true,
+    "each_chapter_self_check_must_pass_before_advance": true,
+    "server_pass_and_push_required_before_next": true,
+    "five_server_chapter_pass_results_required_before_next": true
   },
-  "git_transport": {
-    "mode": "GITHUB_GIT_DATA_API",
-    "batch_target": "REGISTERED_ACTIVE_PRODUCTION_BRANCH",
-    "per_batch_sequence": [
-      "CREATE_BLOBS",
-      "CREATE_TREE_FROM_CURRENT_PRODUCTION_TREE",
-      "CREATE_ONE_COMMIT_FOR_BATCH",
-      "MOVE_REGISTERED_PRODUCTION_BRANCH_REF"
-    ],
-    "forbid_per_file_commits_for_long_tasks": true,
-    "forbid_unrelated_third_party_file_transfer": true,
-    "forbid_task_branch_creation": true,
-    "batch_commit_message_pattern": "<project-id>: CHxxx-CHyyy batch"
+  "transport": {
+    "web_to_server": "REMOTE_DESKTOP_COMMANDER_DIRECT",
+    "candidate_git_transport": "FORBIDDEN",
+    "server_to_git_after_pass": "DIRECT_PUSH_ORIGIN_MAIN",
+    "git_autowatch": "DISABLED"
   },
-  "context_window": {
-    "recent_full_chapter_count": 5,
-    "hot_state_refresh_every_chapters": 5,
-    "web_session_handoff_every_chapters_for_new_projects": 0,
-    "volume_deep_review_at_volume_end": true,
-    "full_book_review_every_chapters": 100,
-    "reload_all_historical_prose_for_normal_continuation": false,
-    "required_current_context": [
-      "VERSION_AND_CURRENT_RULESET",
-      "PROJECT_STATE",
-      "LOCKED_MASTER_PLAN",
-      "CURRENT_VOLUME_PLAN",
-      "CURRENT_STORY_STAGE",
-      "PROJECT_REQUIREMENTS_WHEN_ENABLED",
-      "BOOK_VOICE_CARD_WHEN_AVAILABLE",
-      "HOT_STATE",
-      "PREVIOUS_FORMAL_CHAPTER",
-      "FACT_LEDGER",
-      "OPEN_DEBTS",
-      "CHARACTER_KNOWLEDGE_BOUNDARIES",
-      "FORESHADOWING_REGISTRY",
-      "LONG_TERM_MEMORY",
-      "BATCH_WORKING_MEMORY"
-    ],
-    "machine_checkpoint_every_chapters": 5,
-    "server_codex_review_every_chapters": 10,
-    "volume_deep_review_owner": "WEB_CHATGPT",
-    "hundred_chapter_review_folded_into_due_ten_chapter_codex": true
-  },
-  "branch_lifecycle": {
-    "default_branch": "main",
-    "active_task_definition": "REGISTERED_ACTIVE_PRODUCTION_BRANCH",
-    "registered_active_production_branches_source": "workflow/PROJECT_REGISTRY.json",
-    "allowed_non_default_branches_when_idle": "REGISTERED_ACTIVE_PRODUCTION_BRANCHES_ONLY",
-    "allowed_non_default_branches_while_running": "REGISTERED_ACTIVE_PRODUCTION_BRANCHES_ONLY",
-    "temporary_task_branch_action": "FORBIDDEN_AND_DELETE_AFTER_SHA_VERIFIED_MIGRATION",
-    "registered_active_production_branch_action": "KEEP_UNTIL_PROJECT_INACTIVE_OR_REBOUND",
-    "stale_branch_sweep": "KEEP_MAIN_REGISTERED_ACTIVE_PRODUCTION_BRANCHES_AND_OPEN_NON_NOVEL_PULL_REQUEST_HEADS_ONLY",
-    "new_unregistered_branch_grace_minutes": 30
-  },
-  "publication": {
-    "default_mode": "MANUAL_USER_UPLOAD",
-    "auto_upload_to_drafts": false,
-    "publication_readiness_is_not_a_prose_quality_blocker": true,
-    "upload_source_must_be_formal_validated_exact_blob": true,
-    "public_publish_requires_separate_user_authorization": true
+  "web_context": {
+    "load_from_git_once_per_batch": true,
+    "recent_full_formal_chapters": 5,
+    "maintain_in_memory_batch_fact_delta_each_chapter": true,
+    "cross_session_unsubmitted_batch_forbidden": true,
+    "on_context_loss": "RESTART_FROM_LAST_APPROVED_MAIN_BOUNDARY"
   },
   "server_codex": {
-    "server_writing_requires_explicit_user_authorization": true,
-    "isolated_quality_review_authorized_by_workflow_and_project_manifest": true,
+    "review_every_chapters": 5,
     "isolated_quality_review_may_modify_prose": false,
-    "isolated_quality_review_requires_calibration": true,
-    "isolated_quality_review_uses_whitelist_packet_only": true,
-    "review_every_chapters": 10,
-    "ordinary_chapter_review_forbidden": true,
-    "opening_ch001_ch003_review_forbidden": true,
-    "five_chapter_review_forbidden": true,
-    "story_stage_end_extra_call_forbidden": true,
-    "major_rewrite_extra_full_review_forbidden": true
+    "ordinary_per_chapter_call_forbidden": true,
+    "model": "gpt-6-luna",
+    "reasoning": "max"
   },
-  "fallback": {
-    "small_task_max_chapters": 5,
-    "small_task_may_use_contents_api": true
-  },
-  "chapter_memory_cycle": {
-    "read_long_term_memory_before_every_chapter": true,
-    "read_batch_working_memory_before_every_chapter": true,
-    "append_fact_delta_after_every_web_self_review": true,
-    "next_chapter_may_not_start_before_working_memory_update": true,
-    "full_historical_prose_reload_required": false,
-    "historical_prose_selective_reread_on_memory_conflict": true
-  },
-  "formal_quality_cycle": {
-    "size": 10,
-    "five_chapter_checkpoint_promotes_formal_prose": false,
-    "ten_chapter_codex_pass_required_for_promotion": true,
-    "promotion_is_atomic_for_current_quality_cycle": true
+  "git": {
+    "approved_history_branch": "main",
+    "production_branch_transport": "DEPRECATED_NOT_USED",
+    "web_git_writes": "FORBIDDEN",
+    "server_commit_scope": "ONE_APPROVED_FIVE_CHAPTER_BATCH"
   }
 }

@@ -55,8 +55,13 @@ def test_machine_entry_exposes_current_execution_policies() -> None:
     machine = read_json(ROOT / "workflow/current/WORKFLOW_CURRENT.json")
     assert machine["reliability_hardening"]["promotion_remote_atomicity"] is True
     assert machine["reliability_hardening"]["promotion_post_validation"] is True
-    assert machine["production_branch_policy"]["latest_main_required_before_promotion"] is True
-    assert machine["production_branch_policy"]["main_integration_method"] == "FAST_FORWARD_ONLY"
+    assert machine["production_branch_policy"]["status"] == "HISTORICAL_DEPRECATED_FOR_4_2_0"
+    assert machine["production_branch_policy"]["web_candidate_transport"] == "FORBIDDEN"
+    assert machine["server_write_policy"]["candidate_source"] == "DRC_DIRECT_UPLOAD"
+    assert machine["server_write_policy"]["git_write_before_review_pass"] is False
+    assert machine["server_write_policy"]["git_target_after_pass"] == "origin/main"
+    assert machine["execution_scale"]["batch"]["size"] == 5
+    assert machine["execution_scale"]["server_quality_cycle"]["every_chapters"] == 5
 
 
 def _run(command: list[str]) -> None:
@@ -72,7 +77,8 @@ def main() -> None:
     test_machine_entry_has_two_to_three_options_and_four_decisions()
     test_machine_entry_exposes_current_execution_policies()
     _run([sys.executable, "tests/novel_automation/test_promotion_preflight.py"])
-    _run([sys.executable, "scripts/novel_automation/ci_pending_promotion_preflight.py", "."])
+    _run([sys.executable, "scripts/novel_quality_runtime/test_long_batch_execution_policy.py"])
+    _run([sys.executable, "tests/novel_automation/test_server_batch_intake.py"])
     print("workflow regression tests passed")
 
 

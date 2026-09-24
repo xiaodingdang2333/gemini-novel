@@ -45,13 +45,12 @@ def main() -> None:
     ]
     cases.append({"name":"workflow_3_1_quality_authorities_exist","passed":all((root/ref).is_file() for ref in quality_files)})
     title_policy=read_json(root/"workflow/current/CHAPTER_TITLE_GATE.json")
-    title_quality=read_json(root/"workflow/current/QUALITY_CYCLE_POLICY.json").get("per_chapter_title_review") or {}
     title_machine=(read_json(root/"workflow/current/MACHINE_GATES.json").get("gates") or {}).get("CHAPTER_TITLE_QUALITY") or {}
     title_isolated=read_json(root/"workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json")
-    cases.append({"name":"chapter_title_gate_is_mandatory","passed":title_policy.get("mandatory") is True and title_quality.get("mandatory") is True and title_quality.get("minimum_score") == 80 and title_machine.get("owner_override_forbidden") is True})
-    cases.append({"name":"ten_chapter_review_requires_title_quality","passed":"chapter_title_quality" in (title_isolated.get("review_dimensions") or [])})
+    cases.append({"name":"chapter_title_gate_is_mandatory","passed":(title_policy.get("server_deterministic_gate") or {}).get("mandatory") is True and (title_policy.get("server_five_chapter_semantic_gate") or {}).get("mandatory") is True and title_machine.get("owner_override_forbidden") is True and "chapter_title_quality" in (title_isolated.get("review_dimensions") or [])})
+    cases.append({"name":"five_chapter_review_requires_title_quality","passed":"chapter_title_quality" in (title_isolated.get("review_dimensions") or [])})
     policy=read_json(root/"workflow/current/LONG_BATCH_EXECUTION_POLICY.json"); codex=policy.get("server_codex") or {}
-    cases.append({"name":"isolated_reviewer_is_calibrated_non_writing_boundary","passed":codex.get("isolated_quality_review_requires_calibration") is True and codex.get("isolated_quality_review_may_modify_prose") is False and codex.get("server_writing_requires_explicit_user_authorization") is True})
+    cases.append({"name":"isolated_reviewer_is_calibrated_non_writing_boundary","passed":title_isolated.get("calibration_required_for_codex") is True and title_isolated.get("review_may_edit_prose") is False and codex.get("model") == "gpt-6-luna" and codex.get("reasoning") == "max"})
     allowlist=read_json(root/"workflow/current/ACTIVE_WORKFLOW_ALLOWLIST.json")
     active_files={p.name for p in (root/".github/workflows").iterdir() if p.is_file() and p.suffix.lower() in {".yml",".yaml"}}
     cases.append({"name":"active_workflow_set_equals_allowlist","passed":active_files == set(allowlist.get("allowed_workflow_files") or [])})

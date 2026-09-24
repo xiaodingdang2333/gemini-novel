@@ -1,9 +1,9 @@
 {
   "schema_version": "1.1",
   "policy_id": "WORKFLOW_MIGRATION_POLICY_4_0_0",
-  "workflow_version": "4.1.0",
+  "workflow_version": "4.2.0",
   "status": "CANONICAL_ACTIVE",
-  "purpose": "Preserve 3.x/4.0 historical evidence while allowing the canonical 4.1.0 workflow to add reader-experience design prospectively; no historical prose or already locked story stage is rewritten merely for 4.1.0.",
+  "purpose": "Preserve historical evidence while moving current long-novel production to 4.2.0 direct DRC five-chapter server review; candidate Git transport and production-branch polling are historical only.",
   "authority": {
     "project_registry": "workflow/PROJECT_REGISTRY.json",
     "dynamic_state": "project_state_ref from PROJECT_REGISTRY",
@@ -250,5 +250,15 @@
       "runtime_ref": "scripts/novel_quality_runtime/apply_four_zero_project_migration.py",
       "retroactive_stage_backfill_required": false
     }
-  ]
+  ],
+  "current_production_workflow": "4.2.0",
+  "current_transport": "DRC_DIRECT_SERVER_REVIEW_THEN_GIT_MAIN",
+  "legacy_dual_endpoint_rules_status": "HISTORICAL_COMPATIBILITY_ONLY",
+  "new_4_2_migration_rule": {
+    "next_touch_requires_approved_boundary_multiple_of_five": true,
+    "discard_unapproved_legacy_candidate_bytes_unless_owner_explicitly_selects_them": true,
+    "next_new_batch_exact_size": 5,
+    "server_review_every_new_batch": true,
+    "candidate_git_transport": false
+  }
 }

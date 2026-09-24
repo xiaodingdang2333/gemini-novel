@@ -1,127 +1,123 @@
-# Server Integration Contract
+# 服务器集成说明（4.2.0）
 
-This directory defines the Git-based handoff between Web ChatGPT and the server production node.
+本目录定义服务器侧运行、审核与历史兼容契约。
 
-The old custom GPT Action workflow is not part of this contract. Both execution surfaces exchange authoritative state through committed repository files.
+## 当前章节生产入口
 
-## Execution ownership
+4.2.0 不再使用 Git production branch 作为网页到服务器的候选正文传输，也不再用 Git polling/autowatch 触发章节审核。
 
-The user chooses the complete workflow owner by where the new-book or continuation command is issued.
+当前唯一正常 Web-origin 章节路径：
 
-### Web-origin session
+**Web ChatGPT → Remote Desktop Commander 直接上传五章 → 服务器本地 review workspace → 确定性检查 → context-isolated GPT-6 Luna/max → PASS 后正式化 → commit/push origin/main → 精确 blob 校验。**
 
-When the user starts or resumes a book in Web ChatGPT:
+当前入口：
 
-- Web ChatGPT owns story planning, prose generation/revision and semantic editorial decisions.
-- The project's `工程元数据/PROJECT_STATE.json` is the single dynamic project-state authority.
-- The server has no story-decision authority and must not generate or revise prose unless the user explicitly hands over that scope.
+`scripts/novel_automation/server_batch_intake.py`
 
-A registered production branch may use the repository-managed **quality autowatch**. A non-automation business commit on that branch may automatically trigger only this quality path:
+当前策略：
 
-1. bind the exact committed candidate bytes and emit the candidate fact packet;
-2. run deterministic quality/structure/numeric checks;
-3. run calibrated context-isolated Codex review when the current boundary requires it;
-4. validate exact hash-bound evidence;
-5. atomically promote the candidate after every applicable gate passes, including rollback/post-validation safety.
+`workflow/current/WEB_SERVER_BATCH_POLICY.json`
 
-Quality autowatch may write machine receipts, derived ledgers/state artifacts and the derived human status card needed by promotion. It may not create story content, choose story direction, rewrite prose, broaden the candidate range or infer user publication authorization.
+## Web-origin 执行权
 
-Automation-authored receipt commits must not retrigger the quality autowatch.
+用户在网页 ChatGPT 启动或续写小说时：
 
-Separate listener workers may also perform:
+- 网页负责故事规划、正文创作和正文修改；
+- 网页每写完一章先完成轻量自检，PASS 后才进入下一章；
+- 五章必须在同一网页生产上下文中连续完成；
+- 第五章自检 PASS 后，网页一次性通过 DRC 写入服务器 review workspace；
+- 网页不能在服务器 PASS 前把候选正文写入 Git；
+- 服务器没有故事方向决策权，也不得自行修改正文。
 
-- eligible sample-book acquisition and Packet upload;
-- exact READY-authorized Fanqie draft-box upload.
+项目动态状态唯一权威仍是 `工程元数据/PROJECT_STATE.json`。
+## 五章服务器批次
 
-Any other Web-to-server write task requires an explicit named handoff with current-conversation authorization.
+`prepare` 从当前 `origin/main` 建立该小说唯一受管 review workspace，并记录：
 
-### Server-origin session
+- 项目 ID；
+- 项目路径；
+- `base_main_commit`；
+- 当前 `server_approved_until`；
+- 本批精确期望的五章范围。
 
-When the user starts or resumes a book directly in the server Codex session:
+网页随后上传五章草稿和 `工程元数据/WEB_BATCH_PACKAGE.json`。每章包必须包含：
 
-- Server Codex owns the complete end-to-end novel-production workflow.
-- The server may perform market research, sample orchestration, bootstrap, drafting, revision, P0, QA, READY, ledger/state writes, recovery, continuation and draft-upload preparation.
-- The user's server-side command is the session authorization; a separate web-created server-write request is not required for every chapter.
+- chapter；
+- draft_ref；
+- title；
+- `web_self_check.result=PASS`；
+- `web_self_check.completed_before_advance=true`；
+- fact_delta。
 
-Every active handoff must persist `execution_origin`, `execution_owner`, `ownership_started_at` and the entry command/event.
+网页自检声明只证明网页按顺序完成了作者侧检查；它不是正式质量 PASS，不替代服务器审核。
 
-Ownership may change only at a safe checkpoint through an explicit user command or an accepted handoff. Neither side may silently take over an unfinished transaction.
+## 服务器审核
 
-## Candidate fact packet and Web semantic review
+`review` 先做确定性检查。任何机器 HARD 问题都在模型调用前返回。
 
-For Web-origin chapter production, the server derives exact candidate bindings from committed draft bytes. The current machine surface is:
+机器检查通过后，每五章调用一次 context-isolated GPT-6 Luna，reasoning effort = max。审核器只读，不得修改正文。
 
-`audits/WEB_REVIEW_QUEUE.json` → `evidence_binding`
+如果结果为 `REVISION_REQUIRED`：
 
-It records the exact candidate SHA256, byte count, line count and batch binding. Web semantic review must bind to this packet. Any later body edit invalidates downstream body-bound evidence and returns the batch to candidate validation.
+- Git 不写入候选正文；
+- 网页根据 findings 在同一 review workspace 定点修改；
+- 服务器重新计算精确正文哈希并复查；
+- targeted recheck 最多三轮，随后转人工裁决。
+## PASS 与 Git 原子收口
 
-This internal two-pass machine exchange is automatic. The user should experience it simply as **正在检查** unless an actual blocker requires attention.
+服务器强审 PASS 后才允许：
 
-## Sample requests and Packet handoff
+1. 把五章候选复制为正式正文；
+2. 合并五章 fact_delta 到长期记忆；
+3. 更新 PROJECT_STATE；
+4. 为每章写 `evidence/CHxxx/SERVER_CHAPTER_REVIEW_RESULT.json`；
+5. 写批次审核证据；
+6. 将该项目本批改动作为一个 commit；
+7. push `HEAD:main`；
+8. fetch `origin/main` 并确认远端就是批准 commit；
+9. 对五章正式正文逐一验证 Git blob 与审核时 SHA256 完全一致。
 
-Web-origin and server-origin sessions may place eligible sample requests under:
+成功结果必须同时满足：
 
-`sample-requests/pending/<request_id>.json`
+- 五份章节结果全部 `PASS`；
+- 批次状态 `PASS_AND_PUSHED`；
+- `origin_main_verified=true`；
+- 每章最终 Git blob 与服务器审核字节一致。
 
-Every requested book must include title and author. Acquisition automation must declare an allowed legal/access basis and `automation_allowed: true`. Materials that cannot be legally acquired automatically must be marked `manual_material_required`.
+缺任何一项，网页都不能继续下一批。
 
-Server workers write progress and results under:
+## 已停用的旧控制平面
 
-`sample-results/<request_id>/status.json`
+以下旧架构只为历史解释保留，不是当前生产入口：
 
-Allowed committed artifacts include acquisition manifests, normalized Packets, basic statistics and explicitly authorized teardown outputs. Raw copyrighted full text must not be committed unless storage is legally allowed.
+- registered production branch candidate transport；
+- GitHub Git Data API Web batch upload；
+- novel production branch polling/autowatch；
+- parallel branch supervisor；
+- Web semantic review queue / WEB_REVIEW_QUEUE；
+- candidate branch 与服务器 branch 的批次 SHA 对账。
+旧 systemd 单元必须保持 disabled/inactive。可使用：
 
-## Draft-box upload
+`python3 server-integration/runtime/verify_parallel_control_plane.py`
 
-The server continuously listens for upload-ready repository state. It may upload only when all workflow gates are present, including:
+验证停用状态。历史安装脚本 `server-integration/install_parallel_control_plane.sh` 现在是单向 deactivation 命令，不能重新启用旧拓扑。
 
-- exact approved chapter range;
-- exact current Git blob set;
-- READY evidence for that range;
-- a passing project `CREATIVE_CRAFT_PROFILE` and exact-blob sequential Creative Craft review receipt for every chapter to which that profile applies;
-- correct Fanqie account, author identity and book ID;
-- required upload authorization/approval receipt.
+## 其他服务器能力
 
-Draft upload is transport only. The server must never publish, release, schedule publication, alter prose during upload or expand the approved range.
+样本资料处理、平台草稿箱上传等能力与章节五章审核是不同授权域。它们不得借章节审核授权自动执行。
 
-## Server write requests
+草稿箱上传仍必须满足对应账号、作者身份、书籍 ID、精确正式 blob 集和上传授权；上传草稿箱不等于公开发布。
 
-`server-write-requests/pending/` is used only when a Web-origin session explicitly hands a named non-quality task to the server.
+## 安全与真实性
 
-Such a request must satisfy schema version 1.3 and include current-conversation explicit authorization fields.
+服务器不得：
 
-Normal quality autowatch is not a server-write-request queue task; its authority is limited by the registered production branch, committed candidate/evidence state and the canonical quality policy above.
+- 在审核 PASS 前提交候选正文；
+- 强推 Git；
+- 伪造模型、服务器、真人或平台执行证据；
+- 将 Web 自检声明冒充服务器强审；
+- 在 Web-origin 会话自行改写正文或决定故事方向；
+- 将状态卡、回执或 registry 当成独立动态项目状态；
+- 未经授权公开发布小说。
 
-A server-origin session does not require this queue for its normal end-to-end work. When a server-origin request record is used, it must identify `execution_origin: server_codex`, `session_owner: server_codex` and the recorded server-side user entry command.
-
-## Quality evidence
-
-A prose-only or model-written PASS is not machine evidence. The quality executor must actually run the canonical scripts and bind machine evidence to the exact current Git bytes. Semantic PASS remains a reviewer judgment and deterministic code must never synthesize it.
-
-## User-visible status
-
-Machine receipts keep detailed internal codes. The human status card is derived display only and must not become another state authority.
-
-Normal user-facing states are:
-
-- 正在写
-- 正在检查
-- 已正式入库
-
-Exception state:
-
-- 已阻塞
-
-When blocked, user-facing reporting states what happened, the affected chapter/range, who handles the next step and whether user action is required. Raw machine codes remain available for technical diagnosis but are hidden by default.
-
-## Safety
-
-Server tools must not:
-
-- bypass paywalls, login controls, CAPTCHA, DRM or anti-crawl controls;
-- force-push the repository;
-- overwrite the other executor's active transaction;
-- upload without account, identity, range and READY verification;
-- publish or schedule publication;
-- infer story/prose ownership from convenience or from a Git change;
-- treat status cards, receipts or the project registry as a parallel dynamic project-state authority.
+正文或标题一旦作为正式字节进入 `origin/main`，后续任何修改都必须重新经过 exact-byte 服务器检查和独立审核。

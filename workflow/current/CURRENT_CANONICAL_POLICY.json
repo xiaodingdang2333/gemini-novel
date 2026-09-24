@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.1",
-  "workflow_version": "4.1.0",
+  "schema_version": "1.2",
+  "workflow_version": "4.2.0",
   "status": "CANONICAL_ACTIVE",
-  "中文说明": "网页负责故事、正文、逐章自审和逐章工作记忆；服务器负责确定性机器检查、每十章一次独立智能强审和十章质量周期后的原子正式入库。",
+  "中文说明": "网页连续创作五章并维护批次内记忆，通过 DRC 直接上传服务器；服务器每五章机器检查和 Luna/max 隔离强审，PASS 后才推送 origin/main。",
   "dynamic_leaf_allowlist": [
     "system.active_project_id",
     "system.active_project_path",
@@ -17,7 +17,7 @@
     "schema_version": "3.2",
     "repository": "xiaodingdang2333/chatgpt-novel-production-system",
     "system": {
-      "workflow_version": "4.1.0",
+      "workflow_version": "4.2.0",
       "workflow_path": "workflow/current",
       "status": "CANONICAL_ACTIVE",
       "human_entry": "workflow/current/当前流程.md",
@@ -35,8 +35,11 @@
       "canonical_runtime": "scripts/novel_quality_runtime/validate_workflow.py",
       "project_state_runtime": "scripts/novel_quality_runtime/validate_project_state.py",
       "chapter_runtime": "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
-      "quality_extension_runtime": "scripts/novel_automation/quality_extensions.py",
-      "execution_ownership_mode": "ENTRY_SURFACE_SELECTS_SESSION_OWNER"
+      "quality_extension_runtime": "scripts/novel_automation/server_batch_intake.py",
+      "execution_ownership_mode": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
+      "server_batch_policy": "workflow/current/WEB_SERVER_BATCH_POLICY.json",
+      "server_batch_runtime": "scripts/novel_automation/server_batch_intake.py",
+      "legacy_quality_extension_runtime": "scripts/novel_automation/quality_extensions.py"
     },
     "current_task": {
       "status": "ACTIVE",
@@ -62,27 +65,19 @@
     "execution_policy": {
       "entrypoint": "VERSION.json",
       "selection_rule": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
-      "web_origin_scope": "STORY_PLANNING_PROSE_AND_SEMANTIC_DECISION_OWNER",
+      "web_origin_scope": "STORY_PLANNING_PROSE_LIGHT_SELF_CHECK_AND_FIVE_CHAPTER_BATCH_MEMORY",
       "server_capabilities": [
-        "market_sample_book_download",
-        "sample_packet_upload",
-        "candidate_exact_byte_binding",
+        "direct_drc_batch_intake",
         "deterministic_quality_validation",
-        "sparse_context_isolated_codex_review",
-        "atomic_promotion",
-        "fanqie_draft_box_upload"
+        "five_chapter_context_isolated_codex_review",
+        "atomic_formalization",
+        "post_pass_git_main_push",
+        "post_push_exact_blob_verification"
       ],
-      "server_quality_autowatch_scope_web_origin": [
-        "candidate_exact_byte_binding",
-        "deterministic_quality_validation",
-        "five_chapter_machine_checkpoint",
-        "ten_chapter_context_isolated_codex_review_when_due",
-        "evidence_validation",
-        "atomic_promotion_only_after_complete_ten_chapter_quality_cycle"
-      ],
-      "server_quality_autowatch_trigger": "REGISTERED_PRODUCTION_BRANCH_NON_AUTOMATION_BUSINESS_COMMIT",
+      "server_quality_autowatch_scope_web_origin": [],
+      "server_quality_autowatch_trigger": "DISABLED_IN_4_2_0",
       "server_story_decision_authority_web_origin": "NONE",
-      "server_prose_generation_web_origin": "FORBIDDEN_WITHOUT_EXPLICIT_OWNER_HANDOFF",
+      "server_prose_generation_web_origin": "FORBIDDEN",
       "server_other_write_scope_web_origin": "EXPLICIT_NAMED_HANDOFF_REQUIRED",
       "cross_executor_takeover": "SAFE_CHECKPOINT_AND_EXPLICIT_USER_COMMAND_OR_ACCEPTED_HANDOFF_REQUIRED",
       "draft_upload_policy": "READY_VALIDATED_EXACT_RANGE_DRAFT_ONLY_NEVER_AUTO_PUBLISH",
@@ -109,23 +104,24 @@
     "quality_extension": {
       "deterministic_scan_every_candidate_batch": true,
       "isolated_review_boundaries": [
-        10
+        5
       ],
       "legacy_opening_retroactive_block": false,
       "calibration_required": true,
       "isolated_reviewer_may_modify_prose": false,
       "probability_score_forbidden": true,
       "human_reader_claim_forbidden": true,
-      "owner_approved_web_review_fallback": true,
+      "owner_approved_web_review_fallback": false,
       "web_fallback_context_isolated": false,
       "isolated_review_circuit_breaker": "MANUAL_RESET_AFTER_DEPENDENCY_FAILURE",
       "opening_codex_review_required": false,
       "machine_checkpoint_every_chapters": 5,
-      "stable_interval_after_ch010": 10,
       "volume_end_extra_codex_call": false,
-      "hundred_chapter_global_scope_folded_into_ten_chapter_review": true,
+      "hundred_chapter_global_scope_folded_into_due_five_chapter_review": true,
       "long_term_memory_required_before_each_chapter": true,
-      "batch_working_memory_refresh_every_chapter": true
+      "batch_working_memory_refresh_every_chapter": "WEB_IN_MEMORY_UNTIL_FIVE_CHAPTER_UPLOAD",
+      "server_codex_review_every_chapters": 5,
+      "five_server_chapter_pass_results_required_before_next_batch": true
     },
     "project_requirements": {
       "new_projects_directory": "项目级要求",
@@ -135,8 +131,8 @@
       "non_degradable_baselines": [
         "no_plagiarism_or_protected_copying",
         "no_forged_human_platform_server_or_model_evidence",
-        "exact_current_text_hash_binding",
-        "git_remote_advance_and_atomic_promotion_safety",
+        "server_review_exact_current_text_hash_binding",
+        "post_pass_git_exact_blob_verification",
         "no_force_push_or_destructive_overwrite",
         "explicit_publication_authorization_required",
         "no_backdated_project_requirements"
@@ -153,9 +149,11 @@
       "production_maintenance_boundary": "FAIL_CLOSED_TO_MAINTENANCE_REQUIRED_STATUS",
       "same_candidate_model_retry_after_dependency_failure": "FORBIDDEN_UNTIL_BREAKER_RESET",
       "promotion_remote_atomicity": "REQUIRED",
-      "promotion_completion_gate": "PROMOTED_COMMIT_MUST_BE_REACHABLE_FROM_ORIGIN_MAIN_BEFORE_PASS",
+      "promotion_completion_gate": "SERVER_REVIEW_PASS_AND_ORIGIN_MAIN_EXACT_BLOB_VERIFIED",
       "promotion_post_validation": "PROJECT_STATE_CHAPTER_PIPELINE_AND_INTEGRITY_REQUIRED",
-      "promotion_failure_cache_policy": "RESTORE_PROJECT_TREE_BEFORE_RETURNING_ERROR"
+      "promotion_failure_cache_policy": "RESTORE_PROJECT_TREE_BEFORE_RETURNING_ERROR",
+      "production_transport": "DRC_DIRECT_SERVER_REVIEW_THEN_GIT_MAIN",
+      "legacy_git_dispatcher": "DISABLED_NOT_CURRENT_ENTRYPOINT"
     },
     "incident_process_rule": {
       "after_each_resolved_production_problem": "ASSESS_WORKFLOW_CAUSE_AND_RECURRENCE_PREVENTION",

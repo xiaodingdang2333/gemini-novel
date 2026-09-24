@@ -144,7 +144,7 @@ def _is_four_zero_migration_preserved_candidate(
     if not is_four_zero(manifest, project_state):
         return False
     migrated_to = str(project_state.get("workflow_migration_version") or "")
-    if migrated_to not in {"4.0.0", "4.1.0"}:
+    if migrated_to not in {"4.0.0", "4.1.0", "4.2.0"}:
         return False
     if str(project_state.get("workflow_version") or "") == migrated_to:
         return False

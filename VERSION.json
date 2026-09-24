@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
-  "canonical_workflow_version": "4.1.0",
-  "release_type": "PATCH",
+  "canonical_workflow_version": "4.2.0",
+  "release_type": "MINOR",
   "released_at": "2026-09-24",
   "version_authority": "VERSION.json",
   "workflow_storage_path": "workflow/current",
@@ -9,7 +9,7 @@
   "machine_entry": "workflow/current/WORKFLOW_CURRENT.json",
   "machine_entry_中文说明": "当前流程机器定义，仅供程序兼容；用户默认阅读 workflow/current/当前流程.md",
   "effective_ruleset_manifest": "workflow/current/EFFECTIVE_RULESET.json",
-  "effective_ruleset_id": "NOVEL_WORKFLOW_4_1_0_EFFECTIVE_RULESET_20260924_MACRO_STRUCTURAL_HARDENING",
+  "effective_ruleset_id": "NOVEL_WORKFLOW_4_2_0_DRC_SERVER_REVIEW_FIVE_CHAPTER",
   "chinese_first_policy": "workflow/current/中文优先规范.json",
   "chinese_first_policy_human": "workflow/current/中文优先规范.md",
   "chinese_first_policy_effective_at": "2026-09-03T09:51:00+08:00",
@@ -18,11 +18,11 @@
   "canonical_runtime_entry": "scripts/novel_quality_runtime/validate_workflow.py",
   "canonical_chapter_runtime": "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
   "canonical_project_state_runtime": "scripts/novel_quality_runtime/validate_project_state.py",
-  "previous_canonical_version": "4.0.0",
-  "compatibility": "COMPATIBLE_MINOR_UPGRADE_WITH_PROSPECTIVE_READER_EXPERIENCE_STAGE_GATE",
+  "previous_canonical_version": "4.1.0",
+  "compatibility": "CURRENT_TRANSPORT_REDESIGN_WITH_LEGACY_4X_HISTORY_COMPATIBILITY",
   "intent_routing": {
     "long_novel": {
-      "workflow_version": "4.1.0",
+      "workflow_version": "4.2.0",
       "pointer": "CURRENT.json",
       "status": "CANONICAL_ACTIVE",
       "status_中文": "当前正式启用"
@@ -40,7 +40,7 @@
   },
   "minor_features": [
     "run deterministic AI-texture and cross-chapter repetition scans on every candidate batch",
-    "preserve calibrated context-isolated server Codex sparse-review behavior only for compatible unmigrated 3.x projects; 4.x server Codex runs only at ten-chapter quality boundaries",
+    "preserve historical review evidence for older projects while current 4.2.0 runs one isolated server review for every five-chapter batch",
     "bind all quality-extension evidence to exact candidate hashes and atomic formal promotion",
     "add project-specific requirement directories for novels created under the 3.1.x new-project quality family",
     "allow project creative rules to override generic creative defaults while preserving seven non-degradable truth and safety baselines",
@@ -50,9 +50,14 @@
     "add a stage-level reader-experience card that bridges the seven-step plot structure to per-chapter reader promises without changing the seven steps",
     "require 4.1.0 story stages to declare core expectation, progression signals, emotional target, stage payoff and next expectation before chapter tasks",
     "bind 4.1.0 chapter contracts to a stage payoff role and a concrete reader-state-change target",
-    "audit expectation-to-payoff progression and repeated stage structures inside the existing five/ten-chapter quality cycle without adding model calls",
+    "audit expectation-to-payoff progression and repeated stage structures inside the current five-chapter quality cycle without adding model calls",
     "keep genre delivery adaptive: mystery may use abnormality-information-gap-truth payoff while growth fiction may use pressure-growth-payoff, with no universal hidden-trump-card template",
-    "add anti-formula safeguards forbidding mandatory per-chapter reversals, mandatory hidden trump cards, mandatory crowd-shock reactions and artificial answer delay"
+    "add anti-formula safeguards forbidding mandatory per-chapter reversals, mandatory hidden trump cards, mandatory crowd-shock reactions and artificial answer delay",
+    "replace web-to-Git-to-server candidate transport with direct DRC five-chapter server intake",
+    "run one read-only GPT-6 Luna/max independent review for every five-chapter batch",
+    "write Git only after server PASS and require exact post-push blob verification",
+    "make web self-review lightweight and non-authoritative while preserving in-batch continuity memory",
+    "disable production-branch polling/autowatch as the current novel production entrypoint"
   ],
   "patch_features": [
     "automatically rebuild clean diverged dispatcher cache worktrees while preserving dirty caches fail-closed",
@@ -62,7 +67,7 @@
     "require a post-incident recurrence review after production problems are resolved and require explicit user approval before canonical workflow changes",
     "preserve 3.1.0 new-project quality gates under the 3.1.1 patch release",
     "open a server-local circuit breaker after isolated-review executor dependency failures so the same candidate does not repeatedly consume model quota",
-    "allow an explicitly owner-approved hash-bound Web ChatGPT sparse-review fallback while truthfully recording that it is not context-isolated and is not Codex",
+    "historical pre-4.2 releases allowed an owner-approved Web fallback; 4.2.0 forbids Web fallback from satisfying server isolated-review authority",
     "separate chapter production recovery from canonical workflow maintenance so unknown defects fail closed with maintenance-required status instead of expanding into open-ended self-repair",
     "validate immutable prewrite artifacts against project authority instead of forcing the active runtime patch onto historical evidence",
     "make formal promotion remote-atomic across project cursors, story-stage rollover, evidence bundle completion, ledgers, transactions, evidence index, continuity, numeric integrity and post-validation",
@@ -80,9 +85,9 @@
     "make Chinese the default human-facing language for workflow files, new-project readable artifacts and user-visible statuses while preserving English only where machine compatibility requires it",
     "require all future workflow updates to inherit the Chinese-first policy unless the user explicitly approves changing that policy",
     "hard-block internal CHxxx and production-control metadata from publishable fiction bodies",
-    "require auditable per-chapter structural ledgers in ten-chapter server reviews and reject macro report/casebook/dossier repetition",
+    "require auditable per-chapter structural ledgers in five-chapter server reviews and reject macro report/casebook/dossier repetition",
     "bind isolated-review PASS to current policy runtime instruction context and exact prose hashes",
-    "exclude prior ten-chapter PASS verdicts from FULL_REVIEW context to prevent quality anchoring",
+    "exclude prior batch PASS verdicts from FULL_REVIEW context to prevent quality anchoring",
     "keep production-metadata and macro-structural defects reopenable as HARD invariants during targeted recheck",
     "require current-policy exact-byte rebaseline before any 4.x project with formal prose continues production",
     "forbid Web fallback from satisfying 4.x server isolated-review authority",
@@ -91,7 +96,7 @@
   "historical_records_policy": "Existing project receipts, past audit filenames and committed chapter evidence are immutable historical records and are not renamed, including for localization.",
   "completed_task_workflow_policy": "Completed project-specific, chapter-range, batch, migration, export and hotfix workflows are archived by Git history and do not remain active GitHub Actions.",
   "forbidden_parallel_versioning": true,
-  "workflow_family_rule": "Only one active version is allowed inside each workflow family. Long-novel 4.1.0 and short-story 1.0 are separate intent-routed workflow families.",
+  "workflow_family_rule": "Only one active version is allowed inside each workflow family. Long-novel 4.2.0 and short-story 1.0 are separate intent-routed workflow families.",
   "compatible_project_workflow_versions": [
     "3.0.1",
     "3.1.0",
@@ -100,7 +105,8 @@
     "3.1.3",
     "3.1.4",
     "4.0.0",
-    "4.1.0"
+    "4.1.0",
+    "4.2.0"
   ],
   "new_project_quality_workflow_versions": [
     "3.1.0",
@@ -109,7 +115,8 @@
     "3.1.3",
     "3.1.4",
     "4.0.0",
-    "4.1.0"
+    "4.1.0",
+    "4.2.0"
   ],
   "compatible_project_ruleset_ids": [
     "NOVEL_WORKFLOW_3_0_1_EFFECTIVE_RULESET_20260724",
@@ -122,22 +129,22 @@
     "NOVEL_WORKFLOW_3_1_4_EFFECTIVE_RULESET_20260810_CONVERGENCE",
     "NOVEL_WORKFLOW_4_0_0_EFFECTIVE_RULESET_20260911_DUAL_ENDPOINT_TEN_CHAPTER",
     "NOVEL_WORKFLOW_4_1_0_EFFECTIVE_RULESET_20260913_READER_EXPERIENCE",
-    "NOVEL_WORKFLOW_4_1_0_EFFECTIVE_RULESET_20260924_MACRO_STRUCTURAL_HARDENING"
+    "NOVEL_WORKFLOW_4_1_0_EFFECTIVE_RULESET_20260924_MACRO_STRUCTURAL_HARDENING",
+    "NOVEL_WORKFLOW_4_2_0_DRC_SERVER_REVIEW_FIVE_CHAPTER"
   ],
   "project_compatibility_policy": "Historical prose and receipts remain immutable records, but 4.x projects with existing formal prose must pass current-policy exact-byte rebaseline before new production; old quality PASS does not automatically carry across a quality-policy epoch.",
   "major_features": [
-    "web_writer_owns_prose_and_per_chapter_semantic_self_review",
-    "server_deterministic_machine_checkpoint_every_five_chapters",
-    "server_codex_strong_review_only_at_each_ten_chapter_quality_boundary",
-    "opening_ch001_ch003_uses_deterministic_checkpoint_without_codex",
-    "formal_promotion_occurs_only_after_ten_chapter_quality_cycle_pass",
-    "every_chapter_reads_long_term_memory_before_writing",
-    "every_chapter_updates_batch_working_memory_after_web_self_review",
-    "ten_chapter_review_reads_recent_ten_plus_whole_book_long_term_memory_and_selectively_reopens_old_prose",
-    "volume_end_long_range_review_is_web_owned_and_hundred_chapter_global_scope_is_folded_into_the_due_ten_chapter_codex_review",
-    "all_objective_checks_run_before_any_codex_invocation",
-    "single_promotion_closure_preflight_forbids_finalize_only_surprise_requirements",
-    "project_failures_are_isolated_and_unknown_runtime_defects_fail_closed_to_maintenance",
-    "existing_3_x_projects_preserve_historical_evidence_until_explicitly_migrated"
+    "web_writer_owns_story_planning_prose_and_per_chapter_light_self_review",
+    "each_web_chapter_self_check_must_pass_before_the_next_chapter_or_batch_submission",
+    "web_accumulates_exactly_five_self_checked_chapters_in_one_context_before_handoff",
+    "candidate_transport_is_direct_DRC_upload_to_server_review_workspace_not_Git",
+    "server_runs_deterministic_checks_before_any_model_call",
+    "server_runs_one_context_isolated_gpt_6_luna_max_strong_review_for_every_five_chapter_batch",
+    "failed_server_review_returns_findings_to_web_for_revision_in_the_same_review_workspace",
+    "Git_is_written_only_after_server_review_PASS",
+    "server_pushes_approved_batch_directly_to_origin_main_and_verifies_exact_reviewed_blobs",
+    "next_web_batch_requires_PASS_AND_PUSHED_plus_exactly_five_server_chapter_PASS_results",
+    "production_branch_polling_and_legacy_autowatch_are_not_current_production_entrypoints",
+    "historical_receipts_and_legacy_projects_remain_readable_without_rewriting_history"
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "schema_version": "2.2",
-  "workflow_version": "4.1.0",
+  "schema_version": "2.3",
+  "workflow_version": "4.2.0",
   "status": "CANONICAL_ACTIVE",
   "version_authority": "VERSION.json",
   "human_entry": "workflow/current/当前流程.md",
@@ -15,7 +15,7 @@
   "long_batch_execution_policy": "workflow/current/LONG_BATCH_EXECUTION_POLICY.json",
   "automation_manifest_schema": "workflow/current/AUTOMATION_MANIFEST.schema.json",
   "automation_status_schema": "workflow/current/AUTOMATION_STATUS.schema.json",
-  "unique_production_branch_policy": "workflow/current/UNIQUE_PRODUCTION_BRANCH_POLICY.json",
+  "unique_production_branch_policy": "HISTORICAL_DEPRECATED_FOR_4_2_0",
   "ai_texture_scan_policy": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
   "isolated_codex_review_policy": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
   "project_requirements_policy": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
@@ -229,11 +229,12 @@
       "3.1.3",
       "3.1.4",
       "4.0.0",
-      "4.1.0"
+      "4.1.0",
+      "4.2.0"
     ],
     "legacy_projects_retroactive_requirement": false,
     "web_writer_reads_before_each_batch": true,
-    "web_review_compliance_receipt_required_when_nonempty": true,
+    "web_review_compliance_receipt_required_when_nonempty": false,
     "server_effective_snapshot_required": true,
     "requirements_change_invalidates_old_receipts": true,
     "project_creative_rules_override_generic_creative_rules": true,
@@ -257,24 +258,24 @@
     "ordinary_chapters_required": false,
     "existing_projects_after_ch003_retroactive_block": false,
     "next_volume_light_gate": true,
-    "new_project_first_server_batch_exact_range": "CH001_CH003",
+    "new_project_first_server_batch_exact_range": "CH001_CH005",
     "isolated_opening_review_required_before_ch004": false,
-    "opening_deterministic_machine_checkpoint_required_before_ch004": true
+    "opening_deterministic_machine_checkpoint_required_before_ch004": false
   },
   "quality_extension": {
-    "runtime": "scripts/novel_automation/quality_extensions.py",
+    "runtime": "scripts/novel_automation/server_batch_intake.py",
     "quality_cycle_policy_ref": "workflow/current/QUALITY_CYCLE_POLICY.json",
     "ai_texture_policy_ref": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
     "isolated_review_policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
     "project_requirements_policy_ref": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
     "four_zero_cycle_runtime": "scripts/novel_automation/workflow_400_cycle.py",
     "machine_checkpoint_every_chapters": 5,
-    "server_codex_review_every_chapters": 10,
+    "server_codex_review_every_chapters": 5,
     "opening_ch001_ch003_codex_review_required": false,
-    "formal_quality_cycle_size": 10,
+    "formal_quality_cycle_size": 5,
     "volume_end_extra_server_codex_call": false,
-    "hundred_chapter_global_scope_folded_into_due_ten_chapter_review": true,
-    "promotion_binding": "EXACT_BYTES_AND_COMPLETE_TEN_CHAPTER_QUALITY_CYCLE",
+    "hundred_chapter_global_scope_folded_into_due_five_chapter_review": true,
+    "promotion_binding": "EXACT_SERVER_RECEIVED_BYTES_AND_COMPLETE_FIVE_CHAPTER_SERVER_REVIEW",
     "chapter_title_gate_policy_ref": "workflow/current/CHAPTER_TITLE_GATE.json",
     "chapter_title_gate_runtime": "scripts/novel_automation/chapter_title_gate.py",
     "chapter_title_gate_mandatory": true,
@@ -287,22 +288,18 @@
     "four_x_web_fallback_formal_authority": false,
     "quality_policy_rebaseline_runtime": "scripts/novel_automation/quality_policy_rebaseline.py",
     "quality_policy_rebaseline_receipt": "工程元数据/QUALITY_POLICY_REBASELINE.json",
-    "formal_edit_revalidation_runtime": "scripts/novel_automation/formal_edit_revalidation.py"
+    "formal_edit_revalidation_runtime": "scripts/novel_automation/formal_edit_revalidation.py",
+    "web_self_review_formal_authority": false
   },
   "evidence_binding": {
-    "source": "COMMITTED_CANDIDATE_BYTES_VERIFIED_BY_SERVER",
-    "web_self_review_committed_with_candidate_batch": true,
+    "source": "SERVER_RECEIVED_DRC_BATCH_BYTES",
+    "web_self_review_committed_with_candidate_batch": false,
     "server_recomputes_exact_sha_byte_and_line_metrics": true,
-    "draft_change_invalidates_downstream_evidence": true,
-    "manual_hash_guessing_forbidden": true,
-    "repair_order": [
-      "web_chapter_self_review",
-      "web_chapter_title_review",
-      "batch_working_memory",
-      "deterministic_machine_checkpoint",
-      "ten_chapter_codex_review_when_due"
-    ],
+    "web_review_receipt_sha_binding_required": false,
+    "base_main_commit_required": true,
+    "server_exact_chapter_sha_map_required": true,
     "review_policy_or_context_change_invalidates_isolated_review_pass": true,
+    "post_pass_git_blob_verification_required": true,
     "post_promotion_formal_edit_requires_fresh_exact_revalidation": true
   },
   "english_native_review": {
@@ -318,71 +315,32 @@
     "human_editor_certificate_claim_forbidden_without_human_editor": true
   },
   "execution_scale": {
-    "small_task_chapters": {
-      "min": 1,
-      "max": 5,
-      "mode": "small_task"
+    "batch": {
+      "size": 5,
+      "exact": true,
+      "first_batch": "CH001_CH005",
+      "web_same_context": true
     },
-    "new_project_opening_batch": {
-      "min": 3,
-      "max": 3,
-      "range": "CH001_CH003",
-      "server_codex_due": false
-    },
-    "long_task_chapters": {
-      "min": 6,
-      "mode": "long_task",
-      "one_novel_one_production_branch": true,
-      "production_branch_named_from_confirmed_book_title": true,
-      "new_batch_production_branch_forbidden": true,
-      "default_commit_batch_size": 5,
-      "batch_scope_recorded_in_commit_and_receipt": true
-    },
-    "machine_checkpoint": {
+    "server_quality_cycle": {
       "every_chapters": 5,
-      "model_calls": 0
-    },
-    "ten_chapter_quality_cycle": {
-      "every_chapters": 10,
       "server_codex_calls_normal": 1,
       "formal_promotion_boundary": true
-    }
+    },
+    "next_batch_gate": "PREVIOUS_BATCH_PASS_AND_PUSHED"
   },
   "production_branch_policy": {
-    "name_formula": "novel/<confirmed_book_title>",
-    "title_source": "workflow/PROJECT_REGISTRY.json:projects[].title",
-    "registry_manifest_state_must_match": true,
-    "batch_branch_patterns_forbidden": true,
-    "non_production_branches_ignored_by_dispatcher": true,
-    "multiple_production_branches_status": "NEEDS_OWNER",
-    "latest_main_required_before_writing": true,
-    "latest_main_required_before_promotion": true,
-    "formal_promotion_auto_fast_forward_to_main": true,
-    "main_integration_method": "FAST_FORWARD_ONLY",
-    "force_push_forbidden": true,
-    "reuse_same_book_branch_after_main_integration": true,
-    "recreate_branch_only_for": [
-      "ARCHIVE",
-      "CONFIRMED_RENAME",
-      "USER_GIT_DECISION",
-      "UNRECOVERABLE_SAFE_FF_CONFLICT"
-    ],
-    "inactive_project_may_have_no_production_branch": true,
-    "create_active_branch_from_latest_main": true,
-    "active_branch_name_equals_confirmed_book_title": true,
-    "deleted_branch_must_not_be_recreated_by_dispatcher": true,
-    "automation_only_quality_receipts_do_not_retrigger_business_validation": true
+    "status": "HISTORICAL_DEPRECATED_FOR_4_2_0",
+    "web_candidate_transport": "FORBIDDEN",
+    "server_git_polling": "DISABLED",
+    "approved_git_target": "origin/main"
   },
   "server_write_policy": {
-    "current_state_pins_required": true,
-    "auto_upload_to_drafts_after_write": false,
-    "production_branch_must_not_be_main": true,
-    "reuse_registered_production_branch_required": true,
-    "inactive_project_ignored": true,
-    "origin_main_must_be_ancestor_before_write": true,
-    "origin_main_must_be_ancestor_before_promotion": true,
-    "auto_integrate_promoted_commit_to_main": true,
-    "promotion_success_requires_main_contains_promoted_commit": true
+    "candidate_source": "DRC_DIRECT_UPLOAD",
+    "review_workspace": "SERVER_LOCAL_DETACHED_WORKTREE",
+    "git_write_before_review_pass": false,
+    "server_codex_read_only": true,
+    "git_target_after_pass": "origin/main",
+    "success_requires_main_contains_exact_reviewed_blobs": true
   },
   "reliability_hardening": {
     "clean_diverged_dispatcher_worktree": "AUTO_REBUILD",
@@ -392,20 +350,20 @@
     "post_incident_process_review": "REQUIRED_AFTER_RESOLUTION",
     "workflow_change_requires_user_approval": true,
     "policy_ref": "workflow/current/RELIABILITY_HARDENING_POLICY.json",
-    "server_environment_ref": "server-integration/systemd/novel-production-dispatcher.env",
+    "server_environment_ref": null,
     "server_preflight_runtime": "scripts/novel_automation/server_preflight.py",
     "isolated_review_circuit_breaker": true,
     "production_maintenance_boundary": "MAINTENANCE_REQUIRED_STATUS",
     "promotion_remote_atomicity": true,
-    "promotion_completion_gate": "PROMOTED_COMMIT_MUST_BE_REACHABLE_FROM_ORIGIN_MAIN_BEFORE_PASS",
+    "promotion_completion_gate": "PASS_AND_PUSHED_WITH_EXACT_BLOB_VERIFICATION",
     "promotion_story_stage_rollover": true,
     "promotion_post_validation": true,
     "immutable_artifact_patch_compatibility": true,
     "single_worktree_per_novel_hard_limit": 1,
-    "single_worktree_scope": "GLOBAL_GIT_REPOSITORY_PER_PRODUCTION_BRANCH",
+    "single_worktree_scope": "ONE_SERVER_REVIEW_WORKSPACE_PER_PROJECT",
     "duplicate_worktree_action": "STOP_PRODUCTION_THEN_CLEAN_SAFE_DUPLICATES_AND_REQUIRE_RETRY",
     "dirty_or_in_use_duplicate_worktree": "PRESERVE_AND_BLOCK",
-    "worktree_alias_source": "AUTOMATION_MANIFEST.worktree_aliases + project title + production branch suffix + project id"
+    "worktree_alias_source": "PROJECT_ID_PLUS_PROJECT_PATH;PRODUCTION_BRANCH_SUFFIX_IS_LEGACY_DISCOVERY_ONLY"
   },
   "incident_recurrence_review": {
     "after_problem_resolved": true,
@@ -425,14 +383,15 @@
   "canonical_runtimes": {
     "explicit_project_integrity": "scripts/novel_quality_runtime/validate_any_project_integrity.py",
     "unified_project_validation": "scripts/novel_automation/validate_and_promote_project.py",
-    "quality_extension": "scripts/novel_automation/quality_extensions.py",
+    "quality_extension": "scripts/novel_automation/server_batch_intake.py",
     "quality_scanner_cli": "scripts/novel_quality_runtime/scan_ai_texture.py",
     "isolated_reviewer_calibration": "scripts/novel_quality_runtime/calibrate_isolated_reviewer.py",
     "server_preflight": "scripts/novel_automation/server_preflight.py",
-    "project_phase_gate": "scripts/novel_quality_runtime/validate_project_phase_gate.py"
+    "project_phase_gate": "scripts/novel_quality_runtime/validate_project_phase_gate.py",
+    "legacy_quality_extension": "scripts/novel_automation/quality_extensions.py"
   },
   "publication_order": "MASTER_PLAN_LOCK_BEFORE_FINAL_TITLE_SYNOPSIS_TAGS_AND_COVER_DIRECTION;CONFIRMED_PUBLICATION_TEXT_PACKAGE_BEFORE_CHAPTER_PRODUCTION;FINAL_COVER_OPTIONAL_UNTIL_UPLOAD_OR_PUBLICATION",
-  "legacy_project_policy": "MIGRATE_ACTIVE_AUTHORITY_ON_NEXT_TOUCH;PRESERVE_COMMITTED_HISTORICAL_EVIDENCE;NO_RETROACTIVE_PROJECT_REQUIREMENTS_DIRECTORY;NO_RETROACTIVE_OPENING_BLOCK_AFTER_CH003;NO_RETROACTIVE_P1_BOOTSTRAP_FOR_PROJECTS_CONFIRMED_BEFORE_2026_08_12T18_51_PLUS08;NO_RETROACTIVE_BLANK_SLATE_CORE_GATE_FOR_PROJECTS_CONFIRMED_BEFORE_2026_08_16T12_36_PLUS08;DETERMINISTIC_SCAN_ON_NEXT_TOUCH;ISOLATED_REVIEW_AT_NEXT_FUTURE_BOUNDARY;FRESH_EXACT_NUMERIC_VALIDATION_REQUIRED_BEFORE_QUALITY_CLAIM;ENGLISH_NATIVE_REVIEW_APPLIES_ON_NEXT_TOUCHED_CHAPTER;RENAME_ACTIVE_PRODUCTION_BRANCH_TO_NOVEL_SLASH_CONFIRMED_BOOK_TITLE",
+  "legacy_project_policy": "MIGRATE_ACTIVE_AUTHORITY_ON_NEXT_TOUCH;PRESERVE_COMMITTED_HISTORICAL_EVIDENCE;NO_RETROACTIVE_PROJECT_REQUIREMENTS_DIRECTORY;NO_RETROACTIVE_OPENING_BLOCK_AFTER_CH003;DETERMINISTIC_SCAN_ON_NEXT_TOUCH;SERVER_FIVE_CHAPTER_REVIEW_ON_NEXT_NEW_BATCH;NO_LEGACY_PRODUCTION_BRANCH_TRANSPORT_FOR_4_2_BATCHES",
   "creative_core_schema": "workflow/current/CREATIVE_CORE.schema.json",
   "book_voice_card_schema": "workflow/current/BOOK_VOICE_CARD.schema.json",
   "web_session_handoff_schema": "workflow/current/WEB_SESSION_HANDOFF.schema.json",
@@ -484,5 +443,9 @@
     "4x_existing_formal_prose_requires_rebaseline_before_next_production": true,
     "historical_receipts_remain_immutable_records": true,
     "old_quality_pass_has_no_current_presumption": true
-  }
+  },
+  "server_batch_policy": "workflow/current/WEB_SERVER_BATCH_POLICY.json",
+  "server_batch_runtime": "scripts/novel_automation/server_batch_intake.py",
+  "web_batch_package_schema": "workflow/current/WEB_BATCH_PACKAGE.schema.json",
+  "server_batch_result_schema": "workflow/current/SERVER_BATCH_REVIEW_RESULT.schema.json"
 }

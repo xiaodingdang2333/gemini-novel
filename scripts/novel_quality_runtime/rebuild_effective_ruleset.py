@@ -122,6 +122,15 @@ CURRENT_ADDITIONS = {
     "tests/novel_automation/test_isolated_codex_cli.py": "test",
     "tests/novel_automation/test_isolated_review_resilience.py": "test",
     "tests/novel_automation/test_quality_extensions.py": "test",
+
+    # 4.2.0 direct Web-to-server five-chapter intake. These files are the
+    # current candidate transport, authoritative server review/publish runtime,
+    # input/output schemas and its end-to-end regression suite.
+    "workflow/current/WEB_SERVER_BATCH_POLICY.json": "machine_policy",
+    "workflow/current/WEB_BATCH_PACKAGE.schema.json": "schema",
+    "workflow/current/SERVER_BATCH_REVIEW_RESULT.schema.json": "schema",
+    "scripts/novel_automation/server_batch_intake.py": "runtime",
+    "tests/novel_automation/test_server_batch_intake.py": "test",
 }
 HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")
 MUTABLE_OPERATIONAL_REFS = {

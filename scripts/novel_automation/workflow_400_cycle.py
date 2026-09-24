@@ -5,7 +5,7 @@ from typing import Any
 
 from scripts.novel_quality_runtime.workflow_common import canonical_sha256
 
-WORKFLOW_VERSIONS = {"4.0.0", "4.1.0"}
+WORKFLOW_VERSIONS = {"4.0.0", "4.1.0", "4.2.0"}
 LONG_TERM_MEMORY_REF = "工程元数据/长期记忆.json"
 BATCH_WORKING_MEMORY_REF = "工程元数据/批次工作记忆.json"
 REQUIRED_LONG_TERM_SECTIONS = (

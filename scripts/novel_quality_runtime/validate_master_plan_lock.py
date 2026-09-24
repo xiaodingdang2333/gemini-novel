@@ -97,12 +97,19 @@ def main() -> int:
     project_version = project_workflow_version(static=project_json, state=state)
     project_id = project_json.get("project_id", project_json.get("book_id"))
     migrated = bool(state.get("migration_boundary"))
+    planning_version = str(state.get("workflow_version") or project_json.get("workflow_version") or project_version)
+    if migrated:
+        migration_ref = str(state.get("workflow_migration_ref") or "")
+        migration_path = project / migration_ref
+        if migration_path.is_file():
+            migration_receipt = read_json(migration_path)
+            planning_version = str(migration_receipt.get("to_workflow") or migration_receipt.get("to_workflow_version") or planning_version)
     add("PROJECT_WORKFLOW_VERSION_COMPATIBLE", project_version in compatible_versions, {"project": project_version, "compatible": sorted(compatible_versions)})
     add("MASTER_PLAN_LOCK_EXISTS", bool(lock), str(lock_path.relative_to(root)))
     add("MASTER_PLAN_PROJECT_MATCH", bool(lock) and lock.get("project_id") == project_id, {"lock": lock.get("project_id"), "project": project_id})
     add("HUMAN_CONFIRMED_LOCKED", lock.get("status") == "HUMAN_CONFIRMED_LOCKED", lock.get("status"))
     if not migrated:
-        add("PROJECT_MASTER_PLAN_WORKFLOW_VERSION", lock.get("workflow_version") == project_version, {"lock": lock.get("workflow_version"), "project": project_version})
+        add("PROJECT_MASTER_PLAN_WORKFLOW_VERSION", lock.get("workflow_version") == planning_version, {"lock": lock.get("workflow_version"), "planning": planning_version, "effective": project_version})
 
     decision_path = project / str(lock.get("decision_ref") or "")
     decision = read_json(decision_path) if decision_path.is_file() else {}
@@ -116,7 +123,7 @@ def main() -> int:
         direction_path = project / direction_ref
         direction = read_json(direction_path) if direction_path.is_file() else {}
         add("BOOK_DIRECTION_DECISION_EXISTS", direction_path.is_file(), direction_ref)
-        add("BOOK_DIRECTION_DECISION_CONFIRMED", direction.get("human_confirmed") is True and direction.get("project_id") == project_id and direction.get("workflow_version") == project_version, direction)
+        add("BOOK_DIRECTION_DECISION_CONFIRMED", direction.get("human_confirmed") is True and direction.get("project_id") == project_id and direction.get("workflow_version") == planning_version, direction)
         add("MASTER_PLAN_SELECTED_DIRECTION_MATCH", lock.get("selected_direction_id") == direction.get("selected_option_id") and nonempty(lock.get("selected_direction_id")), {"lock": lock.get("selected_direction_id"), "direction": direction.get("selected_option_id")})
 
     outline_ref = str(lock.get("master_outline_ref") or "")
@@ -139,7 +146,7 @@ def main() -> int:
         root=root,
         project=project,
         project_id=project_id,
-        project_workflow_version=project_version,
+        project_workflow_version=planning_version,
         brief=brief,
         master_lock=lock,
         static=project_json,
@@ -164,7 +171,7 @@ def main() -> int:
     pointer_path = project / "L1_卷层/CURRENT_VOLUME.json"
     add("CURRENT_VOLUME_POINTER_EXISTS", pointer_path.is_file(), str(pointer_path.relative_to(project)))
     pointer = read_json(pointer_path) if pointer_path.is_file() else {}
-    add("CURRENT_VOLUME_POINTER_PROJECT_WORKFLOW_VERSION", pointer.get("workflow_version") == project_version, {"pointer": pointer.get("workflow_version"), "project": project_version})
+    add("CURRENT_VOLUME_POINTER_PROJECT_WORKFLOW_VERSION", pointer.get("workflow_version") == planning_version, {"pointer": pointer.get("workflow_version"), "planning": planning_version, "effective": project_version})
     current = pointer.get("current_volume") or {}
     current_ref = str(current.get("plan_ref") or "")
     current_plan = project / current_ref
@@ -282,6 +289,7 @@ def main() -> int:
         "gate": "ROLLING_MASTER_PLAN_LOCK_GATE",
         "workflow_version": workflow_version,
         "project_workflow_version": project_version,
+        "planning_artifact_workflow_version": planning_version,
         "ruleset_id": ruleset_id,
         "project": project.name,
         "checked_at": datetime.now(timezone.utc).isoformat(),

@@ -64,19 +64,21 @@ class ParallelControlPlaneContractTests(unittest.TestCase):
         self.assertEqual(parsed["output_commit"], "final")
         self.assertEqual(parsed["blocking_reasons"], [])
 
-    def test_policy_requires_parallel_validation_and_serial_promotion(self) -> None:
+    def test_policy_marks_parallel_git_polling_as_historical_for_4_2(self) -> None:
         policy = json.loads((ROOT / "server-integration/PARALLEL_CONTROL_PLANE_POLICY.json").read_text(encoding="utf-8"))
-        self.assertEqual(policy["scheduler"]["authoritative_timer"], "novel-production-dispatcher-autowatch.timer")
-        self.assertEqual(policy["scheduler"]["promotion_concurrency"], 1)
-        self.assertEqual(policy["execution"]["validation_mode"], "BLOCKED_ONLY")
-        self.assertEqual(policy["execution"]["promotion_mode"], "FULL")
-        self.assertEqual(policy["runtime_governance"]["drift_behavior"], "FAIL_CLOSED_BEFORE_WATCH_OR_PROMOTION")
+        self.assertEqual(policy["workflow_version"], "4.2.0")
+        self.assertEqual(policy["status"], "HISTORICAL_DEPRECATED_FOR_4_2_0")
+        self.assertEqual(policy["scheduler"]["authoritative_timer"], "NONE_DISABLED")
+        self.assertFalse(policy["active_for_new_production"])
+        self.assertEqual(policy["replacement_runtime"], "scripts/novel_automation/server_batch_intake.py")
 
-    def test_direct_and_parallel_timers_are_mutually_exclusive_in_installer(self) -> None:
+    def test_historical_installer_only_deactivates_old_timers(self) -> None:
         installer = (ROOT / "server-integration/install_parallel_control_plane.sh").read_text(encoding="utf-8")
         self.assertIn("disable --now novel-production-dispatcher.timer", installer)
-        self.assertIn("enable --now novel-production-dispatcher-autowatch.timer", installer)
-        self.assertNotIn("enable --now novel-production-dispatcher.timer", installer)
+        self.assertIn("disable --now novel-production-dispatcher-autowatch.timer", installer)
+        self.assertIn("disable --now chatgpt-novel-main-sync.timer", installer)
+        self.assertNotIn("enable --now novel-production-dispatcher-autowatch.timer", installer)
+        self.assertIn("CURRENT_ENTRYPOINT=scripts/novel_automation/server_batch_intake.py", installer)
 
     def test_project_pause_control_filters_before_workspace_creation(self) -> None:
         import importlib.util

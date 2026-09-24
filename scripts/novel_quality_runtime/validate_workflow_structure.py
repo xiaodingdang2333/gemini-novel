@@ -117,7 +117,7 @@ def main() -> None:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     version = load_version(root)
     workflow_version = version.get("canonical_workflow_version")
-    if not isinstance(workflow_version, str) or not (re.fullmatch(r"3\.1\.\d+", workflow_version) or re.fullmatch(r"4\.[01]\.0", workflow_version)):
+    if not isinstance(workflow_version, str) or not (re.fullmatch(r"3\.1\.\d+", workflow_version) or re.fullmatch(r"4\.[012]\.0", workflow_version)):
         fail("WORKFLOW_VERSION_FAMILY_MISMATCH", workflow_version)
 
     expected = {

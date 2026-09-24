@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/current/SERVER_BATCH_REVIEW_RESULT.schema.json",
+  "title": "Server five-chapter review and Git publication result",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "workflow_version",
+    "project_id",
+    "range",
+    "status",
+    "base_main_commit",
+    "chapter_sha256",
+    "machine_check",
+    "isolated_review",
+    "generated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "workflow_version": {
+      "const": "4.2.0"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "range": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PASS_AND_PUSHED",
+        "REVISION_REQUIRED",
+        "BLOCKED",
+        "INTERNAL_ERROR"
+      ]
+    },
+    "base_main_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "chapter_sha256": {
+      "type": "object"
+    },
+    "chapter_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "chapter",
+          "result",
+          "chapter_sha256",
+          "server_chapter_review_ref",
+          "server_chapter_review_sha256"
+        ],
+        "properties": {
+          "chapter": {
+            "type": "string",
+            "pattern": "^CH[0-9]{3}$"
+          },
+          "result": {
+            "const": "PASS"
+          },
+          "chapter_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "server_chapter_review_ref": {
+            "type": "string"
+          },
+          "server_chapter_review_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "machine_check": {
+      "type": "object"
+    },
+    "isolated_review": {
+      "type": "object"
+    },
+    "approved_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "origin_main_verified": {
+      "type": "boolean"
+    },
+    "generated_at": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "PASS_AND_PUSHED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "chapter_results",
+          "approved_commit",
+          "origin_main_verified"
+        ],
+        "properties": {
+          "chapter_results": {
+            "minItems": 5,
+            "maxItems": 5
+          },
+          "approved_commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "origin_main_verified": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}
