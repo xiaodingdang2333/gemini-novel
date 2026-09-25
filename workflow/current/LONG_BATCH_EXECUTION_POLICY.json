@@ -8,17 +8,20 @@
     "exact": true,
     "web_same_context_required": true,
     "each_chapter_self_check_must_pass_before_advance": true,
-    "server_pass_and_push_required_before_next": true,
+    "server_pass_and_push_required_before_next": false,
     "five_server_chapter_pass_results_required_before_next": true,
     "human_approval_required_before_next": true,
     "server_human_approval_receipt_required_before_next": true,
-    "next_batch_gate": "PASS_AND_PUSHED_PLUS_HUMAN_APPROVED_AND_PUSHED"
+    "next_batch_gate": "HUMAN_APPROVED_AND_PUSHED",
+    "server_review_pass_required_before_human_gate": true,
+    "human_approval_required_before_git": true
   },
   "transport": {
     "web_to_server": "REMOTE_DESKTOP_COMMANDER_DIRECT",
     "candidate_git_transport": "FORBIDDEN",
-    "server_to_git_after_pass": "DIRECT_PUSH_ORIGIN_MAIN",
-    "git_autowatch": "DISABLED"
+    "server_to_git_after_pass": "FORBIDDEN_UNTIL_EXPLICIT_HUMAN_APPROVAL",
+    "git_autowatch": "DISABLED",
+    "server_to_git_after_human_approval": "DIRECT_PUSH_ORIGIN_MAIN"
   },
   "web_context": {
     "load_from_git_once_per_batch": true,
@@ -40,6 +43,6 @@
     "approved_history_branch": "main",
     "production_branch_transport": "DEPRECATED_NOT_USED",
     "web_git_writes": "FORBIDDEN",
-    "server_commit_scope": "ONE_APPROVED_FIVE_CHAPTER_BATCH"
+    "server_commit_scope": "ONE_HUMAN_APPROVED_FIVE_CHAPTER_BATCH_PLUS_APPROVAL_RECEIPT"
   }
 }

@@ -179,22 +179,51 @@ def _require_previous_human_rebaseline_approval(project_root: Path, start: int) 
         return
     prev_start = start - 5
     prev_end = start - 1
+    range_name = f"CH{prev_start:03d}_CH{prev_end:03d}"
     path = _human_rebaseline_approval_path(project_root, prev_start, prev_end)
     if not path.is_file():
         raise ValueError(
-            f"QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_REQUIRED:"
-            f"CH{prev_start:03d}_CH{prev_end:03d}"
+            f"QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_REQUIRED:{range_name}"
         )
     try:
         payload = read_json(path)
     except Exception as exc:
         raise ValueError("QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_INVALID") from exc
+
+    briefing = payload.get("briefing")
+    if not isinstance(briefing, dict):
+        raise ValueError("QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_INVALID")
+    for key in ("previous_story_summary", "current_five_summary", "next_five_plan"):
+        value = briefing.get(key)
+        if not isinstance(value, str) or len(value.strip()) < 20:
+            raise ValueError("QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_INVALID")
+
+    chapter_sha = payload.get("chapter_sha256")
+    expected_chapters = [f"CH{n:03d}" for n in range(prev_start, prev_end + 1)]
+    if not isinstance(chapter_sha, dict) or list(chapter_sha.keys()) != expected_chapters:
+        raise ValueError("QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_INVALID")
+
+    current_paths = _formal_paths(project_root, "正文", prev_start, prev_end)
+    current_sha = {
+        path.name[:5]: hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in current_paths
+    }
+    if chapter_sha != current_sha:
+        raise ValueError("QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_TEXT_CHANGED")
+
+    window_path = project_root / f"{WINDOW_RECEIPT_PREFIX}{range_name}.json"
+    if not window_path.is_file():
+        raise ValueError("QUALITY_POLICY_REBASELINE_WINDOW_RECEIPT_MISSING")
+    if payload.get("window_receipt_sha256") != hashlib.sha256(window_path.read_bytes()).hexdigest():
+        raise ValueError("QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_WINDOW_CHANGED")
+
     if (
         payload.get("schema_version") != "1.0"
         or payload.get("result") != "APPROVED"
-        or payload.get("batch_range") != f"CH{prev_start:03d}_CH{prev_end:03d}"
+        or payload.get("batch_range") != range_name
         or payload.get("explicit") is not True
-        or not str(payload.get("approved_commit") or "").strip()
+        or payload.get("briefing_displayed_before_confirmation") is not True
+        or payload.get("full_text_displayed_before_confirmation") is not True
         or not str(payload.get("confirmation_text") or "").strip()
     ):
         raise ValueError("QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_INVALID")
@@ -327,8 +356,14 @@ def run_quality_policy_rebaseline_window(
             "review_contract_sha256": review_payload.get("review_contract_sha256"),
         },
         "cross_window_review": cross_window,
-        "result": "PASS_AWAITING_GIT_AND_HUMAN_APPROVAL",
-        "next_action": "PUSH_REVIEWED_WINDOW_TO_GIT_THEN_SHOW_FULL_TEXT_AND_REQUEST_EXPLICIT_HUMAN_APPROVAL",
+        "result": "PASS_AWAITING_HUMAN_APPROVAL",
+        "human_review_package_required": [
+            "previous_story_summary",
+            "current_five_summary",
+            "next_five_plan",
+            "full_text_of_all_five_chapters",
+        ],
+        "next_action": "SHOW_HUMAN_REVIEW_PACKAGE_THEN_RECORD_APPROVAL_BEFORE_GIT",
         "completed_at": datetime.now(timezone.utc).isoformat(),
     }
     window_receipt = project_root / f"{WINDOW_RECEIPT_PREFIX}{range_name}.json"
@@ -487,7 +522,7 @@ def main() -> int:
     parser.add_argument(
         "--window-start",
         type=int,
-        help="For workflow 4.2.0, review exactly one five-chapter historical window and stop for Git + human approval.",
+        help="For workflow 4.2.0, review exactly one five-chapter historical window and stop for human approval before any Git publication.",
     )
     parser.add_argument(
         "--legacy-all-windows",

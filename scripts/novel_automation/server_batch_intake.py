@@ -187,6 +187,12 @@ def prepare_workspace(*, source_repo: Path, runner_root: Path, project_id: str) 
     if approved % BATCH_SIZE != 0:
         raise BatchIntakeError(f"APPROVED_BOUNDARY_NOT_MULTIPLE_OF_FIVE:{approved}")
     workspace, marker_path, result_path = _workspace_paths(runner_root, project_id)
+    if result_path.is_file():
+        pending = _json(result_path)
+        if pending.get("status") == "PASS_AWAITING_HUMAN_APPROVAL":
+            raise BatchIntakeError(
+                f"HUMAN_BATCH_APPROVAL_REQUIRED:{pending.get('range') or 'UNKNOWN'}"
+            )
     workspace.parent.mkdir(parents=True, exist_ok=True)
     marker_path.parent.mkdir(parents=True, exist_ok=True)
     result_path.parent.mkdir(parents=True, exist_ok=True)
@@ -448,17 +454,20 @@ def _formalize(
         "human_batch_gate": {
             "status": HUMAN_APPROVAL_STATUS_AWAITING,
             "batch_range": range_name,
+            "chapter_sha256": {chapter.chapter: chapter.raw_sha256 for chapter in chapters},
             "briefing_required": True,
             "briefing_sections": [
                 "previous_story_summary",
                 "current_five_summary",
                 "next_five_plan",
             ],
+            "full_text_required": True,
+            "full_text_chapters": [chapter.chapter for chapter in chapters],
             "explicit_user_confirmation_required": True,
         },
         "status": f"SERVER_BATCH_APPROVED_THROUGH_CH{after:03d}_AWAITING_HUMAN_APPROVAL",
-        "status_中文": f"服务器五章批次已审核通过并准备提交 Git；Git 成功后必须先展示简报并等待人工确认。",
-        "next_action": "WEB_SHOW_FIVE_CHAPTER_BRIEFING_AND_REQUEST_HUMAN_APPROVAL",
+        "status_中文": f"服务器五章批次已审核通过；尚未提交 Git。必须先展示前情、本五章剧情、后五章规划和五章完整正文，并取得人工确认。",
+        "next_action": "WEB_SHOW_HUMAN_REVIEW_PACKAGE_AND_REQUEST_EXPLICIT_APPROVAL",
         "updated_at": _now(),
     })
     for key in ("current_candidate_chapter", "current_candidate_title", "current_candidate_ref", "promotion_allowed"):
@@ -595,51 +604,32 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
     review_audit = project_root / "audits" / f"SERVER_BATCH_REVIEW_{chapters[0].chapter}_{chapters[-1].chapter}.json"
     _write_json(review_audit, audit_payload)
 
-    # Recheck the remote base immediately before commit/push. No Git mutation is allowed on stale base.
+    # Recheck the remote base after review. Human approval must happen before any Git commit/push.
     _git(source_repo, "fetch", "--prune", "origin")
     if _git(source_repo, "rev-parse", "origin/main") != base:
         _git(workspace, "reset", "--hard", base)
         _git(workspace, "clean", "-fd")
         raise BatchIntakeError("BASE_MAIN_MOVED_DURING_REVIEW_REPREPARE_REQUIRED")
 
-    project_prefix = str(marker["project_path"])
-    _git(workspace, "config", "user.name", "Server Novel Review")
-    _git(workspace, "config", "user.email", "server-novel-review@localhost")
-    _git(workspace, "add", "--", project_prefix)
-    if not _git(workspace, "diff", "--cached", "--name-only", "--", project_prefix):
-        raise BatchIntakeError("NO_BATCH_CHANGES_TO_COMMIT")
-    _git(workspace, "diff", "--cached", "--check")
-    message = f"novel({project_id}): approve {chapters[0].chapter}-{chapters[-1].chapter} server batch"
-    _git(workspace, "commit", "-m", message)
-    approved_commit = _git(workspace, "rev-parse", "HEAD")
-    _git(workspace, "push", "origin", "HEAD:main")
-    _git(source_repo, "fetch", "origin", "main")
-    remote = _git(source_repo, "rev-parse", "origin/main")
-    if remote != approved_commit:
-        raise BatchIntakeError(f"POST_PUSH_MAIN_MISMATCH:{approved_commit}:{remote}")
-
-    # Verify the exact reviewed chapter bytes are the exact formal blobs now in origin/main.
-    for chapter, row in zip(chapters, package["chapters"]):
-        formal_rel = f"{marker['project_path']}/正文/{Path(row['draft_ref']).name}"
-        if _blob_sha256(source_repo, remote, formal_rel) != chapter.raw_sha256:
-            raise BatchIntakeError(f"POST_PUSH_REVIEWED_BLOB_MISMATCH:{chapter.chapter}")
-
-    # Keep the canonical checkout at the same approved main for the next web read.
-    if _git(source_repo, "-c", "core.quotePath=false", "status", "--porcelain"):
-        raise BatchIntakeError("SOURCE_REPO_DIRTY_AFTER_PUSH")
-    _git(source_repo, "merge", "--ff-only", "origin/main")
     payload = {
         "schema_version":"1.0","workflow_version":WORKFLOW_VERSION,"project_id":project_id,
-        "range":f"{chapters[0].chapter}_{chapters[-1].chapter}","status":"PASS_AND_PUSHED","base_main_commit":base,
+        "range":f"{chapters[0].chapter}_{chapters[-1].chapter}",
+        "status":"PASS_AWAITING_HUMAN_APPROVAL","base_main_commit":base,
         "chapter_sha256":sha_map,"chapter_results":chapter_results,
         "machine_check":{"result":"PASS","reasons":[]},
         "isolated_review":{"result":"PASS","evidence":evidence},
         "cross_window_review":cross_window_review,
-        "approved_commit":approved_commit,
-        "origin_main_verified":True,
+        "approved_commit":None,
+        "origin_main_verified":False,
         "human_approval_required":True,
+        "human_review_package_required":[
+            "previous_story_summary",
+            "current_five_summary",
+            "next_five_plan",
+            "full_text_of_all_five_chapters",
+        ],
         "continuation_allowed":False,
-        "next_required_action":"WEB_SHOW_BRIEFING_AND_REQUEST_EXPLICIT_HUMAN_APPROVAL",
+        "next_required_action":"WEB_SHOW_HUMAN_REVIEW_PACKAGE_AND_REQUEST_EXPLICIT_APPROVAL",
         "generated_at":_now(),
     }
     return _write_result(runner_root, project_id, payload)
@@ -680,20 +670,37 @@ def approve_human_gate(
     *, source_repo: Path, runner_root: Path, project_id: str,
 ) -> dict[str, Any]:
     source_repo = source_repo.resolve()
+    workspace, marker_path, result_path = _workspace_paths(runner_root, project_id)
+    if not marker_path.is_file() or not workspace.exists() or not result_path.is_file():
+        raise BatchIntakeError("NO_PENDING_HUMAN_BATCH_APPROVAL")
+    marker = _json(marker_path)
+    pending = _json(result_path)
+    if pending.get("status") != "PASS_AWAITING_HUMAN_APPROVAL":
+        raise BatchIntakeError("NO_PENDING_HUMAN_BATCH_APPROVAL")
+    base = str(marker.get("base_main_commit") or "")
+    if pending.get("base_main_commit") != base:
+        raise BatchIntakeError("PENDING_BATCH_BASE_MISMATCH")
+
     _git(source_repo, "fetch", "--prune", "origin")
     if _git(source_repo, "branch", "--show-current") != "main":
         raise BatchIntakeError("SOURCE_REPO_MAIN_REQUIRED_FOR_HUMAN_APPROVAL")
     if _git(source_repo, "-c", "core.quotePath=false", "status", "--porcelain"):
         raise BatchIntakeError("SOURCE_REPO_DIRTY")
-    _git(source_repo, "merge", "--ff-only", "origin/main")
+    if _git(source_repo, "rev-parse", "origin/main") != base:
+        raise BatchIntakeError("BASE_MAIN_MOVED_BEFORE_HUMAN_APPROVAL")
+    if _git(workspace, "rev-parse", "HEAD") != base:
+        raise BatchIntakeError("PENDING_WORKSPACE_HEAD_MOVED")
 
     row = _project_row(source_repo, project_id)
-    project_root = source_repo / str(row["project_path"])
+    project_root = workspace / str(row["project_path"])
     state_path = project_root / STATE_REL
     state = _json(state_path)
     gate = state.get("human_batch_gate")
     if not isinstance(gate, dict) or gate.get("status") != HUMAN_APPROVAL_STATUS_AWAITING:
         raise BatchIntakeError("NO_PENDING_HUMAN_BATCH_APPROVAL")
+    batch_range = str(gate.get("batch_range") or "")
+    if pending.get("range") != batch_range:
+        raise BatchIntakeError("HUMAN_APPROVAL_PENDING_RANGE_MISMATCH")
 
     request_path = _human_approval_request_path(runner_root, project_id)
     if not request_path.is_file():
@@ -703,20 +710,14 @@ def approve_human_gate(
         raise BatchIntakeError("HUMAN_APPROVAL_REQUEST_VERSION_INVALID")
     if request.get("project_id") != project_id:
         raise BatchIntakeError("HUMAN_APPROVAL_REQUEST_PROJECT_MISMATCH")
-    batch_range = str(gate.get("batch_range") or "")
     if request.get("batch_range") != batch_range:
         raise BatchIntakeError("HUMAN_APPROVAL_REQUEST_RANGE_MISMATCH")
 
-    approved_batch_commit = str(request.get("approved_batch_commit") or "")
-    if not re.fullmatch(r"[0-9a-f]{40}", approved_batch_commit):
-        raise BatchIntakeError("HUMAN_APPROVAL_BATCH_COMMIT_INVALID")
-    exact_batch_commit = _exact_batch_commit_from_main(
-        repo=source_repo, project_path=str(row["project_path"]), batch_range=batch_range,
-    )
-    if approved_batch_commit != exact_batch_commit:
-        raise BatchIntakeError(
-            f"HUMAN_APPROVAL_BATCH_COMMIT_MISMATCH:{approved_batch_commit}:{exact_batch_commit}"
-        )
+    expected_sha = pending.get("chapter_sha256")
+    if not isinstance(expected_sha, dict) or len(expected_sha) != BATCH_SIZE:
+        raise BatchIntakeError("PENDING_CHAPTER_SHA_INVALID")
+    if request.get("displayed_chapter_sha256") != expected_sha:
+        raise BatchIntakeError("HUMAN_APPROVAL_DISPLAYED_TEXT_SHA_MISMATCH")
 
     briefing = request.get("briefing")
     if not isinstance(briefing, dict):
@@ -725,10 +726,10 @@ def approve_human_gate(
     total = 0
     for key in fields:
         value = briefing.get(key)
-        if not isinstance(value, str) or len(value.strip()) < 20 or len(value.strip()) > 700:
+        if not isinstance(value, str) or len(value.strip()) < 20 or len(value.strip()) > 1200:
             raise BatchIntakeError(f"HUMAN_APPROVAL_BRIEFING_FIELD_INVALID:{key}")
         total += len(value.strip())
-    if total < 120 or total > 1800:
+    if total < 120 or total > 3000:
         raise BatchIntakeError("HUMAN_APPROVAL_BRIEFING_TOTAL_LENGTH_INVALID")
 
     confirmation = request.get("user_confirmation")
@@ -737,18 +738,35 @@ def approve_human_gate(
         or confirmation.get("result") != "APPROVED"
         or confirmation.get("explicit") is not True
         or confirmation.get("briefing_displayed_before_confirmation") is not True
+        or confirmation.get("full_text_displayed_before_confirmation") is not True
         or not isinstance(confirmation.get("confirmation_text"), str)
         or not confirmation["confirmation_text"].strip()
     ):
         raise BatchIntakeError("EXPLICIT_HUMAN_CONFIRMATION_REQUIRED")
+
+    match = re.fullmatch(r"CH(\d{3})_CH(\d{3})", batch_range)
+    if not match:
+        raise BatchIntakeError("HUMAN_APPROVAL_BATCH_RANGE_INVALID")
+    start_num, end_num = int(match.group(1)), int(match.group(2))
+    if end_num - start_num + 1 != BATCH_SIZE:
+        raise BatchIntakeError("HUMAN_APPROVAL_BATCH_RANGE_NOT_FIVE")
+    for number in range(start_num, end_num + 1):
+        chapter = f"CH{number:03d}"
+        matches = sorted((project_root / "正文").glob(f"{chapter}_*.md"))
+        if len(matches) != 1:
+            raise BatchIntakeError(f"HUMAN_APPROVAL_PENDING_FORMAL_INVALID:{chapter}:{len(matches)}")
+        if _sha(matches[0]) != expected_sha.get(chapter):
+            raise BatchIntakeError(f"HUMAN_APPROVAL_PENDING_TEXT_CHANGED:{chapter}")
 
     receipt = {
         "schema_version": "1.0",
         "workflow_version": WORKFLOW_VERSION,
         "project_id": project_id,
         "batch_range": batch_range,
-        "approved_batch_commit": approved_batch_commit,
+        "base_main_commit": base,
+        "chapter_sha256": expected_sha,
         "briefing": briefing,
+        "full_text_displayed_before_confirmation": True,
         "user_confirmation": confirmation,
         "result": "APPROVED",
         "created_at": _now(),
@@ -760,30 +778,40 @@ def approve_human_gate(
     state["human_batch_gate"] = {
         "status": HUMAN_APPROVAL_STATUS_APPROVED,
         "batch_range": batch_range,
-        "approved_batch_commit": approved_batch_commit,
+        "chapter_sha256": expected_sha,
         "approval_receipt_ref": receipt_path.relative_to(project_root).as_posix(),
         "approval_receipt_sha256": receipt_sha,
     }
     after = _approved_until(state)
     state["status"] = f"HUMAN_APPROVED_THROUGH_CH{after:03d}"
-    state["status_中文"] = f"人工已确认 {batch_range}，允许开始下一五章。"
+    state["status_中文"] = f"人工已确认 {batch_range} 的前情、本批剧情、后续规划和完整正文；允许提交 Git 并开始下一五章。"
     state["next_action"] = f"WRITE_CH{after+1:03d}_CH{after+BATCH_SIZE:03d}_WEB_BATCH"
     state["updated_at"] = _now()
     _write_json(state_path, state)
 
     project_prefix = str(row["project_path"])
-    _git(source_repo, "config", "user.name", "Server Novel Review")
-    _git(source_repo, "config", "user.email", "server-novel-review@localhost")
-    _git(source_repo, "add", "--", project_prefix)
-    _git(source_repo, "diff", "--cached", "--check")
-    if not _git(source_repo, "diff", "--cached", "--name-only", "--", project_prefix):
-        raise BatchIntakeError("NO_HUMAN_APPROVAL_METADATA_TO_COMMIT")
-    _git(source_repo, "commit", "-m", f"novel({project_id}): record human approval for {batch_range}")
-    approval_commit = _git(source_repo, "rev-parse", "HEAD")
-    _git(source_repo, "push", "origin", "HEAD:main")
+    _git(workspace, "config", "user.name", "Server Novel Review")
+    _git(workspace, "config", "user.email", "server-novel-review@localhost")
+    _git(workspace, "add", "--", project_prefix)
+    if not _git(workspace, "diff", "--cached", "--name-only", "--", project_prefix):
+        raise BatchIntakeError("NO_HUMAN_APPROVED_BATCH_CHANGES_TO_COMMIT")
+    _git(workspace, "diff", "--cached", "--check")
+    _git(workspace, "commit", "-m", f"novel({project_id}): human approve and publish {batch_range}")
+    approved_batch_commit = _git(workspace, "rev-parse", "HEAD")
+    _git(workspace, "push", "origin", "HEAD:main")
     _git(source_repo, "fetch", "origin", "main")
-    if _git(source_repo, "rev-parse", "origin/main") != approval_commit:
+    remote = _git(source_repo, "rev-parse", "origin/main")
+    if remote != approved_batch_commit:
         raise BatchIntakeError("HUMAN_APPROVAL_PUSH_VERIFICATION_FAILED")
+
+    for number in range(start_num, end_num + 1):
+        chapter = f"CH{number:03d}"
+        local_path = sorted((project_root / "正文").glob(f"{chapter}_*.md"))[0]
+        formal_rel = f"{project_prefix}/正文/{local_path.name}"
+        if _blob_sha256(source_repo, remote, formal_rel) != expected_sha[chapter]:
+            raise BatchIntakeError(f"POST_PUSH_REVIEWED_BLOB_MISMATCH:{chapter}")
+
+    _git(source_repo, "merge", "--ff-only", "origin/main")
     request_path.unlink(missing_ok=True)
 
     payload = {
@@ -791,9 +819,9 @@ def approve_human_gate(
         "project_id": project_id, "batch_range": batch_range,
         "status": "HUMAN_APPROVED_AND_PUSHED",
         "approved_batch_commit": approved_batch_commit,
-        "approval_commit": approval_commit,
         "approval_receipt_ref": receipt_path.relative_to(project_root).as_posix(),
         "approval_receipt_sha256": receipt_sha,
+        "origin_main_verified": True,
         "continuation_allowed": True, "generated_at": _now(),
     }
     return _write_result(runner_root, project_id, payload)
@@ -812,6 +840,7 @@ def _classify_batch_error(message: str) -> str:
         "HUMAN_BATCH_APPROVAL_REQUIRED:",
         "HUMAN_APPROVAL_REQUEST_MISSING",
         "NO_PENDING_HUMAN_BATCH_APPROVAL",
+        "BASE_MAIN_MOVED_BEFORE_HUMAN_APPROVAL",
         "EXPLICIT_HUMAN_CONFIRMATION_REQUIRED",
     )
     return "BLOCKED" if message.startswith(expected_gate_prefixes) else "INTERNAL_ERROR"

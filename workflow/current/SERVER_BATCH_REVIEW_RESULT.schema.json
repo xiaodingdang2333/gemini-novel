@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "workflow/current/SERVER_BATCH_REVIEW_RESULT.schema.json",
-  "title": "Server five-chapter review and Git publication result",
+  "title": "Server five-chapter review result before human-gated Git publication",
   "type": "object",
   "additionalProperties": true,
   "required": [
@@ -31,7 +31,7 @@
     },
     "status": {
       "enum": [
-        "PASS_AND_PUSHED",
+        "PASS_AWAITING_HUMAN_APPROVAL",
         "REVISION_REQUIRED",
         "CROSS_WINDOW_REVISION_REQUIRED",
         "BLOCKED",
@@ -107,6 +107,12 @@
     },
     "next_required_action": {
       "type": "string"
+    },
+    "human_review_package_required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "allOf": [
@@ -114,7 +120,7 @@
       "if": {
         "properties": {
           "status": {
-            "const": "PASS_AND_PUSHED"
+            "const": "PASS_AWAITING_HUMAN_APPROVAL"
           }
         }
       },
@@ -124,6 +130,7 @@
           "approved_commit",
           "origin_main_verified",
           "human_approval_required",
+          "human_review_package_required",
           "continuation_allowed",
           "next_required_action"
         ],
@@ -133,11 +140,10 @@
             "maxItems": 5
           },
           "approved_commit": {
-            "type": "string",
-            "pattern": "^[0-9a-f]{40}$"
+            "type": "null"
           },
           "origin_main_verified": {
-            "const": true
+            "const": false
           },
           "human_approval_required": {
             "const": true

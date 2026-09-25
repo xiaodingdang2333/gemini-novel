@@ -36,17 +36,17 @@
       "SERVER_RUNS_DETERMINISTIC_CHECKS",
       "SERVER_RUNS_ONE_CONTEXT_ISOLATED_GPT_6_LUNA_MAX_REVIEW",
       "ON_FINDINGS_WEB_REVISES_SERVER_REVIEW_WORKSPACE_AND_SERVER_RECHECKS",
-      "ON_PASS_SERVER_FORMALIZES_EXACT_FIVE_AND_WRITES_FIVE_CHAPTER_PASS_RESULTS",
-      "SERVER_COMMITS_AND_PUSHES_APPROVED_BATCH_TO_ORIGIN_MAIN",
-      "SERVER_VERIFIES_ORIGIN_MAIN_EXACT_REVIEWED_BLOBS",
-      "SERVER_RUNS_CROSS_WINDOW_REVIEW_WHEN_DUE_BEFORE_FORMALIZATION",
-      "WEB_DISPLAYS_THREE_PART_BRIEFING_AFTER_PASS_AND_PUSHED",
+      "SERVER_RUNS_CROSS_WINDOW_REVIEW_WHEN_DUE_BEFORE_HUMAN_GATE",
+      "ON_PASS_SERVER_STAGES_EXACT_FIVE_AND_WRITES_FIVE_CHAPTER_PASS_RESULTS_WITHOUT_GIT",
+      "WEB_DISPLAYS_PREVIOUS_STORY_CURRENT_FIVE_NEXT_FIVE_AND_ALL_FIVE_FULL_TEXT",
       "WEB_REQUESTS_EXPLICIT_HUMAN_APPROVAL",
-      "SERVER_RECORDS_HUMAN_APPROVAL_RECEIPT_BOUND_TO_EXACT_BATCH_COMMIT",
+      "SERVER_RECORDS_HUMAN_APPROVAL_RECEIPT_BOUND_TO_EXACT_CHAPTER_SHA256",
+      "SERVER_COMMITS_AND_PUSHES_HUMAN_APPROVED_BATCH_TO_ORIGIN_MAIN",
+      "SERVER_VERIFIES_ORIGIN_MAIN_EXACT_REVIEWED_BLOBS",
       "WEB_MAY_START_NEXT_BATCH_ONLY_AFTER_HUMAN_APPROVED_AND_PUSHED"
     ],
     "candidate_git_before_server_pass": false,
-    "user_intervention_between_normal_steps": "REQUIRED_AFTER_EVERY_FIVE_CHAPTER_PASS_AND_PUSHED"
+    "user_intervention_between_normal_steps": "REQUIRED_AFTER_EVERY_FIVE_CHAPTER_SERVER_PASS_BEFORE_GIT"
   },
   "dispatcher_worktree_recovery": {
     "clean_diverged_cache": "AUTO_REBUILD_FROM_REMOTE_PRODUCTION_BRANCH",
@@ -103,10 +103,14 @@
   },
   "promotion_main_integration_gate": {
     "required": true,
-    "success_condition": "ORIGIN_MAIN_EQUALS_APPROVED_COMMIT_AND_CONTAINS_EXACT_REVIEWED_FORMAL_BLOBS",
-    "verification_timing": "AFTER_REMOTE_MAIN_PUSH_BEFORE_REPORTING_PASS_AND_PUSHED",
+    "success_condition": "EXPLICIT_HUMAN_APPROVAL_EXISTS_AND_ORIGIN_MAIN_EQUALS_APPROVED_COMMIT_AND_CONTAINS_EXACT_REVIEWED_FORMAL_BLOBS",
+    "verification_timing": "AFTER_HUMAN_APPROVAL_AND_REMOTE_MAIN_PUSH_BEFORE_REPORTING_HUMAN_APPROVED_AND_PUSHED",
     "missing_or_mismatched": "FAIL_CLOSED_RETRY_REQUIRED",
-    "force_push_forbidden": true
+    "force_push_forbidden": true,
+    "server_pre_push_gate": "scripts/novel_quality_runtime/pre_push_human_approval_gate.py",
+    "tracked_hook": ".githooks/pre-push",
+    "formal_prose_push_without_matching_human_receipt": "HARD_BLOCK",
+    "matching_rule": "EACH_CHANGED_FORMAL_CHAPTER_REQUIRES_APPROVED_RECEIPT_WITH_EXACT_SHA256"
   },
   "post_incident_recurrence_review": {
     "required_after_problem_is_resolved": true,
@@ -128,12 +132,14 @@
     "post_pass_git_main_exact_blob_verification",
     "explicit_publication_authorization_required",
     "cross_window_structural_review_when_due",
-    "explicit_human_checkpoint_before_next_five_chapter_batch"
+    "explicit_human_checkpoint_with_full_text_before_git_publication_and_next_five_chapter_batch",
+    "server_pre_push_human_approval_receipt_exact_sha_gate"
   ],
   "promotion_atomicity": {
     "git_commit_only_after_server_review_pass": true,
     "project_tree_rollback_on_finalize_failure": true,
-    "post_push_origin_main_exact_blob_verification_required": true
+    "post_push_origin_main_exact_blob_verification_required": true,
+    "git_commit_and_push_require_explicit_human_approval": true
   },
   "model_call_budget": {
     "ordinary_chapter_server_codex_calls": 0,
@@ -145,7 +151,10 @@
     "batch_size": 5,
     "server_review_pass_required": true,
     "git_write_before_review_pass": false,
-    "five_chapter_cycle_atomicity": true
+    "five_chapter_cycle_atomicity": true,
+    "git_write_before_human_approval": false,
+    "review_pass_status": "PASS_AWAITING_HUMAN_APPROVAL",
+    "publication_status": "HUMAN_APPROVED_AND_PUSHED"
   },
   "project_fault_isolation": {
     "one_project_failure_must_not_mutate_other_projects": true,

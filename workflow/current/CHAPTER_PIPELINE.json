@@ -1,12 +1,12 @@
 {
   "schema_version": "3.0",
-  "pipeline_id": "DRC_SERVER_REVIEW_FIVE_CHAPTER_ATOMIC_GIT_PUBLICATION",
+  "pipeline_id": "DRC_SERVER_REVIEW_FIVE_CHAPTER_HUMAN_BEFORE_GIT_PUBLICATION",
   "workflow_version": "4.2.0",
   "status": "CANONICAL_ACTIVE",
   "policy_ref": "workflow/current/WEB_SERVER_BATCH_POLICY.json",
   "runtime": "scripts/novel_automation/server_batch_intake.py",
   "steps": [
-    "WEB_LOAD_LAST_PASS_AND_PUSHED_MAIN_STATE",
+    "WEB_LOAD_LAST_HUMAN_APPROVED_AND_PUSHED_MAIN_STATE",
     "WEB_WRITE_FIVE_CHAPTERS_IN_ONE_CONTEXT",
     "WEB_SELF_CHECK_PASS_AND_FACT_DELTA_REQUIRED_AFTER_EACH_CHAPTER",
     "SERVER_PREPARE_LOCAL_REVIEW_WORKSPACE_FROM_ORIGIN_MAIN",
@@ -15,26 +15,28 @@
     "SERVER_CONTEXT_ISOLATED_LUNA_MAX_FULL_REVIEW",
     "SERVER_CROSS_WINDOW_REVIEW_WHEN_DUE",
     "IF_REVISION_REQUIRED_WEB_EDITS_SERVER_WORKSPACE_AND_TARGETED_RECHECK",
-    "ON_PASS_PROMOTE_FIVE_CHAPTERS_AND_MERGE_LONG_TERM_MEMORY",
-    "SERVER_COMMIT_APPROVED_BATCH",
+    "ON_PASS_STAGE_FIVE_FORMAL_CHAPTERS_AND_MERGE_MEMORY_IN_REVIEW_WORKSPACE_ONLY",
+    "WRITE_FIVE_SERVER_CHAPTER_PASS_RESULTS",
+    "RETURN_PASS_AWAITING_HUMAN_APPROVAL_WITHOUT_GIT_MUTATION",
+    "WEB_DISPLAY_PREVIOUS_STORY_CURRENT_FIVE_NEXT_FIVE_AND_ALL_FIVE_FULL_TEXT",
+    "WEB_REQUEST_EXPLICIT_HUMAN_APPROVAL",
+    "SERVER_RECORD_HUMAN_APPROVAL_RECEIPT_BOUND_TO_EXACT_CHAPTER_SHA256",
+    "SERVER_COMMIT_HUMAN_APPROVED_BATCH_AND_RECEIPT",
     "SERVER_PUSH_ORIGIN_MAIN",
     "VERIFY_ORIGIN_MAIN_EXACT_REVIEWED_BLOBS",
-    "WRITE_FIVE_SERVER_CHAPTER_PASS_RESULTS",
-    "RETURN_PASS_AND_PUSHED_ONLY_WITH_FIVE_CHAPTER_PASS_RESULTS",
-    "WEB_DISPLAY_PREVIOUS_STORY_CURRENT_FIVE_AND_NEXT_FIVE_BRIEFING",
-    "WEB_REQUEST_EXPLICIT_HUMAN_APPROVAL",
-    "SERVER_RECORD_HUMAN_APPROVAL_RECEIPT",
-    "ALLOW_NEXT_BATCH_ONLY_AFTER_HUMAN_APPROVAL_PUSHED"
+    "RETURN_HUMAN_APPROVED_AND_PUSHED",
+    "ALLOW_NEXT_BATCH_ONLY_AFTER_HUMAN_APPROVED_AND_PUSHED"
   ],
   "normal_user_visible_sequence": [
     "网页连续写五章并轻量自检",
     "DRC一次上传五章到服务器",
     "服务器机器检查 + Luna/max五章独立审核",
     "每20章或故事阶段结束时追加跨窗口结构强审",
-    "通过后服务器上传Git并验证精确字节",
-    "网页输出此前剧情/本五章/后五章三段简报",
+    "审核通过但暂不提交Git，停在人工确认门",
+    "网页输出此前剧情/本五章/后五章三段摘要，并完整展示当前五章正文",
     "用户明确人工确认",
-    "服务器记录人工批准后网页才能继续下一批"
+    "服务器把人工确认回执与这五章一起提交并push Git，再验证精确字节",
+    "网页继续下一批"
   ],
   "web_self_review_formal_authority": false,
   "server_review_formal_authority": true,
@@ -65,14 +67,15 @@
     }
   },
   "next_batch_gate": {
-    "batch_status": "PASS_AND_PUSHED",
+    "batch_status": "HUMAN_APPROVED_AND_PUSHED",
     "origin_main_verified": true,
     "server_chapter_results": {
       "count": 5,
       "required_result": "PASS"
     },
-    "web_briefing_displayed": true,
+    "human_review_package_displayed": true,
+    "full_text_displayed": true,
     "explicit_human_approval": true,
-    "server_human_approval_receipt_status": "HUMAN_APPROVED_AND_PUSHED"
+    "server_human_approval_receipt_committed_with_batch": true
   }
 }

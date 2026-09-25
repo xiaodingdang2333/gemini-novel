@@ -87,7 +87,7 @@ def _build_public_status_card(
         user_required = False
         user_action = ""
         plain = (
-            "当前五章候选正文已通过服务器机器检查，仍需完成本批 Luna/max 隔离强审；审核并推送 main 前网页不得继续下一批。"
+            "当前五章候选正文已通过服务器机器检查，仍需完成本批 Luna/max 隔离强审；审核通过后也必须先完成人工确认，确认前不得提交或推送 main，也不得继续下一批。"
             if effective_workflow == "4.2.0"
             else "当前候选正文已通过本轮服务器机器检查；尚未到十章正式入库边界，网页端可继续写下一章。"
         )

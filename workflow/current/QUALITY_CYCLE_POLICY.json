@@ -69,9 +69,11 @@
   },
   "formal_promotion": {
     "size": 5,
-    "only_after_server_pass": true,
-    "git_write_only_after_server_pass": true,
-    "target": "origin/main",
+    "stage_in_review_workspace_only_after_server_pass": true,
+    "git_write_only_after_explicit_human_approval": true,
+    "target_after_human_approval": "origin/main",
+    "review_pass_status": "PASS_AWAITING_HUMAN_APPROVAL",
+    "publication_status": "HUMAN_APPROVED_AND_PUSHED",
     "success_requires_post_push_exact_blob_verification": true,
     "success_requires_exactly_five_server_chapter_pass_results": true
   },
@@ -94,9 +96,12 @@
     "failure_blocks_batch_publication": true
   },
   "human_checkpoint": {
-    "after_every_five_chapter_pass_and_push": true,
-    "briefing_required": true,
+    "after_every_five_chapter_server_pass_before_git": true,
+    "three_part_briefing_required": true,
+    "full_five_chapter_text_required": true,
     "explicit_user_confirmation_required": true,
+    "approval_binds_exact_chapter_sha256": true,
+    "approval_receipt_required_before_git_publication": true,
     "approval_receipt_required_before_next_prepare": true
   }
 }

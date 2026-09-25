@@ -14,14 +14,14 @@
 
 网页写书时只走这一条正常路径：
 
-**网页逐章写作并自检 PASS → 累计正好 5 章 → DRC 直接上传服务器 → 服务器机器检查 → GPT-6 Luna/max 隔离强审 → 不通过则网页定点修改 → 通过后服务器提交并 push origin/main → 校验 Git 精确字节 → 返回 5 个章节 PASS 和批次 PASS_AND_PUSHED → 网页继续下一批。**
+**网页逐章写作并自检 PASS → 累计正好 5 章 → DRC 直接上传服务器 → 服务器机器检查 → GPT-6 Luna/max 隔离强审 → 不通过则网页定点修改 → 审核通过后停在服务器工作区，不提交 Git → 网页展示“前情摘要 + 本五章摘要 + 后五章规划 + 五章完整正文” → 用户明确人工确认 → 服务器把批准回执与这五章一起 commit/push origin/main → 校验 Git 精确字节 → 返回 HUMAN_APPROVED_AND_PUSHED → 才允许下一批。**
 
 候选正文在服务器 PASS 前不得进入 Git。Git 不再承担网页到服务器的候选传输，也不再通过小说 production branch 轮询触发审核。
 
 ## 两端分工
 
 - **网页 ChatGPT**：故事规划、正文写作、正文修改、每章轻量作者自检、五章批次内连续性记账。
-- **服务器**：接收 DRC 五章包、确定性检查、隔离 Codex 强审、正式化、长期记忆合并、审核证据、Git 提交与 push、最终 blob 校验。
+- **服务器**：接收 DRC 五章包、确定性检查、隔离 Codex 强审、在隔离工作区暂存正式化结果与审核证据；只有用户看完四项人审包并明确批准后，才执行 Git 提交、push 和最终 blob 校验。
 - **Git `origin/main`**：只保存服务器已审核通过的权威历史。
 ## 每章与每五章的硬边界
 
@@ -37,11 +37,12 @@
 4. 执行确定性质量/结构/数值检查；
 5. 机器检查通过后调用一次 context-isolated GPT-6 Luna，reasoning effort = max；
 6. 有问题返回 `REVISION_REQUIRED`，网页在同一 review workspace 修改后复核；
-7. PASS 后正式化五章并生成五份章节审核结果；
-8. 服务器一次 commit/push 到 `origin/main`；
-9. 从远端重新验证五章正式 blob 与审核字节完全一致。
+7. PASS 后只在隔离 review workspace 中正式化五章并生成五份章节审核结果，返回 `PASS_AWAITING_HUMAN_APPROVAL`，此时严禁 commit/push；
+8. 网页必须先展示本批之前剧情、本五章剧情、后五章规划，以及五章完整正文；
+9. 用户明确人工确认后，服务器才生成绑定五章 SHA 的人工批准回执，并把批准回执与五章正文一次 commit/push 到 `origin/main`；
+10. 从远端重新验证五章正式 blob 与审核字节完全一致。
 
-只有“5 个章节 PASS + `PASS_AND_PUSHED` + `origin_main_verified=true`”同时成立，网页才可开始下一批。
+只有 `HUMAN_APPROVED_AND_PUSHED + origin_main_verified=true` 成立，网页才可开始下一批。
 
 ## Git 与旧流程
 

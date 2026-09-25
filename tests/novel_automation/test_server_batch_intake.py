@@ -160,7 +160,7 @@ class ServerBatchIntakeTests(unittest.TestCase):
             self.assertEqual(result["status"],"BLOCKED")
             self.assertIn("BASE_MAIN_MOVED_REPREPARE_BATCH",result["machine_check"]["reasons"])
 
-    def test_pass_review_commits_pushes_and_verifies_exact_formal_blobs(self):
+    def test_pass_review_waits_for_human_approval_without_git_push(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); repo,_,base=self.make_repo(root)
             marker=prepare_workspace(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
@@ -177,26 +177,23 @@ class ServerBatchIntakeTests(unittest.TestCase):
                 return {"result":"PASS"},chapters,[]
             with patch("scripts.novel_automation.server_batch_intake._machine_check",side_effect=machine_check),                  patch("scripts.novel_automation.server_batch_intake.collect_project_requirements",return_value={}),                  patch("scripts.novel_automation.server_batch_intake.run_resilient_isolated_review",return_value=([],evidence)),                  patch("scripts.novel_automation.server_batch_intake._state_after_chapter",side_effect=state_after):
                 result=review_and_publish(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
-            self.assertEqual(result["status"],"PASS_AND_PUSHED",msg=json.dumps(result,ensure_ascii=False,indent=2))
-            self.assertTrue(result["origin_main_verified"])
+            self.assertEqual(result["status"],"PASS_AWAITING_HUMAN_APPROVAL",msg=json.dumps(result,ensure_ascii=False,indent=2))
+            self.assertFalse(result["origin_main_verified"])
+            self.assertIsNone(result["approved_commit"])
             self.assertEqual(len(result["chapter_results"]),5)
             self.assertTrue(all(row["result"]=="PASS" for row in result["chapter_results"]))
             self.assertEqual(
                 [row["chapter"] for row in result["chapter_results"]],
                 ["CH031","CH032","CH033","CH034","CH035"],
             )
-            self.assertNotEqual(result["approved_commit"],base)
             remote=git(repo,"rev-parse","origin/main")
-            self.assertEqual(remote,result["approved_commit"])
-            for ch in ["CH031","CH032","CH033","CH034","CH035"]:
-                names=git(repo,"ls-tree","-r","--name-only",remote,"--","novels/测试书/正文").splitlines()
-                self.assertTrue(any(Path(name).name.startswith(ch+"_") for name in names))
-                evidence_names=git(repo,"-c","core.quotePath=false","ls-tree","-r","--name-only",remote,"--",f"novels/测试书/evidence/{ch}").splitlines()
-                self.assertTrue(any(Path(name).name=="SERVER_CHAPTER_REVIEW_RESULT.json" for name in evidence_names))
-            state=json.loads((repo/"novels/测试书/工程元数据/PROJECT_STATE.json").read_text(encoding="utf-8"))
-            self.assertEqual(state["server_approved_until"],35)
-            self.assertEqual(state["codex_review_status"],"PASSED_CH031_CH035_NEXT_DUE_CH040")
-            self.assertEqual(state["human_batch_gate"]["status"],"AWAITING_HUMAN_APPROVAL")
+            self.assertEqual(remote,base)
+            names=git(repo,"ls-tree","-r","--name-only",remote,"--","novels/测试书/正文").splitlines()
+            self.assertFalse(any(Path(name).name.startswith("CH031_") for name in names))
+            pending_state=json.loads((workspace/"novels/测试书/工程元数据/PROJECT_STATE.json").read_text(encoding="utf-8"))
+            self.assertEqual(pending_state["server_approved_until"],35)
+            self.assertEqual(pending_state["human_batch_gate"]["status"],"AWAITING_HUMAN_APPROVAL")
+            self.assertTrue(pending_state["human_batch_gate"]["full_text_required"])
             self.assertFalse(result["continuation_allowed"])
             with self.assertRaises(BatchIntakeError) as ctx:
                 prepare_workspace(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
@@ -224,7 +221,8 @@ class ServerBatchIntakeTests(unittest.TestCase):
 
             request={
                 "schema_version":"1.0","workflow_version":"4.2.0","project_id":"BOOK-1",
-                "batch_range":"CH031_CH035","approved_batch_commit":result["approved_commit"],
+                "batch_range":"CH031_CH035",
+                "displayed_chapter_sha256":result["chapter_sha256"],
                 "briefing":{
                     "previous_story_summary":"此前主线已经建立主要人物关系、核心目标和当前未解决冲突，为本批事件推进提供清晰前提。",
                     "current_five_summary":"这五章连续推动了当前冲突，人物采取行动并承担后果，关系、风险和外部局势都发生了可追踪变化。",
@@ -232,15 +230,25 @@ class ServerBatchIntakeTests(unittest.TestCase):
                 "user_confirmation":{
                     "result":"APPROVED","explicit":True,
                     "briefing_displayed_before_confirmation":True,
-                    "confirmation_text":"用户明确确认人工检验通过，可以继续下一五章。",
+                    "full_text_displayed_before_confirmation":True,
+                    "confirmation_text":"用户明确确认已看过前情、本五章剧情、后续规划和五章完整正文，同意提交并继续。",
                     "confirmed_at":"2026-09-25T10:00:00+08:00"}}
             request_path=_human_approval_request_path(root/"runner","BOOK-1")
             request_path.parent.mkdir(parents=True,exist_ok=True)
             request_path.write_text(json.dumps(request,ensure_ascii=False,indent=2),encoding="utf-8")
 
+            remote_before=git(repo,"rev-parse","origin/main")
+            self.assertEqual(remote_before,marker0["base_main_commit"])
             approval=approve_human_gate(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
             self.assertEqual(approval["status"],"HUMAN_APPROVED_AND_PUSHED")
             self.assertTrue(approval["continuation_allowed"])
+            self.assertTrue(approval["origin_main_verified"])
+            remote_after=git(repo,"rev-parse","origin/main")
+            self.assertEqual(remote_after,approval["approved_batch_commit"])
+            self.assertNotEqual(remote_after,remote_before)
+            names=git(repo,"ls-tree","-r","--name-only",remote_after,"--","novels/测试书/正文").splitlines()
+            for ch in ["CH031","CH032","CH033","CH034","CH035"]:
+                self.assertTrue(any(Path(name).name.startswith(ch+"_") for name in names))
             next_marker=prepare_workspace(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
             self.assertEqual(next_marker["expected_chapters"],["CH036","CH037","CH038","CH039","CH040"])
 

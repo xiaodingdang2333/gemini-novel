@@ -43,13 +43,17 @@ def validate_config(data: dict[str, Any], workflow_version: str) -> None:
     require(batch.get("size") == 5 and batch.get("exact") is True, "BATCH_MUST_BE_EXACTLY_FIVE")
     require(batch.get("web_same_context_required") is True, "WEB_SAME_CONTEXT_REQUIRED")
     require(batch.get("each_chapter_self_check_must_pass_before_advance") is True, "WEB_SELF_CHECK_PASS_GATE_REQUIRED")
-    require(batch.get("server_pass_and_push_required_before_next") is True, "SERVER_PASS_AND_PUSH_GATE_REQUIRED")
+    require(batch.get("server_pass_and_push_required_before_next") is False, "SERVER_PASS_MUST_NOT_AUTO_PUSH")
+    require(batch.get("server_review_pass_required_before_human_gate") is True, "SERVER_REVIEW_PASS_GATE_REQUIRED")
+    require(batch.get("human_approval_required_before_git") is True, "HUMAN_APPROVAL_BEFORE_GIT_REQUIRED")
     require(batch.get("five_server_chapter_pass_results_required_before_next") is True, "FIVE_CHAPTER_PASS_RESULTS_REQUIRED")
+    require(batch.get("next_batch_gate") == "HUMAN_APPROVED_AND_PUSHED", "NEXT_BATCH_GATE_INVALID")
 
     transport = data.get("transport", {})
     require(transport.get("web_to_server") == "REMOTE_DESKTOP_COMMANDER_DIRECT", "DRC_DIRECT_TRANSPORT_REQUIRED")
     require(transport.get("candidate_git_transport") == "FORBIDDEN", "CANDIDATE_GIT_TRANSPORT_MUST_BE_FORBIDDEN")
-    require(transport.get("server_to_git_after_pass") == "DIRECT_PUSH_ORIGIN_MAIN", "SERVER_GIT_TARGET_INVALID")
+    require(transport.get("server_to_git_after_pass") == "FORBIDDEN_UNTIL_EXPLICIT_HUMAN_APPROVAL", "SERVER_GIT_AFTER_PASS_MUST_BE_FORBIDDEN")
+    require(transport.get("server_to_git_after_human_approval") == "DIRECT_PUSH_ORIGIN_MAIN", "SERVER_GIT_AFTER_HUMAN_APPROVAL_INVALID")
     require(transport.get("git_autowatch") == "DISABLED", "GIT_AUTOWATCH_MUST_BE_DISABLED")
 
     context = data.get("web_context", {})
@@ -70,7 +74,7 @@ def validate_config(data: dict[str, Any], workflow_version: str) -> None:
     require(git.get("approved_history_branch") == "main", "APPROVED_HISTORY_BRANCH_MUST_BE_MAIN")
     require(git.get("production_branch_transport") == "DEPRECATED_NOT_USED", "PRODUCTION_BRANCH_TRANSPORT_MUST_BE_DEPRECATED")
     require(git.get("web_git_writes") == "FORBIDDEN", "WEB_GIT_WRITES_MUST_BE_FORBIDDEN")
-    require(git.get("server_commit_scope") == "ONE_APPROVED_FIVE_CHAPTER_BATCH", "SERVER_COMMIT_SCOPE_INVALID")
+    require(git.get("server_commit_scope") == "ONE_HUMAN_APPROVED_FIVE_CHAPTER_BATCH_PLUS_APPROVAL_RECEIPT", "SERVER_COMMIT_SCOPE_INVALID")
 
 
 def validate_unique_branch_alignment(unique: dict[str, Any], long_batch: dict[str, Any], workflow_version: str) -> None:

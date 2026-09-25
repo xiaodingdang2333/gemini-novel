@@ -329,7 +329,7 @@
       "server_codex_calls_normal": 1,
       "formal_promotion_boundary": true
     },
-    "next_batch_gate": "PREVIOUS_BATCH_PASS_AND_PUSHED",
+    "next_batch_gate": "PREVIOUS_BATCH_HUMAN_APPROVED_AND_PUSHED",
     "cross_window_review": {
       "every_chapters": 20,
       "also_at_story_stage_end": true,
@@ -338,9 +338,11 @@
       "blocks_publication_on_failure": true
     },
     "human_checkpoint": {
-      "after_every_five_chapter_pass_and_push": true,
+      "after_every_five_chapter_server_pass_before_push": true,
       "web_briefing_required": true,
+      "full_five_chapter_text_required": true,
       "explicit_user_confirmation_required": true,
+      "server_approval_receipt_required_before_git_publication": true,
       "server_approval_receipt_required_before_next_batch": true
     }
   },
@@ -355,9 +357,14 @@
     "review_workspace": "SERVER_LOCAL_DETACHED_WORKTREE",
     "git_write_before_review_pass": false,
     "server_codex_read_only": true,
-    "git_target_after_pass": "origin/main",
+    "git_target_after_pass": "NONE_UNTIL_EXPLICIT_HUMAN_APPROVAL",
     "success_requires_main_contains_exact_reviewed_blobs": true,
-    "next_batch_requires_human_approval_receipt": true
+    "next_batch_requires_human_approval_receipt": true,
+    "review_pass_status": "PASS_AWAITING_HUMAN_APPROVAL",
+    "git_target_after_human_approval": "origin/main",
+    "pre_push_human_approval_gate": "scripts/novel_quality_runtime/pre_push_human_approval_gate.py",
+    "tracked_pre_push_hook": ".githooks/pre-push",
+    "formal_prose_push_without_matching_human_receipt": "HARD_BLOCK"
   },
   "reliability_hardening": {
     "clean_diverged_dispatcher_worktree": "AUTO_REBUILD",
@@ -372,7 +379,7 @@
     "isolated_review_circuit_breaker": true,
     "production_maintenance_boundary": "MAINTENANCE_REQUIRED_STATUS",
     "promotion_remote_atomicity": true,
-    "promotion_completion_gate": "PASS_AND_PUSHED_WITH_EXACT_BLOB_VERIFICATION",
+    "promotion_completion_gate": "HUMAN_APPROVED_AND_PUSHED_WITH_EXACT_BLOB_VERIFICATION",
     "promotion_story_stage_rollover": true,
     "promotion_post_validation": true,
     "immutable_artifact_patch_compatibility": true,

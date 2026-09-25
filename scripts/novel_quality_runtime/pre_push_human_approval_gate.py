@@ -1,0 +1,166 @@
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ZERO_SHA = "0" * 40
+FORMAL_RE = re.compile(r"^(novels/[^/]+)/正文/(CH\d{3})_[^/]+\.md$")
+
+
+class GateError(RuntimeError):
+    pass
+
+
+def _git(repo: Path, *args: str, text: bool = True, check: bool = True):
+    cp = subprocess.run(
+        ["git", "-C", str(repo), *args],
+        capture_output=True,
+        text=text,
+        check=False,
+    )
+    if check and cp.returncode != 0:
+        err = cp.stderr.strip() if text else cp.stderr.decode(errors="replace").strip()
+        raise GateError(f"GIT_FAILED:{args[0] if args else 'git'}:{err}")
+    return cp.stdout.strip() if text else cp.stdout
+
+
+def _changed_formal_chapters(repo: Path, old_sha: str, new_sha: str) -> dict[str, set[str]]:
+    if old_sha == ZERO_SHA:
+        rows = _git(repo, "-c", "core.quotePath=false", "diff-tree", "--root", "--no-commit-id", "--name-status", "-r", new_sha)
+    else:
+        rows = _git(repo, "-c", "core.quotePath=false", "diff", "--name-status", old_sha, new_sha)
+    changed: dict[str, set[str]] = {}
+    for line in rows.splitlines():
+        cols = line.split("\t")
+        for raw in cols[1:]:
+            match = FORMAL_RE.match(raw)
+            if not match:
+                continue
+            project, chapter = match.groups()
+            changed.setdefault(project, set()).add(chapter)
+    return changed
+
+
+def _tree_paths(repo: Path, commit: str, prefix: str) -> list[str]:
+    out = _git(repo, "-c", "core.quotePath=false", "ls-tree", "-r", "--name-only", commit, "--", prefix)
+    return [row for row in out.splitlines() if row]
+
+
+def _json_at(repo: Path, commit: str, path: str) -> dict:
+    raw = _git(repo, "show", f"{commit}:{path}")
+    payload = json.loads(raw)
+    if not isinstance(payload, dict):
+        raise ValueError("object required")
+    return payload
+
+
+def _blob_sha256(repo: Path, commit: str, path: str) -> str:
+    raw = _git(repo, "show", f"{commit}:{path}", text=False)
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _current_formal_path(repo: Path, commit: str, project: str, chapter: str) -> str:
+    paths = [
+        p for p in _tree_paths(repo, commit, f"{project}/正文")
+        if p.startswith(f"{project}/正文/{chapter}_") and p.endswith(".md")
+    ]
+    if len(paths) != 1:
+        raise GateError(f"HUMAN_APPROVAL_FORMAL_CHAPTER_INVALID:{project}:{chapter}:{len(paths)}")
+    return paths[0]
+
+
+def _receipt_covers(
+    repo: Path, commit: str, project: str, chapter: str, actual_sha: str,
+) -> bool:
+    paths = _tree_paths(repo, commit, f"{project}/audits")
+    candidates = [
+        p for p in paths
+        if Path(p).name.startswith("HUMAN_BATCH_APPROVAL_")
+        or Path(p).name.startswith("HUMAN_REBASELINE_APPROVAL_")
+    ]
+    for path in candidates:
+        try:
+            payload = _json_at(repo, commit, path)
+        except Exception:
+            continue
+        if payload.get("result") != "APPROVED":
+            continue
+        sha_map = payload.get("chapter_sha256")
+        if not isinstance(sha_map, dict) or sha_map.get(chapter) != actual_sha:
+            continue
+        if Path(path).name.startswith("HUMAN_BATCH_APPROVAL_"):
+            confirmation = payload.get("user_confirmation")
+            if (
+                not isinstance(confirmation, dict)
+                or confirmation.get("result") != "APPROVED"
+                or confirmation.get("explicit") is not True
+                or confirmation.get("briefing_displayed_before_confirmation") is not True
+                or confirmation.get("full_text_displayed_before_confirmation") is not True
+            ):
+                continue
+        else:
+            if (
+                payload.get("explicit") is not True
+                or payload.get("briefing_displayed_before_confirmation") is not True
+                or payload.get("full_text_displayed_before_confirmation") is not True
+            ):
+                continue
+        return True
+    return False
+
+
+def validate_update(repo: Path, old_sha: str, new_sha: str) -> list[str]:
+    changed = _changed_formal_chapters(repo, old_sha, new_sha)
+    reasons: list[str] = []
+    for project, chapters in sorted(changed.items()):
+        for chapter in sorted(chapters):
+            try:
+                path = _current_formal_path(repo, new_sha, project, chapter)
+            except GateError as exc:
+                reasons.append(str(exc))
+                continue
+            actual_sha = _blob_sha256(repo, new_sha, path)
+            if not _receipt_covers(repo, new_sha, project, chapter, actual_sha):
+                reasons.append(f"HUMAN_APPROVAL_REQUIRED_BEFORE_GIT_PUSH:{project}:{chapter}")
+    return reasons
+
+
+def validate_stdin(repo: Path, lines: list[str]) -> list[str]:
+    reasons: list[str] = []
+    for line in lines:
+        cols = line.strip().split()
+        if len(cols) != 4:
+            continue
+        _local_ref, local_sha, remote_ref, remote_sha = cols
+        if remote_ref != "refs/heads/main" or local_sha == ZERO_SHA:
+            continue
+        reasons.extend(validate_update(repo, remote_sha, local_sha))
+    return list(dict.fromkeys(reasons))
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repo", default=".")
+    parser.add_argument("--old-sha")
+    parser.add_argument("--new-sha")
+    args = parser.parse_args(argv)
+    repo = Path(args.repo).resolve()
+    if args.old_sha and args.new_sha:
+        reasons = validate_update(repo, args.old_sha, args.new_sha)
+    else:
+        reasons = validate_stdin(repo, sys.stdin.read().splitlines())
+    if reasons:
+        print("Pre-push human approval gate blocked:", file=sys.stderr)
+        for reason in reasons:
+            print(f"- {reason}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

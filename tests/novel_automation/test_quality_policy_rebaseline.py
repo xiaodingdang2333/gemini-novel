@@ -92,7 +92,16 @@ class QualityPolicyRebaselineTests(unittest.TestCase):
     def test_valid_human_approval_unlocks_next_window(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             project = Path(td) / "Book"
-            project.mkdir(parents=True)
+            formal = project / "正文"
+            formal.mkdir(parents=True)
+            chapter_sha = {}
+            for number in range(1, 6):
+                chapter = f"CH{number:03d}"
+                path = formal / f"{chapter}_测试.md"
+                path.write_text(f"# {chapter}\n\n这是一段已经展示给用户并通过审核的正文内容。\n", encoding="utf-8")
+                chapter_sha[chapter] = sha(path)
+            window = project / "工程元数据/QUALITY_POLICY_REBASELINE_WINDOW_CH001_CH005.json"
+            write_json(window, {"schema_version": "1.0", "range": "CH001_CH005", "result": "PASS_AWAITING_HUMAN_APPROVAL"})
             write_json(
                 project / "audits/HUMAN_REBASELINE_APPROVAL_CH001_CH005.json",
                 {
@@ -100,11 +109,53 @@ class QualityPolicyRebaselineTests(unittest.TestCase):
                     "result": "APPROVED",
                     "batch_range": "CH001_CH005",
                     "explicit": True,
-                    "approved_commit": "a" * 40,
-                    "confirmation_text": "用户明确确认这五章人工检验通过。",
+                    "chapter_sha256": chapter_sha,
+                    "window_receipt_sha256": sha(window),
+                    "briefing": {
+                        "previous_story_summary": "这是本批开始以前的剧情概括，交代人物状态、主线位置以及尚未解决的矛盾。",
+                        "current_five_summary": "这是当前五章的剧情概括，说明五章内发生的主要事件、转折、兑现以及状态变化。",
+                        "next_five_plan": "这是后五章的规划，承接当前结果继续推动主线，并明确下一阶段事件与节奏安排。",
+                    },
+                    "briefing_displayed_before_confirmation": True,
+                    "full_text_displayed_before_confirmation": True,
+                    "confirmation_text": "用户明确确认已看过四项人审包并同意这五章晋级。",
                 },
             )
             _require_previous_human_rebaseline_approval(project, 6)
+
+    def test_human_approval_is_invalid_if_reviewed_text_changes(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            project = Path(td) / "Book"
+            formal = project / "正文"
+            formal.mkdir(parents=True)
+            chapter_sha = {}
+            for number in range(1, 6):
+                chapter = f"CH{number:03d}"
+                path = formal / f"{chapter}_测试.md"
+                path.write_text(f"# {chapter}\n\n原始审核正文。\n", encoding="utf-8")
+                chapter_sha[chapter] = sha(path)
+            window = project / "工程元数据/QUALITY_POLICY_REBASELINE_WINDOW_CH001_CH005.json"
+            write_json(window, {"schema_version": "1.0", "range": "CH001_CH005"})
+            write_json(
+                project / "audits/HUMAN_REBASELINE_APPROVAL_CH001_CH005.json",
+                {
+                    "schema_version": "1.0", "result": "APPROVED",
+                    "batch_range": "CH001_CH005", "explicit": True,
+                    "chapter_sha256": chapter_sha, "window_receipt_sha256": sha(window),
+                    "briefing": {
+                        "previous_story_summary": "前情摘要用于验证人工确认前已经展示了足够完整的历史剧情背景信息。",
+                        "current_five_summary": "当前五章摘要用于验证用户明确知道这一批正文具体发生了哪些剧情变化。",
+                        "next_five_plan": "后五章规划用于验证用户在确认本批之前已经看到了下一阶段的剧情设计方向。",
+                    },
+                    "briefing_displayed_before_confirmation": True,
+                    "full_text_displayed_before_confirmation": True,
+                    "confirmation_text": "用户明确确认通过。",
+                },
+            )
+            (formal / "CH003_测试.md").write_text("# CH003\n\n确认后被偷偷改过。\n", encoding="utf-8")
+            with self.assertRaises(ValueError) as ctx:
+                _require_previous_human_rebaseline_approval(project, 6)
+            self.assertIn("QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_TEXT_CHANGED", str(ctx.exception))
 
     def test_missing_receipt_blocks(self) -> None:
         with tempfile.TemporaryDirectory() as td:

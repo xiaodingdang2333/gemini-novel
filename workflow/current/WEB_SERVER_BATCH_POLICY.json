@@ -7,7 +7,7 @@
     "web_to_server": "DRC_DIRECT_UPLOAD_TO_SERVER_REVIEW_WORKSPACE",
     "web_to_github": "FORBIDDEN",
     "github_before_server_review": "FORBIDDEN_FOR_NEW_BATCH",
-    "server_to_github_after_pass": "REQUIRED",
+    "server_to_github_after_pass": "FORBIDDEN_UNTIL_EXPLICIT_HUMAN_APPROVAL",
     "github_authoritative_scope": "SERVER_APPROVED_HISTORY_ONLY",
     "server_uncommitted_scope": "CURRENT_FIVE_CHAPTER_REVIEW_BATCH_ONLY",
     "git_polling_or_autowatch": "DISABLED"
@@ -17,7 +17,7 @@
     "must_be_exactly_five_consecutive_chapters": true,
     "first_batch_also_five": true,
     "opening_three_special_batch_removed": true,
-    "next_batch_requires_previous_status": "PASS_AND_PUSHED_PLUS_HUMAN_APPROVED",
+    "next_batch_requires_previous_status": "HUMAN_APPROVED_AND_PUSHED",
     "cross_web_session_unsubmitted_batch": "FORBIDDEN",
     "on_web_context_loss": "DISCARD_UNSUBMITTED_BATCH_AND_RESTART_FROM_LAST_SERVER_APPROVED_GIT_BOUNDARY"
   },
@@ -53,16 +53,15 @@
     "revision_loop": "WEB_MODIFIES_SERVER_REVIEW_WORKSPACE_THEN_SERVER_TARGETED_RECHECK",
     "max_targeted_rechecks": 3,
     "on_pass": [
-      "promote exact five drafts to formal",
-      "merge batch-local memory into long-term memory",
+      "promote exact five drafts to formal inside isolated review workspace only",
+      "merge batch-local memory into long-term memory inside isolated review workspace only",
       "write exact-byte server review evidence",
-      "commit approved batch",
-      "push commit to origin/main",
-      "verify origin/main contains exact reviewed bytes"
+      "return PASS_AWAITING_HUMAN_APPROVAL without Git commit or push"
     ],
     "success_requires_exactly_five_chapter_pass_results": true,
-    "success_status_only_after_push_verification": "PASS_AND_PUSHED",
-    "continuation_after_pass": "WAIT_FOR_WEB_BRIEFING_AND_EXPLICIT_HUMAN_APPROVAL"
+    "continuation_after_pass": "WAIT_FOR_WEB_HUMAN_REVIEW_PACKAGE_AND_EXPLICIT_HUMAN_APPROVAL_BEFORE_GIT",
+    "review_pass_status": "PASS_AWAITING_HUMAN_APPROVAL",
+    "publication_success_status_after_human_approval_and_push": "HUMAN_APPROVED_AND_PUSHED"
   },
   "integrity": {
     "removed_as_redundant": [
@@ -119,10 +118,11 @@
     "must_pass_before_five_chapter_batch_can_be_formalized_and_pushed": true
   },
   "human_checkpoint": {
-    "mandatory_after_every_pass_and_pushed_batch": true,
+    "mandatory_after_every_server_pass_before_git": true,
+    "before_git_commit_or_push": true,
     "before_next_batch": true,
-    "web_must_display_briefing_before_question": true,
-    "briefing_sections": [
+    "web_must_display_review_package_before_question": true,
+    "review_package_sections": [
       {
         "id": "previous_story_summary",
         "description": "本五章之前的大概剧情，简明扼要"
@@ -134,13 +134,18 @@
       {
         "id": "next_five_plan",
         "description": "后面五章准备怎么写"
+      },
+      {
+        "id": "full_text_of_all_five_chapters",
+        "description": "当前五章完整正文，必须逐章完整展示"
       }
     ],
-    "briefing_total_target": "几百字，服务器接受 120-1800 字符",
-    "web_must_ask": "是否人工检验通过并允许继续下一五章",
+    "briefing_total_target": "三段摘要合计几百字；服务器接受 120-3000 字符，完整正文不计入该上限",
+    "approval_binds_exact_chapter_sha256": true,
+    "web_must_ask": "是否已看完上述四项内容并人工检验通过，允许提交 Git 并继续下一五章",
     "explicit_user_confirmation_required": true,
     "silence_or_implicit_continue_is_not_approval": true,
-    "server_receipt_required": true,
+    "server_receipt_required_before_git_publication": true,
     "next_prepare_without_receipt": "HARD_BLOCK"
   }
 }
