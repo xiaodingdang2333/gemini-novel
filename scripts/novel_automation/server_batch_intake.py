@@ -806,6 +806,17 @@ def status(*, runner_root: Path, project_id: str) -> dict[str, Any]:
     return _json(path)
 
 
+def _classify_batch_error(message: str) -> str:
+    expected_gate_prefixes = (
+        "QUALITY_REBASELINE_REQUIRED_BEFORE_NEW_BATCH",
+        "HUMAN_BATCH_APPROVAL_REQUIRED:",
+        "HUMAN_APPROVAL_REQUEST_MISSING",
+        "NO_PENDING_HUMAN_BATCH_APPROVAL",
+        "EXPLICIT_HUMAN_CONFIRMATION_REQUIRED",
+    )
+    return "BLOCKED" if message.startswith(expected_gate_prefixes) else "INTERNAL_ERROR"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Workflow 4.2 direct DRC five-chapter server batch intake")
     parser.add_argument("command", choices=["prepare", "review", "approve", "status"])
@@ -825,7 +836,12 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return 0 if payload.get("status") not in {"BLOCKED", "INTERNAL_ERROR"} else 2
     except BatchIntakeError as exc:
-        payload = {"schema_version":"1.0","workflow_version":WORKFLOW_VERSION,"project_id":args.project_id,"status":"INTERNAL_ERROR","error":str(exc),"generated_at":_now()}
+        message = str(exc)
+        payload = {
+            "schema_version":"1.0","workflow_version":WORKFLOW_VERSION,
+            "project_id":args.project_id,"status":_classify_batch_error(message),
+            "error":message,"generated_at":_now(),
+        }
         try:
             _write_result(Path(args.runner_root), args.project_id, payload)
         except Exception:

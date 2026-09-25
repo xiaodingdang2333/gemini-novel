@@ -9,7 +9,7 @@ from pathlib import Path
 from scripts.novel_automation.quality_extension_common import ChapterInput, _load_chapters
 from scripts.novel_automation.isolated_review import _review_profile
 from scripts.novel_automation.server_batch_intake import (
-    BatchIntakeError, _cross_window_triggers, _expected_chapters,
+    BatchIntakeError, _classify_batch_error, _cross_window_triggers, _expected_chapters,
     _human_approval_request_path, approve_human_gate, prepare_workspace,
     review_and_publish, validate_package,
 )
@@ -73,6 +73,15 @@ class ServerBatchIntakeTests(unittest.TestCase):
                  "chapters":rows,"created_at":"2026-09-24T10:00:00Z"}
         (project/"工程元数据/WEB_BATCH_PACKAGE.json").write_text(
             json.dumps(package,ensure_ascii=False,indent=2),encoding="utf-8")
+
+    def test_expected_user_gates_report_blocked_not_internal_error(self):
+        self.assertEqual(
+            _classify_batch_error("QUALITY_REBASELINE_REQUIRED_BEFORE_NEW_BATCH"), "BLOCKED"
+        )
+        self.assertEqual(
+            _classify_batch_error("HUMAN_BATCH_APPROVAL_REQUIRED:CH031_CH035"), "BLOCKED"
+        )
+        self.assertEqual(_classify_batch_error("GIT_FAILED:push:x"), "INTERNAL_ERROR")
 
     def test_expected_range_is_exact_five(self):
         self.assertEqual(_expected_chapters(30),["CH031","CH032","CH033","CH034","CH035"])
