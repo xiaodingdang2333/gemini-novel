@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import shlex
@@ -75,6 +76,48 @@ def _metadata(*, chapters: list[ChapterInput], requirements: dict[str, Any], rev
         "chapter_sha256": {chapter.chapter: chapter.raw_sha256 for chapter in chapters},
         "requirements_sha256": requirements.get("requirements_sha256"),
     }
+
+
+def _review_lock_path(*, chapters: list[ChapterInput], requirements: dict[str, Any]) -> Path:
+    project_id = str(requirements.get("project_id") or "UNKNOWN_PROJECT")
+    chapter_range = _chapter_range_name(chapters)
+    lock_key = _canonical_sha256({
+        "project_id": project_id,
+        "range": chapter_range,
+    })
+    configured = os.environ.get("NOVEL_ISOLATED_REVIEW_LOCK_DIR", "").strip()
+    lock_dir = Path(configured) if configured else Path("/tmp/novel-isolated-review-locks")
+    lock_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        lock_dir.chmod(0o1777)
+    except OSError:
+        pass
+    return lock_dir / f"{lock_key}.lock"
+
+
+def _acquire_review_lock(*, chapters: list[ChapterInput], requirements: dict[str, Any]) -> int | None:
+    lock_path = _review_lock_path(chapters=chapters, requirements=requirements)
+    try:
+        fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o666)
+    except PermissionError:
+        fd = os.open(lock_path, os.O_RDONLY)
+    try:
+        os.chmod(lock_path, 0o666)
+    except OSError:
+        pass
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        os.close(fd)
+        return None
+    return fd
+
+
+def _release_review_lock(fd: int) -> None:
+    try:
+        fcntl.flock(fd, fcntl.LOCK_UN)
+    finally:
+        os.close(fd)
 
 
 def _breaker_path() -> Path:
@@ -354,29 +397,35 @@ def run_resilient_isolated_review(
 
     # 4.x formal promotion requires the actual server context-isolated reviewer.
     # Web fallback remains legacy-only and cannot satisfy the strong-review authority.
-    metadata = _metadata(chapters=chapters, requirements=requirements, review_reason=review_reason)
-    breaker_path = _breaker_path()
-    key = _breaker_key(metadata)
-    if os.environ.get("NOVEL_ISOLATED_REVIEW_BREAKER_RESET", "").strip() == "1":
-        _clear_breaker(breaker_path, key)
-    active = _active_breaker(breaker_path, key)
-    if active is not None:
-        reason = str(active.get("reason") or "UNKNOWN")
-        return [f"ISOLATED_REVIEW_CIRCUIT_OPEN:{reason}", "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"], None
+    lock_fd = _acquire_review_lock(chapters=chapters, requirements=requirements)
+    if lock_fd is None:
+        return ["DUPLICATE_REVIEW_IN_PROGRESS"], None
+    try:
+        metadata = _metadata(chapters=chapters, requirements=requirements, review_reason=review_reason)
+        breaker_path = _breaker_path()
+        key = _breaker_key(metadata)
+        if os.environ.get("NOVEL_ISOLATED_REVIEW_BREAKER_RESET", "").strip() == "1":
+            _clear_breaker(breaker_path, key)
+        active = _active_breaker(breaker_path, key)
+        if active is not None:
+            reason = str(active.get("reason") or "UNKNOWN")
+            return [f"ISOLATED_REVIEW_CIRCUIT_OPEN:{reason}", "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"], None
 
-    reasons, evidence = run_isolated_review(
-        project_root=project_root,
-        chapters=chapters,
-        requirements=requirements,
-        receipt_directory=receipt_directory,
-        review_reason=review_reason,
-        four_zero_project=four_zero_project,
-        formal_directory=formal_directory,
-    )
-    dependency_reason = _dependency_failure(reasons)
-    if dependency_reason is not None:
-        _open_breaker(breaker_path, key, dependency_reason, metadata)
-        return [*reasons, "ISOLATED_REVIEW_CIRCUIT_OPENED", "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"], evidence
-    if not reasons:
-        _clear_breaker(breaker_path, key)
-    return reasons, evidence
+        reasons, evidence = run_isolated_review(
+            project_root=project_root,
+            chapters=chapters,
+            requirements=requirements,
+            receipt_directory=receipt_directory,
+            review_reason=review_reason,
+            four_zero_project=four_zero_project,
+            formal_directory=formal_directory,
+        )
+        dependency_reason = _dependency_failure(reasons)
+        if dependency_reason is not None:
+            _open_breaker(breaker_path, key, dependency_reason, metadata)
+            return [*reasons, "ISOLATED_REVIEW_CIRCUIT_OPENED", "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"], evidence
+        if not reasons:
+            _clear_breaker(breaker_path, key)
+        return reasons, evidence
+    finally:
+        _release_review_lock(lock_fd)

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -10,7 +11,9 @@ from unittest.mock import patch
 
 from scripts.novel_automation.isolated_review import _build_review_packet
 from scripts.novel_automation.isolated_review_resilience import (
+    _acquire_review_lock,
     _metadata,
+    _release_review_lock,
     _reviewer_runtime_fingerprint,
     run_resilient_isolated_review,
 )
@@ -38,6 +41,38 @@ def write_json(path: Path, payload: dict) -> None:
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+class IsolatedReviewSingleInstanceLockTests(unittest.TestCase):
+    def test_same_project_and_range_cannot_run_twice(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            chapters=[make_chapter(root, n) for n in range(1,6)]
+            lock_dir=root/"locks"
+            with patch.dict(os.environ, {"NOVEL_ISOLATED_REVIEW_LOCK_DIR": str(lock_dir)}, clear=False):
+                first=_acquire_review_lock(chapters=chapters,requirements={"project_id":"BOOK-A"})
+                self.assertIsNotNone(first)
+                try:
+                    second=_acquire_review_lock(chapters=chapters,requirements={"project_id":"BOOK-A"})
+                    self.assertIsNone(second)
+                finally:
+                    _release_review_lock(first)
+                third=_acquire_review_lock(chapters=chapters,requirements={"project_id":"BOOK-A"})
+                self.assertIsNotNone(third)
+                _release_review_lock(third)
+
+    def test_same_range_different_projects_do_not_block(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            chapters=[make_chapter(root, n) for n in range(1,6)]
+            lock_dir=root/"locks"
+            with patch.dict(os.environ, {"NOVEL_ISOLATED_REVIEW_LOCK_DIR": str(lock_dir)}, clear=False):
+                first=_acquire_review_lock(chapters=chapters,requirements={"project_id":"BOOK-A"})
+                second=_acquire_review_lock(chapters=chapters,requirements={"project_id":"BOOK-B"})
+                self.assertIsNotNone(first)
+                self.assertIsNotNone(second)
+                _release_review_lock(second)
+                _release_review_lock(first)
 
 
 class FourZeroHistoricalContextTests(unittest.TestCase):
