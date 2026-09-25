@@ -19,6 +19,8 @@ from scripts.novel_quality_runtime.workflow_common import read_json
 POLICY_REF = "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json"
 RECEIPT_REF = "工程元数据/QUALITY_POLICY_REBASELINE.json"
 ENGINE_REF = "工程元数据/FIRST_100K_STORY_ENGINE.json"
+WINDOW_RECEIPT_PREFIX = "工程元数据/QUALITY_POLICY_REBASELINE_WINDOW_"
+HUMAN_APPROVAL_PREFIX = "audits/HUMAN_REBASELINE_APPROVAL_"
 
 
 def _repo_root(project_root: Path) -> Path:
@@ -166,6 +168,172 @@ def validate_quality_policy_rebaseline(
             if actual_ranges != expected_cross:
                 return ["QUALITY_POLICY_REBASELINE_CROSS_WINDOW_COVERAGE_INVALID"]
     return []
+
+
+def _human_rebaseline_approval_path(project_root: Path, start: int, end: int) -> Path:
+    return project_root / f"{HUMAN_APPROVAL_PREFIX}CH{start:03d}_CH{end:03d}.json"
+
+
+def _require_previous_human_rebaseline_approval(project_root: Path, start: int) -> None:
+    if start <= 1:
+        return
+    prev_start = start - 5
+    prev_end = start - 1
+    path = _human_rebaseline_approval_path(project_root, prev_start, prev_end)
+    if not path.is_file():
+        raise ValueError(
+            f"QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_REQUIRED:"
+            f"CH{prev_start:03d}_CH{prev_end:03d}"
+        )
+    try:
+        payload = read_json(path)
+    except Exception as exc:
+        raise ValueError("QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_INVALID") from exc
+    if (
+        payload.get("schema_version") != "1.0"
+        or payload.get("result") != "APPROVED"
+        or payload.get("batch_range") != f"CH{prev_start:03d}_CH{prev_end:03d}"
+        or payload.get("explicit") is not True
+        or not str(payload.get("approved_commit") or "").strip()
+        or not str(payload.get("confirmation_text") or "").strip()
+    ):
+        raise ValueError("QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_INVALID")
+
+
+def run_quality_policy_rebaseline_window(
+    project_root: Path, *, start: int,
+) -> dict[str, Any]:
+    project_root = project_root.resolve()
+    manifest = read_json(project_root / "工程元数据/AUTOMATION_MANIFEST.json")
+    state = read_json(project_root / "工程元数据/PROJECT_STATE.json")
+    if not is_four_zero(manifest, state):
+        raise ValueError("QUALITY_POLICY_REBASELINE_REQUIRES_4X_PROJECT")
+
+    workflow_version = str(
+        state.get("workflow_migration_version")
+        or state.get("workflow_version")
+        or manifest.get("workflow_version")
+        or ""
+    )
+    if workflow_version != "4.2.0":
+        raise ValueError("QUALITY_POLICY_REBASELINE_WINDOW_REQUIRES_4_2_0")
+    formal_until = int(state.get("formal_until", 0) or 0)
+    if start < 1 or start > formal_until or (start - 1) % 5 != 0:
+        raise ValueError("QUALITY_POLICY_REBASELINE_WINDOW_START_INVALID")
+    end = min(start + 4, formal_until)
+    if end - start + 1 != 5:
+        raise ValueError("QUALITY_POLICY_REBASELINE_WINDOW_MUST_BE_EXACT_FIVE")
+
+    _require_previous_human_rebaseline_approval(project_root, start)
+
+    engine = project_root / ENGINE_REF
+    if not engine.is_file():
+        raise ValueError("QUALITY_POLICY_REBASELINE_FIRST_100K_ENGINE_MISSING")
+    formal_directory = str(manifest.get("formal_directory") or "正文")
+    receipt_directory = str(manifest.get("receipt_directory") or "audits")
+    requirements = collect_project_requirements(project_root=project_root, manifest=manifest)
+    if requirements.get("blocking_reasons"):
+        raise ValueError("QUALITY_POLICY_REBASELINE_PROJECT_REQUIREMENTS_BLOCKED")
+
+    epoch = current_quality_policy_epoch(project_root)
+    paths = _formal_paths(project_root, formal_directory, start, end)
+    chapters = _load_chapters(paths)
+    range_name = f"{chapters[0].chapter}_{chapters[-1].chapter}"
+
+    recent_paths: list[Path] = []
+    recent_start = max(1, start - 20)
+    if recent_start < start:
+        recent_paths = _formal_paths(project_root, formal_directory, recent_start, start - 1)
+    scan = scan_ai_texture(
+        project_root=project_root,
+        candidate_chapters=chapters,
+        recent_formal_paths=recent_paths,
+    )
+    scan_path = project_root / receipt_directory / f"AI_TEXTURE_SCAN_{range_name}.json"
+    _atomic_write_json(scan_path, scan)
+    if scan.get("result") != "PASS":
+        raise ValueError(f"QUALITY_POLICY_REBASELINE_AI_TEXTURE_BLOCKED:{range_name}")
+
+    review_reason = f"QUALITY_POLICY_REBASELINE:{epoch}:{range_name}"
+    review_reasons, review_evidence = run_resilient_isolated_review(
+        project_root=project_root,
+        chapters=chapters,
+        requirements=requirements,
+        receipt_directory=receipt_directory,
+        review_reason=review_reason,
+        four_zero_project=True,
+        formal_directory=formal_directory,
+    )
+    if review_reasons or not review_evidence or review_evidence.get("result") != "PASS":
+        raise ValueError(
+            f"QUALITY_POLICY_REBASELINE_ISOLATED_REVIEW_BLOCKED:{range_name}:"
+            + ",".join(review_reasons)
+        )
+    review_path = project_root / str(review_evidence["ref"])
+    review_payload = read_json(review_path)
+
+    cross_window: dict[str, Any] | None = None
+    if end % 20 == 0:
+        cross_start = max(1, end - 19)
+        cross_paths = _formal_paths(project_root, formal_directory, cross_start, end)
+        cross_chapters = _load_chapters(cross_paths)
+        cross_range = f"{cross_chapters[0].chapter}_{cross_chapters[-1].chapter}"
+        cross_reason = f"CROSS_WINDOW_QUALITY_REBASELINE:{epoch}:{cross_range}"
+        cross_reasons, cross_evidence = run_resilient_isolated_review(
+            project_root=project_root,
+            chapters=cross_chapters,
+            requirements=requirements,
+            receipt_directory=receipt_directory,
+            review_reason=cross_reason,
+            four_zero_project=True,
+            formal_directory=formal_directory,
+        )
+        if cross_reasons or not cross_evidence or cross_evidence.get("result") != "PASS":
+            raise ValueError(
+                f"QUALITY_POLICY_REBASELINE_CROSS_WINDOW_BLOCKED:{cross_range}:"
+                + ",".join(cross_reasons)
+            )
+        cross_path = project_root / str(cross_evidence["ref"])
+        cross_payload = read_json(cross_path)
+        cross_window = {
+            "range": cross_range,
+            "result": "PASS",
+            "isolated_review": {
+                "ref": str(cross_evidence["ref"]),
+                "sha256": str(cross_evidence["sha256"]),
+                "result": "PASS",
+                "review_contract_sha256": cross_payload.get("review_contract_sha256"),
+            },
+        }
+
+    payload = {
+        "schema_version": "1.0",
+        "project_id": manifest.get("project_id"),
+        "workflow_version": workflow_version,
+        "quality_policy_epoch": epoch,
+        "range": range_name,
+        "chapter_sha256": {chapter.chapter: chapter.raw_sha256 for chapter in chapters},
+        "first_100k_story_engine_ref": ENGINE_REF,
+        "first_100k_story_engine_sha256": hashlib.sha256(engine.read_bytes()).hexdigest(),
+        "ai_texture_scan": {
+            "ref": _safe_relative(project_root, scan_path),
+            "sha256": _sha256_bytes(scan_path.read_bytes()),
+            "result": "PASS",
+        },
+        "isolated_review": {
+            "ref": str(review_evidence["ref"]),
+            "sha256": str(review_evidence["sha256"]),
+            "result": "PASS",
+            "review_contract_sha256": review_payload.get("review_contract_sha256"),
+        },
+        "cross_window_review": cross_window,
+        "result": "PASS_AWAITING_GIT_AND_HUMAN_APPROVAL",
+        "next_action": "PUSH_REVIEWED_WINDOW_TO_GIT_THEN_SHOW_FULL_TEXT_AND_REQUEST_EXPLICIT_HUMAN_APPROVAL",
+        "completed_at": datetime.now(timezone.utc).isoformat(),
+    }
+    window_receipt = project_root / f"{WINDOW_RECEIPT_PREFIX}{range_name}.json"
+    _atomic_write_json(window_receipt, payload)
+    return payload
 
 
 def run_quality_policy_rebaseline(project_root: Path) -> dict[str, Any]:
@@ -316,8 +484,34 @@ def run_quality_policy_rebaseline(project_root: Path) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("project_root")
+    parser.add_argument(
+        "--window-start",
+        type=int,
+        help="For workflow 4.2.0, review exactly one five-chapter historical window and stop for Git + human approval.",
+    )
+    parser.add_argument(
+        "--legacy-all-windows",
+        action="store_true",
+        help="Explicitly run the legacy multi-window rebaseline path. Forbidden for workflow 4.2.0.",
+    )
     args = parser.parse_args()
-    payload = run_quality_policy_rebaseline(Path(args.project_root))
+    project_root = Path(args.project_root)
+    state = read_json(project_root / "工程元数据/PROJECT_STATE.json")
+    workflow_version = str(
+        state.get("workflow_migration_version") or state.get("workflow_version") or ""
+    )
+    if workflow_version == "4.2.0":
+        if args.legacy_all_windows:
+            raise ValueError("QUALITY_POLICY_REBASELINE_4_2_MULTI_WINDOW_AUTO_RUN_FORBIDDEN")
+        if args.window_start is None:
+            raise ValueError("QUALITY_POLICY_REBASELINE_4_2_EXPLICIT_WINDOW_REQUIRED")
+        payload = run_quality_policy_rebaseline_window(
+            project_root, start=args.window_start,
+        )
+    else:
+        if args.window_start is not None:
+            raise ValueError("QUALITY_POLICY_REBASELINE_WINDOW_ONLY_FOR_4_2_0")
+        payload = run_quality_policy_rebaseline(project_root)
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0
 

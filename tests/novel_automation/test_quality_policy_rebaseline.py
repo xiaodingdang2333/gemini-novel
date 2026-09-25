@@ -8,6 +8,7 @@ from pathlib import Path
 
 from scripts.novel_automation.quality_policy_rebaseline import (
     _cross_window_ranges,
+    _require_previous_human_rebaseline_approval,
     current_quality_policy_epoch,
     validate_quality_policy_rebaseline,
 )
@@ -79,6 +80,31 @@ class QualityPolicyRebaselineTests(unittest.TestCase):
         self.assertEqual(_cross_window_ranges(15), [(1, 15)])
         self.assertEqual(_cross_window_ranges(30), [(1, 20), (11, 30)])
         self.assertEqual(_cross_window_ranges(40), [(1, 20), (21, 40)])
+
+    def test_next_rebaseline_window_requires_human_approval(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            project = Path(td) / "Book"
+            project.mkdir(parents=True)
+            with self.assertRaises(ValueError) as ctx:
+                _require_previous_human_rebaseline_approval(project, 6)
+            self.assertIn("QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_REQUIRED", str(ctx.exception))
+
+    def test_valid_human_approval_unlocks_next_window(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            project = Path(td) / "Book"
+            project.mkdir(parents=True)
+            write_json(
+                project / "audits/HUMAN_REBASELINE_APPROVAL_CH001_CH005.json",
+                {
+                    "schema_version": "1.0",
+                    "result": "APPROVED",
+                    "batch_range": "CH001_CH005",
+                    "explicit": True,
+                    "approved_commit": "a" * 40,
+                    "confirmation_text": "用户明确确认这五章人工检验通过。",
+                },
+            )
+            _require_previous_human_rebaseline_approval(project, 6)
 
     def test_missing_receipt_blocks(self) -> None:
         with tempfile.TemporaryDirectory() as td:

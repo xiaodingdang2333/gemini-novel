@@ -706,6 +706,23 @@
       ],
       "implicit_continue_is_approval": false,
       "missing_result": "HUMAN_BATCH_APPROVAL_REQUIRED"
+    },
+    "HISTORICAL_REBASELINE_HUMAN_CHECKPOINT": {
+      "before": "NEXT_HISTORICAL_FIVE_CHAPTER_REBASELINE_WINDOW",
+      "applies_when": [
+        "workflow_version_4_2_0",
+        "previous_historical_five_chapter_window_pass"
+      ],
+      "requires": [
+        "previous_window_reviewed_exact_five_chapters",
+        "reviewed_window_pushed_to_git",
+        "web_displayed_full_five_chapter_text",
+        "web_displayed_three_part_briefing",
+        "explicit_user_confirmation",
+        "server_human_rebaseline_approval_receipt"
+      ],
+      "missing_result": "QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_REQUIRED",
+      "multi_window_auto_run_forbidden": true
     }
   },
   "creative_core_schema_ref": "workflow/current/CREATIVE_CORE.schema.json",
