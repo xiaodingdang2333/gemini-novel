@@ -13,20 +13,28 @@
     "DRC_UPLOAD_EXACT_FIVE_CHAPTERS_AND_WEB_BATCH_PACKAGE",
     "SERVER_DETERMINISTIC_CHECK",
     "SERVER_CONTEXT_ISOLATED_LUNA_MAX_FULL_REVIEW",
+    "SERVER_CROSS_WINDOW_REVIEW_WHEN_DUE",
     "IF_REVISION_REQUIRED_WEB_EDITS_SERVER_WORKSPACE_AND_TARGETED_RECHECK",
     "ON_PASS_PROMOTE_FIVE_CHAPTERS_AND_MERGE_LONG_TERM_MEMORY",
     "SERVER_COMMIT_APPROVED_BATCH",
     "SERVER_PUSH_ORIGIN_MAIN",
     "VERIFY_ORIGIN_MAIN_EXACT_REVIEWED_BLOBS",
     "WRITE_FIVE_SERVER_CHAPTER_PASS_RESULTS",
-    "RETURN_PASS_AND_PUSHED_ONLY_WITH_FIVE_CHAPTER_PASS_RESULTS"
+    "RETURN_PASS_AND_PUSHED_ONLY_WITH_FIVE_CHAPTER_PASS_RESULTS",
+    "WEB_DISPLAY_PREVIOUS_STORY_CURRENT_FIVE_AND_NEXT_FIVE_BRIEFING",
+    "WEB_REQUEST_EXPLICIT_HUMAN_APPROVAL",
+    "SERVER_RECORD_HUMAN_APPROVAL_RECEIPT",
+    "ALLOW_NEXT_BATCH_ONLY_AFTER_HUMAN_APPROVAL_PUSHED"
   ],
   "normal_user_visible_sequence": [
     "网页连续写五章并轻量自检",
     "DRC一次上传五章到服务器",
-    "服务器机器检查 + Luna/max独立审核",
-    "通过后服务器上传Git",
-    "Git验证成功后网页继续下一批"
+    "服务器机器检查 + Luna/max五章独立审核",
+    "每20章或故事阶段结束时追加跨窗口结构强审",
+    "通过后服务器上传Git并验证精确字节",
+    "网页输出此前剧情/本五章/后五章三段简报",
+    "用户明确人工确认",
+    "服务器记录人工批准后网页才能继续下一批"
   ],
   "web_self_review_formal_authority": false,
   "server_review_formal_authority": true,
@@ -62,6 +70,9 @@
     "server_chapter_results": {
       "count": 5,
       "required_result": "PASS"
-    }
+    },
+    "web_briefing_displayed": true,
+    "explicit_human_approval": true,
+    "server_human_approval_receipt_status": "HUMAN_APPROVED_AND_PUSHED"
   }
 }

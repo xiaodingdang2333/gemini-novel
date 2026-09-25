@@ -289,7 +289,10 @@
     "quality_policy_rebaseline_runtime": "scripts/novel_automation/quality_policy_rebaseline.py",
     "quality_policy_rebaseline_receipt": "工程元数据/QUALITY_POLICY_REBASELINE.json",
     "formal_edit_revalidation_runtime": "scripts/novel_automation/formal_edit_revalidation.py",
-    "web_self_review_formal_authority": false
+    "web_self_review_formal_authority": false,
+    "cross_window_review_every_chapters": 20,
+    "cross_window_review_at_story_stage_end": true,
+    "cross_window_review_extra_model_call": true
   },
   "evidence_binding": {
     "source": "SERVER_RECEIVED_DRC_BATCH_BYTES",
@@ -326,7 +329,20 @@
       "server_codex_calls_normal": 1,
       "formal_promotion_boundary": true
     },
-    "next_batch_gate": "PREVIOUS_BATCH_PASS_AND_PUSHED"
+    "next_batch_gate": "PREVIOUS_BATCH_PASS_AND_PUSHED",
+    "cross_window_review": {
+      "every_chapters": 20,
+      "also_at_story_stage_end": true,
+      "max_scope_chapters": 20,
+      "server_codex_calls_normal": 1,
+      "blocks_publication_on_failure": true
+    },
+    "human_checkpoint": {
+      "after_every_five_chapter_pass_and_push": true,
+      "web_briefing_required": true,
+      "explicit_user_confirmation_required": true,
+      "server_approval_receipt_required_before_next_batch": true
+    }
   },
   "production_branch_policy": {
     "status": "HISTORICAL_DEPRECATED_FOR_4_2_0",
@@ -340,7 +356,8 @@
     "git_write_before_review_pass": false,
     "server_codex_read_only": true,
     "git_target_after_pass": "origin/main",
-    "success_requires_main_contains_exact_reviewed_blobs": true
+    "success_requires_main_contains_exact_reviewed_blobs": true,
+    "next_batch_requires_human_approval_receipt": true
   },
   "reliability_hardening": {
     "clean_diverged_dispatcher_worktree": "AUTO_REBUILD",

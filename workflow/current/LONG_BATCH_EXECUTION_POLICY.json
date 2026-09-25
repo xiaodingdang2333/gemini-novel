@@ -9,7 +9,10 @@
     "web_same_context_required": true,
     "each_chapter_self_check_must_pass_before_advance": true,
     "server_pass_and_push_required_before_next": true,
-    "five_server_chapter_pass_results_required_before_next": true
+    "five_server_chapter_pass_results_required_before_next": true,
+    "human_approval_required_before_next": true,
+    "server_human_approval_receipt_required_before_next": true,
+    "next_batch_gate": "PASS_AND_PUSHED_PLUS_HUMAN_APPROVED_AND_PUSHED"
   },
   "transport": {
     "web_to_server": "REMOTE_DESKTOP_COMMANDER_DIRECT",
@@ -29,7 +32,9 @@
     "isolated_quality_review_may_modify_prose": false,
     "ordinary_per_chapter_call_forbidden": true,
     "model": "gpt-6-luna",
-    "reasoning": "max"
+    "reasoning": "max",
+    "cross_window_review_every_chapters": 20,
+    "cross_window_review_at_story_stage_end": true
   },
   "git": {
     "approved_history_branch": "main",

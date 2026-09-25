@@ -24,10 +24,10 @@
     "execution_ownership_mode": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
     "server_batch_policy": "workflow/current/WEB_SERVER_BATCH_POLICY.json",
     "server_batch_runtime": "scripts/novel_automation/server_batch_intake.py",
+    "legacy_quality_extension_runtime": "scripts/novel_automation/quality_extensions.py",
     "active_project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
     "active_project_path": "novels/哆啦A梦：小夫把道具玩明白了",
-    "project_state_ref": "novels/哆啦A梦：小夫把道具玩明白了/工程元数据/PROJECT_STATE.json",
-    "legacy_quality_extension_runtime": "scripts/novel_automation/quality_extensions.py"
+    "project_state_ref": "novels/哆啦A梦：小夫把道具玩明白了/工程元数据/PROJECT_STATE.json"
   },
   "current_task": {
     "status": "ACTIVE",
@@ -73,7 +73,10 @@
     "server_other_write_scope_web_origin": "EXPLICIT_NAMED_HANDOFF_REQUIRED",
     "cross_executor_takeover": "SAFE_CHECKPOINT_AND_EXPLICIT_USER_COMMAND_OR_ACCEPTED_HANDOFF_REQUIRED",
     "draft_upload_policy": "READY_VALIDATED_EXACT_RANGE_DRAFT_ONLY_NEVER_AUTO_PUBLISH",
-    "fanqie_publish_policy": "DRAFT_UPLOAD_ONLY_NEVER_AUTO_PUBLISH"
+    "fanqie_publish_policy": "DRAFT_UPLOAD_ONLY_NEVER_AUTO_PUBLISH",
+    "human_checkpoint_after_each_five_chapter_batch": "REQUIRED_BEFORE_NEXT_BATCH",
+    "human_checkpoint_briefing": "PREVIOUS_STORY_CURRENT_FIVE_NEXT_FIVE",
+    "human_checkpoint_receipt": "SERVER_RECORDED_AFTER_EXPLICIT_USER_CONFIRMATION"
   },
   "user_visible_execution": {
     "normal_statuses": [
@@ -113,7 +116,9 @@
     "long_term_memory_required_before_each_chapter": true,
     "batch_working_memory_refresh_every_chapter": "WEB_IN_MEMORY_UNTIL_FIVE_CHAPTER_UPLOAD",
     "server_codex_review_every_chapters": 5,
-    "five_server_chapter_pass_results_required_before_next_batch": true
+    "five_server_chapter_pass_results_required_before_next_batch": true,
+    "cross_window_review_every_chapters": 20,
+    "cross_window_review_at_story_stage_end": true
   },
   "project_requirements": {
     "new_projects_directory": "项目级要求",

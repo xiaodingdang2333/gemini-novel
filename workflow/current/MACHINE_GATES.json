@@ -675,6 +675,37 @@
       "server_codex_calls": 1,
       "formal_promotion": true,
       "git_write_before_server_pass": false
+    },
+    "CROSS_WINDOW_STRUCTURAL_REVIEW": {
+      "before": "FIVE_CHAPTER_FORMALIZATION_AND_GIT_PUSH",
+      "applies_when_any": [
+        "chapter_number_multiple_of_20",
+        "current_story_stage_ends_on_this_five_chapter_boundary"
+      ],
+      "requires": [
+        "current_five_chapter_local_review_pass",
+        "latest_up_to_twenty_complete_chapters_loaded",
+        "cross_window_luna_max_review_pass",
+        "macro_structure_progression_pass",
+        "first_100k_engine_health_pass_when_applicable"
+      ],
+      "failure_result": "CROSS_WINDOW_REVISION_REQUIRED",
+      "reviewer_may_edit_prose": false
+    },
+    "HUMAN_FIVE_CHAPTER_CHECKPOINT": {
+      "before": "NEXT_FIVE_CHAPTER_PREPARE",
+      "applies_when": [
+        "previous_five_chapter_batch_pass_and_pushed"
+      ],
+      "requires": [
+        "web_displayed_previous_story_summary",
+        "web_displayed_current_five_summary",
+        "web_displayed_next_five_plan",
+        "explicit_user_confirmation",
+        "server_human_approval_receipt_bound_to_approved_batch_commit"
+      ],
+      "implicit_continue_is_approval": false,
+      "missing_result": "HUMAN_BATCH_APPROVAL_REQUIRED"
     }
   },
   "creative_core_schema_ref": "workflow/current/CREATIVE_CORE.schema.json",

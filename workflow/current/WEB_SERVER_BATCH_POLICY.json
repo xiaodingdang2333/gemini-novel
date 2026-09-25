@@ -17,7 +17,7 @@
     "must_be_exactly_five_consecutive_chapters": true,
     "first_batch_also_five": true,
     "opening_three_special_batch_removed": true,
-    "next_batch_requires_previous_status": "PASS_AND_PUSHED",
+    "next_batch_requires_previous_status": "PASS_AND_PUSHED_PLUS_HUMAN_APPROVED",
     "cross_web_session_unsubmitted_batch": "FORBIDDEN",
     "on_web_context_loss": "DISCARD_UNSUBMITTED_BATCH_AND_RESTART_FROM_LAST_SERVER_APPROVED_GIT_BOUNDARY"
   },
@@ -61,7 +61,8 @@
       "verify origin/main contains exact reviewed bytes"
     ],
     "success_requires_exactly_five_chapter_pass_results": true,
-    "success_status_only_after_push_verification": "PASS_AND_PUSHED"
+    "success_status_only_after_push_verification": "PASS_AND_PUSHED",
+    "continuation_after_pass": "WAIT_FOR_WEB_BRIEFING_AND_EXPLICIT_HUMAN_APPROVAL"
   },
   "integrity": {
     "removed_as_redundant": [
@@ -89,5 +90,57 @@
     "batch_memory_uploaded_with_five_chapters": true,
     "server_merges_memory_only_after_review_pass": true,
     "next_batch_requires_five_server_chapter_results": "ALL_PASS"
+  },
+  "cross_window_review": {
+    "mandatory": true,
+    "triggers": [
+      "EVERY_20_CHAPTERS",
+      "STORY_STAGE_END_ON_FIVE_CHAPTER_BOUNDARY"
+    ],
+    "scope": "LATEST_UP_TO_20_COMPLETE_CHAPTERS",
+    "minimum_scope_chapters": 10,
+    "reviewer": "SERVER_CONTEXT_ISOLATED_GPT_6_LUNA_MAX",
+    "extra_model_call": true,
+    "purpose": [
+      "mainline_progression",
+      "cross_batch_structural_repetition",
+      "character_arc_accumulation",
+      "relationship_and_risk_state_accumulation",
+      "foreshadowing_task_promise_payoff",
+      "first_100k_story_engine_health",
+      "reader_expectation_progression_payoff"
+    ],
+    "does_not_repeat": [
+      "ordinary_line_editing",
+      "single_chapter_title_micro_review",
+      "already_closed_local_findings"
+    ],
+    "failure_result": "CROSS_WINDOW_REVISION_REQUIRED",
+    "must_pass_before_five_chapter_batch_can_be_formalized_and_pushed": true
+  },
+  "human_checkpoint": {
+    "mandatory_after_every_pass_and_pushed_batch": true,
+    "before_next_batch": true,
+    "web_must_display_briefing_before_question": true,
+    "briefing_sections": [
+      {
+        "id": "previous_story_summary",
+        "description": "本五章之前的大概剧情，简明扼要"
+      },
+      {
+        "id": "current_five_summary",
+        "description": "刚审核通过的五章主要讲了什么"
+      },
+      {
+        "id": "next_five_plan",
+        "description": "后面五章准备怎么写"
+      }
+    ],
+    "briefing_total_target": "几百字，服务器接受 120-1800 字符",
+    "web_must_ask": "是否人工检验通过并允许继续下一五章",
+    "explicit_user_confirmation_required": true,
+    "silence_or_implicit_continue_is_not_approval": true,
+    "server_receipt_required": true,
+    "next_prepare_without_receipt": "HARD_BLOCK"
   }
 }

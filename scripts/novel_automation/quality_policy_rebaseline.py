@@ -48,6 +48,18 @@ def _formal_paths(project_root: Path, formal_directory: str, start: int, end: in
     return paths
 
 
+def _cross_window_ranges(formal_until: int) -> list[tuple[int, int]]:
+    if formal_until < 10:
+        return []
+    ends = list(range(20, formal_until + 1, 20))
+    remainder = formal_until % 20
+    if not ends:
+        ends.append(formal_until)
+    elif remainder >= 10 and ends[-1] != formal_until:
+        ends.append(formal_until)
+    return [(max(1, end - 19), end) for end in ends]
+
+
 def validate_quality_policy_rebaseline(
     *, project_root: Path, project_state: dict[str, Any], formal_directory: str = "正文"
 ) -> list[str]:
@@ -126,6 +138,33 @@ def validate_quality_policy_rebaseline(
     expected = [f"CH{number:03d}" for number in range(1, baseline_through + 1)]
     if covered != expected:
         return ["QUALITY_POLICY_REBASELINE_WINDOW_COVERAGE_INVALID"]
+
+    if workflow_version == "4.2.0":
+        expected_cross = _cross_window_ranges(baseline_through)
+        rows = payload.get("cross_windows")
+        if expected_cross and not isinstance(rows, list):
+            return ["QUALITY_POLICY_REBASELINE_CROSS_WINDOWS_REQUIRED"]
+        if expected_cross:
+            actual_ranges: list[tuple[int, int]] = []
+            for row in rows or []:
+                if not isinstance(row, dict) or row.get("result") != "PASS":
+                    return ["QUALITY_POLICY_REBASELINE_CROSS_WINDOW_NOT_PASS"]
+                rng = str(row.get("range") or "")
+                match = __import__("re").fullmatch(r"CH(\d{3})_CH(\d{3})", rng)
+                if not match:
+                    return ["QUALITY_POLICY_REBASELINE_CROSS_WINDOW_RANGE_INVALID"]
+                actual_ranges.append((int(match.group(1)), int(match.group(2))))
+                evidence = row.get("isolated_review")
+                if not isinstance(evidence, dict) or evidence.get("result") != "PASS":
+                    return ["QUALITY_POLICY_REBASELINE_CROSS_WINDOW_REVIEW_NOT_PASS"]
+                ref = str(evidence.get("ref") or "")
+                if not ref or Path(ref).is_absolute() or ".." in Path(ref).parts:
+                    return ["QUALITY_POLICY_REBASELINE_CROSS_WINDOW_REVIEW_REF_INVALID"]
+                target = project_root / ref
+                if not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest() != evidence.get("sha256"):
+                    return ["QUALITY_POLICY_REBASELINE_CROSS_WINDOW_REVIEW_SHA_INVALID"]
+            if actual_ranges != expected_cross:
+                return ["QUALITY_POLICY_REBASELINE_CROSS_WINDOW_COVERAGE_INVALID"]
     return []
 
 
@@ -212,20 +251,65 @@ def run_quality_policy_rebaseline(project_root: Path) -> dict[str, Any]:
             },
         })
 
+    cross_windows: list[dict[str, Any]] = []
+    if workflow_version == "4.2.0":
+        for start, end in _cross_window_ranges(formal_until):
+            paths = _formal_paths(project_root, formal_directory, start, end)
+            chapters = _load_chapters(paths)
+            range_name = f"{chapters[0].chapter}_{chapters[-1].chapter}"
+            review_reason = f"CROSS_WINDOW_QUALITY_REBASELINE:{epoch}:{range_name}"
+            review_reasons, review_evidence = run_resilient_isolated_review(
+                project_root=project_root,
+                chapters=chapters,
+                requirements=requirements,
+                receipt_directory=receipt_directory,
+                review_reason=review_reason,
+                four_zero_project=True,
+                formal_directory=formal_directory,
+            )
+            if review_reasons or not review_evidence or review_evidence.get("result") != "PASS":
+                raise ValueError(
+                    f"QUALITY_POLICY_REBASELINE_CROSS_WINDOW_BLOCKED:{range_name}:"
+                    + ",".join(review_reasons)
+                )
+            review_path = project_root / str(review_evidence["ref"])
+            review_payload = read_json(review_path)
+            cross_windows.append({
+                "range": range_name,
+                "result": "PASS",
+                "isolated_review": {
+                    "ref": str(review_evidence["ref"]),
+                    "sha256": str(review_evidence["sha256"]),
+                    "result": "PASS",
+                    "review_contract_sha256": review_payload.get("review_contract_sha256"),
+                },
+            })
+
     payload = {
         "schema_version": "1.0",
         "project_id": manifest.get("project_id"),
-        "workflow_version": str(state.get("workflow_migration_version") or state.get("workflow_version") or manifest.get("workflow_version") or ""),
+        "workflow_version": workflow_version,
         "quality_policy_epoch": epoch,
         "baseline_through": formal_until,
         "formal_chapter_sha256": formal_map,
         "first_100k_story_engine_ref": ENGINE_REF,
         "first_100k_story_engine_sha256": hashlib.sha256(engine.read_bytes()).hexdigest(),
         "windows": windows,
+        "cross_windows": cross_windows,
         "result": "PASS",
         "completed_at": datetime.now(timezone.utc).isoformat(),
     }
     _atomic_write_json(project_root / RECEIPT_REF, payload)
+
+    state["quality_rebaseline_status"] = "PASS"
+    state["quality_rebaseline_epoch"] = epoch
+    state["server_approved_until_4_2"] = formal_until
+    state["server_approved_until"] = formal_until
+    state["status"] = f"QUALITY_REBASELINE_PASS_THROUGH_CH{formal_until:03d}"
+    state["status_中文"] = f"现有正文已按当前 4.2.0 五章和跨窗口质量标准重基线通过至 CH{formal_until:03d}。"
+    state["next_action"] = f"WRITE_CH{formal_until+1:03d}_CH{formal_until+5:03d}_WEB_BATCH"
+    state["updated_at"] = datetime.now(timezone.utc).isoformat()
+    _atomic_write_json(project_root / "工程元数据/PROJECT_STATE.json", state)
     return payload
 
 

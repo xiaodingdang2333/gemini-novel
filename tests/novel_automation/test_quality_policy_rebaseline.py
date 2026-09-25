@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 from scripts.novel_automation.quality_policy_rebaseline import (
+    _cross_window_ranges,
     current_quality_policy_epoch,
     validate_quality_policy_rebaseline,
 )
@@ -72,6 +73,12 @@ class QualityPolicyRebaselineTests(unittest.TestCase):
         }
         write_json(project / "工程元数据/QUALITY_POLICY_REBASELINE.json", receipt)
         return project, state
+
+    def test_cross_window_ranges_cover_twenty_chapter_boundaries_and_tail(self) -> None:
+        self.assertEqual(_cross_window_ranges(5), [])
+        self.assertEqual(_cross_window_ranges(15), [(1, 15)])
+        self.assertEqual(_cross_window_ranges(30), [(1, 20), (11, 30)])
+        self.assertEqual(_cross_window_ranges(40), [(1, 20), (21, 40)])
 
     def test_missing_receipt_blocks(self) -> None:
         with tempfile.TemporaryDirectory() as td:

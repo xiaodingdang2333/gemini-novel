@@ -9,7 +9,9 @@ from pathlib import Path
 from scripts.novel_automation.quality_extension_common import ChapterInput, _load_chapters
 from scripts.novel_automation.isolated_review import _review_profile
 from scripts.novel_automation.server_batch_intake import (
-    _expected_chapters, prepare_workspace, review_and_publish, validate_package,
+    BatchIntakeError, _cross_window_triggers, _expected_chapters,
+    _human_approval_request_path, approve_human_gate, prepare_workspace,
+    review_and_publish, validate_package,
 )
 
 def git(repo: Path, *args: str) -> str:
@@ -78,6 +80,27 @@ class ServerBatchIntakeTests(unittest.TestCase):
     def test_current_five_chapter_batch_uses_five_chapter_isolated_profile(self):
         chapters=[ChapterInput(number=i, chapter=f"CH{i:03d}", path=Path(f"CH{i:03d}.md"), text="x", raw_sha256="a"*64) for i in range(31,36)]
         self.assertEqual(_review_profile(chapters, True), "FOUR_X_FIVE_CHAPTER")
+
+    def test_cross_window_review_profile_is_distinct(self):
+        chapters=[ChapterInput(number=i, chapter=f"CH{i:03d}", path=Path(f"CH{i:03d}.md"), text="x", raw_sha256="a"*64) for i in range(1,21)]
+        self.assertEqual(
+            _review_profile(chapters, True, "CROSS_WINDOW_CH001_CH020_TWENTY_CHAPTER_BOUNDARY"),
+            "FOUR_X_CROSS_WINDOW",
+        )
+
+    def test_cross_window_triggers_at_twenty_and_story_stage_end(self):
+        with tempfile.TemporaryDirectory() as td:
+            project=Path(td)
+            (project/"L2_故事阶段").mkdir()
+            (project/"L2_故事阶段/STAGE.json").write_text(
+                json.dumps({"chapter_range":{"from":11,"to":20}},ensure_ascii=False),
+                encoding="utf-8",
+            )
+            state={"current_story_stage_ref":"L2_故事阶段/STAGE.json"}
+            self.assertEqual(
+                _cross_window_triggers(project,state,20),
+                ["TWENTY_CHAPTER_BOUNDARY","STORY_STAGE_END"],
+            )
 
     def test_validate_package_accepts_exact_five_direct_upload(self):
         with tempfile.TemporaryDirectory() as td:
@@ -164,6 +187,53 @@ class ServerBatchIntakeTests(unittest.TestCase):
             state=json.loads((repo/"novels/测试书/工程元数据/PROJECT_STATE.json").read_text(encoding="utf-8"))
             self.assertEqual(state["server_approved_until"],35)
             self.assertEqual(state["codex_review_status"],"PASSED_CH031_CH035_NEXT_DUE_CH040")
+            self.assertEqual(state["human_batch_gate"]["status"],"AWAITING_HUMAN_APPROVAL")
+            self.assertFalse(result["continuation_allowed"])
+            with self.assertRaises(BatchIntakeError) as ctx:
+                prepare_workspace(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
+            self.assertIn("HUMAN_BATCH_APPROVAL_REQUIRED",str(ctx.exception))
+
+    def test_explicit_human_approval_unblocks_next_prepare(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); repo,_,_=self.make_repo(root)
+            marker0=prepare_workspace(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
+            workspace=Path(marker0["workspace"]); self.write_batch(workspace,marker0)
+
+            def state_after(project_root, state, number):
+                out=dict(state)
+                out.update({"formal_until":number,"draft_until":number,
+                            "server_approved_until":number,"next_chapter":f"CH{number+1:03d}"})
+                return out
+            evidence={"ref":"audits/ISOLATED_CODEX_REVIEW_CH031_CH035.json",
+                      "sha256":"a"*64,"result":"PASS","executor":"codex-test"}
+            def machine_check(project_root, draft_paths, approved_until):
+                chapters=_load_chapters(draft_paths)
+                return {"result":"PASS"},chapters,[]
+
+            with patch("scripts.novel_automation.server_batch_intake._machine_check",side_effect=machine_check),                  patch("scripts.novel_automation.server_batch_intake.collect_project_requirements",return_value={}),                  patch("scripts.novel_automation.server_batch_intake.run_resilient_isolated_review",return_value=([],evidence)),                  patch("scripts.novel_automation.server_batch_intake._state_after_chapter",side_effect=state_after):
+                result=review_and_publish(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
+
+            request={
+                "schema_version":"1.0","workflow_version":"4.2.0","project_id":"BOOK-1",
+                "batch_range":"CH031_CH035","approved_batch_commit":result["approved_commit"],
+                "briefing":{
+                    "previous_story_summary":"此前主线已经建立主要人物关系、核心目标和当前未解决冲突，为本批事件推进提供清晰前提。",
+                    "current_five_summary":"这五章连续推动了当前冲突，人物采取行动并承担后果，关系、风险和外部局势都发生了可追踪变化。",
+                    "next_five_plan":"后五章将承接当前结果，引入新的外部压力并推进主线，安排至少一次实质兑现，同时避免重复同一解决结构。"},
+                "user_confirmation":{
+                    "result":"APPROVED","explicit":True,
+                    "briefing_displayed_before_confirmation":True,
+                    "confirmation_text":"用户明确确认人工检验通过，可以继续下一五章。",
+                    "confirmed_at":"2026-09-25T10:00:00+08:00"}}
+            request_path=_human_approval_request_path(root/"runner","BOOK-1")
+            request_path.parent.mkdir(parents=True,exist_ok=True)
+            request_path.write_text(json.dumps(request,ensure_ascii=False,indent=2),encoding="utf-8")
+
+            approval=approve_human_gate(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
+            self.assertEqual(approval["status"],"HUMAN_APPROVED_AND_PUSHED")
+            self.assertTrue(approval["continuation_allowed"])
+            next_marker=prepare_workspace(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
+            self.assertEqual(next_marker["expected_chapters"],["CH036","CH037","CH038","CH039","CH040"])
 
 if __name__=="__main__":
     unittest.main()

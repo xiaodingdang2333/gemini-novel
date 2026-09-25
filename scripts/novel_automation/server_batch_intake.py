@@ -27,6 +27,9 @@ WORKING_MEMORY_REL = Path("工程元数据/批次工作记忆.json")
 STATE_REL = Path("工程元数据/PROJECT_STATE.json")
 DEFAULT_SOURCE_REPO = Path("/home/admin/chatgpt-novel-production-system")
 DEFAULT_RUNNER_ROOT = Path("/home/admin/.local/state/novel-web-batch")
+HUMAN_APPROVAL_REQUEST_DIR = "human-approval-requests"
+HUMAN_APPROVAL_STATUS_AWAITING = "AWAITING_HUMAN_APPROVAL"
+HUMAN_APPROVAL_STATUS_APPROVED = "APPROVED"
 
 
 class BatchIntakeError(RuntimeError):
@@ -56,7 +59,7 @@ def _git(repo: Path, *args: str, check: bool = True, text: bool = True) -> str:
     cp = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=text, check=False)
     if check and cp.returncode != 0:
         stderr = cp.stderr.strip() if text else cp.stderr.decode(errors="replace").strip()
-        raise BatchIntakeError(f"GIT_FAILED:{args[0] if args else git}:{stderr}")
+        raise BatchIntakeError(f"GIT_FAILED:{args[0] if args else 'git'}:{stderr}")
     return cp.stdout.strip() if text else cp.stdout
 
 
@@ -95,6 +98,67 @@ def _expected_chapters(approved_until: int) -> list[str]:
     return [f"CH{n:03d}" for n in range(approved_until + 1, approved_until + BATCH_SIZE + 1)]
 
 
+def _human_approval_request_path(runner_root: Path, project_id: str) -> Path:
+    return runner_root / HUMAN_APPROVAL_REQUEST_DIR / f"{_safe_name(project_id)}.json"
+
+
+def _require_previous_human_gate_clear(state: dict[str, Any]) -> None:
+    rebaseline = str(state.get("quality_rebaseline_status") or "")
+    if rebaseline == "REQUIRED":
+        raise BatchIntakeError("QUALITY_REBASELINE_REQUIRED_BEFORE_NEW_BATCH")
+    gate = state.get("human_batch_gate")
+    if isinstance(gate, dict) and gate.get("status") == HUMAN_APPROVAL_STATUS_AWAITING:
+        raise BatchIntakeError(
+            f"HUMAN_BATCH_APPROVAL_REQUIRED:{gate.get('batch_range') or 'UNKNOWN'}"
+        )
+
+
+def _story_stage_ends_at(project_root: Path, state: dict[str, Any], chapter_number: int) -> bool:
+    ref = str(state.get("current_story_stage_ref") or "")
+    if not ref:
+        return False
+    path = (project_root / ref).resolve()
+    try:
+        path.relative_to(project_root.resolve())
+    except ValueError:
+        return False
+    if not path.is_file():
+        return False
+    try:
+        stage = _json(path)
+        end = int(((stage.get("chapter_range") or {}).get("to")) or 0)
+    except (TypeError, ValueError, BatchIntakeError):
+        return False
+    return end == chapter_number
+
+
+def _cross_window_triggers(project_root: Path, state: dict[str, Any], after: int) -> list[str]:
+    triggers: list[str] = []
+    if after > 0 and after % 20 == 0:
+        triggers.append("TWENTY_CHAPTER_BOUNDARY")
+    if after >= 10 and _story_stage_ends_at(project_root, state, after):
+        triggers.append("STORY_STAGE_END")
+    return triggers
+
+
+def _cross_window_paths(
+    *, project_root: Path, draft_paths: list[Path], approved_until: int, after: int,
+) -> list[Path]:
+    start = max(1, after - 19)
+    paths: list[Path] = []
+    for number in range(start, approved_until + 1):
+        matches = sorted((project_root / "正文").glob(f"CH{number:03d}_*.md"))
+        if len(matches) != 1:
+            raise BatchIntakeError(f"CROSS_WINDOW_FORMAL_CHAPTER_INVALID:CH{number:03d}:{len(matches)}")
+        paths.append(matches[0])
+    paths.extend(draft_paths)
+    if len(paths) < 10:
+        raise BatchIntakeError("CROSS_WINDOW_REQUIRES_AT_LEAST_TEN_CHAPTERS")
+    if len(paths) > 20:
+        raise BatchIntakeError("CROSS_WINDOW_EXCEEDS_TWENTY_CHAPTERS")
+    return paths
+
+
 def _workspace_paths(runner_root: Path, project_id: str) -> tuple[Path, Path, Path]:
     safe = _safe_name(project_id)
     return (
@@ -118,6 +182,7 @@ def prepare_workspace(*, source_repo: Path, runner_root: Path, project_id: str) 
     row = _project_row(source_repo, project_id)
     project_path = str(row["project_path"])
     state = _json(source_repo / project_path / STATE_REL)
+    _require_previous_human_gate_clear(state)
     approved = _approved_until(state)
     if approved % BATCH_SIZE != 0:
         raise BatchIntakeError(f"APPROVED_BOUNDARY_NOT_MULTIPLE_OF_FIVE:{approved}")
@@ -373,15 +438,27 @@ def _formalize(
         "workflow_migration_version": WORKFLOW_VERSION,
         "ruleset_id": "NOVEL_WORKFLOW_4_2_0_DRC_SERVER_REVIEW_FIVE_CHAPTER",
         "server_approved_until": after,
+        "server_approved_until_4_2": after,
         "transport_mode": "DRC_DIRECT_SERVER_REVIEW_THEN_GIT_MAIN",
         "draft_until": after,
         "formal_until": after,
         "last_server_batch_range": range_name,
         "last_server_batch_review_ref": review_ref,
         "codex_review_status": f"PASSED_CH{before+1:03d}_CH{after:03d}_NEXT_DUE_CH{after+BATCH_SIZE:03d}",
-        "status": f"SERVER_BATCH_APPROVED_THROUGH_CH{after:03d}",
-        "status_中文": f"服务器五章批次已审核通过至 CH{after:03d}，等待/执行 Git 提交。",
-        "next_action": f"WRITE_CH{after+1:03d}_CH{after+BATCH_SIZE:03d}_WEB_BATCH_AFTER_PUSH_CONFIRMED",
+        "human_batch_gate": {
+            "status": HUMAN_APPROVAL_STATUS_AWAITING,
+            "batch_range": range_name,
+            "briefing_required": True,
+            "briefing_sections": [
+                "previous_story_summary",
+                "current_five_summary",
+                "next_five_plan",
+            ],
+            "explicit_user_confirmation_required": True,
+        },
+        "status": f"SERVER_BATCH_APPROVED_THROUGH_CH{after:03d}_AWAITING_HUMAN_APPROVAL",
+        "status_中文": f"服务器五章批次已审核通过并准备提交 Git；Git 成功后必须先展示简报并等待人工确认。",
+        "next_action": "WEB_SHOW_FIVE_CHAPTER_BRIEFING_AND_REQUEST_HUMAN_APPROVAL",
         "updated_at": _now(),
     })
     for key in ("current_candidate_chapter", "current_candidate_title", "current_candidate_ref", "promotion_allowed"):
@@ -461,9 +538,46 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
             "range":f"{chapters[0].chapter}_{chapters[-1].chapter}","status":"REVISION_REQUIRED","base_main_commit":base,
             "chapter_sha256":sha_map,"machine_check":{"result":"PASS","reasons":[],"scan_ref":f"audits/AI_TEXTURE_SCAN_{chapters[0].chapter}_{chapters[-1].chapter}.json"},
             "isolated_review":{"result":evidence.get("result") if isinstance(evidence,dict) else "BLOCKED","reasons":review_reasons,"evidence":evidence},
+            "cross_window_review":{"result":"NOT_RUN"},
             "approved_commit":None,"origin_main_verified":False,"generated_at":_now(),
         }
         return _write_result(runner_root, project_id, payload)
+
+    state_before = _json(project_root / STATE_REL)
+    approved_before = int(marker["base_approved_until"])
+    after = approved_before + BATCH_SIZE
+    triggers = _cross_window_triggers(project_root, state_before, after)
+    cross_window_review: dict[str, Any] = {"result": "NOT_DUE", "triggers": []}
+    if triggers:
+        cross_paths = _cross_window_paths(
+            project_root=project_root, draft_paths=draft_paths,
+            approved_until=approved_before, after=after,
+        )
+        cross_chapters = _load_chapters(cross_paths)
+        cross_range = f"{cross_chapters[0].chapter}_{cross_chapters[-1].chapter}"
+        cross_reason = f"CROSS_WINDOW_{cross_range}_{'_'.join(triggers)}"
+        cross_reasons, cross_evidence = run_resilient_isolated_review(
+            project_root=project_root, chapters=cross_chapters, requirements=requirements,
+            receipt_directory="audits", review_reason=cross_reason, four_zero_project=True,
+            formal_directory="正文",
+        )
+        cross_window_review = {
+            "result": cross_evidence.get("result") if isinstance(cross_evidence, dict) else "BLOCKED",
+            "triggers": triggers, "range": cross_range,
+            "reasons": cross_reasons, "evidence": cross_evidence,
+        }
+        if cross_reasons or not isinstance(cross_evidence, dict) or cross_evidence.get("result") != "PASS":
+            payload = {
+                "schema_version":"1.0","workflow_version":WORKFLOW_VERSION,"project_id":project_id,
+                "range":f"{chapters[0].chapter}_{chapters[-1].chapter}",
+                "status":"CROSS_WINDOW_REVISION_REQUIRED","base_main_commit":base,
+                "chapter_sha256":sha_map,
+                "machine_check":{"result":"PASS","reasons":[]},
+                "isolated_review":{"result":"PASS","evidence":evidence},
+                "cross_window_review":cross_window_review,
+                "approved_commit":None,"origin_main_verified":False,"generated_at":_now(),
+            }
+            return _write_result(runner_root, project_id, payload)
 
     chapter_results = _formalize(
         project_root=project_root, package=package, chapters=chapters,
@@ -475,6 +589,7 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
         "schema_version":"1.0","workflow_version":WORKFLOW_VERSION,"project_id":project_id,
         "range":f"{chapters[0].chapter}_{chapters[-1].chapter}","base_main_commit":base,
         "chapter_sha256":sha_map,"machine_check":"PASS","isolated_review":evidence,
+        "cross_window_review":cross_window_review,
         "result":"PASS","reviewed_at":_now(),
     }
     review_audit = project_root / "audits" / f"SERVER_BATCH_REVIEW_{chapters[0].chapter}_{chapters[-1].chapter}.json"
@@ -518,8 +633,168 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
         "range":f"{chapters[0].chapter}_{chapters[-1].chapter}","status":"PASS_AND_PUSHED","base_main_commit":base,
         "chapter_sha256":sha_map,"chapter_results":chapter_results,
         "machine_check":{"result":"PASS","reasons":[]},
-        "isolated_review":{"result":"PASS","evidence":evidence},"approved_commit":approved_commit,
-        "origin_main_verified":True,"generated_at":_now(),
+        "isolated_review":{"result":"PASS","evidence":evidence},
+        "cross_window_review":cross_window_review,
+        "approved_commit":approved_commit,
+        "origin_main_verified":True,
+        "human_approval_required":True,
+        "continuation_allowed":False,
+        "next_required_action":"WEB_SHOW_BRIEFING_AND_REQUEST_EXPLICIT_HUMAN_APPROVAL",
+        "generated_at":_now(),
+    }
+    return _write_result(runner_root, project_id, payload)
+
+
+def _exact_batch_commit_from_main(
+    *, repo: Path, project_path: str, batch_range: str,
+) -> str:
+    match = re.fullmatch(r"CH(\d{3})_CH(\d{3})", batch_range)
+    if not match:
+        raise BatchIntakeError("HUMAN_APPROVAL_BATCH_RANGE_INVALID")
+    start, end = int(match.group(1)), int(match.group(2))
+    if end - start + 1 != BATCH_SIZE:
+        raise BatchIntakeError("HUMAN_APPROVAL_BATCH_RANGE_NOT_FIVE")
+
+    tree = _git(
+        repo, "-c", "core.quotePath=false", "ls-tree", "-r", "--name-only",
+        "origin/main", "--", f"{project_path}/正文",
+    ).splitlines()
+    commits: set[str] = set()
+    for number in range(start, end + 1):
+        prefix = f"{project_path}/正文/CH{number:03d}_"
+        matches = [path for path in tree if path.startswith(prefix) and path.endswith(".md")]
+        if len(matches) != 1:
+            raise BatchIntakeError(
+                f"HUMAN_APPROVAL_FORMAL_CHAPTER_INVALID:CH{number:03d}:{len(matches)}"
+            )
+        commit = _git(repo, "log", "-1", "--format=%H", "origin/main", "--", matches[0])
+        if not re.fullmatch(r"[0-9a-f]{40}", commit):
+            raise BatchIntakeError(f"HUMAN_APPROVAL_FORMAL_COMMIT_INVALID:CH{number:03d}")
+        commits.add(commit)
+    if len(commits) != 1:
+        raise BatchIntakeError("HUMAN_APPROVAL_FIVE_CHAPTERS_NOT_ONE_APPROVED_COMMIT")
+    return next(iter(commits))
+
+
+def approve_human_gate(
+    *, source_repo: Path, runner_root: Path, project_id: str,
+) -> dict[str, Any]:
+    source_repo = source_repo.resolve()
+    _git(source_repo, "fetch", "--prune", "origin")
+    if _git(source_repo, "branch", "--show-current") != "main":
+        raise BatchIntakeError("SOURCE_REPO_MAIN_REQUIRED_FOR_HUMAN_APPROVAL")
+    if _git(source_repo, "-c", "core.quotePath=false", "status", "--porcelain"):
+        raise BatchIntakeError("SOURCE_REPO_DIRTY")
+    _git(source_repo, "merge", "--ff-only", "origin/main")
+
+    row = _project_row(source_repo, project_id)
+    project_root = source_repo / str(row["project_path"])
+    state_path = project_root / STATE_REL
+    state = _json(state_path)
+    gate = state.get("human_batch_gate")
+    if not isinstance(gate, dict) or gate.get("status") != HUMAN_APPROVAL_STATUS_AWAITING:
+        raise BatchIntakeError("NO_PENDING_HUMAN_BATCH_APPROVAL")
+
+    request_path = _human_approval_request_path(runner_root, project_id)
+    if not request_path.is_file():
+        raise BatchIntakeError("HUMAN_APPROVAL_REQUEST_MISSING")
+    request = _json(request_path)
+    if request.get("schema_version") != "1.0" or request.get("workflow_version") != WORKFLOW_VERSION:
+        raise BatchIntakeError("HUMAN_APPROVAL_REQUEST_VERSION_INVALID")
+    if request.get("project_id") != project_id:
+        raise BatchIntakeError("HUMAN_APPROVAL_REQUEST_PROJECT_MISMATCH")
+    batch_range = str(gate.get("batch_range") or "")
+    if request.get("batch_range") != batch_range:
+        raise BatchIntakeError("HUMAN_APPROVAL_REQUEST_RANGE_MISMATCH")
+
+    approved_batch_commit = str(request.get("approved_batch_commit") or "")
+    if not re.fullmatch(r"[0-9a-f]{40}", approved_batch_commit):
+        raise BatchIntakeError("HUMAN_APPROVAL_BATCH_COMMIT_INVALID")
+    exact_batch_commit = _exact_batch_commit_from_main(
+        repo=source_repo, project_path=str(row["project_path"]), batch_range=batch_range,
+    )
+    if approved_batch_commit != exact_batch_commit:
+        raise BatchIntakeError(
+            f"HUMAN_APPROVAL_BATCH_COMMIT_MISMATCH:{approved_batch_commit}:{exact_batch_commit}"
+        )
+
+    briefing = request.get("briefing")
+    if not isinstance(briefing, dict):
+        raise BatchIntakeError("HUMAN_APPROVAL_BRIEFING_INVALID")
+    fields = ("previous_story_summary", "current_five_summary", "next_five_plan")
+    total = 0
+    for key in fields:
+        value = briefing.get(key)
+        if not isinstance(value, str) or len(value.strip()) < 20 or len(value.strip()) > 700:
+            raise BatchIntakeError(f"HUMAN_APPROVAL_BRIEFING_FIELD_INVALID:{key}")
+        total += len(value.strip())
+    if total < 120 or total > 1800:
+        raise BatchIntakeError("HUMAN_APPROVAL_BRIEFING_TOTAL_LENGTH_INVALID")
+
+    confirmation = request.get("user_confirmation")
+    if (
+        not isinstance(confirmation, dict)
+        or confirmation.get("result") != "APPROVED"
+        or confirmation.get("explicit") is not True
+        or confirmation.get("briefing_displayed_before_confirmation") is not True
+        or not isinstance(confirmation.get("confirmation_text"), str)
+        or not confirmation["confirmation_text"].strip()
+    ):
+        raise BatchIntakeError("EXPLICIT_HUMAN_CONFIRMATION_REQUIRED")
+
+    receipt = {
+        "schema_version": "1.0",
+        "workflow_version": WORKFLOW_VERSION,
+        "project_id": project_id,
+        "batch_range": batch_range,
+        "approved_batch_commit": approved_batch_commit,
+        "briefing": briefing,
+        "user_confirmation": confirmation,
+        "result": "APPROVED",
+        "created_at": _now(),
+    }
+    receipt_path = project_root / "audits" / f"HUMAN_BATCH_APPROVAL_{batch_range}.json"
+    _write_json(receipt_path, receipt)
+    receipt_sha = _sha(receipt_path)
+
+    state["human_batch_gate"] = {
+        "status": HUMAN_APPROVAL_STATUS_APPROVED,
+        "batch_range": batch_range,
+        "approved_batch_commit": approved_batch_commit,
+        "approval_receipt_ref": receipt_path.relative_to(project_root).as_posix(),
+        "approval_receipt_sha256": receipt_sha,
+    }
+    after = _approved_until(state)
+    state["status"] = f"HUMAN_APPROVED_THROUGH_CH{after:03d}"
+    state["status_中文"] = f"人工已确认 {batch_range}，允许开始下一五章。"
+    state["next_action"] = f"WRITE_CH{after+1:03d}_CH{after+BATCH_SIZE:03d}_WEB_BATCH"
+    state["updated_at"] = _now()
+    _write_json(state_path, state)
+
+    project_prefix = str(row["project_path"])
+    _git(source_repo, "config", "user.name", "Server Novel Review")
+    _git(source_repo, "config", "user.email", "server-novel-review@localhost")
+    _git(source_repo, "add", "--", project_prefix)
+    _git(source_repo, "diff", "--cached", "--check")
+    if not _git(source_repo, "diff", "--cached", "--name-only", "--", project_prefix):
+        raise BatchIntakeError("NO_HUMAN_APPROVAL_METADATA_TO_COMMIT")
+    _git(source_repo, "commit", "-m", f"novel({project_id}): record human approval for {batch_range}")
+    approval_commit = _git(source_repo, "rev-parse", "HEAD")
+    _git(source_repo, "push", "origin", "HEAD:main")
+    _git(source_repo, "fetch", "origin", "main")
+    if _git(source_repo, "rev-parse", "origin/main") != approval_commit:
+        raise BatchIntakeError("HUMAN_APPROVAL_PUSH_VERIFICATION_FAILED")
+    request_path.unlink(missing_ok=True)
+
+    payload = {
+        "schema_version": "1.0", "workflow_version": WORKFLOW_VERSION,
+        "project_id": project_id, "batch_range": batch_range,
+        "status": "HUMAN_APPROVED_AND_PUSHED",
+        "approved_batch_commit": approved_batch_commit,
+        "approval_commit": approval_commit,
+        "approval_receipt_ref": receipt_path.relative_to(project_root).as_posix(),
+        "approval_receipt_sha256": receipt_sha,
+        "continuation_allowed": True, "generated_at": _now(),
     }
     return _write_result(runner_root, project_id, payload)
 
@@ -533,7 +808,7 @@ def status(*, runner_root: Path, project_id: str) -> dict[str, Any]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Workflow 4.2 direct DRC five-chapter server batch intake")
-    parser.add_argument("command", choices=["prepare", "review", "status"])
+    parser.add_argument("command", choices=["prepare", "review", "approve", "status"])
     parser.add_argument("--project-id", required=True)
     parser.add_argument("--source-repo", default=str(DEFAULT_SOURCE_REPO))
     parser.add_argument("--runner-root", default=str(DEFAULT_RUNNER_ROOT))
@@ -543,6 +818,8 @@ def main(argv: list[str] | None = None) -> int:
             payload = prepare_workspace(source_repo=Path(args.source_repo), runner_root=Path(args.runner_root), project_id=args.project_id)
         elif args.command == "review":
             payload = review_and_publish(source_repo=Path(args.source_repo), runner_root=Path(args.runner_root), project_id=args.project_id)
+        elif args.command == "approve":
+            payload = approve_human_gate(source_repo=Path(args.source_repo), runner_root=Path(args.runner_root), project_id=args.project_id)
         else:
             payload = status(runner_root=Path(args.runner_root), project_id=args.project_id)
         print(json.dumps(payload, ensure_ascii=False, indent=2))

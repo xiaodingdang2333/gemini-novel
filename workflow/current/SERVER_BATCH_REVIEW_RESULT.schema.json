@@ -33,6 +33,7 @@
       "enum": [
         "PASS_AND_PUSHED",
         "REVISION_REQUIRED",
+        "CROSS_WINDOW_REVISION_REQUIRED",
         "BLOCKED",
         "INTERNAL_ERROR"
       ]
@@ -94,6 +95,18 @@
     },
     "generated_at": {
       "type": "string"
+    },
+    "cross_window_review": {
+      "type": "object"
+    },
+    "human_approval_required": {
+      "type": "boolean"
+    },
+    "continuation_allowed": {
+      "type": "boolean"
+    },
+    "next_required_action": {
+      "type": "string"
     }
   },
   "allOf": [
@@ -109,7 +122,10 @@
         "required": [
           "chapter_results",
           "approved_commit",
-          "origin_main_verified"
+          "origin_main_verified",
+          "human_approval_required",
+          "continuation_allowed",
+          "next_required_action"
         ],
         "properties": {
           "chapter_results": {
@@ -122,6 +138,12 @@
           },
           "origin_main_verified": {
             "const": true
+          },
+          "human_approval_required": {
+            "const": true
+          },
+          "continuation_allowed": {
+            "const": false
           }
         }
       }

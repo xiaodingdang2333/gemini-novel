@@ -215,9 +215,11 @@ def _find_optional_context(
     return result
 
 
-def _review_profile(chapters: list[ChapterInput], four_zero_project: bool) -> str:
+def _review_profile(chapters: list[ChapterInput], four_zero_project: bool, review_reason: str = "") -> str:
     if not four_zero_project:
         return "LEGACY"
+    if review_reason.startswith("CROSS_WINDOW_"):
+        return "FOUR_X_CROSS_WINDOW"
     return "FOUR_X_FIVE_CHAPTER" if len(chapters) == 5 else "FOUR_ZERO_TEN_CHAPTER"
 
 
@@ -229,7 +231,12 @@ def _review_instruction(
 ) -> str:
     priority = "项目级要求是本书的最高创作与质量要求；与通用创作建议冲突时，以项目级要求为准。" if requirements_present else "本项目没有额外项目级要求。"
     dimensions = "、".join(_required_review_dimensions(four_zero_project))
-    cadence = "4.2.0 当前流程采用每五章一个服务器独立审稿批次" if review_profile == "FOUR_X_FIVE_CHAPTER" else "当前资料包按其声明的历史兼容审稿范围执行"
+    if review_profile == "FOUR_X_FIVE_CHAPTER":
+        cadence = "4.2.0 当前流程采用每五章一个服务器独立审稿批次"
+    elif review_profile == "FOUR_X_CROSS_WINDOW":
+        cadence = "4.2.0 当前流程的跨窗口结构强审，直接审查最近最多二十章的整体结构"
+    else:
+        cadence = "当前资料包按其声明的历史兼容审稿范围执行"
     base = f"""# 隔离式商业小说审稿任务
 
 你只能依据本目录中的匿名正文和白名单上下文审稿。{cadence}。白名单可以包含长期记忆、批次工作记忆、总纲、当前卷、当前故事阶段与对应读者体验卡；它们用于检查几十章跨度的设定、伏笔、任务、人物关系和知识边界。发现长期记忆中的历史疑点时，只能根据白名单提供的相关旧章定向复核，不得自由浏览仓库或其他小说。
@@ -264,6 +271,25 @@ chapter_title_quality（章节标题质量）是强制维度：必须把当前�
 若当前节点同时是卷末，不得请求新增服务器智能审核，应把卷末深审范围并入本次审核。
 若当前节点是第一百章、第二百章等百章边界，不得请求新增服务器智能审核，应把本次升级为全书级审计，重点检查主线漂移、开篇承诺、长期伏笔、人物关系、世界规则、重大任务、重复套路和结局可达性。
 只允许依据白名单资料形成结论；如果白名单中包含由长期记忆索引选出的旧章节原文，可用它们做定向历史复核，不得自行扩大读取范围。
+"""
+    elif four_zero_project and review_profile == "FOUR_X_CROSS_WINDOW":
+        base += """
+
+## 4.2.0 跨窗口结构强审
+
+这是独立于五章局部强审的长程门禁。直接审查资料包中的最近最多二十章完整正文，重点不是逐句润色，而是检查多个五章窗口拼在一起后是否仍然是一部持续推进的小说。
+
+必须重点检查：
+1. 主线是否持续前进，是否出现多个五章各自合格、整体却原地打转；
+2. 是否跨窗口重复同一种发动机、冲突结构或解决结构；
+3. 主角目标、人物关系、资源、风险、线索控制权和外部局势是否形成累计且不可逆的变化；
+4. 人物成长是否反复归零，角色是否只是换场景重复同一功能；
+5. 伏笔、任务、承诺是否长期只开不收，或兑现密度明显不足；
+6. FIRST_100K_STORY_ENGINE 是否仍然成立，前十万字是否出现连续铺垫、报告化、案例化、卷宗化；
+7. 读者期待—推进—兑现链是否跨窗口成立；
+8. 五章局部审可能看不出的宏观重复、主线漂移和结构疲劳。
+
+若发现问题，finding 必须指出涉及的章节范围和最小整改范围；不得因为问题跨章就要求无差别重写整段。若整体结构成立，应 PASS。不得重复要求已在五章局部审解决的普通语病和单章细节。
 """
     elif four_zero_project:
         base += """
@@ -330,7 +356,7 @@ def _review_contract_metadata(
                 "kind": "project_requirement",
             })
     context_rows.sort(key=lambda row: (str(row.get("kind") or ""), str(row.get("ref") or "")))
-    review_profile = _review_profile(chapters, four_zero_project)
+    review_profile = _review_profile(chapters, four_zero_project, review_reason)
     instruction_contract = _review_instruction(
         review_reason=review_reason,
         requirements_present=not requirements.get("is_empty", True),
@@ -389,7 +415,7 @@ def _build_review_packet(
 ) -> dict[str, Any]:
     text_parts = [f"\n\n<!-- {chapter.chapter} -->\n\n{chapter.text.strip()}\n" for chapter in chapters]
     (temp_root / "ANONYMIZED_TEXT.md").write_text("".join(text_parts), encoding="utf-8")
-    review_profile = _review_profile(chapters, four_zero_project)
+    review_profile = _review_profile(chapters, four_zero_project, review_reason)
     instruction_text = _review_instruction(
         review_reason=review_reason,
         requirements_present=not requirements.get("is_empty", True),

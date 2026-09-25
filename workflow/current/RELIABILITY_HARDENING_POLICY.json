@@ -39,10 +39,14 @@
       "ON_PASS_SERVER_FORMALIZES_EXACT_FIVE_AND_WRITES_FIVE_CHAPTER_PASS_RESULTS",
       "SERVER_COMMITS_AND_PUSHES_APPROVED_BATCH_TO_ORIGIN_MAIN",
       "SERVER_VERIFIES_ORIGIN_MAIN_EXACT_REVIEWED_BLOBS",
-      "WEB_MAY_START_NEXT_BATCH_ONLY_AFTER_PASS_AND_PUSHED"
+      "SERVER_RUNS_CROSS_WINDOW_REVIEW_WHEN_DUE_BEFORE_FORMALIZATION",
+      "WEB_DISPLAYS_THREE_PART_BRIEFING_AFTER_PASS_AND_PUSHED",
+      "WEB_REQUESTS_EXPLICIT_HUMAN_APPROVAL",
+      "SERVER_RECORDS_HUMAN_APPROVAL_RECEIPT_BOUND_TO_EXACT_BATCH_COMMIT",
+      "WEB_MAY_START_NEXT_BATCH_ONLY_AFTER_HUMAN_APPROVED_AND_PUSHED"
     ],
     "candidate_git_before_server_pass": false,
-    "user_intervention_between_normal_steps": "NOT_REQUIRED"
+    "user_intervention_between_normal_steps": "REQUIRED_AFTER_EVERY_FIVE_CHAPTER_PASS_AND_PUSHED"
   },
   "dispatcher_worktree_recovery": {
     "clean_diverged_cache": "AUTO_REBUILD_FROM_REMOTE_PRODUCTION_BRANCH",
@@ -122,7 +126,9 @@
     "no_forged_human_platform_server_or_model_evidence",
     "no_force_push_or_destructive_overwrite",
     "post_pass_git_main_exact_blob_verification",
-    "explicit_publication_authorization_required"
+    "explicit_publication_authorization_required",
+    "cross_window_structural_review_when_due",
+    "explicit_human_checkpoint_before_next_five_chapter_batch"
   ],
   "promotion_atomicity": {
     "git_commit_only_after_server_review_pass": true,

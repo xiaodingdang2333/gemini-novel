@@ -15,8 +15,8 @@
   "current_volume_ref": "L1_卷层/CURRENT_VOLUME.json",
   "current_story_stage_id": "VOL01_STAGE05",
   "current_story_stage_ref": "L2_故事阶段/VOL01_STAGE05.json",
-  "status": "WORKFLOW_4_2_READY_AT_APPROVED_BOUNDARY",
-  "status_中文": "已切换 4.2.0；服务器审核通过的权威边界为 CH040。",
+  "status": "QUALITY_REBASELINE_REQUIRED_BEFORE_NEW_PRODUCTION",
+  "status_中文": "现有正式正文保留至 CH040，但必须按当前 4.2.0 五章+跨窗口标准完成质量重基线后才能续写。",
   "character_name_handling": {
     "same_ip_inherited_characters": "ACCEPTED_BY_USER",
     "source_ip": "哆啦A梦",
@@ -33,7 +33,7 @@
   },
   "production_control_plane_activation_ref": "工程元数据/PRODUCTION_CONTROL_PLANE_ACTIVATION.json",
   "production_control_plane_activation_main_commit": "22183e9ff7542cd6be9bb1a4b442a9d5290e7645",
-  "next_action": "WRITE_CH041_CH045_WEB_BATCH_THEN_DRC_SERVER_REVIEW",
+  "next_action": "RUN_4_2_QUALITY_REBASELINE_THROUGH_CH040",
   "ruleset_id": "NOVEL_WORKFLOW_4_0_0_EFFECTIVE_RULESET_20260911_DUAL_ENDPOINT_TEN_CHAPTER",
   "updated_at": "2026-09-24T11:27:09.669301+00:00",
   "chapter_production_authorized": true,
@@ -70,5 +70,9 @@
   "machine_validation_claimed": true,
   "machine_validation_note": "Promotion finalized from source receipts; no semantic PASS was synthesized by deterministic code.",
   "server_approved_until": 40,
-  "transport_mode": "DRC_DIRECT_SERVER_REVIEW_THEN_GIT_MAIN"
+  "transport_mode": "DRC_DIRECT_SERVER_REVIEW_THEN_GIT_MAIN",
+  "historical_formal_until": 40,
+  "server_approved_until_4_2": 0,
+  "quality_rebaseline_status": "REQUIRED",
+  "quality_rebaseline_epoch": "2026-09-25-five-chapter-cross-window-human-v1"
 }

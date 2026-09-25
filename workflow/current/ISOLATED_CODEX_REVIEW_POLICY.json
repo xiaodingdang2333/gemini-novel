@@ -42,7 +42,11 @@
     "story_stage_end_extra_call": false,
     "major_rewrite_extra_full_review": false,
     "volume_end_extra_call": false,
-    "hundred_chapter_global_scope_folded_into_due_review": true
+    "hundred_chapter_global_scope_folded_into_due_review": true,
+    "cross_window_every_twenty_chapters": true,
+    "cross_window_story_stage_end": true,
+    "cross_window_extra_call": true,
+    "cross_window_scope_max_chapters": 20
   },
   "context_whitelist": [
     "anonymous_current_five_chapter_text",
@@ -238,7 +242,7 @@
       "first_100k_engine_sufficiency"
     ]
   },
-  "quality_policy_epoch": "2026-09-24-macro-structural-audit-v2",
+  "quality_policy_epoch": "2026-09-25-five-chapter-cross-window-human-v1",
   "receipt_binding": {
     "exact_chapter_sha256_required": true,
     "requirements_sha256_required": true,
@@ -273,5 +277,20 @@
     "prior_five_chapter_pass_receipt_excluded_from_packet": true,
     "prior_quality_verdict_has_no_presumption": true,
     "long_range_facts_come_from_long_term_memory_and_current_authorities": true
+  },
+  "cross_window_review": {
+    "review_profile": "FOUR_X_CROSS_WINDOW",
+    "minimum_chapters": 10,
+    "maximum_chapters": 20,
+    "prioritize_macro_structure_over_line_editing": true,
+    "must_check": [
+      "mainline_drift",
+      "cross_batch_repeated_engine",
+      "character_arc_reset",
+      "relationship_goal_resource_risk_accumulation",
+      "long_open_foreshadowing_tasks_promises",
+      "first_100k_engine_health",
+      "reader_expectation_progression_payoff"
+    ]
   }
 }

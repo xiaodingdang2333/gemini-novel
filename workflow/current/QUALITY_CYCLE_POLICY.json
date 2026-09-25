@@ -79,5 +79,24 @@
   "formal_edit_revalidation": {
     "required_for_any_approved_formal_byte_change": true,
     "server_exact_byte_review_required": true
+  },
+  "cross_window_structural_review": {
+    "mandatory": true,
+    "every_chapters": 20,
+    "also_at_story_stage_end": true,
+    "story_stage_end_requires_five_chapter_boundary": true,
+    "scope": "LATEST_UP_TO_20_COMPLETE_CHAPTERS",
+    "minimum_scope_chapters": 10,
+    "extra_server_codex_call": true,
+    "model": "gpt-6-luna",
+    "reasoning_effort": "max",
+    "formal_authority": true,
+    "failure_blocks_batch_publication": true
+  },
+  "human_checkpoint": {
+    "after_every_five_chapter_pass_and_push": true,
+    "briefing_required": true,
+    "explicit_user_confirmation_required": true,
+    "approval_receipt_required_before_next_prepare": true
   }
 }

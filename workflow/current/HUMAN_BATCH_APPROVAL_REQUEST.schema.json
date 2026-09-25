@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/current/HUMAN_BATCH_APPROVAL_REQUEST.schema.json",
+  "title": "Web briefing and explicit human approval request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "workflow_version",
+    "project_id",
+    "batch_range",
+    "approved_batch_commit",
+    "briefing",
+    "user_confirmation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "workflow_version": {
+      "const": "4.2.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "batch_range": {
+      "type": "string",
+      "pattern": "^CH[0-9]{3}_CH[0-9]{3}$"
+    },
+    "approved_batch_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "briefing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "previous_story_summary",
+        "current_five_summary",
+        "next_five_plan"
+      ],
+      "properties": {
+        "previous_story_summary": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 700
+        },
+        "current_five_summary": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 700
+        },
+        "next_five_plan": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 700
+        }
+      }
+    },
+    "user_confirmation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "result",
+        "explicit",
+        "briefing_displayed_before_confirmation",
+        "confirmation_text",
+        "confirmed_at"
+      ],
+      "properties": {
+        "result": {
+          "const": "APPROVED"
+        },
+        "explicit": {
+          "const": true
+        },
+        "briefing_displayed_before_confirmation": {
+          "const": true
+        },
+        "confirmation_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "confirmed_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

@@ -36,9 +36,9 @@
   "phase": "P7_CHAPTER_PRODUCTION",
   "formal_until": 30,
   "draft_until": 30,
-  "status": "WORKFLOW_4_2_READY_AT_APPROVED_BOUNDARY",
-  "status_中文": "已切换 4.2.0；服务器审核通过的权威边界为 CH030。",
-  "next_action": "WRITE_CH031_CH035_WEB_BATCH_THEN_DRC_SERVER_REVIEW",
+  "status": "QUALITY_REBASELINE_REQUIRED_BEFORE_NEW_PRODUCTION",
+  "status_中文": "现有正式正文保留至 CH030，但必须按当前 4.2.0 五章+跨窗口标准完成质量重基线后才能续写。",
+  "next_action": "RUN_4_2_QUALITY_REBASELINE_THROUGH_CH030",
   "updated_at": "2026-09-24T11:27:09.670834+00:00",
   "current_volume_id": "VOLUME_01",
   "current_volume_ref": "L1_卷层/CURRENT_VOLUME.json",
@@ -61,5 +61,9 @@
   "last_automation_range": "CH021-CH030",
   "server_approved_until": 30,
   "workflow_migration_version": "4.2.0",
-  "transport_mode": "DRC_DIRECT_SERVER_REVIEW_THEN_GIT_MAIN"
+  "transport_mode": "DRC_DIRECT_SERVER_REVIEW_THEN_GIT_MAIN",
+  "historical_formal_until": 30,
+  "server_approved_until_4_2": 0,
+  "quality_rebaseline_status": "REQUIRED",
+  "quality_rebaseline_epoch": "2026-09-25-five-chapter-cross-window-human-v1"
 }
