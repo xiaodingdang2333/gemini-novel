@@ -260,6 +260,33 @@ class IsolatedCodexCliTests(unittest.TestCase):
                 'fandom_character_fidelity', 'chapter_title_quality',
             })
 
+    def test_cross_window_profile_requires_expanded_dimensions(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fake = self.make_fake_codex(root)
+            packet = root / 'packet'; packet.mkdir()
+            metadata = {
+                'schema_version': '1.0', 'review_reason': 'CROSS_WINDOW_CH001_CH020',
+                'range': 'CH001_CH020', 'batch_sha256': 'a' * 64,
+                'chapter_sha256': {'CH001': 'b' * 64},
+                'requirements_sha256': 'c' * 64, 'review_profile': 'FOUR_X_CROSS_WINDOW',
+            }
+            (packet / 'PACKET_METADATA.json').write_text(json.dumps(metadata), encoding='utf-8')
+            (packet / 'REVIEW_INSTRUCTION.md').write_text('执行跨窗口结构强审。', encoding='utf-8')
+            (packet / 'ANONYMIZED_TEXT.md').write_text('正文。', encoding='utf-8')
+            (packet / 'PROJECT_REQUIREMENTS.md').write_text('', encoding='utf-8')
+            request = {
+                'schema_version': '1.0',
+                'packet_files': sorted(path.name for path in packet.iterdir() if path.is_file()),
+                'output_contract': 'STRICT_JSON_STDOUT',
+            }
+            completed = self.run_wrapper(packet, request, fake)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            payload = json.loads(completed.stdout)
+            self.assertEqual(len(payload['dimensions']), 13)
+            self.assertIn('long_range_continuity', payload['dimensions'])
+            self.assertIn('chapter_title_quality', payload['dimensions'])
+
     def test_isolation_attestation_does_not_claim_os_read_confinement(self) -> None:
         policy = json.loads(POLICY.read_text(encoding='utf-8'))
         boundary = policy['isolation_boundary']

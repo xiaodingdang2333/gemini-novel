@@ -360,7 +360,11 @@ def production(root: Path, request: dict[str, Any]) -> dict[str, Any]:
     metadata = read_json(root / "PACKET_METADATA.json")
     dimensions = (
         FOUR_ZERO_PRODUCTION_DIMENSIONS
-        if metadata.get("review_profile") in {"FOUR_ZERO_TEN_CHAPTER", "FOUR_X_FIVE_CHAPTER"}
+        if metadata.get("review_profile") in {
+            "FOUR_ZERO_TEN_CHAPTER",
+            "FOUR_X_FIVE_CHAPTER",
+            "FOUR_X_CROSS_WINDOW",
+        }
         else LEGACY_PRODUCTION_DIMENSIONS
     )
     instruction = (root / "REVIEW_INSTRUCTION.md").read_text(encoding="utf-8-sig")
