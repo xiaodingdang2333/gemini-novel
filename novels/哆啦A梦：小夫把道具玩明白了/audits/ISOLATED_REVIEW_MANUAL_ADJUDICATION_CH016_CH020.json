@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "receipt_type": "ISOLATED_REVIEW_MANUAL_ADJUDICATION",
+  "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
+  "batch_range": "CH016_CH020",
+  "result": "APPROVED_FOR_CROSS_WINDOW_RECHECK",
+  "explicit_owner_authorization": true,
+  "authorization_text": "同意",
+  "authorization_context": "用户在获知 CH016–CH020 已达到三次 targeted recheck 上限、流程要求转人工裁决后明确回复“同意”。该授权仅裁决五章批次层，不替代 CH001–CH020 跨窗口强审，也不构成最终正文/Git 人工确认。",
+  "model_reinvoked_after_manual_adjudication": false,
+  "previous_isolated_review": {
+    "ref": "audits/ISOLATED_CODEX_REVIEW_CH016_CH020.json",
+    "sha256": "5d46938c22f873731ca4963a4d4f4e644a5532150699d9645323ce283140c408",
+    "result": "TARGETED_REVISION_REQUIRED",
+    "executor": "codex-cli-0.156.1:gpt-6-luna:reasoning-max",
+    "review_mode": "TARGETED_RECHECK",
+    "previous_chapter_sha256": {
+      "CH016": "dd3328b3b762b414e9dd9f56694d808ae6efaf3b48f5f91d1a4da129212144a9",
+      "CH017": "c38f4d35c9efef22253176db32c6d4816ce347711255b7ca585b0b189b64840d",
+      "CH018": "12dda8bccb40fd901c0dc84863c21c4e646548f6c4bc1f8d2cd11fd0ddc9ed4f",
+      "CH019": "7b1c00cdd6b25e8755335c4d7b3a7551eee6cc32d4e221ba765e3f6e8525a87f",
+      "CH020": "06f125882dc99c98ad46f7f5b5fec01b6f2c016da2070c5bcfb138c4bb328d46"
+    },
+    "findings": [
+      {
+        "severity": "WARNING",
+        "chapter": "CH017",
+        "location": "“老板娘却已经走到桌边，拿起小夫那张图看了半天”之后紧接的一句",
+        "evidence": "“她拿起来看了半天。”",
+        "reason": "与前一句重复同一动作和时长，是本轮修改章节中的明显文字重复，影响行文流畅。",
+        "minimal_revision": "删除重复句，或改成推进老板娘反应的不同动作。",
+        "preserve": "保留老板娘从胖虎试穿后的意外转而认真看活动图的停顿。"
+      }
+    ]
+  },
+  "convergence_state": {
+    "ref": "audits/ISOLATED_REVIEW_CONVERGENCE_CH016_CH020.json",
+    "sha256": "258df254db2f17677bb0f2bda7327a2e0729931bde117442a66282d4cd392b08",
+    "status": "MANUAL_ADJUDICATION_REQUIRED",
+    "targeted_rechecks_completed": 3,
+    "max_targeted_rechecks": 3
+  },
+  "adjudicated_changes": [
+    {
+      "chapter": "CH016",
+      "kind": "CONTINUITY_CAUSALITY_FIX",
+      "reason": "删除未铺垫维护提示，将不用未来道具改为现场验证街区自身吸引力的决定。"
+    },
+    {
+      "chapter": "CH017",
+      "kind": "ENGINE_RESTRUCTURE",
+      "reason": "取消试办/验证章法，改为胖虎武士照偶发吸引路人、店内自然产生询价与关注；同时消除旧提示和重复句。"
+    },
+    {
+      "chapter": "CH018",
+      "kind": "RELATIONSHIP_CONTROL_CONFLICT",
+      "reason": "糖果店擅自挂牌导致布料店退出，小夫公开拒绝额外报酬并把对外承诺权交给町内会，形成持续信任后果。"
+    },
+    {
+      "chapter": "CH019",
+      "kind": "CONTROL_RELINQUISHMENT_EXTERNAL_CRISIS",
+      "reason": "暴雨带来非活动客流，小夫拆除阻塞物并主动废止既定路线、让各店自行接待，目标从救活动转为保秩序与关系。"
+    },
+    {
+      "chapter": "CH020",
+      "kind": "CONTINUITY_WORDING_FIX",
+      "reason": "保留收益与新邀约结果，并承接本轮主动不用未来道具的现场决策。"
+    }
+  ],
+  "current_chapter_sha256": {
+    "CH016": "dd3328b3b762b414e9dd9f56694d808ae6efaf3b48f5f91d1a4da129212144a9",
+    "CH017": "f5b891685040c4c536d38142b8825ea5236c596ba3b99b393af5315ebaf2fbff",
+    "CH018": "0486a14ce69658ddd75834c699bc8176caa90050f6154bcc0b158f93835d8c1c",
+    "CH019": "ea471ed95e8d787108c01f9a630035a9a2c28a158e19ff8571e03ebe494051cb",
+    "CH020": "06f125882dc99c98ad46f7f5b5fec01b6f2c016da2070c5bcfb138c4bb328d46"
+  },
+  "story_fact_change": true,
+  "plot_structure_change": true,
+  "character_state_change": false,
+  "requires_cross_window_review": true,
+  "requires_final_human_full_text_confirmation": true,
+  "git_publication_allowed": false,
+  "created_at": "2026-09-26T10:13:12.712981+00:00"
+}
