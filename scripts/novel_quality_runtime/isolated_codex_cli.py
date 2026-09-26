@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import re
@@ -11,6 +12,41 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+GLOBAL_EXECUTION_LOCK_ENV = "NOVEL_ISOLATED_REVIEW_EXECUTION_LOCK_PATH"
+DEFAULT_GLOBAL_EXECUTION_LOCK = "/tmp/novel-isolated-review-global.lock"
+GLOBAL_BUSY_EXIT_CODE = 75
+
+
+def acquire_global_execution_lock() -> int | None:
+    path = Path(os.environ.get(GLOBAL_EXECUTION_LOCK_ENV, DEFAULT_GLOBAL_EXECUTION_LOCK))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(path, os.O_CREAT | os.O_RDWR, 0o666)
+    try:
+        os.chmod(path, 0o666)
+    except OSError:
+        pass
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        os.close(fd)
+        return None
+    try:
+        os.ftruncate(fd, 0)
+        os.lseek(fd, 0, os.SEEK_SET)
+        os.write(fd, f"pid={os.getpid()}\n".encode("utf-8"))
+        os.fsync(fd)
+    except OSError:
+        pass
+    return fd
+
+
+def release_global_execution_lock(fd: int) -> None:
+    try:
+        fcntl.flock(fd, fcntl.LOCK_UN)
+    finally:
+        os.close(fd)
+
 
 DEFAULT_REVIEW_MODEL = "gpt-6-luna"
 DEFAULT_REASONING_EFFORT = "max"
@@ -377,15 +413,22 @@ def main() -> int:
         fail("REQUEST_JSON_INVALID", str(exc))
     if not isinstance(request, dict):
         fail("REQUEST_NOT_OBJECT")
-    mode = request.get("mode")
-    if mode == "CALIBRATION":
-        payload = calibration(root, request)
-    elif request.get("output_contract") == "STRICT_JSON_STDOUT":
-        payload = production(root, request)
-    else:
-        fail("REQUEST_MODE_INVALID", mode)
-    print(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
-    return 0
+
+    global_lock_fd = acquire_global_execution_lock()
+    if global_lock_fd is None:
+        fail("REVIEW_GLOBAL_BUSY", exit_code=GLOBAL_BUSY_EXIT_CODE)
+    try:
+        mode = request.get("mode")
+        if mode == "CALIBRATION":
+            payload = calibration(root, request)
+        elif request.get("output_contract") == "STRICT_JSON_STDOUT":
+            payload = production(root, request)
+        else:
+            fail("REQUEST_MODE_INVALID", mode)
+        print(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
+        return 0
+    finally:
+        release_global_execution_lock(global_lock_fd)
 
 
 if __name__ == "__main__":

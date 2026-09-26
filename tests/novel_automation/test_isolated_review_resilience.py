@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 from scripts.novel_automation.isolated_review import _build_review_packet
 from scripts.novel_automation.isolated_review_resilience import (
+    _acquire_global_review_lock,
     _acquire_review_lock,
     _metadata,
     _release_review_lock,
@@ -73,6 +74,51 @@ class IsolatedReviewSingleInstanceLockTests(unittest.TestCase):
                 self.assertIsNotNone(second)
                 _release_review_lock(second)
                 _release_review_lock(first)
+
+    def test_global_lock_blocks_different_projects(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            chapters=[make_chapter(root, n) for n in range(1,6)]
+            global_lock=root/"global.lock"
+            with patch.dict(os.environ, {"NOVEL_ISOLATED_REVIEW_GLOBAL_LOCK_PATH": str(global_lock)}, clear=False):
+                first=_acquire_global_review_lock(chapters=chapters,requirements={"project_id":"BOOK-A"})
+                self.assertIsNotNone(first)
+                try:
+                    second=_acquire_global_review_lock(chapters=chapters,requirements={"project_id":"BOOK-B"})
+                    self.assertIsNone(second)
+                finally:
+                    _release_review_lock(first)
+                third=_acquire_global_review_lock(chapters=chapters,requirements={"project_id":"BOOK-B"})
+                self.assertIsNotNone(third)
+                _release_review_lock(third)
+
+    def test_resilient_review_returns_global_busy_without_invoking_model(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            chapters=[make_chapter(root, n) for n in range(1,6)]
+            global_lock=root/"global.lock"
+            env={
+                "NOVEL_ISOLATED_REVIEW_GLOBAL_LOCK_PATH": str(global_lock),
+                "NOVEL_ISOLATED_REVIEW_LOCK_DIR": str(root/"locks"),
+            }
+            with patch.dict(os.environ, env, clear=False):
+                first=_acquire_global_review_lock(chapters=chapters,requirements={"project_id":"BOOK-A"})
+                self.assertIsNotNone(first)
+                try:
+                    with patch("scripts.novel_automation.isolated_review_resilience.run_isolated_review") as mocked:
+                        reasons,evidence=run_resilient_isolated_review(
+                            project_root=root,
+                            chapters=chapters,
+                            requirements={"project_id":"BOOK-B"},
+                            receipt_directory="audits",
+                            review_reason="TEST",
+                            four_zero_project=True,
+                        )
+                    self.assertEqual(reasons,["REVIEW_GLOBAL_BUSY"])
+                    self.assertIsNone(evidence)
+                    mocked.assert_not_called()
+                finally:
+                    _release_review_lock(first)
 
 
 class FourZeroHistoricalContextTests(unittest.TestCase):

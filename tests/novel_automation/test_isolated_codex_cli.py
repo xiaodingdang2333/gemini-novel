@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import subprocess
@@ -99,6 +100,34 @@ class IsolatedCodexCliTests(unittest.TestCase):
             [sys.executable, str(WRAPPER)], cwd=packet, input=json.dumps(request, ensure_ascii=False),
             text=True, capture_output=True, env=env, check=False,
         )
+
+    def test_wrapper_global_execution_lock_blocks_second_codex(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fake = self.make_fake_codex(root)
+            packet = root / "packet"; packet.mkdir()
+            (packet / "CALIBRATION_CASE.json").write_text(json.dumps({
+                "schema_version": "1.0", "case_id": "x", "text_a": "具体动作版本",
+                "text_b": "泛化解释版本", "instruction": "choose",
+            }, ensure_ascii=False), encoding="utf-8")
+            lock_path = root / "execution.lock"
+            fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o666)
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            try:
+                env = os.environ.copy()
+                env["NOVEL_CODEX_BIN"] = str(fake)
+                env["NOVEL_ISOLATED_PACKET_DIR"] = str(packet)
+                env["NOVEL_ISOLATED_REVIEW_EXECUTION_LOCK_PATH"] = str(lock_path)
+                completed = subprocess.run(
+                    [sys.executable, str(WRAPPER)], cwd=packet,
+                    input=json.dumps({"mode": "CALIBRATION", "case_file": "CALIBRATION_CASE.json"}, ensure_ascii=False),
+                    text=True, capture_output=True, env=env, check=False,
+                )
+                self.assertEqual(completed.returncode, 75)
+                self.assertEqual(json.loads(completed.stderr)["error"], "REVIEW_GLOBAL_BUSY")
+            finally:
+                fcntl.flock(fd, fcntl.LOCK_UN)
+                os.close(fd)
 
     def test_calibration_mode_injects_executor_and_filters_env(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

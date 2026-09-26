@@ -909,6 +909,13 @@ def run_isolated_review(
             )
         except (OSError, subprocess.TimeoutExpired) as exc:
             return [f"ISOLATED_REVIEW_EXECUTOR_ERROR:{type(exc).__name__}"], None
+        if completed.returncode == 75:
+            try:
+                busy_payload = json.loads(completed.stderr.strip())
+            except (json.JSONDecodeError, ValueError):
+                busy_payload = {}
+            if isinstance(busy_payload, dict) and busy_payload.get("error") == "REVIEW_GLOBAL_BUSY":
+                return ["REVIEW_GLOBAL_BUSY"], None
         if completed.returncode != 0:
             return [f"ISOLATED_REVIEW_EXECUTOR_EXIT:{completed.returncode}"], None
         try:

@@ -292,5 +292,17 @@
       "first_100k_engine_health",
       "reader_expectation_progression_payoff"
     ]
+  },
+  "global_serialization": {
+    "enabled": true,
+    "max_concurrent_isolated_reviews_per_server": 1,
+    "scope": "ALL_NOVELS_AND_ALL_REVIEW_RANGES_ON_THIS_SERVER",
+    "lock_mechanism": "NONBLOCKING_FLOCK",
+    "busy_result": "REVIEW_GLOBAL_BUSY",
+    "model_must_not_start_when_busy": true,
+    "reason": "Prevent concurrent Luna/max reviews from saturating I/O and destabilizing the small production server.",
+    "scheduler_lock_path": "/tmp/novel-isolated-review-scheduler.lock",
+    "execution_lock_path": "/tmp/novel-isolated-review-global.lock",
+    "wrapper_busy_exit_code": 75
   }
 }

@@ -78,6 +78,43 @@ def _metadata(*, chapters: list[ChapterInput], requirements: dict[str, Any], rev
     }
 
 
+def _global_review_lock_path() -> Path:
+    configured = os.environ.get("NOVEL_ISOLATED_REVIEW_GLOBAL_LOCK_PATH", "").strip()
+    return Path(configured) if configured else Path("/tmp/novel-isolated-review-scheduler.lock")
+
+
+def _acquire_global_review_lock(*, chapters: list[ChapterInput], requirements: dict[str, Any]) -> int | None:
+    lock_path = _global_review_lock_path()
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o666)
+    except PermissionError:
+        fd = os.open(lock_path, os.O_RDONLY)
+    try:
+        os.chmod(lock_path, 0o666)
+    except OSError:
+        pass
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        os.close(fd)
+        return None
+
+    holder = {
+        "pid": os.getpid(),
+        "project_id": str(requirements.get("project_id") or "UNKNOWN_PROJECT"),
+        "range": _chapter_range_name(chapters),
+    }
+    try:
+        os.ftruncate(fd, 0)
+        os.lseek(fd, 0, os.SEEK_SET)
+        os.write(fd, (json.dumps(holder, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8"))
+        os.fsync(fd)
+    except OSError:
+        pass
+    return fd
+
+
 def _review_lock_path(*, chapters: list[ChapterInput], requirements: dict[str, Any]) -> Path:
     project_id = str(requirements.get("project_id") or "UNKNOWN_PROJECT")
     chapter_range = _chapter_range_name(chapters)
@@ -397,35 +434,46 @@ def run_resilient_isolated_review(
 
     # 4.x formal promotion requires the actual server context-isolated reviewer.
     # Web fallback remains legacy-only and cannot satisfy the strong-review authority.
-    lock_fd = _acquire_review_lock(chapters=chapters, requirements=requirements)
-    if lock_fd is None:
-        return ["DUPLICATE_REVIEW_IN_PROGRESS"], None
+    #
+    # Resource safety is server-global, not project-local: this host is intentionally
+    # limited to one Luna/max isolated review at a time. The global flock is acquired
+    # before the narrower project/range lock so different novels cannot run strong
+    # reviews concurrently and starve the small server of I/O.
+    global_lock_fd = _acquire_global_review_lock(chapters=chapters, requirements=requirements)
+    if global_lock_fd is None:
+        return ["REVIEW_GLOBAL_BUSY"], None
     try:
-        metadata = _metadata(chapters=chapters, requirements=requirements, review_reason=review_reason)
-        breaker_path = _breaker_path()
-        key = _breaker_key(metadata)
-        if os.environ.get("NOVEL_ISOLATED_REVIEW_BREAKER_RESET", "").strip() == "1":
-            _clear_breaker(breaker_path, key)
-        active = _active_breaker(breaker_path, key)
-        if active is not None:
-            reason = str(active.get("reason") or "UNKNOWN")
-            return [f"ISOLATED_REVIEW_CIRCUIT_OPEN:{reason}", "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"], None
+        lock_fd = _acquire_review_lock(chapters=chapters, requirements=requirements)
+        if lock_fd is None:
+            return ["DUPLICATE_REVIEW_IN_PROGRESS"], None
+        try:
+            metadata = _metadata(chapters=chapters, requirements=requirements, review_reason=review_reason)
+            breaker_path = _breaker_path()
+            key = _breaker_key(metadata)
+            if os.environ.get("NOVEL_ISOLATED_REVIEW_BREAKER_RESET", "").strip() == "1":
+                _clear_breaker(breaker_path, key)
+            active = _active_breaker(breaker_path, key)
+            if active is not None:
+                reason = str(active.get("reason") or "UNKNOWN")
+                return [f"ISOLATED_REVIEW_CIRCUIT_OPEN:{reason}", "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"], None
 
-        reasons, evidence = run_isolated_review(
-            project_root=project_root,
-            chapters=chapters,
-            requirements=requirements,
-            receipt_directory=receipt_directory,
-            review_reason=review_reason,
-            four_zero_project=four_zero_project,
-            formal_directory=formal_directory,
-        )
-        dependency_reason = _dependency_failure(reasons)
-        if dependency_reason is not None:
-            _open_breaker(breaker_path, key, dependency_reason, metadata)
-            return [*reasons, "ISOLATED_REVIEW_CIRCUIT_OPENED", "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"], evidence
-        if not reasons:
-            _clear_breaker(breaker_path, key)
-        return reasons, evidence
+            reasons, evidence = run_isolated_review(
+                project_root=project_root,
+                chapters=chapters,
+                requirements=requirements,
+                receipt_directory=receipt_directory,
+                review_reason=review_reason,
+                four_zero_project=four_zero_project,
+                formal_directory=formal_directory,
+            )
+            dependency_reason = _dependency_failure(reasons)
+            if dependency_reason is not None:
+                _open_breaker(breaker_path, key, dependency_reason, metadata)
+                return [*reasons, "ISOLATED_REVIEW_CIRCUIT_OPENED", "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"], evidence
+            if not reasons:
+                _clear_breaker(breaker_path, key)
+            return reasons, evidence
+        finally:
+            _release_review_lock(lock_fd)
     finally:
-        _release_review_lock(lock_fd)
+        _release_review_lock(global_lock_fd)
