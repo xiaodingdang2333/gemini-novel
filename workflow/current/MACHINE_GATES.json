@@ -317,6 +317,11 @@
       "web_fallback_formal_authority": false,
       "machine_failure_before_model": "DO_NOT_CALL_MODEL",
       "targeted_recheck_max_rounds": 3,
+      "chat_background_job_required": true,
+      "background_job_module": "scripts.novel_automation.isolated_review_job",
+      "background_job_heartbeat_seconds": 10,
+      "synchronous_remote_polling_forbidden": true,
+      "duplicate_background_start_result": "ALREADY_RUNNING",
       "policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
       "preferred_codex_path_requires": [
         "calibration_receipt_pass",

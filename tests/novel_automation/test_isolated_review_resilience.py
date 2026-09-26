@@ -16,6 +16,7 @@ from scripts.novel_automation.isolated_review_resilience import (
     _metadata,
     _release_review_lock,
     _reviewer_runtime_fingerprint,
+    _warning_only_normalized_evidence,
     run_resilient_isolated_review,
 )
 from scripts.novel_automation.quality_extension_common import ChapterInput
@@ -553,6 +554,83 @@ class WebFallbackTests(unittest.TestCase):
                     payload=payload,
                 ),
             )
+
+
+class WarningOnlyNormalizationTests(unittest.TestCase):
+    def _source_review(self, severity: str) -> dict:
+        dimensions = {
+            "promise_delivery": {"result": "PASS", "findings": ["ok"]},
+            "causality_progression": {"result": "PASS", "findings": ["ok"]},
+            "character_agency": {"result": "PASS", "findings": ["ok"]},
+            "subtext_and_reality": {"result": "PASS", "findings": ["ok"]},
+            "ai_texture": {"result": "PASS", "findings": ["ok"]},
+            "non_replaceability": {"result": "WARNING", "findings": ["minor"]},
+        }
+        return {
+            "result": "TARGETED_REVISION_REQUIRED",
+            "range": "CH001_CH005",
+            "reviewer_type": "SERVER_CODEX_CONTEXT_ISOLATED",
+            "executor": "test",
+            "review_reason": "BOUNDARY_CH005",
+            "batch_sha256": "a" * 64,
+            "chapter_sha256": {"CH001": "b" * 64},
+            "requirements_sha256": "c" * 64,
+            "review_policy_sha256": "d" * 64,
+            "review_runtime_sha256": "e" * 64,
+            "review_instruction_contract_sha256": "f" * 64,
+            "review_context_sha256": "1" * 64,
+            "review_contract_sha256": "2" * 64,
+            "review_instruction_sha256": "3" * 64,
+            "review_mode": "TARGETED_RECHECK",
+            "dimensions": dimensions,
+            "structural_audit": {
+                "macro_repetition": {
+                    "result": "PASS",
+                    "repeated_pattern_chapters": [],
+                    "reason": "no macro repetition",
+                }
+            },
+            "findings": [{
+                "severity": severity,
+                "chapter": "CH001",
+                "location": "x",
+                "evidence": "x",
+                "reason": "x",
+                "minimal_revision": "x",
+                "preserve": "x",
+            }],
+            "completed_at": datetime.now(timezone.utc).isoformat(),
+        }
+
+    def test_warning_only_review_is_normalized_to_pass(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "audits/ISOLATED_CODEX_REVIEW_CH001_CH005.json"
+            write_json(source, self._source_review("WARNING"))
+            evidence = {"ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH005.json"}
+            normalized = _warning_only_normalized_evidence(
+                project_root=root,
+                receipt_directory="audits",
+                reasons=["ISOLATED_REVIEW_MANUAL_ADJUDICATION_REQUIRED"],
+                evidence=evidence,
+            )
+            self.assertIsNotNone(normalized)
+            self.assertEqual(normalized["result"], "PASS")
+            self.assertTrue(normalized["warning_only_normalization"])
+
+    def test_high_finding_is_not_normalized(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "audits/ISOLATED_CODEX_REVIEW_CH001_CH005.json"
+            write_json(source, self._source_review("HIGH"))
+            evidence = {"ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH005.json"}
+            normalized = _warning_only_normalized_evidence(
+                project_root=root,
+                receipt_directory="audits",
+                reasons=["ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"],
+                evidence=evidence,
+            )
+            self.assertIsNone(normalized)
 
 
 if __name__ == "__main__":

@@ -56,6 +56,117 @@ def _dependency_failure(reasons: list[str]) -> str | None:
     )
 
 
+def _warning_only_normalized_evidence(
+    *,
+    project_root: Path,
+    receipt_directory: str,
+    reasons: list[str],
+    evidence: dict[str, Any] | None,
+) -> dict[str, Any] | None:
+    if evidence is None or not reasons:
+        return None
+    if any(
+        reason not in {
+            "ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED",
+            "ISOLATED_REVIEW_MANUAL_ADJUDICATION_REQUIRED",
+        }
+        for reason in reasons
+    ):
+        return None
+    ref = str(evidence.get("ref") or "")
+    if not ref or Path(ref).is_absolute() or ".." in Path(ref).parts:
+        return None
+    source_path = project_root / ref
+    if not source_path.is_file():
+        return None
+    try:
+        source = _load_json(source_path)
+    except (OSError, ValueError, json.JSONDecodeError):
+        return None
+    if source.get("result") != "TARGETED_REVISION_REQUIRED":
+        return None
+
+    dimensions = source.get("dimensions")
+    if not isinstance(dimensions, dict) or not dimensions:
+        return None
+    dimension_results = [
+        row.get("result")
+        for row in dimensions.values()
+        if isinstance(row, dict)
+    ]
+    if len(dimension_results) != len(dimensions):
+        return None
+    if any(result == "BLOCKED" for result in dimension_results):
+        return None
+    if any(result not in {"PASS", "WARNING"} for result in dimension_results):
+        return None
+
+    structural = source.get("structural_audit")
+    macro = structural.get("macro_repetition") if isinstance(structural, dict) else None
+    if not isinstance(macro, dict) or macro.get("result") != "PASS":
+        return None
+
+    findings = source.get("findings")
+    if not isinstance(findings, list):
+        return None
+    if any(
+        not isinstance(finding, dict)
+        or finding.get("severity") != "WARNING"
+        for finding in findings
+    ):
+        return None
+
+    range_name = str(source.get("range") or "")
+    if not range_name:
+        return None
+    normalized = {
+        "schema_version": "1.0",
+        "receipt_type": "ISOLATED_REVIEW_WARNING_ONLY_NORMALIZATION",
+        "source_review": {
+            "ref": ref,
+            "sha256": _sha256_bytes(source_path.read_bytes()),
+            "result": source.get("result"),
+        },
+        "reviewer_type": source.get("reviewer_type"),
+        "executor": source.get("executor"),
+        "review_reason": source.get("review_reason"),
+        "range": range_name,
+        "batch_sha256": source.get("batch_sha256"),
+        "chapter_sha256": source.get("chapter_sha256"),
+        "requirements_sha256": source.get("requirements_sha256"),
+        "review_policy_sha256": source.get("review_policy_sha256"),
+        "review_runtime_sha256": source.get("review_runtime_sha256"),
+        "review_instruction_contract_sha256": source.get("review_instruction_contract_sha256"),
+        "review_context_sha256": source.get("review_context_sha256"),
+        "review_contract_sha256": source.get("review_contract_sha256"),
+        "review_instruction_sha256": source.get("review_instruction_sha256"),
+        "review_mode": source.get("review_mode"),
+        "result": "PASS",
+        "dimensions": dimensions,
+        "structural_audit": structural,
+        "findings": findings,
+        "normalization_reason": "WARNING_ONLY_FINDINGS_WITH_NO_BLOCKED_DIMENSION_OR_MACRO",
+        "source_completed_at": source.get("completed_at"),
+        "completed_at": _now().isoformat(),
+    }
+    normalized_path = (
+        project_root / receipt_directory
+        / f"ISOLATED_REVIEW_WARNING_ONLY_NORMALIZATION_{range_name}.json"
+    )
+    _atomic_write_json(normalized_path, normalized)
+    return {
+        "ref": _safe_relative(project_root, normalized_path),
+        "sha256": _sha256_bytes(normalized_path.read_bytes()),
+        "result": "PASS",
+        "review_reason": source.get("review_reason"),
+        "executor": source.get("executor"),
+        "reviewer_type": source.get("reviewer_type"),
+        "warning_only_normalization": True,
+        "source_review_ref": ref,
+        "source_review_sha256": _sha256_bytes(source_path.read_bytes()),
+    }
+
+
 def _now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -470,6 +581,15 @@ def run_resilient_isolated_review(
             if dependency_reason is not None:
                 _open_breaker(breaker_path, key, dependency_reason, metadata)
                 return [*reasons, "ISOLATED_REVIEW_CIRCUIT_OPENED", "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"], evidence
+            normalized = _warning_only_normalized_evidence(
+                project_root=project_root,
+                receipt_directory=receipt_directory,
+                reasons=reasons,
+                evidence=evidence,
+            )
+            if normalized is not None:
+                _clear_breaker(breaker_path, key)
+                return [], normalized
             if not reasons:
                 _clear_breaker(breaker_path, key)
             return reasons, evidence

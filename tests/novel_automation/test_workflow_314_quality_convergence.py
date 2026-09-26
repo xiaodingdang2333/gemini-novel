@@ -248,6 +248,54 @@ class Workflow314QualityConvergenceTests(unittest.TestCase):
                 review_reason="BOUNDARY_CH030",
             )
 
+    def test_review_contract_change_forces_fresh_full_review(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "audits").mkdir()
+            chapters = self._isolated_chapters(root)
+            receipt = self._write_isolated_receipt(root, chapters)
+            prior = json.loads(receipt.read_text(encoding="utf-8"))
+            prior["review_contract_sha256"] = "9" * 64
+            receipt.write_text(json.dumps(prior, ensure_ascii=False), encoding="utf-8")
+            stale_state = {
+                "schema_version": "1.0",
+                "review_reason": "BOUNDARY_CH030",
+                "range": "CH026_CH030",
+                "requirements_sha256": "requirements-sha",
+                "review_contract_sha256": "9" * 64,
+                "initial_batch_sha256": _combined_batch_sha(chapters),
+                "last_batch_sha256": _combined_batch_sha(chapters),
+                "last_receipt_sha256": "8" * 64,
+                "targeted_rechecks_completed": 3,
+                "max_targeted_rechecks": 3,
+                "status": "MANUAL_ADJUDICATION_REQUIRED",
+                "changed_chapters": ["CH027"],
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+            }
+            state_path = root / "audits/ISOLATED_REVIEW_CONVERGENCE_CH026_CH030.json"
+            state_path.write_text(json.dumps(stale_state, ensure_ascii=False), encoding="utf-8")
+            captured: dict[str, object] = {}
+
+            def fake_run(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
+                packet = Path(str(kwargs["cwd"]))
+                metadata = json.loads((packet / "PACKET_METADATA.json").read_text(encoding="utf-8"))
+                captured.update(metadata)
+                captured["prior_exists"] = (packet / "PRIOR_ISOLATED_REVIEW.json").is_file()
+                payload = self._isolated_payload(chapters, result="PASS", findings=[])
+                return subprocess.CompletedProcess(args[0], 0, stdout=json.dumps(payload), stderr="")
+
+            reasons, evidence = self._run_isolated_with_fake_reviewer(root, chapters, fake_run)
+            self.assertEqual(reasons, [])
+            self.assertIsNotNone(evidence)
+            self.assertEqual(captured["review_mode"], "FULL_REVIEW")
+            self.assertFalse(captured["prior_exists"])
+            refreshed = json.loads(state_path.read_text(encoding="utf-8"))
+            self.assertEqual(refreshed["status"], "PASS")
+            self.assertEqual(
+                refreshed["review_contract_sha256"],
+                self._isolated_contract_metadata()["review_contract_sha256"],
+            )
+
     def test_stale_targeted_receipt_becomes_targeted_recheck(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -391,6 +439,7 @@ class Workflow314QualityConvergenceTests(unittest.TestCase):
                 "review_reason": "BOUNDARY_CH030",
                 "range": "CH026_CH030",
                 "requirements_sha256": "requirements-sha",
+                "review_contract_sha256": self._isolated_contract_metadata()["review_contract_sha256"],
                 "initial_batch_sha256": _combined_batch_sha(old),
                 "last_batch_sha256": _combined_batch_sha(old),
                 "last_receipt_sha256": hashlib.sha256(receipt.read_bytes()).hexdigest(),

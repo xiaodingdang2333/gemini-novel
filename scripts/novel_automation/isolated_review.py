@@ -742,15 +742,19 @@ def _prior_review_for_recheck(
     payload, reasons = _load_receipt(path)
     if payload is None:
         return None, reasons
+    stable_keys = ("review_reason", "range", "requirements_sha256")
+    if any(payload.get(key) != current_metadata.get(key) for key in stable_keys):
+        return None, []
+    # A reviewer policy/runtime/context change makes the old receipt stale, not corrupt.
+    # Never try to converge across two different review contracts: force a fresh FULL_REVIEW.
+    if payload.get("review_contract_sha256") != current_metadata.get("review_contract_sha256"):
+        return None, []
     prior_metadata = {key: payload.get(key) for key in _METADATA_BINDING_KEYS}
     validation = _validate_isolated_payload(
         payload=payload, metadata=prior_metadata, calibration=calibration, four_zero_project=four_zero_project,
     )
     if validation:
         return None, ["ISOLATED_REVIEW_PRIOR_RECEIPT_INVALID", *validation]
-    stable_keys = ("review_reason", "range", "requirements_sha256")
-    if any(payload.get(key) != current_metadata.get(key) for key in stable_keys):
-        return None, []
     prior_sha = payload.get("chapter_sha256")
     current_sha = current_metadata.get("chapter_sha256")
     if not isinstance(prior_sha, dict) or not isinstance(current_sha, dict) or set(prior_sha) != set(current_sha):
@@ -788,6 +792,7 @@ def _convergence_identity(metadata: dict[str, Any]) -> dict[str, Any]:
         "review_reason": metadata.get("review_reason"),
         "range": metadata.get("range"),
         "requirements_sha256": metadata.get("requirements_sha256"),
+        "review_contract_sha256": metadata.get("review_contract_sha256"),
     }
 
 
@@ -1061,4 +1066,14 @@ def run_isolated_review(
         state = _new_convergence_state(metadata=metadata, prior_review=payload, receipt_path=receipt_path, maximum=maximum)
         _write_convergence_state(convergence_path, state)
         return ["ISOLATED_REVIEW_TARGETED_REVISION_REQUIRED"], evidence
-    return ([], evidence) if payload["result"] == "PASS" else ([f"ISOLATED_REVIEW_{payload['result']}"], evidence)
+    if payload["result"] == "PASS":
+        state = _new_convergence_state(
+            metadata=metadata,
+            prior_review=payload,
+            receipt_path=receipt_path,
+            maximum=maximum,
+            status="PASS",
+        )
+        _write_convergence_state(convergence_path, state)
+        return [], evidence
+    return [f"ISOLATED_REVIEW_{payload['result']}"], evidence

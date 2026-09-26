@@ -192,3 +192,11 @@ review workspace 中的候选正文在 PASS 前保持**未提交、未 push**状
 ### 服务器隔离强审全局串行硬门禁
 
 无论小说、项目或章节窗口是否不同，整台生产服务器同一时刻最多只允许 **1 个** context-isolated GPT-6 Luna/max 强审进程。启动强审前必须先获取服务器全局非阻塞 flock；若已有其他小说或窗口持锁，本次直接返回 REVIEW_GLOBAL_BUSY，不得启动第二个 Codex 审核进程。项目/窗口级去重锁继续保留，作为第二层防重。该门禁属于资源安全硬门禁，不得因不同小说、不同会话或人工“继续”而绕过。
+
+### 服务器隔离强审会话脱钩硬门禁
+
+网页 ChatGPT / Remote Desktop Commander 不得把 Luna/max 隔离强审作为长时间同步终端会话持有，也不得通过连续 `read_process_output` 空轮询等待 Codex 输出。所有可能超过 10 秒的隔离强审必须使用 `scripts.novel_automation.isolated_review_job` 后台任务入口：`start` 只负责原子启动并立即返回任务状态，`status` 读取持久状态；worker 独立执行真实强审。
+
+后台任务每 10 秒更新 heartbeat，并记录 PID、阶段、最终 reasons/evidence。同一项目同一章节范围重复启动时，若原 worker 仍存活必须返回 `ALREADY_RUNNING`，不得再开第二个任务；服务器级 `REVIEW_GLOBAL_BUSY` 与项目/范围锁继续作为底层双保险。若状态仍显示 RUNNING/STARTING 但 PID 已消失，`status` 必须标记 `REVIEW_JOB_WORKER_NOT_RUNNING`，禁止把“无输出”误判为仍在正常审核。
+
+会话侧只允许“启动一次 + 按需读取状态”；不得为了等结果把一次工具调用或连续轮询占住整个回复。长审核期间应向用户说明当前阶段；服务器任务本身不依赖当前聊天连接存活。
