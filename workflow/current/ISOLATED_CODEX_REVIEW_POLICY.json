@@ -304,5 +304,14 @@
     "scheduler_lock_path": "/tmp/novel-isolated-review-scheduler.lock",
     "execution_lock_path": "/tmp/novel-isolated-review-global.lock",
     "wrapper_busy_exit_code": 75
+  },
+  "historical_rewrite_context_isolation": {
+    "enabled": true,
+    "project_state_field": "legacy_rewrite_pending_from",
+    "semantics": "Chapters at or after the declared boundary remain preserved in the repository but are legacy prose pending rewrite and must not constrain an earlier rewrite window.",
+    "long_term_memory_filter": "KEEP_ONLY_MEMORY_WITH_AT_LEAST_ONE_CHAPTER_REF_BEFORE_BOUNDARY",
+    "historical_prose_filter": "DO_NOT_REREAD_CHAPTER_REFS_AT_OR_AFTER_BOUNDARY",
+    "future_story_stage_filter": "DO_NOT_ATTACH_STAGE_STARTING_AT_OR_AFTER_BOUNDARY",
+    "audit_hash_rule": "REVIEW_CONTEXT_SHA256_BINDS_THE_FILTERED_PACKET_BYTES"
   }
 }

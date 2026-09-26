@@ -15,7 +15,7 @@ from .quality_extension_common import (
     _atomic_write_json, _canonical_sha256, _chapter_range_name, _load_json, _safe_relative,
     _sha256_bytes, _sha256_text,
 )
-from .workflow_400_cycle import HISTORICAL_REREAD_SECTIONS, LONG_TERM_MEMORY_REF
+from .workflow_400_cycle import HISTORICAL_REREAD_SECTIONS, LONG_TERM_MEMORY_REF, REQUIRED_LONG_TERM_SECTIONS
 
 DEFAULT_MAX_TARGETED_RECHECKS = 3
 _CONVERGENCE_STATUSES = {"TARGETED_RECHECK_REQUIRED", "PASS", "MANUAL_ADJUDICATION_REQUIRED"}
@@ -143,6 +143,72 @@ def _safe_context_ref(project_root: Path, ref: str) -> Path | None:
     return candidate if candidate.is_file() else None
 
 
+def _legacy_rewrite_pending_from(project_root: Path) -> int | None:
+    state_path = project_root / "工程元数据/PROJECT_STATE.json"
+    if not state_path.is_file():
+        return None
+    try:
+        state = _load_json(state_path)
+        value = int(state.get("legacy_rewrite_pending_from", 0) or 0)
+    except (OSError, ValueError, TypeError, json.JSONDecodeError):
+        return None
+    return value if value > 0 else None
+
+
+def _filtered_long_term_memory_bytes(project_root: Path, source: Path) -> bytes:
+    pending_from = _legacy_rewrite_pending_from(project_root)
+    if pending_from is None:
+        return source.read_bytes()
+    try:
+        payload = _load_json(source)
+    except (OSError, ValueError, json.JSONDecodeError):
+        return source.read_bytes()
+    history = payload.get("history_index")
+    if not isinstance(history, list):
+        return source.read_bytes()
+
+    kept_rows: list[dict[str, Any]] = []
+    kept_items: dict[str, set[str]] = {section: set() for section in REQUIRED_LONG_TERM_SECTIONS}
+    for row in history:
+        if not isinstance(row, dict):
+            continue
+        section = str(row.get("section") or "")
+        item = str(row.get("memory_item") or "")
+        refs = []
+        for ref in row.get("chapter_refs") or []:
+            text = str(ref)
+            if len(text) == 5 and text.startswith("CH") and text[2:].isdigit():
+                if int(text[2:]) < pending_from:
+                    refs.append(text)
+        if section in kept_items and item and refs:
+            kept = dict(row)
+            kept["chapter_refs"] = list(dict.fromkeys(refs))
+            kept_rows.append(kept)
+            kept_items[section].add(item)
+
+    filtered = dict(payload)
+    for section in REQUIRED_LONG_TERM_SECTIONS:
+        filtered[section] = [
+            item for item in (payload.get(section) or [])
+            if str(item) in kept_items[section]
+        ]
+    filtered["history_index"] = kept_rows
+    filtered["review_context_rewrite_filter"] = {
+        "legacy_rewrite_pending_from": f"CH{pending_from:03d}",
+        "continuity_authoritative_through": f"CH{pending_from - 1:03d}",
+        "future_legacy_memory_excluded": True,
+        "future_legacy_prose_excluded": True,
+        "note": "目标边界之后的旧正式稿仍保存在仓库，但处于用户授权的历史重写范围，不能反向约束当前重写窗口。",
+    }
+    return (json.dumps(filtered, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def _context_source_bytes(project_root: Path, source: Path) -> bytes:
+    if _safe_relative(project_root, source) == LONG_TERM_MEMORY_REF:
+        return _filtered_long_term_memory_bytes(project_root, source)
+    return source.read_bytes()
+
+
 def _find_optional_context(
     project_root: Path,
     *,
@@ -169,12 +235,18 @@ def _find_optional_context(
                 long_memory = {}
             history = long_memory.get("history_index") if isinstance(long_memory, dict) else None
             if isinstance(history, list):
+                pending_from = _legacy_rewrite_pending_from(project_root)
                 refs = {
                     str(ref)
                     for row in history if isinstance(row, dict)
                     and str(row.get("section") or "") in HISTORICAL_REREAD_SECTIONS
                     for ref in (row.get("chapter_refs") or [])
                     if isinstance(ref, str)
+                    and (
+                        pending_from is None
+                        or not (len(str(ref)) == 5 and str(ref).startswith("CH") and str(ref)[2:].isdigit())
+                        or int(str(ref)[2:]) < pending_from
+                    )
                 }
                 formal_root = project_root / formal_directory
                 for chapter in sorted(refs):
@@ -189,12 +261,27 @@ def _find_optional_context(
                 state = _load_json(state_path)
             except (OSError, ValueError, json.JSONDecodeError):
                 state = {}
-            for key in ("current_volume_ref", "current_story_stage_ref"):
-                resolved = _safe_context_ref(project_root, str(state.get(key) or ""))
-                if resolved is not None:
-                    candidates.append(resolved)
+            pending_from = _legacy_rewrite_pending_from(project_root)
+            volume_ref = _safe_context_ref(project_root, str(state.get("current_volume_ref") or ""))
+            if volume_ref is not None:
+                candidates.append(volume_ref)
+
+            stage_ref = _safe_context_ref(project_root, str(state.get("current_story_stage_ref") or ""))
+            include_stage = stage_ref is not None
+            if include_stage and pending_from is not None:
+                try:
+                    stage_payload = _load_json(stage_ref)
+                    chapter_range = stage_payload.get("chapter_range") if isinstance(stage_payload, dict) else None
+                    stage_from = int((chapter_range or {}).get("from", 0) or 0)
+                except (OSError, ValueError, TypeError, json.JSONDecodeError):
+                    stage_from = 0
+                if stage_from >= pending_from > 0:
+                    include_stage = False
+            if include_stage and stage_ref is not None:
+                candidates.append(stage_ref)
+
             stage_id = str(state.get("current_story_stage_id") or "")
-            if stage_id:
+            if stage_id and include_stage:
                 experience = project_root / "L2_读者体验" / f"{stage_id}.json"
                 if experience.is_file():
                     candidates.append(experience)
@@ -343,9 +430,10 @@ def _review_contract_metadata(
         four_zero_project=four_zero_project,
         formal_directory=formal_directory,
     ):
+        context_bytes = _context_source_bytes(project_root, source)
         context_rows.append({
             "ref": _safe_relative(project_root, source),
-            "sha256": _sha256_bytes(source.read_bytes()),
+            "sha256": _sha256_bytes(context_bytes),
         })
     for row in requirements.get("source_files", []):
         source = project_root / str(row.get("path") or "")
@@ -437,8 +525,9 @@ def _build_review_packet(
     ):
         target_name = "CONTEXT_" + re.sub(r"[^A-Za-z0-9._-]", "_", _safe_relative(project_root, source))
         target = temp_root / target_name
-        target.write_bytes(source.read_bytes())
-        context_files.append({"source_ref": _safe_relative(project_root, source), "packet_file": target_name, "sha256": _sha256_bytes(target.read_bytes())})
+        context_bytes = _context_source_bytes(project_root, source)
+        target.write_bytes(context_bytes)
+        context_files.append({"source_ref": _safe_relative(project_root, source), "packet_file": target_name, "sha256": _sha256_bytes(context_bytes)})
     requirement_texts = []
     for row in requirements.get("source_files", []):
         source = project_root / row["path"]

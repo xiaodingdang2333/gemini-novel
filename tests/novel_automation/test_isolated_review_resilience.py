@@ -227,6 +227,61 @@ class FourZeroHistoricalContextTests(unittest.TestCase):
             self.assertNotIn("正文/CH003_伏笔旧章.md", legacy_refs)
 
 
+    def test_pending_rewrite_excludes_future_legacy_memory_and_prose(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            formal = root / "正文"; formal.mkdir()
+            (formal / "CH003_已确认伏笔.md").write_text("# 第三章\n\n旧伏笔。\n", encoding="utf-8")
+            (formal / "CH021_待重写旧稿.md").write_text("# 第二十一章\n\n位置板旧线。\n", encoding="utf-8")
+            metadata = root / "工程元数据"; metadata.mkdir()
+            write_json(metadata / "长期记忆.json", {
+                "schema_version": "1.0", "project_id": "book", "formal_until": 40,
+                "facts": ["前三章事实", "位置板旧事实"],
+                "character_states": [], "relationships": [], "knowledge_boundaries": [],
+                "open_tasks": [], "open_debts": [],
+                "foreshadowing": ["第三章伏笔", "第二十一章旧伏笔"],
+                "promises": [], "causal_chains": [],
+                "history_index": [
+                    {"section": "facts", "memory_item": "前三章事实", "chapter_refs": ["CH003"]},
+                    {"section": "facts", "memory_item": "位置板旧事实", "chapter_refs": ["CH021"]},
+                    {"section": "foreshadowing", "memory_item": "第三章伏笔", "chapter_refs": ["CH003"]},
+                    {"section": "foreshadowing", "memory_item": "第二十一章旧伏笔", "chapter_refs": ["CH021"]},
+                ],
+            })
+            write_json(metadata / "批次工作记忆.json", {
+                "schema_version": "1.0", "project_id": "book", "base_formal_until": 40, "chapters": [],
+            })
+            write_json(metadata / "PROJECT_STATE.json", {
+                "project_id": "book", "formal_until": 40, "legacy_rewrite_pending_from": 16,
+                "current_story_stage_id": "VOL01_STAGE05",
+                "current_story_stage_ref": "L2_故事阶段/VOL01_STAGE05.json",
+            })
+            (root / "L2_故事阶段").mkdir()
+            write_json(root / "L2_故事阶段/VOL01_STAGE05.json", {"chapter_range": {"from": 41, "to": 48}})
+            chapters = [make_chapter(root, n, f"第{n}章候选正文") for n in range(16, 21)]
+            packet = root / "packet"; packet.mkdir()
+            metadata_out = _build_review_packet(
+                project_root=root, chapters=chapters,
+                requirements={"is_empty": True, "source_files": [], "requirements_sha256": "b" * 64},
+                review_reason="QUALITY_POLICY_REBASELINE:test:CH016_CH020",
+                receipt_directory="audits", temp_root=packet,
+                four_zero_project=True, formal_directory="正文",
+            )
+            refs = {row["source_ref"] for row in metadata_out["context_files"]}
+            self.assertIn("正文/CH003_已确认伏笔.md", refs)
+            self.assertNotIn("正文/CH021_待重写旧稿.md", refs)
+            self.assertNotIn("L2_故事阶段/VOL01_STAGE05.json", refs)
+            memory_row = next(row for row in metadata_out["context_files"] if row["source_ref"] == "工程元数据/长期记忆.json")
+            memory_payload = json.loads((packet / memory_row["packet_file"]).read_text(encoding="utf-8"))
+            self.assertEqual(memory_payload["facts"], ["前三章事实"])
+            self.assertEqual(memory_payload["foreshadowing"], ["第三章伏笔"])
+            self.assertTrue(memory_payload["review_context_rewrite_filter"]["future_legacy_memory_excluded"])
+            self.assertEqual(
+                memory_row["sha256"],
+                hashlib.sha256((packet / memory_row["packet_file"]).read_bytes()).hexdigest(),
+            )
+
+
 class CircuitBreakerTests(unittest.TestCase):
     def test_runtime_fingerprint_changes_when_reviewer_script_bytes_change(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
