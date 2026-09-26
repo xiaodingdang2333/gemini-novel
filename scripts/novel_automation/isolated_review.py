@@ -849,8 +849,12 @@ def _validate_targeted_output(payload: dict[str, Any], changed_chapters: list[st
     reasons: list[str] = []
     allowed_chapters = set(changed_chapters)
     for finding in prior_review.get("findings") or []:
-        if isinstance(finding, dict) and isinstance(finding.get("chapter"), str):
+        if not isinstance(finding, dict):
+            continue
+        if isinstance(finding.get("chapter"), str):
             allowed_chapters.add(finding["chapter"])
+        location = str(finding.get("location") or "")
+        allowed_chapters.update(re.findall(r"CH\d{3}", location))
     findings = payload.get("findings") or []
     for finding in findings:
         if not isinstance(finding, dict):

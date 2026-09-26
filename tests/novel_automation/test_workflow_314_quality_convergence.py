@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.novel_automation.isolated_review import _combined_batch_sha, run_isolated_review
+from scripts.novel_automation.isolated_review import _combined_batch_sha, _validate_targeted_output, run_isolated_review
 from scripts.novel_automation.quality_extension_common import ChapterInput
 from scripts.novel_automation.semantic_evidence import validate_fact_delta
 from scripts.novel_quality_runtime.review_evidence import ReviewEvidenceError, validate_range_review
@@ -349,6 +349,35 @@ class Workflow314QualityConvergenceTests(unittest.TestCase):
                 "ISOLATED_REVIEW_TARGETED_FINDING_OUTSIDE_CONVERGENCE_SCOPE:CH026",
                 reasons,
             )
+
+    def test_targeted_recheck_allows_prior_location_counterpart_chapter(self) -> None:
+        prior_review = {
+            "findings": [{
+                "severity": "WARNING",
+                "chapter": "CH012",
+                "location": "与CH014对照：储物间时间锚点",
+                "evidence": "跨章时间不清。",
+                "reason": "连续性疑点。",
+                "minimal_revision": "调整时间锚点。",
+                "preserve": "保留资源交接。",
+            }]
+        }
+        payload = {
+            "result": "PASS",
+            "findings": [{
+                "severity": "WARNING",
+                "chapter": "CH014",
+                "location": "与CH012对照：储物间时间锚点",
+                "evidence": "仍为同一已知跨章疑点。",
+                "reason": "同一问题重新锚定到关联章节。",
+                "minimal_revision": "调整时间锚点。",
+                "preserve": "保留资源交接。",
+            }],
+        }
+        self.assertEqual(
+            _validate_targeted_output(payload, ["CH017"], prior_review),
+            [],
+        )
 
     def test_max_targeted_rechecks_requires_manual_adjudication_without_model_call(self) -> None:
         with tempfile.TemporaryDirectory() as td:
