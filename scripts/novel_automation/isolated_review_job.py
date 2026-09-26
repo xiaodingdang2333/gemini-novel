@@ -17,6 +17,7 @@ from .isolated_review_resilience import run_resilient_isolated_review
 from .project_requirements import collect_project_requirements
 from .quality_extension_common import _load_chapters
 from .quality_policy_rebaseline import _formal_paths
+from .workflow_400_cycle import is_four_zero
 
 
 HEARTBEAT_SECONDS = 10
@@ -120,11 +121,13 @@ def _heartbeat(path: Path, payload: dict[str, Any], stop: threading.Event) -> No
 
 def _load_review_inputs(project_root: Path, start: int, end: int):
     manifest_path = project_root / "工程元数据/AUTOMATION_MANIFEST.json"
+    state_path = project_root / "工程元数据/PROJECT_STATE.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.is_file() else {}
     formal_directory = str(manifest.get("formal_directory") or "正文")
     requirements = collect_project_requirements(project_root=project_root, manifest=manifest)
     chapters = _load_chapters(_formal_paths(project_root, formal_directory, start, end))
-    return manifest, formal_directory, requirements, chapters
+    return manifest, state, formal_directory, requirements, chapters
 
 
 def run_worker(
@@ -143,18 +146,17 @@ def run_worker(
     beat = threading.Thread(target=_heartbeat, args=(status_path, payload, stop), daemon=True)
     beat.start()
     try:
-        manifest, formal_directory, requirements, chapters = _load_review_inputs(
+        manifest, state, formal_directory, requirements, chapters = _load_review_inputs(
             project_root, start, end
         )
         _write_phase(status_path, payload, status="RUNNING", phase="LUNA_MAX_REVIEW")
-        workflow_version = str(manifest.get("workflow_version") or "")
         reasons, evidence = run_resilient_isolated_review(
             project_root=project_root,
             chapters=chapters,
             requirements=requirements,
             receipt_directory=str(manifest.get("receipt_directory") or "audits"),
             review_reason=review_reason,
-            four_zero_project=workflow_version.startswith("4"),
+            four_zero_project=is_four_zero(manifest, state),
             formal_directory=formal_directory,
         )
         payload["reasons"] = reasons

@@ -78,12 +78,18 @@ class IsolatedReviewJobTests(unittest.TestCase):
                 with patch.object(
                     job,
                     "_load_review_inputs",
-                    return_value=({"workflow_version": "4.2.0"}, "正文", {}, []),
+                    return_value=(
+                        {"workflow_version": "3.1.4"},
+                        {"workflow_migration_version": "4.2.0"},
+                        "正文",
+                        {},
+                        [],
+                    ),
                 ), patch.object(
                     job,
                     "run_resilient_isolated_review",
                     return_value=([], {"result": "PASS"}),
-                ):
+                ) as review_mock:
                     result = job.run_worker(
                         project_root=root,
                         start=1,
@@ -91,6 +97,7 @@ class IsolatedReviewJobTests(unittest.TestCase):
                         review_reason="TEST",
                     )
                 self.assertEqual(result["status"], "PASS")
+                self.assertTrue(review_mock.call_args.kwargs["four_zero_project"])
                 status_path, _, _ = job._job_paths(root, 1, 5)
                 persisted = json.loads(status_path.read_text(encoding="utf-8"))
                 self.assertEqual(persisted["phase"], "COMPLETE")
