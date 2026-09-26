@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0",
+  "receipt_type": "ISOLATED_REVIEW_WARNING_ONLY_NORMALIZATION",
+  "source_review": {
+    "ref": "audits/ISOLATED_CODEX_REVIEW_CH021_CH025.json",
+    "sha256": "52602a61fcdbc74c43818ae4c58fbba72f375931dfa586e7e21fa6127ce88038",
+    "result": "TARGETED_REVISION_REQUIRED"
+  },
+  "reviewer_type": "SERVER_CODEX_CONTEXT_ISOLATED",
+  "executor": "codex-cli-0.156.1:gpt-6-luna:reasoning-max",
+  "review_reason": "QUALITY_POLICY_REBASELINE:2026-09-25-five-chapter-cross-window-human-v1:CH021_CH025",
+  "range": "CH021_CH025",
+  "batch_sha256": "f216e6bcbd4f07f1fdee464e316b1fbf4497d8daab5944acbb306b2919eb14bb",
+  "chapter_sha256": {
+    "CH021": "e2aed9e50e4f898c4f3398008ed9f6f970b70fa00243c2f9fb6986b682490353",
+    "CH022": "f3b0f9a52c4a13eb18b679d2d7a21c21adfab718317be9e847e14648bc6f5ea1",
+    "CH023": "bd9f0b1a08b3173f9cbe31e7d913cb442c9291248e1cf90a1271f0bed00dc7aa",
+    "CH024": "1682175bcafd178b4b8c0e4b2fcbea5779068b63dd69ce83df8e2307b0dda26d",
+    "CH025": "d76ad8bcaef50a22b7090db92d592e73a0c9b354ea9a2f772789ac4831ac4552"
+  },
+  "requirements_sha256": "20516ccd16aa3faeb706c8b90ff14bf2906fc3fb5e83e9cef11d26821a3318a8",
+  "review_policy_sha256": "7ac9e48867c351f2d9a0f1b613ae4d17b358d39e78f8855e6dc00c3660cf6c11",
+  "review_runtime_sha256": "3ff7090bceb83190c32abc7b54996bd9195640b1d14334930943d23f2b55f06f",
+  "review_instruction_contract_sha256": "1e704c57045f5d602853424bdc02a17f62ffaed65961e9e0f387df30d5d1863b",
+  "review_context_sha256": "14463ff91be2f2950963f246572bc27950f905d9f4abb590a757f1294ef240b5",
+  "review_contract_sha256": "0195b46adc89dd5c098d07e60e7e6403d01a01977bec25e345bead942a046288",
+  "review_instruction_sha256": "c041420c71c78c960b6d578ec103f5b117851f5a543b3ba0b68c5c761047a51d",
+  "review_mode": "TARGETED_RECHECK",
+  "result": "PASS",
+  "dimensions": {
+    "promise_delivery": {
+      "result": "PASS",
+      "findings": [
+        "本阶段期待小夫把照相馆邀约变成一次真实服务。CH021—022兑现了家长需求与实际拍摄，CH023—024把拍照需求推进到孩子的情绪和真实衣物制作，CH025兑现了制作结果与拒绝带走道具的选择。生日会场地尚待查看，有明确因果理由延后；结尾自然引出次日上午看场地，以及普通道具能否办成海盗主题。"
+      ]
+    },
+    "causality_progression": {
+      "result": "PASS",
+      "findings": [
+        "五章均有故事状态变化：从照相馆委托与试拍，到排队和拒绝加号、调整合拍方式、儿童跑出店外促成真实裙装制作，再到裙装完成、介绍费到账及新客户邀约。外部人物主动带来需求和压力；规则依附于实际事件。"
+      ]
+    },
+    "character_agency": {
+      "result": "PASS",
+      "findings": [
+        "小夫决定是否加号、如何处理美纪的裙子、是否让相机外出，并提出普通海盗服装方案；大雄陪直树合拍改变了他的选择；静香阻止仓促答应加钱；哆啦A梦掌握相机并守住使用边界。"
+      ]
+    },
+    "subtext_and_reality": {
+      "result": "PASS",
+      "findings": [
+        "童装店老板指出拍照体验与能穿着活动的成衣不同，随后亲自帮助美纪把设计变成可穿的裙子，商业冲突有具体现实结果。正文使用纸质号码、胶卷摄影和现金，没有出现超时代的现实生活技术。"
+      ]
+    },
+    "ai_texture": {
+      "result": "PASS",
+      "findings": [
+        "上一轮关于密集重复“预判小夫要借道具”的问题已收敛：CH024的吐槽由小夫伸手去拿宣传单触发，CH025没有重复相同的预判桥段。"
+      ]
+    },
+    "non_replaceability": {
+      "result": "PASS",
+      "findings": [
+        "小夫的生意心与及时收手推动选择；大雄以陪伴帮助直树；静香顾及客人；胖虎参与现场；哆啦A梦负责道具边界。关键结果不依赖单一角色替代其他人。"
+      ]
+    },
+    "long_range_continuity": {
+      "result": "WARNING",
+      "findings": [
+        "CH025称来客为“上次来问生日会的西装男人”，但本轮正文及白名单中CH001—020均没有这次先前接触；这一指代让新委托缺少当前可见的引入。"
+      ]
+    },
+    "foreshadowing_and_open_tasks": {
+      "result": "PASS",
+      "findings": [
+        "CH020的照相馆邀约已承接；CH025只约定次日上午先看生日会场地，未提前答应外出使用相机。CH020提到的邻街活动邀约仍可留待后续。"
+      ]
+    },
+    "character_relationship_and_knowledge_consistency": {
+      "result": "PASS",
+      "findings": [
+        "哆啦A梦保留并操作换衣照相机，规定店内体验、恢复原衣后离开；小夫没有带走或复制相机。伙伴的行动和知识边界与已批准前文相符。"
+      ]
+    },
+    "pacing_and_repetition": {
+      "result": "PASS",
+      "findings": [
+        "按前10万字密度要求逐章检查，CH021只有一章以试拍为主，且建立了真实委托；之后连续章节由排队冲突、关系变化、儿童跑出店外及裙装制作、拒绝相机外借和新邀约推进。不存在连续两章以上以分析或实验为主体且无实质事件的空转。"
+      ]
+    },
+    "originality_and_source_contamination": {
+      "result": "PASS",
+      "findings": [
+        "白名单正文中未见复制受保护桥段、长段对白或连续事件链的迹象；经典道具用于原创的照相馆与成衣冲突。"
+      ]
+    },
+    "fandom_character_fidelity": {
+      "result": "PASS",
+      "findings": [
+        "小夫仍精明爱算钱、会在现实后果前收手；大雄笨拙但能共情并采取行动；静香、胖虎和哆啦A梦各有独立作用。未见未成年角色成人化或性化。"
+      ]
+    },
+    "chapter_title_quality": {
+      "result": "PASS",
+      "findings": [
+        "并排审查正文标题：《照相馆老板只问了一件事》《三秒换装，队伍排到门外》《王子不肯出来》《穿着照片里的衣服，她跑出去了》《三千円也带不走相机》。标题分别抓住容量问题、排队结果、孩子退缩、店外事件和拒绝外借；句式有变化且与正文相符。"
+      ]
+    }
+  },
+  "structural_audit": {
+    "chapter_ledger": [
+      {
+        "chapter": "CH021",
+        "dominant_mode": "TRAINING_EXPERIMENT",
+        "structural_signature": "DISCOVER_TEST_DATA_EXPLAIN_SUMMARIZE",
+        "material_event": "高桥照相馆提出儿童创意变装照需求；小夫与伙伴用换衣照相机试拍胖虎设计的武士服。",
+        "story_state_change": "照相馆邀约成为具体的20组拍摄机会，经典道具进入有限店内试用。",
+        "external_pressure": "老板询问能否拍完20个孩子；门外孩子被照片吸引。",
+        "irreversible_or_relationship_consequence": "哆啦A梦保留相机和停止权，试用仅限店内。",
+        "reader_payoff": "换装效果快速实现，且付费需求有具体来源。",
+        "deletion_test": "MATERIAL_CHANGE",
+        "production_metadata_leakage": false
+      },
+      {
+        "chapter": "CH022",
+        "dominant_mode": "EVENT_CONFLICT",
+        "structural_signature": "CONFLICT_CHOICE_CONSEQUENCE",
+        "material_event": "20组名额迅速排满；第16号孩子的斗篷遮住视线，小夫拒绝愿意加钱的家长插号。",
+        "story_state_change": "小夫将注意力从换装速度转到设计沟通耗时，并登记而不保证后续名额。",
+        "external_pressure": "门外排队和加价请求；模糊设计实际造成孩子看不见。",
+        "irreversible_or_relationship_consequence": "小夫放弃眼前加价，明确当天名额已满。",
+        "reader_payoff": "三秒换装不等于服务没有容量限制。",
+        "deletion_test": "MATERIAL_CHANGE",
+        "production_metadata_leakage": false
+      },
+      {
+        "chapter": "CH023",
+        "dominant_mode": "RELATIONSHIP",
+        "structural_signature": "RELATIONSHIP_PRESSURE_CHANGE",
+        "material_event": "直树穿好王子服后躲进帘内；大雄戴上纸王冠陪他合拍，直树愿意出来并要求再拍。童装店老板随后质疑拍照体验对成衣生意的影响。",
+        "story_state_change": "小夫接受同伴合拍；拍摄服务与童装店的商品价值产生实际关系压力。",
+        "external_pressure": "直树怕被注视，后续号码仍在等待；童装店老板当面提出疑问。",
+        "irreversible_or_relationship_consequence": "大雄的陪伴改变直树的选择；童装店老板的顾虑尚未解决。",
+        "reader_payoff": "关系行动解决了单靠流程无法解决的问题，并带出具体商户冲突。",
+        "deletion_test": "MATERIAL_CHANGE",
+        "production_metadata_leakage": false
+      },
+      {
+        "chapter": "CH024",
+        "dominant_mode": "EXTERNAL_CRISIS",
+        "structural_signature": "EXTERNAL_EVENT_REACTION_DECISION",
+        "material_event": "美纪穿着照片生成的裙子跑出店外，提出想给奶奶看；童装店老板让她转身、跑动，发现裙子实穿不便，答应尝试制作一条真的。",
+        "story_state_change": "拍照体验引出一笔由童装店承接的儿童原创裙装制作，业务方向从短时变装延伸到真实衣物。",
+        "external_pressure": "美纪要跑去见同学和奶奶；围观家长询问能否把衣服穿回家。",
+        "irreversible_or_relationship_consequence": "美纪获得次日量尺寸的约定；小夫接受童装店老板提出的合作边界。",
+        "reader_payoff": "一次跑出店外的意外带来真实成衣机会，而非只增加一条规则。",
+        "deletion_test": "MATERIAL_CHANGE",
+        "production_metadata_leakage": false
+      },
+      {
+        "chapter": "CH025",
+        "dominant_mode": "PAYOFF",
+        "structural_signature": "PAYOFF_REVERSAL_NEW_PRESSURE",
+        "material_event": "美纪穿着调整后的裙子回店；童装店老板给小夫介绍费。生日会客户提出付钱带走相机，小夫拒绝并提出租普通海盗服、纸箱造船，约定先看场地。",
+        "story_state_change": "裙装委托兑现；小夫获得介绍费和普通道具资源，并新增一个尚未承接的生日会场地考察。",
+        "external_pressure": "客户提出3000円并要求把相机带走；物品租用也有损坏赔偿责任。",
+        "irreversible_or_relationship_consequence": "小夫放弃即时高价，拒绝外带相机；与童装店形成介绍及道具租用关系。",
+        "reader_payoff": "真实裙装完成，且小夫在收入诱惑下转用普通物品解决新需求。",
+        "deletion_test": "MATERIAL_CHANGE",
+        "production_metadata_leakage": false
+      }
+    ],
+    "macro_repetition": {
+      "result": "PASS",
+      "repeated_pattern_chapters": [],
+      "reason": "本批延续变装照题材，但读者经历的章法不只是试做、找漏洞、补规则、复测：CH023以大雄的陪伴改变孩子选择，CH024由店外意外促成真实成衣制作，CH025兑现裙装并拒绝相机外借、改用普通道具。对照CH016—020以夏祭窄街、商户安排和暴雨改局为主的推进，本批发生了资源和业务关系的实质转向，不构成同一产品/服务设计案例循环。"
+    }
+  },
+  "findings": [
+    {
+      "severity": "WARNING",
+      "chapter": "CH025",
+      "location": "“六天后，美纪又来了”之后，西装男人出场句",
+      "evidence": "“就是上次来问生日会的西装男人。”",
+      "reason": "前文没有交代这名男人先前来问过生日会，导致本次委托依赖正文和白名单都未建立的接触。",
+      "minimal_revision": "把这句改成当前场景中的首次出场，并让男人在本场直接说明生日会时间、人数和需求；不要补写未出现过的前史。",
+      "preserve": "保留3000円诱使外借相机的选择、孩子想当海盗船长的愿望，以及小夫改用普通服装和纸箱的解决方向。"
+    }
+  ],
+  "normalization_reason": "WARNING_ONLY_FINDINGS_WITH_NO_BLOCKED_DIMENSION_OR_MACRO",
+  "source_completed_at": "2026-09-26T13:32:47.153591+00:00",
+  "completed_at": "2026-09-26T13:32:47.163397+00:00"
+}
