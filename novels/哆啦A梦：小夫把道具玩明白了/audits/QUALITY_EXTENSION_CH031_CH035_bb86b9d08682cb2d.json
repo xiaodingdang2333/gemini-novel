@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "quality_extension_version": "quality-extension-1.0.0",
+  "status": "BLOCKED",
+  "range": "CH031_CH035",
+  "legacy_default": false,
+  "chapter_title_gate_required": true,
+  "config": {
+    "opening_review_required": false,
+    "initial_boundaries": [
+      10
+    ],
+    "stable_interval": 10,
+    "recent_formal_window": 20,
+    "hard_warning_codes": [],
+    "web_session_handoff_interval": 0
+  },
+  "project_requirements": {
+    "schema_version": "1.0",
+    "policy_version": "project-requirements-1.0.0",
+    "status": "PASS",
+    "enabled": true,
+    "is_empty": false,
+    "requirements_sha256": "52aa3108ea88dfede6ac57f883792df2b16529e08849aa5b2bd19d1abb53bd0b",
+    "source_files": [
+      {
+        "path": "项目级要求/历史正史重写隔离要求.md",
+        "sha256": "12f33e1729719426540a9876f4f927aea6d9c0ba41f883563620e5554952ab6e",
+        "byte_count": 1625
+      },
+      {
+        "path": "项目级要求/同人版权与角色一致性要求.md",
+        "sha256": "b3dcf88cdf416d37e7a367b0814f19cc93ee763898d3be60e8309980bb032f2c",
+        "byte_count": 1458
+      },
+      {
+        "path": "项目级要求/时代背景与小学生角色口吻要求.md",
+        "sha256": "02f796285fcc8ee5b953487e3bb7cb24eb6da17551e086b19c397e6e61cff88f",
+        "byte_count": 5184
+      },
+      {
+        "path": "项目级要求/经营与未来道具边界要求.md",
+        "sha256": "39c8beb9086e0918e016896ba8a525aa3631a61f262620c7a27a88564f1ed0af",
+        "byte_count": 2975
+      },
+      {
+        "path": "项目级要求/轻松爽感与阶梯升级要求.md",
+        "sha256": "21cbe5b74c6aa062032ee44bd0abc9e6175ed6fcaf497f7211970311e45b992b",
+        "byte_count": 4244
+      }
+    ],
+    "structured_overrides": {},
+    "blocking_reasons": [],
+    "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
+    "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1"
+  },
+  "project_requirements_effective_ref": "工程元数据/PROJECT_REQUIREMENTS_EFFECTIVE.json",
+  "project_requirements_effective_sha256": "972bc14d38768ef376d88bf2ac4fcb3aa596f33132382fda811f74c04ebc8c4b",
+  "project_requirements_compliance": {
+    "schema_version": "1.0",
+    "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
+    "range": "CH031_CH035",
+    "requirements_sha256": "a6462c6874eeed808762eb5456fc9e912217a73c59d62ae5730d164e99c6c97b",
+    "chapter_sha256": {
+      "CH031": "30abf361c654ddabbe9a8f7c1fac52a61d1273c293b840e2d9430e34dafe14c0",
+      "CH032": "b06989718ecfef4040fbf557def87a92c255825ab12937c0abb7b6c73964f65a",
+      "CH033": "5a1ef9efc577fadf39211c94baaef813104c80b4afe9fd064dbf82e20d1f78e8",
+      "CH034": "13a0fb0d0b53cd224bd2efe88085eaa5fa6f65ce506487c68be98de7338c28c1",
+      "CH035": "89b737d78b39ebcb9a215b9beb8b59d03b7d26e69086d1c8aa7cdb46fcc0bd3b"
+    },
+    "reviewed_by": "WEB_CHATGPT_PROJECT_REQUIREMENTS_REVIEW",
+    "reviewed_at": "2026-09-14T16:45:29.850765+00:00",
+    "result": "PASS",
+    "findings": [
+      "CH031—CH035连续沿用公开角色与本项目既有黄色找物盒边界；范围确认、跨功能评审、五人否决、正规采购与成本核算均为当前项目原创推进，没有复制原作连续事件链或其他同人桥段。",
+      "五章均未扩大未来能力；CH035明确把‘免费奇迹’作为过去错误商业想象进行反思，没有重新调用未来道具节省人工或成本。",
+      "小夫持续保留抢效率、重利润和不愿承认隐形成本的性格阻力，其他角色用独立事实改变其判断；大雄的延期白板继续承担普通用户/实际占用视角。",
+      "候选范围仍为MANUAL_UPLOAD_ONLY，没有自动上传、公开发布或伪造版权与平台审核结论。"
+    ]
+  },
+  "chapter_title_gate": {
+    "ref": "audits/CHAPTER_TITLE_GATE_CH031_CH035.json",
+    "sha256": "c5cdc6327261ba1d0f1aef98d2b59a4a44451265ecc1a443d9ec01814a050896",
+    "result": "BLOCKED",
+    "warning_count": 0
+  },
+  "ai_texture_scan": {
+    "ref": "audits/AI_TEXTURE_SCAN_CH031_CH035.json",
+    "sha256": "5771caf1adb2ab14b881850950a6d311bfa4ded25c18160f6f9aaed9f98cf2ea",
+    "result": "PASS",
+    "warning_count": 0
+  },
+  "isolated_review": {
+    "required": false,
+    "reason": null,
+    "deferred": false,
+    "evidence": null
+  },
+  "blocking_reasons": [
+    "BATCH_WORKING_MEMORY_NOT_CONTIGUOUS",
+    "TITLE_REVIEW_PROSE_SHA_MISMATCH:CH031",
+    "TITLE_REVIEW_FINAL_TITLE_MISMATCH:CH031",
+    "TITLE_REVIEW_RECENT_CONTEXT_MISMATCH:CH031",
+    "TITLE_SELECTED_CANDIDATE_MISMATCH:CH031",
+    "TITLE_REVIEW_BYTE_COUNT_MISMATCH:CH031",
+    "TITLE_REVIEW_LINE_COUNT_MISMATCH:CH031",
+    "TITLE_REVIEW_PROSE_SHA_MISMATCH:CH032",
+    "TITLE_REVIEW_FINAL_TITLE_MISMATCH:CH032",
+    "TITLE_REVIEW_RECENT_CONTEXT_MISMATCH:CH032",
+    "TITLE_SELECTED_CANDIDATE_MISMATCH:CH032",
+    "TITLE_REVIEW_BYTE_COUNT_MISMATCH:CH032",
+    "TITLE_REVIEW_LINE_COUNT_MISMATCH:CH032",
+    "TITLE_REVIEW_PROSE_SHA_MISMATCH:CH033",
+    "TITLE_REVIEW_FINAL_TITLE_MISMATCH:CH033",
+    "TITLE_REVIEW_RECENT_CONTEXT_MISMATCH:CH033",
+    "TITLE_SELECTED_CANDIDATE_MISMATCH:CH033",
+    "TITLE_REVIEW_BYTE_COUNT_MISMATCH:CH033",
+    "TITLE_REVIEW_LINE_COUNT_MISMATCH:CH033",
+    "TITLE_REVIEW_PROSE_SHA_MISMATCH:CH034",
+    "TITLE_REVIEW_FINAL_TITLE_MISMATCH:CH034",
+    "TITLE_REVIEW_RECENT_CONTEXT_MISMATCH:CH034",
+    "TITLE_SELECTED_CANDIDATE_MISMATCH:CH034",
+    "TITLE_REVIEW_BYTE_COUNT_MISMATCH:CH034",
+    "TITLE_REVIEW_LINE_COUNT_MISMATCH:CH034",
+    "TITLE_REVIEW_PROSE_SHA_MISMATCH:CH035",
+    "TITLE_REVIEW_FINAL_TITLE_MISMATCH:CH035",
+    "TITLE_REVIEW_RECENT_CONTEXT_MISMATCH:CH035",
+    "TITLE_SELECTED_CANDIDATE_MISMATCH:CH035",
+    "TITLE_REVIEW_BYTE_COUNT_MISMATCH:CH035",
+    "TITLE_REVIEW_LINE_COUNT_MISMATCH:CH035",
+    "PROJECT_REQUIREMENTS_COMPLIANCE_REQUIREMENTS_SHA_MISMATCH",
+    "PROJECT_REQUIREMENTS_COMPLIANCE_CHAPTER_SHA_MISMATCH"
+  ],
+  "warnings": [],
+  "chapter_sha256": {
+    "CH031": "e68a14989db758d4b01e6d506850a9ff9764a3b0ecec07583f40003d91d3b894",
+    "CH032": "b45f3e0d7cb48bb5955d1b282ba74c0caa207b9176ce1d8f61cc9a11fe2831cb",
+    "CH033": "42fe204c2915feab0e2177abf093cf92dad49d2da47cf3371a680fb44daec8ae",
+    "CH034": "4b887b3f912f95deb0c49ee9b78c9227ea7863ee1289bd2231cb7f0deebb1670",
+    "CH035": "1dc9660b218da23349ebb2538c0e6a7e3a09442cb720fe5b3819fd89a520d036"
+  }
+}

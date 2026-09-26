@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "project_id": "FANQIE-MALE-DORAEMON-SUNEO-20260909-R1",
+  "workflow_version": "4.2.0",
+  "quality_policy_epoch": "2026-09-25-five-chapter-cross-window-human-v1",
+  "range": "CH031_CH035",
+  "chapter_sha256": {
+    "CH031": "e68a14989db758d4b01e6d506850a9ff9764a3b0ecec07583f40003d91d3b894",
+    "CH032": "c3f620c6f7632c792edb0bbd7a2a17c0cd022867e5c926624a48fd361c5e524d",
+    "CH033": "42fe204c2915feab0e2177abf093cf92dad49d2da47cf3371a680fb44daec8ae",
+    "CH034": "bdcf21d9f1b5c83f3469a5afd7b6a2b4fd0a5bec5b729d915e59e22400a9ed92",
+    "CH035": "1dc9660b218da23349ebb2538c0e6a7e3a09442cb720fe5b3819fd89a520d036"
+  },
+  "first_100k_story_engine_ref": "工程元数据/FIRST_100K_STORY_ENGINE.json",
+  "first_100k_story_engine_sha256": "668f33a767bcbbfe0e1e7232928848e20dd68723f20cb3a5562962c38d3921ec",
+  "ai_texture_scan": {
+    "ref": "audits/AI_TEXTURE_SCAN_CH031_CH035.json",
+    "sha256": "252000b058b973fc09884785cb6066c952bde86c8963533e90420c3d41a8bc16",
+    "result": "PASS"
+  },
+  "isolated_review": {
+    "ref": "audits/ISOLATED_CODEX_REVIEW_CH031_CH035.json",
+    "sha256": "9e194e512bccb80029437e7bb1c485bb45ca6a9df07a27e26edc2dadb0a740d0",
+    "result": "PASS",
+    "review_contract_sha256": "c0e45b92d9b08f100616e74bd3587b87ded0e4cb35925169920a19d6659b885e"
+  },
+  "cross_window_review": null,
+  "result": "PASS_AWAITING_HUMAN_APPROVAL",
+  "human_review_package_required": [
+    "previous_story_summary",
+    "current_five_summary",
+    "next_five_plan",
+    "full_text_of_all_five_chapters"
+  ],
+  "next_action": "SHOW_HUMAN_REVIEW_PACKAGE_THEN_RECORD_APPROVAL_BEFORE_GIT",
+  "completed_at": "2026-09-26T15:27:00.392350+00:00"
+}
