@@ -9,6 +9,7 @@ from pathlib import Path
 from scripts.novel_automation.quality_policy_rebaseline import (
     _cross_window_ranges,
     _require_previous_human_rebaseline_approval,
+    _stable_scan_write,
     current_quality_policy_epoch,
     validate_quality_policy_rebaseline,
 )
@@ -74,6 +75,25 @@ class QualityPolicyRebaselineTests(unittest.TestCase):
         }
         write_json(project / "工程元数据/QUALITY_POLICY_REBASELINE.json", receipt)
         return project, state
+
+    def test_stable_scan_write_preserves_bytes_when_only_timestamp_changes(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "scan.json"
+            original = {
+                "schema_version": "1.1",
+                "result": "PASS",
+                "range": "CH021_CH025",
+                "generated_at": "2026-09-26T12:00:00+00:00",
+                "hard_findings": [],
+                "warnings": [],
+            }
+            write_json(path, original)
+            before = path.read_bytes()
+            refreshed = dict(original)
+            refreshed["generated_at"] = "2026-09-26T12:05:00+00:00"
+            returned = _stable_scan_write(path, refreshed)
+            self.assertEqual(path.read_bytes(), before)
+            self.assertEqual(returned["generated_at"], original["generated_at"])
 
     def test_cross_window_ranges_cover_twenty_chapter_boundaries_and_tail(self) -> None:
         self.assertEqual(_cross_window_ranges(5), [])

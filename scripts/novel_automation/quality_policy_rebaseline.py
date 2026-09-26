@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from scripts.novel_automation.ai_texture import scan_ai_texture
+from scripts.novel_automation.isolated_review import _current_metadata, _review_contract_metadata
 from scripts.novel_automation.isolated_review_resilience import run_resilient_isolated_review
 from scripts.novel_automation.project_requirements import collect_project_requirements
 from scripts.novel_automation.quality_extension_common import (
@@ -60,6 +61,80 @@ def _cross_window_ranges(formal_until: int) -> list[tuple[int, int]]:
     elif remainder >= 10 and ends[-1] != formal_until:
         ends.append(formal_until)
     return [(max(1, end - 19), end) for end in ends]
+
+
+
+def _stable_scan_write(path: Path, payload: dict[str, Any]) -> dict[str, Any]:
+    """Do not invalidate a review contract just because scan_ai_texture refreshed generated_at."""
+    if path.is_file():
+        try:
+            existing = read_json(path)
+        except Exception:
+            existing = None
+        if isinstance(existing, dict):
+            current_cmp = dict(payload)
+            existing_cmp = dict(existing)
+            current_cmp.pop("generated_at", None)
+            existing_cmp.pop("generated_at", None)
+            if existing_cmp == current_cmp:
+                return existing
+    _atomic_write_json(path, payload)
+    return payload
+
+
+def _current_pass_review_evidence(
+    *,
+    project_root: Path,
+    chapters: list[Any],
+    requirements: dict[str, Any],
+    review_reason: str,
+    receipt_directory: str,
+    formal_directory: str,
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    """Consume an already-completed background PASS only when its full review contract is current."""
+    contract = _review_contract_metadata(
+        project_root=project_root,
+        chapters=chapters,
+        requirements=requirements,
+        review_reason=review_reason,
+        receipt_directory=receipt_directory,
+        four_zero_project=True,
+        formal_directory=formal_directory,
+    )
+    metadata = _current_metadata(
+        chapters=chapters,
+        requirements=requirements,
+        review_reason=review_reason,
+        contract_metadata=contract,
+    )
+    range_name = str(metadata.get("range") or "")
+    candidates = (
+        project_root / receipt_directory / f"ISOLATED_REVIEW_WARNING_ONLY_NORMALIZATION_{range_name}.json",
+        project_root / receipt_directory / f"ISOLATED_CODEX_REVIEW_{range_name}.json",
+    )
+    for path in candidates:
+        if not path.is_file():
+            continue
+        try:
+            payload = read_json(path)
+        except Exception:
+            continue
+        if not isinstance(payload, dict) or payload.get("result") != "PASS":
+            continue
+        if any(payload.get(key) != value for key, value in metadata.items()):
+            continue
+        return (
+            {
+                "ref": _safe_relative(project_root, path),
+                "sha256": _sha256_bytes(path.read_bytes()),
+                "result": "PASS",
+                "review_reason": review_reason,
+                "executor": payload.get("executor"),
+                "reviewer_type": payload.get("reviewer_type"),
+            },
+            payload,
+        )
+    return None, None
 
 
 def validate_quality_policy_rebaseline(
@@ -279,27 +354,23 @@ def run_quality_policy_rebaseline_window(
         recent_formal_paths=recent_paths,
     )
     scan_path = project_root / receipt_directory / f"AI_TEXTURE_SCAN_{range_name}.json"
-    _atomic_write_json(scan_path, scan)
+    scan = _stable_scan_write(scan_path, scan)
     if scan.get("result") != "PASS":
         raise ValueError(f"QUALITY_POLICY_REBASELINE_AI_TEXTURE_BLOCKED:{range_name}")
 
     review_reason = f"QUALITY_POLICY_REBASELINE:{epoch}:{range_name}"
-    review_reasons, review_evidence = run_resilient_isolated_review(
+    review_evidence, review_payload = _current_pass_review_evidence(
         project_root=project_root,
         chapters=chapters,
         requirements=requirements,
-        receipt_directory=receipt_directory,
         review_reason=review_reason,
-        four_zero_project=True,
+        receipt_directory=receipt_directory,
         formal_directory=formal_directory,
     )
-    if review_reasons or not review_evidence or review_evidence.get("result") != "PASS":
+    if not review_evidence or not review_payload:
         raise ValueError(
-            f"QUALITY_POLICY_REBASELINE_ISOLATED_REVIEW_BLOCKED:{range_name}:"
-            + ",".join(review_reasons)
+            f"QUALITY_POLICY_REBASELINE_BACKGROUND_REVIEW_REQUIRED:{range_name}"
         )
-    review_path = project_root / str(review_evidence["ref"])
-    review_payload = read_json(review_path)
 
     cross_window: dict[str, Any] | None = None
     if end % 20 == 0:
@@ -308,22 +379,18 @@ def run_quality_policy_rebaseline_window(
         cross_chapters = _load_chapters(cross_paths)
         cross_range = f"{cross_chapters[0].chapter}_{cross_chapters[-1].chapter}"
         cross_reason = f"CROSS_WINDOW_QUALITY_REBASELINE:{epoch}:{cross_range}"
-        cross_reasons, cross_evidence = run_resilient_isolated_review(
+        cross_evidence, cross_payload = _current_pass_review_evidence(
             project_root=project_root,
             chapters=cross_chapters,
             requirements=requirements,
-            receipt_directory=receipt_directory,
             review_reason=cross_reason,
-            four_zero_project=True,
+            receipt_directory=receipt_directory,
             formal_directory=formal_directory,
         )
-        if cross_reasons or not cross_evidence or cross_evidence.get("result") != "PASS":
+        if not cross_evidence or not cross_payload:
             raise ValueError(
-                f"QUALITY_POLICY_REBASELINE_CROSS_WINDOW_BLOCKED:{cross_range}:"
-                + ",".join(cross_reasons)
+                f"QUALITY_POLICY_REBASELINE_CROSS_WINDOW_BACKGROUND_REVIEW_REQUIRED:{cross_range}"
             )
-        cross_path = project_root / str(cross_evidence["ref"])
-        cross_payload = read_json(cross_path)
         cross_window = {
             "range": cross_range,
             "result": "PASS",
@@ -416,7 +483,7 @@ def run_quality_policy_rebaseline(project_root: Path) -> dict[str, Any]:
             recent_formal_paths=recent_paths,
         )
         scan_path = project_root / receipt_directory / f"AI_TEXTURE_SCAN_{range_name}.json"
-        _atomic_write_json(scan_path, scan)
+        scan = _stable_scan_write(scan_path, scan)
         if scan.get("result") != "PASS":
             raise ValueError(f"QUALITY_POLICY_REBASELINE_AI_TEXTURE_BLOCKED:{range_name}")
 
