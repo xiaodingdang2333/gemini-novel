@@ -25,6 +25,9 @@ class PrePushHumanApprovalGateTests(unittest.TestCase):
         git(repo, "config", "user.email", "test@example.com")
         formal = repo / "novels/测试书/正文"
         formal.mkdir(parents=True)
+        contract_dir = repo / "novels/测试书/章节合同"
+        contract_dir.mkdir(parents=True)
+        (contract_dir / "CH001_CONTRACT.json").write_text(json.dumps({"planned_target_length": {"min": 10, "max": 100}}), encoding="utf-8")
         (formal / "CH001_旧版.md").write_text("# 第一章\n\n旧正文。\n", encoding="utf-8")
         git(repo, "add", "-A")
         git(repo, "commit", "-qm", "base")

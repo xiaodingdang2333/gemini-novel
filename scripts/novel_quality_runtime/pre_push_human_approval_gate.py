@@ -64,6 +64,31 @@ def _blob_sha256(repo: Path, commit: str, path: str) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+
+def _chapter_length_check(repo: Path, commit: str, project: str, chapter: str, prose_path: str) -> str | None:
+    contract_path = f"{project}/章节合同/{chapter}_CONTRACT.json"
+    try:
+        contract = _json_at(repo, commit, contract_path)
+    except Exception:
+        return f"CHAPTER_LENGTH_CONTRACT_MISSING:{project}:{chapter}"
+    planned = contract.get("planned_target_length")
+    if not isinstance(planned, dict):
+        return f"CHAPTER_LENGTH_CONTRACT_INVALID:{project}:{chapter}"
+    try:
+        minimum = int(planned["min"])
+        maximum = int(planned["max"])
+    except (KeyError, TypeError, ValueError):
+        return f"CHAPTER_LENGTH_CONTRACT_INVALID:{project}:{chapter}"
+    raw = _git(repo, "show", f"{commit}:{prose_path}", text=False)
+    text = raw.decode("utf-8-sig")
+    lines = text.splitlines()
+    if lines and lines[0].lstrip().startswith("#"):
+        lines = lines[1:]
+    measured = len(re.sub(r"\s+", "", "".join(lines)))
+    if measured < minimum or measured > maximum:
+        return f"CHAPTER_LENGTH_OUT_OF_RANGE:{project}:{chapter}:measured={measured}:min={minimum}:max={maximum}"
+    return None
+
 def _current_formal_path(repo: Path, commit: str, project: str, chapter: str) -> str:
     paths = [
         p for p in _tree_paths(repo, commit, f"{project}/正文")
@@ -125,6 +150,10 @@ def validate_update(repo: Path, old_sha: str, new_sha: str) -> list[str]:
                 reasons.append(str(exc))
                 continue
             actual_sha = _blob_sha256(repo, new_sha, path)
+            length_reason = _chapter_length_check(repo, new_sha, project, chapter, path)
+            if length_reason:
+                reasons.append(length_reason)
+                continue
             if not _receipt_covers(repo, new_sha, project, chapter, actual_sha):
                 reasons.append(f"HUMAN_APPROVAL_REQUIRED_BEFORE_GIT_PUSH:{project}:{chapter}")
     return reasons
