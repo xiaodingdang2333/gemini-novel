@@ -134,24 +134,22 @@
         "description": "本五章之前的大概剧情，简明扼要"
       },
       {
-        "id": "current_five_summary",
-        "description": "刚审核通过的五章主要讲了什么"
+        "id": "current_five_chapters",
+        "description": "当前五章逐章简介；每章必须标明实际正文非空白字符数（不含标题）"
       },
       {
         "id": "next_five_plan",
         "description": "后面五章准备怎么写"
-      },
-      {
-        "id": "full_text_of_all_five_chapters",
-        "description": "当前五章完整正文，必须逐章完整展示"
       }
     ],
-    "briefing_total_target": "三段摘要合计几百字；服务器接受 120-3000 字符，完整正文不计入该上限",
+    "briefing_total_target": "前情和后五章规划简明；当前五章按章给简介与实际字数；不再展示完整正文",
     "approval_binds_exact_chapter_sha256": true,
-    "web_must_ask": "是否已看完上述四项内容并人工检验通过，允许提交 Git 并继续下一五章",
+    "web_must_ask": "是否已看完上述人审包并人工检验通过，允许提交 Git 并继续下一五章",
     "explicit_user_confirmation_required": true,
     "silence_or_implicit_continue_is_not_approval": true,
     "server_receipt_required_before_git_publication": true,
-    "next_prepare_without_receipt": "HARD_BLOCK"
+    "next_prepare_without_receipt": "HARD_BLOCK",
+    "full_text_required": false,
+    "per_chapter_actual_char_count_required": true
   }
 }

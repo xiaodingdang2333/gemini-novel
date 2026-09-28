@@ -133,12 +133,19 @@ class QualityPolicyRebaselineTests(unittest.TestCase):
                     "window_receipt_sha256": sha(window),
                     "briefing": {
                         "previous_story_summary": "这是本批开始以前的剧情概括，交代人物状态、主线位置以及尚未解决的矛盾。",
-                        "current_five_summary": "这是当前五章的剧情概括，说明五章内发生的主要事件、转折、兑现以及状态变化。",
+                        "current_five_chapters": [
+                            {
+                                "chapter": f"CH{number:03d}",
+                                "title": f"第{number}章测试",
+                                "summary": f"CH{number:03d}发生了具体事件并推动人物状态、冲突和后续因果继续变化。",
+                                "actual_char_count": len("这是一段已经展示给用户并通过审核的正文内容。"),
+                            }
+                            for number in range(1, 6)
+                        ],
                         "next_five_plan": "这是后五章的规划，承接当前结果继续推动主线，并明确下一阶段事件与节奏安排。",
                     },
-                    "briefing_displayed_before_confirmation": True,
-                    "full_text_displayed_before_confirmation": True,
-                    "confirmation_text": "用户明确确认已看过四项人审包并同意这五章晋级。",
+                    "review_package_displayed_before_confirmation": True,
+                    "confirmation_text": "用户明确确认已看过前情、逐章简介与实际字数、后五章规划并同意这五章晋级。",
                 },
             )
             _require_previous_human_rebaseline_approval(project, 6)

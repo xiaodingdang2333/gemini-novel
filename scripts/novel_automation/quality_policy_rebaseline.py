@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -249,6 +250,44 @@ def _human_rebaseline_approval_path(project_root: Path, start: int, end: int) ->
     return project_root / f"{HUMAN_APPROVAL_PREFIX}CH{start:03d}_CH{end:03d}.json"
 
 
+def _body_non_whitespace_chars(path: Path) -> int:
+    text = path.read_text(encoding="utf-8-sig")
+    lines = text.splitlines()
+    if lines and lines[0].lstrip().startswith("#"):
+        lines = lines[1:]
+    return len(re.sub(r"\s+", "", "".join(lines)))
+
+
+def _new_review_package_valid(payload: dict[str, Any], project_root: Path, start: int, end: int) -> bool:
+    briefing = payload.get("briefing")
+    if not isinstance(briefing, dict):
+        return False
+    for key in ("previous_story_summary", "next_five_plan"):
+        value = briefing.get(key)
+        if not isinstance(value, str) or len(value.strip()) < 20:
+            return False
+    rows = briefing.get("current_five_chapters")
+    expected = [f"CH{n:03d}" for n in range(start, end + 1)]
+    if not isinstance(rows, list) or len(rows) != len(expected):
+        return False
+    if [str(row.get("chapter") or "") for row in rows if isinstance(row, dict)] != expected:
+        return False
+    formal = _formal_paths(project_root, "正文", start, end)
+    for row, chapter, prose in zip(rows, expected, formal):
+        if not isinstance(row, dict):
+            return False
+        summary = row.get("summary")
+        actual = row.get("actual_char_count")
+        title = row.get("title")
+        if not isinstance(summary, str) or len(summary.strip()) < 10:
+            return False
+        if not isinstance(actual, int) or isinstance(actual, bool) or actual != _body_non_whitespace_chars(prose):
+            return False
+        if not isinstance(title, str) or not title.strip():
+            return False
+    return payload.get("review_package_displayed_before_confirmation") is True
+
+
 def _require_previous_human_rebaseline_approval(project_root: Path, start: int) -> None:
     if start <= 1:
         return
@@ -268,10 +307,13 @@ def _require_previous_human_rebaseline_approval(project_root: Path, start: int) 
     briefing = payload.get("briefing")
     if not isinstance(briefing, dict):
         raise ValueError("QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_INVALID")
-    for key in ("previous_story_summary", "current_five_summary", "next_five_plan"):
-        value = briefing.get(key)
-        if not isinstance(value, str) or len(value.strip()) < 20:
-            raise ValueError("QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_INVALID")
+    new_package = _new_review_package_valid(payload, project_root, prev_start, prev_end)
+    legacy_package = all(
+        isinstance(briefing.get(key), str) and len(str(briefing.get(key)).strip()) >= 20
+        for key in ("previous_story_summary", "current_five_summary", "next_five_plan")
+    ) and payload.get("full_text_displayed_before_confirmation") is True
+    if not (new_package or legacy_package):
+        raise ValueError("QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_INVALID")
 
     chapter_sha = payload.get("chapter_sha256")
     expected_chapters = [f"CH{n:03d}" for n in range(prev_start, prev_end + 1)]
@@ -297,8 +339,10 @@ def _require_previous_human_rebaseline_approval(project_root: Path, start: int) 
         or payload.get("result") != "APPROVED"
         or payload.get("batch_range") != range_name
         or payload.get("explicit") is not True
-        or payload.get("briefing_displayed_before_confirmation") is not True
-        or payload.get("full_text_displayed_before_confirmation") is not True
+        or (
+            payload.get("review_package_displayed_before_confirmation") is not True
+            and payload.get("briefing_displayed_before_confirmation") is not True
+        )
         or not str(payload.get("confirmation_text") or "").strip()
     ):
         raise ValueError("QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_INVALID")
@@ -426,9 +470,8 @@ def run_quality_policy_rebaseline_window(
         "result": "PASS_AWAITING_HUMAN_APPROVAL",
         "human_review_package_required": [
             "previous_story_summary",
-            "current_five_summary",
+            "current_five_chapters_with_actual_char_count",
             "next_five_plan",
-            "full_text_of_all_five_chapters",
         ],
         "next_action": "SHOW_HUMAN_REVIEW_PACKAGE_THEN_RECORD_APPROVAL_BEFORE_GIT",
         "completed_at": datetime.now(timezone.utc).isoformat(),

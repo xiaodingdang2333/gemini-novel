@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "workflow/current/HUMAN_BATCH_APPROVAL_REQUEST.schema.json",
-  "title": "Web briefing and explicit human approval request",
+  "title": "Web review package and explicit human approval request",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -9,7 +9,7 @@
     "workflow_version",
     "project_id",
     "batch_range",
-    "approved_batch_commit",
+    "displayed_chapter_sha256",
     "briefing",
     "user_confirmation"
   ],
@@ -28,33 +28,68 @@
       "type": "string",
       "pattern": "^CH[0-9]{3}_CH[0-9]{3}$"
     },
-    "approved_batch_commit": {
-      "type": "string",
-      "pattern": "^[0-9a-f]{40}$"
+    "displayed_chapter_sha256": {
+      "type": "object",
+      "minProperties": 5,
+      "maxProperties": 5,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
     },
     "briefing": {
       "type": "object",
       "additionalProperties": false,
       "required": [
         "previous_story_summary",
-        "current_five_summary",
+        "current_five_chapters",
         "next_five_plan"
       ],
       "properties": {
         "previous_story_summary": {
           "type": "string",
           "minLength": 20,
-          "maxLength": 700
+          "maxLength": 1200
         },
-        "current_five_summary": {
-          "type": "string",
-          "minLength": 20,
-          "maxLength": 700
+        "current_five_chapters": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "chapter",
+              "title",
+              "summary",
+              "actual_char_count"
+            ],
+            "properties": {
+              "chapter": {
+                "type": "string",
+                "pattern": "^CH[0-9]{3}$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 700
+              },
+              "actual_char_count": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
         },
         "next_five_plan": {
           "type": "string",
           "minLength": 20,
-          "maxLength": 700
+          "maxLength": 1200
         }
       }
     },
@@ -64,7 +99,7 @@
       "required": [
         "result",
         "explicit",
-        "briefing_displayed_before_confirmation",
+        "review_package_displayed_before_confirmation",
         "confirmation_text",
         "confirmed_at"
       ],
@@ -75,7 +110,7 @@
         "explicit": {
           "const": true
         },
-        "briefing_displayed_before_confirmation": {
+        "review_package_displayed_before_confirmation": {
           "const": true
         },
         "confirmation_text": {

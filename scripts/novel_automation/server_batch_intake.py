@@ -67,6 +67,57 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _body_non_whitespace_chars(path: Path) -> int:
+    text = path.read_text(encoding="utf-8-sig")
+    lines = text.splitlines()
+    if lines and lines[0].lstrip().startswith("#"):
+        lines = lines[1:]
+    return len(re.sub(r"\s+", "", "".join(lines)))
+
+
+def _validate_human_review_briefing(*, briefing: dict[str, Any], project_root: Path, batch_range: str) -> None:
+    for key in ("previous_story_summary", "next_five_plan"):
+        value = briefing.get(key)
+        if not isinstance(value, str) or len(value.strip()) < 20 or len(value.strip()) > 1200:
+            raise BatchIntakeError(f"HUMAN_APPROVAL_BRIEFING_FIELD_INVALID:{key}")
+
+    match = re.fullmatch(r"CH(\d{3})_CH(\d{3})", batch_range)
+    if not match:
+        raise BatchIntakeError("HUMAN_APPROVAL_BATCH_RANGE_INVALID")
+    start_num, end_num = int(match.group(1)), int(match.group(2))
+    expected = [f"CH{number:03d}" for number in range(start_num, end_num + 1)]
+    rows = briefing.get("current_five_chapters")
+    if not isinstance(rows, list) or len(rows) != BATCH_SIZE:
+        raise BatchIntakeError("HUMAN_APPROVAL_CHAPTER_SUMMARIES_INVALID")
+    if [str(row.get("chapter") or "") for row in rows if isinstance(row, dict)] != expected:
+        raise BatchIntakeError("HUMAN_APPROVAL_CHAPTER_SUMMARY_ORDER_INVALID")
+
+    total_summary_chars = 0
+    for row, chapter in zip(rows, expected):
+        if not isinstance(row, dict):
+            raise BatchIntakeError("HUMAN_APPROVAL_CHAPTER_SUMMARIES_INVALID")
+        title = row.get("title")
+        summary = row.get("summary")
+        actual = row.get("actual_char_count")
+        if not isinstance(title, str) or not title.strip():
+            raise BatchIntakeError(f"HUMAN_APPROVAL_CHAPTER_TITLE_INVALID:{chapter}")
+        if not isinstance(summary, str) or len(summary.strip()) < 10 or len(summary.strip()) > 700:
+            raise BatchIntakeError(f"HUMAN_APPROVAL_CHAPTER_SUMMARY_INVALID:{chapter}")
+        if not isinstance(actual, int) or isinstance(actual, bool) or actual <= 0:
+            raise BatchIntakeError(f"HUMAN_APPROVAL_CHAPTER_CHAR_COUNT_INVALID:{chapter}")
+        matches = sorted((project_root / "正文").glob(f"{chapter}_*.md"))
+        if len(matches) != 1:
+            raise BatchIntakeError(f"HUMAN_APPROVAL_PENDING_FORMAL_INVALID:{chapter}:{len(matches)}")
+        prose = matches[0]
+        if actual != _body_non_whitespace_chars(prose):
+            raise BatchIntakeError(f"HUMAN_APPROVAL_CHAPTER_CHAR_COUNT_MISMATCH:{chapter}")
+        total_summary_chars += len(summary.strip())
+
+    total = len(str(briefing["previous_story_summary"]).strip()) + len(str(briefing["next_five_plan"]).strip()) + total_summary_chars
+    if total < 120 or total > 5000:
+        raise BatchIntakeError("HUMAN_APPROVAL_BRIEFING_TOTAL_LENGTH_INVALID")
+
+
 def _safe_name(project_id: str) -> str:
     value = re.sub(r"[^A-Za-z0-9._-]+", "_", project_id).strip("_")
     if not value:
@@ -458,15 +509,16 @@ def _formalize(
             "briefing_required": True,
             "briefing_sections": [
                 "previous_story_summary",
-                "current_five_summary",
+                "current_five_chapters",
                 "next_five_plan",
             ],
-            "full_text_required": True,
-            "full_text_chapters": [chapter.chapter for chapter in chapters],
+            "chapter_summaries_required": True,
+            "actual_char_count_required_per_chapter": True,
+            "full_text_required": False,
             "explicit_user_confirmation_required": True,
         },
         "status": f"SERVER_BATCH_APPROVED_THROUGH_CH{after:03d}_AWAITING_HUMAN_APPROVAL",
-        "status_中文": f"服务器五章批次已审核通过；尚未提交 Git。必须先展示前情、本五章剧情、后五章规划和五章完整正文，并取得人工确认。",
+        "status_中文": f"服务器五章批次已审核通过；尚未提交 Git。必须先展示前情、逐章简介与每章实际字数、后五章规划，并取得人工确认。",
         "next_action": "WEB_SHOW_HUMAN_REVIEW_PACKAGE_AND_REQUEST_EXPLICIT_APPROVAL",
         "updated_at": _now(),
     })
@@ -624,9 +676,8 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
         "human_approval_required":True,
         "human_review_package_required":[
             "previous_story_summary",
-            "current_five_summary",
+            "current_five_chapters_with_actual_char_count",
             "next_five_plan",
-            "full_text_of_all_five_chapters",
         ],
         "continuation_allowed":False,
         "next_required_action":"WEB_SHOW_HUMAN_REVIEW_PACKAGE_AND_REQUEST_EXPLICIT_APPROVAL",
@@ -722,23 +773,16 @@ def approve_human_gate(
     briefing = request.get("briefing")
     if not isinstance(briefing, dict):
         raise BatchIntakeError("HUMAN_APPROVAL_BRIEFING_INVALID")
-    fields = ("previous_story_summary", "current_five_summary", "next_five_plan")
-    total = 0
-    for key in fields:
-        value = briefing.get(key)
-        if not isinstance(value, str) or len(value.strip()) < 20 or len(value.strip()) > 1200:
-            raise BatchIntakeError(f"HUMAN_APPROVAL_BRIEFING_FIELD_INVALID:{key}")
-        total += len(value.strip())
-    if total < 120 or total > 3000:
-        raise BatchIntakeError("HUMAN_APPROVAL_BRIEFING_TOTAL_LENGTH_INVALID")
+    _validate_human_review_briefing(
+        briefing=briefing, project_root=project_root, batch_range=batch_range,
+    )
 
     confirmation = request.get("user_confirmation")
     if (
         not isinstance(confirmation, dict)
         or confirmation.get("result") != "APPROVED"
         or confirmation.get("explicit") is not True
-        or confirmation.get("briefing_displayed_before_confirmation") is not True
-        or confirmation.get("full_text_displayed_before_confirmation") is not True
+        or confirmation.get("review_package_displayed_before_confirmation") is not True
         or not isinstance(confirmation.get("confirmation_text"), str)
         or not confirmation["confirmation_text"].strip()
     ):
@@ -766,7 +810,7 @@ def approve_human_gate(
         "base_main_commit": base,
         "chapter_sha256": expected_sha,
         "briefing": briefing,
-        "full_text_displayed_before_confirmation": True,
+        "review_package_displayed_before_confirmation": True,
         "user_confirmation": confirmation,
         "result": "APPROVED",
         "created_at": _now(),
@@ -784,7 +828,7 @@ def approve_human_gate(
     }
     after = _approved_until(state)
     state["status"] = f"HUMAN_APPROVED_THROUGH_CH{after:03d}"
-    state["status_中文"] = f"人工已确认 {batch_range} 的前情、本批剧情、后续规划和完整正文；允许提交 Git 并开始下一五章。"
+    state["status_中文"] = f"人工已确认 {batch_range} 的前情、逐章简介与实际字数、后续规划；允许提交 Git 并开始下一五章。"
     state["next_action"] = f"WRITE_CH{after+1:03d}_CH{after+BATCH_SIZE:03d}_WEB_BATCH"
     state["updated_at"] = _now()
     _write_json(state_path, state)

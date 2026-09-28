@@ -99,8 +99,31 @@ def _current_formal_path(repo: Path, commit: str, project: str, chapter: str) ->
     return paths[0]
 
 
+def _review_package_covers_chapter(
+    payload: dict, *, chapter: str, actual_char_count: int, batch_receipt: bool,
+) -> bool:
+    briefing = payload.get("briefing")
+    if not isinstance(briefing, dict):
+        return False
+    rows = briefing.get("current_five_chapters")
+    if not isinstance(rows, list):
+        return False
+    matched = [row for row in rows if isinstance(row, dict) and row.get("chapter") == chapter]
+    if len(matched) != 1:
+        return False
+    row = matched[0]
+    if not isinstance(row.get("summary"), str) or len(row["summary"].strip()) < 10:
+        return False
+    if row.get("actual_char_count") != actual_char_count:
+        return False
+    if batch_receipt:
+        confirmation = payload.get("user_confirmation")
+        return isinstance(confirmation, dict) and confirmation.get("review_package_displayed_before_confirmation") is True
+    return payload.get("review_package_displayed_before_confirmation") is True
+
+
 def _receipt_covers(
-    repo: Path, commit: str, project: str, chapter: str, actual_sha: str,
+    repo: Path, commit: str, project: str, chapter: str, actual_sha: str, prose_path: str,
 ) -> bool:
     paths = _tree_paths(repo, commit, f"{project}/audits")
     candidates = [
@@ -118,22 +141,44 @@ def _receipt_covers(
         sha_map = payload.get("chapter_sha256")
         if not isinstance(sha_map, dict) or sha_map.get(chapter) != actual_sha:
             continue
+        raw = _git(repo, "show", f"{commit}:{prose_path}", text=False)
+        text = raw.decode("utf-8-sig")
+        lines = text.splitlines()
+        if lines and lines[0].lstrip().startswith("#"):
+            lines = lines[1:]
+        actual_char_count = len(re.sub(r"\s+", "", "".join(lines)))
         if Path(path).name.startswith("HUMAN_BATCH_APPROVAL_"):
             confirmation = payload.get("user_confirmation")
-            if (
-                not isinstance(confirmation, dict)
-                or confirmation.get("result") != "APPROVED"
-                or confirmation.get("explicit") is not True
-                or confirmation.get("briefing_displayed_before_confirmation") is not True
-                or confirmation.get("full_text_displayed_before_confirmation") is not True
-            ):
+            legacy_ok = (
+                isinstance(confirmation, dict)
+                and confirmation.get("result") == "APPROVED"
+                and confirmation.get("explicit") is True
+                and confirmation.get("briefing_displayed_before_confirmation") is True
+                and confirmation.get("full_text_displayed_before_confirmation") is True
+            )
+            new_ok = (
+                isinstance(confirmation, dict)
+                and confirmation.get("result") == "APPROVED"
+                and confirmation.get("explicit") is True
+                and _review_package_covers_chapter(
+                    payload, chapter=chapter, actual_char_count=actual_char_count, batch_receipt=True,
+                )
+            )
+            if not (legacy_ok or new_ok):
                 continue
         else:
-            if (
-                payload.get("explicit") is not True
-                or payload.get("briefing_displayed_before_confirmation") is not True
-                or payload.get("full_text_displayed_before_confirmation") is not True
-            ):
+            legacy_ok = (
+                payload.get("explicit") is True
+                and payload.get("briefing_displayed_before_confirmation") is True
+                and payload.get("full_text_displayed_before_confirmation") is True
+            )
+            new_ok = (
+                payload.get("explicit") is True
+                and _review_package_covers_chapter(
+                    payload, chapter=chapter, actual_char_count=actual_char_count, batch_receipt=False,
+                )
+            )
+            if not (legacy_ok or new_ok):
                 continue
         return True
     return False
@@ -154,7 +199,7 @@ def validate_update(repo: Path, old_sha: str, new_sha: str) -> list[str]:
             if length_reason:
                 reasons.append(length_reason)
                 continue
-            if not _receipt_covers(repo, new_sha, project, chapter, actual_sha):
+            if not _receipt_covers(repo, new_sha, project, chapter, actual_sha, path):
                 reasons.append(f"HUMAN_APPROVAL_REQUIRED_BEFORE_GIT_PUSH:{project}:{chapter}")
     return reasons
 

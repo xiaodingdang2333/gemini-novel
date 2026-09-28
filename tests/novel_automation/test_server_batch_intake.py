@@ -10,7 +10,7 @@ from scripts.novel_automation.quality_extension_common import ChapterInput, _loa
 from scripts.novel_automation.isolated_review import _review_profile
 from scripts.novel_automation.server_batch_intake import (
     BatchIntakeError, _classify_batch_error, _cross_window_triggers, _expected_chapters,
-    _human_approval_request_path, approve_human_gate, prepare_workspace,
+    _human_approval_request_path, _validate_human_review_briefing, approve_human_gate, prepare_workspace,
     review_and_publish, validate_package,
 )
 
@@ -73,6 +73,35 @@ class ServerBatchIntakeTests(unittest.TestCase):
                  "chapters":rows,"created_at":"2026-09-24T10:00:00Z"}
         (project/"工程元数据/WEB_BATCH_PACKAGE.json").write_text(
             json.dumps(package,ensure_ascii=False,indent=2),encoding="utf-8")
+
+    def test_human_review_package_rejects_wrong_actual_char_count(self):
+        with tempfile.TemporaryDirectory() as td:
+            project=Path(td)/"Book"
+            formal=project/"正文"
+            formal.mkdir(parents=True)
+            rows=[]
+            for number in range(1,6):
+                chapter=f"CH{number:03d}"
+                (formal/f"{chapter}_测试.md").write_text(
+                    f"# 第{number}章 测试\n\n这一章有明确事件推进和人物变化。\n",
+                    encoding="utf-8",
+                )
+                rows.append({
+                    "chapter":chapter,
+                    "title":f"测试{number}",
+                    "summary":f"{chapter}发生一个明确事件并推动人物状态继续变化。",
+                    "actual_char_count":999,
+                })
+            briefing={
+                "previous_story_summary":"此前剧情已经建立人物关系和当前冲突，为这五章提供足够清晰的上下文。",
+                "current_five_chapters":rows,
+                "next_five_plan":"后续五章承接当前结果继续推动主线，并安排新的外部压力和阶段兑现。",
+            }
+            with self.assertRaises(BatchIntakeError) as ctx:
+                _validate_human_review_briefing(
+                    briefing=briefing, project_root=project, batch_range="CH001_CH005",
+                )
+            self.assertIn("HUMAN_APPROVAL_CHAPTER_CHAR_COUNT_MISMATCH",str(ctx.exception))
 
     def test_expected_user_gates_report_blocked_not_internal_error(self):
         self.assertEqual(
@@ -193,7 +222,8 @@ class ServerBatchIntakeTests(unittest.TestCase):
             pending_state=json.loads((workspace/"novels/测试书/工程元数据/PROJECT_STATE.json").read_text(encoding="utf-8"))
             self.assertEqual(pending_state["server_approved_until"],35)
             self.assertEqual(pending_state["human_batch_gate"]["status"],"AWAITING_HUMAN_APPROVAL")
-            self.assertTrue(pending_state["human_batch_gate"]["full_text_required"])
+            self.assertFalse(pending_state["human_batch_gate"]["full_text_required"])
+            self.assertTrue(pending_state["human_batch_gate"]["actual_char_count_required_per_chapter"])
             self.assertFalse(result["continuation_allowed"])
             with self.assertRaises(BatchIntakeError) as ctx:
                 prepare_workspace(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
@@ -219,19 +249,30 @@ class ServerBatchIntakeTests(unittest.TestCase):
             with patch("scripts.novel_automation.server_batch_intake._machine_check",side_effect=machine_check),                  patch("scripts.novel_automation.server_batch_intake.collect_project_requirements",return_value={}),                  patch("scripts.novel_automation.server_batch_intake.run_resilient_isolated_review",return_value=([],evidence)),                  patch("scripts.novel_automation.server_batch_intake._state_after_chapter",side_effect=state_after):
                 result=review_and_publish(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
 
+            project_root=workspace/"novels/测试书"
+            chapter_rows=[]
+            for ch in ["CH031","CH032","CH033","CH034","CH035"]:
+                prose=next((project_root/"正文").glob(f"{ch}_*.md"))
+                lines=prose.read_text(encoding="utf-8").splitlines()
+                actual=len("".join("".join(lines[1:]).split()))
+                chapter_rows.append({
+                    "chapter":ch,
+                    "title":prose.stem.split("_",1)[1],
+                    "summary":f"{ch}推进了一个独立事件，人物采取行动并产生明确结果，同时给下一章留下连续推动。",
+                    "actual_char_count":actual,
+                })
             request={
                 "schema_version":"1.0","workflow_version":"4.2.0","project_id":"BOOK-1",
                 "batch_range":"CH031_CH035",
                 "displayed_chapter_sha256":result["chapter_sha256"],
                 "briefing":{
                     "previous_story_summary":"此前主线已经建立主要人物关系、核心目标和当前未解决冲突，为本批事件推进提供清晰前提。",
-                    "current_five_summary":"这五章连续推动了当前冲突，人物采取行动并承担后果，关系、风险和外部局势都发生了可追踪变化。",
+                    "current_five_chapters":chapter_rows,
                     "next_five_plan":"后五章将承接当前结果，引入新的外部压力并推进主线，安排至少一次实质兑现，同时避免重复同一解决结构。"},
                 "user_confirmation":{
                     "result":"APPROVED","explicit":True,
-                    "briefing_displayed_before_confirmation":True,
-                    "full_text_displayed_before_confirmation":True,
-                    "confirmation_text":"用户明确确认已看过前情、本五章剧情、后续规划和五章完整正文，同意提交并继续。",
+                    "review_package_displayed_before_confirmation":True,
+                    "confirmation_text":"用户明确确认已看过前情、五章逐章简介与实际字数、后续规划，同意提交并继续。",
                     "confirmed_at":"2026-09-25T10:00:00+08:00"}}
             request_path=_human_approval_request_path(root/"runner","BOOK-1")
             request_path.parent.mkdir(parents=True,exist_ok=True)

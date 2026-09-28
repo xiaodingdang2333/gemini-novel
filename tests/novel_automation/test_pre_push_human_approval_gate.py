@@ -47,6 +47,43 @@ class PrePushHumanApprovalGateTests(unittest.TestCase):
                 ["HUMAN_APPROVAL_REQUIRED_BEFORE_GIT_PUSH:novels/测试书:CH001"],
             )
 
+    def test_allows_new_summary_package_with_exact_char_count(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            repo, base = self.make_repo(Path(td))
+            formal = repo / "novels/测试书/正文"
+            target = formal / "CH001_旧版.md"
+            target.write_text("# 第一章\n\n已经审核并准备提交的新正文。\n", encoding="utf-8")
+            sha = hashlib.sha256(target.read_bytes()).hexdigest()
+            receipt = repo / "novels/测试书/audits/HUMAN_BATCH_APPROVAL_CH001_CH005.json"
+            receipt.parent.mkdir(parents=True)
+            receipt.write_text(json.dumps({
+                "schema_version": "1.0",
+                "result": "APPROVED",
+                "batch_range": "CH001_CH005",
+                "chapter_sha256": {"CH001": sha},
+                "briefing": {
+                    "previous_story_summary": "此前剧情摘要足够完整，用于说明当前人物和冲突所处的位置。",
+                    "current_five_chapters": [{
+                        "chapter": "CH001",
+                        "title": "第一章",
+                        "summary": "这一章发生了明确事件，并推动人物状态产生具体变化。",
+                        "actual_char_count": len("已经审核并准备提交的新正文。"),
+                    }],
+                    "next_five_plan": "后续规划会承接当前结果继续推进主线，并制造新的事件和兑现。",
+                },
+                "user_confirmation": {
+                    "result": "APPROVED",
+                    "explicit": True,
+                    "review_package_displayed_before_confirmation": True,
+                    "confirmation_text": "用户已看完逐章简介和实际字数并明确确认。",
+                },
+            }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            git(repo, "add", "-A")
+            git(repo, "commit", "-qm", "human approved summary package")
+            head = git(repo, "rev-parse", "HEAD")
+            self.assertEqual(validate_update(repo, base, head), [])
+
+
     def test_allows_exact_text_bound_to_explicit_human_approval(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             repo, base = self.make_repo(Path(td))
