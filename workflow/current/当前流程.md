@@ -201,3 +201,5 @@ review workspace 中的候选正文在 PASS 前保持**未提交、未 push**状
 后台任务每 10 秒更新 heartbeat，并记录 PID、阶段、最终 reasons/evidence。同一项目同一章节范围重复启动时，若原 worker 仍存活必须返回 `ALREADY_RUNNING`，不得再开第二个任务；服务器级 `REVIEW_GLOBAL_BUSY` 与项目/范围锁继续作为底层双保险。若状态仍显示 RUNNING/STARTING 但 PID 已消失，`status` 必须标记 `REVIEW_JOB_WORKER_NOT_RUNNING`，禁止把“无输出”误判为仍在正常审核。
 
 会话侧只允许“启动一次 + 按需读取状态”；不得为了等结果把一次工具调用或连续轮询占住整个回复。尤其禁止使用 sleep N; ... status、延迟 shell、连续 read_process_output 或任何等价方式把后台审核重新变成前台等待；同一条助手回复最多读取一次审核状态。启动后台审核后必须立即把控制权还给用户，服务器任务本身不依赖当前聊天连接存活。
+
+- 重切分/合章后若当前窗口只剩 1–4 章尾批，仍按 4.2.0 当前本地强审执行；不得退回历史十章兼容审查，也不得仅因不足五章/十章而阻断。

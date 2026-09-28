@@ -307,7 +307,13 @@ def _review_profile(chapters: list[ChapterInput], four_zero_project: bool, revie
         return "LEGACY"
     if review_reason.startswith("CROSS_WINDOW_"):
         return "FOUR_X_CROSS_WINDOW"
-    return "FOUR_X_FIVE_CHAPTER" if len(chapters) == 5 else "FOUR_ZERO_TEN_CHAPTER"
+    # 4.2.0 uses a five-chapter cadence, but a re-chaptered terminal window can
+    # legitimately contain fewer than five chapters. Such a 1–5 chapter local
+    # batch is still a current-workflow review; it must never fall back to the
+    # historical 4.0/4.1 ten-chapter compatibility profile.
+    if 1 <= len(chapters) <= 5:
+        return "FOUR_X_FIVE_CHAPTER"
+    return "FOUR_ZERO_TEN_CHAPTER"
 
 
 def _review_instruction(
@@ -341,7 +347,7 @@ def _review_instruction(
 
 ## 4.2.0 五章服务器强审附加要求
 
-当前资料包中的五章完整正文是本轮直接审查对象。长期记忆、批次工作记忆、总纲、当前卷和当前故事阶段是长程一致性依据。FULL_REVIEW 不读取上一轮五章质量 PASS 结论，避免旧结论对本轮形成锚定。
+当前资料包中的本批完整正文是本轮直接审查对象。标准批次为五章；如果历史重切分、合章或阶段收束后只剩 1–4 章尾批，这仍属于 4.2.0 当前流程的本地强审，不得切回历史十章兼容审查，也不得因为“不足十章/不足五章”本身判 BLOCK。长期记忆、批次工作记忆、总纲、当前卷和当前故事阶段是长程一致性依据。FULL_REVIEW 不读取上一轮局部质量 PASS 结论，避免旧结论对本轮形成锚定。
 必须同时检查人物状态和关系、人物知识边界、未完成任务、未回收伏笔、重要承诺、重大因果链、节奏拖沓或冲刺失衡、重复套路、爽点与承诺兑现、原创风险、来源污染、机械化文字，以及同人项目适用时的人物还原度。
 
 必须完成逐章 structural_audit。结构判断看“读者实际经历的章法”，不能看表面变量是否变化：不同训练项目、不同客户、不同线索、不同数字，不自动构成结构变化。以下三类连续循环是明确高风险模式：

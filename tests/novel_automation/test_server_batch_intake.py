@@ -148,6 +148,10 @@ class ServerBatchIntakeTests(unittest.TestCase):
         chapters=[ChapterInput(number=i, chapter=f"CH{i:03d}", path=Path(f"CH{i:03d}.md"), text="x", raw_sha256="a"*64) for i in range(31,36)]
         self.assertEqual(_review_profile(chapters, True), "FOUR_X_FIVE_CHAPTER")
 
+    def test_rechaptered_two_chapter_tail_uses_current_local_review_profile(self):
+        chapters=[ChapterInput(number=i, chapter=f"CH{i:03d}", path=Path(f"CH{i:03d}.md"), text="x", raw_sha256="a"*64) for i in range(26,28)]
+        self.assertEqual(_review_profile(chapters, True), "FOUR_X_FIVE_CHAPTER")
+
     def test_cross_window_review_profile_is_distinct(self):
         chapters=[ChapterInput(number=i, chapter=f"CH{i:03d}", path=Path(f"CH{i:03d}.md"), text="x", raw_sha256="a"*64) for i in range(1,21)]
         self.assertEqual(
