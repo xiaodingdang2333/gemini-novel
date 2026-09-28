@@ -181,6 +181,20 @@ class ChapterTitleGateTests(unittest.TestCase):
         result = analyze_directory_rhythm(titles)
         self.assertTrue(any(code.startswith("TITLE_DIRECTORY_COMMA_TEMPLATE_CONCENTRATION") for code in result["blocking_reasons"]))
 
+    def test_comma_template_with_question_or_exclamation_endings_is_hard_blocked(self) -> None:
+        titles = [
+            "新的机器人，反而不值钱",
+            "会走重要，还是名字重要？",
+            "九百円，修回原来的旧",
+            "只让坏掉的地方变新",
+            "四十件旧货，只接五件！",
+        ]
+        result = analyze_directory_rhythm(titles)
+        self.assertTrue(any(
+            code.startswith("TITLE_DIRECTORY_COMMA_TEMPLATE_CONCENTRATION")
+            for code in result["blocking_reasons"]
+        ))
+
     def test_varied_five_title_structures_are_not_blocked(self) -> None:
         titles = [
             "今天圆满，今晚破阶",

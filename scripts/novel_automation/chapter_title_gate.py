@@ -162,7 +162,11 @@ def _rolling_structure_blockers(titles: list[str]) -> list[str]:
         dominant, count = max(counts.items(), key=lambda item: item[1])
         if count >= 4:
             blockers.append(f"TITLE_DIRECTORY_STRUCTURE_CONCENTRATION:{start + 1}-{start + 5}:{dominant}:{count}/5")
-        comma_family = sum(sig in {"COMMA_CONTRAST", "COMMA_TWO_CLAUSE", "MULTI_CLAUSE"} for sig in sigs)
+        # Count the visible comma template directly instead of deriving it from
+        # the primary structure signature. A title such as “前半句，后半句？”
+        # is primarily QUESTION, but it still participates in the repeated
+        # comma two-clause surface template and must not evade the 4/5 gate.
+        comma_family = sum(bool(re.search(r"[，,]", title)) for title in window)
         if comma_family >= 4:
             blockers.append(f"TITLE_DIRECTORY_COMMA_TEMPLATE_CONCENTRATION:{start + 1}-{start + 5}:{comma_family}/5")
     return list(dict.fromkeys(blockers))
