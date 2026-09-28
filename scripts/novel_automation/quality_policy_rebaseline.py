@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from scripts.novel_automation.ai_texture import scan_ai_texture
+from scripts.novel_automation.chapter_title_gate import analyze_directory_rhythm
 from scripts.novel_automation.isolated_review import _current_metadata, _review_contract_metadata
 from scripts.novel_automation.isolated_review_resilience import run_resilient_isolated_review
 from scripts.novel_automation.project_requirements import collect_project_requirements
@@ -402,6 +403,14 @@ def run_quality_policy_rebaseline_window(
     if scan.get("result") != "PASS":
         raise ValueError(f"QUALITY_POLICY_REBASELINE_AI_TEXTURE_BLOCKED:{range_name}")
 
+    recent_titles = [path.stem.split("_", 1)[1] for path in recent_paths[-4:] if "_" in path.stem]
+    current_titles = [path.stem.split("_", 1)[1] for path in paths if "_" in path.stem]
+    title_rhythm = analyze_directory_rhythm(recent_titles + current_titles)
+    title_rhythm_path = project_root / receipt_directory / f"TITLE_DIRECTORY_RHYTHM_{range_name}.json"
+    _atomic_write_json(title_rhythm_path, title_rhythm)
+    if title_rhythm.get("blocking_reasons"):
+        raise ValueError(f"QUALITY_POLICY_REBASELINE_TITLE_DIRECTORY_BLOCKED:{range_name}")
+
     review_reason = f"QUALITY_POLICY_REBASELINE:{epoch}:{range_name}"
     review_evidence, review_payload = _current_pass_review_evidence(
         project_root=project_root,
@@ -458,6 +467,11 @@ def run_quality_policy_rebaseline_window(
         "ai_texture_scan": {
             "ref": _safe_relative(project_root, scan_path),
             "sha256": _sha256_bytes(scan_path.read_bytes()),
+            "result": "PASS",
+        },
+        "title_directory_rhythm": {
+            "ref": _safe_relative(project_root, title_rhythm_path),
+            "sha256": _sha256_bytes(title_rhythm_path.read_bytes()),
             "result": "PASS",
         },
         "isolated_review": {

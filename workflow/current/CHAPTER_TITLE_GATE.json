@@ -20,7 +20,13 @@
       "filename_and_h1_match",
       "non_placeholder",
       "no_production_metadata_leak",
-      "reasonable_visible_length"
+      "reasonable_visible_length",
+      "rolling_five_same_structure_max_3_of_5",
+      "rolling_five_comma_template_max_3_of_5"
+    ],
+    "hard_block_rules": [
+      "任意连续五章中，同一结构签名达到4/5或以上直接阻断",
+      "任意连续五章中，逗号双分句/多分句家族达到4/5或以上直接阻断"
     ]
   },
   "server_five_chapter_semantic_gate": {
@@ -39,7 +45,8 @@
       "摘要腔或会议纪要腔风险",
       "剧透控制",
       "标题党风险",
-      "书本语气适配"
+      "书本语气适配",
+      "长度不同不得替代句式多样性；4/5同表面结构必须失败"
     ],
     "fail_result": "TARGETED_REVISION_REQUIRED",
     "title_only_failure_must_not_rewrite_prose": true

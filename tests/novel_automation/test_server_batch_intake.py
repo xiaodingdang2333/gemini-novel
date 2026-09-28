@@ -10,8 +10,8 @@ from scripts.novel_automation.quality_extension_common import ChapterInput, _loa
 from scripts.novel_automation.isolated_review import _review_profile
 from scripts.novel_automation.server_batch_intake import (
     BatchIntakeError, _classify_batch_error, _cross_window_triggers, _expected_chapters,
-    _human_approval_request_path, _validate_human_review_briefing, approve_human_gate, prepare_workspace,
-    review_and_publish, validate_package,
+    _human_approval_request_path, _machine_check, _validate_human_review_briefing,
+    approve_human_gate, prepare_workspace, review_and_publish, validate_package,
 )
 
 def git(repo: Path, *args: str) -> str:
@@ -102,6 +102,35 @@ class ServerBatchIntakeTests(unittest.TestCase):
                     briefing=briefing, project_root=project, batch_range="CH001_CH005",
                 )
             self.assertIn("HUMAN_APPROVAL_CHAPTER_CHAR_COUNT_MISMATCH",str(ctx.exception))
+
+    def test_machine_check_blocks_four_of_five_comma_title_templates(self):
+        with tempfile.TemporaryDirectory() as td:
+            project=Path(td)/"Book"
+            draft=project/"草稿"
+            draft.mkdir(parents=True)
+            titles=[
+                "冷清街，没人来",
+                "武士照，客人来了",
+                "下雨了，摊子乱了",
+                "二十个孩子，等着拍",
+                "王子躲起来了",
+            ]
+            paths=[]
+            for number,title in enumerate(titles,start=31):
+                p=draft/f"CH{number:03d}_{title}.md"
+                p.write_text(f"# 第{number}章 {title}\n\n正文事件推进。\n",encoding="utf-8")
+                paths.append(p)
+            with patch(
+                "scripts.novel_automation.server_batch_intake.scan_ai_texture",
+                return_value={"result":"PASS","hard_findings":[]},
+            ):
+                _,_,reasons=_machine_check(
+                    project_root=project,draft_paths=paths,approved_until=30,
+                )
+            self.assertTrue(
+                any(code.startswith("TITLE_DIRECTORY_COMMA_TEMPLATE_CONCENTRATION") for code in reasons),
+                reasons,
+            )
 
     def test_expected_user_gates_report_blocked_not_internal_error(self):
         self.assertEqual(

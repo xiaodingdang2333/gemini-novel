@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from .ai_texture import scan_ai_texture
+from .chapter_title_gate import analyze_directory_rhythm
 from .isolated_review_resilience import run_resilient_isolated_review
 from .project_requirements import collect_project_requirements
 from .quality_extension_common import ChapterInput, _load_chapters
@@ -393,10 +394,11 @@ def _recent_formal(project_root: Path, approved_until: int) -> list[Path]:
 
 def _machine_check(*, project_root: Path, draft_paths: list[Path], approved_until: int) -> tuple[dict[str, Any], list[ChapterInput], list[str]]:
     chapters = _load_chapters(draft_paths)
+    recent_formal = _recent_formal(project_root, approved_until)
     scan = scan_ai_texture(
         project_root=project_root,
         candidate_chapters=chapters,
-        recent_formal_paths=_recent_formal(project_root, approved_until),
+        recent_formal_paths=recent_formal,
     )
     reasons: list[str] = []
     if scan.get("result") != "PASS":
@@ -405,6 +407,12 @@ def _machine_check(*, project_root: Path, draft_paths: list[Path], approved_unti
     audit_dir.mkdir(parents=True, exist_ok=True)
     range_name = f"{chapters[0].chapter}_{chapters[-1].chapter}"
     _write_json(audit_dir / f"AI_TEXTURE_SCAN_{range_name}.json", scan)
+
+    recent_titles = [path.stem.split("_", 1)[1] for path in recent_formal[-4:] if "_" in path.stem]
+    current_titles = [chapter.path.stem.split("_", 1)[1] for chapter in chapters if "_" in chapter.path.stem]
+    title_rhythm = analyze_directory_rhythm(recent_titles + current_titles)
+    _write_json(audit_dir / f"TITLE_DIRECTORY_RHYTHM_{range_name}.json", title_rhythm)
+    reasons.extend(str(code) for code in title_rhythm.get("blocking_reasons", []))
     return scan, chapters, list(dict.fromkeys(reasons))
 
 
