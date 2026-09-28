@@ -39,7 +39,13 @@
     "maintain_batch_local_memory_after_each_chapter": true,
     "later_chapter_reads_prior_unsubmitted_chapter_and_batch_local_memory": true,
     "may_continue_beyond_five_before_server_pass": false,
-    "may_modify_after_server_findings": true
+    "may_modify_after_server_findings": true,
+    "remote_review_wait_mode": "ONE_SHOT_START_OR_ONE_SHOT_STATUS_ONLY",
+    "foreground_sleep_or_delayed_status_poll": "FORBIDDEN",
+    "continuous_read_process_output_polling": "FORBIDDEN",
+    "max_review_status_reads_per_assistant_response": 1,
+    "after_background_review_start": "RETURN_CONTROL_TO_USER_IMMEDIATELY",
+    "must_not_hold_web_reply_open_while_review_running": true
   },
   "server": {
     "review_workspace": "ONE_DETACHED_LOCAL_WORKTREE_PER_NOVEL_BASED_ON_APPROVED_ORIGIN_MAIN",
