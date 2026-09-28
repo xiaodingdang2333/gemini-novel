@@ -501,7 +501,7 @@ def _build_review_packet(
     max_targeted_rechecks: int | None = None, changed_chapters: list[str] | None = None,
     four_zero_project: bool = False, formal_directory: str = "正文",
 ) -> dict[str, Any]:
-    text_parts = [f"\n\n<!-- {chapter.chapter} -->\n\n{chapter.text.strip()}\n" for chapter in chapters]
+    text_parts = [f"\n\n---\n\n{chapter.text.strip()}\n" for chapter in chapters]
     (temp_root / "ANONYMIZED_TEXT.md").write_text("".join(text_parts), encoding="utf-8")
     review_profile = _review_profile(chapters, four_zero_project, review_reason)
     instruction_text = _review_instruction(
