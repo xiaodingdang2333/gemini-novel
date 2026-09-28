@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.novel_automation.length_contract import count_english_words, load_length_contract
 from scripts.novel_quality_runtime.retrospective_above_maximum_review import validate_review
 from scripts.novel_quality_runtime.workflow_common import compute_metrics
+from scripts.novel_quality_runtime.quality_priority_length_exception import valid_quality_priority_length_exception
 
 
 def fail(code: str, detail: object = None) -> None:
@@ -185,6 +186,7 @@ def main() -> None:
             minimum, maximum, source = get_length_contract(contract)
             measured = body_non_whitespace_chars(prose)
         bundle_path = evidence_path(project, chapter)
+        bundle: dict = {}
         bundle_numeric_ok = False
         bundle_measured = None
         if bundle_path.is_file():
@@ -193,11 +195,14 @@ def main() -> None:
             metrics = numeric.get("metrics") or {}
             bundle_measured = metrics.get("body_chars_non_whitespace")
             bundle_numeric_ok = bundle_measured == measured
-        result = "PASS" if minimum <= measured <= maximum and bundle_numeric_ok else "BLOCKED"
+        prose_sha = sha256_file(prose)
+        within_length = minimum <= measured <= maximum
+        quality_length_exception = valid_quality_priority_length_exception(bundle, prose_sha)
+        result = "PASS" if (within_length or quality_length_exception) and bundle_numeric_ok else "BLOCKED"
         reasons = []
-        if measured < minimum:
+        if measured < minimum and not quality_length_exception:
             reasons.append("BELOW_MINIMUM")
-        if measured > maximum:
+        if measured > maximum and not quality_length_exception:
             review_path = project / "audits" / f"{chapter}_RETROSPECTIVE_ABOVE_MAXIMUM_REVIEW.json"
             review_ok = False
             review_owner_required = False
@@ -243,6 +248,7 @@ def main() -> None:
             "length_exception_ref": (f"audits/{chapter}_CANDIDATE_LENGTH_EXCEPTION_20260729.json" if (project / "audits" / f"{chapter}_CANDIDATE_LENGTH_EXCEPTION_20260729.json").is_file() else None),
             "evidence_bundle_present": bundle_path.is_file(),
             "evidence_exact_metrics_match": bundle_numeric_ok,
+            "quality_priority_length_exception_applied": bool(quality_length_exception and not within_length),
             "historical_above_maximum_review": (
                 (project / "audits" / f"{chapter}_RETROSPECTIVE_ABOVE_MAXIMUM_REVIEW.json").relative_to(project).as_posix()
                 if (project / "audits" / f"{chapter}_RETROSPECTIVE_ABOVE_MAXIMUM_REVIEW.json").is_file() else None

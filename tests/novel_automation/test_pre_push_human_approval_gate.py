@@ -84,6 +84,62 @@ class PrePushHumanApprovalGateTests(unittest.TestCase):
             self.assertEqual(validate_update(repo, base, head), [])
 
 
+    def test_allows_short_quality_pass_with_exact_human_length_exception(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            repo, base = self.make_repo(Path(td))
+            formal = repo / "novels/测试书/正文"
+            target = formal / "CH001_旧版.md"
+            body = "短，但内容完整。"
+            target.write_text(f"# 第一章\n\n{body}\n", encoding="utf-8")
+            sha = hashlib.sha256(target.read_bytes()).hexdigest()
+
+            evidence = repo / "novels/测试书/evidence/CH001/CHAPTER_EVIDENCE_BUNDLE.json"
+            evidence.parent.mkdir(parents=True)
+            evidence.write_text(json.dumps({
+                "numeric": {
+                    "metrics": {"body_chars_non_whitespace": len(body)},
+                    "quality_priority_length_exception": {
+                        "result": "PASS",
+                        "exact_formal_sha256": sha,
+                        "human_approved": True,
+                        "machine_issued": False,
+                        "semantic_review_pass": True,
+                        "rejected_padding_options": True,
+                        "quality_degradation_risk": True,
+                    },
+                },
+            }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+            receipt = repo / "novels/测试书/audits/HUMAN_BATCH_APPROVAL_CH001_CH005.json"
+            receipt.parent.mkdir(parents=True)
+            receipt.write_text(json.dumps({
+                "schema_version": "1.0",
+                "result": "APPROVED",
+                "batch_range": "CH001_CH005",
+                "chapter_sha256": {"CH001": sha},
+                "briefing": {
+                    "previous_story_summary": "此前剧情摘要足够完整，用于说明当前人物和冲突所处的位置。",
+                    "current_five_chapters": [{
+                        "chapter": "CH001",
+                        "title": "第一章",
+                        "summary": "这一章虽然较短，但完整发生了事件、选择和结果，没有为了字数重复扩写。",
+                        "actual_char_count": len(body),
+                    }],
+                    "next_five_plan": "后续规划承接当前结果继续推进，不通过重复内容补足字数。",
+                },
+                "user_confirmation": {
+                    "result": "APPROVED",
+                    "explicit": True,
+                    "review_package_displayed_before_confirmation": True,
+                    "confirmation_text": "用户确认质量达标，仅字数较少，不要求凑字扩写。",
+                },
+            }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+            git(repo, "add", "-A")
+            git(repo, "commit", "-qm", "approve short quality chapter")
+            head = git(repo, "rev-parse", "HEAD")
+            self.assertEqual(validate_update(repo, base, head), [])
+
     def test_allows_exact_text_bound_to_explicit_human_approval(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             repo, base = self.make_repo(Path(td))

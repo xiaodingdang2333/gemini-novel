@@ -8,6 +8,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from scripts.novel_quality_runtime.quality_priority_length_exception import valid_quality_priority_length_exception
+
 ZERO_SHA = "0" * 40
 FORMAL_RE = re.compile(r"^(novels/[^/]+)/正文/(CH\d{3})_[^/]+\.md$")
 
@@ -86,6 +90,14 @@ def _chapter_length_check(repo: Path, commit: str, project: str, chapter: str, p
         lines = lines[1:]
     measured = len(re.sub(r"\s+", "", "".join(lines)))
     if measured < minimum or measured > maximum:
+        bundle_path = f"{project}/evidence/{chapter}/CHAPTER_EVIDENCE_BUNDLE.json"
+        try:
+            bundle = _json_at(repo, commit, bundle_path)
+        except Exception:
+            bundle = {}
+        prose_sha = hashlib.sha256(raw).hexdigest()
+        if valid_quality_priority_length_exception(bundle, prose_sha):
+            return None
         return f"CHAPTER_LENGTH_OUT_OF_RANGE:{project}:{chapter}:measured={measured}:min={minimum}:max={maximum}"
     return None
 

@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from scripts.novel_quality_runtime.quality_priority_length_exception import valid_quality_priority_length_exception
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -96,18 +97,7 @@ def valid_length(metrics: dict[str, Any], length: dict[str, Any], bundle: dict[s
     body_chars = int(metrics["body_chars_non_whitespace"])
     if minimum <= body_chars <= maximum:
         return True
-    exception = (bundle.get("numeric") or {}).get("quality_priority_length_exception")
-    if not isinstance(exception, dict):
-        return False
-    return all([
-        exception.get("result") == "PASS",
-        exception.get("exact_formal_sha256") == prose_sha,
-        exception.get("human_approved") is True,
-        exception.get("machine_issued") is False,
-        bool(exception.get("semantic_review_pass")),
-        bool(exception.get("rejected_padding_options")),
-        bool(exception.get("quality_degradation_risk")),
-    ])
+    return valid_quality_priority_length_exception(bundle, prose_sha)
 
 
 def current_start_chapter(state: dict[str, Any]) -> int:
