@@ -320,7 +320,6 @@
       "chat_background_job_required": true,
       "background_job_module": "scripts.novel_automation.isolated_review_job",
       "background_job_heartbeat_seconds": 10,
-      "synchronous_remote_polling_forbidden": true,
       "duplicate_background_start_result": "ALREADY_RUNNING",
       "policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
       "preferred_codex_path_requires": [
@@ -332,10 +331,17 @@
         "read_only_reviewer"
       ],
       "web_fallback_path_requires": [],
-      "foreground_sleep_polling_forbidden": true,
-      "delayed_status_command_forbidden": true,
-      "max_status_reads_per_assistant_response": 1,
-      "after_background_start_must_return_control": true
+      "max_status_reads_per_assistant_response": "UNTIL_TERMINAL",
+      "after_background_start_must_return_control": false,
+      "remote_review_process_must_be_background": true,
+      "continuous_read_process_output_polling_forbidden": true,
+      "remote_shell_sleep_polling_forbidden": true,
+      "web_status_poll_interval_seconds": 120,
+      "web_status_polling_required_until_terminal": true,
+      "after_background_start_must_keep_polling": true,
+      "revision_required_action": "WEB_MINIMAL_REVISION_RESUBMIT_AND_RESUME_POLLING",
+      "only_normal_stop_status": "PASS_AWAITING_HUMAN_APPROVAL",
+      "duplicate_background_start_forbidden": true
     },
     "ENGLISH_NATIVE_REVIEW": {
       "before": "FORMAL_PROMOTION",

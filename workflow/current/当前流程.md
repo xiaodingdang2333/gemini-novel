@@ -194,13 +194,20 @@ review workspace 中的候选正文在 PASS 前保持**未提交、未 push**状
 
 无论小说、项目或章节窗口是否不同，整台生产服务器同一时刻最多只允许 **1 个** context-isolated GPT-6 Luna/max 强审进程。启动强审前必须先获取服务器全局非阻塞 flock；若已有其他小说或窗口持锁，本次直接返回 REVIEW_GLOBAL_BUSY，不得启动第二个 Codex 审核进程。项目/窗口级去重锁继续保留，作为第二层防重。该门禁属于资源安全硬门禁，不得因不同小说、不同会话或人工“继续”而绕过。
 
-### 服务器隔离强审会话脱钩硬门禁
+### 服务器隔离强审会话脱钩 + 网页两分钟自动轮询硬门禁
 
-网页 ChatGPT / Remote Desktop Commander 不得把 Luna/max 隔离强审作为长时间同步终端会话持有，也不得通过连续 `read_process_output` 空轮询等待 Codex 输出。所有可能超过 10 秒的隔离强审必须使用 `scripts.novel_automation.isolated_review_job` 后台任务入口：`start` 只负责原子启动并立即返回任务状态，`status` 读取持久状态；worker 独立执行真实强审。
+网页 ChatGPT / Remote Desktop Commander 不得把 Luna/max 隔离强审作为前台 Codex 子进程长期占住，也不得通过连续 `read_process_output` 等待模型输出。所有可能超过 10 秒的隔离强审必须使用 `scripts.novel_automation.isolated_review_job` 后台任务入口：`start` 只负责原子启动一次，worker 独立执行真实强审，网页只用 `status` 读取持久状态。
+
+**五章一旦送入服务器审核，网页必须保持当前生产链，每隔 120 秒读取一次 `status`，直到出现终态。** 这 120 秒由网页/会话层计时；禁止在服务器上用 `sleep 120; ... status`、延迟 shell 或持续 `read_process_output` 占住远程进程。轮询期间不得重复调用 `start`，同一审核只能有一个 worker。
+
+- `STARTING` / `RUNNING`：120 秒后继续读取 `status`；
+- `REVISION_REQUIRED` / `CROSS_WINDOW_REVISION_REQUIRED`：网页立即读取 findings/evidence，在当前写作上下文做最小整改，重新提交同一批次并启动新的审核，然后恢复每 120 秒轮询；
+- 可恢复的 `REVIEW_GLOBAL_BUSY`、heartbeat/worker 异常：按状态语义等待、清理或恢复后继续，不把它当作人工停点；
+- `PASS_AWAITING_HUMAN_APPROVAL`：这是正常生产链**唯一必须停下来等待用户**的节点；网页立即展示前情、五章逐章简介+每章实际字数、后五章规划，等待人工确认。
 
 后台任务每 10 秒更新 heartbeat，并记录 PID、阶段、最终 reasons/evidence。同一项目同一章节范围重复启动时，若原 worker 仍存活必须返回 `ALREADY_RUNNING`，不得再开第二个任务；服务器级 `REVIEW_GLOBAL_BUSY` 与项目/范围锁继续作为底层双保险。若状态仍显示 RUNNING/STARTING 但 PID 已消失，`status` 必须标记 `REVIEW_JOB_WORKER_NOT_RUNNING`，禁止把“无输出”误判为仍在正常审核。
 
-会话侧只允许“启动一次 + 按需读取状态”；不得为了等结果把一次工具调用或连续轮询占住整个回复。尤其禁止使用 sleep N; ... status、延迟 shell、连续 read_process_output 或任何等价方式把后台审核重新变成前台等待；同一条助手回复最多读取一次审核状态。启动后台审核后必须立即把控制权还给用户，服务器任务本身不依赖当前聊天连接存活。
+因此从“提交服务器审核”到“人工审阅包”之间不再依赖用户重复发送“继续”。网页应自动完成：**120 秒轮询 → 读取结果 → 有问题则整改重审 → 继续轮询 → PASS 后才停到人工确认。**
 
 - 重切分/合章后若当前窗口只剩 1–4 章尾批，仍按 4.2.0 当前本地强审执行；不得退回历史十章兼容审查，也不得仅因不足五章/十章而阻断。
 
