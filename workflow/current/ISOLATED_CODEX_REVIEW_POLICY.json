@@ -3,7 +3,7 @@
   "workflow_version": "4.2.0",
   "policy_id": "ISOLATED_CODEX_REVIEW",
   "runtime_policy_version": "isolated-codex-review-2.0.0-macro-auditable",
-  "purpose": "Run one independent strong review for every exact five-chapter server batch after deterministic checks pass; the reviewer is read-only and Git is written only after PASS.",
+  "purpose": "Run one independent strong review for each current 4.2 local batch. Normal production uses exact five-chapter batches; a rechaptered terminal tail may contain 1-4 chapters and remains on the current 4.2 profile.",
   "preferred_reviewer": "SERVER_CODEX_CONTEXT_ISOLATED",
   "isolation_boundary": {
     "type": "WRAPPER_CONTROLLED_INPUT_CONTEXT",

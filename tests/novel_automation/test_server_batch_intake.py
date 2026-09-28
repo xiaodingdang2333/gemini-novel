@@ -141,6 +141,32 @@ class ServerBatchIntakeTests(unittest.TestCase):
         )
         self.assertEqual(_classify_batch_error("GIT_FAILED:push:x"), "INTERNAL_ERROR")
 
+    def test_human_briefing_accepts_exact_two_chapter_rechapter_tail(self):
+        with tempfile.TemporaryDirectory() as td:
+            project=Path(td)
+            formal=project/"正文"
+            formal.mkdir(parents=True)
+            rows=[]
+            for number in (26,27):
+                chapter=f"CH{number:03d}"
+                prose=formal/f"{chapter}_测试.md"
+                prose.write_text(f"# {chapter} 测试\n\n这是一段完整但由重切分形成的尾批正文。\n", encoding="utf-8")
+                rows.append({
+                    "chapter":chapter,
+                    "title":f"{chapter} 测试",
+                    "summary":"这一章有明确事件、选择和结果，并承接上一章继续推进主线。",
+                    "actual_char_count":len("这是一段完整但由重切分形成的尾批正文。"),
+                })
+            _validate_human_review_briefing(
+                briefing={
+                    "previous_story_summary":"前情摘要足够完整，能够说明人物状态、主线进度以及当前未解决的问题。",
+                    "current_five_chapters":rows,
+                    "next_five_plan":"后续将从新的章节编号继续推进主线，并恢复正常每五章一批的生产节奏。",
+                },
+                project_root=project,
+                batch_range="CH026_CH027",
+            )
+
     def test_expected_range_is_exact_five(self):
         self.assertEqual(_expected_chapters(30),["CH031","CH032","CH033","CH034","CH035"])
 

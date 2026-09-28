@@ -370,8 +370,11 @@ def run_quality_policy_rebaseline_window(
     if start < 1 or start > formal_until or (start - 1) % 5 != 0:
         raise ValueError("QUALITY_POLICY_REBASELINE_WINDOW_START_INVALID")
     end = min(start + 4, formal_until)
-    if end - start + 1 != 5:
-        raise ValueError("QUALITY_POLICY_REBASELINE_WINDOW_MUST_BE_EXACT_FIVE")
+    window_size = end - start + 1
+    if window_size < 1 or window_size > 5:
+        raise ValueError("QUALITY_POLICY_REBASELINE_WINDOW_SIZE_INVALID")
+    if window_size != 5 and end != formal_until:
+        raise ValueError("QUALITY_POLICY_REBASELINE_PARTIAL_WINDOW_MUST_BE_TERMINAL")
 
     _require_previous_human_rebaseline_approval(project_root, start)
 

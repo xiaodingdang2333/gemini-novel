@@ -87,8 +87,10 @@ def _validate_human_review_briefing(*, briefing: dict[str, Any], project_root: P
         raise BatchIntakeError("HUMAN_APPROVAL_BATCH_RANGE_INVALID")
     start_num, end_num = int(match.group(1)), int(match.group(2))
     expected = [f"CH{number:03d}" for number in range(start_num, end_num + 1)]
+    if not (1 <= len(expected) <= BATCH_SIZE):
+        raise BatchIntakeError("HUMAN_APPROVAL_BATCH_RANGE_SIZE_INVALID")
     rows = briefing.get("current_five_chapters")
-    if not isinstance(rows, list) or len(rows) != BATCH_SIZE:
+    if not isinstance(rows, list) or len(rows) != len(expected):
         raise BatchIntakeError("HUMAN_APPROVAL_CHAPTER_SUMMARIES_INVALID")
     if [str(row.get("chapter") or "") for row in rows if isinstance(row, dict)] != expected:
         raise BatchIntakeError("HUMAN_APPROVAL_CHAPTER_SUMMARY_ORDER_INVALID")
@@ -236,8 +238,17 @@ def prepare_workspace(*, source_repo: Path, runner_root: Path, project_id: str) 
     state = _json(source_repo / project_path / STATE_REL)
     _require_previous_human_gate_clear(state)
     approved = _approved_until(state)
-    if approved % BATCH_SIZE != 0:
-        raise BatchIntakeError(f"APPROVED_BOUNDARY_NOT_MULTIPLE_OF_FIVE:{approved}")
+    try:
+        batch_anchor = int(state.get("five_chapter_batch_anchor", 1) or 1)
+    except (TypeError, ValueError) as exc:
+        raise BatchIntakeError("FIVE_CHAPTER_BATCH_ANCHOR_INVALID") from exc
+    if batch_anchor < 1:
+        raise BatchIntakeError("FIVE_CHAPTER_BATCH_ANCHOR_INVALID")
+    boundary_base = batch_anchor - 1
+    if approved < boundary_base or (approved - boundary_base) % BATCH_SIZE != 0:
+        raise BatchIntakeError(
+            f"APPROVED_BOUNDARY_NOT_ON_FIVE_CHAPTER_CADENCE:{approved}:anchor={batch_anchor}"
+        )
     workspace, marker_path, result_path = _workspace_paths(runner_root, project_id)
     if result_path.is_file():
         pending = _json(result_path)
