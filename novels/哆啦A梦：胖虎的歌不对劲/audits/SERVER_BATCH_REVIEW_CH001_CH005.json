@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "4.2.0",
+  "project_id": "FANQIE-MALE-DORAEMON-GIAN-20260916-R1",
+  "range": "CH001_CH005",
+  "base_main_commit": "42bf966d686f9089bee38640369cb18a247fcc4e",
+  "chapter_sha256": {
+    "CH001": "2a3f46a9c83c2df93a64fbdaf89f0af81302cc811927e8911bc36bebd349098c",
+    "CH002": "67c4cc4390f6371194fcfac7f6d7c30350ce75d6b83d7b0017e0d26047c9fb87",
+    "CH003": "017e5b3f34d789478c5757ec1f6d971386114b65a67b4f799bf702152602a906",
+    "CH004": "77985def2ccdea284df1ad3acab2ff6757e7674f1044c989bd6d543c7de8b4ef",
+    "CH005": "80fee92fa3215e80c3dc493c4faa192fce17ad9fa442679112206f8e65b366a8"
+  },
+  "machine_check": "PASS",
+  "isolated_review": {
+    "ref": "audits/ISOLATED_REVIEW_WARNING_ONLY_NORMALIZATION_CH001_CH005.json",
+    "sha256": "3cf491f435cd867529a33010f6b7909587f6cd920ce36650812485175388b813",
+    "result": "PASS",
+    "review_reason": "SERVER_FIVE_CHAPTER_BATCH_CH001_CH005",
+    "executor": "codex-cli-0.156.1:gpt-6-luna:reasoning-max",
+    "reviewer_type": "SERVER_CODEX_CONTEXT_ISOLATED",
+    "warning_only_normalization": true,
+    "source_review_ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH005.json",
+    "source_review_sha256": "4554980820575292c248a0ce2a3d06a2de27ee11e552910eabf27fd48fb04e6d"
+  },
+  "cross_window_review": {
+    "result": "NOT_DUE",
+    "triggers": []
+  },
+  "result": "PASS",
+  "reviewed_at": "2026-09-29T12:26:02.462075+00:00"
+}

@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "receipt_type": "ISOLATED_REVIEW_WARNING_ONLY_NORMALIZATION",
+  "source_review": {
+    "ref": "audits/ISOLATED_CODEX_REVIEW_CH001_CH005.json",
+    "sha256": "4554980820575292c248a0ce2a3d06a2de27ee11e552910eabf27fd48fb04e6d",
+    "result": "TARGETED_REVISION_REQUIRED"
+  },
+  "reviewer_type": "SERVER_CODEX_CONTEXT_ISOLATED",
+  "executor": "codex-cli-0.156.1:gpt-6-luna:reasoning-max",
+  "review_reason": "SERVER_FIVE_CHAPTER_BATCH_CH001_CH005",
+  "range": "CH001_CH005",
+  "batch_sha256": "9d3472b916f7f620f415847f9d12ac1c38e461aaa5eb2d93fd3d9a546b542072",
+  "chapter_sha256": {
+    "CH001": "2a3f46a9c83c2df93a64fbdaf89f0af81302cc811927e8911bc36bebd349098c",
+    "CH002": "67c4cc4390f6371194fcfac7f6d7c30350ce75d6b83d7b0017e0d26047c9fb87",
+    "CH003": "017e5b3f34d789478c5757ec1f6d971386114b65a67b4f799bf702152602a906",
+    "CH004": "77985def2ccdea284df1ad3acab2ff6757e7674f1044c989bd6d543c7de8b4ef",
+    "CH005": "80fee92fa3215e80c3dc493c4faa192fce17ad9fa442679112206f8e65b366a8"
+  },
+  "requirements_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "review_policy_sha256": "01aa8ce2bf2a9db8b227acdc38735e41e22ed9fd85c03794ae840e3a888396b5",
+  "review_runtime_sha256": "532ceca680129bfee2bf4bda00325af8e690285d732f6f8241e1be16385f3de4",
+  "review_instruction_contract_sha256": "e11eeb88bef38e4bcbaeb8f31480235bdbaf7b753788e129b9a3dbb3ee315183",
+  "review_context_sha256": "b9b5157dfa4e9837bcc89306c5913522f6d504d524d2344c8f8222d83ffa8ac8",
+  "review_contract_sha256": "3cbad5e36ca601b19aa94511368799ca2a93e71c08d855b2fb5f472a4a6daca5",
+  "review_instruction_sha256": "e11eeb88bef38e4bcbaeb8f31480235bdbaf7b753788e129b9a3dbb3ee315183",
+  "review_mode": "FULL_REVIEW",
+  "result": "PASS",
+  "dimensions": {
+    "promise_delivery": {
+      "result": "WARNING",
+      "findings": [
+        "阶段期待是弄清歌声异常和收集录音的人，并看胖虎能否继续争取正常舞台。本批通过录音被抢、明确的“七秒”、匿名纸条、公共音响误播及美咲的声音逐步推进；胖虎切断播放、失去演出机会、取回录音并决定保护另一名声源，形成实质兑现。幕后身份、七秒缘由和美咲是否知情可自然留待后续：现有事件尚不足以回答，且反复播放会侵犯她的隐私。读者此时会相信录音被人为收集、会担心复制声音也能造成影响；下一期待转向找到美咲并反击，衔接自然。另有一项简介承诺尚未落地：锁定简介写到未来检测仪发现异常结构及22世纪资料库的受限警告，本批没有出现相关装置或提示。"
+      ]
+    },
+    "causality_progression": {
+      "result": "WARNING",
+      "findings": [
+        "五章均有事件状态变化：异常演唱并失去录音；追捕失败但得到七秒线索；受威胁后仍争取舞台并设定条件；误播引发现场事故且胖虎放弃演出追人；取回录音并转向保护美咲。因果链清楚，外部人物主动制造压力，规则展示都依附事件。CH003—CH004的日期提示可能冲突，需统一。"
+      ]
+    },
+    "character_agency": {
+      "result": "PASS",
+      "findings": [
+        "胖虎持续先行动并承担代价：追人、救下大雄、坚持练歌、拒绝只唱七秒、拔掉音响插头、放弃舞台追击，最后选择保住磁带而非继续追人。伙伴分别承担保护听众、看管证据、阻止危险追逐等作用。"
+      ]
+    },
+    "subtext_and_reality": {
+      "result": "PASS",
+      "findings": [
+        "胖虎想被认可与害怕别人受影响两条心思落在具体行动上；朋友给出的唱功评价仍然诚实，没有把难听的歌声洗成超能力。演出被取消、公众误会和另一名女孩的声音被擅自播放都有现实后果。"
+      ]
+    },
+    "ai_texture": {
+      "result": "WARNING",
+      "findings": [
+        "CH004在两次相近的内心铺陈中重复“节目以后还能唱”，并两次解释他为追人放弃节目，削弱了选择瞬间的锐度。其余文字大体由动作和现场反应推进，未见生产流程语言。"
+      ]
+    },
+    "non_replaceability": {
+      "result": "PASS",
+      "findings": [
+        "异常能力与胖虎过去强迫别人听歌、渴望真实认可的矛盾直接相连；他用拔线阻止误播、尊重他人是否愿意被听见，体现了角色特有的成长方向。"
+      ]
+    },
+    "long_range_continuity": {
+      "result": "PASS",
+      "findings": [
+        "本批与VOL01_STAGE01及前十万字剧情引擎相符：由私人录音扩大到公共场所误播，再引出第二名声源；七秒缘由、幕后身份和声源收集目的仍是明确的后续任务。白名单没有历史正文或旧章线索可供更早期对照，当前未见与已提供设定冲突。"
+      ]
+    },
+    "foreshadowing_and_open_tasks": {
+      "result": "PASS",
+      "findings": [
+        "灰衣人的持续跟踪、只取七秒、熟知胖虎的演出安排，以及录音中的女孩声音共同铺设了收集声源的主线。尚未回收项包括幕后身份、七秒长度缘由、美咲是否知情及其后续选择，均有本批因果支撑，适合延后。"
+      ]
+    },
+    "character_relationship_and_knowledge_consistency": {
+      "result": "PASS",
+      "findings": [
+        "众人只从现场、追逐和一次受限播放中得知已展示的信息；他们没有擅自断定美咲知情。静香先安置受影响的孩子，小夫注意磁带剪口和设备，哆啦A梦控制风险，大雄虽害怕仍跟上，反应符合资料卡设定。"
+      ]
+    },
+    "pacing_and_repetition": {
+      "result": "WARNING",
+      "findings": [
+        "五章没有连续两章以查资料或规则验证为主体且缺少事件；CH003训练段同时承接威胁、节目机会和胖虎的主动选择，未形成独立实验章。整体事件递进和兑现充足，但CH004重复铺陈放弃舞台的决定，可压缩一次。"
+      ]
+    },
+    "originality_and_source_contamination": {
+      "result": "PASS",
+      "findings": [
+        "在提供的正文与白名单中，除使用指定同人角色和世界观外，未见可识别的受保护作品段落复制或来源污染迹象。"
+      ]
+    },
+    "fandom_character_fidelity": {
+      "result": "PASS",
+      "findings": [
+        "胖虎的自尊、强势和对认可的渴望，与愿意接受具体批评后继续练习并存；大雄的害怕、小夫的敏锐、静香对受影响者的关心及哆啦A梦对道具使用的克制均符合角色卡。"
+      ]
+    },
+    "chapter_title_quality": {
+      "result": "PASS",
+      "findings": [
+        "目录并排为《胖虎一开口，全场突然安静》《那盘磁带被人抢走了》《这次他偏要好好唱》《台上响起了另一个胖虎》《录音里多了一个女孩》。标题分别抓住异常、失窃、意愿、误播和新声源，句式并未四章以上重复同一表面模板，也没有明显剧透或摘要腔。"
+      ]
+    }
+  },
+  "structural_audit": {
+    "chapter_ledger": [
+      {
+        "chapter": "CH001",
+        "dominant_mode": "EVENT_CONFLICT",
+        "structural_signature": "EXTERNAL_EVENT_REACTION_DECISION",
+        "material_event": "胖虎的歌令现场多人短暂停顿；灰衣人随后拿走录音带，胖虎追出空地。",
+        "story_state_change": "故事从唱歌笑料转为有异常反应、有人主动盯上录音的现实悬案。",
+        "external_pressure": "现场家长质疑异常；灰衣人先索要、后偷走磁带。",
+        "irreversible_or_relationship_consequence": "录音失窃，胖虎失去对自己声音的控制，公民馆负责人开始顾虑后续演出。",
+        "reader_payoff": "读者看到可观察的同步反应，并确认有人有目的地要这段录音。",
+        "deletion_test": "MATERIAL_CHANGE",
+        "production_metadata_leakage": false
+      },
+      {
+        "chapter": "CH002",
+        "dominant_mode": "EVENT_CONFLICT",
+        "structural_signature": "CONFLICT_CHOICE_CONSEQUENCE",
+        "material_event": "追捕失败，灰衣人逃走；其包中掉出剪下的短磁带和剪刀，且他失言只要“前面七秒”。胖虎决定次日继续练歌。",
+        "story_state_change": "失窃从普通偷窃升级为针对特定短片段的预谋；胖虎仍选择争取唱歌。",
+        "external_pressure": "灰衣人逃离并留下意图线索；负责人考虑是否继续给胖虎演出机会。",
+        "irreversible_or_relationship_consequence": "胖虎在救下险些被三轮车撞到的大雄时失去追捕机会；两人仍一同回到公民馆。",
+        "reader_payoff": "“七秒”成为明确谜团，胖虎把偷录与自己的唱功区分开。",
+        "deletion_test": "MATERIAL_CHANGE",
+        "production_metadata_leakage": false
+      },
+      {
+        "chapter": "CH003",
+        "dominant_mode": "TRAINING_EXPERIMENT",
+        "structural_signature": "CONFLICT_CHOICE_CONSEQUENCE",
+        "material_event": "胖虎开始跟节拍器练歌，收到灰衣人关于次日七秒演唱的纸条，并接受明日舞台位置但提出音响与伴奏条件。",
+        "story_state_change": "胖虎从单纯追问失窃原因，转为带着边界主动上台；威胁已指向他的日常生活。",
+        "external_pressure": "灰衣人找到胖虎家人并探问演出安排；公民馆提供限时舞台机会。",
+        "irreversible_or_relationship_consequence": "胖虎公开承诺演唱整首并控制伴奏来源，增加自身暴露风险；他也开始听取朋友的真实评价。",
+        "reader_payoff": "练习带来有限而可信的节拍改善，匿名威胁将“七秒”带入下一场演出。",
+        "deletion_test": "MATERIAL_CHANGE",
+        "production_metadata_leakage": false
+      },
+      {
+        "chapter": "CH004",
+        "dominant_mode": "EXTERNAL_CRISIS",
+        "structural_signature": "EXTERNAL_EVENT_REACTION_DECISION",
+        "material_event": "未经许可的磁带在舞台音响中播放胖虎与女孩的声音；胖虎拔掉连接线，随后放弃自己的节目追灰衣人。",
+        "story_state_change": "声音利用不再依赖胖虎本人在场；事件从私人录音失窃升级到公共场合影响听众。",
+        "external_pressure": "灰衣人借虚假的换伴奏说法让工作人员播放磁带；家长质疑胖虎，舞台现场失序。",
+        "irreversible_or_relationship_consequence": "胖虎失去当日演出机会并承受公众误解；吉田当众替他澄清录音不是他放的。",
+        "reader_payoff": "胖虎亲手制止一次播放，并发现录音中存在另一名真实声源。",
+        "deletion_test": "MATERIAL_CHANGE",
+        "production_metadata_leakage": false
+      },
+      {
+        "chapter": "CH005",
+        "dominant_mode": "PAYOFF",
+        "structural_signature": "PAYOFF_REVERSAL_NEW_PRESSURE",
+        "material_event": "胖虎选择扑向磁带盒而不继续追人，随后只播放一次录音，得知女孩名叫美咲并停止反复聆听。",
+        "story_state_change": "团队取回关键录音，主线从保护胖虎自己的声音扩大到保护另一名可能被擅自录音的人。",
+        "external_pressure": "灰衣人以抛出磁带迫使胖虎在追人和保住录音之间选择；演出已结束，现场家长要求后续说明。",
+        "irreversible_or_relationship_consequence": "灰衣人再次逃脱；胖虎把磁带交给吉田保管，要求找到美咲前不再播放。",
+        "reader_payoff": "确认磁带混有胖虎与美咲的声音，初步获得女孩姓名，并兑现胖虎主动保护另一声源的阶段目标。",
+        "deletion_test": "MATERIAL_CHANGE",
+        "production_metadata_leakage": false
+      }
+    ],
+    "macro_repetition": {
+      "result": "PASS",
+      "repeated_pattern_chapters": [],
+      "reason": "五章依次经历异常现场与失窃、追逐失败并发现片段、受威胁下的练习与承诺、公共误播危机、取回录音后的有限确认。追逐在CH002与CH004—CH005中是连续升级的事件链，不是重复的调查流程；CH005的听录音依附于追回关键物件，且只听一次，没有形成卷宗循环。"
+    }
+  },
+  "findings": [
+    {
+      "severity": "WARNING",
+      "chapter": "CH003",
+      "location": "从“第二天下午”到“明天下午原本第四个节目临时取消”，并对照CH004开头“周日下午”",
+      "evidence": "CH002结尾约定“明天”再练；CH003发生在第二天下午，当天又约定明天下午演出；CH004则明确为周日下午。",
+      "reason": "若将CH001的周末试唱理解为周末当天，CH003次日下午及其“明天下午”会使演出落到周一，与CH004的周日下午不一致。若试唱发生在周五，现有顺序可以成立，但正文未明确这一日期，时间线容易产生两种读法。",
+      "minimal_revision": "明确CH001试唱日，并统一CH003的“第二天／明天下午”与CH004的星期提示；只需校准时间锚点。",
+      "preserve": "保留试唱后次日练习、紧接公开舞台事故的紧迫递进。"
+    },
+    {
+      "severity": "WARNING",
+      "chapter": "CH004",
+      "location": "从“灰衣男人拐上河堤”到胖虎决定追出",
+      "evidence": "同一段选择中“节目以后还能唱”出现两次，第二次前又重复说明他练习、将失去舞台以及女孩声音被擅自播放。",
+      "reason": "重复解释同一个取舍让场景停顿，削弱胖虎最终放弃演出的决断力度，也带出明显的回述感。",
+      "minimal_revision": "压缩重复的权衡铺陈，保留一次舞台代价、女孩声音的触发，以及胖虎转身追人的行动。",
+      "preserve": "保留他为保护另一声源而放弃最想要的登台机会这一不可逆选择。"
+    },
+    {
+      "severity": "WARNING",
+      "chapter": "CH001",
+      "location": "本批开篇与锁定简介对照",
+      "evidence": "简介承诺“未来检测仪”发现异常结构及“22世纪资料库”的受限警告；CH001—CH005没有出现装置、读数或相关提示。",
+      "reason": "本批已经用现场同步反应和有目的的盗录建立了悬疑，但读者尚未获得简介承诺的未来科技线索，核心科幻钩子可能显得延后。",
+      "minimal_revision": "让简介与正文的兑现顺序一致：可把一个简短的未来技术提示附着于已有事件，或调整简介使其明确指向后续揭示；无需新增独立解释章。",
+      "preserve": "保留先由真实现场事件推进、再逐步打开更大谜团的节奏。"
+    }
+  ],
+  "normalization_reason": "WARNING_ONLY_FINDINGS_WITH_NO_BLOCKED_DIMENSION_OR_MACRO",
+  "source_completed_at": "2026-09-29T12:26:02.445138+00:00",
+  "completed_at": "2026-09-29T12:26:02.456093+00:00"
+}
