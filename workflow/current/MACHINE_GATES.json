@@ -783,8 +783,21 @@
     "merge_adjacent_same_event_short_chapters_preferred_over_padding": true,
     "hard_block_codes": [
       "PADDING_ONLY_CONTENT",
-      "NARRATIVE_CARRIER_DEFICIT"
+      "NARRATIVE_CARRIER_DEFICIT",
+      "ABNORMALLY_SHORT_CHAPTER",
+      "SHORT_CHAPTER_CLUSTER_LT1500",
+      "SHORT_CHAPTER_CLUSTER_LT1800"
     ],
-    "empty_or_effectively_empty_chapter_remains_blocking": true
+    "empty_or_effectively_empty_chapter_remains_blocking": true,
+    "extreme_short_chapter_hard_review_threshold": 1200,
+    "batch_short_cluster_lt1500_count": 2,
+    "batch_short_cluster_lt1800_count": 3,
+    "short_thresholds_are_quality_anomaly_signals_not_target_lengths": true,
+    "hard_shortness_resolution": [
+      "MERGE_OR_RECHAPTER",
+      "FILL_SPECIFIC_STORY_GAP"
+    ],
+    "padding_to_cross_threshold_forbidden": true,
+    "isolated_complete_short_chapter_may_pass_only_above_extreme_threshold": true
   }
 }

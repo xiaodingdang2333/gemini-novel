@@ -326,6 +326,7 @@ def validate_package(*, workspace: Path, marker: dict[str, Any]) -> tuple[dict[s
         reasons.append(f"WEB_BATCH_CHAPTER_RANGE_INVALID:{actual}:{expected}")
 
     draft_paths: list[Path] = []
+    body_lengths: dict[str, int] = {}
     for row in rows:
         if not isinstance(row, dict):
             reasons.append("WEB_BATCH_CHAPTER_ROW_INVALID")
@@ -361,12 +362,27 @@ def validate_package(*, workspace: Path, marker: dict[str, Any]) -> tuple[dict[s
         lines = text.splitlines()
         if not lines or not lines[0].lstrip().startswith("#") or title not in lines[0]:
             reasons.append(f"TITLE_H1_MISMATCH:{chapter}")
-        # Effectively-empty-body guard only. Workflow 4.2.0 has no chapter
-        # target-length hard gate; a complete short chapter may pass.
-        if len(re.sub(r"\s+", "", "\n".join(lines[1:]))) < 200:
-            reasons.append(f"DRAFT_BODY_TOO_SHORT_OR_EMPTY:{chapter}")
+        # Quality-first length policy: no fixed target quota, but extreme
+        # shortness and short-chapter clustering are hard structural signals.
+        # Resolve by merge/rechapter or a real story gap; numeric padding is forbidden.
+        body_chars = len(re.sub(r"\s+", "", "\n".join(lines[1:])))
+        body_lengths[chapter] = body_chars
+        if body_chars < 200:
+            reasons.append(f"DRAFT_BODY_TOO_SHORT_OR_EMPTY:{chapter}:{body_chars}")
+        elif body_chars < 1200:
+            reasons.append(f"ABNORMALLY_SHORT_CHAPTER:{chapter}:{body_chars}")
         reasons.extend(_validate_fact_delta(row.get("fact_delta"), chapter))
         draft_paths.append(path)
+
+    if len(body_lengths) == BATCH_SIZE:
+        under_1500 = [(chapter, count) for chapter, count in body_lengths.items() if count < 1500]
+        under_1800 = [(chapter, count) for chapter, count in body_lengths.items() if count < 1800]
+        if len(under_1500) >= 2:
+            detail = ",".join(f"{chapter}={count}" for chapter, count in under_1500)
+            reasons.append(f"SHORT_CHAPTER_CLUSTER_LT1500:{detail}")
+        if len(under_1800) >= 3:
+            detail = ",".join(f"{chapter}={count}" for chapter, count in under_1800)
+            reasons.append(f"SHORT_CHAPTER_CLUSTER_LT1800:{detail}")
 
     status_lines = _git(workspace, "-c", "core.quotePath=false", "status", "--porcelain").splitlines()
     project_prefix = str(marker["project_path"]).rstrip("/") + "/"
