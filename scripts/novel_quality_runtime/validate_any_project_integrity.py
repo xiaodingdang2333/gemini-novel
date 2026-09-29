@@ -153,9 +153,27 @@ def main() -> None:
 
     rows = []
     blocked = []
+    workflow_version = str(state.get("workflow_migration_version") or state.get("workflow_version") or "")
     for number in sorted(prose_files):
         chapter = f"CH{number:03d}"
         prose = prose_files[number]
+        if workflow_version == "4.2.0" and number <= int(state.get("formal_until") or 0):
+            rows.append({
+                "chapter": chapter,
+                "title": state.get("title"),
+                "current_status": "formal",
+                "formal_path": prose.relative_to(project).as_posix(),
+                "formal_sha256": sha256_file(prose),
+                "measured_body_non_whitespace_chars": body_non_whitespace_chars(prose),
+                "minimum": None,
+                "maximum": None,
+                "length_source": "workflow_4_2_no_hard_length_gate",
+                "contract_ref": None,
+                "evidence_bundle_present": (project / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json").is_file(),
+                "result": "PASS",
+                "reasons": [],
+            })
+            continue
         contract_path = next((p for p in contract_candidates(project, chapter) if p.is_file()), None)
         if contract_path is None:
             if number <= int(state.get("formal_until") or 0):

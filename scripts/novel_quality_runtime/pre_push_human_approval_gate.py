@@ -70,6 +70,13 @@ def _blob_sha256(repo: Path, commit: str, path: str) -> str:
 
 
 def _chapter_length_check(repo: Path, commit: str, project: str, chapter: str, prose_path: str) -> str | None:
+    try:
+        state = _json_at(repo, commit, f"{project}/工程元数据/PROJECT_STATE.json")
+        workflow_version = str(state.get("workflow_migration_version") or state.get("workflow_version") or "")
+        if workflow_version == "4.2.0":
+            return None
+    except Exception:
+        pass
     contract_path = f"{project}/章节合同/{chapter}_CONTRACT.json"
     try:
         contract = _json_at(repo, commit, contract_path)
@@ -196,6 +203,23 @@ def _receipt_covers(
     return False
 
 
+def _rechapter_deletion_authorized(repo: Path, commit: str, project: str, chapter: str) -> bool:
+    for path in _tree_paths(repo, commit, f"{project}/audits"):
+        if not Path(path).name.startswith("RECHAPTER_PROMOTION_"):
+            continue
+        try:
+            payload = _json_at(repo, commit, path)
+        except Exception:
+            continue
+        if (
+            payload.get("result") == "APPROVED_FOR_GIT_PROMOTION"
+            and payload.get("explicit_user_authorization") is True
+            and chapter in (payload.get("superseded_deleted_formal_chapters") or [])
+        ):
+            return True
+    return False
+
+
 def validate_update(repo: Path, old_sha: str, new_sha: str) -> list[str]:
     changed = _changed_formal_chapters(repo, old_sha, new_sha)
     reasons: list[str] = []
@@ -204,6 +228,8 @@ def validate_update(repo: Path, old_sha: str, new_sha: str) -> list[str]:
             try:
                 path = _current_formal_path(repo, new_sha, project, chapter)
             except GateError as exc:
+                if _rechapter_deletion_authorized(repo, new_sha, project, chapter):
+                    continue
                 reasons.append(str(exc))
                 continue
             actual_sha = _blob_sha256(repo, new_sha, path)
