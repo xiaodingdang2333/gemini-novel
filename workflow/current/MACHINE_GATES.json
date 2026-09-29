@@ -738,6 +738,30 @@
       ],
       "missing_result": "QUALITY_POLICY_REBASELINE_HUMAN_APPROVAL_REQUIRED",
       "multi_window_auto_run_forbidden": true
+    },
+    "MAINTENANCE_CODEX_SESSION_GUARD": {
+      "before": "NOVEL_WORKFLOW_OR_RUNTIME_MAINTENANCE_USING_CODEX",
+      "applies_when": [
+        "maintenance_session_uses_server_codex_cli",
+        "task_may_modify_novel_workflow_runtime_tests_or_policy"
+      ],
+      "requires": [
+        "fresh_codex_exec_not_resume",
+        "no_shared_codex_daemon",
+        "pre_attempt_git_checkpoint",
+        "single_global_maintenance_agent_lock",
+        "heartbeat_every_10_seconds",
+        "terminate_after_240_seconds_without_output_cpu_or_io_activity",
+        "at_most_one_automatic_fresh_retry",
+        "reread_current_file_after_first_patch_context_mismatch",
+        "stop_same_edit_after_second_patch_context_mismatch"
+      ],
+      "entrypoint": "scripts/maintenance/codex_guarded_exec.py",
+      "inactivity_timeout_seconds": 240,
+      "wall_timeout_seconds": 2700,
+      "max_fresh_attempts": 2,
+      "second_stall_result": "FAILED_STALLED",
+      "legacy_interactive_resume": "FORBIDDEN_FOR_NOVEL_MAINTENANCE"
     }
   },
   "creative_core_schema_ref": "workflow/current/CREATIVE_CORE.schema.json",

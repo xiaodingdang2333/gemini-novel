@@ -212,3 +212,17 @@ review workspace 中的候选正文在 PASS 前保持**未提交、未 push**状
 - 重切分/合章后若当前窗口只剩 1–4 章尾批，仍按 4.2.0 当前本地强审执行；不得退回历史十章兼容审查，也不得仅因不足五章/十章而阻断。
 
 - 若历史重切分/合章把一个既有五章窗口压缩成 1–4 章尾批，该尾批可作为一次完整人工确认窗口；确认后新生产的五章节奏从下一章重新锚定，例如批准到 CH027 后可设置 five_chapter_batch_anchor=28，后续批次为 CH028–CH032、CH033–CH037……。
+
+
+### 小说流程维护 Codex 新会话 + 卡死看门狗硬门禁
+
+上面的五章隔离强审已经后台化；**流程维护、修复脚本、改门禁、跑回归测试这类 Codex 维护任务也不得再使用长期 `codex resume --yolo` 会话。** 这类任务统一从 `scripts/maintenance/codex_guarded_exec.py` 进入，每个任务使用新的 `codex exec --no-daemon` 上下文。
+
+运行时规则：
+
+- 每次尝试前自动保存 Git checkpoint：HEAD、分支、工作区状态、tracked/staged patch 和 untracked 归档；不会 `reset`、`stash`、`clean` 或覆盖现有工作。
+- 每 10 秒写 heartbeat；若连续 **240 秒**没有 Codex JSONL 输出，同时整个进程组也没有 CPU 或 I/O 活动，则判定 `STALLED`，终止整个进程组，不能无限显示 `Working`。
+- 单次维护任务最长 45 分钟；无论卡死还是超时，都只允许 **1 次自动新会话重试**。第二次仍卡住时返回 `FAILED_STALLED` 并保留两次 checkpoint，禁止继续在同一长会话里耗下去。
+- 自动重试读取**当前磁盘真实状态**继续，不假设上一尝试已经完成任何修改。`apply_patch` / 编辑上下文第一次不匹配后必须重新读取目标文件并重新生成最小补丁；同一编辑第二次仍不匹配就停止该编辑，不再连续撞旧 patch。
+- 小说维护 Codex 全局串行；同一时间只允许一个 guarded maintenance agent，避免多个修复进程互相改同一仓库。
+- 此规则只约束小说仓库维护 Agent；五章正文强审仍使用前述 `isolated_review_job` 后台 worker + 120 秒网页状态轮询，两套机制不互相替代。

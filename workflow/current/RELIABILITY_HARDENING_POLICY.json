@@ -161,5 +161,31 @@
     "unknown_defect_status": "MAINTENANCE_REQUIRED",
     "unknown_defect_must_not_self_modify_runtime": true,
     "unrelated_project_branch_repair_forbidden": true
+  },
+  "maintenance_codex_runtime": {
+    "required_for_novel_workflow_maintenance": true,
+    "entrypoint": "scripts/maintenance/codex_guarded_exec.py",
+    "session_mode": "FRESH_CODEX_EXEC_NO_RESUME",
+    "shared_daemon": false,
+    "interactive_codex_resume_for_maintenance": "FORBIDDEN",
+    "serialized_by_global_lock": true,
+    "pre_attempt_checkpoint": [
+      "git_head",
+      "branch",
+      "working_tree_status",
+      "tracked_binary_patch",
+      "staged_binary_patch",
+      "untracked_archive"
+    ],
+    "heartbeat_seconds": 10,
+    "inactivity_timeout_seconds": 240,
+    "inactivity_definition": "NO_JSONL_OUTPUT_AND_NO_PROCESS_GROUP_CPU_OR_IO_ACTIVITY",
+    "wall_timeout_seconds": 2700,
+    "max_fresh_attempts_per_task": 2,
+    "first_stall_action": "TERMINATE_PROCESS_GROUP_CHECKPOINT_CURRENT_DISK_STATE_AND_RETRY_TASK_IN_FRESH_CODEX_EXEC",
+    "second_stall_action": "FAIL_CLOSED_AS_FAILED_STALLED_PRESERVE_CHECKPOINTS_AND_REQUIRE_NEW_BOUNDED_TASK",
+    "stale_patch_recovery": "AFTER_FIRST_CONTEXT_MISMATCH_REREAD_EXACT_CURRENT_TARGET_AND_REGENERATE_MINIMAL_PATCH; SECOND_MISMATCH_STOPS_THAT_EDIT",
+    "status_path": "/var/lib/novel-codex-guard/status.json",
+    "reason": "Prevent marathon resumed Codex contexts from silently remaining in Working after stale edits or tool failures."
   }
 }
