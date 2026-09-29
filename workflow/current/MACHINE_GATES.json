@@ -270,7 +270,9 @@
         "readability_pass",
         "exact_body_non_whitespace_metrics",
         "exact_metrics_match_current_formal_blob",
-        "length_contract_pass"
+        "length_metrics_recorded",
+        "quality_over_length_priority_pass",
+        "padding_only_content_absent"
       ],
       "estimates_forbidden": true,
       "executor_review_cannot_override_numeric_failure": true
@@ -768,5 +770,21 @@
   "book_voice_card_schema_ref": "workflow/current/BOOK_VOICE_CARD.schema.json",
   "web_session_handoff_schema_ref": "workflow/current/WEB_SESSION_HANDOFF.schema.json",
   "editorial_readiness_schema_ref": "workflow/current/EDITORIAL_READINESS_REVIEW.schema.json",
-  "chapter_title_gate_policy_ref": "workflow/current/CHAPTER_TITLE_GATE.json"
+  "chapter_title_gate_policy_ref": "workflow/current/CHAPTER_TITLE_GATE.json",
+  "chapter_length_quality_priority_4_2": {
+    "applies_to_workflow_versions": [
+      "4.2.0"
+    ],
+    "chapter_target_length_is_hard_gate": false,
+    "length_metrics_must_be_recorded": true,
+    "below_or_above_reference_range_auto_block": false,
+    "expansion_requires_specific_story_gap": true,
+    "complete_short_chapter_may_pass": true,
+    "merge_adjacent_same_event_short_chapters_preferred_over_padding": true,
+    "hard_block_codes": [
+      "PADDING_ONLY_CONTENT",
+      "NARRATIVE_CARRIER_DEFICIT"
+    ],
+    "empty_or_effectively_empty_chapter_remains_blocking": true
+  }
 }

@@ -361,6 +361,8 @@ def validate_package(*, workspace: Path, marker: dict[str, Any]) -> tuple[dict[s
         lines = text.splitlines()
         if not lines or not lines[0].lstrip().startswith("#") or title not in lines[0]:
             reasons.append(f"TITLE_H1_MISMATCH:{chapter}")
+        # Effectively-empty-body guard only. Workflow 4.2.0 has no chapter
+        # target-length hard gate; a complete short chapter may pass.
         if len(re.sub(r"\s+", "", "\n".join(lines[1:]))) < 200:
             reasons.append(f"DRAFT_BODY_TOO_SHORT_OR_EMPTY:{chapter}")
         reasons.extend(_validate_fact_delta(row.get("fact_delta"), chapter))

@@ -318,5 +318,20 @@
     "historical_prose_filter": "DO_NOT_REREAD_CHAPTER_REFS_AT_OR_AFTER_BOUNDARY",
     "future_story_stage_filter": "DO_NOT_ATTACH_STAGE_STARTING_AT_OR_AFTER_BOUNDARY",
     "audit_hash_rule": "REVIEW_CONTEXT_SHA256_BINDS_THE_FILTERED_PACKET_BYTES"
+  },
+  "chapter_length_quality_priority": {
+    "applies_to_workflow_versions": [
+      "4.2.0"
+    ],
+    "target_length_is_advisory": true,
+    "do_not_fail_only_for_below_or_above_target": true,
+    "expansion_requires_specific_missing_story_function": true,
+    "complete_short_chapter_may_pass": true,
+    "prefer_merge_when_adjacent_short_chapters_are_one_event_unit": true,
+    "hard_fail_if_padding_added_for_length": true,
+    "padding_failure_codes": [
+      "PADDING_ONLY_CONTENT",
+      "NARRATIVE_CARRIER_DEFICIT"
+    ]
   }
 }

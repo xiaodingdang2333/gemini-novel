@@ -31,7 +31,8 @@
   "semantic_companion_checks_required_in_web_review": [
     "DIALOGUE_TRANSCRIPT_MODE: mentally remove quotation marks; the scene must still retain spatial, temporal, action, relationship or consequence carriers",
     "NARRATIVE_CARRIER_DEFICIT: non-dialogue paragraphs must carry action, consequence, cognition, relationship, necessary world mechanics, effective foreshadowing or necessary atmosphere",
-    "PADDING_ONLY_CONTENT: delete decoration added only to look human, feel realistic or satisfy length when it changes no meaningful story function"
+    "PADDING_ONLY_CONTENT: delete decoration added only to look human, feel realistic or satisfy length when it changes no meaningful story function",
+    "QUALITY_OVER_LENGTH: chapter length targets are advisory in 4.2.0; expansion is allowed only for a specific story/scene/character/causal gap, never merely to reach a target count"
   ],
   "claims_forbidden": [
     "this scanner proves text was written by AI",
@@ -55,5 +56,9 @@
     ],
     "natural_in_world_reference_required": true,
     "semantic_pass_cannot_override": true
-  }
+  },
+  "hard_semantic_block_conditions": [
+    "PADDING_ONLY_CONTENT used to raise chapter length toward a target",
+    "NARRATIVE_CARRIER_DEFICIT introduced by length-driven expansion"
+  ]
 }
