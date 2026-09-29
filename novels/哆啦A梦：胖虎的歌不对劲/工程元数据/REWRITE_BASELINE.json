@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "reset_at": "2026-09-29T17:46:00+08:00",
+  "reason": "现有30章出现叙事模式迁移、卷宗化与生产语言污染；为避免增量修复导致结构和版本继续互相牵连，执行彻底重写。",
+  "legacy_range": "CH001-CH030",
+  "legacy_status": "INVALID_DELETED",
+  "reuse_policy": {
+    "old_prose": false,
+    "old_chapter_contracts": false,
+    "old_drafts": false,
+    "old_story_stage_files": false,
+    "old_fact_ledgers": false,
+    "old_reviews_and_authorizations": false,
+    "old_chapter_number_mapping": false,
+    "high_level_story_assets_only": true
+  },
+  "formal_until": 0,
+  "next_chapter": "CH001",
+  "next_action": "REBUILD_FIRST_100K_ENGINE_AND_NEW_CHAPTER_STRUCTURE",
+  "authoritative_direction": "../全书总纲.md",
+  "hard_guardrails": [
+    "正文禁止出现生产流程语言或CH编号引用",
+    "避免实验报告化",
+    "避免卷宗化",
+    "人物行动和事件优先于资料核验",
+    "不以总字数、总卷数、总章节数作为硬门禁"
+  ]
+}
