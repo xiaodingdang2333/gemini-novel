@@ -1,0 +1,2 @@
+# gemini-novel
+Create novel
