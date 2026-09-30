@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 _repo_env = os.environ.get('NOVEL_SOURCE_REPO')
-REPO = Path(_repo_env).expanduser().resolve() if _repo_env else Path('/home/admin/chatgpt-novel-production-system').resolve()
+REPO = Path(_repo_env).expanduser().resolve() if _repo_env else Path(__file__).resolve().parents[2]
 _state_env = os.environ.get('NOVEL_PARALLEL_STATE_ROOT')
 STATE_ROOT = Path(_state_env).expanduser().resolve() if _state_env else (Path.home() / '.local/state/novel-production-parallel').resolve()
 SOURCE_ROOT = STATE_ROOT / 'sources'
@@ -32,8 +32,12 @@ MIN_FREE_GIB = float(os.environ.get('NOVEL_MIN_FREE_GIB', '8'))
 MAX_USED_PERCENT = float(os.environ.get('NOVEL_MAX_USED_PERCENT', '80'))
 LOG_RETENTION_DAYS = int(os.environ.get('NOVEL_LOG_RETENTION_DAYS', '14'))
 
-for p in (STATE_ROOT, SOURCE_ROOT, RUNNER_ROOT, LOG_ROOT, SYNC_ROOT):
-    p.mkdir(parents=True, exist_ok=True)
+_bundle_authority = Path(__file__).resolve().parents[2] / 'workflow/current/TARGET_EXECUTION_AUTHORITY.json'
+LEGACY_DISABLED = (_bundle_authority.is_file()
+                   and json.loads(_bundle_authority.read_text()).get('legacy_codex_review') == 'DISABLED')
+if not LEGACY_DISABLED:
+    for p in (STATE_ROOT, SOURCE_ROOT, RUNNER_ROOT, LOG_ROOT, SYNC_ROOT):
+        p.mkdir(parents=True, exist_ok=True)
 
 
 def log(msg: str) -> None:
@@ -131,7 +135,7 @@ def origin_url() -> str:
     return value
 
 
-ORIGIN = origin_url()
+ORIGIN = '' if LEGACY_DISABLED else origin_url()
 
 
 def refresh_control() -> None:
@@ -557,6 +561,9 @@ def promote_branch(branch: str, project_path: str, validation_result: dict[str, 
 
 
 def main() -> int:
+    if LEGACY_DISABLED:
+        print(json.dumps({'result': 'BLOCKED', 'code': 'LEGACY_CODEX_SUPERVISOR_DISABLED_USE_NATIVE_AGY_BATCH'}, ensure_ascii=False))
+        return 1
     fd = SUP_LOCK.open('a+')
     try:
         fcntl.flock(fd.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)

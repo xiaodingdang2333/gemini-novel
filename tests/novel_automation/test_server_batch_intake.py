@@ -74,6 +74,24 @@ class ServerBatchIntakeTests(unittest.TestCase):
         (project/"工程元数据/AGY_BATCH_PACKAGE.json").write_text(
             json.dumps(package,ensure_ascii=False,indent=2),encoding="utf-8")
 
+    def test_invalid_project_requirements_block_before_model(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            repo, _, _ = self.make_repo(root, approved=0)
+            runner = root / "runner"
+            marker = prepare_workspace(source_repo=repo, runner_root=runner, project_id="BOOK-1")
+            workspace = Path(marker["workspace"])
+            self.write_batch(workspace, marker)
+            project = workspace / marker["project_path"]
+            chapters = _load_chapters(sorted((project / "草稿").glob("CH*.md")))
+            with patch("scripts.novel_automation.server_batch_intake._machine_check", return_value=({"result": "PASS"}, chapters, [])), \
+                 patch("scripts.novel_automation.server_batch_intake.collect_project_requirements", return_value={"blocking_reasons": ["PROJECT_REQUIREMENTS_PARSE_ERROR"]}), \
+                 patch("scripts.novel_automation.server_batch_intake.run_resilient_isolated_review") as reviewer:
+                result = review_and_publish(source_repo=repo, runner_root=runner, project_id="BOOK-1")
+                self.assertEqual(result["status"], "REVISION_REQUIRED")
+                self.assertIn("PROJECT_REQUIREMENTS_PARSE_ERROR", result["machine_check"]["reasons"])
+                reviewer.assert_not_called()
+
     def test_human_review_package_rejects_wrong_actual_char_count(self):
         with tempfile.TemporaryDirectory() as td:
             project=Path(td)/"Book"

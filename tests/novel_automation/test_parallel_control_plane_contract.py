@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import json
+import os
 import py_compile
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +13,19 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class ParallelControlPlaneContractTests(unittest.TestCase):
+    def test_native_bundle_blocks_legacy_supervisor_despite_inherited_source(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            state = Path(td) / "legacy-state"
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "server-integration/runtime/novel-parallel-supervisor.py")],
+                env={**os.environ, "NOVEL_SOURCE_REPO": str(Path(td) / "missing-old-source"),
+                     "NOVEL_PARALLEL_STATE_ROOT": str(state)},
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(json.loads(result.stdout)["code"], "LEGACY_CODEX_SUPERVISOR_DISABLED_USE_NATIVE_AGY_BATCH")
+            self.assertFalse(state.exists())
+
     def test_managed_runtime_exists_and_python_compiles(self) -> None:
         supervisor = ROOT / "server-integration/runtime/novel-parallel-supervisor.py"
         verifier = ROOT / "server-integration/runtime/verify_parallel_control_plane.py"

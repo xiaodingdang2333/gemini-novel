@@ -4,9 +4,9 @@
   "upstream_commit": "40d582a0704132fccb411de68c5a44f68f52f191",
   "upstream_remote_main_verified": true,
   "target_version": "4.2.0",
-  "stage": "FRESH_WORKFLOW_CODE_BASE_READY_FOR_SAFE_INITIAL_PUBLICATION_FULL_PROJECT_INTEGRATION_STILL_PENDING",
+  "stage": "FRESH_WORKFLOW_INITIAL_CODE_PUBLISHED_NATIVE_PROJECT_INTEGRATION_AND_CREATIVE_PLANNING_PARITY_PENDING",
   "assets_count": 285,
-  "next_action": "Save and safely publish reviewed fresh code base, then finish real project integration and original creative planning parity before declaring migration finished",
+  "next_action": "Verify remote main and CI; finish native creative chapter-plan preservation and complete project preflight integration before actual new-book P1",
   "completion_requirements": [
     "fresh migration from pinned upstream",
     "all samples and teardown data preserved with hashes",
@@ -45,7 +45,9 @@
     "original_creative_gates": "34 tests PASS: original-creative-gates-regression-v2.log",
     "ci_regression_replay": "All ten applicable regression/selftest steps PASS across ci-regression-replay-v2 and corrected v3; local python3 substituted for CI python",
     "workflow_policy": "workflow-policy-regressions-v1.log PASS; latest native long-batch provider/cadence tests PASS",
-    "source_assets": "400 files exact SHA256, no missing or changed source research"
+    "source_assets": "400 files exact SHA256, no missing or changed source research",
+    "project_requirements_fail_closed": "19 intake tests PASS, requirements-gate-regression-v2.log; malformed project requirements block before model",
+    "legacy_supervisor_portability": "12 tests PASS: portable-supervisor-regression-v3.log; inherited non-existent source path cannot start legacy dispatch or create state dirs"
   },
   "migration_implementation_handle": {
     "exec_session_id": 19983,
@@ -89,5 +91,19 @@
   },
   "upstream_latest_reverified": "40d582a0704132fccb411de68c5a44f68f52f191",
   "remote_before_rebuild": "2f451f5d49b1bec37b376238cda1d72e1aca95d8",
-  "remote_access": "HTTPS with gh git-credential; existing SSH deploy key not authorized, resolved without human intervention"
+  "remote_access": "Repository-specific SSH deploy key explicitly selected with IdentitiesOnly; HTTPS OAuth workflow scope rejection resolved using authorized repository admin deploy-key setup",
+  "initial_remote_publication": {
+    "commit": "4f72986a4e86b4a429e7e93d3ccb114176ccbad0",
+    "preserved_target_parent": "2f451f5d49b1bec37b376238cda1d72e1aca95d8",
+    "force_push": false,
+    "remote_exact_sha_verification": "VERIFIED_GITHUB_COMMITS_MAIN_API"
+  },
+  "remote_ci": {
+    "commit": "4f72986a4e86b4a429e7e93d3ccb114176ccbad0",
+    "layout": "SUCCESS",
+    "long_batch": "SUCCESS",
+    "sample_navigation": "SUCCESS",
+    "workflow": "FAILED legacy absolute-path import on first push; fix and regression ready for follow-up push",
+    "registry": "QUEUED_GITHUB_UBUNTU_RUNNER"
+  }
 }

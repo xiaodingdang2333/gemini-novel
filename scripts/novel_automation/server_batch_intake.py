@@ -609,6 +609,8 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
     approved = int(marker["base_approved_until"])
     scan, chapters, machine_reasons = _machine_check(project_root=project_root, draft_paths=draft_paths, approved_until=approved)
     sha_map = {c.chapter: c.raw_sha256 for c in chapters}
+    requirements = collect_project_requirements(project_root=project_root, manifest=_json(project_root / "工程元数据/AUTOMATION_MANIFEST.json"))
+    machine_reasons.extend(str(reason) for reason in requirements.get("blocking_reasons", []))
     if machine_reasons:
         payload = {
             "schema_version":"1.0","workflow_version":WORKFLOW_VERSION,"project_id":project_id,
@@ -618,7 +620,6 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
         }
         return _write_result(runner_root, project_id, payload)
 
-    requirements = collect_project_requirements(project_root=project_root, manifest=_json(project_root / "工程元数据/AUTOMATION_MANIFEST.json"))
     review_reason = f"SERVER_FIVE_CHAPTER_BATCH_{chapters[0].chapter}_{chapters[-1].chapter}"
     review_reasons, evidence = run_resilient_isolated_review(
         project_root=project_root, chapters=chapters, requirements=requirements,
