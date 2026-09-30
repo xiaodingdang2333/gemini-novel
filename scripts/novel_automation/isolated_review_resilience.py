@@ -291,6 +291,9 @@ def _reviewer_runtime_fingerprint() -> str:
                 file_hashes[str(path)] = _sha256_bytes(path.read_bytes())
             except OSError:
                 continue
+    helper = Path(__file__).resolve().parents[1] / "novel_quality_runtime/agy_isolated_process.py"
+    if helper.is_file():
+        file_hashes[str(helper)] = _sha256_bytes(helper.read_bytes())
     return _canonical_sha256({
         "command_sha256": _sha256_text(command),
         "command_file_sha256": file_hashes,

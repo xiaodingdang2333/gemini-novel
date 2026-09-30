@@ -27,7 +27,7 @@ def metadata() -> dict:
 
 
 def calibration() -> dict:
-    return {"executor": "codex-cli-test:gpt-6-luna:reasoning-max"}
+    return {"executor": "agy-cli-test:gemini-3.1-pro-high:effort-high"}
 
 
 def good_row(chapter: str) -> dict:
@@ -53,7 +53,12 @@ def good_payload() -> dict:
     }
     return {
         "schema_version": "1.0",
-        "reviewer_type": "SERVER_CODEX_CONTEXT_ISOLATED",
+        "reviewer_type": "SERVER_AGY_CONTEXT_ISOLATED",
+        "agy_execution": {
+            "conversation_id": "fresh-review-test-session",
+            "filesystem_boundary": "BWRAP_PRIVATE_ROOT_PACKET_READ_ONLY",
+            "filesystem_boundary_probe": "BOUNDARY_VERIFIED",
+        },
         "executor": calibration()["executor"],
         "context_isolation": True,
         "repository_access": False,
@@ -86,6 +91,16 @@ class IsolatedStructuralAuditTests(unittest.TestCase):
 
     def test_auditable_pass_is_accepted(self) -> None:
         self.assertEqual(self.validate(good_payload()), [])
+
+    def test_missing_independent_session_cannot_pass(self) -> None:
+        payload = good_payload()
+        del payload["agy_execution"]["conversation_id"]
+        self.assertIn("ISOLATED_REVIEW_AGY_EXECUTION_EVIDENCE_MISSING", self.validate(payload))
+
+    def test_unverified_filesystem_boundary_cannot_pass(self) -> None:
+        payload = good_payload()
+        payload["agy_execution"]["filesystem_boundary_probe"] = "ASSUMED"
+        self.assertIn("ISOLATED_REVIEW_AGY_EXECUTION_EVIDENCE_MISSING", self.validate(payload))
 
     def test_empty_dimension_evidence_cannot_pass(self) -> None:
         payload = good_payload()

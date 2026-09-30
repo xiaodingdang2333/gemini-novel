@@ -14,10 +14,11 @@ from .chapter_title_gate import run_chapter_title_gate
 from .project_requirements import collect_project_requirements, _validate_requirements_compliance
 from .isolated_review import _combined_batch_sha, _review_trigger, isolated_review_due
 from .isolated_review_resilience import run_resilient_isolated_review
-from .workflow_400_cycle import is_four_zero, validate_four_zero_project_memory
+from .workflow_400_cycle import effective_workflow_version, is_four_zero, validate_four_zero_project_memory
 
 
 def _quality_config(manifest: dict[str, Any], project_state: dict[str, Any]) -> dict[str, Any]:
+    cycle_interval = 5 if effective_workflow_version(manifest, project_state) == "4.2.0" else 10
     raw = manifest.get("quality_extension")
     if isinstance(raw, dict):
         config = dict(raw)
@@ -25,8 +26,8 @@ def _quality_config(manifest: dict[str, Any], project_state: dict[str, Any]) -> 
         if is_four_zero(manifest, project_state):
             config["enabled"] = True
             config["opening_review_required"] = False
-            config["initial_boundaries"] = [10]
-            config["stable_interval"] = 10
+            config["initial_boundaries"] = [cycle_interval]
+            config["stable_interval"] = cycle_interval
             config.setdefault("recent_formal_window", 20)
             config.setdefault("hard_warning_codes", [])
             config["web_session_handoff_interval"] = 0
@@ -42,8 +43,8 @@ def _quality_config(manifest: dict[str, Any], project_state: dict[str, Any]) -> 
         return config
     if is_four_zero(manifest, project_state):
         return {
-            "enabled": True, "opening_review_required": False, "initial_boundaries": [10],
-            "stable_interval": 10, "recent_formal_window": 20, "hard_warning_codes": [],
+            "enabled": True, "opening_review_required": False, "initial_boundaries": [cycle_interval],
+            "stable_interval": cycle_interval, "recent_formal_window": 20, "hard_warning_codes": [],
             "web_session_handoff_interval": 0, "legacy_default": False,
         }
     return {
@@ -162,8 +163,9 @@ def run_quality_extensions(
         # not disable quality extension or create extra/missing Codex boundaries.
         config["enabled"] = True
         config["opening_review_required"] = False
-        config["initial_boundaries"] = [10]
-        config["stable_interval"] = 10
+        cycle_interval = 5 if effective_workflow_version(manifest, project_state) == "4.2.0" else 10
+        config["initial_boundaries"] = [cycle_interval]
+        config["stable_interval"] = cycle_interval
         config["web_session_handoff_interval"] = 0
     hard_warning_codes = list(config.get("hard_warning_codes", []))
     if isinstance(overrides.get("hard_warning_codes"), list):

@@ -1,0 +1,26 @@
+{
+  "upstream_commit": "40d582a0704132fccb411de68c5a44f68f52f191",
+  "scope": "Judgment output schema, required quality dimensions selector and targeted recheck validator only. This is not proof of complete migration or literary quality.",
+  "checks": [
+    {
+      "file": "scripts/novel_quality_runtime/isolated_agy_cli.py",
+      "function": "judgment_schema",
+      "unchanged_ast": true
+    },
+    {
+      "file": "scripts/novel_quality_runtime/isolated_agy_cli.py",
+      "function": "calibration_schema",
+      "unchanged_ast": true
+    },
+    {
+      "file": "scripts/novel_automation/isolated_review.py",
+      "function": "_required_review_dimensions",
+      "unchanged_ast": true
+    },
+    {
+      "file": "scripts/novel_automation/isolated_review.py",
+      "function": "_validate_targeted_output",
+      "unchanged_ast": true
+    }
+  ]
+}

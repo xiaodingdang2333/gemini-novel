@@ -45,6 +45,9 @@ on:
       - 'novels/**'
       - '.github/workflows/**'
 
+env:
+  PYTHONPATH: ${{ github.workspace }}
+
 permissions:
   contents: read
 
@@ -62,6 +65,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install native agy output validator
+        run: python -m pip install -r requirements-agy.txt
+      - name: Determine project validation scope
+        id: scope
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          current = json.loads(Path('CURRENT.json').read_text())
+          active = bool((current.get('system') or {}).get('active_project_id'))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write('active=' + str(active).lower() + '\n')
+          PY
+      - name: Validate fresh repository without a novel
+        if: steps.scope.outputs.active == 'false'
+        run: |
+          python scripts/novel_quality_runtime/validate_workflow_structure.py . --repository-only
+          python scripts/novel_quality_runtime/validate_long_batch_execution_policy.py . --repository-only
+          python scripts/novel_quality_runtime/validate_quality_authority.py .
+          python scripts/novel_quality_runtime/validate_target_execution_authority.py .
+      - name: Run native agy author and independent review regressions
+        run: |
+          python -m unittest tests.novel_automation.test_agy_author_contract tests.novel_automation.test_agy_isolated_process tests.novel_automation.test_agy_batch_evidence tests.novel_automation.test_target_execution_authority tests.novel_automation.test_server_batch_intake tests.novel_automation.test_isolated_structural_audit -q
       - name: Compile current runtimes
         run: python -m compileall -q scripts/market_kb_retrieval.py scripts/novel_quality_runtime scripts/novel_automation scripts/validate_novel_project_layout.py scripts/validate_server_integration_contracts.py
       - name: Run fail-closed promotion regression tests
@@ -104,6 +130,7 @@ jobs:
       - name: Run workflow regression tests
         run: python scripts/novel_quality_runtime/test_workflow_pipeline.py
       - name: Run current workflow negative selftests
+        if: steps.scope.outputs.active == 'true'
         run: python scripts/novel_quality_runtime/selftest_canonical.py
       - name: Run synopsis gate selftest
         run: python scripts/novel_quality_runtime/selftest_synopsis_gate.py
@@ -114,6 +141,8 @@ jobs:
       - name: Validate structured market-KB teardown packages
         run: python scripts/novel_quality_runtime/validate_market_kb_structured_teardowns.py
       - name: Validate full market-KB retrieval, reuse and consumption gate
+        if: steps.scope.outputs.active == 'true'
         run: python scripts/novel_quality_runtime/validate_market_kb_reuse_gate.py .
       - name: Validate workflow, server contracts, project state and chapter evidence chain
+        if: steps.scope.outputs.active == 'true'
         run: python scripts/novel_quality_runtime/validate_workflow.py .

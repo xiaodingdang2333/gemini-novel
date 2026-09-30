@@ -54,7 +54,7 @@ class ServerBatchIntakeTests(unittest.TestCase):
         for i,ch in enumerate(marker["expected_chapters"][:count],start=1):
             title=f"第{i}个事件"
             ref=f"草稿/{ch}_{title}.md"
-            body="# "+ch+"｜"+title+"\n\n"+(title+"带来不同的现场冲突，人物采取行动并让关系、风险和外部局势产生实质变化。")*20+"\n"
+            body="# "+ch+"｜"+title+"\n\n"+(title+"带来不同的现场冲突，人物采取行动并让关系、风险和外部局势产生实质变化。")*80+"\n"
             (project/ref).write_text(body,encoding="utf-8")
             delta={k:[] for k in [
                 "facts_added","debts_opened","debts_resolved","character_state_changes",
@@ -64,14 +64,14 @@ class ServerBatchIntakeTests(unittest.TestCase):
             delta["facts_added"]=[f"{ch}产生一个新事实"]
             rows.append({
                 "chapter":ch,"draft_ref":ref,"title":title,
-                "web_self_check":{"result":"PASS","completed_before_advance":True},
+                "author_self_check":{"result":"PASS","completed_before_advance":True},
                 "fact_delta":delta,
             })
         package={"schema_version":"1.0","workflow_version":"4.2.0","project_id":"BOOK-1",
                  "base_main_commit":marker["base_main_commit"],
                  "base_approved_until":marker["base_approved_until"],
                  "chapters":rows,"created_at":"2026-09-24T10:00:00Z"}
-        (project/"工程元数据/WEB_BATCH_PACKAGE.json").write_text(
+        (project/"工程元数据/AGY_BATCH_PACKAGE.json").write_text(
             json.dumps(package,ensure_ascii=False,indent=2),encoding="utf-8")
 
     def test_human_review_package_rejects_wrong_actual_char_count(self):
@@ -208,25 +208,48 @@ class ServerBatchIntakeTests(unittest.TestCase):
             self.assertEqual(reasons,[])
             self.assertEqual(len(package["chapters"]),5); self.assertEqual(len(drafts),5)
 
+    def test_undeclared_failed_candidate_cannot_be_committed_with_approved_batch(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); repo,_,_=self.make_repo(root)
+            marker=prepare_workspace(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
+            workspace=Path(marker["workspace"]); self.write_batch(workspace,marker)
+            extra=workspace/marker["project_path"]/"草稿/failed-unreviewed.md"
+            extra.write_text("This was never declared or reviewed.",encoding="utf-8")
+            _,_,_,reasons=validate_package(workspace=workspace,marker=marker)
+            self.assertIn("UNDECLARED_CANDIDATE_FILE_MAY_NOT_ENTER_APPROVED_GIT:草稿/failed-unreviewed.md",reasons)
+
+    def test_chinese_hanzi_minimum_is_independent_of_upstream_character_minimum(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); repo,_,_=self.make_repo(root)
+            marker=prepare_workspace(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
+            workspace=Path(marker["workspace"]); self.write_batch(workspace,marker)
+            project=workspace/marker["project_path"]
+            package=json.loads((project/"工程元数据/AGY_BATCH_PACKAGE.json").read_text())
+            row=package["chapters"][0]
+            (project/row["draft_ref"]).write_text("# "+row["title"]+"\n\n"+"汉"*2499+"!"*1000,encoding="utf-8")
+            _,_,_,reasons=validate_package(workspace=workspace,marker=marker)
+            self.assertIn("DRAFT_CHINESE_HANZI_BELOW_2500:CH031:2499",reasons)
+            self.assertFalse(any(reason.startswith("DRAFT_BODY_BELOW_2000_MINIMUM:CH031") for reason in reasons))
+
     def test_validate_package_rejects_less_than_five(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); repo,_,_=self.make_repo(root)
             marker=prepare_workspace(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
             workspace=Path(marker["workspace"]); self.write_batch(workspace,marker,count=4)
             _,_,_,reasons=validate_package(workspace=workspace,marker=marker)
-            self.assertIn("WEB_BATCH_PACKAGE_MUST_HAVE_EXACTLY_FIVE_CHAPTERS",reasons)
+            self.assertIn("AGY_BATCH_PACKAGE_MUST_HAVE_EXACTLY_FIVE_CHAPTERS",reasons)
 
-    def test_validate_package_requires_each_web_self_check_pass(self):
+    def test_validate_package_requires_each_author_self_check_pass(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); repo,_,_=self.make_repo(root)
             marker=prepare_workspace(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
             workspace=Path(marker["workspace"]); self.write_batch(workspace,marker)
-            package_path=workspace/marker["project_path"]/"工程元数据/WEB_BATCH_PACKAGE.json"
+            package_path=workspace/marker["project_path"]/"工程元数据/AGY_BATCH_PACKAGE.json"
             package=json.loads(package_path.read_text(encoding="utf-8"))
-            package["chapters"][2]["web_self_check"]["result"]="FAIL"
+            package["chapters"][2]["author_self_check"]["result"]="FAIL"
             package_path.write_text(json.dumps(package,ensure_ascii=False,indent=2),encoding="utf-8")
             _,_,_,reasons=validate_package(workspace=workspace,marker=marker)
-            self.assertIn("WEB_SELF_CHECK_PASS_REQUIRED:CH033",reasons)
+            self.assertIn("AUTHOR_SELF_CHECK_PASS_REQUIRED:CH033",reasons)
 
     def test_web_may_not_modify_formal_authority_before_review(self):
         with tempfile.TemporaryDirectory() as td:
@@ -236,7 +259,7 @@ class ServerBatchIntakeTests(unittest.TestCase):
             project=workspace/marker["project_path"]
             (project/"正文/CH001_旧正文.md").write_text("# 第1章\n\n被网页提前写入。\n",encoding="utf-8")
             _,_,_,reasons=validate_package(workspace=workspace,marker=marker)
-            self.assertTrue(any(x.startswith("WEB_MAY_NOT_PREWRITE_SERVER_AUTHORITY:正文/") for x in reasons))
+            self.assertTrue(any(x.startswith("AUTHOR_MAY_NOT_PREWRITE_SERVER_AUTHORITY:正文/") for x in reasons))
 
     def test_review_blocks_when_origin_main_moves_after_prepare(self):
         with tempfile.TemporaryDirectory() as td:
@@ -258,8 +281,8 @@ class ServerBatchIntakeTests(unittest.TestCase):
                 out.update({"formal_until":number,"draft_until":number,"server_approved_until":number,
                             "next_chapter":f"CH{number+1:03d}"})
                 return out
-            evidence={"ref":"audits/ISOLATED_CODEX_REVIEW_CH031_CH035.json",
-                      "sha256":"a"*64,"result":"PASS","executor":"codex-test"}
+            evidence={"ref":"audits/ISOLATED_AGY_REVIEW_CH031_CH035.json",
+                      "sha256":"a"*64,"result":"PASS","executor":"agy-test"}
             def machine_check(project_root, draft_paths, approved_until):
                 chapters=_load_chapters(draft_paths)
                 return {"result":"PASS"},chapters,[]
@@ -299,8 +322,8 @@ class ServerBatchIntakeTests(unittest.TestCase):
                 out.update({"formal_until":number,"draft_until":number,
                             "server_approved_until":number,"next_chapter":f"CH{number+1:03d}"})
                 return out
-            evidence={"ref":"audits/ISOLATED_CODEX_REVIEW_CH031_CH035.json",
-                      "sha256":"a"*64,"result":"PASS","executor":"codex-test"}
+            evidence={"ref":"audits/ISOLATED_AGY_REVIEW_CH031_CH035.json",
+                      "sha256":"a"*64,"result":"PASS","executor":"agy-test"}
             def machine_check(project_root, draft_paths, approved_until):
                 chapters=_load_chapters(draft_paths)
                 return {"result":"PASS"},chapters,[]

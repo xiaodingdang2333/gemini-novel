@@ -51,6 +51,11 @@ jobs:
       - name: Run policy regression tests
         run: python scripts/novel_quality_runtime/test_long_batch_execution_policy.py
       - name: Validate repository execution defaults
-        run: python scripts/novel_quality_runtime/validate_long_batch_execution_policy.py .
+        run: |
+          if python -c "import json,sys; sys.exit(bool(json.load(open('CURRENT.json'))['system'].get('active_project_id')))"; then
+            python scripts/novel_quality_runtime/validate_long_batch_execution_policy.py . --repository-only
+          else
+            python scripts/novel_quality_runtime/validate_long_batch_execution_policy.py .
+          fi
       - name: Validate server handoff contracts
         run: python scripts/validate_server_integration_contracts.py

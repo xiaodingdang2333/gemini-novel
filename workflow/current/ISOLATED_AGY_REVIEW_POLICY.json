@@ -1,0 +1,343 @@
+{
+  "schema_version": "2.1",
+  "workflow_version": "4.2.0",
+  "policy_id": "ISOLATED_AGY_REVIEW",
+  "runtime_policy_version": "isolated-agy-review-4.2.0-fresh-private-runtime-v1",
+  "purpose": "Run one independent strong review for each current 4.2 local batch. Normal production uses exact five-chapter batches; a rechaptered terminal tail may contain 1-4 chapters and remains on the current 4.2 profile.",
+  "preferred_reviewer": "SERVER_AGY_CONTEXT_ISOLATED",
+  "isolation_boundary": {
+    "type": "BWRAP_PRIVATE_ROOT_PACKET_READ_ONLY",
+    "guarantees": [
+      "fresh session and private runtime",
+      "no author repository or conversation history mounted",
+      "packet mounted read-only",
+      "no tools enabled in custom reviewer agent",
+      "runtime filesystem canary before every call"
+    ],
+    "does_not_guarantee": [
+      "network confinement; model service network remains enabled",
+      "human readership or literary success"
+    ],
+    "verified_limitation": "Model-service networking is available. Reviewer evidence must never claim network confinement."
+  },
+  "review_dimensions": [
+    "promise_delivery",
+    "causality_progression",
+    "character_agency",
+    "subtext_and_reality",
+    "ai_texture",
+    "non_replaceability",
+    "long_range_continuity",
+    "foreshadowing_and_open_tasks",
+    "character_relationship_and_knowledge_consistency",
+    "pacing_and_repetition",
+    "originality_and_source_contamination",
+    "fandom_character_fidelity",
+    "chapter_title_quality"
+  ],
+  "schedule": {
+    "opening_ch001_ch003": false,
+    "every_five_chapters": true,
+    "first_boundary": 5,
+    "stable_interval": 5,
+    "story_stage_end_extra_call": false,
+    "major_rewrite_extra_full_review": false,
+    "volume_end_extra_call": false,
+    "hundred_chapter_global_scope_folded_into_due_review": true,
+    "cross_window_every_twenty_chapters": true,
+    "cross_window_story_stage_end": true,
+    "cross_window_extra_call": true,
+    "cross_window_scope_max_chapters": 20
+  },
+  "context_whitelist": [
+    "anonymous_current_five_chapter_text",
+    "book_title_and_synopsis",
+    "book_promise",
+    "book_voice_card",
+    "long_term_memory",
+    "batch_working_memory",
+    "locked_master_plan",
+    "first_100k_story_engine_plan",
+    "current_volume_plan",
+    "current_story_stage",
+    "current_story_stage_reader_experience",
+    "effective_project_requirements",
+    "prior_isolated_review_findings_for_targeted_recheck",
+    "selectively_requested_historical_chapter_text",
+    "chapter_title_gate_receipt"
+  ],
+  "context_forbidden": [
+    "write_authorizations",
+    "market_sample_prose",
+    "unrelated_git_history",
+    "other_books",
+    "author_explanations_not_recorded_in_project_authorities"
+  ],
+  "convergence": {
+    "first_review_mode": "FULL_REVIEW",
+    "after_candidate_revision_mode": "TARGETED_RECHECK",
+    "previous_review_receipt_required_for_targeted_recheck": true,
+    "changed_chapters_derived_from_exact_sha_map": true,
+    "previous_findings_remain_in_scope": true,
+    "new_findings_allowed_only_for_direct_revision_regression": true,
+    "new_findings_on_unchanged_unrelated_chapters_forbidden": "EXCEPT_HARD_NON_FREEZABLE_INVARIANTS",
+    "previously_passed_dimensions_reopen_only_for_direct_regression": "EXCEPT_HARD_NON_FREEZABLE_INVARIANTS",
+    "retroactive_training_qualification_device_capability_character_history_or_author_explanation_invention_forbidden": true,
+    "max_targeted_rechecks": 3,
+    "after_max_targeted_rechecks": "MANUAL_ADJUDICATION_REQUIRED",
+    "model_reinvocation_after_manual_adjudication_required": false,
+    "legacy_targeted_receipt_bootstrap": true,
+    "non_freezable_hard_invariants": [
+      "fiction_body_production_metadata_leakage",
+      "consecutive_knowledge_only_story_stagnation",
+      "macro_training_experiment_reportification",
+      "macro_product_service_casebookification",
+      "macro_investigation_dossierification"
+    ]
+  },
+  "agy_author_fallback": {
+    "enabled": false,
+    "reviewer_type": "AGY_AUTHOR_APPROVED_FALLBACK",
+    "executor": "WEB_CHATGPT",
+    "allowed_only_when": [
+      "Codex external dependency has produced a concrete executor failure code",
+      "the owner explicitly approves the fallback for the exact candidate range and hashes",
+      "the fallback receipt is bound to the same review reason, chapter SHA256 map, batch SHA256 and requirements SHA256"
+    ],
+    "required_authorization_receipt": "audits/WEB_ISOLATED_REVIEW_AUTHORIZATION_<RANGE>.json",
+    "required_review_receipt": "audits/ISOLATED_WEB_REVIEW_<RANGE>.json",
+    "must_attest_context_isolation": false,
+    "must_attest_repository_access": true,
+    "required_limitation": "NOT_CONTEXT_ISOLATED",
+    "may_impersonate_codex": false,
+    "may_claim_context_isolation": false,
+    "review_dimensions_identical_to_preferred_reviewer": true,
+    "exact_hash_binding_required": true,
+    "legacy_only": true,
+    "formal_promotion_authority_for_4x": false,
+    "four_x_dependency_failure_result": "MAINTENANCE_REQUIRED_NO_WEB_SUBSTITUTION"
+  },
+  "external_dependency_circuit_breaker": {
+    "enabled": true,
+    "opens_on": [
+      "ISOLATED_REVIEW_EXECUTOR_EXIT:*",
+      "ISOLATED_REVIEW_EXECUTOR_ERROR:*"
+    ],
+    "scope": "EXACT_CANDIDATE_AND_REVIEWER_RUNTIME_FINGERPRINT",
+    "state_location": "SERVER_LOCAL_NON_REPOSITORY_STATE",
+    "default_retry_policy": "MANUAL_RESET_REQUIRED",
+    "same_fingerprint_must_not_reinvoke_model_while_open": true,
+    "production_may_continue_only_with_valid_preexisting_review_evidence_or_owner_approved_fallback": true,
+    "runtime_fingerprint_binds": [
+      "reviewer_command_string",
+      "actual_command_file_bytes",
+      "isolated_review_policy_version"
+    ],
+    "old_runtime_breaker_does_not_block_new_runtime": true
+  },
+  "allowed_results": [
+    "PASS",
+    "TARGETED_REVISION_REQUIRED",
+    "BLOCKED"
+  ],
+  "review_may_edit_prose": false,
+  "claims_forbidden": [
+    "six human reviewers approved",
+    "review predicts hit probability",
+    "review guarantees AI assistance is undetectable",
+    "reviewer was OS-sandboxed from all repository-readable files",
+    "Web ChatGPT fallback was context-isolated",
+    "Web ChatGPT fallback was executed by Codex"
+  ],
+  "long_range_review": {
+    "long_term_memory_is_review_evidence": true,
+    "check_open_tasks_foreshadowing_relationships_knowledge_and_promises": true,
+    "selective_historical_reread_allowed": true,
+    "full_history_reload_default": false,
+    "prior_five_chapter_review_conclusions_required_after_first_cycle": false,
+    "current_story_stage_required": true,
+    "volume_end_scope_folded_into_due_review": true,
+    "hundred_chapter_global_scope_folded_into_due_review": true,
+    "prior_quality_verdict_excluded_from_full_review": true,
+    "rechaptered_terminal_local_batch_1_to_5_uses_current_4_2_profile": true,
+    "partial_local_batch_must_not_fall_back_to_legacy_ten_chapter_profile": true,
+    "partial_local_batch_must_not_block_only_for_missing_nonexistent_batch_chapters": true
+  },
+  "chapter_title_quality": {
+    "mandatory": true,
+    "policy_ref": "workflow/current/CHAPTER_TITLE_GATE.json",
+    "review_level": "CURRENT_FIVE_CHAPTER_DIRECTORY_PLUS_FULL_PROSE",
+    "must_assess": [
+      "truthfulness",
+      "click_interest",
+      "specificity",
+      "chapter_distinctiveness",
+      "length_rhythm",
+      "syntax_variety",
+      "summary_like_template_risk",
+      "spoiler_control",
+      "clickbait_risk",
+      "book_tone_fit",
+      "surface_template_concentration_4_of_5_hard_fail"
+    ],
+    "title_only_failure_requires_title_only_revision": true,
+    "extra_model_call": false,
+    "length_difference_does_not_count_as_syntax_variety": true
+  },
+  "reader_experience_review": {
+    "applies_when_card_present": true,
+    "extra_model_call": false,
+    "fold_into_dimensions": [
+      "promise_delivery",
+      "pacing_and_repetition",
+      "character_relationship_and_knowledge_consistency"
+    ],
+    "checks": [
+      "expectation_is_clear",
+      "progress_signals_are_material",
+      "payoff_is_not_only_numeric_or_event bookkeeping",
+      "reader_state_changes",
+      "deferred_answers_remain_fair",
+      "next_expectation_is_natural",
+      "recent_stage_structure_not_mechanically_repeated"
+    ],
+    "genre_adaptive": true,
+    "forbidden_forcing": [
+      "mandatory_hidden_trump_card",
+      "mandatory_face_slap",
+      "mandatory_crowd_shock",
+      "mandatory_reversal"
+    ]
+  },
+  "execution_profile": {
+    "default_model": "gemini-3.1-pro-high",
+    "default_reasoning_effort": "high",
+    "pinning": "EXPLICIT_WRAPPER_ARGUMENTS",
+    "user_config_ignored": true,
+    "receipt_must_record_requested_profile_and_cli_hash": true,
+    "purpose": "Use a strong Gemini profile inside agy, independently of author settings. Actual requested identity is recorded without claiming human review.",
+    "reasoning_selection": "MODEL_ID_EMBEDS_HIGH_EFFORT_NO_CONFLICTING_MAX_FLAG"
+  },
+  "first_100k_story_progression_review": {
+    "applies_when_artifact_present": true,
+    "extra_model_call": false,
+    "fold_into_dimensions": [
+      "causality_progression",
+      "pacing_and_repetition",
+      "promise_delivery"
+    ],
+    "must_block_when": [
+      "two_or_more_consecutive_chapters_are_analysis_experiment_or_record_review_dominant_without_material_story_event",
+      "a_chapter_exists_only_to_prove_a_setting_rule_and_removing_it_changes_only_reader_knowledge_not_story_state",
+      "five_chapter_range_is_setup_or_rule_validation_heavy_without_material_payoff",
+      "external_pressure_never_initiates_events_and_protagonists_only_run_self_designed_tests"
+    ],
+    "must_assess": [
+      "each_chapter_material_story_state_change",
+      "event_density",
+      "external_actor_or_world_initiated_pressure",
+      "irreversible_consequence_or_relationship_goal_change",
+      "rule_exposition_embedded_in_story_events",
+      "reader_pull_at_chapter_end",
+      "first_100k_engine_sufficiency"
+    ]
+  },
+  "quality_policy_epoch": "2026-09-30-agy-fresh-rebuild-original-quality-v1",
+  "receipt_binding": {
+    "exact_chapter_sha256_required": true,
+    "requirements_sha256_required": true,
+    "policy_sha256_required": true,
+    "runtime_sha256_required": true,
+    "instruction_contract_sha256_required": true,
+    "context_sha256_required": true,
+    "combined_review_contract_sha256_required": true,
+    "policy_or_context_change_invalidates_prior_pass": true
+  },
+  "auditable_structural_review": {
+    "required_for_every_review": true,
+    "chapter_ledger_exact_coverage_required": true,
+    "pass_dimensions_require_nonempty_evidence": true,
+    "surface_variation_does_not_count_as_structural_variation": true,
+    "hard_risk_signatures": [
+      "DISCOVER_TEST_DATA_EXPLAIN_SUMMARIZE",
+      "PLAN_STRESS_TEST_LOOPHOLE_RULE_RETEST",
+      "CLUE_VERIFY_LIMIT_CONCLUSION_ARCHIVE_NEXT"
+    ],
+    "consecutive_knowledge_only_chapters_forbidden": true,
+    "production_metadata_leakage_forbidden": true
+  },
+  "policy_rebaseline": {
+    "required_when_quality_policy_epoch_changes": true,
+    "old_pass_has_no_presumption_of_current_quality": true,
+    "mode": "FULL_REVIEW",
+    "scope": "EXISTING_FORMAL_FIVE_CHAPTER_WINDOWS_BEFORE_NEXT_PRODUCTION",
+    "targeted_recheck_cannot_satisfy_policy_rebaseline": true
+  },
+  "full_review_anti_anchoring": {
+    "prior_five_chapter_pass_receipt_excluded_from_packet": true,
+    "prior_quality_verdict_has_no_presumption": true,
+    "long_range_facts_come_from_long_term_memory_and_current_authorities": true
+  },
+  "cross_window_review": {
+    "review_profile": "FOUR_X_CROSS_WINDOW",
+    "minimum_chapters": 10,
+    "maximum_chapters": 20,
+    "prioritize_macro_structure_over_line_editing": true,
+    "must_check": [
+      "mainline_drift",
+      "cross_batch_repeated_engine",
+      "character_arc_reset",
+      "relationship_goal_resource_risk_accumulation",
+      "long_open_foreshadowing_tasks_promises",
+      "first_100k_engine_health",
+      "reader_expectation_progression_payoff"
+    ]
+  },
+  "global_serialization": {
+    "enabled": true,
+    "max_concurrent_isolated_reviews_per_server": 1,
+    "scope": "ALL_NOVELS_AND_ALL_REVIEW_RANGES_ON_THIS_SERVER",
+    "lock_mechanism": "NONBLOCKING_FLOCK",
+    "busy_result": "REVIEW_GLOBAL_BUSY",
+    "model_must_not_start_when_busy": true,
+    "reason": "Prevent concurrent Luna/max reviews from saturating I/O and destabilizing the small production server.",
+    "scheduler_lock_path": "/tmp/novel-isolated-review-scheduler.lock",
+    "execution_lock_path": "/tmp/novel-isolated-review-global.lock",
+    "wrapper_busy_exit_code": 75
+  },
+  "historical_rewrite_context_isolation": {
+    "enabled": true,
+    "project_state_field": "legacy_rewrite_pending_from",
+    "semantics": "Chapters at or after the declared boundary remain preserved in the repository but are legacy prose pending rewrite and must not constrain an earlier rewrite window.",
+    "long_term_memory_filter": "KEEP_ONLY_MEMORY_WITH_AT_LEAST_ONE_CHAPTER_REF_BEFORE_BOUNDARY",
+    "historical_prose_filter": "DO_NOT_REREAD_CHAPTER_REFS_AT_OR_AFTER_BOUNDARY",
+    "future_story_stage_filter": "DO_NOT_ATTACH_STAGE_STARTING_AT_OR_AFTER_BOUNDARY",
+    "audit_hash_rule": "REVIEW_CONTEXT_SHA256_BINDS_THE_FILTERED_PACKET_BYTES"
+  },
+  "chapter_length_quality_priority": {
+    "applies_to_workflow_versions": [
+      "4.2.0"
+    ],
+    "target_length_is_advisory": true,
+    "do_not_fail_only_for_below_or_above_target": true,
+    "expansion_requires_specific_missing_story_function": true,
+    "complete_short_chapter_may_pass": true,
+    "prefer_merge_when_adjacent_short_chapters_are_one_event_unit": true,
+    "hard_fail_if_padding_added_for_length": true,
+    "padding_failure_codes": [
+      "PADDING_ONLY_CONTENT",
+      "NARRATIVE_CARRIER_DEFICIT"
+    ],
+    "do_not_recommend_padding_to_cross_threshold": true,
+    "preferred_resolution": [
+      "MERGE_OR_RECHAPTER",
+      "FILL_SPECIFIC_MISSING_STORY_FUNCTION"
+    ],
+    "new_candidate_chapter_minimum_non_whitespace_chars": 2000,
+    "minimum_is_hard_gate_before_isolated_review": true,
+    "already_promoted_formal_chapters_grandfathered": true,
+    "retroactive_rewrite_for_minimum_forbidden": true,
+    "reaching_2000_does_not_imply_quality_pass": true
+  },
+  "calibration_required_for_agy": true
+}

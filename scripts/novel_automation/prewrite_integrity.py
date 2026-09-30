@@ -238,7 +238,7 @@ def _historical_targeted_changed_chapters(project_root: Path, review_path: Path)
             payload = json.loads(raw)
         except (OSError, subprocess.CalledProcessError, json.JSONDecodeError):
             continue
-        if not isinstance(payload, dict) or payload.get("reviewer_type") != "SERVER_CODEX_CONTEXT_ISOLATED" or payload.get("context_isolation") is not True:
+        if not isinstance(payload, dict) or payload.get("reviewer_type") != ("SERVER_AGY_CONTEXT_ISOLATED" if review_path.name.startswith("ISOLATED_AGY_") else "SERVER_CODEX_CONTEXT_ISOLATED") or payload.get("context_isolation") is not True:
             continue
         if payload.get("result") != "TARGETED_REVISION_REQUIRED":
             continue
@@ -269,13 +269,25 @@ def _targeted_revision_dynamic_binding_compatibility(
     audits = project_root / "audits"
     if not audits.is_dir():
         return False
-    for path in sorted(audits.glob("ISOLATED_CODEX_REVIEW_CH*_CH*.json"), reverse=True):
+    # Legacy project receipts keep their original executor identity. Fresh agy
+    # projects must never accept an old Codex receipt as current authority.
+    state_path = project_root / "工程元数据/PROJECT_STATE.json"
+    target_agy = False
+    if state_path.is_file():
+        try:
+            target_agy = _read_json_object(state_path).get("execution_owner") == "antigravity"
+        except (OSError, ValueError):
+            return False
+    review_paths = list(audits.glob("ISOLATED_AGY_REVIEW_CH*_CH*.json"))
+    if not target_agy:
+        review_paths.extend(audits.glob("ISOLATED_CODEX_REVIEW_CH*_CH*.json"))
+    for path in sorted(review_paths, reverse=True):
         try:
             payload = _read_json_object(path)
         except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError):
             continue
         if (
-            payload.get("reviewer_type") != "SERVER_CODEX_CONTEXT_ISOLATED"
+            payload.get("reviewer_type") != ("SERVER_AGY_CONTEXT_ISOLATED" if path.name.startswith("ISOLATED_AGY_") else "SERVER_CODEX_CONTEXT_ISOLATED")
             or payload.get("context_isolation") is not True
             or payload.get("result") not in {"TARGETED_REVISION_REQUIRED", "BLOCKED", "PASS"}
         ):
@@ -298,7 +310,7 @@ def _targeted_revision_dynamic_binding_compatibility(
         valid_scope = True
         prior_changed = payload.get("changed_chapters")
         if not isinstance(prior_changed, list):
-            conv = project_root / "audits" / path.name.replace("ISOLATED_CODEX_REVIEW_", "ISOLATED_REVIEW_CONVERGENCE_")
+            conv = project_root / "audits" / path.name.replace("ISOLATED_AGY_REVIEW_", "ISOLATED_REVIEW_CONVERGENCE_").replace("ISOLATED_CODEX_REVIEW_", "ISOLATED_REVIEW_CONVERGENCE_")
             if conv.is_file():
                 try:
                     conv_payload = _read_json_object(conv)

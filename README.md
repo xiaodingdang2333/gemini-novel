@@ -1,123 +1,17 @@
-# ChatGPT 小说生产系统
+# gemini-novel 小说生产流程 4.2.0
 
-这是私有长篇小说生产系统权威仓库。
+本仓库从原版 `chatgpt-novel-production-system` 最新已核验的 4.2.0 重新迁移。版本权威是 [VERSION.json](VERSION.json)，操作入口是 [当前流程](workflow/current/当前流程.md)，重做进度是 [REBUILD_STATE.json](migration/REBUILD_STATE.json)。进度文件中的未完成项全部完成前，不宣称迁移或十章小说验收完成。
 
-## 当前正式版本
+人工操控服务器上的 Antigravity（agy）完成立项、规划、写作和修改；独立审核使用全新 agy 会话。规划步骤、样本研究、原创性门禁、开篇牵引、前10万字发动机、标题、连续性、十三项审核维度与五章人工批准仍按原版执行。
 
-当前唯一正式长篇工作流版本：`4.2.0`。
+每批五章在同一作者会话逐章写作、自检并记录事实增量。候选稿保存在本地隔离工作区。确定性检查通过后，独立审稿会话读取白名单完整正文及规划资料；它使用私有临时目录、只读包和禁用工具，并先验证无法读取项目与机器历史。模型服务网络保持启用。
 
-版本只读取根目录 `VERSION.json`。当前流程位于 `workflow/current/`，中文入口为 `workflow/current/当前流程.md`。
+审核 PASS 后停在 `PASS_AWAITING_HUMAN_APPROVAL`。展示前情、五章逐章简介与实际字数、后五章计划；收到用户明确批准后才将批准回执和本批正式正文一起提交并推送 `origin/main`，重新核验远端精确字节。满足 `HUMAN_APPROVED_AND_PUSHED` 才能开始下一批。
 
-从 2026-09-03 起长期执行“中文优先”原则；机器兼容字段、历史回执和代码路径可以保留英文，但用户默认阅读中文说明。
+每章保留原版2000正文非空白字符下限，同时执行用户2500中文汉字下限，标题、标点、数字和英文不能填补中文汉字不足。模型自检、校准通过或机械测试通过均不能代替实际正文质量审核与人工批准。
 
-## 当前最简流程
+当前运行模块：`scripts.novel_automation.agy_batch_intake` 和 `scripts.novel_automation.agy_author_session`。模型依赖故障、规划选择或批次人工批准需要用户处理时，提供具体可审阅材料并发送 PushPlus。Git 晋级与平台上传/公开发布分别授权。
 
-网页写书时只走这一条正常路径：
+原版下载样本和拆书数据保留原始字节，见 `migration/UPSTREAM_ASSET_BASELINE.json`；项目内历史研究另存 `archive/upstream-project-research/`，见对应清单。历史小说、旧迁移结论和旧审核回执不用于新小说验收。保留的旧 Web/Codex/DRC 文件只用于历史兼容，当前生产必须经 agy 入口。
 
-**网页逐章写作并自检 PASS → 累计正好 5 章 → DRC 直接上传服务器 → 服务器机器检查 → GPT-6 Luna/max 隔离强审 → 不通过则网页定点修改 → 审核通过后停在服务器工作区，不提交 Git → 网页展示“前情摘要 + 本五章摘要 + 后五章规划 + 五章完整正文” → 用户明确人工确认 → 服务器把批准回执与这五章一起 commit/push origin/main → 校验 Git 精确字节 → 返回 HUMAN_APPROVED_AND_PUSHED → 才允许下一批。**
-
-候选正文在服务器 PASS 前不得进入 Git。Git 不再承担网页到服务器的候选传输，也不再通过小说 production branch 轮询触发审核。
-
-## 两端分工
-
-- **网页 ChatGPT**：故事规划、正文写作、正文修改、每章轻量作者自检、五章批次内连续性记账。
-- **服务器**：接收 DRC 五章包、确定性检查、隔离 Codex 强审、在隔离工作区暂存正式化结果与审核证据；只有用户看完四项人审包并明确批准后，才执行 Git 提交、push 和最终 blob 校验。
-- **Git `origin/main`**：只保存服务器已审核通过的权威历史。
-## 每章与每五章的硬边界
-
-每写完一章，网页必须先完成轻量自检。只有该章自检 PASS，才允许写下一章；第五章自检 PASS 后，才允许上传本批。
-
-网页自检不是正式质量权威，不生成旧式 Web semantic review 回执，也不需要 SHA 链。五章包只保留每章简单的 `web_self_check=PASS` 声明和 `fact_delta`。
-
-服务器每五章固定执行一次完整质量关：
-
-1. 校验必须正好五章且连续；
-2. 校验基线 `base_main_commit` 仍等于当前 `origin/main`；
-3. 校验网页没有提前修改正式正文、正式 evidence、长期记忆或项目状态；
-4. 执行确定性质量/结构/数值检查；
-5. 机器检查通过后调用一次 context-isolated GPT-6 Luna，reasoning effort = max；
-6. 有问题返回 `REVISION_REQUIRED`，网页在同一 review workspace 修改后复核；
-7. PASS 后只在隔离 review workspace 中正式化五章并生成五份章节审核结果，返回 `PASS_AWAITING_HUMAN_APPROVAL`，此时严禁 commit/push；
-8. 网页必须先展示本批之前剧情、本五章剧情、后五章规划，以及五章完整正文；
-9. 用户明确人工确认后，服务器才生成绑定五章 SHA 的人工批准回执，并把批准回执与五章正文一次 commit/push 到 `origin/main`；
-10. 从远端重新验证五章正式 blob 与审核字节完全一致。
-
-只有 `HUMAN_APPROVED_AND_PUSHED + origin_main_verified=true` 成立，网页才可开始下一批。
-
-## Git 与旧流程
-
-4.2.0 已停用以下旧章节生产路径：
-
-- 网页先上传 GitHub candidate/production branch；
-- GitHub Git Data API 作为候选正文传输；
-- production branch autowatch / polling；
-- 网页 Git 批次与服务器 Git 批次之间的 SHA 对账；
-- 仅为双端 Git 同步服务的 Web review receipt SHA 链和 prewrite SHA 链。
-
-仍保留精确哈希用于真正需要的完整性证明：服务器收到的正文、隔离审核合同、审核证据、最终 Git blob。
-旧 production branch、dispatcher、parallel supervisor 等代码和历史字段可以为旧回执解释与兼容而保留，但不是 4.2.0 当前章节生产入口。服务器对应旧 systemd 单元必须保持 disabled/inactive。
-
-## 项目状态
-
-项目动态状态唯一权威仍是当前小说的 `工程元数据/PROJECT_STATE.json`。状态卡和审核回执只做派生展示或证据，不能另起一套进度。
-
-用户平时只需要看到四种状态：
-
-1. 正在写
-2. 正在检查
-3. 已正式入库
-4. 已阻塞（异常时）
-
-阻塞报告必须说明：发生了什么、影响到哪一章、下一步谁处理、是否需要用户操作。
-
-## 最短启动口令
-
-`启动当前小说生产任务`
-
-收到后依次读取：
-
-1. `VERSION.json`
-2. `workflow/current/当前流程.md`
-3. `workflow/current/中文优先规范.md`
-4. `workflow/current/WORKFLOW_CURRENT.json`
-5. `workflow/current/EFFECTIVE_RULESET.json`
-6. `CURRENT.json`
-7. 当前小说的作品总控、PROJECT_STATE、长期记忆和项目级要求
-
-能继续时必须实际执行到下一个明确终点；不能只报“准备继续”。
-
-## 故事质量原则
-
-总字数、总卷数、总章节数不是硬门禁。不得为凑体量重复实验、解释规则、拆章或拖慢剧情。
-
-前 10 万字优先保证强故事发动机、真实事件、外部压力、人物主动性和读者兑现。标题质量、正文 AI 机械感、连续性、人物知识边界、伏笔债务和宏观结构重复继续是正式质量检查的一部分。
-## 当前机器入口
-
-服务器五章入口：
-
-`scripts/novel_automation/server_batch_intake.py`
-
-主要检查命令：
-
-```bash
-python3 -m unittest tests.novel_automation.test_server_batch_intake -v
-python3 -m compileall -q scripts/novel_automation scripts/novel_quality_runtime
-python3 scripts/novel_quality_runtime/validate_workflow.py .
-python3 scripts/novel_quality_runtime/selftest_canonical.py
-python3 scripts/novel_quality_runtime/test_workflow_pipeline.py
-python3 scripts/novel_quality_runtime/test_long_batch_execution_policy.py
-python3 scripts/validate_server_integration_contracts.py
-python3 server-integration/runtime/verify_parallel_control_plane.py
-```
-
-隔离审稿运行时首次部署或变更后，还必须运行：
-
-```bash
-python3 scripts/novel_quality_runtime/calibrate_isolated_reviewer.py
-```
-
-只有真实机器检查通过，才能声明机器验证完成。
-
-## 发布边界
-
-服务器审核通过并进入 Git 只代表仓库正式版本更新，不代表公开发布授权。平台草稿箱上传和公开发布仍需用户单独授权。
+运行前安装已有运行依赖：`python3 -m pip install -r requirements-agy.txt`，并确认 `agy agents` 能列出 `novel-author`。没有小说时使用 `validate_workflow_structure.py . --repository-only` 检查迁移配置；该范围不代表小说门禁已通过。远端分支清理仅保留手动触发，不自动删除工作分支。

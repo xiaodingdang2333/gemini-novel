@@ -3,17 +3,17 @@
   "workflow_version": "4.2.0",
   "status": "CANONICAL_ACTIVE",
   "policy_id": "SERVER_FIVE_CHAPTER_QUALITY_CYCLE_4_2_0",
-  "web_chapter_cycle": [
+  "author_chapter_cycle": [
     "read_approved_git_baseline_at_batch_start",
     "write_chapter",
-    "light_web_self_check",
+    "light_author_self_check",
     "extract_fact_delta",
     "append_in_memory_batch_continuity_before_next_chapter"
   ],
-  "web_self_review": {
+  "author_self_review": {
     "required": true,
     "must_pass_before_next_chapter_or_batch_submission": true,
-    "pass_declaration_required_in_web_batch_package": true,
+    "pass_declaration_required_in_author_batch_package": true,
     "formal_quality_authority": false,
     "receipt_required": false,
     "sha_binding_required": false,
@@ -31,7 +31,7 @@
   "server_deterministic_check": [
     "exact_five_consecutive_chapters",
     "base_main_commit",
-    "web_cannot_mutate_formal_authority_files",
+    "author_cannot_mutate_formal_authority_files",
     "filename_title_h1_consistency",
     "fiction_body_production_metadata_absent",
     "fiction_body_internal_chapter_id_absent",
@@ -44,11 +44,11 @@
     "every_batch": true,
     "interval": 5,
     "calls_normal": 1,
-    "model": "gpt-6-luna",
-    "reasoning_effort": "max",
+    "model": "gemini-3.1-pro-high",
+    "reasoning_effort": "high",
     "read_only": true,
     "full_review_first": true,
-    "targeted_recheck_after_web_revision": true,
+    "targeted_recheck_after_author_revision": true,
     "max_targeted_rechecks": 3,
     "formal_promotion_after_pass": true,
     "semantic_dimensions": [
@@ -89,19 +89,20 @@
     "story_stage_end_requires_five_chapter_boundary": true,
     "scope": "LATEST_UP_TO_20_COMPLETE_CHAPTERS",
     "minimum_scope_chapters": 10,
-    "extra_server_codex_call": true,
-    "model": "gpt-6-luna",
-    "reasoning_effort": "max",
+    "extra_server_agy_call": true,
+    "model": "gemini-3.1-pro-high",
+    "reasoning_effort": "high",
     "formal_authority": true,
     "failure_blocks_batch_publication": true
   },
   "human_checkpoint": {
     "after_every_five_chapter_server_pass_before_git": true,
     "three_part_briefing_required": true,
-    "full_five_chapter_text_required": true,
+    "full_five_chapter_text_required": false,
     "explicit_user_confirmation_required": true,
     "approval_binds_exact_chapter_sha256": true,
     "approval_receipt_required_before_git_publication": true,
-    "approval_receipt_required_before_next_prepare": true
+    "approval_receipt_required_before_next_prepare": true,
+    "per_chapter_actual_char_count_required": true
   }
 }

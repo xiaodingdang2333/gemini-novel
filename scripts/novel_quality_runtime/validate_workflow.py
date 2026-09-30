@@ -73,6 +73,7 @@ def main() -> None:
     new_project_quality_family=project_is_created_under_current(version=version,static=static)
     runtime_dir=Path(__file__).resolve().parent; validated=[]; compatibility_skips=[]
     for command,label in [
+        ([sys.executable,str(runtime_dir/"validate_target_execution_authority.py"),str(root)],"target_native_agy_execution_authority"),
         ([sys.executable,str(runtime_dir/"validate_active_workflow_allowlist.py"),str(root)],"active_github_actions_allowlist"),
         ([sys.executable,str(runtime_dir/"validate_workflow_structure.py"),str(root)],"routing_and_ruleset_closure"),
         ([sys.executable,str(runtime_dir/"validate_quality_authority.py"),str(root)],"quality_authority_consistency"),

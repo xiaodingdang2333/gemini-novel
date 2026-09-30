@@ -22,12 +22,12 @@ from .promotion_finalize import _state_after_chapter
 
 WORKFLOW_VERSION = "4.2.0"
 BATCH_SIZE = 5
-PACKAGE_REL = Path("工程元数据/WEB_BATCH_PACKAGE.json")
+PACKAGE_REL = Path("工程元数据/AGY_BATCH_PACKAGE.json")
 LONG_TERM_REL = Path("工程元数据/长期记忆.json")
 WORKING_MEMORY_REL = Path("工程元数据/批次工作记忆.json")
 STATE_REL = Path("工程元数据/PROJECT_STATE.json")
-DEFAULT_SOURCE_REPO = Path("/home/admin/chatgpt-novel-production-system")
-DEFAULT_RUNNER_ROOT = Path("/home/admin/.local/state/novel-web-batch")
+DEFAULT_SOURCE_REPO = Path(__file__).resolve().parents[2]
+DEFAULT_RUNNER_ROOT = Path.home() / ".local/state/gemini-novel/batches"
 HUMAN_APPROVAL_REQUEST_DIR = "human-approval-requests"
 HUMAN_APPROVAL_STATUS_AWAITING = "AWAITING_HUMAN_APPROVAL"
 HUMAN_APPROVAL_STATUS_APPROVED = "APPROVED"
@@ -305,30 +305,30 @@ def validate_package(*, workspace: Path, marker: dict[str, Any]) -> tuple[dict[s
     project_root = workspace / str(marker["project_path"])
     package_path = project_root / PACKAGE_REL
     if not package_path.is_file():
-        raise BatchIntakeError("WEB_BATCH_PACKAGE_MISSING")
+        raise BatchIntakeError("AGY_BATCH_PACKAGE_MISSING")
     package = _json(package_path)
     reasons: list[str] = []
     if package.get("schema_version") != "1.0" or package.get("workflow_version") != WORKFLOW_VERSION:
-        reasons.append("WEB_BATCH_PACKAGE_VERSION_INVALID")
+        reasons.append("AGY_BATCH_PACKAGE_VERSION_INVALID")
     if package.get("project_id") != marker.get("project_id"):
-        reasons.append("WEB_BATCH_PACKAGE_PROJECT_MISMATCH")
+        reasons.append("AGY_BATCH_PACKAGE_PROJECT_MISMATCH")
     if package.get("base_main_commit") != marker.get("base_main_commit"):
-        reasons.append("WEB_BATCH_PACKAGE_BASE_COMMIT_MISMATCH")
+        reasons.append("AGY_BATCH_PACKAGE_BASE_COMMIT_MISMATCH")
     if package.get("base_approved_until") != marker.get("base_approved_until"):
-        reasons.append("WEB_BATCH_PACKAGE_BASE_BOUNDARY_MISMATCH")
+        reasons.append("AGY_BATCH_PACKAGE_BASE_BOUNDARY_MISMATCH")
     rows = package.get("chapters")
     if not isinstance(rows, list) or len(rows) != BATCH_SIZE:
-        reasons.append("WEB_BATCH_PACKAGE_MUST_HAVE_EXACTLY_FIVE_CHAPTERS")
+        reasons.append("AGY_BATCH_PACKAGE_MUST_HAVE_EXACTLY_FIVE_CHAPTERS")
         rows = []
     expected = list(marker.get("expected_chapters") or [])
     actual = [str(row.get("chapter") or "") for row in rows if isinstance(row, dict)]
     if actual != expected:
-        reasons.append(f"WEB_BATCH_CHAPTER_RANGE_INVALID:{actual}:{expected}")
+        reasons.append(f"AGY_BATCH_CHAPTER_RANGE_INVALID:{actual}:{expected}")
 
     draft_paths: list[Path] = []
     for row in rows:
         if not isinstance(row, dict):
-            reasons.append("WEB_BATCH_CHAPTER_ROW_INVALID")
+            reasons.append("AGY_BATCH_CHAPTER_ROW_INVALID")
             continue
         chapter = str(row.get("chapter") or "")
         ref = str(row.get("draft_ref") or "")
@@ -350,13 +350,13 @@ def validate_package(*, workspace: Path, marker: dict[str, Any]) -> tuple[dict[s
         filename_title = path.stem.split("_", 1)[1] if "_" in path.stem else ""
         if title != filename_title:
             reasons.append(f"TITLE_FILENAME_MISMATCH:{chapter}")
-        self_check = row.get("web_self_check")
+        self_check = row.get("author_self_check")
         if (
             not isinstance(self_check, dict)
             or self_check.get("result") != "PASS"
             or self_check.get("completed_before_advance") is not True
         ):
-            reasons.append(f"WEB_SELF_CHECK_PASS_REQUIRED:{chapter}")
+            reasons.append(f"AUTHOR_SELF_CHECK_PASS_REQUIRED:{chapter}")
         text = path.read_text(encoding="utf-8-sig")
         lines = text.splitlines()
         if not lines or not lines[0].lstrip().startswith("#") or title not in lines[0]:
@@ -368,10 +368,16 @@ def validate_package(*, workspace: Path, marker: dict[str, Any]) -> tuple[dict[s
         body_chars = len(re.sub(r"\s+", "", "\n".join(lines[1:])))
         if body_chars < 2000:
             reasons.append(f"DRAFT_BODY_BELOW_2000_MINIMUM:{chapter}:{body_chars}")
+        # Preserve the upstream 2000 non-whitespace gate and separately enforce
+        # the user's Chinese chapter requirement; punctuation cannot count.
+        hanzi = len(re.findall(r"[\u3400-\u4dbf\u4e00-\u9fff]", "\n".join(lines[1:])))
+        if hanzi < 2500:
+            reasons.append(f"DRAFT_CHINESE_HANZI_BELOW_2500:{chapter}:{hanzi}")
         reasons.extend(_validate_fact_delta(row.get("fact_delta"), chapter))
         draft_paths.append(path)
 
-    status_lines = _git(workspace, "-c", "core.quotePath=false", "status", "--porcelain").splitlines()
+    status_lines = _git(workspace, "-c", "core.quotePath=false", "status", "--porcelain", "--untracked-files=all").splitlines()
+    declared_drafts = {str(row.get("draft_ref") or "") for row in rows if isinstance(row, dict)}
     project_prefix = str(marker["project_path"]).rstrip("/") + "/"
     for line in status_lines:
         changed = line[3:].strip()
@@ -381,20 +387,22 @@ def validate_package(*, workspace: Path, marker: dict[str, Any]) -> tuple[dict[s
             reasons.append(f"UNRELATED_WORKSPACE_CHANGE:{changed}")
             continue
         rel = changed[len(project_prefix):]
+        if rel.startswith("草稿/") and rel not in declared_drafts:
+            reasons.append(f"UNDECLARED_CANDIDATE_FILE_MAY_NOT_ENTER_APPROVED_GIT:{rel}")
         if rel.startswith("正文/") or rel.startswith("evidence/"):
-            reasons.append(f"WEB_MAY_NOT_PREWRITE_SERVER_AUTHORITY:{rel}")
+            reasons.append(f"AUTHOR_MAY_NOT_PREWRITE_SERVER_AUTHORITY:{rel}")
         if rel.startswith("audits/"):
             name = Path(rel).name
             server_review_artifact = (
                 name.startswith("AI_TEXTURE_SCAN_")
-                or name.startswith("ISOLATED_CODEX_REVIEW_")
+                or name.startswith("ISOLATED_AGY_REVIEW_")
                 or name.startswith("ISOLATED_REVIEW_CONVERGENCE_")
                 or name.startswith("SERVER_BATCH_REVIEW_")
             )
             if not server_review_artifact:
-                reasons.append(f"WEB_MAY_NOT_PREWRITE_SERVER_AUTHORITY:{rel}")
+                reasons.append(f"AUTHOR_MAY_NOT_PREWRITE_SERVER_AUTHORITY:{rel}")
         if rel in {STATE_REL.as_posix(), LONG_TERM_REL.as_posix(), WORKING_MEMORY_REL.as_posix()}:
-            reasons.append(f"WEB_MAY_NOT_MUTATE_APPROVED_STATE:{rel}")
+            reasons.append(f"AUTHOR_MAY_NOT_MUTATE_APPROVED_STATE:{rel}")
     return package, project_root, draft_paths, list(dict.fromkeys(reasons))
 
 
@@ -482,7 +490,7 @@ def _formalize(
             "schema_version": "1.0", "workflow_version": WORKFLOW_VERSION,
             "project_id": package["project_id"], "chapter": chapter.chapter,
             "formal_ref": formal_ref, "formal_utf8_sha256": chapter.raw_sha256,
-            "web_self_check": row["web_self_check"],
+            "author_self_check": row["author_self_check"],
             "machine_check": "PASS", "isolated_review": "PASS",
             "server_batch_review_ref": review_ref, "server_batch_review_sha256": review_sha,
             "base_main_commit": base_commit, "result": "PASS", "reviewed_at": _now(),
@@ -517,15 +525,15 @@ def _formalize(
     new_state = _state_after_chapter(project_root, state, after)
     new_state.update({
         "workflow_migration_version": WORKFLOW_VERSION,
-        "ruleset_id": "NOVEL_WORKFLOW_4_2_0_DRC_SERVER_REVIEW_FIVE_CHAPTER",
+        "ruleset_id": _json(Path(__file__).resolve().parents[2] / "VERSION.json")["effective_ruleset_id"],
         "server_approved_until": after,
         "server_approved_until_4_2": after,
-        "transport_mode": "DRC_DIRECT_SERVER_REVIEW_THEN_GIT_MAIN",
+        "transport_mode": "SERVER_LOCAL_AGY_REVIEW_THEN_HUMAN_APPROVED_GIT_MAIN",
         "draft_until": after,
         "formal_until": after,
         "last_server_batch_range": range_name,
         "last_server_batch_review_ref": review_ref,
-        "codex_review_status": f"PASSED_CH{before+1:03d}_CH{after:03d}_NEXT_DUE_CH{after+BATCH_SIZE:03d}",
+        "agy_review_status": f"PASSED_CH{before+1:03d}_CH{after:03d}_NEXT_DUE_CH{after+BATCH_SIZE:03d}",
         "human_batch_gate": {
             "status": HUMAN_APPROVAL_STATUS_AWAITING,
             "batch_range": range_name,
@@ -543,7 +551,7 @@ def _formalize(
         },
         "status": f"SERVER_BATCH_APPROVED_THROUGH_CH{after:03d}_AWAITING_HUMAN_APPROVAL",
         "status_中文": f"服务器五章批次已审核通过；尚未提交 Git。必须先展示前情、逐章简介与每章实际字数、后五章规划，并取得人工确认。",
-        "next_action": "WEB_SHOW_HUMAN_REVIEW_PACKAGE_AND_REQUEST_EXPLICIT_APPROVAL",
+        "next_action": "AGY_SHOW_HUMAN_REVIEW_PACKAGE_AND_REQUEST_EXPLICIT_APPROVAL",
         "updated_at": _now(),
     })
     for key in ("current_candidate_chapter", "current_candidate_title", "current_candidate_ref", "promotion_allowed"):
@@ -551,7 +559,7 @@ def _formalize(
     _write_json(state_path, new_state)
 
     package_path = project_root / PACKAGE_REL
-    immutable_package = project_root / "audits" / f"WEB_BATCH_PACKAGE_{range_name}.json"
+    immutable_package = project_root / "audits" / f"AGY_BATCH_PACKAGE_{range_name}.json"
     _write_json(immutable_package, package)
     if package_path.exists():
         package_path.unlink()
@@ -704,7 +712,7 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
             "next_five_plan",
         ],
         "continuation_allowed":False,
-        "next_required_action":"WEB_SHOW_HUMAN_REVIEW_PACKAGE_AND_REQUEST_EXPLICIT_APPROVAL",
+        "next_required_action":"AGY_SHOW_HUMAN_REVIEW_PACKAGE_AND_REQUEST_EXPLICIT_APPROVAL",
         "generated_at":_now(),
     }
     return _write_result(runner_root, project_id, payload)
@@ -853,7 +861,7 @@ def approve_human_gate(
     after = _approved_until(state)
     state["status"] = f"HUMAN_APPROVED_THROUGH_CH{after:03d}"
     state["status_中文"] = f"人工已确认 {batch_range} 的前情、逐章简介与实际字数、后续规划；允许提交 Git 并开始下一五章。"
-    state["next_action"] = f"WRITE_CH{after+1:03d}_CH{after+BATCH_SIZE:03d}_WEB_BATCH"
+    state["next_action"] = f"WRITE_CH{after+1:03d}_CH{after+BATCH_SIZE:03d}_AGY_BATCH"
     state["updated_at"] = _now()
     _write_json(state_path, state)
 
@@ -915,7 +923,7 @@ def _classify_batch_error(message: str) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Workflow 4.2 direct DRC five-chapter server batch intake")
+    parser = argparse.ArgumentParser(description="Workflow 4.2 server-local agy five-chapter batch intake")
     parser.add_argument("command", choices=["prepare", "review", "approve", "status"])
     parser.add_argument("--project-id", required=True)
     parser.add_argument("--source-repo", default=str(DEFAULT_SOURCE_REPO))

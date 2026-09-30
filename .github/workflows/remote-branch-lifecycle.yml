@@ -1,15 +1,6 @@
 name: Remote Branch Lifecycle
 
 on:
-  pull_request:
-    types: [closed]
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/remote-branch-lifecycle.yml'
-      - 'scripts/maintenance/cleanup_remote_branches.py'
-      - 'workflow/current/LONG_BATCH_EXECUTION_POLICY.json'
-      - 'workflow/PROJECT_REGISTRY.json'
   workflow_dispatch:
 
 permissions:

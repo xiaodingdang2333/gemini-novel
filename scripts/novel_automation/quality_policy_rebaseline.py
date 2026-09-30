@@ -19,7 +19,7 @@ from scripts.novel_automation.quality_extension_common import (
 from scripts.novel_automation.workflow_400_cycle import is_four_zero
 from scripts.novel_quality_runtime.workflow_common import read_json
 
-POLICY_REF = "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json"
+POLICY_REF = "workflow/current/ISOLATED_AGY_REVIEW_POLICY.json"
 RECEIPT_REF = "工程元数据/QUALITY_POLICY_REBASELINE.json"
 ENGINE_REF = "工程元数据/FIRST_100K_STORY_ENGINE.json"
 WINDOW_RECEIPT_PREFIX = "工程元数据/QUALITY_POLICY_REBASELINE_WINDOW_"
@@ -112,7 +112,7 @@ def _current_pass_review_evidence(
     range_name = str(metadata.get("range") or "")
     candidates = (
         project_root / receipt_directory / f"ISOLATED_REVIEW_WARNING_ONLY_NORMALIZATION_{range_name}.json",
-        project_root / receipt_directory / f"ISOLATED_CODEX_REVIEW_{range_name}.json",
+        project_root / receipt_directory / f"ISOLATED_AGY_REVIEW_{range_name}.json",
     )
     for path in candidates:
         if not path.is_file():

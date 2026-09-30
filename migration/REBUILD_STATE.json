@@ -1,0 +1,93 @@
+{
+  "started_at": "2026-09-30T12:03:35.615990+00:00",
+  "user_instruction": "全部重新做；旧迁移、小说、验收结论不复用",
+  "upstream_commit": "40d582a0704132fccb411de68c5a44f68f52f191",
+  "upstream_remote_main_verified": true,
+  "target_version": "4.2.0",
+  "stage": "FRESH_WORKFLOW_CODE_BASE_READY_FOR_SAFE_INITIAL_PUBLICATION_FULL_PROJECT_INTEGRATION_STILL_PENDING",
+  "assets_count": 285,
+  "next_action": "Save and safely publish reviewed fresh code base, then finish real project integration and original creative planning parity before declaring migration finished",
+  "completion_requirements": [
+    "fresh migration from pinned upstream",
+    "all samples and teardown data preserved with hashes",
+    "agy author sessions and isolated readonly agy review",
+    "original gates retained and verified",
+    "new novel through original project phases",
+    "CH001-005 approved and origin exact blobs verified",
+    "CH006-010 approved and origin exact blobs verified",
+    "independent post-promotion original 4.2.0 audit with full texts",
+    "repair all failed requirements until pass"
+  ],
+  "old_results_reused": false,
+  "agy_probe": {
+    "status": "SUCCESS",
+    "conversation_id": "c6a185dd-f488-4676-969b-2993e5053fdb",
+    "response": "AGY_READY",
+    "quality_review": false
+  },
+  "calibration_handle": {
+    "exec_session_id": 83336,
+    "output": "/root/.local/state/gemini-novel-rebuild/agy-pro-high-calibration-v2.json",
+    "log": "/root/.local/state/gemini-novel-rebuild/calibration-v2.log",
+    "note": "First run failed before reviewer invocation because incompatible effort flag; second run uses verified Pro High profile and inline schema",
+    "status": "TERMINAL_VERIFIED_PASS"
+  },
+  "review_adapter": "scripts/novel_quality_runtime/isolated_agy_cli.py",
+  "review_isolation_runner": "scripts/novel_quality_runtime/agy_isolated_process.py",
+  "test_results": {
+    "output_contract": "6 passed",
+    "upstream_intake_resilience_baseline": "32 tests: 2 failures and 1 error due 800-char fixtures below 2000 hard minimum",
+    "intake_resilience_after_fixture_update": "38 tests passed in 7.152s",
+    "current_author_intake_resilience": "46 tests passed; /root/.local/state/gemini-novel-rebuild/author-intake-resilience-regression-v4.log",
+    "current_quality_regression": "49 tests PASS: quality-regression-v2.log",
+    "combined_regression": "107 tests PASS: combined-regression-v3.log",
+    "target_authority_regression": "5 tests PASS: old actor, auto approval and reduced length blocked",
+    "original_creative_gates": "34 tests PASS: original-creative-gates-regression-v2.log",
+    "ci_regression_replay": "All ten applicable regression/selftest steps PASS across ci-regression-replay-v2 and corrected v3; local python3 substituted for CI python",
+    "workflow_policy": "workflow-policy-regressions-v1.log PASS; latest native long-batch provider/cadence tests PASS",
+    "source_assets": "400 files exact SHA256, no missing or changed source research"
+  },
+  "migration_implementation_handle": {
+    "exec_session_id": 19983,
+    "result": "/root/.local/state/gemini-novel-rebuild/migration-implementation-result.json",
+    "stderr": "/root/.local/state/gemini-novel-rebuild/migration-implementation-stderr.log",
+    "executor": "agy gemini-3.1-pro-high fresh project",
+    "prompt": "/root/.local/state/gemini-novel-rebuild/migration-implementation-prompt.txt",
+    "commit_push_allowed": false,
+    "status": "TERMINAL_REJECTED_NOT_COMPLETION_EVIDENCE"
+  },
+  "pro_high_isolation_probe": "/root/.local/state/gemini-novel-rebuild/isolated-pro-high-probe.json",
+  "rejected_implementation_patch": "/root/.local/state/gemini-novel-rebuild/rejected-implementation.patch",
+  "calibration_result": {
+    "result": "PASS",
+    "cases_total": 10,
+    "cases_passed": 10,
+    "order_swap_stable": true,
+    "receipt": "/root/.local/state/gemini-novel/agy-review-calibration.json",
+    "command_exact_match": true
+  },
+  "additional_archival_research_count": 115,
+  "author_runtime": "scripts/novel_automation/agy_author_session.py",
+  "batch_runtime": "scripts/novel_automation/agy_batch_intake.py",
+  "remaining_migration_work": [
+    "Verify native chapter planning preserves original creative prerequisites, not merely deprecated SHA transport artifacts",
+    "Validate fresh active project planning and actual four-two chapter evidence through complete original phase gates",
+    "Check cross-window evidence validation and remaining native schema/validator compatibility",
+    "Verify initial remote code publication and applicable GitHub checks",
+    "Actual agy new-book P1 human decision followed by original planning stages",
+    "Actual two five-chapter batches with human approval and exact remote blobs",
+    "Fresh independent full-ten-chapter original-quality audit and all repairs"
+  ],
+  "novel_created": false,
+  "native_author_readiness": {
+    "status": "SUCCESS",
+    "agent_discovery": "novel-author",
+    "conversation_id": "2a7a951c-ec83-4e0c-91e0-3a45fb4d46ea",
+    "requested_model": "gemini-3.1-pro-high",
+    "chapter_written": false,
+    "structured_author_chapter_contract_proven": false
+  },
+  "upstream_latest_reverified": "40d582a0704132fccb411de68c5a44f68f52f191",
+  "remote_before_rebuild": "2f451f5d49b1bec37b376238cda1d72e1aca95d8",
+  "remote_access": "HTTPS with gh git-credential; existing SSH deploy key not authorized, resolved without human intervention"
+}

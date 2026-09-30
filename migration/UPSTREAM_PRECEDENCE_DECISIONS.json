@@ -1,0 +1,13 @@
+{
+  "source_commit": "40d582a0704132fccb411de68c5a44f68f52f191",
+  "decisions": [
+    {
+      "concern": "human_five_chapter_package_fulltext",
+      "source_change_commit": "67d05ff071b17bbe1dd6e17a7ae20219e25aeb89",
+      "authoritative_source": "workflow/current/WEB_SERVER_BATCH_POLICY.json:human_checkpoint",
+      "runtime_confirmation": "scripts/novel_automation/server_batch_intake.py:full_text_required=false",
+      "stale_source_field": "QUALITY_CYCLE_POLICY.json:human_checkpoint.full_five_chapter_text_required=true",
+      "resolution": "Use latest explicit upstream change: three-part briefing with per-chapter actual body count, no mandatory fulltext display; explicit approval remains mandatory and exact-byte-bound."
+    }
+  ]
+}

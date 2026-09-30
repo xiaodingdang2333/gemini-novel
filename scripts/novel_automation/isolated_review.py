@@ -423,10 +423,11 @@ def _review_contract_metadata(
     formal_directory: str = "正文",
 ) -> dict[str, Any]:
     repo_root = Path(__file__).resolve().parents[2]
-    policy_path = repo_root / "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json"
+    policy_path = repo_root / "workflow/current/ISOLATED_AGY_REVIEW_POLICY.json"
     runtime_paths = [
         Path(__file__).resolve(),
-        repo_root / "scripts/novel_quality_runtime/isolated_codex_cli.py",
+        repo_root / "scripts/novel_quality_runtime/isolated_agy_cli.py",
+        repo_root / "scripts/novel_quality_runtime/agy_isolated_process.py",
     ]
     context_rows = []
     for source in _find_optional_context(
@@ -597,11 +598,14 @@ def _validate_isolated_payload(
         "review_reason", "range", "batch_sha256", "chapter_sha256", "requirements_sha256",
         "review_policy_sha256", "review_runtime_sha256", "review_instruction_contract_sha256",
         "review_context_sha256", "review_contract_sha256", "review_instruction_sha256",
-        "review_mode", "result", "dimensions", "structural_audit", "findings", "completed_at",
+        "review_mode", "result", "dimensions", "structural_audit", "findings", "completed_at", "agy_execution",
     }
     if set(payload) - allowed or payload.get("schema_version") != "1.0": reasons.append("ISOLATED_REVIEW_SCHEMA_INVALID")
-    if payload.get("reviewer_type") != "SERVER_CODEX_CONTEXT_ISOLATED": reasons.append("ISOLATED_REVIEW_REVIEWER_TYPE_INVALID")
+    if payload.get("reviewer_type") != "SERVER_AGY_CONTEXT_ISOLATED": reasons.append("ISOLATED_REVIEW_REVIEWER_TYPE_INVALID")
     if payload.get("executor") != calibration.get("executor"): reasons.append("ISOLATED_REVIEW_EXECUTOR_NOT_CALIBRATED")
+    execution = payload.get("agy_execution")
+    if not isinstance(execution, dict) or not execution.get("conversation_id") or execution.get("filesystem_boundary_probe") != "BOUNDARY_VERIFIED" or execution.get("filesystem_boundary") != "BWRAP_PRIVATE_ROOT_PACKET_READ_ONLY":
+        reasons.append("ISOLATED_REVIEW_AGY_EXECUTION_EVIDENCE_MISSING")
     if payload.get("context_isolation") is not True or payload.get("repository_access") is not False: reasons.append("ISOLATED_REVIEW_CONTEXT_ISOLATION_NOT_ATTESTED")
     for key in _METADATA_BINDING_KEYS:
         if payload.get(key) != metadata.get(key): reasons.append(f"ISOLATED_REVIEW_{key.upper()}_MISMATCH")
@@ -900,7 +904,7 @@ def run_isolated_review(
         return calibration_reasons, None
 
     range_name = _chapter_range_name(chapters)
-    receipt_path = project_root / receipt_directory / f"ISOLATED_CODEX_REVIEW_{range_name}.json"
+    receipt_path = project_root / receipt_directory / f"ISOLATED_AGY_REVIEW_{range_name}.json"
     contract_metadata = _review_contract_metadata(
         project_root=project_root, chapters=chapters, requirements=requirements,
         review_reason=review_reason, receipt_directory=receipt_directory,

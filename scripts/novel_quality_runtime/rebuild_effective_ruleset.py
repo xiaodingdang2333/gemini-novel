@@ -123,11 +123,30 @@ CURRENT_ADDITIONS = {
     "tests/novel_automation/test_isolated_review_resilience.py": "test",
     "tests/novel_automation/test_quality_extensions.py": "test",
 
+    # Fresh 4.2.0 server-local native agy author and independent reviewer.
+    "workflow/current/TARGET_EXECUTION_AUTHORITY.json": "machine_policy",
+    "requirements-agy.txt": "runtime_dependency_contract",
+    "scripts/novel_quality_runtime/validate_target_execution_authority.py": "runtime",
+    "tests/novel_automation/test_target_execution_authority.py": "test",
+    "workflow/current/ISOLATED_AGY_REVIEW_POLICY.json": "machine_policy",
+    "workflow/current/ISOLATED_AGY_REVIEW_RECEIPT.schema.json": "schema",
+    "workflow/current/AGY_SERVER_BATCH_POLICY.json": "machine_policy",
+    "workflow/current/AGY_BATCH_PACKAGE.schema.json": "schema",
+    ".agents/agents/novel-author.md": "agent_contract",
+    "scripts/novel_automation/agy_author_session.py": "runtime",
+    "scripts/novel_automation/agy_batch_intake.py": "runtime",
+    "scripts/novel_automation/agy_batch_evidence.py": "runtime",
+    "tests/novel_automation/test_agy_batch_evidence.py": "test",
+    "scripts/novel_quality_runtime/agy_isolated_process.py": "runtime",
+    "scripts/novel_quality_runtime/isolated_agy_cli.py": "runtime",
+    "tests/novel_automation/test_agy_author_contract.py": "test",
+    "tests/novel_automation/test_agy_isolated_process.py": "test",
+
     # 4.2.0 direct Web-to-server five-chapter intake. These files are the
     # current candidate transport, authoritative server review/publish runtime,
     # input/output schemas and its end-to-end regression suite.
-    "workflow/current/WEB_SERVER_BATCH_POLICY.json": "machine_policy",
-    "workflow/current/WEB_BATCH_PACKAGE.schema.json": "schema",
+    "workflow/current/AGY_SERVER_BATCH_POLICY.json": "machine_policy",
+    "workflow/current/AGY_BATCH_PACKAGE.schema.json": "schema",
     "workflow/current/SERVER_BATCH_REVIEW_RESULT.schema.json": "schema",
     "scripts/novel_automation/server_batch_intake.py": "runtime",
     "tests/novel_automation/test_server_batch_intake.py": "test",

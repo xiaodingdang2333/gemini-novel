@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "4.2.0",
+  "execution_origin": "antigravity",
+  "execution_owner": "antigravity",
+  "author_executor": "ANTIGRAVITY_AUTHOR_SESSION",
+  "isolated_reviewer": "SERVER_AGY_CONTEXT_ISOLATED",
+  "author_runtime": "scripts/novel_automation/agy_author_session.py",
+  "batch_runtime": "scripts/novel_automation/agy_batch_intake.py",
+  "review_runtime": "scripts/novel_quality_runtime/isolated_agy_cli.py",
+  "review_model": "gemini-3.1-pro-high",
+  "review_reasoning": "high",
+  "legacy_web_production": "DISABLED",
+  "legacy_codex_review": "DISABLED",
+  "candidate_transport": "SERVER_LOCAL_WORKSPACE_ONLY",
+  "chapter_minimum_user_chinese_hanzi": 2500,
+  "original_minimum_non_whitespace_chars": 2000,
+  "human_decisions_and_five_chapter_approvals": "EXPLICIT_USER_ONLY",
+  "platform_upload_and_publication": "SEPARATE_AUTHORIZATION_REQUIRED",
+  "calibration_required": true
+}

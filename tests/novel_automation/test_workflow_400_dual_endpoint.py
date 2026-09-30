@@ -161,11 +161,11 @@ def main():
         assert "BATCH_WORKING_MEMORY_DRAFT_SHA_MISMATCH:CH001" in stale
 
     template = json.loads((ROOT / "workflow/current/NEW_PROJECT_AUTOMATION_MANIFEST.template.json").read_text(encoding="utf-8"))
-    assert template["workflow_version"] == "4.1.0"
-    assert template["semantic_review_executor"] == "WEB_CHATGPT"
+    assert template["workflow_version"] == "4.2.0"
+    assert template["semantic_review_executor"] == "SERVER_AGY_CONTEXT_ISOLATED"
     assert template["quality_extension"]["opening_review_required"] is False
-    assert template["quality_extension"]["initial_boundaries"] == [10]
-    assert template["quality_extension"]["stable_interval"] == 10
+    assert template["quality_extension"]["initial_boundaries"] == [5]
+    assert template["quality_extension"]["stable_interval"] == 5
     assert template["quality_extension"]["web_session_handoff_interval"] == 0
 
     legacy_manifest = {
@@ -234,7 +234,7 @@ def main():
 
     schema = json.loads((ROOT / "workflow/current/AUTOMATION_MANIFEST.schema.json").read_text(encoding="utf-8"))
     assert "enum" not in schema["properties"]["workflow_version"]
-    assert schema["properties"]["semantic_review_executor"]["default"] == "WEB_CHATGPT"
+    assert schema["properties"]["semantic_review_executor"]["default"] == "SERVER_AGY_CONTEXT_ISOLATED"
 
     status_schema = json.loads((ROOT / "workflow/current/AUTOMATION_STATUS.schema.json").read_text(encoding="utf-8"))
     assert "enum" not in status_schema["properties"]["workflow_version"]

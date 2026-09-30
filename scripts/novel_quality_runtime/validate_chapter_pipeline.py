@@ -680,6 +680,16 @@ def main() -> None:
     if project_ruleset_id not in compatible_rulesets:
         fail("PROJECT_ARTIFACT_RULESET_INCOMPATIBLE", project_ruleset_id)
 
+    if project_workflow_version == "4.2.0" and state.get("execution_owner") == "antigravity":
+        from scripts.novel_automation.agy_batch_evidence import validate_formal_batches
+        formal_until = int(state.get("formal_until", 0) or 0)
+        reasons = validate_formal_batches(project, formal_until)
+        if reasons:
+            fail("AGY_FIVE_CHAPTER_EVIDENCE_INVALID", reasons)
+        print(json.dumps({"result": "PASS", "workflow_version": "4.2.0",
+                          "evidence_model": "4.2", "checked_chapters": formal_until}, ensure_ascii=False))
+        return
+
     index_path = project / "工程元数据/EVIDENCE_INDEX.json"
     continuity_path = project / "工程元数据/CONTINUITY_STATE.json"
     if not index_path.is_file() or not continuity_path.is_file():

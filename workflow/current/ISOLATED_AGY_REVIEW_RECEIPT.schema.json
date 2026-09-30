@@ -1,0 +1,407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow/current/ISOLATED_AGY_REVIEW_RECEIPT.schema.json",
+  "title": "Independent agy review receipt",
+  "description": "Attests wrapper-controlled input isolation. It does not claim an operating-system filesystem read sandbox.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "reviewer_type",
+    "executor",
+    "context_isolation",
+    "repository_access",
+    "review_reason",
+    "range",
+    "batch_sha256",
+    "chapter_sha256",
+    "requirements_sha256",
+    "review_policy_sha256",
+    "review_runtime_sha256",
+    "review_instruction_contract_sha256",
+    "review_context_sha256",
+    "review_contract_sha256",
+    "review_instruction_sha256",
+    "review_mode",
+    "result",
+    "dimensions",
+    "structural_audit",
+    "findings",
+    "completed_at",
+    "agy_execution"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "reviewer_type": {
+      "const": "SERVER_AGY_CONTEXT_ISOLATED"
+    },
+    "executor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context_isolation": {
+      "const": true,
+      "description": "Fresh private agy home and conversation, read-only whitelist packet, no tools/history/repository filesystem access; model-service network remains enabled."
+    },
+    "repository_access": {
+      "const": false,
+      "description": "The wrapper did not provide repository paths, Git context, repository history, or non-whitelisted repository material to the reviewer. False does not assert that the operating system made every other readable path inaccessible."
+    },
+    "review_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "range": {
+      "type": "string",
+      "pattern": "^CH[0-9]{3}(?:_CH[0-9]{3})?$"
+    },
+    "batch_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "chapter_sha256": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "requirements_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "result": {
+      "enum": [
+        "PASS",
+        "TARGETED_REVISION_REQUIRED",
+        "BLOCKED"
+      ]
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "promise_delivery": {
+          "$ref": "#/$defs/dimension"
+        },
+        "causality_progression": {
+          "$ref": "#/$defs/dimension"
+        },
+        "character_agency": {
+          "$ref": "#/$defs/dimension"
+        },
+        "subtext_and_reality": {
+          "$ref": "#/$defs/dimension"
+        },
+        "ai_texture": {
+          "$ref": "#/$defs/dimension"
+        },
+        "non_replaceability": {
+          "$ref": "#/$defs/dimension"
+        },
+        "long_range_continuity": {
+          "$ref": "#/$defs/dimension"
+        },
+        "foreshadowing_and_open_tasks": {
+          "$ref": "#/$defs/dimension"
+        },
+        "character_relationship_and_knowledge_consistency": {
+          "$ref": "#/$defs/dimension"
+        },
+        "pacing_and_repetition": {
+          "$ref": "#/$defs/dimension"
+        },
+        "originality_and_source_contamination": {
+          "$ref": "#/$defs/dimension"
+        },
+        "fandom_character_fidelity": {
+          "$ref": "#/$defs/dimension"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "promise_delivery",
+            "causality_progression",
+            "character_agency",
+            "subtext_and_reality",
+            "ai_texture",
+            "non_replaceability",
+            "long_range_continuity",
+            "foreshadowing_and_open_tasks",
+            "character_relationship_and_knowledge_consistency",
+            "pacing_and_repetition",
+            "originality_and_source_contamination",
+            "fandom_character_fidelity"
+          ]
+        },
+        {
+          "required": [
+            "promise_delivery",
+            "causality_progression",
+            "character_agency",
+            "subtext_and_reality",
+            "ai_texture",
+            "non_replaceability"
+          ],
+          "maxProperties": 6
+        }
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_policy_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "review_runtime_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "review_instruction_contract_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "review_context_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "review_contract_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "review_instruction_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "review_mode": {
+      "enum": [
+        "FULL_REVIEW",
+        "TARGETED_RECHECK"
+      ]
+    },
+    "structural_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chapter_ledger",
+        "macro_repetition"
+      ],
+      "properties": {
+        "chapter_ledger": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "chapter",
+              "dominant_mode",
+              "structural_signature",
+              "material_event",
+              "story_state_change",
+              "external_pressure",
+              "irreversible_or_relationship_consequence",
+              "reader_payoff",
+              "deletion_test",
+              "production_metadata_leakage"
+            ],
+            "properties": {
+              "chapter": {
+                "type": "string",
+                "pattern": "^CH[0-9]{3}$"
+              },
+              "dominant_mode": {
+                "enum": [
+                  "EVENT_CONFLICT",
+                  "TRAINING_EXPERIMENT",
+                  "RULE_VALIDATION",
+                  "INVESTIGATION_EVIDENCE",
+                  "PRODUCT_PROCESS",
+                  "RELATIONSHIP",
+                  "EXTERNAL_CRISIS",
+                  "PAYOFF",
+                  "TRANSITION",
+                  "OTHER"
+                ]
+              },
+              "structural_signature": {
+                "enum": [
+                  "DISCOVER_TEST_DATA_EXPLAIN_SUMMARIZE",
+                  "PLAN_STRESS_TEST_LOOPHOLE_RULE_RETEST",
+                  "CLUE_VERIFY_LIMIT_CONCLUSION_ARCHIVE_NEXT",
+                  "CONFLICT_CHOICE_CONSEQUENCE",
+                  "EXTERNAL_EVENT_REACTION_DECISION",
+                  "RELATIONSHIP_PRESSURE_CHANGE",
+                  "PAYOFF_REVERSAL_NEW_PRESSURE",
+                  "OTHER"
+                ]
+              },
+              "material_event": {
+                "type": "string",
+                "minLength": 1
+              },
+              "story_state_change": {
+                "type": "string",
+                "minLength": 1
+              },
+              "external_pressure": {
+                "type": "string",
+                "minLength": 1
+              },
+              "irreversible_or_relationship_consequence": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reader_payoff": {
+                "type": "string",
+                "minLength": 1
+              },
+              "deletion_test": {
+                "enum": [
+                  "MATERIAL_CHANGE",
+                  "KNOWLEDGE_ONLY",
+                  "NO_MATERIAL_CHANGE"
+                ]
+              },
+              "production_metadata_leakage": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "macro_repetition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "result",
+            "repeated_pattern_chapters",
+            "reason"
+          ],
+          "properties": {
+            "result": {
+              "enum": [
+                "PASS",
+                "BLOCKED"
+              ]
+            },
+            "repeated_pattern_chapters": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^CH[0-9]{3}$"
+              }
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "agy_execution": {
+      "type": "object",
+      "required": [
+        "conversation_id",
+        "filesystem_boundary",
+        "filesystem_boundary_probe"
+      ],
+      "properties": {
+        "conversation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "filesystem_boundary": {
+          "const": "BWRAP_PRIVATE_ROOT_PACKET_READ_ONLY"
+        },
+        "filesystem_boundary_probe": {
+          "const": "BOUNDARY_VERIFIED"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "result",
+        "findings"
+      ],
+      "properties": {
+        "result": {
+          "enum": [
+            "PASS",
+            "WARNING",
+            "BLOCKED"
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "severity",
+        "chapter",
+        "location",
+        "evidence",
+        "reason",
+        "minimal_revision",
+        "preserve"
+      ],
+      "properties": {
+        "severity": {
+          "enum": [
+            "WARNING",
+            "HIGH",
+            "HARD"
+          ]
+        },
+        "chapter": {
+          "type": "string",
+          "pattern": "^CH[0-9]{3}$"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minimal_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preserve": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

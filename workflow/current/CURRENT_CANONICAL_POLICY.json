@@ -15,7 +15,7 @@
   ],
   "canonical_current_fields": {
     "schema_version": "3.2",
-    "repository": "xiaodingdang2333/chatgpt-novel-production-system",
+    "repository": "xiaodingdang2333/gemini-novel",
     "system": {
       "workflow_version": "4.2.0",
       "workflow_path": "workflow/current",
@@ -29,25 +29,29 @@
       "synopsis_gate": "workflow/current/SYNOPSIS_GATE.json",
       "sample_selection_5n_schema": "workflow/current/SAMPLE_SELECTION_5N_GATE.schema.json",
       "ai_texture_scan_policy": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
-      "isolated_codex_review_policy": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
       "project_requirements_policy": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
       "reliability_hardening_policy": "workflow/current/RELIABILITY_HARDENING_POLICY.json",
       "canonical_runtime": "scripts/novel_quality_runtime/validate_workflow.py",
       "project_state_runtime": "scripts/novel_quality_runtime/validate_project_state.py",
       "chapter_runtime": "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
-      "quality_extension_runtime": "scripts/novel_automation/server_batch_intake.py",
-      "execution_ownership_mode": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
-      "server_batch_policy": "workflow/current/WEB_SERVER_BATCH_POLICY.json",
-      "server_batch_runtime": "scripts/novel_automation/server_batch_intake.py",
-      "legacy_quality_extension_runtime": "scripts/novel_automation/quality_extensions.py"
+      "quality_extension_runtime": "scripts/novel_automation/agy_batch_intake.py",
+      "execution_ownership_mode": "SERVER_ANTIGRAVITY_ONLY",
+      "server_batch_policy": "workflow/current/AGY_SERVER_BATCH_POLICY.json",
+      "server_batch_runtime": "scripts/novel_automation/agy_batch_intake.py",
+      "legacy_quality_extension_runtime": "scripts/novel_automation/quality_extensions.py",
+      "isolated_agy_review_policy": "workflow/current/ISOLATED_AGY_REVIEW_POLICY.json",
+      "target_execution_authority": "workflow/current/TARGET_EXECUTION_AUTHORITY.json",
+      "author_runtime": "scripts/novel_automation/agy_author_session.py"
     },
     "current_task": {
-      "status": "ACTIVE",
-      "type": "CONTINUE_NOVEL",
-      "execution_origin": "web_chatgpt",
-      "execution_owner": "web_chatgpt",
+      "status": "NO_ACTIVE_PROJECT",
+      "type": "NEW_PROJECT_SETUP",
+      "phase": "P1_PROJECT_BRIEF",
+      "execution_origin": "antigravity",
+      "execution_owner": "antigravity",
       "next_action_source": "PROJECT_STATE.next_action",
-      "session_rotation_required": false
+      "session_rotation_required": false,
+      "prose_production_status": "BLOCKED_NO_ACTIVE_PROJECT"
     },
     "short_command_protocol": {
       "command": "启动当前小说生产任务",
@@ -64,14 +68,13 @@
     },
     "execution_policy": {
       "entrypoint": "VERSION.json",
-      "selection_rule": "ENTRY_SURFACE_SELECTS_SESSION_OWNER",
-      "web_origin_scope": "STORY_PLANNING_PROSE_LIGHT_SELF_CHECK_AND_FIVE_CHAPTER_BATCH_MEMORY",
+      "selection_rule": "SERVER_ANTIGRAVITY_ONLY",
+      "web_origin_scope": "DISABLED",
       "server_capabilities": [
-        "direct_drc_batch_intake",
+        "antigravity_author_session",
         "deterministic_quality_validation",
-        "five_chapter_context_isolated_codex_review",
-        "atomic_formalization",
-        "post_pass_git_main_push",
+        "fresh_context_isolated_antigravity_review",
+        "human_approval_gated_main_publication",
         "post_push_exact_blob_verification"
       ],
       "server_quality_autowatch_scope_web_origin": [],
@@ -84,7 +87,8 @@
       "fanqie_publish_policy": "DRAFT_UPLOAD_ONLY_NEVER_AUTO_PUBLISH",
       "human_checkpoint_after_each_five_chapter_batch": "REQUIRED_BEFORE_NEXT_BATCH",
       "human_checkpoint_briefing": "PREVIOUS_STORY_CURRENT_FIVE_NEXT_FIVE",
-      "human_checkpoint_receipt": "SERVER_RECORDED_AFTER_EXPLICIT_USER_CONFIRMATION"
+      "human_checkpoint_receipt": "SERVER_RECORDED_AFTER_EXPLICIT_USER_CONFIRMATION",
+      "server_prose_generation": "ANTIGRAVITY_AUTHOR_SESSION_ONLY"
     },
     "user_visible_execution": {
       "normal_statuses": [

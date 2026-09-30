@@ -22,7 +22,7 @@ def main() -> int:
     pipeline = load(root / "workflow/current/CHAPTER_PIPELINE.json")
     quality = load(root / "workflow/current/QUALITY_CYCLE_POLICY.json")
     title_policy = load(root / "workflow/current/CHAPTER_TITLE_GATE.json")
-    isolated_policy = load(root / "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json")
+    isolated_policy = load(root / "workflow/current/ISOLATED_AGY_REVIEW_POLICY.json")
     numeric = load(root / "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json")
     machine = load(root / "workflow/current/MACHINE_GATES.json")
     workflow = load(root / "workflow/current/WORKFLOW_CURRENT.json")
@@ -36,7 +36,7 @@ def main() -> int:
         ("CHAPTER_PIPELINE", pipeline),
         ("QUALITY_CYCLE_POLICY", quality),
         ("CHAPTER_TITLE_GATE", title_policy),
-        ("ISOLATED_CODEX_REVIEW_POLICY", isolated_policy),
+        ("ISOLATED_AGY_REVIEW_POLICY", isolated_policy),
         ("NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY", numeric),
         ("MACHINE_GATES", machine),
         ("WORKFLOW_CURRENT", workflow),
@@ -111,14 +111,14 @@ def main() -> int:
         errors.append("MACHINE_GATE_BLOCKS_ALLOWED_COVER_PENDING")
 
     # 4.2 uses server Codex only; Web fallback is no longer formal review authority.
-    isolated_gate = (machine.get("gates") or {}).get("ISOLATED_CODEX_REVIEW") or {}
+    isolated_gate = (machine.get("gates") or {}).get("ISOLATED_AGY_REVIEW") or {}
     common_requires = set(isolated_gate.get("requires") or [])
     for codex_only in ("repository_access_false", "calibration_receipt_pass", "review_command_hash_match", "whitelist_packet"):
         if codex_only in common_requires:
             errors.append(f"ISOLATED_GATE_COMMON_REQUIREMENT_INVALID:{codex_only}")
-    if not isolated_gate.get("preferred_codex_path_requires"):
+    if not isolated_gate.get("preferred_agy_path_requires"):
         errors.append("ISOLATED_GATE_CODEX_PATH_REQUIREMENTS_MISSING")
-    fallback = isolated_policy.get("web_chatgpt_fallback") or {}
+    fallback = isolated_policy.get("agy_author_fallback") or {}
     if fallback.get("enabled") is not False:
         errors.append("WEB_FALLBACK_MUST_BE_DISABLED_IN_4_2")
     if isolated_gate.get("web_fallback_path_requires"):
@@ -137,7 +137,7 @@ def main() -> int:
             errors.append(f"PROJECT_STATE_SCHEMA_HARDCODES_COMPATIBILITY:{field}")
 
     # In 4.2 Web self-check is deliberately non-authoritative.
-    web_self = quality.get("web_self_review") or {}
+    web_self = quality.get("author_self_review") or {}
     if (web_self.get("required") is not True
             or web_self.get("formal_quality_authority") is not False
             or web_self.get("receipt_required") is not False

@@ -17,7 +17,6 @@
   "automation_status_schema": "workflow/current/AUTOMATION_STATUS.schema.json",
   "unique_production_branch_policy": "HISTORICAL_DEPRECATED_FOR_4_2_0",
   "ai_texture_scan_policy": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
-  "isolated_codex_review_policy": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
   "project_requirements_policy": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
   "reliability_hardening_policy": "workflow/current/RELIABILITY_HARDENING_POLICY.json",
   "current_canonical_policy": "workflow/current/CURRENT_CANONICAL_POLICY.json",
@@ -263,17 +262,14 @@
     "opening_deterministic_machine_checkpoint_required_before_ch004": false
   },
   "quality_extension": {
-    "runtime": "scripts/novel_automation/server_batch_intake.py",
+    "runtime": "scripts/novel_automation/agy_batch_intake.py",
     "quality_cycle_policy_ref": "workflow/current/QUALITY_CYCLE_POLICY.json",
     "ai_texture_policy_ref": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
-    "isolated_review_policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
+    "isolated_review_policy_ref": "workflow/current/ISOLATED_AGY_REVIEW_POLICY.json",
     "project_requirements_policy_ref": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
     "four_zero_cycle_runtime": "scripts/novel_automation/workflow_400_cycle.py",
     "machine_checkpoint_every_chapters": 5,
-    "server_codex_review_every_chapters": 5,
-    "opening_ch001_ch003_codex_review_required": false,
     "formal_quality_cycle_size": 5,
-    "volume_end_extra_server_codex_call": false,
     "hundred_chapter_global_scope_folded_into_due_five_chapter_review": true,
     "promotion_binding": "EXACT_SERVER_RECEIVED_BYTES_AND_COMPLETE_FIVE_CHAPTER_SERVER_REVIEW",
     "chapter_title_gate_policy_ref": "workflow/current/CHAPTER_TITLE_GATE.json",
@@ -292,7 +288,10 @@
     "web_self_review_formal_authority": false,
     "cross_window_review_every_chapters": 20,
     "cross_window_review_at_story_stage_end": true,
-    "cross_window_review_extra_model_call": true
+    "cross_window_review_extra_model_call": true,
+    "server_agy_review_every_chapters": 5,
+    "opening_ch001_ch003_agy_review_required": false,
+    "volume_end_extra_server_agy_call": false
   },
   "evidence_binding": {
     "source": "SERVER_RECEIVED_DRC_BATCH_BYTES",
@@ -322,11 +321,11 @@
       "size": 5,
       "exact": true,
       "first_batch": "CH001_CH005",
-      "web_same_context": true
+      "agy_author_same_context": true
     },
     "server_quality_cycle": {
       "every_chapters": 5,
-      "server_codex_calls_normal": 1,
+      "server_agy_calls_normal": 1,
       "formal_promotion_boundary": true
     },
     "next_batch_gate": "PREVIOUS_BATCH_HUMAN_APPROVED_AND_PUSHED",
@@ -334,12 +333,12 @@
       "every_chapters": 20,
       "also_at_story_stage_end": true,
       "max_scope_chapters": 20,
-      "server_codex_calls_normal": 1,
+      "server_agy_calls_normal": 1,
       "blocks_publication_on_failure": true
     },
     "human_checkpoint": {
       "after_every_five_chapter_server_pass_before_push": true,
-      "web_briefing_required": true,
+      "operator_briefing_required": true,
       "full_five_chapter_text_required": true,
       "explicit_user_confirmation_required": true,
       "server_approval_receipt_required_before_git_publication": true,
@@ -353,10 +352,9 @@
     "approved_git_target": "origin/main"
   },
   "server_write_policy": {
-    "candidate_source": "DRC_DIRECT_UPLOAD",
+    "candidate_source": "SERVER_LOCAL_AGY_CANDIDATE",
     "review_workspace": "SERVER_LOCAL_DETACHED_WORKTREE",
     "git_write_before_review_pass": false,
-    "server_codex_read_only": true,
     "git_target_after_pass": "NONE_UNTIL_EXPLICIT_HUMAN_APPROVAL",
     "success_requires_main_contains_exact_reviewed_blobs": true,
     "next_batch_requires_human_approval_receipt": true,
@@ -364,7 +362,8 @@
     "git_target_after_human_approval": "origin/main",
     "pre_push_human_approval_gate": "scripts/novel_quality_runtime/pre_push_human_approval_gate.py",
     "tracked_pre_push_hook": ".githooks/pre-push",
-    "formal_prose_push_without_matching_human_receipt": "HARD_BLOCK"
+    "formal_prose_push_without_matching_human_receipt": "HARD_BLOCK",
+    "server_agy_read_only": true
   },
   "reliability_hardening": {
     "clean_diverged_dispatcher_worktree": "AUTO_REBUILD",
@@ -468,8 +467,11 @@
     "historical_receipts_remain_immutable_records": true,
     "old_quality_pass_has_no_current_presumption": true
   },
-  "server_batch_policy": "workflow/current/WEB_SERVER_BATCH_POLICY.json",
-  "server_batch_runtime": "scripts/novel_automation/server_batch_intake.py",
-  "web_batch_package_schema": "workflow/current/WEB_BATCH_PACKAGE.schema.json",
-  "server_batch_result_schema": "workflow/current/SERVER_BATCH_REVIEW_RESULT.schema.json"
+  "server_batch_policy": "workflow/current/AGY_SERVER_BATCH_POLICY.json",
+  "server_batch_runtime": "scripts/novel_automation/agy_batch_intake.py",
+  "server_batch_result_schema": "workflow/current/SERVER_BATCH_REVIEW_RESULT.schema.json",
+  "isolated_agy_review_policy": "workflow/current/ISOLATED_AGY_REVIEW_POLICY.json",
+  "target_execution_authority": "workflow/current/TARGET_EXECUTION_AUTHORITY.json",
+  "author_runtime": "scripts/novel_automation/agy_author_session.py",
+  "agy_batch_package_schema": "workflow/current/AGY_BATCH_PACKAGE.schema.json"
 }

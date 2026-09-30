@@ -57,9 +57,10 @@ def test_machine_entry_exposes_current_execution_policies() -> None:
     assert machine["reliability_hardening"]["promotion_post_validation"] is True
     assert machine["production_branch_policy"]["status"] == "HISTORICAL_DEPRECATED_FOR_4_2_0"
     assert machine["production_branch_policy"]["web_candidate_transport"] == "FORBIDDEN"
-    assert machine["server_write_policy"]["candidate_source"] == "DRC_DIRECT_UPLOAD"
+    assert machine["server_write_policy"]["candidate_source"] == "SERVER_LOCAL_AGY_CANDIDATE"
     assert machine["server_write_policy"]["git_write_before_review_pass"] is False
-    assert machine["server_write_policy"]["git_target_after_pass"] == "origin/main"
+    assert machine["server_write_policy"]["git_target_after_pass"] == "NONE_UNTIL_EXPLICIT_HUMAN_APPROVAL"
+    assert machine["server_write_policy"]["git_target_after_human_approval"] == "origin/main"
     assert machine["execution_scale"]["batch"]["size"] == 5
     assert machine["execution_scale"]["server_quality_cycle"]["every_chapters"] == 5
 

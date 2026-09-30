@@ -24,6 +24,7 @@ class SubprocessGitBackend:
     AUTOMATION_AUDIT_PREFIXES = (
         "AI_TEXTURE_SCAN_",
         "ISOLATED_CODEX_REVIEW_",
+        "ISOLATED_AGY_REVIEW_",
     )
     AUTOMATION_METADATA_NAMES = {
         "QUALITY_REVIEW_STATE.json",

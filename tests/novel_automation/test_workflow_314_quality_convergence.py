@@ -188,7 +188,10 @@ class Workflow314QualityConvergenceTests(unittest.TestCase):
         } for chapter in chapters]
         return {
             "schema_version": "1.0",
-            "reviewer_type": "SERVER_CODEX_CONTEXT_ISOLATED",
+            "reviewer_type": "SERVER_AGY_CONTEXT_ISOLATED",
+            "agy_execution": {"conversation_id": "fresh-test-review",
+                              "filesystem_boundary": "BWRAP_PRIVATE_ROOT_PACKET_READ_ONLY",
+                              "filesystem_boundary_probe": "BOUNDARY_VERIFIED"},
             "executor": "test-executor",
             "context_isolation": True,
             "repository_access": False,
@@ -218,7 +221,7 @@ class Workflow314QualityConvergenceTests(unittest.TestCase):
         return {"requirements_sha256": "requirements-sha", "is_empty": True, "source_files": []}
 
     def _write_isolated_receipt(self, root: Path, chapters: list[ChapterInput]) -> Path:
-        receipt = root / "audits/ISOLATED_CODEX_REVIEW_CH026_CH030.json"
+        receipt = root / "audits/ISOLATED_AGY_REVIEW_CH026_CH030.json"
         receipt.write_text(json.dumps(self._isolated_payload(chapters), ensure_ascii=False), encoding="utf-8")
         return receipt
 

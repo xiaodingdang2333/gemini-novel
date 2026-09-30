@@ -5,7 +5,6 @@
   "integrity_policy_ref": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
   "english_native_review_policy_ref": "workflow/current/ENGLISH_NATIVE_REVIEW_POLICY.json",
   "ai_texture_scan_policy_ref": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
-  "isolated_codex_review_policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
   "project_requirements_policy_ref": "workflow/current/PROJECT_REQUIREMENTS_POLICY.md",
   "gates": {
     "ROUTING": {
@@ -240,9 +239,6 @@
     "CHAPTER_WRITE": {
       "before": "DRAFT_PROSE",
       "requires": [
-        "immutable_chapter_task",
-        "separate_write_authorization",
-        "immutable_prewrite_state_snapshot",
         "volume_plan_ref",
         "story_stage_ref",
         "target_length_min",
@@ -250,15 +246,26 @@
         "effective_project_requirements_read_when_enabled",
         "latest_long_term_memory_read",
         "current_batch_working_memory_read",
+        "original_phase_and_planning_validation_pass",
+        "chapter_production_authorized_true",
+        "same_batch_agy_author_conversation",
+        "prior_candidate_exact_hash_matches_session_journal",
+        "complete_author_context_packet_loaded"
+      ],
+      "next_chapter_requires_previous_chapter_working_memory_delta": true,
+      "four_zero_fact_delta_fields": 13,
+      "historical_dual_endpoint_requirements": [
+        "immutable_chapter_task",
+        "separate_write_authorization",
+        "immutable_prewrite_state_snapshot",
         "long_term_memory_exact_sha_bound_in_write_authorization",
         "batch_working_memory_prefix_sha_bound_in_write_authorization",
         "memory_inputs_read_before_write_attested",
         "recent_formal_prose_exact_sha_bound_in_write_authorization",
         "prior_candidate_prose_exact_sha_bound_in_write_authorization"
       ],
-      "next_chapter_requires_previous_chapter_working_memory_delta": true,
-      "four_zero_web_review_receipt_schema": "2.2",
-      "four_zero_fact_delta_fields": 13
+      "historical_transport_retirement_authority": "workflow/current/AGY_SERVER_BATCH_POLICY.json:integrity.removed_as_redundant",
+      "author_runtime": "scripts/novel_automation/agy_author_session.py"
     },
     "CHAPTER_FAST_CHECK": {
       "before": "FORMAL_PROMOTION",
@@ -294,56 +301,6 @@
       ],
       "ordinary_warning_result": "DO_NOT_BLOCK_UNLESS_PROJECT_ESCALATED",
       "policy_ref": "workflow/current/AI_TEXTURE_SCAN_POLICY.json"
-    },
-    "ISOLATED_CODEX_REVIEW": {
-      "before": "FIVE_CHAPTER_SERVER_BATCH_PROMOTION",
-      "applies_when": [
-        "exact_five_chapter_server_batch_machine_checks_pass"
-      ],
-      "requires": [
-        "all_deterministic_preflight_pass",
-        "exact_current_five_chapter_hash_binding",
-        "long_term_memory_binding",
-        "current_batch_fact_delta_binding",
-        "review_scope_includes_long_range_consistency",
-        "chapter_title_quality_dimension_pass",
-        "pass_result",
-        "review_policy_runtime_instruction_context_contract_hashes_bound",
-        "every_dimension_has_nonempty_evidence",
-        "complete_per_chapter_structural_audit_ledger",
-        "macro_repetition_verdict_pass",
-        "no_dominant_training_report_product_casebook_or_investigation_dossier_loop",
-        "no_production_metadata_leakage"
-      ],
-      "reviewer_prose_edit_forbidden": true,
-      "web_fallback_formal_authority": false,
-      "machine_failure_before_model": "DO_NOT_CALL_MODEL",
-      "targeted_recheck_max_rounds": 3,
-      "chat_background_job_required": true,
-      "background_job_module": "scripts.novel_automation.isolated_review_job",
-      "background_job_heartbeat_seconds": 10,
-      "duplicate_background_start_result": "ALREADY_RUNNING",
-      "policy_ref": "workflow/current/ISOLATED_CODEX_REVIEW_POLICY.json",
-      "preferred_codex_path_requires": [
-        "calibration_receipt_pass",
-        "review_command_hash_match",
-        "whitelist_packet",
-        "repository_access_false",
-        "context_isolated_true",
-        "read_only_reviewer"
-      ],
-      "web_fallback_path_requires": [],
-      "max_status_reads_per_assistant_response": "UNTIL_TERMINAL",
-      "after_background_start_must_return_control": false,
-      "remote_review_process_must_be_background": true,
-      "continuous_read_process_output_polling_forbidden": true,
-      "remote_shell_sleep_polling_forbidden": true,
-      "web_status_poll_interval_seconds": 120,
-      "web_status_polling_required_until_terminal": true,
-      "after_background_start_must_keep_polling": true,
-      "revision_required_action": "WEB_MINIMAL_REVISION_RESUBMIT_AND_RESUME_POLLING",
-      "only_normal_stop_status": "PASS_AWAITING_HUMAN_APPROVAL",
-      "duplicate_background_start_forbidden": true
     },
     "ENGLISH_NATIVE_REVIEW": {
       "before": "FORMAL_PROMOTION",
@@ -426,17 +383,19 @@
         "exact_server_received_blob",
         "exact_five_chapter_range",
         "server_machine_check_pass",
-        "five_chapter_isolated_codex_review_pass",
+        "five_chapter_isolated_agy_review_pass",
         "server_review_receipt_hash_bound",
         "atomic_state_and_long_term_memory_update",
         "server_commit_created_after_pass",
         "origin_main_contains_approved_commit",
-        "origin_main_exact_reviewed_blobs_verified"
+        "origin_main_exact_reviewed_blobs_verified",
+        "explicit_human_batch_approval_receipt_bound_to_exact_chapter_hashes"
       ],
       "applies_when": [
         "complete_five_chapter_server_quality_cycle"
       ],
-      "git_write_before_server_pass": false
+      "git_write_before_server_pass": false,
+      "git_write_before_human_approval": false
     },
     "PROJECT_INTEGRITY_BEFORE_QUALITY_CLAIM_OR_MERGE": {
       "before": [
@@ -675,21 +634,21 @@
       "before": "WRITE_NEXT_FIVE_CHAPTER_BATCH",
       "applies_when": [
         "workflow_4_2_0",
-        "five_chapter_web_batch_ready"
+        "five_chapter_agy_batch_ready"
       ],
       "requires": [
         "exact_five_consecutive_candidate_chapters",
-        "all_five_web_self_check_declarations_pass",
+        "all_five_author_self_check_declarations_pass",
         "base_main_commit_matches_current_origin_main",
-        "web_did_not_mutate_server_formal_authority",
+        "author_did_not_mutate_server_formal_authority",
         "all_candidate_files_complete",
         "all_exact_metrics_pass",
         "deterministic_scan_pass",
-        "context_isolated_gpt_6_luna_max_review_pass",
+        "context_isolated_agy_pro_high_review_pass",
         "exactly_five_server_chapter_pass_results",
         "origin_main_contains_exact_reviewed_formal_blobs"
       ],
-      "server_codex_calls": 1,
+      "server_agy_calls": 1,
       "formal_promotion": true,
       "git_write_before_server_pass": false
     },
@@ -702,7 +661,7 @@
       "requires": [
         "current_five_chapter_local_review_pass",
         "latest_up_to_twenty_complete_chapters_loaded",
-        "cross_window_luna_max_review_pass",
+        "cross_window_agy_pro_high_review_pass",
         "macro_structure_progression_pass",
         "first_100k_engine_health_pass_when_applicable"
       ],
@@ -715,9 +674,9 @@
         "previous_five_chapter_batch_pass_and_pushed"
       ],
       "requires": [
-        "web_displayed_previous_story_summary",
-        "web_displayed_current_five_chapter_summaries_with_actual_char_counts",
-        "web_displayed_next_five_plan",
+        "operator_displayed_previous_story_summary",
+        "operator_displayed_current_five_chapter_summaries_with_actual_char_counts",
+        "operator_displayed_next_five_plan",
         "explicit_user_confirmation",
         "server_human_approval_receipt_bound_to_approved_batch_commit"
       ],
@@ -733,8 +692,8 @@
       "requires": [
         "previous_window_reviewed_exact_five_chapters",
         "reviewed_window_pushed_to_git",
-        "web_displayed_full_five_chapter_text",
-        "web_displayed_three_part_briefing",
+        "operator_displayed_full_five_chapter_text",
+        "operator_displayed_three_part_briefing",
         "explicit_user_confirmation",
         "server_human_rebaseline_approval_receipt"
       ],
@@ -764,6 +723,71 @@
       "max_fresh_attempts": 2,
       "second_stall_result": "FAILED_STALLED",
       "legacy_interactive_resume": "FORBIDDEN_FOR_NOVEL_MAINTENANCE"
+    },
+    "ISOLATED_AGY_REVIEW": {
+      "before": "FIVE_CHAPTER_SERVER_BATCH_PROMOTION",
+      "applies_when": [
+        "exact_five_chapter_server_batch_machine_checks_pass"
+      ],
+      "requires": [
+        "all_deterministic_preflight_pass",
+        "exact_current_five_chapter_hash_binding",
+        "long_term_memory_binding",
+        "current_batch_fact_delta_binding",
+        "review_scope_includes_long_range_consistency",
+        "chapter_title_quality_dimension_pass",
+        "pass_result",
+        "review_policy_runtime_instruction_context_contract_hashes_bound",
+        "every_dimension_has_nonempty_evidence",
+        "complete_per_chapter_structural_audit_ledger",
+        "macro_repetition_verdict_pass",
+        "no_dominant_training_report_product_casebook_or_investigation_dossier_loop",
+        "no_production_metadata_leakage"
+      ],
+      "reviewer_prose_edit_forbidden": true,
+      "web_fallback_formal_authority": false,
+      "machine_failure_before_model": "DO_NOT_CALL_MODEL",
+      "targeted_recheck_max_rounds": 3,
+      "chat_background_job_required": true,
+      "background_job_module": "scripts.novel_automation.isolated_review_job",
+      "background_job_heartbeat_seconds": 10,
+      "duplicate_background_start_result": "ALREADY_RUNNING",
+      "policy_ref": "workflow/current/ISOLATED_AGY_REVIEW_POLICY.json",
+      "web_fallback_path_requires": [],
+      "max_status_reads_per_assistant_response": "UNTIL_TERMINAL",
+      "after_background_start_must_return_control": false,
+      "remote_review_process_must_be_background": true,
+      "continuous_read_process_output_polling_forbidden": true,
+      "remote_shell_sleep_polling_forbidden": true,
+      "after_background_start_must_keep_polling": true,
+      "revision_required_action": "AGY_LOCAL_REVISION_RESUBMIT_AND_RESUME_LIVE_STATUS",
+      "only_normal_stop_status": "PASS_AWAITING_HUMAN_APPROVAL",
+      "duplicate_background_start_forbidden": true,
+      "preferred_agy_path_requires": [
+        "calibration_receipt_pass",
+        "review_command_hash_match",
+        "whitelist_packet",
+        "repository_access_false",
+        "context_isolated_true",
+        "read_only_reviewer"
+      ],
+      "local_live_handle_or_status_observation_required_until_terminal": true
+    },
+    "USER_CHINESE_CHAPTER_MINIMUM": {
+      "before": "FIVE_CHAPTER_SERVER_BATCH_REVIEW",
+      "mandatory": true,
+      "owner_override_forbidden": true,
+      "minimum_hanzi": 2500,
+      "count_excludes": [
+        "title",
+        "punctuation",
+        "whitespace",
+        "Latin_letters",
+        "digits"
+      ],
+      "retains_original_non_whitespace_minimum": 2000,
+      "runtime": "scripts/novel_automation/server_batch_intake.py",
+      "failure_result": "DRAFT_CHINESE_HANZI_BELOW_2500"
     }
   },
   "creative_core_schema_ref": "workflow/current/CREATIVE_CORE.schema.json",
@@ -797,5 +821,6 @@
       "MERGE_OR_RECHAPTER",
       "FILL_SPECIFIC_STORY_GAP"
     ]
-  }
+  },
+  "isolated_agy_review_policy_ref": "workflow/current/ISOLATED_AGY_REVIEW_POLICY.json"
 }

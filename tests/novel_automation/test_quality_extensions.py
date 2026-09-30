@@ -141,6 +141,15 @@ class RequirementTests(unittest.TestCase):
 
 
 class ScheduleTests(unittest.TestCase):
+    def test_four_two_cannot_degrade_review_interval_to_ten(self) -> None:
+        from scripts.novel_automation.quality_extensions import _quality_config
+        config = _quality_config({"workflow_version": "4.2.0", "quality_extension": {
+            "enabled": False, "stable_interval": 10, "initial_boundaries": [10],
+        }}, {"workflow_version": "4.2.0"})
+        self.assertTrue(config["enabled"])
+        self.assertEqual(config["stable_interval"], 5)
+        self.assertEqual(config["initial_boundaries"], [5])
+
     @staticmethod
     def item(number: int) -> ChapterInput:
         return ChapterInput(f"CH{number:03d}", number, Path(f"CH{number:03d}_x.md"), "a" * 64, "正文")

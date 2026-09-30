@@ -56,11 +56,11 @@ def main() -> None:
     assert policy["batch"]["exact"] is True
     assert policy["batch"]["each_chapter_self_check_must_pass_before_advance"] is True
     assert policy["batch"]["five_server_chapter_pass_results_required_before_next"] is True
-    assert policy["transport"]["web_to_server"] == "REMOTE_DESKTOP_COMMANDER_DIRECT"
+    assert policy["transport"]["author_to_reviewer"] == "SERVER_LOCAL_REVIEW_WORKSPACE"
     assert policy["transport"]["candidate_git_transport"] == "FORBIDDEN"
-    assert policy["server_codex"]["review_every_chapters"] == 5
-    assert policy["server_codex"]["model"] == "gpt-6-luna"
-    assert policy["server_codex"]["reasoning"] == "max"
+    assert policy["server_agy"]["review_every_chapters"] == 5
+    assert policy["server_agy"]["model"] == "gemini-3.1-pro-high"
+    assert policy["server_agy"]["reasoning"] == "high"
     assert unique["active_for_new_production"] is False
 
     changed = copy.deepcopy(policy)
@@ -84,15 +84,15 @@ def main() -> None:
     expect_blocked(changed, "GIT_AUTOWATCH_MUST_BE_DISABLED")
 
     changed = copy.deepcopy(policy)
-    changed["server_codex"]["review_every_chapters"] = 10
+    changed["server_agy"]["review_every_chapters"] = 10
     expect_blocked(changed, "SERVER_CODEX_REVIEW_INTERVAL_MUST_BE_5")
 
     changed = copy.deepcopy(policy)
-    changed["server_codex"]["model"] = "other"
-    expect_blocked(changed, "SERVER_REVIEW_MODEL_MUST_BE_GPT_6_LUNA")
+    changed["server_agy"]["model"] = "other"
+    expect_blocked(changed, "SERVER_REVIEW_MODEL_MUST_BE_AGY_PRO_HIGH")
 
     changed = copy.deepcopy(policy)
-    changed["git"]["web_git_writes"] = "ALLOWED"
+    changed["git"]["author_git_writes"] = "ALLOWED"
     expect_blocked(changed, "WEB_GIT_WRITES_MUST_BE_FORBIDDEN")
 
     changed_unique = copy.deepcopy(unique)

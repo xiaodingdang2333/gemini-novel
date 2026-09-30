@@ -89,4 +89,8 @@ jobs:
           while IFS= read -r project; do
             [ -z "$project" ] || args+=(--project-dir "$project")
           done < /tmp/projects.txt
-          python scripts/validate_novel_project_layout.py "${args[@]}" --json-output /tmp/novel-layout-validation.json
+          if [ "${#args[@]}" -eq 0 ]; then
+            python scripts/novel_quality_runtime/validate_workflow_structure.py . --repository-only
+          else
+            python scripts/validate_novel_project_layout.py "${args[@]}" --json-output /tmp/novel-layout-validation.json
+          fi

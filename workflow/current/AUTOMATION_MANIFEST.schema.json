@@ -121,15 +121,17 @@
     },
     "semantic_review_mode": {
       "enum": [
-        "GIT_REVIEW_RECEIPT"
+        "GIT_REVIEW_RECEIPT",
+        "AGY_ISOLATED_BATCH"
       ]
     },
     "semantic_review_executor": {
       "enum": [
         "WEB_CHATGPT",
-        "SERVER_CODEX"
+        "SERVER_CODEX",
+        "SERVER_AGY_CONTEXT_ISOLATED"
       ],
-      "default": "WEB_CHATGPT"
+      "default": "SERVER_AGY_CONTEXT_ISOLATED"
     },
     "quality_extension": {
       "type": "object",
@@ -280,6 +282,12 @@
           "$ref": "#/$defs/artifactLayout"
         }
       }
+    },
+    "execution_origin": {
+      "type": "string"
+    },
+    "execution_owner": {
+      "type": "string"
     }
   },
   "$defs": {
@@ -335,6 +343,40 @@
         "properties": {
           "semantic_review_executor": {
             "const": "WEB_CHATGPT"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "workflow_version": {
+            "const": "4.2.0"
+          }
+        },
+        "required": [
+          "workflow_version"
+        ]
+      },
+      "then": {
+        "required": [
+          "semantic_review_executor",
+          "semantic_review_mode",
+          "execution_origin",
+          "execution_owner"
+        ],
+        "properties": {
+          "semantic_review_executor": {
+            "const": "SERVER_AGY_CONTEXT_ISOLATED"
+          },
+          "semantic_review_mode": {
+            "const": "AGY_ISOLATED_BATCH"
+          },
+          "execution_origin": {
+            "const": "antigravity"
+          },
+          "execution_owner": {
+            "const": "antigravity"
           }
         }
       }

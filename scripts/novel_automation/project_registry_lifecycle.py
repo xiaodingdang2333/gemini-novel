@@ -200,8 +200,19 @@ def _git(root: Path, *args: str) -> str:
 
 def validate_refs(root: Path, base_ref: str, candidate_ref: str, candidate_branch: str | None) -> None:
     base_sha = _git(root, "rev-parse", base_ref).strip()
-    base = json.loads(_git(root, "show", f"{base_ref}:{REGISTRY_PATH}"))
     candidate = json.loads(_git(root, "show", f"{candidate_ref}:{REGISTRY_PATH}"))
+    base_present = subprocess.run(["git", "-C", str(root), "cat-file", "-e", f"{base_ref}:{REGISTRY_PATH}"],
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+    if not base_present:
+        current = json.loads(_git(root, "show", f"{candidate_ref}:CURRENT.json"))
+        if (candidate_branch != "main" or candidate.get("projects") != []
+                or any((current.get("system") or {}).get(key) is not None for key in
+                       ("active_project_id", "active_project_path", "project_state_ref"))
+                or _git(root, "rev-parse", candidate_ref).strip() != _git(root, "rev-parse", "HEAD").strip()):
+            raise ProjectIdentityError("REGISTRY_BOOTSTRAP_REQUIRES_EMPTY_MAIN_REPOSITORY")
+        validate_registry_snapshot(candidate)
+        return
+    base = json.loads(_git(root, "show", f"{base_ref}:{REGISTRY_PATH}"))
     changed = _git(root, "diff", "--name-only", base_ref, candidate_ref, "--", REGISTRY_PATH).strip()
     if changed and candidate_branch and candidate_branch.startswith("novel/"):
         _validate_novel_registry_sync(root, candidate_ref, candidate_branch)

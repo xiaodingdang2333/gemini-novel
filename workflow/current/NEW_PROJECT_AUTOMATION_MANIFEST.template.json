@@ -12,7 +12,7 @@
   "platform": "番茄小说",
   "enabled": true,
   "validation_profile": "chinese-commercial-fiction",
-  "semantic_review_mode": "GIT_REVIEW_RECEIPT",
+  "semantic_review_mode": "AGY_ISOLATED_BATCH",
   "formal_until_source": "工程元数据/PROJECT_STATE.json",
   "draft_directory": "草稿",
   "formal_directory": "正文",
@@ -22,9 +22,9 @@
     "enabled": true,
     "opening_review_required": false,
     "initial_boundaries": [
-      10
+      5
     ],
-    "stable_interval": 10,
+    "stable_interval": 5,
     "recent_formal_window": 20,
     "web_session_handoff_interval": 0,
     "hard_warning_codes": []
@@ -74,5 +74,7 @@
       ]
     }
   },
-  "semantic_review_executor": "WEB_CHATGPT"
+  "semantic_review_executor": "SERVER_AGY_CONTEXT_ISOLATED",
+  "execution_origin": "antigravity",
+  "execution_owner": "antigravity"
 }
