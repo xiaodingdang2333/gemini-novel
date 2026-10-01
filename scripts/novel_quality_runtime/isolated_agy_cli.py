@@ -216,7 +216,11 @@ def invoke_agy(*, root: Path, schema: dict[str, Any], prompt: str) -> dict[str, 
         result = run_agy(packet=root, schema=schema, prompt=prompt, timeout=timeout)
         jsonschema.Draft202012Validator(schema).validate(result["judgment"])
     except (RuntimeError, ValueError, subprocess.TimeoutExpired, jsonschema.ValidationError) as exc:
-        fail("AGY_REVIEW_FAILED", type(exc).__name__)
+        # Preserve stable failure codes without echoing arbitrary model/auth
+        # error text. A failed calibration must explain transport vs judgment.
+        detail = str(exc)
+        safe_detail = detail if re.fullmatch(r"AGY_[A-Z0-9_]+(?::[0-9]+)?", detail) else type(exc).__name__
+        fail("AGY_REVIEW_FAILED", safe_detail)
     global _LAST_EXECUTION
     _LAST_EXECUTION = result
     return result["judgment"]

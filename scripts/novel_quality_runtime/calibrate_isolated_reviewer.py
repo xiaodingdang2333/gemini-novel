@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shlex
 import subprocess
 import tempfile
@@ -26,11 +27,25 @@ CASES: tuple[dict[str, str], ...] = (
 )
 
 
+def native_runtime_hashes(command: str) -> dict[str, str] | None:
+    parts = shlex.split(command)
+    wrappers = [Path(part) for part in parts if Path(part).name == "isolated_agy_cli.py"]
+    if len(wrappers) != 1:
+        return None
+    root = wrappers[0].resolve().parents[2]
+    return {ref: hashlib.sha256((root / ref).read_bytes()).hexdigest() for ref in (
+        "scripts/novel_quality_runtime/isolated_agy_cli.py",
+        "scripts/novel_quality_runtime/agy_isolated_process.py",
+        "scripts/novel_automation/isolated_review.py",
+    )}
+
+
 def command_sha(command: str) -> str:
     return hashlib.sha256(command.encode("utf-8")).hexdigest()
 
 
-def invoke(command: str, case: dict[str, str], swapped: bool, timeout: int) -> tuple[bool, str | None]:
+def invoke(command: str, case: dict[str, str], swapped: bool, timeout: int,
+           diagnostic: dict | None = None) -> tuple[bool, str | None]:
     with tempfile.TemporaryDirectory(prefix="novel-review-calibration-") as tmp:
         root = Path(tmp)
         a, b = (case["worse"], case["better"]) if swapped else (case["better"], case["worse"])
@@ -45,13 +60,31 @@ def invoke(command: str, case: dict[str, str], swapped: bool, timeout: int) -> t
             text=True, capture_output=True, timeout=timeout, check=False,
             env={**os.environ, "NOVEL_ISOLATED_PACKET_DIR": str(root)},
         )
+        if diagnostic is not None:
+            diagnostic.update({"exit_code": completed.returncode, "expected_choice": expected,
+                               "stdout_sha256": hashlib.sha256(completed.stdout.encode()).hexdigest()})
         if completed.returncode != 0:
+            if diagnostic is not None:
+                try:
+                    failure = json.loads(completed.stderr)
+                    # Only store normalized wrapper codes, never arbitrary stderr.
+                    for key in ("error", "detail"):
+                        value = failure.get(key)
+                        if isinstance(value, str) and (
+                            re.fullmatch(r"(?:AGY|CALIBRATION|REQUEST|REVIEW|ISOLATED|SCHEMA|JSON)_[A-Z0-9_]+(?::[0-9]+)?", value)
+                            or value in {"ValueError", "RuntimeError", "TimeoutExpired", "ValidationError", "JSONDecodeError"}
+                        ):
+                            diagnostic[key] = value
+                except (ValueError, AttributeError):
+                    diagnostic["error"] = "NON_JSON_RUNTIME_FAILURE"
             return False, None
         try:
             payload: Any = json.loads(completed.stdout)
         except json.JSONDecodeError:
             return False, None
         if not isinstance(payload, dict) or payload.get("choice") != expected:
+            if diagnostic is not None:
+                diagnostic["error"] = "JUDGMENT_CHOICE_MISMATCH_OR_INVALID_PAYLOAD"
             return False, str(payload.get("executor")) if isinstance(payload, dict) else None
         executor = payload.get("executor")
         reason = payload.get("reason")
@@ -67,13 +100,15 @@ def main() -> int:
     command = args.command.strip()
     if not command:
         raise SystemExit("review command is required")
+    runtime_before = native_runtime_hashes(command)
     case_results = []
     executors: set[str] = set()
     stable = True
     passed = 0
     for case in CASES:
-        forward, executor_a = invoke(command, case, False, args.timeout)
-        reverse, executor_b = invoke(command, case, True, args.timeout)
+        forward_diagnostic, reverse_diagnostic = {}, {}
+        forward, executor_a = invoke(command, case, False, args.timeout, forward_diagnostic)
+        reverse, executor_b = invoke(command, case, True, args.timeout, reverse_diagnostic)
         if executor_a:
             executors.add(executor_a)
         if executor_b:
@@ -81,8 +116,14 @@ def main() -> int:
         ok = forward and reverse and executor_a == executor_b
         stable = stable and ok
         passed += int(ok)
-        case_results.append({"case_id": case["id"], "forward_pass": forward, "swapped_pass": reverse, "result": "PASS" if ok else "FAIL"})
+        case_results.append({"case_id": case["id"], "forward_pass": forward, "swapped_pass": reverse,
+                             "result": "PASS" if ok else "FAIL",
+                             "forward_diagnostic": forward_diagnostic,
+                             "swapped_diagnostic": reverse_diagnostic})
     result = "PASS" if passed == len(CASES) and stable and len(executors) == 1 else "FAIL"
+    if runtime_before != native_runtime_hashes(command):
+        result = "FAIL"
+        stable = False
     payload = {
         "schema_version": "1.0",
         "result": result,
@@ -94,6 +135,8 @@ def main() -> int:
         "case_results": case_results,
         "calibrated_at": datetime.now(timezone.utc).isoformat(),
     }
+    if runtime_before is not None:
+        payload["native_runtime_sha256"] = runtime_before
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

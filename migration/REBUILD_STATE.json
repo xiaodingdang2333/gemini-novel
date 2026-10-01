@@ -61,21 +61,22 @@
   "pro_high_isolation_probe": "/root/.local/state/gemini-novel-rebuild/isolated-pro-high-probe.json",
   "rejected_implementation_patch": "/root/.local/state/gemini-novel-rebuild/rejected-implementation.patch",
   "calibration_result": {
-    "result": "PASS",
+    "result": "FAIL",
     "cases_total": 10,
-    "cases_passed": 10,
-    "order_swap_stable": true,
+    "cases_passed": 8,
+    "order_swap_stable": false,
     "receipt": "/root/.local/state/gemini-novel/agy-review-calibration.json",
-    "command_exact_match": true
+    "command_exact_match": true,
+    "log": "/root/.local/state/gemini-novel-rebuild/calibration-stream-v3.log"
   },
   "additional_archival_research_count": 115,
   "author_runtime": "scripts/novel_automation/agy_author_session.py",
   "batch_runtime": "scripts/novel_automation/agy_batch_intake.py",
   "remaining_migration_work": [
+    "Recalibrate new native runtime: 10/10 swapped stable with exact helper-runtime hashes and preserved safe diagnostics",
     "Verify native chapter planning preserves original creative prerequisites, not merely deprecated SHA transport artifacts",
     "Validate fresh active project planning and actual four-two chapter evidence through complete original phase gates",
     "Check cross-window evidence validation and remaining native schema/validator compatibility",
-    "Verify initial remote code publication and applicable GitHub checks",
     "Actual agy new-book P1 human decision followed by original planning stages",
     "Actual two five-chapter batches with human approval and exact remote blobs",
     "Fresh independent full-ten-chapter original-quality audit and all repairs"
@@ -104,6 +105,54 @@
     "long_batch": "SUCCESS",
     "sample_navigation": "SUCCESS",
     "workflow": "FAILED legacy absolute-path import on first push; fix and regression ready for follow-up push",
-    "registry": "QUEUED_GITHUB_UBUNTU_RUNNER"
-  }
+    "registry": "SUCCESS",
+    "follow_up_commit": "e3f9ea65ab1784d9f20159c591c39ae7cb952b03",
+    "follow_up_workflow": "SUCCESS",
+    "follow_up_long_batch": "SUCCESS"
+  },
+  "native_transport_integration": {
+    "status": "RECALIBRATION_FAILED_RUNTIME_ENVIRONMENT_BLOCKS_REAL_RECHECK",
+    "findings": [
+      "Current CLI advertises all built-in tools despite custom tools: []; require observed tool/subagent rejection and do not claim effective zero-tool capability",
+      "Some large-string probes returned empty SUCCESS with zero usage or stream interruption; runtime rejects both, bounded text-block full-input probe passed",
+      "Small prompt with stdin held open completed a genuine model turn; large full-packet transport remains unproven"
+    ],
+    "novel_written": false,
+    "full_input_probe": {
+      "utf8_bytes": 153417,
+      "conversation_id": "5e449852-5f25-48d4-9315-b50dd76be4b5",
+      "raw_evidence": "/root/.local/state/gemini-novel-rebuild/large-distinct-blocks.ndjson",
+      "result_marker": "TRANSPORT_PROBE_END_20260930",
+      "scope": "INERT_TRANSPORT_ONLY_NO_NOVEL_OR_LITERARY_PASS"
+    },
+    "isolated_probe": "/root/.local/state/gemini-novel-rebuild/native-isolated-stream-probe.json",
+    "regression": "18 tests PASS: stream protocol and author contracts",
+    "recalibration_log": "/root/.local/state/gemini-novel-rebuild/calibration-stream-v3.log",
+    "stream_recalibration": {
+      "result": "FAIL",
+      "cases_total": 10,
+      "cases_passed": 8,
+      "failed_cases": [
+        "scene_forward",
+        "ending_forward"
+      ],
+      "diagnostics": "Prior calibrator collapsed runtime failure to false; safe diagnostics added for next real run"
+    },
+    "planning_regression": "23 tests PASS; invalid scene plan prevents prose call; valid plan precedes same-conversation prose",
+    "recalibration_required_reason": "Wrapper and helper runtime hashes are now required in calibration receipt; old PASS or current 8/10 FAIL cannot authorize production"
+  },
+  "working_copy": "/root/gemini-novel-rebuild-20260930",
+  "working_copy_reason": "Managed sandbox permits writes under /root and /tmp; /home/admin copy retained.",
+  "execution_environment_blocker": {
+    "independent_review": "Verified AGY_FILESYSTEM_BOUNDARY_PROBE_FAILED under managed sandbox",
+    "pushplus_notification": "ATTEMPTED_NOT_DELIVERED_DNS_FAILURE",
+    "required_external_change": "Restore environment permitting existing bwrap isolation and model/network access",
+    "bypass_allowed": false
+  },
+  "local_tests": {
+    "native_stream_author_calibration_binding": "54 tests PASS",
+    "original_review_quality_gates": "72 tests PASS: offline-review-quality-regression-v4.log",
+    "root_copy_asset_bytes": "400 source/research files exact SHA256"
+  },
+  "local_unpublished_follow_up": "Native stdin protocol, pre-prose scene planning, safe calibration diagnostics and exact runtime calibration binding; no new novel or human approval"
 }

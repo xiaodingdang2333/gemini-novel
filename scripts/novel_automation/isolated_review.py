@@ -120,6 +120,10 @@ def _calibration_receipt(command: str) -> tuple[list[str], dict[str, Any] | None
         reasons.append("ISOLATED_REVIEW_CALIBRATION_NOT_PASS")
     if payload.get("reviewer_command_sha256") != _sha256_text(command):
         reasons.append("ISOLATED_REVIEW_CALIBRATION_COMMAND_MISMATCH")
+    from scripts.novel_quality_runtime.calibrate_isolated_reviewer import native_runtime_hashes
+    native_hashes = native_runtime_hashes(command)
+    if native_hashes is not None and payload.get("native_runtime_sha256") != native_hashes:
+        reasons.append("ISOLATED_REVIEW_CALIBRATION_NATIVE_RUNTIME_CHANGED")
     if int(payload.get("cases_total", 0)) < 10 or int(payload.get("cases_passed", 0)) < 10:
         reasons.append("ISOLATED_REVIEW_CALIBRATION_CASES_INSUFFICIENT")
     if payload.get("order_swap_stable") is not True:

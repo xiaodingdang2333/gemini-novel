@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "workflow_version": "4.2.0",
   "policy_id": "ISOLATED_AGY_REVIEW",
-  "runtime_policy_version": "isolated-agy-review-4.2.0-fresh-private-runtime-v1",
+  "runtime_policy_version": "isolated-agy-review-4.2.0-fresh-private-runtime-stream-v2",
   "purpose": "Run one independent strong review for each current 4.2 local batch. Normal production uses exact five-chapter batches; a rechaptered terminal tail may contain 1-4 chapters and remains on the current 4.2 profile.",
   "preferred_reviewer": "SERVER_AGY_CONTEXT_ISOLATED",
   "isolation_boundary": {
@@ -11,12 +11,13 @@
       "fresh session and private runtime",
       "no author repository or conversation history mounted",
       "packet mounted read-only",
-      "no tools enabled in custom reviewer agent",
+      "requested no-tool custom agent; reject any observed tool or subagent step before accepting judgment",
       "runtime filesystem canary before every call"
     ],
     "does_not_guarantee": [
       "network confinement; model service network remains enabled",
-      "human readership or literary success"
+      "human readership or literary success",
+      "CLI tool-list suppression: current runtime advertises built-in tools despite custom tools: []"
     ],
     "verified_limitation": "Model-service networking is available. Reviewer evidence must never claim network confinement."
   },

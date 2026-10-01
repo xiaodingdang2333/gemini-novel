@@ -2,7 +2,7 @@
 
 服务器上的 agy 承担作者与独立审稿角色；人工负责原版规划决策和每五章批准。当前权威操作说明为 [当前流程](../workflow/current/当前流程.md)，执行契约为 [TARGET_EXECUTION_AUTHORITY.json](../workflow/current/TARGET_EXECUTION_AUTHORITY.json)。
 
-候选传输仅限服务器本地受管 review workspace。作者每章自检和事实增量通过后进入下一章；精确五章包通过机器检查后交给全新、只读、无工具的 agy 审稿会话。独立审核只能提交 findings，正文修订由作者完成。
+候选传输仅限服务器本地受管 review workspace。作者每章自检和事实增量通过后进入下一章；精确五章包通过机器检查后交给全新、只读的 agy 审稿会话；执行记录中出现工具调用或子代理步骤时拒绝接收判断。当前 CLI 仍会列出内置工具，不把角色配置中的空工具列表当成有效能力隔离证明。独立审核只能提交 findings，正文修订由作者完成。
 
 `agy_batch_intake` 固定选择本仓库审稿 wrapper 和校准凭证，覆盖进程中遗留的旧迁移环境变量。私有临时 agy home 不继承作者历史，bwrap 先检测仓库与机器历史不可见、审核包不可写，然后才调用模型。
 

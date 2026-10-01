@@ -16,7 +16,8 @@ from .server_batch_intake import (
     DEFAULT_RUNNER_ROOT, DEFAULT_SOURCE_REPO, PACKAGE_REL,
     _safe_name, _validate_fact_delta, _workspace_paths,
 )
-from scripts.novel_quality_runtime.agy_isolated_process import parse_judgment
+from scripts.novel_quality_runtime.agy_isolated_process import parse_judgment, run_stream_turn
+from scripts.novel_quality_runtime.validate_chapter_pipeline import parse_plan_chapters
 
 FACT_FIELDS = (
     "facts_added", "debts_opened", "debts_resolved", "character_state_changes",
@@ -25,6 +26,43 @@ FACT_FIELDS = (
     "promises_resolved", "causal_links_added",
 )
 AUTHOR_MODEL = "gemini-3.1-pro-high"
+SCENE_PLAN_FIELDS = (
+    "protagonist_goal", "obstacle", "key_choice", "cost", "state_change",
+    "emotional_payoff", "genre_delivery", "structure_fingerprint",
+    "reader_promise", "emotional_start", "emotional_turn", "relationship_beat",
+    "scene_texture", "anti_repeat_delta",
+)
+
+
+def scene_plan_schema(chapter: str) -> dict:
+    return {"type": "object", "additionalProperties": False,
+            "required": ["chapter", *SCENE_PLAN_FIELDS],
+            "properties": {"chapter": {"const": chapter},
+                           **{key: {"type": "string", "minLength": 20} for key in SCENE_PLAN_FIELDS}}}
+
+
+def prewrite_plan(project: Path, state: dict, chapter: str) -> dict:
+    """Bind the actual current chapter to its locked planning inputs before prose."""
+    sources = {}
+    for key in ("current_volume_ref", "current_story_stage_ref"):
+        ref = state.get(key)
+        if not isinstance(ref, str) or not ref:
+            raise ValueError(f"AUTHOR_PREWRITE_PLAN_REF_MISSING:{key}")
+        path = (project / ref).resolve()
+        if not path.is_relative_to(project.resolve()) or not path.is_file():
+            raise ValueError(f"AUTHOR_PREWRITE_PLAN_REF_INVALID:{key}")
+        sources[key] = {"ref": ref, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+    number = int(chapter[2:])
+    row = parse_plan_chapters(project / sources["current_volume_ref"]["ref"]).get(number)
+    if not row or not str(row.get("summary") or "").strip():
+        raise ValueError("AUTHOR_CHAPTER_NOT_IN_CURRENT_VOLUME_PLAN")
+    stage = json.loads((project / sources["current_story_stage_ref"]["ref"]).read_text(encoding="utf-8-sig"))
+    chapter_range = stage.get("chapter_range") or {}
+    if not int(chapter_range.get("from", 0)) <= number <= int(chapter_range.get("to", 0)):
+        raise ValueError("AUTHOR_CHAPTER_OUTSIDE_CURRENT_STORY_STAGE")
+    return {"chapter": chapter, "sources": sources, "planned_chapter_summary": row["summary"],
+            "planned_target_length": {"min": row.get("min"), "max": row.get("max")},
+            "minimum_chinese_hanzi": 2500, "status": "SOURCE_PLAN_BOUND_BEFORE_PROSE_NOT_LITERARY_PASS"}
 
 
 def output_schema(chapter: str) -> dict:
@@ -165,9 +203,12 @@ def _author_turn(*, source_repo: Path, runner_root: Path, project_id: str, instr
         (session_dir / "preflight.log").write_text(preflight.stdout + preflight.stderr)
         raise ValueError("AUTHOR_ORIGINAL_WORKFLOW_PREFLIGHT_FAILED")
     packet = context_packet(project, marker, rows)
+    planning = prewrite_plan(project, project_state, chapter)
+    packet["current_chapter_prewrite_plan"] = planning
     prompt = (
         f"严格执行本仓库4.2.0，当前只{'实际返修' if revise_chapter else '写'}{chapter}。读取下面全部权威资料、前章全文和工作记忆。"
-        "先依当前章规划写候选正文，再轻量自检人物、因果、状态变化、读者兑现、标题与正文真实感。"
+        "严格依据当前章规划：场景必须有目标、阻碍、选择、代价和实质状态变化；落实类型承诺与读者情绪兑现。"
+        "写候选正文后轻量自检人物、因果、状态变化、读者兑现、标题与正文真实感。"
         "自检未过返回REVISION_REQUIRED，不能声称独立审核通过。提取十三项fact_delta。"
         "正文至少2500中文汉字，约3000汉字，自然完整，不灌水。正文不含标题或生产元信息。"
         "只返回符合JSON schema的对象，不要工具调用、Markdown代码围栏或额外文字。\n"
@@ -177,12 +218,12 @@ def _author_turn(*, source_repo: Path, runner_root: Path, project_id: str, instr
         + "\n上次未过原因：" + str(session.get("last_error") or "无")
     )
     command = ["agy", "--agent", "novel-author", "--model", AUTHOR_MODEL,
-               "--disable-slash-commands", "--output-format", "json", "--print-timeout", "900s"]
+               "--disable-slash-commands", "--input-format", "stream-json",
+               "--output-format", "stream-json", "--print-timeout", "900s"]
     if session.get("conversation_id"):
         command += ["--conversation", session["conversation_id"]]
     else:
         command += ["--new-project"]
-    command += ["--print", prompt]
     session["attempts"] += 1
     attempt = session_dir / f"attempt-{session['attempts']:03d}.json"
     # Persist attempt allocation before the CLI can fail or return malformed output.
@@ -191,11 +232,54 @@ def _author_turn(*, source_repo: Path, runner_root: Path, project_id: str, instr
     write_json(session_dir / f"attempt-{session['attempts']:03d}-input.json", {
         "chapter": chapter, "revision": bool(revise_chapter), "model": AUTHOR_MODEL,
         "context_packet": packet, "instruction": instruction,
+        "prewrite_plan": planning,
+        "input_prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+        "input_prompt_utf8_bytes": len(prompt.encode("utf-8")),
     })
-    cp = subprocess.run(command, cwd=source_repo, capture_output=True, text=True, check=False)
-    # Keep even rejected/partial author output recoverable outside Git.
-    attempt.write_text(cp.stdout)
-    envelope = json.loads(cp.stdout)
+    # Creative planning is a separate, persisted turn before drafting. Retiring
+    # the old two-endpoint SHA authorization must not retire scene causality.
+    plan_prompt = (
+        f"本轮只规划{chapter}，禁止写正文或调用工具。依据锁定总纲、卷规划、当前阶段、前章全文及工作记忆，"
+        "提出具体可执行的场景链，写清主角目标、阻碍、关键选择、真实代价、实质状态变化、情绪回报、"
+        "类型兑现与独立结构指纹；说明读者承诺、情绪起点和转折、关系节拍、场景质感与防重复增量。"
+        "不得把增加信息当成状态变化；不得改写已锁定的项目方向。只返回符合schema的一个JSON对象。\n"
+        + json.dumps(scene_plan_schema(chapter), ensure_ascii=False)
+        + "\n全部权威资料：\n" + json.dumps(packet, ensure_ascii=False)
+        + "\n操作者要求：" + instruction
+    )
+    plan_input = session_dir / f"attempt-{session['attempts']:03d}-plan-input.json"
+    write_json(plan_input, {"chapter": chapter, "prompt": plan_prompt,
+                            "sha256": hashlib.sha256(plan_prompt.encode()).hexdigest()})
+    plan_envelope, _ = run_stream_turn(
+        command, plan_prompt, cwd=source_repo, timeout=960,
+        raw_path=session_dir / f"attempt-{session['attempts']:03d}-plan.ndjson")
+    if (plan_envelope["stream_init"].get("model") != AUTHOR_MODEL
+            or plan_envelope["stream_init"].get("agent") != "novel-author"):
+        raise ValueError("AUTHOR_PLAN_EFFECTIVE_IDENTITY_MISMATCH")
+    if (session.get("conversation_id")
+            and plan_envelope["conversation_id"] != session["conversation_id"]):
+        raise ValueError("AUTHOR_PLAN_CONVERSATION_CHANGED")
+    session["conversation_id"] = plan_envelope["conversation_id"]
+    write_json(session_file, session)
+    scene_plan, _ = parse_judgment(plan_envelope["response"], scene_plan_schema(chapter))
+    plan_ref = session_dir / f"attempt-{session['attempts']:03d}-scene-plan.json"
+    write_json(plan_ref, {"source_plan": planning, "scene_plan": scene_plan,
+                          "conversation_id": session["conversation_id"], "created_before_prose": True})
+    if "--new-project" in command:
+        command.remove("--new-project")
+        command += ["--conversation", session["conversation_id"]]
+    prompt += "\n本轮写前已保存的场景规划：\n" + json.dumps(scene_plan, ensure_ascii=False)
+    write_json(session_dir / f"attempt-{session['attempts']:03d}-input.json", {
+        "chapter": chapter, "revision": bool(revise_chapter), "model": AUTHOR_MODEL,
+        "context_packet": packet, "instruction": instruction, "prewrite_plan": planning,
+        "scene_plan": scene_plan, "scene_plan_ref": str(plan_ref),
+        "input_prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+        "input_prompt_utf8_bytes": len(prompt.encode("utf-8")),
+    })
+    envelope, _ = run_stream_turn(command, prompt, cwd=source_repo, timeout=960, raw_path=attempt)
+    if (envelope["stream_init"].get("model") != AUTHOR_MODEL
+            or envelope["stream_init"].get("agent") != "novel-author"):
+        raise ValueError("AUTHOR_EFFECTIVE_IDENTITY_MISMATCH")
     if not envelope.get("conversation_id"):
         raise ValueError("AUTHOR_CONVERSATION_ID_MISSING")
     if session.get("conversation_id") and envelope["conversation_id"] != session["conversation_id"]:
@@ -203,7 +287,7 @@ def _author_turn(*, source_repo: Path, runner_root: Path, project_id: str, instr
     if envelope.get("conversation_id"):
         session["conversation_id"] = envelope["conversation_id"]
         write_json(session_file, session)
-    if cp.returncode or envelope.get("status") != "SUCCESS":
+    if envelope.get("status") != "SUCCESS":
         raise ValueError("AUTHOR_AGY_TURN_FAILED_ATTEMPT_PRESERVED")
     try:
         payload, _ = parse_judgment(envelope["response"], output_schema(chapter))
@@ -221,6 +305,7 @@ def _author_turn(*, source_repo: Path, runner_root: Path, project_id: str, instr
            "author_self_check": payload["author_self_check"], "fact_delta": payload["fact_delta"],
            "draft_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
            "chinese_hanzi": hanzi, "attempt_ref": str(attempt)}
+    row["prewrite_input_ref"] = str(session_dir / f"attempt-{session['attempts']:03d}-input.json")
     if revise_chapter:
         old_ref = rows[index]["draft_ref"]
         if old_ref != ref:
