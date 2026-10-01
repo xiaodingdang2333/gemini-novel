@@ -19,6 +19,42 @@ def git(repo: Path, *args: str) -> str:
     return cp.stdout.strip()
 
 class ServerBatchIntakeTests(unittest.TestCase):
+    def test_native_unapproved_phase_or_missing_original_validator_blocks_model(self):
+        for phase, authorized, expected in (
+            ("P1_PROJECT_BRIEF", True, "NATIVE_BATCH_CHAPTER_PRODUCTION_NOT_AUTHORIZED"),
+            ("P7_CHAPTER_PRODUCTION", False, "NATIVE_BATCH_CHAPTER_PRODUCTION_NOT_AUTHORIZED"),
+            ("P7_CHAPTER_PRODUCTION", True, "NATIVE_BATCH_ORIGINAL_WORKFLOW_VALIDATOR_MISSING"),
+            ("P7_CHAPTER_PRODUCTION", True, "NATIVE_BATCH_ORIGINAL_WORKFLOW_PREFLIGHT_FAILED"),
+        ):
+            with self.subTest(phase=phase, authorized=authorized), tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                repo, base_project, _ = self.make_repo(root, approved=0)
+                state_path = base_project / "工程元数据/PROJECT_STATE.json"
+                state = json.loads(state_path.read_text())
+                state.update(phase=phase, chapter_production_authorized=authorized,
+                             execution_owner="antigravity", execution_origin="antigravity")
+                state_path.write_text(json.dumps(state))
+                if expected == "NATIVE_BATCH_ORIGINAL_WORKFLOW_PREFLIGHT_FAILED":
+                    validator = repo / "scripts/novel_quality_runtime/validate_workflow.py"
+                    validator.parent.mkdir(parents=True)
+                    validator.write_text("raise SystemExit(1)\n")
+                git(repo, "add", "-A")
+                git(repo, "commit", "-m", "native phase fixture")
+                git(repo, "push", "origin", "main")
+                runner = root / "runner"
+                marker = prepare_workspace(source_repo=repo, runner_root=runner, project_id="BOOK-1")
+                workspace = Path(marker["workspace"])
+                self.write_batch(workspace, marker)
+                project = workspace / marker["project_path"]
+                chapters = _load_chapters(sorted((project / "草稿").glob("CH*.md")))
+                with patch("scripts.novel_automation.server_batch_intake._machine_check", return_value=({"result": "PASS"}, chapters, [])), \
+                     patch("scripts.novel_automation.server_batch_intake.collect_project_requirements", return_value={"blocking_reasons": []}), \
+                     patch("scripts.novel_automation.server_batch_intake.run_resilient_isolated_review") as reviewer:
+                    result = review_and_publish(source_repo=repo, runner_root=runner, project_id="BOOK-1")
+                    self.assertEqual(result["status"], "REVISION_REQUIRED")
+                    self.assertIn(expected, result["machine_check"]["reasons"])
+                    reviewer.assert_not_called()
+
     def make_repo(self, root: Path, *, approved: int = 30) -> tuple[Path, Path, str]:
         remote=root/"remote.git"
         subprocess.run(["git","init","--bare",str(remote)],check=True,capture_output=True)

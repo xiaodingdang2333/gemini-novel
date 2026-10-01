@@ -195,6 +195,34 @@ def _cross_window_triggers(project_root: Path, state: dict[str, Any], after: int
     return triggers
 
 
+def _native_original_workflow_preflight(*, source_repo: Path, workspace: Path,
+                                       marker: dict, runner_root: Path) -> list[str]:
+    project = workspace / marker["project_path"]
+    state = _json(project / STATE_REL)
+    native_bundle = (source_repo / "workflow/current/TARGET_EXECUTION_AUTHORITY.json").is_file()
+    if not native_bundle and state.get("execution_owner") != "antigravity":
+        return []  # Historical source-engine compatibility, not native authority.
+    if (state.get("execution_owner") != "antigravity"
+            or state.get("execution_origin") != "antigravity"):
+        return ["NATIVE_BATCH_PROJECT_EXECUTION_AUTHORITY_INVALID"]
+    if (state.get("chapter_production_authorized") is not True or state.get("phase") not in {
+            "P7_CHAPTER_PRODUCTION", "CURRENT_VOLUME_READY", "CHAPTER_PRODUCTION", "READY_TO_WRITE"}):
+        return ["NATIVE_BATCH_CHAPTER_PRODUCTION_NOT_AUTHORIZED"]
+    validator = source_repo / "scripts/novel_quality_runtime/validate_workflow.py"
+    if not validator.is_file():
+        return ["NATIVE_BATCH_ORIGINAL_WORKFLOW_VALIDATOR_MISSING"]
+    try:
+        completed = subprocess.run([
+            sys.executable, str(validator), str(workspace), "--project-path", marker["project_path"],
+        ], capture_output=True, text=True, timeout=180, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return ["NATIVE_BATCH_ORIGINAL_WORKFLOW_PREFLIGHT_EXECUTION_FAILED"]
+    log = runner_root / "results" / f"{_safe_name(marker['project_id'])}-workflow-preflight.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    log.write_text(completed.stdout + completed.stderr, encoding="utf-8")
+    return [] if completed.returncode == 0 else ["NATIVE_BATCH_ORIGINAL_WORKFLOW_PREFLIGHT_FAILED"]
+
+
 def _cross_window_paths(
     *, project_root: Path, draft_paths: list[Path], approved_until: int, after: int,
 ) -> list[Path]:
@@ -611,6 +639,9 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
     sha_map = {c.chapter: c.raw_sha256 for c in chapters}
     requirements = collect_project_requirements(project_root=project_root, manifest=_json(project_root / "工程元数据/AUTOMATION_MANIFEST.json"))
     machine_reasons.extend(str(reason) for reason in requirements.get("blocking_reasons", []))
+    if not machine_reasons:
+        machine_reasons.extend(_native_original_workflow_preflight(
+            source_repo=source_repo, workspace=workspace, marker=marker, runner_root=runner_root))
     if machine_reasons:
         payload = {
             "schema_version":"1.0","workflow_version":WORKFLOW_VERSION,"project_id":project_id,
