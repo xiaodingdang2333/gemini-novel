@@ -89,6 +89,18 @@ assert sys.stdin.read()==''
         envelope, _ = run_stream_turn([sys.executable, "-c", peer], "填" * 60000 + "ENDMARK!", timeout=5)
         self.assertEqual(envelope["response"], "ENDMARK!")
 
+    def test_stalled_turn_times_out_and_preserves_partial_attempt(self):
+        peer = """import sys,json,time
+print(json.dumps({'event':'init','conversation_id':'fresh','init':{}}),flush=True)
+sys.stdin.readline()
+time.sleep(30)
+"""
+        with tempfile.TemporaryDirectory() as td:
+            raw = Path(td) / "failed-attempt.ndjson"
+            with self.assertRaisesRegex(RuntimeError, "AGY_STREAM_TURN_TIMEOUT"):
+                run_stream_turn([sys.executable, "-c", peer], "fixture", timeout=0.2, raw_path=raw)
+            self.assertEqual(json.loads(raw.read_text())["event"], "init")
+
 
 class JudgmentContractTests(unittest.TestCase):
     schema = {"type": "object", "properties": {"result": {"enum": ["PASS", "BLOCKED"]}},

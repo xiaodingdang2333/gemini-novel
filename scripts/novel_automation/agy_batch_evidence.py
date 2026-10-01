@@ -59,6 +59,7 @@ def validate_formal_batches(project: Path, formal_until: int) -> list[str]:
             chapters = _load_chapters(paths)
             hashes = {chapter.chapter: chapter.raw_sha256 for chapter in chapters}
             review_refs = set()
+            audit_refs = set()
             for chapter in chapters:
                 bundle = read(f"evidence/{chapter.chapter}/CHAPTER_EVIDENCE_BUNDLE.json")
                 if (bundle.get("schema_version") != "4.2" or bundle.get("result") != "PASS"
@@ -75,9 +76,14 @@ def validate_formal_batches(project: Path, formal_until: int) -> list[str]:
                         or row.get("machine_check") != "PASS" or row.get("isolated_review") != "PASS"):
                     raise ValueError(f"SERVER_CHAPTER_PASS_INVALID:{chapter.chapter}")
                 review_refs.add(bundle["server_batch_review_ref"])
+                audit_ref = bundle.get("batch_audit_ref", "")
+                if sha(audit_ref) != bundle.get("batch_audit_sha256"):
+                    raise ValueError(f"BATCH_AUDIT_HASH_MISMATCH:{chapter.chapter}")
+                audit_refs.add(audit_ref)
             if len(review_refs) != 1:
                 raise ValueError("FIVE_CHAPTER_REVIEW_REF_MISMATCH")
-            payload = read(review_refs.pop())
+            review_ref = review_refs.pop()
+            payload = read(review_ref)
             if payload.get("chapter_sha256") != hashes or payload.get("range") != scope:
                 raise ValueError("INDEPENDENT_REVIEW_FORMAL_HASH_MISMATCH")
             errors.extend(_validate_isolated_payload(
@@ -88,6 +94,52 @@ def validate_formal_batches(project: Path, formal_until: int) -> list[str]:
                 raise ValueError("INDEPENDENT_REVIEW_NOT_PASS")
             if payload.get("review_policy_sha256") != policy_sha or payload.get("review_runtime_sha256") != runtime_sha:
                 raise ValueError("FORMAL_REVIEW_POLICY_OR_RUNTIME_STALE_REBASELINE_REQUIRED")
+            if len(audit_refs) != 1:
+                raise ValueError("FIVE_CHAPTER_BATCH_AUDIT_REF_MISMATCH")
+            audit = read(audit_refs.pop())
+            if (audit.get("result") != "PASS" or audit.get("machine_check") != "PASS"
+                    or audit.get("range") != scope or audit.get("chapter_sha256") != hashes
+                    or (audit.get("isolated_review") or {}).get("ref") != review_ref
+                    or (audit.get("isolated_review") or {}).get("sha256") != sha(review_ref)):
+                raise ValueError("BATCH_AUDIT_INVALID")
+            stage_ref = audit.get("pre_review_story_stage_ref", "")
+            stage = read(stage_ref)
+            if sha(stage_ref) != audit.get("pre_review_story_stage_sha256"):
+                raise ValueError("BATCH_PRE_REVIEW_STORY_STAGE_CHANGED")
+            triggers = []
+            if last % 20 == 0:
+                triggers.append("TWENTY_CHAPTER_BOUNDARY")
+            if last >= 10 and int((stage.get("chapter_range") or {}).get("to", 0)) == last:
+                triggers.append("STORY_STAGE_END")
+            cross = audit.get("cross_window_review") or {}
+            if cross.get("triggers") != triggers:
+                raise ValueError("CROSS_WINDOW_TRIGGER_MISMATCH")
+            if not triggers:
+                if cross.get("result") != "NOT_DUE":
+                    raise ValueError("CROSS_WINDOW_NOT_DUE_RESULT_INVALID")
+            else:
+                expected_scope = f"CH{max(1, last - 19):03d}_CH{last:03d}"
+                evidence = cross.get("evidence") or {}
+                if (cross.get("result") != "PASS" or cross.get("reasons")
+                        or cross.get("range") != expected_scope or evidence.get("result") != "PASS"
+                        or sha(evidence.get("ref", "")) != evidence.get("sha256")):
+                    raise ValueError("DUE_CROSS_WINDOW_REVIEW_MISSING_OR_INVALID")
+                cross_payload = read(evidence["ref"])
+                cross_hashes = {}
+                for number in range(max(1, last - 19), last + 1):
+                    matches = list((project / "正文").glob(f"CH{number:03d}_*.md"))
+                    if len(matches) != 1 or matches[0].is_symlink():
+                        raise ValueError("CROSS_WINDOW_FORMAL_CHAPTER_INVALID")
+                    cross_hashes[f"CH{number:03d}"] = hashlib.sha256(matches[0].read_bytes()).hexdigest()
+                if (cross_payload.get("result") != "PASS" or cross_payload.get("range") != expected_scope
+                        or cross_payload.get("chapter_sha256") != cross_hashes
+                        or cross_payload.get("review_reason") != f"CROSS_WINDOW_{expected_scope}_{'_'.join(triggers)}"
+                        or cross_payload.get("review_policy_sha256") != policy_sha
+                        or cross_payload.get("review_runtime_sha256") != runtime_sha):
+                    raise ValueError("CROSS_WINDOW_REVIEW_BINDING_INVALID")
+                errors.extend(_validate_isolated_payload(
+                    payload=cross_payload, metadata={key: cross_payload.get(key) for key in _METADATA_BINDING_KEYS},
+                    calibration=calibration, four_zero_project=True))
             approval = read(f"audits/HUMAN_BATCH_APPROVAL_{scope}.json")
             confirmation = approval.get("user_confirmation") or {}
             if (approval.get("result") != "APPROVED" or approval.get("batch_range") != scope

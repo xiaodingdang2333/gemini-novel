@@ -601,6 +601,16 @@ def _blob_sha256(repo: Path, commit: str, rel: str) -> str:
     return hashlib.sha256(cp.stdout).hexdigest()
 
 
+def _bind_batch_audit(*, project_root: Path, chapters: list[ChapterInput], audit_path: Path) -> None:
+    audit_ref = audit_path.relative_to(project_root).as_posix()
+    audit_sha = _sha(audit_path)
+    for chapter in chapters:
+        path = project_root / f"evidence/{chapter.chapter}/CHAPTER_EVIDENCE_BUNDLE.json"
+        bundle = _json(path)
+        bundle.update(batch_audit_ref=audit_ref, batch_audit_sha256=audit_sha)
+        _write_json(path, bundle)
+
+
 def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str) -> dict[str, Any]:
     workspace, marker_path, _ = _workspace_paths(runner_root, project_id)
     if not marker_path.is_file() or not workspace.exists():
@@ -651,6 +661,15 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
         }
         return _write_result(runner_root, project_id, payload)
 
+    state_before = _json(project_root / STATE_REL)
+    state_sha_before = _sha(project_root / STATE_REL)
+    stage_ref_before = state_before.get("current_story_stage_ref")
+    stage_sha_before = None
+    if stage_ref_before:
+        stage_path = (project_root / stage_ref_before).resolve()
+        if not stage_path.is_relative_to(project_root.resolve()):
+            raise BatchIntakeError("PRE_REVIEW_STORY_STAGE_REF_INVALID")
+        stage_sha_before = _sha(stage_path)
     review_reason = f"SERVER_FIVE_CHAPTER_BATCH_{chapters[0].chapter}_{chapters[-1].chapter}"
     review_reasons, evidence = run_resilient_isolated_review(
         project_root=project_root, chapters=chapters, requirements=requirements,
@@ -668,7 +687,6 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
         }
         return _write_result(runner_root, project_id, payload)
 
-    state_before = _json(project_root / STATE_REL)
     approved_before = int(marker["base_approved_until"])
     after = approved_before + BATCH_SIZE
     triggers = _cross_window_triggers(project_root, state_before, after)
@@ -704,6 +722,10 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
             }
             return _write_result(runner_root, project_id, payload)
 
+    if _sha(project_root / STATE_REL) != state_sha_before:
+        raise BatchIntakeError("PRE_REVIEW_STATE_CHANGED_DURING_REVIEW")
+    if stage_ref_before and _sha(project_root / stage_ref_before) != stage_sha_before:
+        raise BatchIntakeError("PRE_REVIEW_STORY_STAGE_CHANGED_DURING_REVIEW")
     chapter_results = _formalize(
         project_root=project_root, package=package, chapters=chapters,
         isolated_evidence=evidence, base_commit=base,
@@ -715,10 +737,13 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
         "range":f"{chapters[0].chapter}_{chapters[-1].chapter}","base_main_commit":base,
         "chapter_sha256":sha_map,"machine_check":"PASS","isolated_review":evidence,
         "cross_window_review":cross_window_review,
+        "pre_review_story_stage_ref": stage_ref_before,
+        "pre_review_story_stage_sha256": stage_sha_before,
         "result":"PASS","reviewed_at":_now(),
     }
     review_audit = project_root / "audits" / f"SERVER_BATCH_REVIEW_{chapters[0].chapter}_{chapters[-1].chapter}.json"
     _write_json(review_audit, audit_payload)
+    _bind_batch_audit(project_root=project_root, chapters=chapters, audit_path=review_audit)
 
     # Recheck the remote base after review. Human approval must happen before any Git commit/push.
     _git(source_repo, "fetch", "--prune", "origin")
@@ -950,6 +975,8 @@ def _classify_batch_error(message: str) -> str:
         "NO_PENDING_HUMAN_BATCH_APPROVAL",
         "BASE_MAIN_MOVED_BEFORE_HUMAN_APPROVAL",
         "EXPLICIT_HUMAN_CONFIRMATION_REQUIRED",
+        "PRE_REVIEW_STATE_CHANGED_DURING_REVIEW",
+        "PRE_REVIEW_STORY_STAGE_CHANGED_DURING_REVIEW",
     )
     return "BLOCKED" if message.startswith(expected_gate_prefixes) else "INTERNAL_ERROR"
 

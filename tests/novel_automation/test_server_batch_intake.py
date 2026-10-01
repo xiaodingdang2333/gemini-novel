@@ -19,6 +19,29 @@ def git(repo: Path, *args: str) -> str:
     return cp.stdout.strip()
 
 class ServerBatchIntakeTests(unittest.TestCase):
+    def test_changed_state_during_review_cannot_formalize(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            repo, _, _ = self.make_repo(root, approved=0)
+            runner = root / "runner"
+            marker = prepare_workspace(source_repo=repo, runner_root=runner, project_id="BOOK-1")
+            workspace = Path(marker["workspace"])
+            self.write_batch(workspace, marker)
+            project = workspace / marker["project_path"]
+            chapters = _load_chapters(sorted((project / "草稿").glob("CH*.md")))
+            def changed_state(**kwargs):
+                path = project / "工程元数据/PROJECT_STATE.json"
+                state = json.loads(path.read_text())
+                state["unexpected_change"] = True
+                path.write_text(json.dumps(state))
+                return [], {"result": "PASS", "ref": "audits/fixture.json", "sha256": "a" * 64}
+            with patch("scripts.novel_automation.server_batch_intake._machine_check", return_value=({"result": "PASS"}, chapters, [])), \
+                 patch("scripts.novel_automation.server_batch_intake.collect_project_requirements", return_value={"blocking_reasons": []}), \
+                 patch("scripts.novel_automation.server_batch_intake.run_resilient_isolated_review", side_effect=changed_state):
+                with self.assertRaisesRegex(BatchIntakeError, "PRE_REVIEW_STATE_CHANGED"):
+                    review_and_publish(source_repo=repo, runner_root=runner, project_id="BOOK-1")
+                self.assertEqual(list((project / "正文").glob("*.md")), [])
+
     def test_native_unapproved_phase_or_missing_original_validator_blocks_model(self):
         for phase, authorized, expected in (
             ("P1_PROJECT_BRIEF", True, "NATIVE_BATCH_CHAPTER_PRODUCTION_NOT_AUTHORIZED"),

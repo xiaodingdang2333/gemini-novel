@@ -81,7 +81,7 @@ def run_stream_turn(command: list[str], prompt: str, *, timeout: int,
     thread.start()
     try:
         if not done.wait(timeout):
-            raise TimeoutError("AGY_STREAM_TURN_TIMEOUT")
+            raise RuntimeError("AGY_STREAM_TURN_TIMEOUT")
         proc.wait(timeout=20)
         if error:
             raise ValueError("AGY_STREAM_PROTOCOL_ERROR") from error[0]
