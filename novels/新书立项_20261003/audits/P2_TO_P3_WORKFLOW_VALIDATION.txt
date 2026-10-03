@@ -1,0 +1,184 @@
+{"result": "PASS", "errors": []}
+{
+  "result": "PASS",
+  "workflow_version": "4.2.0",
+  "active_workflow_count": 6,
+  "active_workflows": [
+    "long-batch-execution-policy.yml",
+    "market-kb-clickable-navigation.yml",
+    "novel-layout-validation.yml",
+    "novel-workflow.yml",
+    "project-registry-lifecycle.yml",
+    "remote-branch-lifecycle.yml"
+  ],
+  "historical_workflows_in_active_directory": 0
+}
+{
+  "result": "PASS",
+  "workflow_version": "4.2.0",
+  "ruleset_id": "NOVEL_WORKFLOW_4_2_0_AGY_EFFECTIVE_RULESET_20260930",
+  "required_rule_files_checked": 252,
+  "active_project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "validation_scope": "FULL_ACTIVE_PROJECT",
+  "active_project_authorities_scanned": 6,
+  "quality_extension": "BOUND_AND_ACTIVE",
+  "reliability_hardening": "4.2.0_ACTIVE",
+  "中文优先规范": "已启用"
+}
+{
+  "result": "PASS",
+  "workflow_version": "4.2.0",
+  "authority_partition": {
+    "version_and_compatibility": "VERSION.json",
+    "sequence_and_artifact_model": "workflow/current/CHAPTER_PIPELINE.json",
+    "hard_prerequisites": "workflow/current/MACHINE_GATES.json",
+    "review_cadence_and_semantic_scope": "workflow/current/QUALITY_CYCLE_POLICY.json",
+    "numeric_and_publication_truth": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json"
+  },
+  "checks": [
+    "single_authority_per_concern",
+    "migration_authority_partition",
+    "cover_policy_consistency",
+    "isolated_review_fallback_consistency",
+    "schema_runtime_version_separation",
+    "semantic_machine_scope_separation",
+    "mandatory_chapter_title_quality_gate",
+    "active_ruleset_has_no_historical_release_scripts"
+  ]
+}
+{
+  "result": "PASS",
+  "workflow_version": "4.2.0",
+  "policy_id": "SERVER_LOCAL_AGY_FIVE_CHAPTER_BATCH_EXECUTION_4_2_0",
+  "legacy_branch_policy_id": "ONE_NOVEL_ONE_BOOK_TITLE_BRANCH_20260902",
+  "legacy_branch_policy_status": "HISTORICAL_DEPRECATED_FOR_4_2_0",
+  "batch_size": 5,
+  "transport": "SERVER_LOCAL_REVIEW_WORKSPACE",
+  "server_review_model": "gemini-3.1-pro-high",
+  "server_review_every_chapters": 5,
+  "active_project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "legacy_registered_production_branches": [],
+  "project_phase": "P3_BOOK_DIRECTION"
+}
+server integration contract validation passed for workflow 4.2.0
+{
+  "schema_version": "2.4",
+  "workflow_version": "4.2.0",
+  "standard_id": "NOVEL_PROJECT_LAYOUT_CURRENT_20260804",
+  "validation_scope": "SELECTED_NEW_TOUCHED_OR_ACTIVE",
+  "project_count": 1,
+  "result": "PASS",
+  "结果中文": "已通过",
+  "projects": [
+    {
+      "project": "新书立项_20261003",
+      "project_path": "novels/新书立项_20261003",
+      "profile": "CURRENT",
+      "phase": "P3_BOOK_DIRECTION",
+      "created_under_current_workflow": true,
+      "chinese_first_human_layer_required": true,
+      "chinese_first_human_layer_missing": [],
+      "result": "PASS",
+      "结果中文": "已通过",
+      "missing_root_files": [],
+      "missing_root_directories": [],
+      "missing_files": [],
+      "issues": [],
+      "chapter_filename_validation": {
+        "invalid_filenames": [],
+        "duplicate_chapter_numbers": {},
+        "out_of_range_chapters": []
+      }
+    }
+  ]
+}
+
+{
+  "result": "PASS",
+  "workflow_version": "4.2.0",
+  "project_workflow_version": "4.2.0",
+  "project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "project_path": "novels/新书立项_20261003",
+  "mode": "NEW_OR_CURRENT_PROJECT_PHASE_GATES",
+  "phase": "P3_BOOK_DIRECTION",
+  "phase_rank": 3,
+  "formal_until": 0,
+  "project_bootstrap_required": true,
+  "project_bootstrap_pass": true,
+  "market_kb_coverage": {
+    "required": true,
+    "result": "PASS",
+    "decision": "NO_INCREMENTAL_SAMPLE_REQUIRED",
+    "target_coverage_key": "晋江|女频|CREATIVE_SOURCE",
+    "kb_snapshot_id": "KB-FOUNDATION-036-QIDIAN-FEMALE-STRUCTURED"
+  },
+  "research": {
+    "selected_level": "STANDARD",
+    "direction_counts": {
+      "DIRECTION_SPACE_SALVAGE": 4,
+      "DIRECTION_SOUL_FORTRESS": 4,
+      "DIRECTION_MARTIAL_AUTONOMY": 4
+    },
+    "total_effective_materials": 12
+  },
+  "current_story_stage": null,
+  "first_100k_story_engine_ref": null,
+  "new_project_3_1_artifacts_required": true
+}
+{
+  "result": "PASS",
+  "workflow_version": "4.2.0",
+  "project_workflow_version": "4.2.0",
+  "project_ruleset_id": "NOVEL_WORKFLOW_4_2_0_AGY_EFFECTIVE_RULESET_20260930",
+  "current_runtime_ruleset_id": "NOVEL_WORKFLOW_4_2_0_AGY_EFFECTIVE_RULESET_20260930",
+  "project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "phase": "P3_BOOK_DIRECTION",
+  "phase_rank": 3,
+  "formal_until": 0,
+  "next_chapter": null,
+  "current_volume_id": null,
+  "current_story_stage_id": null,
+  "migration_boundary": null,
+  "current_origin": null,
+  "new_project_3_1_artifacts_required": true
+}
+{
+  "result": "PASS",
+  "mode": "NOT_DUE_OR_EXISTING_PROJECT_AFTER_CH003",
+  "formal_until": 0
+}
+{
+  "result": "PASS",
+  "mode": "CURRENT_PROJECT",
+  "project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "project_path": "novels/新书立项_20261003",
+  "project_workflow_version": "4.2.0",
+  "target_workflow_version": "4.2.0",
+  "active_project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "workflow_version": "4.2.0"
+}
+{
+  "result": "PASS",
+  "workflow_version": "4.2.0",
+  "ruleset_id": "NOVEL_WORKFLOW_4_2_0_AGY_EFFECTIVE_RULESET_20260930",
+  "entry_model": "VERSION_TO_WORKFLOW_CURRENT",
+  "active_project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "project_phase": "P3_BOOK_DIRECTION",
+  "project_workflow_version": "4.2.0",
+  "new_project_quality_family": true,
+  "validated_components": [
+    "target_native_agy_execution_authority",
+    "active_github_actions_allowlist",
+    "routing_and_ruleset_closure",
+    "quality_authority_consistency",
+    "long_batch_execution_policy",
+    "server_integration_contracts",
+    "workflow_migration_precheck",
+    "layout",
+    "phase_gates",
+    "project_state",
+    "longform_opening_traction"
+  ],
+  "compatibility_skips": [],
+  "compatibility_note": "Historical prose and receipts remain immutable records, but 4.x projects with existing formal prose must pass current-policy exact-byte rebaseline before new production; old quality PASS does not automatically carry across a quality-policy epoch."
+}
