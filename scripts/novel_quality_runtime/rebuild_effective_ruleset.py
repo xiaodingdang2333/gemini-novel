@@ -133,6 +133,7 @@ CURRENT_ADDITIONS = {
     "workflow/current/AGY_SERVER_BATCH_POLICY.json": "machine_policy",
     "workflow/current/AGY_BATCH_PACKAGE.schema.json": "schema",
     ".agents/agents/novel-author.md": "agent_contract",
+    ".agents/agents/novel-planner.md": "agent_contract",
     "scripts/novel_automation/agy_author_session.py": "runtime",
     "scripts/novel_automation/agy_batch_intake.py": "runtime",
     "scripts/novel_automation/agy_batch_evidence.py": "runtime",
