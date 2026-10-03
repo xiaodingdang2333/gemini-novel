@@ -1,0 +1,416 @@
+{
+  "output": {
+    "research_risk": {
+      "project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+      "workflow_version": "4.2.0",
+      "selected_level": "STANDARD",
+      "risk_reasons": [
+        "旧知识库支持抽象方法，但不足以宣称已经过当前本项目在最新市场的商业验证，应限定证据范围",
+        "晋江简介不能代表番茄当前月份实际风向，需基于番茄真实目标平台榜单视觉核验数据限制推断",
+        "资源升级必须抽象为有边界的资源协商，不可锁定特定套路如宠物或无代价重生，有防同质化风险"
+      ],
+      "close_comparable_count": 3,
+      "source_access_limits": [
+        "公开简介与目录核对，未下载VIP或全文阅读",
+        "番茄267榜单使用私有字体呈现乱码，不可猜题材",
+        "番茄750榜单不覆盖全部女频，不证明正文真实留存及生命周期质量"
+      ],
+      "executor_decision": "鉴于获取素材多为非全文或带乱码的元数据，不具备低风险确证，选用STANDARD风险级别。后续将只在材料许可边界内提取设定参数和现实约束，绝不脑补或虚构拆书，方向若不满3包则如实声明。",
+      "generated_at": "2026-10-03T01:23:32.901510+00:00"
+    },
+    "retrieval_receipt": {
+      "schema_version": "1.0",
+      "project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+      "workflow_version": "4.2.0",
+      "status": "PASS",
+      "kb_control_ref": "market-kb/00_KB_CONTROL.json",
+      "kb_snapshot_id": "KB-FOUNDATION-036-QIDIAN-FEMALE-STRUCTURED",
+      "retrieval_algorithm": "DETERMINISTIC_FULL_INDEX_SCAN_V1",
+      "index_snapshot_sha256": "d5595aefe3ddaf3389a55b1488917d025dfa275ef10e93a35d5c5dc72523cca5",
+      "indexed_source_file_count": 17,
+      "indexed_knowledge_entry_count": 123,
+      "full_index_traversal": true,
+      "query_dimensions": {
+        "target_platform": "番茄小说",
+        "channel": "女频",
+        "genre_niche": "UNDECIDED",
+        "duties": [
+          "开篇",
+          "故事发动机",
+          "人物关系",
+          "资源升级",
+          "长篇生命周期",
+          "目标平台"
+        ]
+      },
+      "top_hits": [
+        {
+          "knowledge_id": "AUTO_market-kb_05_OPENING_PATTERN_LIBRARY_root_opening_patterns_END_STATE_FAILURE_BEFORE_RECHOICE",
+          "source_ref": "market-kb/05_OPENING_PATTERN_LIBRARY.json",
+          "knowledge_type": "STRUCTURAL_KNOWLEDGE",
+          "relevance_reason": "覆盖开篇方法论假设",
+          "score": 12
+        },
+        {
+          "knowledge_id": "QF_DAO_AGENCY_BY_REFUSAL_AND_FORWARD_CHOICE",
+          "source_ref": "market-kb/books/起点/女频/被夺一切后我成了仙道魁首__盛唐无夜/BOOK_TEARDOWN.json",
+          "knowledge_type": "CHARACTER_ENGINE",
+          "relevance_reason": "覆盖故事发动机构建参数",
+          "score": 11
+        },
+        {
+          "knowledge_id": "AUTO_market-kb_03_STRUCTURAL_TROPE_LIBRARY_root_patterns_CHOICE_CHANGES_RELATIONSHIP_STATE",
+          "source_ref": "market-kb/03_STRUCTURAL_TROPE_LIBRARY.json",
+          "knowledge_type": "STRUCTURAL_KNOWLEDGE",
+          "relevance_reason": "提供关系状态推进方法参考",
+          "score": 21
+        },
+        {
+          "knowledge_id": "QF_BEAST_PET_AS_AGENT_AND_RESOURCE",
+          "source_ref": "market-kb/books/起点/女频/御兽从零分开始__给我加葱/BOOK_TEARDOWN.json",
+          "knowledge_type": "CHARACTER_ENGINE",
+          "relevance_reason": "提取资源与主体协商互动模型",
+          "score": 11
+        },
+        {
+          "knowledge_id": "AUTO_market-kb_09_LIFECYCLE_MODEL_LIBRARY_root_models_RELATIONSHIP_DEBT_VALUE_REVEAL_LIFECYCLE",
+          "source_ref": "market-kb/09_LIFECYCLE_MODEL_LIBRARY.json",
+          "knowledge_type": "COMMERCIAL_TRANSFORMATION_KNOWLEDGE",
+          "relevance_reason": "长线生命周期旧规则假设参考",
+          "score": 21
+        },
+        {
+          "knowledge_id": "AUTO_market-kb_10_MARKET_TREND_INDEX_root_trends_FANQIE_FEMALE_2026_07_ONE_SENTENCE_RELATIONSHIP_MECHANISM",
+          "source_ref": "market-kb/10_MARKET_TREND_INDEX.json",
+          "knowledge_type": "TARGET_PLATFORM_TREND_KNOWLEDGE",
+          "relevance_reason": "旧番茄趋势机制比对",
+          "score": 12
+        }
+      ],
+      "raw_sample_text_injected": false,
+      "generated_at": "2026-10-03T01:23:32.901510+00:00"
+    },
+    "reuse_or_gap_decision": {
+      "schema_version": "1.0",
+      "project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+      "workflow_version": "4.2.0",
+      "status": "PASS",
+      "retrieval_receipt_ref": "工程元数据/KB_RETRIEVAL_RECEIPT.json",
+      "kb_snapshot_id": "KB-FOUNDATION-036-QIDIAN-FEMALE-STRUCTURED",
+      "all_required_duties_decided": true,
+      "duties": [
+        {
+          "duty_id": "开篇",
+          "decision": "REUSE_EXISTING",
+          "selected_knowledge_ids": [
+            "AUTO_market-kb_05_OPENING_PATTERN_LIBRARY_root_opening_patterns_END_STATE_FAILURE_BEFORE_RECHOICE"
+          ],
+          "reason": "基础抽象方法作为开篇假设"
+        },
+        {
+          "duty_id": "故事发动机",
+          "decision": "REUSE_EXISTING",
+          "selected_knowledge_ids": [
+            "QF_DAO_AGENCY_BY_REFUSAL_AND_FORWARD_CHOICE"
+          ],
+          "reason": "主体性拒绝逻辑提供底层方法"
+        },
+        {
+          "duty_id": "人物关系",
+          "decision": "REUSE_EXISTING",
+          "selected_knowledge_ids": [
+            "AUTO_market-kb_03_STRUCTURAL_TROPE_LIBRARY_root_patterns_CHOICE_CHANGES_RELATIONSHIP_STATE"
+          ],
+          "reason": "提供旧知识库的状态追踪逻辑支持"
+        },
+        {
+          "duty_id": "资源升级",
+          "decision": "REUSE_EXISTING",
+          "selected_knowledge_ids": [
+            "QF_BEAST_PET_AS_AGENT_AND_RESOURCE"
+          ],
+          "reason": "仅提取资源主体功能和协商抽象约束，明确保留不采用宠物或重生的选择空间"
+        },
+        {
+          "duty_id": "长篇生命周期",
+          "decision": "REUSE_EXISTING",
+          "selected_knowledge_ids": [
+            "AUTO_market-kb_09_LIFECYCLE_MODEL_LIBRARY_root_models_RELATIONSHIP_DEBT_VALUE_REVEAL_LIFECYCLE"
+          ],
+          "reason": "使用原库双轴曝光法作为长线结构假设"
+        },
+        {
+          "duty_id": "目标平台",
+          "decision": "PARTIAL_GAP_INCREMENTAL",
+          "selected_knowledge_ids": [
+            "AUTO_market-kb_10_MARKET_TREND_INDEX_root_trends_FANQIE_FEMALE_2026_07_ONE_SENTENCE_RELATIONSHIP_MECHANISM"
+          ],
+          "reason": "番茄旧库无法代表10月，依赖267/750榜与部分新闻进行缺口补足",
+          "gap_description": "当前月份番茄部分分类榜有私有字体阻隔，仅能通过750榜视觉核验提取失衡关系和返乡开店趋势补充"
+        }
+      ],
+      "duplicate_full_teardown_check": {
+        "status": "PASS",
+        "registry_refs": [
+          "market-kb/01_SAMPLE_REGISTRY.json",
+          "market-kb/13_INCREMENTAL_SAMPLE_REGISTRY.json"
+        ],
+        "all_registered_samples_checked": true,
+        "proposed_new_full_teardowns": []
+      },
+      "generated_at": "2026-10-03T01:23:32.901510+00:00"
+    },
+    "research_plan": {
+      "material_scope_limits": [
+        "旧结构规律只当方法假设使用，决不能宣称其已在当前项目中得到直接商业验证",
+        "所有晋江和番茄提供的新素材均未阅读全文，不能宣称覆盖章节质量或提供生命周期验证",
+        "番茄267榜私有字体不可见，严禁盲目猜测题材；排行榜数据不等于高质量结构模型"
+      ],
+      "effective_pack_plan": [
+        {
+          "direction": "MODEL_NATIVE",
+          "available_packs": "原KB结构库中的资源重组原则及方法论推演基础",
+          "unmet_needs": "不能直接证明其套用入番茄女频现阶段能成功，如果凑不齐3个经实证有效的全文全方向拆书包，后续需如实声明"
+        },
+        {
+          "direction": "FUNCTION_RECOMPOSITION",
+          "available_packs": "晋江3个元数据提取的反差对冲条件及番茄750视觉提取到的返乡及离异独立情绪元素",
+          "unmet_needs": "只能获得短平快的情绪对冲假说，未拥有完整剧情推演结构包，无法单凭此完成3全本验证"
+        },
+        {
+          "direction": "NEWS_ABSTRACTION",
+          "available_packs": "新闻素材抽象出的真实多方阻碍、公共活动时空约束机制",
+          "unmet_needs": "新闻不具备爽感兑现模型，不能冒充小说成功样本，须补充网文叙事机制来支撑"
+        }
+      ],
+      "needed_new_evidence": [
+        "如果三个方向目前拿不出标准的3个确证包，必须在下一步实操中寻找有效全文证明或直接说明风险无法消除"
+      ],
+      "source_to_function_boundary": "晋江简介中只能提取例如'职场疲惫与私人照顾并置'等逻辑，不拷贝特指人名及具体电竞情节；新闻提取如'巡展物理边界跨越'阻力条件，不得编写现实纠纷。严禁资源体系与御兽、重生强绑定。"
+    },
+    "functional_research": [
+      {
+        "material_id": "PUBLIC_JJ_1",
+        "source_ref": "https://www.jjwxc.net/onebook.php?novelid=11014721",
+        "coverage_scope": "PUBLIC_SYNOPSIS_AND_DIRECTORY_ONLY_NOT_FULLTEXT",
+        "supported_functions": [
+          {
+            "function": "严于律己机制与外显情绪形成的社交反差",
+            "evidence": "简介女主公开反驳被动污名",
+            "transfer_condition": "抽象为人物社会面貌与真实执行力的差异化配置"
+          }
+        ],
+        "unsupported_claims": [
+          "无法证明架构的长篇生命周期",
+          "无法验证正文文笔与节奏质量"
+        ],
+        "reuse_decision": "KEEP_ABSTRACT_FUNCTION",
+        "anti_copy_boundary": [
+          "不得复制高冷太子和古代婚后日常特定角色及朝堂事件"
+        ],
+        "research_direction_uses": [
+          "FUNCTION_RECOMPOSITION"
+        ]
+      },
+      {
+        "material_id": "PUBLIC_JJ_2",
+        "source_ref": "https://www.jjwxc.net/onebook.php?novelid=10282307",
+        "coverage_scope": "PUBLIC_SYNOPSIS_AND_DIRECTORY_ONLY_NOT_FULLTEXT",
+        "supported_functions": [
+          {
+            "function": "公开职业处境与私人关系的严重信息差",
+            "evidence": "简介中职场疲惫与私人照顾行为的对比展现",
+            "transfer_condition": "抽象为在两种不同关系场中角色的权力倒错设计"
+          }
+        ],
+        "unsupported_claims": [
+          "不可宣称验证了女主在整书全历程中的长期主体性",
+          "无章节具体推动策略佐证"
+        ],
+        "reuse_decision": "KEEP_ABSTRACT_FUNCTION",
+        "anti_copy_boundary": [
+          "不得复制现代电竞背景圈层和具体隐婚契约"
+        ],
+        "research_direction_uses": [
+          "FUNCTION_RECOMPOSITION"
+        ]
+      },
+      {
+        "material_id": "PUBLIC_JJ_3",
+        "source_ref": "https://www.jjwxc.net/onebook.php?novelid=6367804",
+        "coverage_scope": "PUBLIC_SYNOPSIS_AND_DIRECTORY_ONLY_NOT_FULLTEXT",
+        "supported_functions": [
+          {
+            "function": "资源物料卡点导致个人安逸欲望与外部扩张强需求间产生博弈",
+            "evidence": "标签提及种田基建及卡点合成压力",
+            "transfer_condition": "提取受限资源的调配功能，剔除农业种田特定形态"
+          }
+        ],
+        "unsupported_claims": [
+          "未能验证系统分配资源在每章的具体因果运转机制"
+        ],
+        "reuse_decision": "KEEP_ABSTRACT_FUNCTION",
+        "anti_copy_boundary": [
+          "不得照搬幻想未来农庄设定及确切生存危机系统"
+        ],
+        "research_direction_uses": [
+          "FUNCTION_RECOMPOSITION"
+        ]
+      },
+      {
+        "material_id": "NEWS_COMMUNITY_SERVICES",
+        "source_ref": "https://swt.hubei.gov.cn/stdt/dtyw/202609/t20260917_6015683.shtml",
+        "coverage_scope": "VERIFIED_PUBLIC_NEWS_ONLY_NO_FICTION_FULLTEXT",
+        "supported_functions": [
+          {
+            "function": "受制于本地差异化文化与物理距离的公共服务调度约束",
+            "evidence": "重点关注群体及本地文化多方协调工作安排",
+            "transfer_condition": "作为背景系统分配任务的物理阻力及多方协作真实阻碍"
+          }
+        ],
+        "unsupported_claims": [
+          "绝不是网文商业成功案例的验证",
+          "无虚构人物的情感与成长逻辑"
+        ],
+        "reuse_decision": "REBUILD_WITH_NEW_CAUSALITY",
+        "anti_copy_boundary": [
+          "严禁复制社区新闻提到的具体省市部门、真实时间节点和现实活动内容"
+        ],
+        "research_direction_uses": [
+          "NEWS_ABSTRACTION"
+        ]
+      },
+      {
+        "material_id": "NEWS_INTANGIBLE_HERITAGE",
+        "source_ref": "https://www.beijing.gov.cn/ywdt/gqrd/202609/t20260929_4885792.html",
+        "coverage_scope": "VERIFIED_PUBLIC_NEWS_ONLY_NO_FICTION_FULLTEXT",
+        "supported_functions": [
+          {
+            "function": "跨不同层级文化空间形成资源置换安排与受众分层体验",
+            "evidence": "商圈场馆及社区等多场景巡展合作事实",
+            "transfer_condition": "可用于构思角色升级时空间层级跨越带来的不同类型资源合作壁垒"
+          }
+        ],
+        "unsupported_claims": [
+          "不具备小说的矛盾解决爽点，不可证明读者喜欢"
+        ],
+        "reuse_decision": "REBUILD_WITH_NEW_CAUSALITY",
+        "anti_copy_boundary": [
+          "绝对避免直接将西城区真实非遗项目当作小说线索"
+        ],
+        "research_direction_uses": [
+          "NEWS_ABSTRACTION"
+        ]
+      },
+      {
+        "material_id": "NEWS_NIGHT_PUBLIC_SPACE",
+        "source_ref": "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202609/t20260928_4882954.html",
+        "coverage_scope": "VERIFIED_PUBLIC_NEWS_ONLY_NO_FICTION_FULLTEXT",
+        "supported_functions": [
+          {
+            "function": "基于出行距离与特殊时间窗口（夜间）形成需求异化的空间联动",
+            "evidence": "城市及京郊夜游应对不同陪伴与游览需求的差异",
+            "transfer_condition": "仅抽取特殊时段下空间资源重构产生的需求红利概念"
+          }
+        ],
+        "unsupported_claims": [
+          "不作为虚拟剧情线成功变现的市场证明"
+        ],
+        "reuse_decision": "REBUILD_WITH_NEW_CAUSALITY",
+        "anti_copy_boundary": [
+          "不得挪用该中秋活动报道所涉部门、游览宣传标语和活动名目"
+        ],
+        "research_direction_uses": [
+          "NEWS_ABSTRACTION"
+        ]
+      },
+      {
+        "material_id": "KB_REUSE_1",
+        "source_ref": "market-kb/03_STRUCTURAL_TROPE_LIBRARY.json",
+        "coverage_scope": "ABSTRACT_FUNCTIONAL_RULES_WITH_ORIGINAL_ANTI_COPY_BOUNDARIES",
+        "supported_functions": [
+          {
+            "function": "选择促成关系状态发生硬性推进、旧信息带来新变量",
+            "evidence": "结构库03条目的抽象归纳理论",
+            "transfer_condition": "作为方法论假设指导逻辑设计，不与特定背景锁死"
+          }
+        ],
+        "unsupported_claims": [
+          "不能宣称它在番茄2026年10月的本书规划中已完成现行商业验证"
+        ],
+        "reuse_decision": "KEEP_ABSTRACT_FUNCTION",
+        "anti_copy_boundary": [
+          "不可带入前朝历史债务结构与具体规则"
+        ],
+        "research_direction_uses": [
+          "MODEL_NATIVE"
+        ]
+      },
+      {
+        "material_id": "KB_REUSE_2",
+        "source_ref": "market-kb/07_CHARACTER_ENGINE_LIBRARY.json",
+        "coverage_scope": "ABSTRACT_FUNCTIONAL_RULES_WITH_ORIGINAL_ANTI_COPY_BOUNDARIES",
+        "supported_functions": [
+          {
+            "function": "基于新证据出现导致的先验认知修正机制",
+            "evidence": "结构库07人物驱动四步链模型",
+            "transfer_condition": "必须构建独立的新人物背景环境予以容纳"
+          }
+        ],
+        "unsupported_claims": [
+          "无法代表目标读者当前的受众耐心与接受度"
+        ],
+        "reuse_decision": "KEEP_ABSTRACT_FUNCTION",
+        "anti_copy_boundary": [
+          "禁忌复制《观鹤笔记》中建立认知的古风身份特征"
+        ],
+        "research_direction_uses": [
+          "MODEL_NATIVE"
+        ]
+      },
+      {
+        "material_id": "KB_REUSE_3",
+        "source_ref": "market-kb/09_LIFECYCLE_MODEL_LIBRARY.json",
+        "coverage_scope": "ABSTRACT_FUNCTIONAL_RULES_WITH_ORIGINAL_ANTI_COPY_BOUNDARIES",
+        "supported_functions": [
+          {
+            "function": "双轴曝光法支持独立价值与债务追赶交替上升",
+            "evidence": "结构库09生命周期长线防断更验证",
+            "transfer_condition": "剥离原框架中的特定情感体系与重生依赖，资源体系高度泛化保留其他选择"
+          }
+        ],
+        "unsupported_claims": [
+          "无法确认其适用直接移植至女频现言或职场方向而无卡点"
+        ],
+        "reuse_decision": "KEEP_ABSTRACT_FUNCTION",
+        "anti_copy_boundary": [
+          "彻底弃用《离婚后她惊艳了世界》等特定鉴宝、带娃撤回的既有叙事段"
+        ],
+        "research_direction_uses": [
+          "MODEL_NATIVE"
+        ]
+      }
+    ],
+    "market_supplement_decision": {
+      "supported_scope": "仅支持在视觉层面核验确认了番茄女频750榜单呈现失衡婚姻撤回、返乡慢节奏等简要情绪点，以及接收了晋江3个元数据的概念信号。",
+      "unresolved_gaps": [
+        "番茄267榜私有字体乱码严重未能提取确切类别信息",
+        "目前各来源均无对应的新样本全文供长线验证",
+        "单薄简介信号不足以填平单方向3份STANDARD标准的充分证明空缺"
+      ],
+      "kb_merge_required": false,
+      "reason": "由于本次补录均未深入解析书籍正文章节机制，只是项目推进中借作观察参照的临时元信息限制范围，无法产出防抄界定的原子级新结构规律，不视作既有KB也无须合并。"
+    },
+    "next_ideation_constraints": [
+      "下一步规划时必须产出12个初版选题，并落实由12到3淘汰流程及打回重写过程，禁止提早精简只给3个定案",
+      "每一项候选设计中，三种主要创意来源（MODEL_NATIVE、FUNCTION_RECOMPOSITION、NEWS_ABSTRACTION）的约束和包必须得到真实混合反映",
+      "强制至少包含两条清晰可辨的真实外源约束（例如新闻中反映的多方跨空间协作时间延宕，或750榜物理限制下的返乡小店运营规模上限）",
+      "绝对禁用五大烂大街默认套路：毫无合理代价的直接重生、系统生硬派发奖励、套用无工作属性单纯堆数值的萌宠系统、脸谱化无逻辑打脸、套用被动化克星人设模板",
+      "必须由隔离代理机制进行多维度强对抗评审来验证商业性和独创性落地，严禁执行器声称由用户本人批准直接通关"
+    ]
+  },
+  "conversation_id": "aec0fb08-3e11-4524-bef5-c2b6f11a993a",
+  "native_binary_sha256": "5f9c16b286895f8f7fdecd423883ca256a85077b8acf9a6bc1111761d34df164",
+  "result_objects": 1,
+  "generated_at": "2026-10-03T01:25:20.669009+00:00"
+}
