@@ -16,6 +16,7 @@ class TargetAuthorityTests(unittest.TestCase):
         source = Path(__file__).resolve().parents[2]
         for ref in (
             "VERSION.json", "CURRENT.json", "workflow/PROJECT_REGISTRY.json",
+            "migration/OWNER_OPERATOR_DELEGATION.json",
             "workflow/current/TARGET_EXECUTION_AUTHORITY.json",
             "scripts/novel_automation/agy_author_session.py",
             "scripts/novel_automation/agy_batch_intake.py",
@@ -39,10 +40,15 @@ class TargetAuthorityTests(unittest.TestCase):
                     lambda d: d.update(isolated_reviewer="SERVER_CODEX_CONTEXT_ISOLATED"))
         self.assertIn("TARGET_AUTHORITY_INVALID:isolated_reviewer", validate(self.root))
 
-    def test_nonhuman_batch_approval_cannot_be_enabled(self) -> None:
+    def test_automatic_pass_without_explicit_operator_decision_cannot_be_enabled(self) -> None:
         self.mutate("workflow/current/TARGET_EXECUTION_AUTHORITY.json",
                     lambda d: d.update(human_decisions_and_five_chapter_approvals="AUTO_PASS"))
         self.assertIn("TARGET_AUTHORITY_INVALID:human_decisions_and_five_chapter_approvals", validate(self.root))
+
+    def test_delegate_cannot_disable_quality_gates(self) -> None:
+        self.mutate("migration/OWNER_OPERATOR_DELEGATION.json",
+                    lambda d: d.update(quality_gates_still_mandatory=False))
+        self.assertIn("TARGET_OPERATOR_DELEGATION_NOT_AUTHORIZED", validate(self.root))
 
     def test_lowering_chinese_length_cannot_pass(self) -> None:
         self.mutate("workflow/current/TARGET_EXECUTION_AUTHORITY.json",

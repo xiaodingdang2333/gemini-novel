@@ -28,7 +28,7 @@ def validate(root: Path) -> list[str]:
         "candidate_transport": "SERVER_LOCAL_WORKSPACE_ONLY",
         "chapter_minimum_user_chinese_hanzi": 2500,
         "original_minimum_non_whitespace_chars": 2000,
-        "human_decisions_and_five_chapter_approvals": "EXPLICIT_USER_ONLY",
+        "human_decisions_and_five_chapter_approvals": "EXPLICIT_OPERATOR_OWNER_OR_AUTHORIZED_CODEX_DELEGATE",
         "platform_upload_and_publication": "SEPARATE_AUTHORIZATION_REQUIRED",
         "calibration_required": True,
     }
@@ -43,6 +43,16 @@ def validate(root: Path) -> list[str]:
     for key in ("author_runtime", "batch_runtime", "review_runtime"):
         if not (root / expected[key]).is_file():
             errors.append(f"TARGET_RUNTIME_MISSING:{key}")
+    try:
+        delegation = read("migration/OWNER_OPERATOR_DELEGATION.json")
+    except (OSError, ValueError):
+        delegation = {}
+    if (authority.get("owner_delegation_authority_ref") != "migration/OWNER_OPERATOR_DELEGATION.json"
+            or authority.get("delegate_must_record_actor_and_exact_authority_hash") is not True
+            or authority.get("delegate_must_preserve_all_machine_and_independent_review_gates") is not True
+            or delegation.get("status") != "OWNER_EXPLICITLY_AUTHORIZED"
+            or delegation.get("quality_gates_still_mandatory") is not True):
+        errors.append("TARGET_OPERATOR_DELEGATION_NOT_AUTHORIZED")
     registry = read("workflow/PROJECT_REGISTRY.json")
     for project in registry.get("projects", []):
         if not isinstance(project, dict) or project.get("project_status") != "ACTIVE_PRODUCTION":

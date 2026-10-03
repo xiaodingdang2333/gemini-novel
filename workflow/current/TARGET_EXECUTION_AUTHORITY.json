@@ -15,7 +15,10 @@
   "candidate_transport": "SERVER_LOCAL_WORKSPACE_ONLY",
   "chapter_minimum_user_chinese_hanzi": 2500,
   "original_minimum_non_whitespace_chars": 2000,
-  "human_decisions_and_five_chapter_approvals": "EXPLICIT_USER_ONLY",
+  "human_decisions_and_five_chapter_approvals": "EXPLICIT_OPERATOR_OWNER_OR_AUTHORIZED_CODEX_DELEGATE",
   "platform_upload_and_publication": "SEPARATE_AUTHORIZATION_REQUIRED",
-  "calibration_required": true
+  "calibration_required": true,
+  "owner_delegation_authority_ref": "migration/OWNER_OPERATOR_DELEGATION.json",
+  "delegate_must_record_actor_and_exact_authority_hash": true,
+  "delegate_must_preserve_all_machine_and_independent_review_gates": true
 }
