@@ -8,7 +8,7 @@ from pathlib import Path
 from .agy_batch_intake import configure_reviewer
 from .isolated_review import _METADATA_BINDING_KEYS, _calibration_receipt, _validate_isolated_payload
 from .quality_extension_common import _canonical_sha256, _load_chapters
-from .server_batch_intake import _validate_human_review_briefing
+from .server_batch_intake import _validate_human_review_briefing, _validate_confirmation_actor
 
 
 def validate_formal_batches(project: Path, formal_until: int) -> list[str]:
@@ -148,6 +148,7 @@ def validate_formal_batches(project: Path, formal_until: int) -> list[str]:
                     or confirmation.get("review_package_displayed_before_confirmation") is not True
                     or not str(confirmation.get("confirmation_text") or "").strip()):
                 raise ValueError("FORMAL_BATCH_HUMAN_APPROVAL_INVALID")
+            _validate_confirmation_actor(confirmation, project)
             _validate_human_review_briefing(briefing=approval.get("briefing") or {}, project_root=project, batch_range=scope)
         except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
             errors.append(f"FORMAL_BATCH_EVIDENCE_INVALID:{scope}:{exc}")

@@ -9,9 +9,25 @@ from unittest.mock import patch
 
 import jsonschema
 
-from scripts.novel_quality_runtime.agy_isolated_process import parse_judgment, parse_stream_turn, run_stream_turn
+from scripts.novel_quality_runtime.agy_isolated_process import parse_judgment, parse_stream_turn, run_stream_turn, native_agy_binary
 from scripts.novel_quality_runtime.calibrate_isolated_reviewer import invoke, CASES, native_runtime_hashes
 from scripts.novel_automation.isolated_review import _calibration_receipt
+
+
+class NativeExecutablePinTests(unittest.TestCase):
+    def test_pin_validates_actual_bytes_and_rejects_mutation(self):
+        with tempfile.TemporaryDirectory() as td:
+            home = Path(td)
+            binary = home / "agy"
+            binary.write_bytes(b"native executable fixture")
+            pin = home / ".local/state/gemini-novel/agy-executable.json"
+            pin.parent.mkdir(parents=True)
+            pin.write_text(json.dumps({"path": str(binary), "sha256": hashlib.sha256(binary.read_bytes()).hexdigest()}))
+            with patch("scripts.novel_quality_runtime.agy_isolated_process.Path.home", return_value=home):
+                self.assertEqual(native_agy_binary(), str(binary))
+                binary.write_bytes(b"changed executable")
+                with self.assertRaisesRegex(RuntimeError, "AGY_PINNED_EXECUTABLE_INVALID"):
+                    native_agy_binary()
 
 
 class CalibrationBindingTests(unittest.TestCase):

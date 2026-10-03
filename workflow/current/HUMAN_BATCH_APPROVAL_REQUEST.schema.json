@@ -130,8 +130,44 @@
         "confirmed_at": {
           "type": "string",
           "minLength": 1
+        },
+        "actor": {
+          "type": "string",
+          "enum": [
+            "HUMAN_OWNER",
+            "CODEX_OWNER_DELEGATE"
+          ],
+          "description": "实际确认操作者。Codex受托确认不得声称用户亲自阅读或逐项批准。"
+        },
+        "delegation_authority_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "delegation_authority_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "actor"
+            ],
+            "properties": {
+              "actor": {
+                "const": "CODEX_OWNER_DELEGATE"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "delegation_authority_ref",
+              "delegation_authority_sha256"
+            ]
+          }
+        }
+      ]
     }
   }
 }

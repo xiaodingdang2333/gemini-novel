@@ -1,5 +1,6 @@
 from __future__ import annotations
 import json
+import hashlib
 import subprocess
 import tempfile
 import unittest
@@ -543,6 +544,31 @@ class ServerBatchIntakeTests(unittest.TestCase):
                     briefing=briefing,project_root=project,batch_range="CH031_CH035",
                 )
             self.assertIn("HUMAN_APPROVAL_PREVIOUS_SUMMARY_COVERAGE_INVALID",str(ctx.exception))
+
+
+    def test_delegated_confirmation_requires_exact_owner_authority(self):
+        from scripts.novel_automation.server_batch_intake import _validate_confirmation_actor
+        with tempfile.TemporaryDirectory() as td:
+            project=Path(td)
+            confirmation={"actor":"CODEX_OWNER_DELEGATE"}
+            with self.assertRaisesRegex(BatchIntakeError,"AUTHORITY_REF_INVALID"):
+                _validate_confirmation_actor(confirmation,project)
+            canonical=Path(__file__).resolve().parents[2]/"migration/OWNER_OPERATOR_DELEGATION.json"
+            authority=project/"工程元数据/OWNER_OPERATOR_DELEGATION.json"
+            authority.parent.mkdir()
+            authority.write_bytes(canonical.read_bytes())
+            confirmation.update(delegation_authority_ref=authority.relative_to(project).as_posix(),
+                                delegation_authority_sha256=hashlib.sha256(authority.read_bytes()).hexdigest())
+            _validate_confirmation_actor(confirmation,project)
+            authority.write_text("{}")
+            with self.assertRaisesRegex(BatchIntakeError,"AUTHORITY_BINDING_INVALID"):
+                _validate_confirmation_actor(confirmation,project)
+
+    def test_confirmation_rejects_undeclared_actor(self):
+        from scripts.novel_automation.server_batch_intake import _validate_confirmation_actor
+        with tempfile.TemporaryDirectory() as td:
+            with self.assertRaisesRegex(BatchIntakeError,"ACTOR_INVALID"):
+                _validate_confirmation_actor({"actor":"AGY_AUTHOR"},Path(td))
 
 
 if __name__=="__main__":

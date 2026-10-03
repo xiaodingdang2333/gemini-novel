@@ -149,11 +149,24 @@ def parse_judgment(response: str, schema: dict) -> tuple[dict, int]:
     return values[0], len(values)
 
 
+def native_agy_binary() -> str | None:
+    """Use a deployment-pinned native executable when configured."""
+    pin = Path.home() / ".local/state/gemini-novel/agy-executable.json"
+    if not pin.exists():
+        return shutil.which("agy")
+    payload = json.loads(pin.read_text())
+    binary = Path(payload["path"])
+    if (not binary.is_absolute() or binary.is_symlink() or not binary.is_file()
+            or hashlib.sha256(binary.read_bytes()).hexdigest() != payload.get("sha256")):
+        raise RuntimeError("AGY_PINNED_EXECUTABLE_INVALID")
+    return str(binary)
+
+
 def run_agy(*, packet: Path, prompt: str, schema: dict, timeout: int = 900) -> dict:
     packet = packet.resolve(strict=True)
     if any(p.is_symlink() for p in packet.rglob("*")):
         raise ValueError("AGY_PACKET_SYMLINK_FORBIDDEN")
-    binary = shutil.which("agy")
+    binary = native_agy_binary()
     bubblewrap = shutil.which("bwrap")
     if not binary or not bubblewrap:
         raise RuntimeError("AGY_ISOLATION_DEPENDENCY_MISSING")

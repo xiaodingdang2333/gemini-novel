@@ -68,6 +68,27 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _validate_confirmation_actor(confirmation: dict, project_root: Path) -> None:
+    actor = confirmation.get("actor", "HUMAN_OWNER")
+    if actor == "HUMAN_OWNER":
+        return
+    if actor != "CODEX_OWNER_DELEGATE":
+        raise BatchIntakeError("OPERATOR_CONFIRMATION_ACTOR_INVALID")
+    ref = confirmation.get("delegation_authority_ref")
+    if not isinstance(ref, str) or not ref or Path(ref).is_absolute() or ".." in Path(ref).parts:
+        raise BatchIntakeError("OPERATOR_DELEGATION_AUTHORITY_REF_INVALID")
+    authority = (project_root / ref).resolve()
+    canonical = Path(__file__).resolve().parents[2] / "migration/OWNER_OPERATOR_DELEGATION.json"
+    if (not authority.is_relative_to(project_root.resolve()) or not authority.is_file()
+            or not canonical.is_file() or authority.read_bytes() != canonical.read_bytes()
+            or _sha(authority) != confirmation.get("delegation_authority_sha256")):
+        raise BatchIntakeError("OPERATOR_DELEGATION_AUTHORITY_BINDING_INVALID")
+    policy = _json(authority)
+    if (policy.get("status") != "OWNER_EXPLICITLY_AUTHORIZED"
+            or policy.get("actor") != actor or policy.get("quality_gates_still_mandatory") is not True):
+        raise BatchIntakeError("OPERATOR_DELEGATION_NOT_AUTHORIZED")
+
+
 def _body_non_whitespace_chars(path: Path) -> int:
     text = path.read_text(encoding="utf-8-sig")
     lines = text.splitlines()
@@ -908,6 +929,7 @@ def approve_human_gate(
         or not confirmation["confirmation_text"].strip()
     ):
         raise BatchIntakeError("EXPLICIT_HUMAN_CONFIRMATION_REQUIRED")
+    _validate_confirmation_actor(confirmation, project_root)
 
     match = re.fullmatch(r"CH(\d{3})_CH(\d{3})", batch_range)
     if not match:

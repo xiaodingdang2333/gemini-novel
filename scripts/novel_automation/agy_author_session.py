@@ -16,7 +16,7 @@ from .server_batch_intake import (
     DEFAULT_RUNNER_ROOT, DEFAULT_SOURCE_REPO, PACKAGE_REL,
     _safe_name, _validate_fact_delta, _workspace_paths,
 )
-from scripts.novel_quality_runtime.agy_isolated_process import parse_judgment, run_stream_turn
+from scripts.novel_quality_runtime.agy_isolated_process import parse_judgment, run_stream_turn, native_agy_binary
 from scripts.novel_quality_runtime.validate_chapter_pipeline import parse_plan_chapters
 
 FACT_FIELDS = (
@@ -219,7 +219,7 @@ def _author_turn(*, source_repo: Path, runner_root: Path, project_id: str, instr
         + "\n本轮操作者要求：" + instruction
         + "\n上次未过原因：" + str(session.get("last_error") or "无")
     )
-    command = ["agy", "--agent", "novel-author", "--model", AUTHOR_MODEL,
+    command = [native_agy_binary() or "agy", "--agent", "novel-author", "--model", AUTHOR_MODEL,
                "--disable-slash-commands", "--input-format", "stream-json",
                "--output-format", "stream-json", "--print-timeout", "900s"]
     if session.get("conversation_id"):

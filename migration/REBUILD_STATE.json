@@ -4,9 +4,9 @@
   "upstream_commit": "40d582a0704132fccb411de68c5a44f68f52f191",
   "upstream_remote_main_verified": true,
   "target_version": "4.2.0",
-  "stage": "LATEST_SOURCE_REQUIREMENTS_SYNCED_FINAL_NATIVE_CALIBRATION_AND_REAL_PROJECT_PENDING",
+  "stage": "MIGRATION_IMPLEMENTATION_CHECKS_PASS_FINAL_PUBLICATION_AND_CI_PENDING",
   "assets_count": 285,
-  "next_action": "Finish final-runtime calibration, publish latest source requirements, verify CI; await explicit P1 confirmation before creating real project",
+  "next_action": "Publish final pinned native runtime and delegation support; verify CI, then start Codex-delegated P1 via native agy",
   "completion_requirements": [
     "fresh migration from pinned upstream",
     "all samples and teardown data preserved with hashes",
@@ -62,13 +62,18 @@
   "pro_high_isolation_probe": "/root/.local/state/gemini-novel-rebuild/isolated-pro-high-probe.json",
   "rejected_implementation_patch": "/root/.local/state/gemini-novel-rebuild/rejected-implementation.patch",
   "calibration_result": {
-    "result": "FAIL",
+    "result": "PASS",
     "cases_total": 10,
-    "cases_passed": 8,
-    "order_swap_stable": false,
-    "receipt": "/root/.local/state/gemini-novel/agy-review-calibration.json",
-    "command_exact_match": true,
-    "log": "/root/.local/state/gemini-novel-rebuild/calibration-stream-v3.log"
+    "cases_passed": 10,
+    "order_swap_stable": true,
+    "executor": "agy:5f9c16b286895f8f7fdecd423883ca256a85077b8acf9a6bc1111761d34df164:gemini-3.1-pro-high:effort-high",
+    "native_runtime_sha256": {
+      "scripts/novel_quality_runtime/isolated_agy_cli.py": "0b6ddc26230fbf87d954ac56ef19aa6f67695d9435889cd57134f735259e2bf4",
+      "scripts/novel_quality_runtime/agy_isolated_process.py": "ed8715289524dc6f32e9827658a984e7388f7de951ba041260adb10429feed4d",
+      "scripts/novel_automation/isolated_review.py": "5cc4ccc41cb00a89ee9f9b35b2d95663562155197bacb0c4cc202ddc1c59ebdd",
+      "native_agy_executable": "5f9c16b286895f8f7fdecd423883ca256a85077b8acf9a6bc1111761d34df164"
+    },
+    "receipt": "/root/.local/state/gemini-novel/agy-review-calibration.json"
   },
   "additional_archival_research_count": 115,
   "author_runtime": "scripts/novel_automation/agy_author_session.py",
@@ -109,7 +114,10 @@
     "registry": "SUCCESS",
     "follow_up_commit": "e3f9ea65ab1784d9f20159c591c39ae7cb952b03",
     "follow_up_workflow": "SUCCESS",
-    "follow_up_long_batch": "SUCCESS"
+    "follow_up_long_batch": "SUCCESS",
+    "latest_commit": "b70e4eae4348c7b2844fa98d1f3f8ad65b164860",
+    "latest_workflow": "SUCCESS",
+    "latest_long_batch": "SUCCESS"
   },
   "native_transport_integration": {
     "status": "RECALIBRATION_FAILED_RUNTIME_ENVIRONMENT_BLOCKS_REAL_RECHECK",
@@ -158,19 +166,42 @@
     "root_copy_asset_bytes": "400 source/research files exact SHA256",
     "native_full_phase_guard": "55 tests PASS: offline-native-regression-v5.log; unapproved phase, missing validator and original gate failure block before model",
     "cross_window_formal_evidence": "63 native tests PASS: offline-native-cross-window-v7.log; due full-10/full-20 receipts, missing evidence, false NOT_DUE, changed input state and timeout preservation tested",
-    "latest_upstream_native_refresh": "96 tests PASS: native author/stream, intake, formal/cross evidence, title, human freeze, structural audit, pre-push"
+    "latest_upstream_native_refresh": "99 tests PASS: native pin integrity, delegated confirmation authority, original gates and native evidence"
   },
-  "local_unpublished_follow_up": "Three previous local commits plus latest upstream 4.2.0 quality requirements awaiting normal push",
+  "local_unpublished_follow_up": "b70e4eae4 published and both CI checks SUCCESS; pinned CLI and delegated operator receipt support pending next push",
   "execution_environment_recovery": {
     "network_access": "ENABLED",
     "pushplus": "API_ACCEPTED",
     "pushplus_receipt": "5fc9b02013c145a38714b464d741f9e8",
     "native_boundary": "BOUNDARY_VERIFIED",
     "native_probe": "/root/.local/state/gemini-novel-rebuild/native-recovery-probe.json",
-    "calibration": "FINAL_RUNTIME_RECALIBRATION_RUNNING_SESSION_31685",
+    "calibration": "FINAL_PINNED_NATIVE_RUNTIME_10_OF_10_PASS",
     "upstream_latest": "8706f3385f64f02b0cd880d3d065e3e476895df4",
     "upstream_refresh": "IN_PROGRESS_NOT_COMPLETION_EVIDENCE",
     "p1_notification": "API_ACCEPTED_RECEIPT_822ec59698ca4ae9a5e3ca85ecb43c0e",
-    "p1": "NATIVE_AGY_CANDIDATE_AWAITING_EXPLICIT_HUMAN_CONFIRMATION"
+    "p1": "EARLY_REQUEST_WITHDRAWN_CODEX_DECIDES_AFTER_MIGRATION_ACCEPTANCE"
+  },
+  "owner_delegation": {
+    "source": "Explicit user instruction 2026-10-03: complete migration first; Codex then acts as human operator and decides all creative workflow confirmation gates",
+    "scope": [
+      "P1_PROJECT_BRIEF",
+      "P3_BOOK_DIRECTION",
+      "P4_MASTER_PLAN",
+      "P6_PUBLICATION_PACKAGE_PLANNING",
+      "FIVE_CHAPTER_PROMOTION",
+      "CREATIVE_WORKFLOW_DECISIONS"
+    ],
+    "actor": "CODEX_OWNER_DELEGATE",
+    "must_not_claim_actual_user_read_or_confirmed_each_artifact": true,
+    "sequence": "MIGRATION_ACCEPTED_BEFORE_CREATIVE_PRODUCTION",
+    "platform_upload_or_public_release_authorized": false
+  },
+  "native_full_review_contract": {
+    "result": "NEGATIVE_CONTRACT_PROBE_PASSED",
+    "dimensions": 13,
+    "chapter_ledger_rows": 5,
+    "real_native_verdict": "BLOCKED",
+    "evidence": "/root/.local/state/gemini-novel-rebuild/native-full-review-negative-contract.json",
+    "scope": "INERT_INTERFACE_AND_LEAK_DETECTION_ONLY_NOT_NOVEL_QUALITY"
   }
 }

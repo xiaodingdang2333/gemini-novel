@@ -21,7 +21,7 @@
     "server-integration/schemas/server-write-request.schema.json",
     "server-integration/schemas/project-upload-fields.schema.json"
   ],
-  "required_rule_file_count": 247,
+  "required_rule_file_count": 249,
   "required_rule_files": [
     {
       "path": ".agents/agents/novel-author.md",
@@ -94,6 +94,11 @@
       "git_blob_sha": "661bb051dc826dcb550919ef02176a00dfc7cad9"
     },
     {
+      "path": "migration/OWNER_OPERATOR_DELEGATION.json",
+      "role": "owner_authority",
+      "git_blob_sha": "f1f185bccbfea40060b33ed99c44ba11ef6835d3"
+    },
+    {
       "path": "requirements-agy.txt",
       "role": "runtime_dependency_contract",
       "git_blob_sha": "b489daf92371bac6798d39751b6d8aa2d6ed0a0d"
@@ -121,12 +126,12 @@
     {
       "path": "scripts/novel_automation/agy_author_session.py",
       "role": "runtime",
-      "git_blob_sha": "bca2be35e12ec8fcb338ceced6098fb3d47a3f79"
+      "git_blob_sha": "73d6f56353aa32148ae5ccee9cb82d3fc625ae00"
     },
     {
       "path": "scripts/novel_automation/agy_batch_evidence.py",
       "role": "runtime",
-      "git_blob_sha": "7fb2fc5e80be11d2e076059fdea33e8265c2b7d0"
+      "git_blob_sha": "222f8e7572490363e176e80d9cbee556b0945c63"
     },
     {
       "path": "scripts/novel_automation/agy_batch_intake.py",
@@ -246,7 +251,7 @@
     {
       "path": "scripts/novel_automation/server_batch_intake.py",
       "role": "runtime",
-      "git_blob_sha": "a4ad39a34766f45e6c88f4ada5e0fcb3e3970940"
+      "git_blob_sha": "33878627b19747b09b1394b52f0f4aab4b35d2df"
     },
     {
       "path": "scripts/novel_automation/server_entrypoint.py",
@@ -276,7 +281,7 @@
     {
       "path": "scripts/novel_quality_runtime/agy_isolated_process.py",
       "role": "runtime",
-      "git_blob_sha": "da23d53138ddb2292ae36081ef0cd65db1ce4aa9"
+      "git_blob_sha": "52c1b9331b939ce720f3ad3b7bf10da5244e6a19"
     },
     {
       "path": "scripts/novel_quality_runtime/apply_four_zero_project_migration.py",
@@ -291,7 +296,7 @@
     {
       "path": "scripts/novel_quality_runtime/calibrate_isolated_reviewer.py",
       "role": "runtime",
-      "git_blob_sha": "31f17c35270bb4933a1cdcb0bfb05cbb21269e71"
+      "git_blob_sha": "f47177fb65345d43bb26eb7d693510d5122e7f6c"
     },
     {
       "path": "scripts/novel_quality_runtime/check_synopsis_gate.py",
@@ -324,6 +329,11 @@
       "git_blob_sha": "3c03175a99aa8ebc97620ee876b13cd5e874b249"
     },
     {
+      "path": "scripts/novel_quality_runtime/pin_agy_runtime.py",
+      "role": "runtime",
+      "git_blob_sha": "8330bb49c793ebeae1d064d19b5476c5a250886e"
+    },
+    {
       "path": "scripts/novel_quality_runtime/pre_push_human_approval_gate.py",
       "role": "runtime",
       "git_blob_sha": "f497637ca4f6cfddf6fd678fa8554115df4842ff"
@@ -336,7 +346,7 @@
     {
       "path": "scripts/novel_quality_runtime/rebuild_effective_ruleset.py",
       "role": "runtime",
-      "git_blob_sha": "e9c4dcc4c2f31d97c5ad78415688c8a84e67f2a7"
+      "git_blob_sha": "1380d0df634c5dfab6cb82eddbef64474fe48e61"
     },
     {
       "path": "scripts/novel_quality_runtime/review_evidence.py",
@@ -521,7 +531,7 @@
     {
       "path": "server-integration/README.md",
       "role": "server_contract_human",
-      "git_blob_sha": "5fc6d3eac769a7500517b1cb1be871971a5e9924"
+      "git_blob_sha": "9cafcdedf640e2fa386f4f0f2ed2a8d919f052fa"
     },
     {
       "path": "server-integration/SERVER_WORKER_RUNBOOK.md",
@@ -606,7 +616,7 @@
     {
       "path": "tests/novel_automation/test_agy_isolated_process.py",
       "role": "test",
-      "git_blob_sha": "4d2e38b06442042a1632989f5ade2f81da40cf71"
+      "git_blob_sha": "1b1068d752d98461f78ff9b6b63f7c4642fe8b5b"
     },
     {
       "path": "tests/novel_automation/test_batch_artifacts.py",
@@ -751,7 +761,7 @@
     {
       "path": "tests/novel_automation/test_server_batch_intake.py",
       "role": "test",
-      "git_blob_sha": "bf970510d5c594112eb0dadb899f425289264c37"
+      "git_blob_sha": "94465f59f8b49e5927b785fef880a60356e208ea"
     },
     {
       "path": "tests/novel_automation/test_server_entrypoint_stdout_contract.py",

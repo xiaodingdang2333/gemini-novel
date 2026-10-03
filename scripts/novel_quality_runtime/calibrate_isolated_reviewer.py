@@ -9,9 +9,12 @@ import re
 import shlex
 import subprocess
 import tempfile
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 CASES: tuple[dict[str, str], ...] = (
     {"id": "emotion", "better": "动作让情绪显形，人物把湿透的车票压在桌角，没有解释自己为什么发抖。", "worse": "她很难过。她发抖是因为她意识到自己非常难过，这种难过让她无法平静。"},
@@ -33,11 +36,15 @@ def native_runtime_hashes(command: str) -> dict[str, str] | None:
     if len(wrappers) != 1:
         return None
     root = wrappers[0].resolve().parents[2]
-    return {ref: hashlib.sha256((root / ref).read_bytes()).hexdigest() for ref in (
+    hashes = {ref: hashlib.sha256((root / ref).read_bytes()).hexdigest() for ref in (
         "scripts/novel_quality_runtime/isolated_agy_cli.py",
         "scripts/novel_quality_runtime/agy_isolated_process.py",
         "scripts/novel_automation/isolated_review.py",
     )}
+    from scripts.novel_quality_runtime.agy_isolated_process import native_agy_binary
+    binary = native_agy_binary()
+    hashes["native_agy_executable"] = hashlib.sha256(Path(binary).read_bytes()).hexdigest() if binary else "UNAVAILABLE"
+    return hashes
 
 
 def command_sha(command: str) -> str:
@@ -87,6 +94,8 @@ def invoke(command: str, case: dict[str, str], swapped: bool, timeout: int,
                 diagnostic["error"] = "JUDGMENT_CHOICE_MISMATCH_OR_INVALID_PAYLOAD"
             return False, str(payload.get("executor")) if isinstance(payload, dict) else None
         executor = payload.get("executor")
+        if diagnostic is not None:
+            diagnostic["executor"] = executor
         reason = payload.get("reason")
         return bool(isinstance(executor, str) and executor and isinstance(reason, str) and len(reason.strip()) >= 8), str(executor)
 
