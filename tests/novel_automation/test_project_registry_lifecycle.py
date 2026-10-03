@@ -31,6 +31,31 @@ def active() -> dict:
 
 
 class RegistryLifecycleTests(unittest.TestCase):
+    def test_planning_admission_requires_authority_and_preserves_scope(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            authority = root / 'migration/OWNER_OPERATOR_DELEGATION.json'
+            authority.parent.mkdir(); authority.write_text('{}')
+            for before_status in ['PROVISIONAL_RESEARCH', 'ACTIVE_PLANNING']:
+                old = provisional(); old['project_status'] = before_status
+                new = dict(old); new['project_status'] = 'ACTIVE_PLANNING'
+                kind = 'ADMIT_PLANNING' if before_status != 'ACTIVE_PLANNING' else 'REPAIR_PLANNING_ADMISSION'
+                self._receipt(root, new, kind, before_status, 'ACTIVE_PLANNING')
+                receipt_path = root / new['lifecycle_transition_receipt_ref']
+                receipt = json.loads(receipt_path.read_text())
+                receipt.update(actor='CODEX_OWNER_DELEGATE', explicit=True,
+                               delegation_authority_sha256=hashlib.sha256(authority.read_bytes()).hexdigest())
+                receipt_path.write_text(json.dumps(receipt))
+                validate_registry_transition(base={'projects':[old]}, candidate={'projects':[new]},
+                                             candidate_root=root, expected_base_main_sha='base')
+                new['title'] = 'Unauthorized rename'
+                with self.assertRaisesRegex(ProjectIdentityError, 'PLANNING_ADMISSION_SCOPE_INVALID'):
+                    validate_registry_transition(base={'projects':[old]}, candidate={'projects':[new]}, candidate_root=root)
+                new['title'] = old['title']
+                receipt['explicit'] = False; receipt_path.write_text(json.dumps(receipt))
+                with self.assertRaisesRegex(ProjectIdentityError, 'PLANNING_ADMISSION_AUTHORITY_INVALID'):
+                    validate_registry_transition(base={'projects':[old]}, candidate={'projects':[new]}, candidate_root=root)
+
     def _receipt(self, root: Path, row: dict, transition: str, before: str, after: str) -> None:
         receipt = {"schema_version": "1.0", "transition_type": transition,
             "project_id": "book-1", "from_status": before, "to_status": after,

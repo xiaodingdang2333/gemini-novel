@@ -149,6 +149,26 @@ def validate_registry_transition(*, base: dict[str, Any], candidate: dict[str, A
                     production_branch=old.get("production_branch"),
                 )
                 transitions.append(RegistryTransition(project_id, str(transition_type), ref))
+        elif ((old_status == "PROVISIONAL_RESEARCH" and new_status == "ACTIVE_PLANNING")
+              or (old_status == new_status == "ACTIVE_PLANNING"
+                  and not old.get("lifecycle_transition_receipt_ref")
+                  and new.get("lifecycle_transition_receipt_ref"))):
+            # Planning admission never grants production rights or changes identity.
+            for field in set(old) | set(new):
+                if field not in {"project_status", "lifecycle_transition_receipt_ref"} and old.get(field) != new.get(field):
+                    raise ProjectIdentityError(f"PLANNING_ADMISSION_SCOPE_INVALID:{project_id}:{field}")
+            ref, receipt = _receipt_for(candidate_root, new, project_id)
+            planning_type = "ADMIT_PLANNING" if old_status != new_status else "REPAIR_PLANNING_ADMISSION"
+            _validate_receipt(
+                receipt, project_id, old_status, new_status, expected_base_main_sha,
+                receipt_ref=ref, transition_types={planning_type},
+            )
+            authority_path = candidate_root / "migration/OWNER_OPERATOR_DELEGATION.json"
+            if (receipt.get("actor") != "CODEX_OWNER_DELEGATE" or receipt.get("explicit") is not True
+                    or not authority_path.is_file()
+                    or receipt.get("delegation_authority_sha256") != hashlib.sha256(authority_path.read_bytes()).hexdigest()):
+                raise ProjectIdentityError(f"PLANNING_ADMISSION_AUTHORITY_INVALID:{project_id}")
+            transitions.append(RegistryTransition(project_id, planning_type, ref))
         elif old_status in {"PROVISIONAL_RESEARCH", "ACTIVE_PLANNING"} and new_status == "ACTIVE_PRODUCTION":
             ref, receipt = _receipt_for(candidate_root, new, project_id)
             if receipt.get("transition_type") != "ACTIVATE":
