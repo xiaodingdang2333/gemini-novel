@@ -155,6 +155,8 @@ CURRENT_ADDITIONS = {
     "tests/novel_automation/test_human_approved_freeze.py": "test",
     "migration/OWNER_OPERATOR_DELEGATION.json": "owner_authority",
     "scripts/novel_quality_runtime/pin_agy_runtime.py": "runtime",
+    "scripts/novel_automation/project_registry_lifecycle.py": "runtime",
+    "tests/novel_automation/test_project_registry_lifecycle.py": "test",
     ".githooks/pre-push": "git_hook",
 }
 HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")

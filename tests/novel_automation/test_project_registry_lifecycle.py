@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import subprocess
 import tempfile
 import unittest
@@ -216,6 +217,61 @@ class RegistryDriftTests(unittest.TestCase):
             self._git(root, "add", "."); self._git(root, "commit", "-m", "valid archive")
             valid_archive = self._git(root, "rev-parse", "HEAD"); self._git(root, "update-ref", "refs/remotes/origin/main", valid_archive)
             self.assertEqual(backend.list_candidate_branches(), [])
+
+
+class ProvisionalMetadataRepairTests(unittest.TestCase):
+    def fixture(self, root):
+        old = provisional(); old.pop("branch_role")
+        base = {"projects": [old]}
+        ref = "workflow/project_lifecycle_receipts/repair.json"
+        new = {**old, "branch_role": "PROVISIONAL_NON_PRODUCTION",
+               "registry_metadata_repair_receipt_ref": ref}
+        authority = {"status": "OWNER_EXPLICITLY_AUTHORIZED", "quality_gates_still_mandatory": True}
+        auth_path = root / "migration/OWNER_OPERATOR_DELEGATION.json"
+        auth_path.parent.mkdir(parents=True); auth_path.write_text(json.dumps(authority))
+        receipt = {"schema_version": "1.0", "transition_type": "PROVISIONAL_METADATA_REPAIR",
+                   "project_id": "book-1", "expected_main_sha": "base",
+                   "base_registry_canonical_sha256": hashlib.sha256(json.dumps(base, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+                   "from_status": "PROVISIONAL_RESEARCH", "to_status": "PROVISIONAL_RESEARCH",
+                   "field": "branch_role", "old_value": None, "new_value": "PROVISIONAL_NON_PRODUCTION",
+                   "actor": "CODEX_OWNER_DELEGATE", "explicit": True, "result": "COMMITTED",
+                   "delegation_authority_sha256": hashlib.sha256(auth_path.read_bytes()).hexdigest(),
+                   "reason": "Correct missing non-production metadata only"}
+        path = root / ref; path.parent.mkdir(parents=True); path.write_text(json.dumps(receipt))
+        return base, {"projects": [new]}, path, receipt
+
+    def test_exact_authorized_repair_preserves_original_base(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); base, candidate, _, _ = self.fixture(root)
+            result = validate_registry_transition(base=base, candidate=candidate, candidate_root=root, expected_base_main_sha="base")
+            self.assertEqual(result[0].transition_type, "PROVISIONAL_METADATA_REPAIR")
+            self.assertNotIn("branch_role", base["projects"][0])
+
+    def test_repair_cannot_change_project_identity(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); base, candidate, _, _ = self.fixture(root)
+            candidate["projects"][0]["project_path"] = "novels/Other"
+            with self.assertRaisesRegex(ProjectIdentityError, "REPAIR_SCOPE_INVALID"):
+                validate_registry_transition(base=base, candidate=candidate, candidate_root=root, expected_base_main_sha="base")
+
+    def test_missing_or_stale_receipt_cannot_repair(self):
+        for mutation in ("missing", "base", "authority", "approval"):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as td:
+                root = Path(td); base, candidate, path, receipt = self.fixture(root)
+                if mutation == "missing": path.unlink()
+                else:
+                    key = {"base": "base_registry_canonical_sha256", "authority": "delegation_authority_sha256", "approval": "explicit"}[mutation]
+                    receipt[key] = False if mutation == "approval" else "stale"
+                    path.write_text(json.dumps(receipt))
+                with self.assertRaises(ProjectIdentityError):
+                    validate_registry_transition(base=base, candidate=candidate, candidate_root=root, expected_base_main_sha="base")
+
+    def test_other_invalid_base_is_not_normalized(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); base, candidate, _, _ = self.fixture(root)
+            base["projects"][0]["production_branch"] = "novel/Book"
+            with self.assertRaisesRegex(ProjectIdentityError, "NON_PRODUCTION_PROJECT_MUST_NOT_HAVE"):
+                validate_registry_transition(base=base, candidate=candidate, candidate_root=root, expected_base_main_sha="base")
 
 
 if __name__ == "__main__":

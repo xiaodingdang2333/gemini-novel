@@ -8,10 +8,24 @@ import sys
 from pathlib import Path
 
 from workflow_common import active_project_record, compatible_project_workflow_versions, load_version, read_json
+from validate_project_state import PHASE_RANK
 
 
 def command(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run([sys.executable, *args], cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+
+def story_stage_case(project: Path, state: dict) -> dict:
+    case = {"name": "active_story_stage_has_exact_seven_groups"}
+    rank = PHASE_RANK.get(str(state.get("phase") or ""))
+    if rank is not None and rank < 5:
+        return {**case, "passed": True, "scope": "NOT_DUE_BEFORE_P5"}
+    stage_ref = state.get("current_story_stage_ref")
+    stage_path = project / str(stage_ref or "")
+    stage = read_json(stage_path) if stage_ref and stage_path.is_file() else {}
+    seven = ["step_1_goal", "step_2_obstacles", "step_3_effort", "step_4_payoff",
+             "step_5_surprise", "step_6_reversal", "step_7_ending"]
+    return {**case, "passed": rank is not None and all(key in stage for key in seven)}
 
 
 def main() -> None:
@@ -25,9 +39,8 @@ def main() -> None:
     probe = root / "workflow/current/.selftest-stale-manifest.json"; probe.write_text(json.dumps(altered, ensure_ascii=False), encoding="utf-8")
     result = command(root, "scripts/novel_quality_runtime/validate_effective_ruleset_preflight.py", "--manifest", str(probe.relative_to(root)), "--output-json", "/tmp/selftest-ruleset.json")
     probe.unlink(); cases.append({"name":"stale_ruleset_hash_fails_closed","passed":result.returncode != 0})
-    project = root / active["project_path"]; state = read_json(root / active["project_state_ref"]); stage = read_json(project / state["current_story_stage_ref"])
-    seven=["step_1_goal","step_2_obstacles","step_3_effort","step_4_payoff","step_5_surprise","step_6_reversal","step_7_ending"]
-    cases.append({"name":"active_story_stage_has_exact_seven_groups","passed":all(key in stage for key in seven)})
+    project = root / active["project_path"]; state = read_json(root / active["project_state_ref"])
+    cases.append(story_stage_case(project, state))
     status=read_json(project/"状态卡/PROJECT_STATUS_CARD.json")
     cases.append({"name":"plain_status_card_matches_active_project","passed":status.get("project_id") == active.get("project_id") and status.get("workflow_version") in compatible})
     sample_schema=read_json(root/"server-integration/schemas/sample-request.schema.json"); bases=sample_schema["properties"]["legal_access_basis"]["enum"]

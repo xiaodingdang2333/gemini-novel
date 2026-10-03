@@ -100,10 +100,19 @@ def lifecycle_receipt_ref(receipt: dict[str, Any]) -> str:
 def validate_registry_transition(*, base: dict[str, Any], candidate: dict[str, Any], candidate_root: Path,
                                  expected_base_main_sha: str | None = None) -> list[RegistryTransition]:
     """Compare snapshots. Valid JSON cannot hide a lifecycle rollback."""
-    validate_registry_snapshot(base)
     validate_registry_snapshot(candidate)
+    repairs: list[RegistryTransition] = []
+    try:
+        validate_registry_snapshot(base)
+    except ProjectIdentityError as exc:
+        if str(exc) != "INVALID_NON_PRODUCTION_BRANCH_ROLE:None":
+            raise
+        base, repairs = _repair_missing_provisional_roles(
+            base, candidate, candidate_root, expected_base_main_sha,
+        )
+        validate_registry_snapshot(base)
     before, after = _rows(base), _rows(candidate)
-    transitions: list[RegistryTransition] = []
+    transitions: list[RegistryTransition] = list(repairs)
     for project_id, old in before.items():
         if project_id not in after:
             raise ProjectIdentityError(f"REGISTERED_PROJECT_REMOVAL_FORBIDDEN:{project_id}")
@@ -153,6 +162,51 @@ def validate_registry_transition(*, base: dict[str, Any], candidate: dict[str, A
         elif changed:
             raise ProjectIdentityError(f"UNSUPPORTED_LIFECYCLE_TRANSITION:{project_id}:{old_status}:{new_status}")
     return transitions
+
+
+def _repair_missing_provisional_roles(
+    base: dict[str, Any], candidate: dict[str, Any], root: Path, expected_sha: str | None,
+) -> tuple[dict[str, Any], list[RegistryTransition]]:
+    """Admit an exact, authorized metadata repair without changing lifecycle state."""
+    normalized = json.loads(json.dumps(base))
+    after = _rows(candidate)
+    repairs: list[RegistryTransition] = []
+    digest = hashlib.sha256(json.dumps(base, ensure_ascii=False, sort_keys=True,
+                                      separators=(",", ":")).encode()).hexdigest()
+    for old in normalized["projects"]:
+        if old.get("project_status") not in {"PROVISIONAL_RESEARCH", "ACTIVE_PLANNING"} or old.get("branch_role") is not None:
+            continue
+        project_id = old["project_id"]
+        new = after.get(project_id, {})
+        ref = str(new.get("registry_metadata_repair_receipt_ref") or "")
+        expected_new = {**old, "branch_role": "PROVISIONAL_NON_PRODUCTION",
+                        "registry_metadata_repair_receipt_ref": ref}
+        if (new != expected_new or old.get("production_branch") not in (None, "")
+                or not ref.startswith(RECEIPT_ROOT + "/") or ".." in Path(ref).parts):
+            raise ProjectIdentityError(f"PROVISIONAL_METADATA_REPAIR_SCOPE_INVALID:{project_id}")
+        try:
+            receipt = json.loads((root / ref).read_text(encoding="utf-8"))
+            authority_raw = (root / "migration/OWNER_OPERATOR_DELEGATION.json").read_bytes()
+            authority = json.loads(authority_raw)
+        except (OSError, ValueError) as exc:
+            raise ProjectIdentityError(f"PROVISIONAL_METADATA_REPAIR_AUTHORITY_MISSING:{project_id}") from exc
+        expected = {"schema_version": "1.0", "transition_type": "PROVISIONAL_METADATA_REPAIR",
+                    "project_id": project_id, "expected_main_sha": expected_sha,
+                    "base_registry_canonical_sha256": digest, "from_status": old["project_status"],
+                    "to_status": old["project_status"], "field": "branch_role", "old_value": None,
+                    "new_value": "PROVISIONAL_NON_PRODUCTION", "actor": "CODEX_OWNER_DELEGATE",
+                    "explicit": True, "result": "COMMITTED",
+                    "delegation_authority_sha256": hashlib.sha256(authority_raw).hexdigest()}
+        if (not expected_sha or any(receipt.get(k) != v for k, v in expected.items())
+                or not str(receipt.get("reason") or "").strip()
+                or authority.get("status") != "OWNER_EXPLICITLY_AUTHORIZED"
+                or authority.get("quality_gates_still_mandatory") is not True):
+            raise ProjectIdentityError(f"PROVISIONAL_METADATA_REPAIR_RECEIPT_INVALID:{project_id}")
+        old["branch_role"] = "PROVISIONAL_NON_PRODUCTION"
+        repairs.append(RegistryTransition(project_id, "PROVISIONAL_METADATA_REPAIR", ref))
+    if not repairs:
+        raise ProjectIdentityError("PROVISIONAL_METADATA_REPAIR_REQUIRED")
+    return normalized, repairs
 
 
 def validate_lifecycle_receipt(receipt: dict[str, Any], project_id: str, from_status: Any, to_status: Any,
