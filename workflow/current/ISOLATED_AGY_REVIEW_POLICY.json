@@ -171,19 +171,29 @@
     "must_assess": [
       "truthfulness",
       "click_interest",
-      "specificity",
+      "specific_memory_anchor",
+      "open_loop_question_not_answer",
+      "delayed_click_after_reading",
       "chapter_distinctiveness",
+      "hook_source_variety",
       "length_rhythm",
       "syntax_variety",
       "summary_like_template_risk",
+      "closed_outcome_recap_risk",
       "spoiler_control",
       "clickbait_risk",
       "book_tone_fit",
-      "surface_template_concentration_4_of_5_hard_fail"
+      "surface_template_concentration_4_of_5_hard_fail",
+      "declarative_recap_family_concentration_4_of_5_hard_fail",
+      "three_of_five_summary_only_without_hook_must_fail"
     ],
     "title_only_failure_requires_title_only_revision": true,
     "extra_model_call": false,
-    "length_difference_does_not_count_as_syntax_variety": true
+    "length_difference_does_not_count_as_syntax_variety": true,
+    "title_is_frame_not_recap": true,
+    "prefer_question_over_answer_when_suspense_matters": true,
+    "delayed_click_required_when_naturally_available": true,
+    "different_numbers_objects_lengths_do_not_count_as_hook_variety": true
   },
   "reader_experience_review": {
     "applies_when_card_present": true,
@@ -292,7 +302,11 @@
       "long_open_foreshadowing_tasks_promises",
       "first_100k_engine_health",
       "reader_expectation_progression_payoff"
-    ]
+    ],
+    "human_approved_history": "READ_ONLY_CONTEXT_NOT_REAPPROVAL_TARGET",
+    "editable_scope_from_review_reason": "EDITABLE_CHxxx_CHyyy",
+    "historical_only_issue_result": "ADVISORY_NONBLOCKING",
+    "retroactive_change": "FORBIDDEN_WITHOUT_EXPLICIT_USER_UNLOCK"
   },
   "global_serialization": {
     "enabled": true,
@@ -301,7 +315,7 @@
     "lock_mechanism": "NONBLOCKING_FLOCK",
     "busy_result": "REVIEW_GLOBAL_BUSY",
     "model_must_not_start_when_busy": true,
-    "reason": "Prevent concurrent Luna/max reviews from saturating I/O and destabilizing the small production server.",
+    "reason": "Prevent concurrent GPT-6.1 Sol/low reviews from saturating I/O and destabilizing the small production server.",
     "scheduler_lock_path": "/tmp/novel-isolated-review-scheduler.lock",
     "execution_lock_path": "/tmp/novel-isolated-review-global.lock",
     "wrapper_busy_exit_code": 75
@@ -338,7 +352,10 @@
     "minimum_is_hard_gate_before_isolated_review": true,
     "already_promoted_formal_chapters_grandfathered": true,
     "retroactive_rewrite_for_minimum_forbidden": true,
-    "reaching_2000_does_not_imply_quality_pass": true
+    "reaching_2000_does_not_imply_quality_pass": true,
+    "complete_chapter_below_target_may_pass_if_at_or_above_minimum": true,
+    "complete_chapter_below_2000_may_pass": false,
+    "target_range_and_minimum_floor_are_distinct": true
   },
   "calibration_required_for_agy": true
 }

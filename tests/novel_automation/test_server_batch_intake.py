@@ -171,6 +171,8 @@ class ServerBatchIntakeTests(unittest.TestCase):
                 })
             briefing={
                 "previous_story_summary":"此前剧情已经建立人物关系和当前冲突，为这五章提供足够清晰的上下文。",
+                    "previous_story_summary_scope":"ALL_PRIOR_FORMAL_CHAPTERS",
+                    "previous_story_summary_through_chapter":"NONE",
                 "current_five_chapters":rows,
                 "next_five_plan":"后续五章承接当前结果继续推动主线，并安排新的外部压力和阶段兑现。",
             }
@@ -237,6 +239,8 @@ class ServerBatchIntakeTests(unittest.TestCase):
             _validate_human_review_briefing(
                 briefing={
                     "previous_story_summary":"前情摘要足够完整，能够说明人物状态、主线进度以及当前未解决的问题。",
+                    "previous_story_summary_scope":"ALL_PRIOR_FORMAL_CHAPTERS",
+                    "previous_story_summary_through_chapter":"CH025",
                     "current_five_chapters":rows,
                     "next_five_plan":"后续将从新的章节编号继续推进主线，并恢复正常每五章一批的生产节奏。",
                 },
@@ -426,6 +430,8 @@ class ServerBatchIntakeTests(unittest.TestCase):
                 "displayed_chapter_sha256":result["chapter_sha256"],
                 "briefing":{
                     "previous_story_summary":"此前主线已经建立主要人物关系、核心目标和当前未解决冲突，为本批事件推进提供清晰前提。",
+                    "previous_story_summary_scope":"ALL_PRIOR_FORMAL_CHAPTERS",
+                    "previous_story_summary_through_chapter":"CH030",
                     "current_five_chapters":chapter_rows,
                     "next_five_plan":"后五章将承接当前结果，引入新的外部压力并推进主线，安排至少一次实质兑现，同时避免重复同一解决结构。"},
                 "user_confirmation":{
@@ -451,6 +457,93 @@ class ServerBatchIntakeTests(unittest.TestCase):
                 self.assertTrue(any(Path(name).name.startswith(ch+"_") for name in names))
             next_marker=prepare_workspace(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
             self.assertEqual(next_marker["expected_chapters"],["CH036","CH037","CH038","CH039","CH040"])
+
+    def test_validate_package_blocks_candidate_below_2000_body_chars(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); repo,_,_=self.make_repo(root)
+            marker=prepare_workspace(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
+            workspace=Path(marker["workspace"]); self.write_batch(workspace,marker)
+            project=workspace/marker["project_path"]
+            short=next((project/"草稿").glob("CH031_*.md"))
+            title=short.stem.split("_",1)[1]
+            short.write_text("# CH031｜"+title+"\n\n"+"甲"*1581+"\n",encoding="utf-8")
+            _,_,_,reasons=validate_package(workspace=workspace,marker=marker)
+            self.assertIn("DRAFT_BODY_BELOW_2000_MINIMUM:CH031:1581",reasons)
+
+
+    def test_validate_package_allows_exactly_2000_body_chars_to_reach_quality_gates(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td); repo,_,_=self.make_repo(root)
+            marker=prepare_workspace(source_repo=repo,runner_root=root/"runner",project_id="BOOK-1")
+            workspace=Path(marker["workspace"]); self.write_batch(workspace,marker)
+            project=workspace/marker["project_path"]
+            exact=next((project/"草稿").glob("CH031_*.md"))
+            title=exact.stem.split("_",1)[1]
+            exact.write_text("# CH031｜"+title+"\n\n"+"甲"*2000+"\n",encoding="utf-8")
+            _,_,_,reasons=validate_package(workspace=workspace,marker=marker)
+            self.assertFalse(
+                any(code.startswith("DRAFT_BODY_BELOW_2000_MINIMUM:CH031") for code in reasons),
+                reasons,
+            )
+
+
+    def test_human_briefing_requires_cumulative_previous_story_scope(self):
+        with tempfile.TemporaryDirectory() as td:
+            project=Path(td)
+            formal=project/"正文"
+            formal.mkdir(parents=True)
+            rows=[]
+            for number in range(31,36):
+                chapter=f"CH{number:03d}"
+                prose=formal/f"{chapter}_测试.md"
+                prose.write_text(f"# {chapter} 测试\n\n这一章有明确事件推进和人物变化。\n",encoding="utf-8")
+                rows.append({
+                    "chapter":chapter,
+                    "title":f"{chapter} 测试",
+                    "summary":"这一章发生明确事件并推动人物状态变化，同时留下后续推进。",
+                    "actual_char_count":len("这一章有明确事件推进和人物变化。"),
+                })
+            briefing={
+                "previous_story_summary":"这里只错误地总结了上一批五章，没有声明累计覆盖范围。",
+                "current_five_chapters":rows,
+                "next_five_plan":"后续继续推进主线，并安排新的冲突、选择和阶段兑现。",
+            }
+            with self.assertRaises(BatchIntakeError) as ctx:
+                _validate_human_review_briefing(
+                    briefing=briefing,project_root=project,batch_range="CH031_CH035",
+                )
+            self.assertIn("HUMAN_APPROVAL_PREVIOUS_SUMMARY_SCOPE_INVALID",str(ctx.exception))
+
+
+    def test_human_briefing_rejects_wrong_cumulative_through_chapter(self):
+        with tempfile.TemporaryDirectory() as td:
+            project=Path(td)
+            formal=project/"正文"
+            formal.mkdir(parents=True)
+            rows=[]
+            for number in range(31,36):
+                chapter=f"CH{number:03d}"
+                prose=formal/f"{chapter}_测试.md"
+                prose.write_text(f"# {chapter} 测试\n\n这一章有明确事件推进和人物变化。\n",encoding="utf-8")
+                rows.append({
+                    "chapter":chapter,
+                    "title":f"{chapter} 测试",
+                    "summary":"这一章发生明确事件并推动人物状态变化，同时留下后续推进。",
+                    "actual_char_count":len("这一章有明确事件推进和人物变化。"),
+                })
+            briefing={
+                "previous_story_summary":"累计前情自称覆盖全部历史，但覆盖终点故意写错。",
+                "previous_story_summary_scope":"ALL_PRIOR_FORMAL_CHAPTERS",
+                "previous_story_summary_through_chapter":"CH025",
+                "current_five_chapters":rows,
+                "next_five_plan":"后续继续推进主线，并安排新的冲突、选择和阶段兑现。",
+            }
+            with self.assertRaises(BatchIntakeError) as ctx:
+                _validate_human_review_briefing(
+                    briefing=briefing,project_root=project,batch_range="CH031_CH035",
+                )
+            self.assertIn("HUMAN_APPROVAL_PREVIOUS_SUMMARY_COVERAGE_INVALID",str(ctx.exception))
+
 
 if __name__=="__main__":
     unittest.main()

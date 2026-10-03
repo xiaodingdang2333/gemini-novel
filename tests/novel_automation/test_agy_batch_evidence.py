@@ -80,6 +80,8 @@ class AgyBatchEvidenceTests(unittest.TestCase):
             "user_confirmation": {"result": "APPROVED", "explicit": True,
                                   "review_package_displayed_before_confirmation": True, "confirmation_text": "fixture only"},
             "briefing": {"previous_story_summary": "这是原始前情摘要的测试文本，仅检验数据格式和状态机。",
+                         "previous_story_summary_scope": "ALL_PRIOR_FORMAL_CHAPTERS",
+                         "previous_story_summary_through_chapter": "NONE",
                          "current_five_chapters": rows,
                          "next_five_plan": "这是后五章规划的测试文本，仅检验数据格式和状态机。"},
         }, ensure_ascii=False))
@@ -122,7 +124,7 @@ class AgyBatchEvidenceTests(unittest.TestCase):
         if triggers:
             cross_scope = f"CH{max(1, last - 19):03d}_CH{last:03d}"
             cross_payload = good_payload()
-            cross_payload.update(range=cross_scope, review_reason=f"CROSS_WINDOW_{cross_scope}_{'_'.join(triggers)}")
+            cross_payload.update(range=cross_scope, review_reason=f"CROSS_WINDOW_{cross_scope}_EDITABLE_{scope}_{'_'.join(triggers)}")
             cross_payload["chapter_sha256"] = {f"CH{i:03d}": hashlib.sha256(next((self.project / "正文").glob(f"CH{i:03d}_*.md")).read_bytes()).hexdigest() for i in range(max(1, last - 19), last + 1)}
             cross_payload["structural_audit"]["chapter_ledger"] = [{**ledger_template, "chapter": f"CH{i:03d}"} for i in range(max(1, last - 19), last + 1)]
             for key in ("review_policy_sha256", "review_runtime_sha256"):
@@ -141,6 +143,7 @@ class AgyBatchEvidenceTests(unittest.TestCase):
         _bind_batch_audit(project_root=self.project, chapters=chapters, audit_path=audit)
         approval = json.loads(self.approval.read_text())
         approval.update(batch_range=scope, chapter_sha256=payload["chapter_sha256"])
+        approval["briefing"]["previous_story_summary_through_chapter"] = f"CH{first - 1:03d}"
         approval["briefing"]["current_five_chapters"] = [{"chapter": c.chapter, "title": c.path.stem.split("_", 1)[1],
             "summary": "fixture explanation only; no real human approval or literary claim",
             "actual_char_count": _body_non_whitespace_chars(self.project / "正文" / c.path.name)} for c in chapters]

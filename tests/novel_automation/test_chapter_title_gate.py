@@ -195,6 +195,78 @@ class ChapterTitleGateTests(unittest.TestCase):
             for code in result["blocking_reasons"]
         ))
 
+    def test_gian_style_five_declarative_recap_titles_are_hard_blocked(self) -> None:
+        titles = [
+            "运动会终于开赛！",
+            "三种声音一起响了",
+            "那顶帽子换了个人戴",
+            "折叠桌下绑着一袋加油卡",
+            "闭幕箱里的旗杆都贴着R-2",
+        ]
+        result = analyze_directory_rhythm(titles)
+        self.assertTrue(any(
+            code.startswith("TITLE_DIRECTORY_DECLARATIVE_TEMPLATE_CONCENTRATION")
+            for code in result["blocking_reasons"]
+        ))
+        self.assertIn("TITLE_DIRECTORY_CLOSED_SUMMARY_CONCENTRATION", result["warnings"])
+
+    def test_frozen_declarative_prefix_does_not_block_new_hook_break(self) -> None:
+        titles = [
+            "三种声音一起响了",
+            "那顶帽子换了个人戴",
+            "折叠桌下绑着一袋加油卡",
+            "闭幕箱里的旗杆都贴着R-2",
+            "第七码柜等的是谁？",
+        ]
+        result = analyze_directory_rhythm(titles, protected_prefix_count=4)
+        self.assertFalse(any(
+            code.startswith("TITLE_DIRECTORY_DECLARATIVE_TEMPLATE_CONCENTRATION")
+            for code in result["blocking_reasons"]
+        ))
+
+    def test_new_title_continuing_frozen_declarative_prefix_is_blocked(self) -> None:
+        titles = [
+            "三种声音一起响了",
+            "那顶帽子换了个人戴",
+            "折叠桌下绑着一袋加油卡",
+            "闭幕箱里的旗杆都贴着R-2",
+            "百货店终于接上R-2",
+        ]
+        result = analyze_directory_rhythm(titles, protected_prefix_count=4)
+        self.assertTrue(any(
+            code.startswith("TITLE_DIRECTORY_DECLARATIVE_TEMPLATE_CONCENTRATION")
+            for code in result["blocking_reasons"]
+        ))
+
+    def test_hook_sources_can_vary_without_declarative_block(self) -> None:
+        titles = [
+            "谁在替R-2收货？",
+            "柜门后那只红皮箱",
+            "“这不是我们录的”",
+            "明明在打折，队伍却往外走",
+            "胖虎把麦克风递了回去",
+        ]
+        result = analyze_directory_rhythm(titles)
+        self.assertFalse(any(
+            code.startswith("TITLE_DIRECTORY_DECLARATIVE_TEMPLATE_CONCENTRATION")
+            for code in result["blocking_reasons"]
+        ))
+        self.assertGreaterEqual(result["surface_family_count"], 4)
+
+    def test_dialogue_and_embedded_numbers_do_not_collapse_into_numeric_structure(self) -> None:
+        titles = [
+            "折叠桌下绑着一袋加油卡",
+            "闭幕箱里的旗杆都贴着R-2",
+            "第七码柜等的是谁？",
+            "“这句我只答应播三天”",
+            "九折牌前没人伸手",
+        ]
+        result = analyze_directory_rhythm(titles, protected_prefix_count=2)
+        self.assertFalse(any(
+            code.startswith("TITLE_DIRECTORY_STRUCTURE_CONCENTRATION")
+            for code in result["blocking_reasons"]
+        ))
+
     def test_varied_five_title_structures_are_not_blocked(self) -> None:
         titles = [
             "今天圆满，今晚破阶",

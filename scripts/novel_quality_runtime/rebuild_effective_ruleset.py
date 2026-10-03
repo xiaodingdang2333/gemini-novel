@@ -152,6 +152,7 @@ CURRENT_ADDITIONS = {
     "tests/novel_automation/test_server_batch_intake.py": "test",
     "scripts/novel_quality_runtime/pre_push_human_approval_gate.py": "runtime",
     "tests/novel_automation/test_pre_push_human_approval_gate.py": "test",
+    "tests/novel_automation/test_human_approved_freeze.py": "test",
     ".githooks/pre-push": "git_hook",
 }
 HISTORICAL_RELEASE_RE = re.compile(r"^scripts/maintenance/(?:finalize_workflow_3_1_|apply_workflow_3_1_)")

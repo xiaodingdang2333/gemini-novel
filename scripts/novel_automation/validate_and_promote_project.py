@@ -236,16 +236,19 @@ def _validate_one_plan(
                 body_sha256=length_result.body_sha256,
             )
         else:
-            # Workflow 4.2.0 treats chapter target length as advisory.
-            # Keep exact measurements/deviations, but do not block promotion
-            # solely for being below/above the planning range.
+            # Workflow 4.2.0 keeps the chapter *target range* advisory, but new
+            # candidates still have a mandatory 2000-body-character floor.
             effective_version = str(
                 project_state.get("workflow_migration_version")
                 or project_state.get("workflow_version")
                 or manifest.get("workflow_version")
                 or ""
             )
-            if effective_version != "4.2.0":
+            if effective_version == "4.2.0":
+                body_chars = count_non_whitespace_characters(text)
+                if body_chars < 2000:
+                    reasons.append(f"DRAFT_BODY_BELOW_2000_MINIMUM:{plan.chapter}:{body_chars}")
+            else:
                 reasons.extend(length_result.reasons)
     except (OSError, ValueError) as exc:
         reasons.append(str(exc) if str(exc) else "LENGTH_CONTRACT_MISSING")

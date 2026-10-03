@@ -550,7 +550,7 @@ def run_resilient_isolated_review(
     # Web fallback remains legacy-only and cannot satisfy the strong-review authority.
     #
     # Resource safety is server-global, not project-local: this host is intentionally
-    # limited to one Luna/max isolated review at a time. The global flock is acquired
+    # limited to one native agy isolated review at a time. The global flock is acquired
     # before the narrower project/range lock so different novels cannot run strong
     # reviews concurrently and starve the small server of I/O.
     global_lock_fd = _acquire_global_review_lock(chapters=chapters, requirements=requirements)

@@ -33,6 +33,65 @@ def _window_paths(project_root: Path, formal_directory: str, number: int, formal
     return paths
 
 
+def _human_approval_covers_sha(project_root: Path, chapter: str, sha256: str) -> bool:
+    audit_root = project_root / "audits"
+    if not audit_root.is_dir():
+        return False
+    candidates = [
+        *audit_root.glob("HUMAN_BATCH_APPROVAL_*.json"),
+        *audit_root.glob("HUMAN_REBASELINE_APPROVAL_*.json"),
+    ]
+    for path in candidates:
+        try:
+            payload = read_json(path)
+        except Exception:
+            continue
+        if payload.get("result") != "APPROVED":
+            continue
+        sha_map = payload.get("chapter_sha256")
+        if not isinstance(sha_map, dict) or sha_map.get(chapter) != sha256:
+            continue
+        confirmation = payload.get("user_confirmation")
+        if path.name.startswith("HUMAN_BATCH_APPROVAL_"):
+            if not (
+                isinstance(confirmation, dict)
+                and confirmation.get("result") == "APPROVED"
+                and confirmation.get("explicit") is True
+            ):
+                continue
+        elif payload.get("explicit") is not True:
+            continue
+        return True
+    return False
+
+
+def _require_human_approved_edit_unlock(
+    *, project_root: Path, chapter: str, prior_sha256: str,
+) -> None:
+    if not _human_approval_covers_sha(project_root, chapter, prior_sha256):
+        return
+    unlock_path = project_root / "audits" / f"HUMAN_FORMAL_EDIT_UNLOCK_{chapter}.json"
+    if not unlock_path.is_file():
+        raise ValueError(
+            f"FORMAL_EDIT_REVALIDATION_HUMAN_APPROVED_CHAPTER_FROZEN:{chapter}"
+        )
+    try:
+        unlock = read_json(unlock_path)
+    except Exception as exc:
+        raise ValueError(
+            f"FORMAL_EDIT_REVALIDATION_HUMAN_APPROVED_CHAPTER_UNLOCK_INVALID:{chapter}"
+        ) from exc
+    if not (
+        unlock.get("result") == "APPROVED"
+        and unlock.get("explicit_user_authorization") is True
+        and unlock.get("chapter") == chapter
+        and unlock.get("prior_sha256") == prior_sha256
+    ):
+        raise ValueError(
+            f"FORMAL_EDIT_REVALIDATION_HUMAN_APPROVED_CHAPTER_UNLOCK_INVALID:{chapter}"
+        )
+
+
 def run_formal_edit_revalidation(
     *, project_root: Path, chapter: str, prior_sha256: str,
 ) -> dict[str, Any]:
@@ -53,6 +112,13 @@ def run_formal_edit_revalidation(
     if prior_sha256 == proposed_sha256:
         raise ValueError("FORMAL_EDIT_REVALIDATION_TEXT_UNCHANGED")
 
+    # Exact bytes that already passed isolated review and explicit human approval
+    # are stable history. Cross-window review may read them, but ordinary
+    # revalidation cannot reopen them without a sha-bound human unlock.
+    _require_human_approved_edit_unlock(
+        project_root=project_root, chapter=chapter, prior_sha256=prior_sha256,
+    )
+
     window_paths = _window_paths(project_root, formal_directory, number, formal_until)
     chapters = _load_chapters(window_paths)
     range_name = chapters[0].chapter if len(chapters) == 1 else f"{chapters[0].chapter}_{chapters[-1].chapter}"
@@ -67,7 +133,12 @@ def run_formal_edit_revalidation(
         candidate_chapters=chapters,
         recent_formal_paths=recent_paths,
     )
-    scan_path = project_root / receipt_directory / f"AI_TEXTURE_SCAN_{range_name}.json"
+    # Multiple unlocked formal chapters can share the same review window.
+    # Keep every chapter's exact-byte revalidation evidence in its own
+    # directory so later revalidations cannot overwrite an earlier chapter's
+    # scan/review artifacts and invalidate their bound SHA256 values.
+    formal_edit_receipt_directory = f"{receipt_directory}/formal-edit/{chapter}"
+    scan_path = project_root / formal_edit_receipt_directory / f"AI_TEXTURE_SCAN_{range_name}.json"
     _atomic_write_json(scan_path, scan)
     if scan.get("result") != "PASS":
         raise ValueError(f"FORMAL_EDIT_REVALIDATION_AI_TEXTURE_BLOCKED:{range_name}")
@@ -76,12 +147,12 @@ def run_formal_edit_revalidation(
     if requirements.get("blocking_reasons"):
         raise ValueError("FORMAL_EDIT_REVALIDATION_PROJECT_REQUIREMENTS_BLOCKED")
     four_zero = is_four_zero(manifest, state)
-    review_reason = f"FORMAL_EDIT_REVALIDATION:{chapter}:{range_name}"
+    review_reason = f"FORMAL_EDIT_REVALIDATION:EDITABLE_{chapter}:{range_name}"
     review_reasons, review_evidence = run_resilient_isolated_review(
         project_root=project_root,
         chapters=chapters,
         requirements=requirements,
-        receipt_directory=receipt_directory,
+        receipt_directory=formal_edit_receipt_directory,
         review_reason=review_reason,
         four_zero_project=four_zero,
         formal_directory=formal_directory,

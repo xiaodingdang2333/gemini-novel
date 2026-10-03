@@ -95,7 +95,11 @@
       "already_closed_local_findings"
     ],
     "failure_result": "CROSS_WINDOW_REVISION_REQUIRED",
-    "must_pass_before_five_chapter_batch_can_be_formalized_and_pushed": true
+    "must_pass_before_five_chapter_batch_can_be_formalized_and_pushed": true,
+    "approved_history_mode": "HUMAN_APPROVED_FROZEN_READ_ONLY_CONTEXT",
+    "editable_revision_scope": "CURRENT_UNAPPROVED_FIVE_CHAPTER_BATCH_ONLY",
+    "historical_findings": "ADVISORY_ONLY_AND_NONBLOCKING",
+    "retroactive_edit_requires": "EXPLICIT_USER_UNLOCK_BOUND_TO_CHAPTER_AND_PRIOR_SHA256"
   },
   "human_checkpoint": {
     "mandatory_after_every_server_pass_before_git": true,
@@ -104,7 +108,7 @@
     "review_package_sections": [
       {
         "id": "previous_story_summary",
-        "description": "本五章之前的大概剧情，简明扼要"
+        "description": "累计前情提要：必须从CH001概括到当前五章开始前的最后一章；几百字压缩主线、人物变化、关键谜团/伏笔和当前起点，不得只总结上一批五章，也不得逐章流水账"
       },
       {
         "id": "current_five_chapters",
@@ -124,7 +128,10 @@
     "full_text_required": false,
     "per_chapter_actual_char_count_required": true,
     "operator_must_display_review_package_before_question": true,
-    "operator_must_ask": "是否已看完上述人审包并人工检验通过，允许提交 Git 并继续下一五章"
+    "operator_must_ask": "是否已看完上述人审包并人工检验通过，允许提交 Git 并继续下一五章",
+    "previous_story_summary_scope": "ALL_PRIOR_FORMAL_CHAPTERS",
+    "previous_story_summary_target_length": "通常约300-800中文字符；复杂长篇可适度浮动，但服务器字段上限仍为1200",
+    "previous_story_summary_coverage_binding": "人审请求必须声明 previous_story_summary_through_chapter，且必须等于当前批次起始章-1；首批为NONE"
   },
   "author": {
     "reads_before_batch": [

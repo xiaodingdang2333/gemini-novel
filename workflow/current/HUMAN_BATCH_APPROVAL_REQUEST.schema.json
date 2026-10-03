@@ -42,6 +42,8 @@
       "additionalProperties": false,
       "required": [
         "previous_story_summary",
+        "previous_story_summary_scope",
+        "previous_story_summary_through_chapter",
         "current_five_chapters",
         "next_five_plan"
       ],
@@ -90,6 +92,13 @@
           "type": "string",
           "minLength": 20,
           "maxLength": 1200
+        },
+        "previous_story_summary_scope": {
+          "const": "ALL_PRIOR_FORMAL_CHAPTERS"
+        },
+        "previous_story_summary_through_chapter": {
+          "type": "string",
+          "pattern": "^(?:CH[0-9]{3}|NONE)$"
         }
       }
     },

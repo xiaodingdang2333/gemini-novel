@@ -167,6 +167,49 @@ class PrePushHumanApprovalGateTests(unittest.TestCase):
             head = git(repo, "rev-parse", "HEAD")
             self.assertEqual(validate_update(repo, base, head), [])
 
+    def test_allows_sha_bound_formal_edit_approval_after_revalidation(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            repo, base = self.make_repo(Path(td))
+            project = repo / "novels/测试书"
+            target = project / "正文/CH001_旧版.md"
+            prior_sha = hashlib.sha256(target.read_bytes()).hexdigest()
+            target.write_text("# 第一章\n\n经过人工解锁并完成复审的新正文。\n", encoding="utf-8")
+            actual_sha = hashlib.sha256(target.read_bytes()).hexdigest()
+
+            unlock = project / "audits/HUMAN_FORMAL_EDIT_UNLOCK_CH001.json"
+            unlock.parent.mkdir(parents=True, exist_ok=True)
+            unlock.write_text(json.dumps({
+                "result": "APPROVED",
+                "explicit_user_authorization": True,
+                "chapter": "CH001",
+                "prior_sha256": prior_sha,
+            }, ensure_ascii=False), encoding="utf-8")
+
+            revalidation = project / "章节审查/CH001_FORMAL_EDIT_REVALIDATION.json"
+            revalidation.parent.mkdir(parents=True, exist_ok=True)
+            revalidation.write_text(json.dumps({
+                "chapter": "CH001",
+                "prior_sha256": prior_sha,
+                "proposed_sha256": actual_sha,
+                "result": "PASS",
+            }, ensure_ascii=False), encoding="utf-8")
+            evidence_sha = hashlib.sha256(revalidation.read_bytes()).hexdigest()
+            approval = project / "章节审查/CH001_FORMAL_EDIT_APPROVAL.json"
+            approval.write_text(json.dumps({
+                "chapter": "CH001",
+                "scope": "PUBLISHED_FORMAL_EDIT",
+                "edit_kind": "FORMAL_PROSE_OR_TITLE_EDIT",
+                "prior_sha256": prior_sha,
+                "proposed_sha256": actual_sha,
+                "evidence_ref": "章节审查/CH001_FORMAL_EDIT_REVALIDATION.json",
+                "evidence_sha256": evidence_sha,
+            }, ensure_ascii=False), encoding="utf-8")
+
+            git(repo, "add", "-A")
+            git(repo, "commit", "-qm", "sha-bound formal edit approval")
+            head = git(repo, "rev-parse", "HEAD")
+            self.assertEqual(validate_update(repo, base, head), [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -131,6 +131,8 @@ def _heuristic_kind(title: str) -> str:
 
 def _structure_signature(title: str) -> str:
     compact = re.sub(r"\s+", "", title)
+    if compact.startswith(("“", "‘", "\"", "'")) or re.search(r"[“”‘’]", compact):
+        return "DIALOGUE"
     if re.search(r"[？?]$", compact):
         return "QUESTION"
     if re.search(r"[！!]$", compact):
@@ -146,12 +148,49 @@ def _structure_signature(title: str) -> str:
         return "LIST_OR_PARALLEL"
     if _visible_length(title) <= 6:
         return "SHORT_PLAIN"
-    if re.search(r"\d|[一二三四五六七八九十百千]+", compact):
+    if re.match(
+        r"^(?:\d+|[一二三四五六七八九十百千]+(?:个|件|次|天|小时|分钟|円|元|折|成|票|人|步|招|掌|刀|剑|年|月|日))",
+        compact,
+    ):
         return "NUMBER_OR_TIME_PLAIN"
     return "PLAIN"
 
 
-def _rolling_structure_blockers(titles: list[str]) -> list[str]:
+def _surface_family(title: str) -> str:
+    compact = re.sub(r"\s+", "", title)
+    if re.search(r"[？?]$", compact) or re.search(r"(?:为什么|怎么会|是谁|谁在|谁把|哪一个|什么才|会不会)", compact):
+        return "QUESTION_OR_OPEN_LOOP"
+    if compact.startswith(("“", "‘", "\"", "'")) or re.search(r"[“”‘’]", compact):
+        return "DIALOGUE_FRAGMENT"
+    if re.search(r"[：:]", compact):
+        return "COLON_FRAME"
+    if re.search(r"[，,]", compact):
+        return "COMMA_SENTENCE"
+    declarative_signal = re.search(
+        r"(?:终于|已经|开始|一起|都|又|仍|还是|没有|没能|不能|不会|"
+        r"换了|响了|来了|走了|停了|开赛|结束|完成|成功|拿到|找到|"
+        r"确认|揭开|抓到|切断|解决|贴着|绑着|写着|放着|变成|变得|"
+        r"被[^，。！？!?]{0,10}(?:抓|拦|拿|送|换|发现)|"
+        r"把[^，。！？!?]{0,10}(?:拿|送|换|放|留|交|关|拦))",
+        compact,
+    )
+    if declarative_signal:
+        return "DECLARATIVE_RECAP_SENTENCE"
+    if _visible_length(title) <= 6:
+        return "SHORT_IMAGE_OR_WORD"
+    return "NOUN_IMAGE_OR_OTHER"
+
+
+def _looks_closed_summary(title: str) -> bool:
+    family = _surface_family(title)
+    if family != "DECLARATIVE_RECAP_SENTENCE":
+        return False
+    if re.search(r"(?:竟|居然|偏偏|反而|却|明明|本来|差一点|还没|不但|不是.+而是)", title):
+        return False
+    return True
+
+
+def _rolling_structure_blockers(titles: list[str], *, protected_prefix_count: int = 0) -> list[str]:
     blockers: list[str] = []
     if len(titles) < 5:
         return blockers
@@ -160,24 +199,40 @@ def _rolling_structure_blockers(titles: list[str]) -> list[str]:
         sigs = [_structure_signature(title) for title in window]
         counts = {sig: sigs.count(sig) for sig in set(sigs)}
         dominant, count = max(counts.items(), key=lambda item: item[1])
-        if count >= 4:
+        window_global_indexes = list(range(start, start + 5))
+        unprotected_local = [
+            local for local, global_index in enumerate(window_global_indexes)
+            if global_index >= protected_prefix_count
+        ]
+        if count >= 4 and any(sigs[local] == dominant for local in unprotected_local):
             blockers.append(f"TITLE_DIRECTORY_STRUCTURE_CONCENTRATION:{start + 1}-{start + 5}:{dominant}:{count}/5")
         # Count the visible comma template directly instead of deriving it from
         # the primary structure signature. A title such as “前半句，后半句？”
         # is primarily QUESTION, but it still participates in the repeated
         # comma two-clause surface template and must not evade the 4/5 gate.
-        comma_family = sum(bool(re.search(r"[，,]", title)) for title in window)
-        if comma_family >= 4:
+        comma_flags = [bool(re.search(r"[，,]", title)) for title in window]
+        comma_family = sum(comma_flags)
+        if comma_family >= 4 and any(comma_flags[local] for local in unprotected_local):
             blockers.append(f"TITLE_DIRECTORY_COMMA_TEMPLATE_CONCENTRATION:{start + 1}-{start + 5}:{comma_family}/5")
+        surface_families = [_surface_family(title) for title in window]
+        declarative_family = surface_families.count("DECLARATIVE_RECAP_SENTENCE")
+        if (
+            declarative_family >= 4
+            and any(surface_families[local] == "DECLARATIVE_RECAP_SENTENCE" for local in unprotected_local)
+        ):
+            blockers.append(
+                f"TITLE_DIRECTORY_DECLARATIVE_TEMPLATE_CONCENTRATION:{start + 1}-{start + 5}:{declarative_family}/5"
+            )
     return list(dict.fromkeys(blockers))
 
 
-def analyze_directory_rhythm(titles: list[str]) -> dict[str, Any]:
+def analyze_directory_rhythm(titles: list[str], *, protected_prefix_count: int = 0) -> dict[str, Any]:
     lengths = [_visible_length(title) for title in titles]
     kinds = [_heuristic_kind(title) for title in titles]
     structures = [_structure_signature(title) for title in titles]
+    surface_families = [_surface_family(title) for title in titles]
     warnings: list[str] = []
-    blocking_reasons = _rolling_structure_blockers(titles)
+    blocking_reasons = _rolling_structure_blockers(titles, protected_prefix_count=protected_prefix_count)
     if len(titles) >= 5 and max(lengths) - min(lengths) <= 1:
         warnings.append("TITLE_DIRECTORY_LENGTH_TOO_UNIFORM")
     if len(titles) >= 10 and len(set(kinds)) < 3:
@@ -196,6 +251,17 @@ def analyze_directory_rhythm(titles: list[str]) -> dict[str, Any]:
     )
     if len(titles) >= 10 and summary_markers / len(titles) >= 0.5:
         warnings.append("TITLE_DIRECTORY_SUMMARY_MARKER_CONCENTRATION")
+    if len(titles) >= 5:
+        for start in range(0, len(titles) - 4):
+            window = titles[start:start + 5]
+            flags = [_looks_closed_summary(title) for title in window]
+            unprotected_local = [
+                local for local, global_index in enumerate(range(start, start + 5))
+                if global_index >= protected_prefix_count
+            ]
+            if sum(flags) >= 3 and any(flags[local] for local in unprotected_local):
+                warnings.append("TITLE_DIRECTORY_CLOSED_SUMMARY_CONCENTRATION")
+                break
     for size, code in ((2, "TITLE_DIRECTORY_PREFIX_RUN"), (-2, "TITLE_DIRECTORY_SUFFIX_RUN")):
         run = 1
         previous = None
@@ -216,6 +282,9 @@ def analyze_directory_rhythm(titles: list[str]) -> dict[str, Any]:
         "type_count": len(set(kinds)),
         "structure_signatures": structures,
         "structure_type_count": len(set(structures)),
+        "surface_families": surface_families,
+        "surface_family_count": len(set(surface_families)),
+        "protected_prefix_count": protected_prefix_count,
         "blocking_reasons": blocking_reasons,
         "warnings": list(dict.fromkeys(warnings)),
     }

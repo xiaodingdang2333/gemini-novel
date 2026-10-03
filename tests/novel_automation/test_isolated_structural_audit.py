@@ -160,6 +160,71 @@ class IsolatedStructuralAuditTests(unittest.TestCase):
         reasons = self.validate(payload)
         self.assertIn("ISOLATED_REVIEW_PASS_WITH_PRODUCTION_METADATA_LEAK", reasons)
 
+    def test_cross_window_frozen_history_does_not_reopen_structural_blockers(self) -> None:
+        current = metadata()
+        current["review_reason"] = "CROSS_WINDOW_CH011_CH030_EDITABLE_CH026_CH030_STORY_STAGE_END"
+        current["range"] = "CH011_CH030"
+        current["chapter_sha256"] = {
+            f"CH{i:03d}": (hex(i)[2:] * 64)[:64] for i in range(11, 31)
+        }
+        payload = good_payload()
+        for key, value in current.items():
+            payload[key] = value
+        payload["structural_audit"]["chapter_ledger"] = [
+            good_row(chapter) for chapter in current["chapter_sha256"]
+        ]
+        for chapter in ("CH011", "CH013", "CH015", "CH018"):
+            row = next(
+                row for row in payload["structural_audit"]["chapter_ledger"]
+                if row["chapter"] == chapter
+            )
+            row["dominant_mode"] = "INVESTIGATION_EVIDENCE"
+            row["structural_signature"] = "CLUE_VERIFY_LIMIT_CONCLUSION_ARCHIVE_NEXT"
+        frozen = payload["structural_audit"]["chapter_ledger"][0]
+        frozen["production_metadata_leakage"] = True
+        reasons = _validate_isolated_payload(
+            payload=payload,
+            metadata=current,
+            calibration=calibration(),
+            four_zero_project=True,
+        )
+        self.assertNotIn(
+            "ISOLATED_REVIEW_REPEATED_STRUCTURAL_SIGNATURE:CLUE_VERIFY_LIMIT_CONCLUSION_ARCHIVE_NEXT",
+            reasons,
+        )
+        self.assertNotIn("ISOLATED_REVIEW_PASS_WITH_PRODUCTION_METADATA_LEAK", reasons)
+
+    def test_cross_window_editable_scope_still_enforces_structural_blockers(self) -> None:
+        current = metadata()
+        current["review_reason"] = "CROSS_WINDOW_CH011_CH030_EDITABLE_CH026_CH030_STORY_STAGE_END"
+        current["range"] = "CH011_CH030"
+        current["chapter_sha256"] = {
+            f"CH{i:03d}": (hex(i)[2:] * 64)[:64] for i in range(11, 31)
+        }
+        payload = good_payload()
+        for key, value in current.items():
+            payload[key] = value
+        payload["structural_audit"]["chapter_ledger"] = [
+            good_row(chapter) for chapter in current["chapter_sha256"]
+        ]
+        for chapter in ("CH026", "CH027", "CH028"):
+            row = next(
+                row for row in payload["structural_audit"]["chapter_ledger"]
+                if row["chapter"] == chapter
+            )
+            row["dominant_mode"] = "INVESTIGATION_EVIDENCE"
+            row["structural_signature"] = "CLUE_VERIFY_LIMIT_CONCLUSION_ARCHIVE_NEXT"
+        reasons = _validate_isolated_payload(
+            payload=payload,
+            metadata=current,
+            calibration=calibration(),
+            four_zero_project=True,
+        )
+        self.assertIn(
+            "ISOLATED_REVIEW_REPEATED_STRUCTURAL_SIGNATURE:CLUE_VERIFY_LIMIT_CONCLUSION_ARCHIVE_NEXT",
+            reasons,
+        )
+
     def test_policy_contract_change_invalidates_old_pass(self) -> None:
         payload = good_payload()
         current = metadata()

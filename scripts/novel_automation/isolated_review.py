@@ -320,6 +320,30 @@ def _review_profile(chapters: list[ChapterInput], four_zero_project: bool, revie
     return "FOUR_ZERO_TEN_CHAPTER"
 
 
+def _blocking_structural_chapters(metadata: dict[str, Any]) -> set[str]:
+    expected = list(metadata.get("chapter_sha256") or {})
+    reason = str(metadata.get("review_reason") or "")
+    if reason.startswith("FORMAL_EDIT_REVALIDATION:"):
+        match = re.search(r"(?:^|:)EDITABLE_(CH\d{3})(?::|_|$)", reason)
+        if match is not None and match.group(1) in expected:
+            return {match.group(1)}
+        return set(expected)
+    if not reason.startswith("CROSS_WINDOW_"):
+        return set(expected)
+    match = re.search(r"(?:^|_)EDITABLE_(CH\d{3})_(CH\d{3})(?:_|$)", reason)
+    if match is None:
+        return set(expected)
+    start = int(match.group(1)[2:])
+    end = int(match.group(2)[2:])
+    if start > end:
+        start, end = end, start
+    editable = {
+        chapter for chapter in expected
+        if re.fullmatch(r"CH\d{3}", chapter) and start <= int(chapter[2:]) <= end
+    }
+    return editable or set(expected)
+
+
 def _review_instruction(
     *, review_reason: str, requirements_present: bool, review_mode: str = "FULL_REVIEW",
     changed_chapters: list[str] | None = None, targeted_round: int | None = None,
@@ -346,6 +370,17 @@ def _review_instruction(
 
 必须完整检查以下维度：{dimensions}。
 """
+    if review_reason.startswith("FORMAL_EDIT_REVALIDATION:"):
+        match = re.search(r"(?:^|:)EDITABLE_(CH\d{3})(?::|_|$)", review_reason)
+        editable = match.group(1) if match else "UNKNOWN"
+        base += f"""
+
+## 已发布正式章精确复审范围
+
+这是对已经人工批准并进入 main 的正式历史章做显式解锁后的精确复审。当前唯一允许整改、也唯一允许以普通质量问题阻断本轮的章节是：{editable}。
+同一资料包中的其他章节全部属于 HUMAN_APPROVED_FROZEN_CONTEXT，只用于检查这次修改是否破坏连续性、人物状态、知识边界和前后因果。除生产元信息泄漏、来源污染/抄袭、或这次修改直接造成的明确新回归等不可冻结硬底线外，不得因为其他冻结章节原有的普通文风、节奏、承诺兑现、局部因果或措辞问题返回 TARGETED_REVISION_REQUIRED；此类问题只能作为 advisory 写入维度说明。
+finding 的 minimal_revision 必须限定在 {editable}；若问题只能通过修改其他冻结章解决，本轮应说明需要另行显式解锁，但不得因此要求自动改动其他章节。
+"""
     if four_zero_project and review_profile == "FOUR_X_FIVE_CHAPTER":
         base += """
 
@@ -363,7 +398,7 @@ def _review_instruction(
 
 若资料包包含 `L2_读者体验` 阶段体验卡，必须在现有 promise_delivery 与 pacing_and_repetition 维度内完成期待—兑现账：明确本阶段让读者期待什么、通过哪些实质信号推进、当前五章兑现了什么、哪些问题有充分因果理由延后、读者看完后知道/相信/担心/判断发生了什么变化，以及下一期待是否自然。不得强迫所有题材使用隐藏底牌、打脸、围观震惊或每章反转模板。
 若资料包包含 `工程元数据/FIRST_100K_STORY_ENGINE.json`，必须把它当作前10万字剧情密度硬约束，在 causality_progression 与 pacing_and_repetition 中逐章检查：每章除增加知识外是否还改变了故事状态；是否出现连续两章以上以实验、查资料、看记录、解释规则为主体却没有实质事件；规则证明是否依附真实事件而非独立成章；外部人物/世界是否能主动制造压力；五章内是否有足够的实质推进和兑现而不只是铺垫。若某章删掉后只会少知道一条设定而人物目标、关系、风险、资源、线索控制权和外部局势都不变，应视为剧情推进不足；若连续出现此类章节，pacing_and_repetition 不得 PASS。
-chapter_title_quality（章节标题质量）是强制维度：必须把当前五章标题单独作为目录并排审查，再回看对应完整正文，检查标题是否真实抓住本章值得记忆的事件/冲突/异常/反差/结果，是否具有区分度与点击欲，长短与句式是否自然错落，是否出现摘要腔、会议纪要腔、连续同模板、标题党或严重剧透。尤其注意：长度不同不等于句式不同；若五章中四章及以上共享同一明显表面结构（例如都为“前半句，后半句”的逗号双分句），chapter_title_quality 必须判 FAIL / TARGETED_REVISION_REQUIRED，不能用“长短有变化”放行。标题问题不能被其他维度高质量抵消。
+chapter_title_quality（章节标题质量）是强制维度：必须把当前五章标题单独作为目录并排审查，再回看对应完整正文。章节标题首先是读者进入本章前的“钩子/框架”，不是本章结束后的摘要。优先检查：标题在读前是否留下一个具体未闭合信息（问题、异常物件、人物原话、反差、冲突、人物选择或鲜明意象）；读完后是否会对标题产生更完整的理解（delayed click）；是否真实抓住本章最值得记忆的具体锚点；是否具有区分度、点击欲和目录记忆点；是否控制剧透和标题党。必须明确识别“正确但无聊”的标题：例如把正文结果改写成“X终于发生了 / X一起响了 / X换了人 / X绑着Y / X都贴着Z”这类事后陈述，即使每章主语、数字、物件、长度不同，也仍可能是同一种总结句法。长度不同、数字不同、物件不同不等于句式或钩子多样。若五章中四章及以上共享完整陈述/总结句家族，或共享“前半句，后半句”的逗号双分句家族，chapter_title_quality 必须判 FAIL / TARGETED_REVISION_REQUIRED。若五章中三章及以上主要只是事后概括正文结果，且没有足够的异常、反差、悬念、对白、人物选择或鲜明意象钩子，同样不得 PASS。标题应尽量“提出本章的问题而不是提前写出本章的答案”；只有在作者有明确叙事目的时才允许故意剧透结果。标题问题不能被其他维度高质量抵消。
 如果正文无独立问题而仅标题失败，minimal_revision 只能要求修改标题，不得要求重写已经通过的正文。
 若当前节点同时是卷末，不得请求新增服务器智能审核，应把卷末深审范围并入本次审核。
 若当前节点是第一百章、第二百章等百章边界，不得请求新增服务器智能审核，应把本次升级为全书级审计，重点检查主线漂移、开篇承诺、长期伏笔、人物关系、世界规则、重大任务、重复套路和结局可达性。
@@ -387,6 +422,8 @@ chapter_title_quality（章节标题质量）是强制维度：必须把当前�
 8. 五章局部审可能看不出的宏观重复、主线漂移和结构疲劳。
 
 若发现问题，finding 必须指出涉及的章节范围和最小整改范围；不得因为问题跨章就要求无差别重写整段。若整体结构成立，应 PASS。不得重复要求已在五章局部审解决的普通语病和单章细节。
+
+跨窗口审核不是对已经人工批准章节重新开审。review_reason 中 EDITABLE_CHxxx_CHyyy 标出的当前五章才是本轮可整改范围；此前已经人工批准并进入 main 的章节全部视为 HUMAN_APPROVED_FROZEN_CONTEXT，只允许作为连续性和结构背景读取，不得要求修改其正文、标题或重新取得普通质量 PASS。若仅在冻结历史中发现普通文风、措辞、节奏或局部结构问题，只能作为非阻断 advisory 记录，不能单独触发 TARGETED_REVISION_REQUIRED。若冻结历史造成的长程问题在当前可编辑五章中已经再次出现、被放大或使当前五章无法成立，finding 必须把最小整改范围限定在 EDITABLE 五章，优先用向前修复解决。若确实只能通过改动冻结历史解决，则不得自动改章，应返回需要显式人工解冻的说明，由用户另行授权。
 """
     elif four_zero_project:
         base += """
@@ -642,6 +679,7 @@ def _validate_isolated_payload(
         actual_chapters = [row.get("chapter") for row in ledger if isinstance(row, dict)]
         if actual_chapters != expected_chapters or len(set(actual_chapters)) != len(actual_chapters):
             reasons.append("ISOLATED_REVIEW_STRUCTURAL_LEDGER_CHAPTER_COVERAGE_INVALID")
+        blocking_chapters = _blocking_structural_chapters(metadata)
         signatures = []
         modes = []
         weak_run = 0
@@ -657,8 +695,10 @@ def _validate_isolated_payload(
                 continue
             signature = row.get("structural_signature")
             mode = row.get("dominant_mode")
-            signatures.append(signature)
-            modes.append(mode)
+            chapter = row.get("chapter")
+            if chapter in blocking_chapters:
+                signatures.append(signature)
+                modes.append(mode)
             if row.get("deletion_test") not in {"MATERIAL_CHANGE", "KNOWLEDGE_ONLY", "NO_MATERIAL_CHANGE"}:
                 reasons.append(f"ISOLATED_REVIEW_STRUCTURAL_DELETION_TEST_INVALID:{index}")
             if not isinstance(row.get("production_metadata_leakage"), bool):
@@ -669,13 +709,19 @@ def _validate_isolated_payload(
             ):
                 if not isinstance(row.get(key), str) or not row[key].strip():
                     reasons.append(f"ISOLATED_REVIEW_STRUCTURAL_EVIDENCE_EMPTY:{index}:{key}")
-            if row.get("deletion_test") in {"KNOWLEDGE_ONLY", "NO_MATERIAL_CHANGE"}:
-                weak_run += 1
-                max_weak_run = max(max_weak_run, weak_run)
-            else:
-                weak_run = 0
+            if chapter in blocking_chapters:
+                if row.get("deletion_test") in {"KNOWLEDGE_ONLY", "NO_MATERIAL_CHANGE"}:
+                    weak_run += 1
+                    max_weak_run = max(max_weak_run, weak_run)
+                else:
+                    weak_run = 0
         if result == "PASS":
-            if any(isinstance(row, dict) and row.get("production_metadata_leakage") for row in ledger):
+            if any(
+                isinstance(row, dict)
+                and row.get("chapter") in blocking_chapters
+                and row.get("production_metadata_leakage")
+                for row in ledger
+            ):
                 reasons.append("ISOLATED_REVIEW_PASS_WITH_PRODUCTION_METADATA_LEAK")
             if max_weak_run >= 2:
                 reasons.append("ISOLATED_REVIEW_PASS_WITH_CONSECUTIVE_KNOWLEDGE_ONLY_CHAPTERS")

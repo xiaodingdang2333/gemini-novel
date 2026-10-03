@@ -1,17 +1,48 @@
 {
-  "schema_version": "3.0",
+  "schema_version": "4.0",
   "workflow_version": "4.2.0",
   "status": "CANONICAL_ACTIVE",
-  "policy_id": "SERVER_FIVE_CHAPTER_TITLE_QUALITY_4_2_0",
-  "purpose": "网页只需给出与正文相符的工作标题；正式标题质量由服务器五章隔离强审统一判断，不再要求网页生成八个候选标题或提交独立标题回执。",
+  "policy_id": "HOOK_FIRST_CHAPTER_TITLE_QUALITY_4_2_0",
+  "purpose": "章节标题不是正文摘要，而是读者进入本章前的点击钩子与读完后的记忆锚点。agy 创作会话在正文完成后执行轻量候选比较；agy 审核端再以目录机器门禁和五章隔离强审做正式判断。无需恢复历史8候选回执或额外模型调用。",
   "web_light_check": {
     "required": true,
     "formal_authority": false,
     "receipt_required": false,
+    "title_after_prose": true,
+    "internal_candidates_min": 5,
+    "internal_candidate_receipt_required": false,
+    "candidate_archetypes_min": 3,
+    "candidate_archetypes": [
+      "悬念/未闭合问题：标题指出问题、异常或风险，不提前给出答案",
+      "异常物件/具体意象：抓住本章最有记忆点的小物件、地点或画面",
+      "对白/人物原话：截取有情绪、有冲突或二次含义的短句",
+      "反差/冲突：把两个不该同时成立的事实并置，制造认知缺口",
+      "人物选择/代价：突出人物必须做的决定，而不是事后结果",
+      "事件爆点：只在事件本身就是卖点且不破坏悬念时直给"
+    ],
+    "selection_principles": [
+      "优先标题“本章提出的问题”，而不是“本章给出的答案”",
+      "读前应产生一个具体疑问、期待或画面；读完后标题含义应更完整，形成延迟理解",
+      "优先具体名词、异常物件、人物原话、冲突和反差，少用抽象总结",
+      "标题必须与正文真实内容一致，不能制造正文不存在的爽点、危机或暧昧",
+      "如果剧情结果本身依赖悬念，标题不得提前宣布结果；有意剧透只能是明确叙事选择，不能是懒惰总结",
+      "把当前标题与前四章及本批其他标题并排读，检查句法、节奏、钩子来源是否重复",
+      "最终标题应能被读者在目录里单独记住，而不是换到邻章也成立"
+    ],
+    "reject_patterns": [
+      "纯事件复述：谁做了什么、什么终于发生了、什么已经完成了",
+      "章节结论句：把本章调查结果、比赛结果、抓人结果直接写完",
+      "流水账/时间顺序句：随后、然后、这次、最后加事件总结",
+      "连续多章都用完整陈述句，只替换主语、物件或数字",
+      "为了刺激点击而夸大、误导或严重剧透"
+    ],
     "must_check": [
       "标题与本章真实事件一致",
+      "存在可感知的点击钩子，而不只是正确概括",
+      "读前有未闭合信息，读后能形成回扣",
+      "有具体内容锚点，避免空泛总结",
       "不得标题党或严重剧透",
-      "与同批已写标题避免明显同模板"
+      "与前四章和同批标题避免同句法、同钩子来源、同总结模板"
     ]
   },
   "server_deterministic_gate": {
@@ -22,12 +53,19 @@
       "no_production_metadata_leak",
       "reasonable_visible_length",
       "rolling_five_same_structure_max_3_of_5",
-      "rolling_five_comma_template_max_3_of_5"
+      "rolling_five_comma_template_max_3_of_5",
+      "rolling_five_declarative_sentence_family_max_3_of_5"
     ],
     "hard_block_rules": [
       "任意连续五章中，同一结构签名达到4/5或以上直接阻断",
-      "任意连续五章中，逗号双分句/多分句家族达到4/5或以上直接阻断"
-    ]
+      "任意连续五章中，逗号双分句/多分句家族达到4/5或以上直接阻断",
+      "任意连续五章中，4章及以上都属于完整陈述/总结句家族，即使物件、数字、长度不同也直接阻断"
+    ],
+    "warning_rules": [
+      "任意连续五章中，3章及以上呈现明显闭合式事后总结倾向时发出TITLE_DIRECTORY_CLOSED_SUMMARY_CONCENTRATION，交由语义强审决定是否必须改名"
+    ],
+    "frozen_history_window_rule": "滚动五章可读取前四章已人工批准标题作为上下文，但旧标题只读；若模板集中完全来自冻结历史，而当前新标题已经跳出该模板，不得仅凭旧4/5阻断。只有当前可编辑标题继续加入/维持该集中模板时才阻断。",
+    "number_token_rule": "数字、金额、日期、R-2等内容 token 本身不是句法结构；只有标题以数量/时间/结果型数字框架为主时才归入数字结构，避免把不同钩子误判为同模板。"
   },
   "server_five_chapter_semantic_gate": {
     "mandatory": true,
@@ -38,15 +76,19 @@
     "must_check": [
       "真实性",
       "点击兴趣",
-      "具体性",
-      "章节区分度",
+      "具体性与记忆锚点",
+      "open_loop：读前是否留下未闭合问题/异常/冲突，而不是把答案写完",
+      "delayed_click：读完正文后标题是否获得更完整或更深一层含义",
+      "章节区分度与不可互换性",
+      "钩子来源多样性：悬念、异常物件、对白、反差、人物选择、事件爆点不得长期单一化",
       "长短节奏",
       "句式多样性",
-      "摘要腔或会议纪要腔风险",
+      "纯摘要句/会议纪要句/事后结论句风险",
       "剧透控制",
       "标题党风险",
       "书本语气适配",
-      "长度不同不得替代句式多样性；4/5同表面结构必须失败"
+      "长度不同、数字不同、物件不同不得替代句法与钩子多样性；4/5同表面结构必须失败",
+      "当前五章若3章及以上主要只是事后概括正文结果，且缺少异常、反差、悬念、对白、人物选择或鲜明意象钩子，必须TARGETED_REVISION_REQUIRED"
     ],
     "fail_result": "TARGETED_REVISION_REQUIRED",
     "title_only_failure_must_not_rewrite_prose": true
@@ -54,5 +96,21 @@
   "compatibility": {
     "historical_title_receipts": "EVIDENCE_ONLY_NOT_REQUIRED_FOR_NEW_4_2_BATCHES",
     "touched_approved_formal_chapter_requires_server_exact_byte_revalidation": true
+  },
+  "research_basis": {
+    "updated_at": "2026-10-01",
+    "principles": [
+      "连载目录中的标题承担点击与回读定位功能，不只是章节摘要",
+      "标题优先提出问题而非泄露答案",
+      "具体、可视、可记忆的意象/物件/对白通常优于泛化概括",
+      "反差、矛盾和未闭合信息能形成好奇缺口",
+      "标题应与正文真实一致并控制剧透，不能靠误导换点击"
+    ],
+    "source_notes": [
+      "起点社区关于章节名：章节名会影响下一章点击；应避免过多剧透、误导与纯编号",
+      "Web fiction craft guides：title the question, not the answer；标题作为marquee/frame而不是recap",
+      "Chapter-title craft guide：delayed click、specificity、目录整体对比",
+      "Serial title guide：具体事件或未解决问题优于模糊/剧透式摘要"
+    ]
   }
 }

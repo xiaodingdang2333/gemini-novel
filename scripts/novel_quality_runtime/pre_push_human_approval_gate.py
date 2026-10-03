@@ -203,6 +203,52 @@ def _receipt_covers(
     return False
 
 
+def _formal_edit_approval_covers(
+    repo: Path, commit: str, project: str, chapter: str, actual_sha: str,
+) -> bool:
+    approval_path = f"{project}/章节审查/{chapter}_FORMAL_EDIT_APPROVAL.json"
+    revalidation_path = f"{project}/章节审查/{chapter}_FORMAL_EDIT_REVALIDATION.json"
+    unlock_path = f"{project}/audits/HUMAN_FORMAL_EDIT_UNLOCK_{chapter}.json"
+    try:
+        approval = _json_at(repo, commit, approval_path)
+        revalidation = _json_at(repo, commit, revalidation_path)
+        unlock = _json_at(repo, commit, unlock_path)
+    except Exception:
+        return False
+    if not (
+        approval.get("scope") == "PUBLISHED_FORMAL_EDIT"
+        and approval.get("chapter") == chapter
+        and approval.get("edit_kind") == "FORMAL_PROSE_OR_TITLE_EDIT"
+        and approval.get("proposed_sha256") == actual_sha
+    ):
+        return False
+    prior_sha = approval.get("prior_sha256")
+    if not (
+        isinstance(prior_sha, str)
+        and unlock.get("result") == "APPROVED"
+        and unlock.get("explicit_user_authorization") is True
+        and unlock.get("chapter") == chapter
+        and unlock.get("prior_sha256") == prior_sha
+    ):
+        return False
+    if not (
+        revalidation.get("result") == "PASS"
+        and revalidation.get("chapter") == chapter
+        and revalidation.get("prior_sha256") == prior_sha
+        and revalidation.get("proposed_sha256") == actual_sha
+    ):
+        return False
+    evidence_ref = approval.get("evidence_ref")
+    evidence_sha = approval.get("evidence_sha256")
+    if evidence_ref != f"章节审查/{chapter}_FORMAL_EDIT_REVALIDATION.json":
+        return False
+    try:
+        raw = _git(repo, "show", f"{commit}:{project}/{evidence_ref}", text=False)
+    except Exception:
+        return False
+    return isinstance(evidence_sha, str) and hashlib.sha256(raw).hexdigest() == evidence_sha
+
+
 def _rechapter_deletion_authorized(repo: Path, commit: str, project: str, chapter: str) -> bool:
     for path in _tree_paths(repo, commit, f"{project}/audits"):
         if not Path(path).name.startswith("RECHAPTER_PROMOTION_"):
@@ -237,7 +283,10 @@ def validate_update(repo: Path, old_sha: str, new_sha: str) -> list[str]:
             if length_reason:
                 reasons.append(length_reason)
                 continue
-            if not _receipt_covers(repo, new_sha, project, chapter, actual_sha, path):
+            if not (
+                _receipt_covers(repo, new_sha, project, chapter, actual_sha, path)
+                or _formal_edit_approval_covers(repo, new_sha, project, chapter, actual_sha)
+            ):
                 reasons.append(f"HUMAN_APPROVAL_REQUIRED_BEFORE_GIT_PUSH:{project}:{chapter}")
     return reasons
 

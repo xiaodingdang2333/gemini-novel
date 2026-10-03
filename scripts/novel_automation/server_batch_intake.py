@@ -86,6 +86,17 @@ def _validate_human_review_briefing(*, briefing: dict[str, Any], project_root: P
     if not match:
         raise BatchIntakeError("HUMAN_APPROVAL_BATCH_RANGE_INVALID")
     start_num, end_num = int(match.group(1)), int(match.group(2))
+
+    summary_scope = briefing.get("previous_story_summary_scope")
+    if summary_scope != "ALL_PRIOR_FORMAL_CHAPTERS":
+        raise BatchIntakeError("HUMAN_APPROVAL_PREVIOUS_SUMMARY_SCOPE_INVALID")
+    expected_through = "NONE" if start_num == 1 else f"CH{start_num - 1:03d}"
+    if briefing.get("previous_story_summary_through_chapter") != expected_through:
+        raise BatchIntakeError(
+            f"HUMAN_APPROVAL_PREVIOUS_SUMMARY_COVERAGE_INVALID:"
+            f"{briefing.get('previous_story_summary_through_chapter')}:{expected_through}"
+        )
+
     expected = [f"CH{number:03d}" for number in range(start_num, end_num + 1)]
     if not (1 <= len(expected) <= BATCH_SIZE):
         raise BatchIntakeError("HUMAN_APPROVAL_BATCH_RANGE_SIZE_INVALID")
@@ -389,13 +400,20 @@ def validate_package(*, workspace: Path, marker: dict[str, Any]) -> tuple[dict[s
         lines = text.splitlines()
         if not lines or not lines[0].lstrip().startswith("#") or title not in lines[0]:
             reasons.append(f"TITLE_H1_MISMATCH:{chapter}")
-        # Workflow 4.2.0 hard minimum for newly produced candidate chapters.
-        # This validator only reads the current five draft candidates, so already
-        # promoted/formal chapters are intentionally grandfathered and never
-        # retroactively failed by this rule.
-        body_chars = len(re.sub(r"\s+", "", "\n".join(lines[1:])))
-        if body_chars < 2000:
-            reasons.append(f"DRAFT_BODY_BELOW_2000_MINIMUM:{chapter}:{body_chars}")
+
+        # Workflow 4.2.0 separates an advisory target range from a mandatory
+        # minimum floor for *new candidates*.  The target range must never cause
+        # padding, but a candidate below 2000 body non-whitespace characters may
+        # not enter isolated review.  The only allowed fixes are a natural
+        # merge/rechapter or filling a concrete missing story/scene/character/
+        # causal function.  Already-promoted formal history is grandfathered.
+        body_lines = lines[1:] if lines and lines[0].lstrip().startswith("#") else lines
+        body_non_whitespace_chars = len(re.sub(r"\s+", "", "".join(body_lines)))
+        if body_non_whitespace_chars < 2000:
+            reasons.append(
+                f"DRAFT_BODY_BELOW_2000_MINIMUM:{chapter}:{body_non_whitespace_chars}"
+            )
+
         # Preserve the upstream 2000 non-whitespace gate and separately enforce
         # the user's Chinese chapter requirement; punctuation cannot count.
         hanzi = len(re.findall(r"[\u3400-\u4dbf\u4e00-\u9fff]", "\n".join(lines[1:])))
@@ -462,7 +480,10 @@ def _machine_check(*, project_root: Path, draft_paths: list[Path], approved_unti
 
     recent_titles = [path.stem.split("_", 1)[1] for path in recent_formal[-4:] if "_" in path.stem]
     current_titles = [chapter.path.stem.split("_", 1)[1] for chapter in chapters if "_" in chapter.path.stem]
-    title_rhythm = analyze_directory_rhythm(recent_titles + current_titles)
+    title_rhythm = analyze_directory_rhythm(
+        recent_titles + current_titles,
+        protected_prefix_count=len(recent_titles),
+    )
     _write_json(audit_dir / f"TITLE_DIRECTORY_RHYTHM_{range_name}.json", title_rhythm)
     reasons.extend(str(code) for code in title_rhythm.get("blocking_reasons", []))
     return scan, chapters, list(dict.fromkeys(reasons))
@@ -698,7 +719,13 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
         )
         cross_chapters = _load_chapters(cross_paths)
         cross_range = f"{cross_chapters[0].chapter}_{cross_chapters[-1].chapter}"
-        cross_reason = f"CROSS_WINDOW_{cross_range}_{'_'.join(triggers)}"
+        editable_range = f"{chapters[0].chapter}_{chapters[-1].chapter}"
+        frozen_history = [
+            row.chapter for row in cross_chapters if row.number <= approved_before
+        ]
+        cross_reason = (
+            f"CROSS_WINDOW_{cross_range}_EDITABLE_{editable_range}_{'_'.join(triggers)}"
+        )
         cross_reasons, cross_evidence = run_resilient_isolated_review(
             project_root=project_root, chapters=cross_chapters, requirements=requirements,
             receipt_directory="audits", review_reason=cross_reason, four_zero_project=True,
@@ -707,6 +734,9 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
         cross_window_review = {
             "result": cross_evidence.get("result") if isinstance(cross_evidence, dict) else "BLOCKED",
             "triggers": triggers, "range": cross_range,
+            "editable_revision_scope": [row.chapter for row in chapters],
+            "frozen_history_read_only": frozen_history,
+            "historical_findings_policy": "ADVISORY_ONLY_UNLESS_EXPLICIT_USER_UNLOCK",
             "reasons": cross_reasons, "evidence": cross_evidence,
         }
         if cross_reasons or not isinstance(cross_evidence, dict) or cross_evidence.get("result") != "PASS":
@@ -718,6 +748,8 @@ def review_and_publish(*, source_repo: Path, runner_root: Path, project_id: str)
                 "machine_check":{"result":"PASS","reasons":[]},
                 "isolated_review":{"result":"PASS","evidence":evidence},
                 "cross_window_review":cross_window_review,
+                "revision_scope": [row.chapter for row in chapters],
+                "frozen_history_must_not_be_edited": True,
                 "approved_commit":None,"origin_main_verified":False,"generated_at":_now(),
             }
             return _write_result(runner_root, project_id, payload)
