@@ -4,9 +4,9 @@
   "upstream_commit": "40d582a0704132fccb411de68c5a44f68f52f191",
   "upstream_remote_main_verified": true,
   "target_version": "4.2.0",
-  "stage": "P6_NATIVE_PUBLICATION_FACT_AND_READER_COPY_REPAIR_RUNNING",
+  "stage": "P6_ACTUAL_REPAIRED_PACKAGE_INDEPENDENT_REVIEW_RUNNING",
   "assets_count": 285,
-  "next_action": "READ_ACTUAL_NATIVE_PUBLICATION_PACKAGE_VALIDATE_SYNOPSIS_TAGS_AND_CONFIRM_OFFLINE_ONLY",
+  "next_action": "READ_ACTUAL_PUBLICATION_REVIEW_THEN_CONFIRM_AND_VALIDATE_SYNOPSIS_EXACT_HASH",
   "completion_requirements": [
     "fresh migration from pinned upstream",
     "all samples and teardown data preserved with hashes",
@@ -360,12 +360,14 @@
     "full_master_gate": "PASS"
   },
   "native_p6": {
-    "status": "INITIAL_PACKAGE_HELD_ACTUAL_NATIVE_REPAIR_RUNNING",
-    "session_id": 1558,
-    "runner": "/root/.local/state/gemini-novel-rebuild/run-p6-native-offline-publication-actual-repair.py",
+    "status": "ACTUAL_REPAIRED_PACKAGE_INDEPENDENT_REVIEW_RUNNING",
+    "session_id": 68248,
+    "runner": "/root/.local/state/gemini-novel-rebuild/run-p6-offline-package-isolated-review.py",
     "public_upload_authorized": false,
     "author_account_bound": false,
     "package_confirmed": false,
-    "initial_call_terminal": "SUCCESS_NATIVE_ZERO_TOOLS_PLANNING_FENCE_NORMALIZED_CONTENT_HELD"
+    "initial_call_terminal": "SUCCESS_NATIVE_ZERO_TOOLS_PLANNING_FENCE_NORMALIZED_CONTENT_HELD",
+    "synopsis_characters": 380,
+    "content_tags_deterministic_options_gate": "PASS"
   }
 }
