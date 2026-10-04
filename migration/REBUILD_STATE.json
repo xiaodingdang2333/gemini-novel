@@ -4,9 +4,9 @@
   "upstream_commit": "40d582a0704132fccb411de68c5a44f68f52f191",
   "upstream_remote_main_verified": true,
   "target_version": "4.2.0",
-  "stage": "P7_NATIVE_OPENING_DESIGN_CHAPTER_BOUNDARY_REPAIR_RUNNING",
+  "stage": "P7_FULL_ORIGINAL_PREFLIGHT_PASS_FIRST_BATCH_PREPARATION",
   "assets_count": 285,
-  "next_action": "READ_NATIVE_OPENING_DESIGN_CONFIRM_THEN_COMPLETE_FULL_ORIGINAL_PREFLIGHT",
+  "next_action": "PREPARE_APPROVED_ORIGIN_MAIN_LOCAL_WORKSPACE_THEN_ACTUAL_CH001",
   "completion_requirements": [
     "fresh migration from pinned upstream",
     "all samples and teardown data preserved with hashes",
@@ -375,13 +375,15 @@
     "confirmed_at": "2026-10-04T08:31:40.423818+00:00"
   },
   "native_p7": {
-    "status": "INITIAL_OPENING_DESIGN_HELD_NATIVE_CHAPTER_ALIGNMENT_REPAIR_RUNNING",
-    "session_id": 5174,
+    "status": "FULL_ORIGINAL_PREFLIGHT_PASS",
+    "session_id": null,
     "runner": "/root/.local/state/gemini-novel-rebuild/run-p7-native-opening-design-actual-repair.py",
     "formal_until": 0,
     "draft_until": 0,
     "chapter_written": false,
     "current_production_branch_policy": "HISTORICAL_DEPRECATED_FOR_4_2_0",
-    "full_preflight_log": "/root/.local/state/gemini-novel-rebuild/p7-entry-full-workflow.log"
+    "full_preflight_log": "/root/.local/state/gemini-novel-rebuild/p7-entry-full-workflow.log",
+    "opening_design_confirmed": true,
+    "full_original_workflow_gate": "PASS"
   }
 }

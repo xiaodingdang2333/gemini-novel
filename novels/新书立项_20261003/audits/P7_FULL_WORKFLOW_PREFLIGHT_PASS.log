@@ -1,0 +1,608 @@
+{"result": "PASS", "errors": []}
+{
+  "result": "PASS",
+  "workflow_version": "4.2.0",
+  "active_workflow_count": 6,
+  "active_workflows": [
+    "long-batch-execution-policy.yml",
+    "market-kb-clickable-navigation.yml",
+    "novel-layout-validation.yml",
+    "novel-workflow.yml",
+    "project-registry-lifecycle.yml",
+    "remote-branch-lifecycle.yml"
+  ],
+  "historical_workflows_in_active_directory": 0
+}
+{
+  "result": "PASS",
+  "workflow_version": "4.2.0",
+  "ruleset_id": "NOVEL_WORKFLOW_4_2_0_AGY_EFFECTIVE_RULESET_20260930",
+  "required_rule_files_checked": 252,
+  "active_project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "validation_scope": "FULL_ACTIVE_PROJECT",
+  "active_project_authorities_scanned": 6,
+  "quality_extension": "BOUND_AND_ACTIVE",
+  "reliability_hardening": "4.2.0_ACTIVE",
+  "中文优先规范": "已启用"
+}
+{
+  "result": "PASS",
+  "workflow_version": "4.2.0",
+  "authority_partition": {
+    "version_and_compatibility": "VERSION.json",
+    "sequence_and_artifact_model": "workflow/current/CHAPTER_PIPELINE.json",
+    "hard_prerequisites": "workflow/current/MACHINE_GATES.json",
+    "review_cadence_and_semantic_scope": "workflow/current/QUALITY_CYCLE_POLICY.json",
+    "numeric_and_publication_truth": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json"
+  },
+  "checks": [
+    "single_authority_per_concern",
+    "migration_authority_partition",
+    "cover_policy_consistency",
+    "isolated_review_fallback_consistency",
+    "schema_runtime_version_separation",
+    "semantic_machine_scope_separation",
+    "mandatory_chapter_title_quality_gate",
+    "active_ruleset_has_no_historical_release_scripts"
+  ]
+}
+{
+  "result": "PASS",
+  "workflow_version": "4.2.0",
+  "policy_id": "SERVER_LOCAL_AGY_FIVE_CHAPTER_BATCH_EXECUTION_4_2_0",
+  "legacy_branch_policy_id": "ONE_NOVEL_ONE_BOOK_TITLE_BRANCH_20260902",
+  "legacy_branch_policy_status": "HISTORICAL_DEPRECATED_FOR_4_2_0",
+  "batch_size": 5,
+  "transport": "SERVER_LOCAL_REVIEW_WORKSPACE",
+  "server_review_model": "gemini-3.1-pro-high",
+  "server_review_every_chapters": 5,
+  "active_project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "legacy_registered_production_branches": [],
+  "project_phase": "P7_CHAPTER_PRODUCTION"
+}
+server integration contract validation passed for workflow 4.2.0
+{
+  "schema_version": "2.4",
+  "workflow_version": "4.2.0",
+  "standard_id": "NOVEL_PROJECT_LAYOUT_CURRENT_20260804",
+  "validation_scope": "SELECTED_NEW_TOUCHED_OR_ACTIVE",
+  "project_count": 1,
+  "result": "PASS",
+  "结果中文": "已通过",
+  "projects": [
+    {
+      "project": "新书立项_20261003",
+      "project_path": "novels/新书立项_20261003",
+      "profile": "CURRENT",
+      "phase": "P7_CHAPTER_PRODUCTION",
+      "created_under_current_workflow": true,
+      "chinese_first_human_layer_required": true,
+      "chinese_first_human_layer_missing": [],
+      "result": "PASS",
+      "结果中文": "已通过",
+      "missing_root_files": [],
+      "missing_root_directories": [],
+      "missing_files": [],
+      "issues": [],
+      "chapter_filename_validation": {
+        "invalid_filenames": [],
+        "duplicate_chapter_numbers": {},
+        "out_of_range_chapters": []
+      }
+    }
+  ]
+}
+
+{
+  "result": "PASS",
+  "workflow_version": "4.2.0",
+  "project_workflow_version": "4.2.0",
+  "project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "project_path": "novels/新书立项_20261003",
+  "mode": "NEW_OR_CURRENT_PROJECT_PHASE_GATES",
+  "phase": "P7_CHAPTER_PRODUCTION",
+  "phase_rank": 7,
+  "formal_until": 0,
+  "project_bootstrap_required": true,
+  "project_bootstrap_pass": true,
+  "market_kb_coverage": {
+    "required": true,
+    "result": "PASS",
+    "decision": "NO_INCREMENTAL_SAMPLE_REQUIRED",
+    "target_coverage_key": "晋江|女频|CREATIVE_SOURCE",
+    "kb_snapshot_id": "KB-FOUNDATION-036-QIDIAN-FEMALE-STRUCTURED"
+  },
+  "research": {
+    "selected_level": "STANDARD",
+    "direction_counts": {
+      "DIRECTION_SPACE_SALVAGE": 4,
+      "DIRECTION_SOUL_FORTRESS": 4,
+      "DIRECTION_MARTIAL_AUTONOMY": 4
+    },
+    "total_effective_materials": 12
+  },
+  "current_story_stage": "V01_STAGE01",
+  "first_100k_story_engine_ref": "工程元数据/FIRST_100K_STORY_ENGINE.json",
+  "new_project_3_1_artifacts_required": true
+}
+{
+  "result": "PASS",
+  "workflow_version": "4.2.0",
+  "project_workflow_version": "4.2.0",
+  "project_ruleset_id": "NOVEL_WORKFLOW_4_2_0_AGY_EFFECTIVE_RULESET_20260930",
+  "current_runtime_ruleset_id": "NOVEL_WORKFLOW_4_2_0_AGY_EFFECTIVE_RULESET_20260930",
+  "project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "phase": "P7_CHAPTER_PRODUCTION",
+  "phase_rank": 7,
+  "formal_until": 0,
+  "next_chapter": "CH001",
+  "current_volume_id": "V01",
+  "current_story_stage_id": "V01_STAGE01",
+  "migration_boundary": null,
+  "current_origin": "CURRENT_WORKFLOW_PROJECT_ORIGIN",
+  "new_project_3_1_artifacts_required": true
+}
+{
+  "result": "PASS",
+  "character_name_gate": {
+    "required": true,
+    "result": "PASS",
+    "decision_registry_snapshot_sha256": "66f6192916fcc9b7cf6578c5a20f1e68316c3e72c4ddc42ca5f5fecdd27dbba9",
+    "current_registry_sha256": "66f6192916fcc9b7cf6578c5a20f1e68316c3e72c4ddc42ca5f5fecdd27dbba9",
+    "registry_snapshot_matches_current": true,
+    "core_roles": [
+      {
+        "role_id": "PROTAGONIST",
+        "selected_name": "聂长赢",
+        "given_name": "长赢",
+        "candidate_pool_count": 20,
+        "repository_full_name_hits": 0,
+        "repository_given_name_hits": 0
+      },
+      {
+        "role_id": "MALE_LEAD",
+        "selected_name": "陆巡",
+        "given_name": "巡",
+        "candidate_pool_count": 20,
+        "repository_full_name_hits": 0,
+        "repository_given_name_hits": 0
+      },
+      {
+        "role_id": "APPRENTICE_A",
+        "selected_name": "陶半夏",
+        "given_name": "半夏",
+        "candidate_pool_count": 20,
+        "repository_full_name_hits": 0,
+        "repository_given_name_hits": 0
+      },
+      {
+        "role_id": "APPRENTICE_B",
+        "selected_name": "柳素心",
+        "given_name": "素心",
+        "candidate_pool_count": 20,
+        "repository_full_name_hits": 0,
+        "repository_given_name_hits": 0
+      }
+    ]
+  }
+}
+{
+  "result": "PASS",
+  "mode": "DESIGN_READY_BEFORE_CH001"
+}
+{
+  "gate": "ROLLING_MASTER_PLAN_LOCK_GATE",
+  "workflow_version": "4.2.0",
+  "project_workflow_version": "4.2.0",
+  "planning_artifact_workflow_version": "4.2.0",
+  "ruleset_id": "NOVEL_WORKFLOW_4_2_0_AGY_EFFECTIVE_RULESET_20260930",
+  "project": "新书立项_20261003",
+  "checked_at": "2026-10-04T08:37:44.066547+00:00",
+  "result": "PASS",
+  "checks": [
+    {
+      "code": "PROJECT_WORKFLOW_VERSION_COMPATIBLE",
+      "result": "PASS",
+      "evidence": {
+        "project": "4.2.0",
+        "compatible": [
+          "3.0.1",
+          "3.1.0",
+          "3.1.1",
+          "3.1.2",
+          "3.1.3",
+          "3.1.4",
+          "4.0.0",
+          "4.1.0",
+          "4.2.0"
+        ]
+      }
+    },
+    {
+      "code": "MASTER_PLAN_LOCK_EXISTS",
+      "result": "PASS",
+      "evidence": "novels/新书立项_20261003/工程元数据/MASTER_PLAN_LOCK.json"
+    },
+    {
+      "code": "MASTER_PLAN_PROJECT_MATCH",
+      "result": "PASS",
+      "evidence": {
+        "lock": "FANQIE-FEMALE-AGY-20261003-R1",
+        "project": "FANQIE-FEMALE-AGY-20261003-R1"
+      }
+    },
+    {
+      "code": "HUMAN_CONFIRMED_LOCKED",
+      "result": "PASS",
+      "evidence": "HUMAN_CONFIRMED_LOCKED"
+    },
+    {
+      "code": "PROJECT_MASTER_PLAN_WORKFLOW_VERSION",
+      "result": "PASS",
+      "evidence": {
+        "lock": "4.2.0",
+        "planning": "4.2.0",
+        "effective": "4.2.0"
+      }
+    },
+    {
+      "code": "HUMAN_DECISION_RECEIPT_EXISTS",
+      "result": "PASS",
+      "evidence": "/root/gemini-novel-rebuild-20260930/novels/新书立项_20261003/audits/MASTER_PLAN_DECISION.json"
+    },
+    {
+      "code": "HUMAN_DECISION_PROJECT_MATCH",
+      "result": "PASS",
+      "evidence": "FANQIE-FEMALE-AGY-20261003-R1"
+    },
+    {
+      "code": "HUMAN_DECISION_PLAN_MATCH",
+      "result": "PASS",
+      "evidence": {
+        "decision": "P4_NATIVE_FOCUSED_LIMITED_FINAL",
+        "lock": "P4_NATIVE_FOCUSED_LIMITED_FINAL"
+      }
+    },
+    {
+      "code": "BOOK_DIRECTION_DECISION_EXISTS",
+      "result": "PASS",
+      "evidence": "audits/BOOK_DIRECTION_DECISION.json"
+    },
+    {
+      "code": "BOOK_DIRECTION_DECISION_CONFIRMED",
+      "result": "PASS",
+      "evidence": {
+        "project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+        "workflow_version": "4.2.0",
+        "option_count": 3,
+        "option_ids": [
+          "DIRECTION_SPACE_SALVAGE",
+          "DIRECTION_SOUL_FORTRESS",
+          "DIRECTION_MARTIAL_AUTONOMY"
+        ],
+        "selected_option_id": "DIRECTION_MARTIAL_AUTONOMY",
+        "human_confirmed": true,
+        "confirmed_at": "2026-10-03T07:10:08.069048+00:00",
+        "combined_elements": []
+      }
+    },
+    {
+      "code": "MASTER_PLAN_SELECTED_DIRECTION_MATCH",
+      "result": "PASS",
+      "evidence": {
+        "lock": "DIRECTION_MARTIAL_AUTONOMY",
+        "direction": "DIRECTION_MARTIAL_AUTONOMY"
+      }
+    },
+    {
+      "code": "MASTER_OUTLINE_EXISTS",
+      "result": "PASS",
+      "evidence": "L0_全书层/全书总纲.md"
+    },
+    {
+      "code": "VOLUME_REFS_VALID_PLANNING_HORIZON",
+      "result": "PASS",
+      "evidence": [
+        "L1_卷层/V01_当前卷.md",
+        "L1_卷层/V02_下一卷.md",
+        "L1_卷层/V03_远期方向.md"
+      ]
+    },
+    {
+      "code": "VOLUME_EXISTS:L1_卷层/V01_当前卷.md",
+      "result": "PASS",
+      "evidence": "L1_卷层/V01_当前卷.md"
+    },
+    {
+      "code": "VOLUME_EXISTS:L1_卷层/V02_下一卷.md",
+      "result": "PASS",
+      "evidence": "L1_卷层/V02_下一卷.md"
+    },
+    {
+      "code": "VOLUME_EXISTS:L1_卷层/V03_远期方向.md",
+      "result": "PASS",
+      "evidence": "L1_卷层/V03_远期方向.md"
+    },
+    {
+      "code": "FIRST_100K_STORY_ENGINE_PASS",
+      "result": "PASS",
+      "evidence": {
+        "ref": "工程元数据/FIRST_100K_STORY_ENGINE.json",
+        "errors": []
+      }
+    },
+    {
+      "code": "LOCKED_SHA:L0_全书层/全书总纲.md",
+      "result": "PASS",
+      "evidence": {
+        "expected": "144001568424babc27405f7f5d30d04cdccbdee184e6529442f193db526290cb",
+        "actual": "144001568424babc27405f7f5d30d04cdccbdee184e6529442f193db526290cb"
+      }
+    },
+    {
+      "code": "LOCKED_SHA:L1_卷层/V01_当前卷.md",
+      "result": "PASS",
+      "evidence": {
+        "expected": "b0f95635d0307068c471486c6163837a72484077565f75d51e102c25381dd967",
+        "actual": "b0f95635d0307068c471486c6163837a72484077565f75d51e102c25381dd967"
+      }
+    },
+    {
+      "code": "LOCKED_SHA:L1_卷层/V02_下一卷.md",
+      "result": "PASS",
+      "evidence": {
+        "expected": "e1f45e3e4c7cdb11393bea645bb1b25c77e4eaa59bdd1c589847ee275a1239d2",
+        "actual": "e1f45e3e4c7cdb11393bea645bb1b25c77e4eaa59bdd1c589847ee275a1239d2"
+      }
+    },
+    {
+      "code": "LOCKED_SHA:L1_卷层/V03_远期方向.md",
+      "result": "PASS",
+      "evidence": {
+        "expected": "a3deff50128dc0ee496ae892e0272bbd32b305e26cc6e3ce74ac53e3290a91c5",
+        "actual": "a3deff50128dc0ee496ae892e0272bbd32b305e26cc6e3ce74ac53e3290a91c5"
+      }
+    },
+    {
+      "code": "LOCKED_SHA:工程元数据/FIRST_100K_STORY_ENGINE.json",
+      "result": "PASS",
+      "evidence": {
+        "expected": "9412cb5e8a60917ae8ab70841af30d369e79f1bc2e0e24ac3d1cf4c8dc04a4e2",
+        "actual": "9412cb5e8a60917ae8ab70841af30d369e79f1bc2e0e24ac3d1cf4c8dc04a4e2"
+      }
+    },
+    {
+      "code": "LOCKED_SHA_SET_EXACT",
+      "result": "PASS",
+      "evidence": {
+        "expected": [
+          "L0_全书层/全书总纲.md",
+          "L1_卷层/V01_当前卷.md",
+          "L1_卷层/V02_下一卷.md",
+          "L1_卷层/V03_远期方向.md",
+          "工程元数据/FIRST_100K_STORY_ENGINE.json"
+        ],
+        "actual": [
+          "L0_全书层/全书总纲.md",
+          "L1_卷层/V01_当前卷.md",
+          "L1_卷层/V02_下一卷.md",
+          "L1_卷层/V03_远期方向.md",
+          "工程元数据/FIRST_100K_STORY_ENGINE.json"
+        ]
+      }
+    },
+    {
+      "code": "CURRENT_VOLUME_POINTER_EXISTS",
+      "result": "PASS",
+      "evidence": "L1_卷层/CURRENT_VOLUME.json"
+    },
+    {
+      "code": "CURRENT_VOLUME_POINTER_PROJECT_WORKFLOW_VERSION",
+      "result": "PASS",
+      "evidence": {
+        "pointer": "4.2.0",
+        "planning": "4.2.0",
+        "effective": "4.2.0"
+      }
+    },
+    {
+      "code": "CURRENT_VOLUME_PLAN_EXISTS",
+      "result": "PASS",
+      "evidence": "L1_卷层/V01_当前卷.md"
+    },
+    {
+      "code": "CURRENT_VOLUME_HUMAN_LOCKED",
+      "result": "PASS",
+      "evidence": "HUMAN_CONFIRMED_LOCKED"
+    },
+    {
+      "code": "CURRENT_VOLUME_REF_IN_MASTER_LOCK",
+      "result": "PASS",
+      "evidence": "L1_卷层/V01_当前卷.md"
+    },
+    {
+      "code": "CURRENT_VOLUME_CHAPTER_COVERAGE_CONTINUOUS",
+      "result": "PASS",
+      "evidence": {
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "actual": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "code": "CURRENT_VOLUME_TARGET_LENGTH_COMPLETE",
+      "result": "PASS",
+      "evidence": {}
+    },
+    {
+      "code": "FUTURE_VOLUME_PLAN_EXISTS:V03",
+      "result": "PASS",
+      "evidence": "L1_卷层/V03_远期方向.md"
+    },
+    {
+      "code": "FUTURE_VOLUME_DETAIL_LEVEL_ACCEPTED:V03",
+      "result": "PASS",
+      "evidence": "DIRECTION_ONLY_LOCK"
+    },
+    {
+      "code": "CURRENT_VOLUME_NOT_TERMINAL_WITH_KNOWN_NEXT_VOLUME",
+      "result": "PASS",
+      "evidence": false
+    },
+    {
+      "code": "NEXT_VOLUME_PLAN_EXISTS",
+      "result": "PASS",
+      "evidence": "L1_卷层/V02_下一卷.md"
+    },
+    {
+      "code": "NEXT_VOLUME_DETAIL_LEVEL_ACCEPTED",
+      "result": "PASS",
+      "evidence": "GROUP_LEVEL_LOCK"
+    },
+    {
+      "code": "NEXT_VOLUME_REF_FOLLOWS_CURRENT",
+      "result": "PASS",
+      "evidence": {
+        "expected": "L1_卷层/V02_下一卷.md",
+        "actual": "L1_卷层/V02_下一卷.md"
+      }
+    },
+    {
+      "code": "FUTURE_VOLUME_REFS_EXACT",
+      "result": "PASS",
+      "evidence": {
+        "expected": [
+          "L1_卷层/V03_远期方向.md"
+        ],
+        "actual": [
+          "L1_卷层/V03_远期方向.md"
+        ]
+      }
+    },
+    {
+      "code": "CURRENT_VOLUME_STORY_STAGES_EXIST",
+      "result": "PASS",
+      "evidence": [
+        "V01_STAGE01.json",
+        "V01_STAGE02.json"
+      ]
+    },
+    {
+      "code": "SEVEN_STEP_COMPLETE:V01_STAGE01.json",
+      "result": "PASS",
+      "evidence": []
+    },
+    {
+      "code": "READER_EXPERIENCE_COMPLETE:V01_STAGE01.json",
+      "result": "PASS",
+      "evidence": {
+        "ref": "L2_读者体验/V01_STAGE01.json",
+        "errors": []
+      }
+    },
+    {
+      "code": "SEVEN_STEP_COMPLETE:V01_STAGE02.json",
+      "result": "PASS",
+      "evidence": []
+    },
+    {
+      "code": "READER_EXPERIENCE_COMPLETE:V01_STAGE02.json",
+      "result": "PASS",
+      "evidence": {
+        "ref": "L2_读者体验/V01_STAGE02.json",
+        "errors": []
+      }
+    },
+    {
+      "code": "STORY_STAGE_COVERAGE_EQUALS_CURRENT_VOLUME",
+      "result": "PASS",
+      "evidence": {
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "actual": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    }
+  ],
+  "blocking_codes": [],
+  "legacy_full_detail_superset_accepted": true,
+  "migrated_existing_project": false
+}
+{
+  "result": "PASS",
+  "mode": "CURRENT_PROJECT",
+  "project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "project_path": "novels/新书立项_20261003",
+  "project_workflow_version": "4.2.0",
+  "target_workflow_version": "4.2.0",
+  "active_project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "workflow_version": "4.2.0"
+}
+{
+  "result": "PASS",
+  "workflow_version": "4.2.0",
+  "ruleset_id": "NOVEL_WORKFLOW_4_2_0_AGY_EFFECTIVE_RULESET_20260930",
+  "entry_model": "VERSION_TO_WORKFLOW_CURRENT",
+  "active_project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "project_phase": "P7_CHAPTER_PRODUCTION",
+  "project_workflow_version": "4.2.0",
+  "new_project_quality_family": true,
+  "validated_components": [
+    "target_native_agy_execution_authority",
+    "active_github_actions_allowlist",
+    "routing_and_ruleset_closure",
+    "quality_authority_consistency",
+    "long_batch_execution_policy",
+    "server_integration_contracts",
+    "workflow_migration_precheck",
+    "layout",
+    "phase_gates",
+    "project_state",
+    "character_name_registry_and_diversity_gate",
+    "longform_opening_traction",
+    "rolling_plan"
+  ],
+  "compatibility_skips": [],
+  "compatibility_note": "Historical prose and receipts remain immutable records, but 4.x projects with existing formal prose must pass current-policy exact-byte rebaseline before new production; old quality PASS does not automatically carry across a quality-policy epoch."
+}
