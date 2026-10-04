@@ -4,9 +4,9 @@
   "upstream_commit": "40d582a0704132fccb411de68c5a44f68f52f191",
   "upstream_remote_main_verified": true,
   "target_version": "4.2.0",
-  "stage": "P4_P5_ORIGINAL_FULL_MASTER_GATE_PASS_P6_OFFLINE_PACKAGE_PENDING",
+  "stage": "P6_ACTUAL_NATIVE_OFFLINE_PUBLICATION_PACKAGE_RUNNING",
   "assets_count": 285,
-  "next_action": "PREPARE_NATIVE_OFFLINE_PUBLICATION_PACKAGE_BEFORE_CHAPTER_PRODUCTION",
+  "next_action": "READ_ACTUAL_NATIVE_PUBLICATION_PACKAGE_VALIDATE_SYNOPSIS_TAGS_AND_CONFIRM_OFFLINE_ONLY",
   "completion_requirements": [
     "fresh migration from pinned upstream",
     "all samples and teardown data preserved with hashes",
@@ -358,5 +358,13 @@
     "initial_format_failure": "FAIL_NON_BARE_JSON_PLANNING_ONLY_OUTER_FENCE_NORMALIZED",
     "operator_hold_ref": "novels/新书立项_20261003/audits/P5_INITIAL_CARDS_OPERATOR_HOLD.json",
     "full_master_gate": "PASS"
+  },
+  "native_p6": {
+    "status": "ACTUAL_NATIVE_OFFLINE_PACKAGE_RUNNING",
+    "session_id": 15790,
+    "runner": "/root/.local/state/gemini-novel-rebuild/run-p6-native-offline-publication.py",
+    "public_upload_authorized": false,
+    "author_account_bound": false,
+    "package_confirmed": false
   }
 }
