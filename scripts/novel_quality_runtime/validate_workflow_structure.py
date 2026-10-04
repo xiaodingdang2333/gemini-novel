@@ -265,8 +265,9 @@ def main() -> None:
     forbidden_patterns = [r"workflow/v2\.2-LTS", r"validate_v16", r"V2_2_LTS_EFFECTIVE_RULESET", r"V16_SINGLE_DYNAMIC_SOURCE"]
     forbidden_hits = []
     self_path = Path(__file__).resolve()
+    target_self_path = (root / "scripts/novel_quality_runtime/validate_workflow_structure.py").resolve()
     for path in dict.fromkeys(authoritative_paths):
-        if path.resolve() == self_path:
+        if path.resolve() in {self_path, target_self_path}:
             continue
         if not path.is_file() or path.suffix.lower() not in {".json", ".md", ".py", ".yml", ".yaml"}:
             continue

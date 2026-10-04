@@ -53,7 +53,18 @@ def prewrite_plan(project: Path, state: dict, chapter: str) -> dict:
             raise ValueError(f"AUTHOR_PREWRITE_PLAN_REF_INVALID:{key}")
         sources[key] = {"ref": ref, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
     number = int(chapter[2:])
-    row = parse_plan_chapters(project / sources["current_volume_ref"]["ref"]).get(number)
+    volume_path = project / sources["current_volume_ref"]["ref"]
+    if volume_path.suffix.lower() == ".json":
+        pointer = json.loads(volume_path.read_text(encoding="utf-8-sig"))
+        plan_ref = (pointer.get("current_volume") or {}).get("plan_ref")
+        if not isinstance(plan_ref, str) or not plan_ref:
+            raise ValueError("AUTHOR_CURRENT_VOLUME_PLAN_REF_MISSING")
+        volume_path = (project / plan_ref).resolve()
+        if not volume_path.is_relative_to(project.resolve()) or not volume_path.is_file():
+            raise ValueError("AUTHOR_CURRENT_VOLUME_PLAN_REF_INVALID")
+        sources["current_volume_plan_ref"] = {
+            "ref": plan_ref, "sha256": hashlib.sha256(volume_path.read_bytes()).hexdigest()}
+    row = parse_plan_chapters(volume_path).get(number)
     if not row or not str(row.get("summary") or "").strip():
         raise ValueError("AUTHOR_CHAPTER_NOT_IN_CURRENT_VOLUME_PLAN")
     stage = json.loads((project / sources["current_story_stage_ref"]["ref"]).read_text(encoding="utf-8-sig"))
