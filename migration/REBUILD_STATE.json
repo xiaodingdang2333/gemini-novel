@@ -4,9 +4,9 @@
   "upstream_commit": "40d582a0704132fccb411de68c5a44f68f52f191",
   "upstream_remote_main_verified": true,
   "target_version": "4.2.0",
-  "stage": "P4_MASTER_CONFIRMED_P5_NATIVE_STAGES_RUNNING_FULL_GATE_PENDING",
+  "stage": "P5_ACTUAL_NATIVE_STAGE_CARDS_CORRECTION_RUNNING",
   "assets_count": 285,
-  "next_action": "READ_NATIVE_TWO_STAGES_AND_READER_EXPERIENCES_CONFIRM_THEN_FULL_MASTER_GATE",
+  "next_action": "READ_ACTUAL_P5_REPAIR_VERIFY_LOCKED_MASTER_ALIGNMENT_THEN_CONFIRM_STAGES",
   "completion_requirements": [
     "fresh migration from pinned upstream",
     "all samples and teardown data preserved with hashes",
@@ -299,7 +299,7 @@
     "review_result_path": "/root/.local/state/gemini-novel-rebuild/p4-isolated-plan-review-result.json",
     "review_session_id": 37731,
     "master_plan_locked": true,
-    "current_session_id": 95589,
+    "current_session_id": 77161,
     "planning_model": "gemini-3.1-pro-high",
     "isolated_review_model_unchanged": "gemini-3.1-pro-high",
     "runtime_pin_restored_and_immutable": true,
@@ -352,8 +352,10 @@
     "observed_at": "2026-10-04T08:04:18.160037+00:00"
   },
   "native_p5": {
-    "status": "ACTUAL_NATIVE_TWO_STAGES_RUNNING",
-    "session_id": 95589,
-    "stages_locked": false
+    "status": "INITIAL_CARDS_HELD_ACTUAL_NATIVE_REPAIR_RUNNING",
+    "session_id": 77161,
+    "stages_locked": false,
+    "initial_format_failure": "FAIL_NON_BARE_JSON_PLANNING_ONLY_OUTER_FENCE_NORMALIZED",
+    "operator_hold_ref": "novels/新书立项_20261003/audits/P5_INITIAL_CARDS_OPERATOR_HOLD.json"
   }
 }
