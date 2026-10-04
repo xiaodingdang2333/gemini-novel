@@ -4,9 +4,9 @@
   "upstream_commit": "40d582a0704132fccb411de68c5a44f68f52f191",
   "upstream_remote_main_verified": true,
   "target_version": "4.2.0",
-  "stage": "P4_LIMITED_ACTION_FULL_PLAN_ACTUAL_INDEPENDENT_REVIEW_RUNNING",
+  "stage": "P4_MASTER_CONFIRMED_P5_NATIVE_STAGES_RUNNING_FULL_GATE_PENDING",
   "assets_count": 285,
-  "next_action": "READ_FULL_REVIEW_WITH_EXPLICIT_LATER_ACTION_EVIDENCE_THEN_OPERATOR_MASTER_DECISION",
+  "next_action": "READ_NATIVE_TWO_STAGES_AND_READER_EXPERIENCES_CONFIRM_THEN_FULL_MASTER_GATE",
   "completion_requirements": [
     "fresh migration from pinned upstream",
     "all samples and teardown data preserved with hashes",
@@ -290,7 +290,7 @@
     "name_pool_status": "REAL_COLLISION_SCAN_REGISTERED_AND_DELEGATE_CONFIRMED"
   },
   "native_p4": {
-    "status": "LIMITED_ACTION_NATIVE_REPAIR_COMPOSED_INDEPENDENT_FULL_REVIEW_RUNNING",
+    "status": "MASTER_OPERATOR_CONFIRMED_FULL_GATE_PENDING_P5",
     "project_phase": "P4_MASTER_PLAN",
     "entry_workflow_validation": "PASS",
     "chapter_production_authorized": false,
@@ -298,8 +298,8 @@
     "revision_ref": "novels/新书立项_20261003/工程元数据/P4_NATIVE_MASTER_ACTUAL_REVISION_PENDING_REVIEW.json",
     "review_result_path": "/root/.local/state/gemini-novel-rebuild/p4-isolated-plan-review-result.json",
     "review_session_id": 37731,
-    "master_plan_locked": false,
-    "current_session_id": 68803,
+    "master_plan_locked": true,
+    "current_session_id": 95589,
     "planning_model": "gemini-3.1-pro-high",
     "isolated_review_model_unchanged": "gemini-3.1-pro-high",
     "runtime_pin_restored_and_immutable": true,
@@ -309,7 +309,7 @@
     "author_session_terminal": "SUCCESS_BARE_JSON_SCHEMA_PASS_OBSERVED_TOOLS_ZERO",
     "operator_hold_ref": "novels/新书立项_20261003/audits/P4_SONNET_CLEAN_PROPOSAL_OPERATOR_HOLD.json",
     "prior_independent_verdict": "PASS_FOR_OPERATOR_READING",
-    "operator_decision": "HOLD_SPECIFIC_LATER_ACTION_GUARANTEES",
+    "operator_decision": "CONFIRM_MASTER_PLANNING_ONLY",
     "prior_commit_ci": {
       "commit": "724eab4e0",
       "result": "THREE_APPLICABLE_WORKFLOWS_SUCCESS",
@@ -346,9 +346,14 @@
     "flash_full_plan_accepted": false,
     "focused_action_original_interface": "FAIL_FENCED_JSON_PRESERVED",
     "focused_action_planning_normalization": "OUTER_FENCE_ONLY_VALID_SCHEMA_NO_CREATIVE_EDITS",
-    "current_runner": "/root/.local/state/gemini-novel-rebuild/run-p4-focused-limited-full-plan-isolated-review.py",
+    "current_runner": "/root/.local/state/gemini-novel-rebuild/run-p5-native-two-stages.py",
     "prior_later_session_terminal": "SUCCESS_NATIVE_ZERO_TOOLS_PLANNING_FENCE_NORMALIZED_CONTENT_HELD",
     "latest_operator_hold_ref": "novels/新书立项_20261003/audits/P4_FOCUSED_LATER_VOLUMES_OPERATOR_HOLD.json",
     "observed_at": "2026-10-04T08:04:18.160037+00:00"
+  },
+  "native_p5": {
+    "status": "ACTUAL_NATIVE_TWO_STAGES_RUNNING",
+    "session_id": 95589,
+    "stages_locked": false
   }
 }
