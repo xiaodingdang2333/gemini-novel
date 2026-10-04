@@ -4,9 +4,9 @@
   "upstream_commit": "40d582a0704132fccb411de68c5a44f68f52f191",
   "upstream_remote_main_verified": true,
   "target_version": "4.2.0",
-  "stage": "P5_ACTUAL_NATIVE_STAGE_CARDS_CORRECTION_RUNNING",
+  "stage": "P4_P5_ORIGINAL_FULL_MASTER_GATE_PASS_P6_OFFLINE_PACKAGE_PENDING",
   "assets_count": 285,
-  "next_action": "READ_ACTUAL_P5_REPAIR_VERIFY_LOCKED_MASTER_ALIGNMENT_THEN_CONFIRM_STAGES",
+  "next_action": "PREPARE_NATIVE_OFFLINE_PUBLICATION_PACKAGE_BEFORE_CHAPTER_PRODUCTION",
   "completion_requirements": [
     "fresh migration from pinned upstream",
     "all samples and teardown data preserved with hashes",
@@ -290,8 +290,8 @@
     "name_pool_status": "REAL_COLLISION_SCAN_REGISTERED_AND_DELEGATE_CONFIRMED"
   },
   "native_p4": {
-    "status": "MASTER_OPERATOR_CONFIRMED_FULL_GATE_PENDING_P5",
-    "project_phase": "P4_MASTER_PLAN",
+    "status": "MASTER_AND_STAGE_FULL_GATE_PASS",
+    "project_phase": "P6_PUBLICATION_PACKAGE",
     "entry_workflow_validation": "PASS",
     "chapter_production_authorized": false,
     "native_revision_conversation_id": "579360d4-5973-4055-851e-20c7b7f7b068",
@@ -299,7 +299,7 @@
     "review_result_path": "/root/.local/state/gemini-novel-rebuild/p4-isolated-plan-review-result.json",
     "review_session_id": 37731,
     "master_plan_locked": true,
-    "current_session_id": 77161,
+    "current_session_id": null,
     "planning_model": "gemini-3.1-pro-high",
     "isolated_review_model_unchanged": "gemini-3.1-pro-high",
     "runtime_pin_restored_and_immutable": true,
@@ -352,10 +352,11 @@
     "observed_at": "2026-10-04T08:04:18.160037+00:00"
   },
   "native_p5": {
-    "status": "INITIAL_CARDS_HELD_ACTUAL_NATIVE_REPAIR_RUNNING",
-    "session_id": 77161,
-    "stages_locked": false,
+    "status": "ACTUAL_REPAIRED_STAGES_AND_READER_CARDS_DELEGATE_CONFIRMED",
+    "session_id": null,
+    "stages_locked": true,
     "initial_format_failure": "FAIL_NON_BARE_JSON_PLANNING_ONLY_OUTER_FENCE_NORMALIZED",
-    "operator_hold_ref": "novels/新书立项_20261003/audits/P5_INITIAL_CARDS_OPERATOR_HOLD.json"
+    "operator_hold_ref": "novels/新书立项_20261003/audits/P5_INITIAL_CARDS_OPERATOR_HOLD.json",
+    "full_master_gate": "PASS"
   }
 }
