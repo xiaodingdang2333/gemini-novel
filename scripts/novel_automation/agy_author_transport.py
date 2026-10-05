@@ -91,7 +91,19 @@ def trajectory_snapshot(path: Path) -> dict:
         for i, t, s, e, p in rows]}
 
 
-def verify_current_turn(raw: str, before: dict, after: dict, conversation: str) -> dict:
+def archive_trajectory(path: Path, target: Path) -> dict:
+    """Preserve every native historical row before the next user message."""
+    if not path.is_file() or path.is_symlink() or target.exists():
+        raise ValueError("AUTHOR_NATIVE_HISTORY_BACKUP_UNAVAILABLE")
+    with sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True) as source:
+        with sqlite3.connect(target) as backup:
+            source.backup(backup)
+    target.chmod(0o400)
+    return trajectory_snapshot(target)
+
+
+def verify_current_turn(raw: str, before: dict, after: dict, conversation: str,
+                        history_backup: Path | None = None) -> dict:
     events = [json.loads(line) for line in raw.splitlines() if line.strip()]
     if not events or events[0].get("event") != "init" or events[-1].get("event") != "result":
         raise ValueError("AUTHOR_CURRENT_TURN_BOUNDARY_INVALID")
@@ -111,8 +123,25 @@ def verify_current_turn(raw: str, before: dict, after: dict, conversation: str) 
         raise ValueError("AUTHOR_CURRENT_TURN_ERROR_NOT_PROVEN_HISTORICAL")
     previous = {row["index"]: row for row in before["rows"]}
     current = {row["index"]: row for row in after["rows"]}
-    if any(current.get(index) != row for index, row in previous.items()):
-        raise ValueError("AUTHOR_NATIVE_HISTORY_CHANGED")
+    fresh = [row for row in after["rows"] if row["index"] > before["last_index"]]
+    changed = [index for index, row in previous.items() if current.get(index) != row]
+    cleared = []
+    if changed:
+        # Pinned native protobuf: DONE=3, CLEARED=5. Its checkpoint marks old
+        # context cleared; archive those rows rather than changing the live DB.
+        if (history_backup is None or not history_backup.is_file()
+                or trajectory_snapshot(history_backup) != before
+                or not any(row["type"] == 23 and row["status"] == 3 for row in fresh)):
+            raise ValueError("AUTHOR_NATIVE_HISTORY_CHANGED")
+        for index in changed:
+            old_row, new_row = previous[index], current.get(index)
+            if (not new_row or old_row["type"] not in {14, 15, 101, 23}
+                    or new_row["type"] != old_row["type"]
+                    or old_row["status"] not in {3, 5} or new_row["status"] != 5
+                    or old_row["has_error_details"] or new_row["has_error_details"]
+                    or old_row["quota_error"] or new_row["quota_error"]):
+                raise ValueError("AUTHOR_NATIVE_HISTORY_CHANGED")
+            cleared.append(index)
     steps: dict[int, dict] = {}
     text = ""
     for event in events[1:-1]:
@@ -127,7 +156,6 @@ def verify_current_turn(raw: str, before: dict, after: dict, conversation: str) 
         steps[index] = step
         if step.get("step_type") == "agent_response":
             text += step.get("text_delta", "")
-    fresh = [row for row in after["rows"] if row["index"] > before["last_index"]]
     if not fresh or set(steps) != {row["index"] for row in fresh}:
         raise ValueError("AUTHOR_CURRENT_TURN_TRAJECTORY_MISMATCH")
     codes = {"user_input": 14, "system_message": 101, "checkpoint": 23, "agent_response": 15}
@@ -143,21 +171,30 @@ def verify_current_turn(raw: str, before: dict, after: dict, conversation: str) 
         raise ValueError("AUTHOR_CURRENT_TURN_RESPONSE_MISMATCH")
     return {"native_current_turn_state": "DONE", "cumulative_cli_status": "ERROR",
             "historical_error_indices": [row["index"] for row in old],
-            "current_native_indices": sorted(steps), "history_unchanged": True,
+            "current_native_indices": sorted(steps), "history_unchanged": not cleared,
+            "historical_error_unchanged": True,
+            "native_checkpoint_cleared_old_indices": cleared,
+            "history_backup_ref": str(history_backup) if history_backup else None,
+            "history_backup_sha256": hashlib.sha256(history_backup.read_bytes()).hexdigest() if history_backup else None,
             "raw_sha256": hashlib.sha256(raw.encode()).hexdigest()}
 
 
 def run_stream_turn(command: list[str], prompt: str, **kwargs) -> tuple[dict, str]:
     before = None
+    history_backup = None
     conversation = command[command.index("--conversation") + 1] if "--conversation" in command else None
     raw_path = kwargs.get("raw_path")
     if conversation and "/" not in conversation and ".." not in conversation:
         db_path = Path.home() / ".gemini/antigravity-cli/conversations" / (conversation + ".db")
     def capture():
-        nonlocal before
+        nonlocal before, history_backup
         if conversation and "/" not in conversation and ".." not in conversation:
             try:
-                before = trajectory_snapshot(db_path)
+                if raw_path:
+                    history_backup = Path(raw_path).with_suffix(".before-user-history.sqlite3")
+                    before = archive_trajectory(db_path, history_backup)
+                else:
+                    before = trajectory_snapshot(db_path)
                 if raw_path:
                     safe = [{k: v for k, v in row.items() if k != "quota_error"}
                             for row in before["rows"]]
@@ -179,7 +216,7 @@ def run_stream_turn(command: list[str], prompt: str, **kwargs) -> tuple[dict, st
             p = Path(raw_path).with_suffix(".after-user-trajectory.json")
             p.write_text(json.dumps({"last_index": after["last_index"], "rows": safe}, indent=2) + "\n")
             p.chmod(0o600)
-        proof = verify_current_turn(raw, before, after, conversation)
+        proof = verify_current_turn(raw, before, after, conversation, history_backup)
         proof_path = Path(raw_path).with_suffix(".current-turn-proof.json")
         proof_path.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + "\n")
         proof_path.chmod(0o600)
