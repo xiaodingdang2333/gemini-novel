@@ -170,3 +170,33 @@ class NativeCheckpointArchiveTests(CurrentTurnProofTests):
                 events,before,after,source,backup=self.clear_fixture(folder)
                 after['rows'][-2]['type']=17 if fresh_error else 101
                 with self.assertRaises(ValueError):verify_current_turn(self.raw(events),before,after,'same',backup)
+
+    def test_native_error_trace_clearing_preserves_identity_and_archive(self):
+        import sqlite3,hashlib
+        from scripts.novel_automation.agy_author_transport import archive_trajectory,native_quota_error_identity
+        def varint(value):
+            out=bytearray()
+            while value>127:out.append((value&127)|128);value>>=7
+            out.append(value);return bytes(out)
+        def field(number,data):return varint((number<<3)|2)+varint(len(data))+data
+        def error_payload(message,trace):
+            inner=field(1,message)+field(2,b'RESOURCE_EXHAUSTED (code 429): '+message)
+            if trace:inner+=field(3,b'original HTTP trace')+field(10,b'metadata1')+field(10,b'metadata2')
+            return field(24,field(3,inner))
+        with tempfile.TemporaryDirectory() as folder:
+            events,before,after,source,backup=self.clear_fixture(folder)
+            message=events[-1]['result']['error'].encode();original=error_payload(message,True);cleared=error_payload(message,False)
+            with sqlite3.connect(source) as db:db.execute('UPDATE steps SET step_payload=? WHERE idx=42',(original,))
+            backup.unlink();before=archive_trajectory(source,backup)
+            after['rows'][1].update(status=5,payload_sha256=hashlib.sha256(cleared).hexdigest(),quota_error=cleared,quota_error_identity=native_quota_error_identity(cleared))
+            proof=verify_current_turn(self.raw(events),before,after,'same',backup)
+            self.assertFalse(proof['historical_error_unchanged'])
+            self.assertTrue(proof['historical_error_identity_unchanged'])
+            self.assertEqual(proof['native_checkpoint_cleared_error_indices'],[42])
+            after['rows'][1]['quota_error_identity']=native_quota_error_identity(error_payload(b'Individual quota reached. Resets in 5h.',False))
+            with self.assertRaises(ValueError):verify_current_turn(self.raw(events),before,after,'same',backup)
+
+    def test_missing_or_malformed_native_error_identity_is_never_trusted(self):
+        from scripts.novel_automation.agy_author_transport import native_quota_error_identity
+        for payload in [b'',b'Individual quota reached. Resets in 2h.',b'\xc2\x01\xff']:
+            self.assertIsNone(native_quota_error_identity(payload))
