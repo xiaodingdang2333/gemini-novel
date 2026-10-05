@@ -216,3 +216,31 @@ class PromotionPrerequisiteTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'FORMAL_BOUNDARY_MISMATCH'):
                     author_turn(source_repo=runner,runner_root=runner,project_id='BOOK',instruction='fixture')
                 native.assert_not_called()
+
+class FirstThreeCheckpointTests(unittest.TestCase):
+    def test_ch004_cannot_skip_voice_and_opening_payoff(self):
+        from scripts.novel_automation.agy_author_session import validate_first_three_before_ch004
+        with tempfile.TemporaryDirectory() as td:
+            with self.assertRaisesRegex(ValueError,'FIRST_THREE_GATE_MISSING_BEFORE_CH004'):
+                validate_first_three_before_ch004(Path(td),'BOOK',[])
+
+    def test_changed_first_three_bytes_invalidate_checkpoint(self):
+        from scripts.novel_automation.agy_author_session import validate_first_three_before_ch004
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td);(p/'工程元数据/开局审计').mkdir(parents=True)
+            voice={'schema_version':'1.0','project_id':'BOOK','status':'LOCKED','source_range':'CH001_CH003',
+                   'narrative_distance':'fixture narrative distance','explanation_boundary':'fixture explanation boundary',
+                   'character_observation_differences':{'角色':'fixture observation'},'dialogue_boundaries':{'角色':{}},
+                   'forbidden_generic_patterns':['fixture pattern one','fixture pattern two','fixture pattern three'],
+                   'locked_at':'2026-10-05T00:00:00Z'}
+            (p/'工程元数据/BOOK_VOICE_CARD.json').write_text(json.dumps(voice))
+            rows=[{'chapter':f'CH{i:03d}','draft_sha256':str(i)*64} for i in range(1,4)]
+            audit={'project_id':'BOOK','workflow_version':'4.2.0','status':'PASS',
+                   'first_three_chapter_payoff':{'status':'PASS','core_selling_point_materially_demonstrated':True,
+                     'at_least_one_real_cognition_or_situation_change':True,'opening_promise_not_abandoned':True},
+                   'audited_chapter_sha256':{r['chapter']:r['draft_sha256'] for r in rows}}
+            (p/'工程元数据/开局审计/LONGFORM_OPENING_AUDIT.json').write_text(json.dumps(audit))
+            validate_first_three_before_ch004(p,'BOOK',rows)
+            rows[0]['draft_sha256']='f'*64
+            with self.assertRaisesRegex(ValueError,'EXACT_DRAFT_SHA_MISMATCH'):
+                validate_first_three_before_ch004(p,'BOOK',rows)

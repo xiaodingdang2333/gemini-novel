@@ -153,6 +153,31 @@ def validate_production_prerequisites(project: Path, project_id: str, state: dic
         raise ValueError("AUTHOR_PRODUCTION_PREREQUISITES_INVALID:" + ";".join(errors))
 
 
+def validate_first_three_before_ch004(project: Path, project_id: str, rows: list[dict]) -> None:
+    """Keep the original opening payoff and voice lock before writing chapter four."""
+    voice_path = project / "工程元数据/BOOK_VOICE_CARD.json"
+    audit_path = project / "工程元数据/开局审计/LONGFORM_OPENING_AUDIT.json"
+    for path in (voice_path, audit_path):
+        if not path.is_file():
+            raise ValueError(f"AUTHOR_FIRST_THREE_GATE_MISSING_BEFORE_CH004:{path.name}")
+    voice = json.loads(voice_path.read_text(encoding="utf-8-sig"))
+    schema = Path(__file__).resolve().parents[2] / "workflow/current/BOOK_VOICE_CARD.schema.json"
+    jsonschema.validate(voice, json.loads(schema.read_text(encoding="utf-8-sig")))
+    audit = json.loads(audit_path.read_text(encoding="utf-8-sig"))
+    payoff = audit.get("first_three_chapter_payoff") or {}
+    if (voice.get("project_id") != project_id or audit.get("project_id") != project_id
+            or audit.get("workflow_version") != "4.2.0" or audit.get("status") != "PASS"
+            or payoff.get("status") != "PASS"
+            or any(payoff.get(field) is not True for field in (
+                "core_selling_point_materially_demonstrated",
+                "at_least_one_real_cognition_or_situation_change", "opening_promise_not_abandoned"))):
+        raise ValueError("AUTHOR_FIRST_THREE_PAYOFF_OR_VOICE_NOT_PASS")
+    expected = {row["chapter"]: row["draft_sha256"] for row in rows[:3]}
+    if (set(expected) != {"CH001", "CH002", "CH003"}
+            or audit.get("audited_chapter_sha256") != expected):
+        raise ValueError("AUTHOR_FIRST_THREE_AUDIT_EXACT_DRAFT_SHA_MISMATCH")
+
+
 def context_packet(project: Path, marker: dict, rows: list[dict]) -> dict:
     files: dict[str, str] = {}
     planning_dirs = {"L0_全书", "L0_全书层", "L1_卷层", "L2_故事阶段", "L2_读者体验",
@@ -232,6 +257,8 @@ def _author_turn(*, source_repo: Path, runner_root: Path, project_id: str, instr
     else:
         index = len(rows)
         chapter = marker["expected_chapters"][index]
+    if chapter == "CH004" and not revise_chapter and marker.get("base_approved_until") == 0:
+        validate_first_three_before_ch004(project, project_id, rows)
     # The source phase/planning gates remain prerequisites, not author claims.
     preflight = subprocess.run([
         sys.executable, str(source_repo / "scripts/novel_quality_runtime/validate_workflow.py"),
