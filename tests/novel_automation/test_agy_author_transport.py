@@ -78,13 +78,17 @@ class CurrentTurnProofTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify_current_turn(self.raw(events), before, after, "same")
 
+    def fail_after_init(self, kwargs):
+        kwargs["on_init"]()
+        raise ValueError("AGY_STREAM_EMPTY_OR_FAILED_RESULT")
+
     def test_transport_keeps_native_error_and_writes_proof(self):
         events, before, after = self.fixture()
         with tempfile.TemporaryDirectory() as folder:
             raw_path = Path(folder) / "raw.ndjson"
             raw_path.write_text(self.raw(events))
             with patch("scripts.novel_automation.agy_author_transport.trajectory_snapshot", side_effect=[before, after]), \
-                 patch("scripts.novel_automation.agy_author_transport.strict_turn", side_effect=ValueError("AGY_STREAM_EMPTY_OR_FAILED_RESULT")):
+                 patch("scripts.novel_automation.agy_author_transport.strict_turn", side_effect=lambda *a, **k: self.fail_after_init(k)):
                 result, raw = run_stream_turn(["agy", "--conversation", "same"], "prompt", raw_path=raw_path)
             self.assertEqual(result["status"], "ERROR")
             self.assertEqual(result["native_current_turn_state"], "DONE")
@@ -97,3 +101,24 @@ class CurrentTurnProofTests(unittest.TestCase):
              patch("scripts.novel_automation.agy_author_transport.strict_turn", side_effect=ValueError("AGY_STREAM_PROTOCOL_ERROR")):
             with self.assertRaisesRegex(ValueError, "AGY_STREAM_PROTOCOL_ERROR"):
                 run_stream_turn(["agy", "--conversation", "same"], "prompt", raw_path=Path("unused"))
+
+
+class InitSnapshotOrderingTests(unittest.TestCase):
+    def test_snapshot_precedes_user_content_and_preserves_full_unicode(self):
+        import sys, hashlib
+        from scripts.novel_automation.agy_author_transport import strict_turn
+        with tempfile.TemporaryDirectory() as folder:
+            marker=Path(folder)/'snapshot'; raw_path=Path(folder)/'raw.ndjson'
+            prompt='原生正文中文'*2500+'🌙'
+            program="""import sys,json,hashlib
+from pathlib import Path
+print(json.dumps({'event':'init','conversation_id':'same','init':{}}),flush=True)
+user=json.loads(sys.stdin.readline())
+assert Path(sys.argv[1]).exists()
+text=''.join(v['text'] for v in user['message']['content'])
+assert hashlib.sha256(text.encode()).hexdigest()==sys.argv[2]
+print(json.dumps({'event':'result','result':{'conversation_id':'same','status':'SUCCESS','response':'ok'}}),flush=True)
+"""
+            result,raw=strict_turn([sys.executable,'-c',program,str(marker),hashlib.sha256(prompt.encode()).hexdigest()],prompt,timeout=10,raw_path=raw_path,on_init=lambda:marker.write_text('before-input'))
+            self.assertEqual(result['status'],'SUCCESS')
+            self.assertEqual(raw,raw_path.read_text())
