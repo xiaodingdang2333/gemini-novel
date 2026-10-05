@@ -443,7 +443,9 @@ def validate_package(*, workspace: Path, marker: dict[str, Any]) -> tuple[dict[s
         reasons.extend(_validate_fact_delta(row.get("fact_delta"), chapter))
         draft_paths.append(path)
 
-    status_lines = _git(workspace, "-c", "core.quotePath=false", "status", "--porcelain", "--untracked-files=all").splitlines()
+    # Porcelain's leading status columns are significant. _git's text mode
+    # strips the first line's leading space, shifting its path by one byte.
+    status_lines = _git(workspace, "-c", "core.quotePath=false", "status", "--porcelain", "--untracked-files=all", text=False).decode("utf-8").splitlines()
     declared_drafts = {str(row.get("draft_ref") or "") for row in rows if isinstance(row, dict)}
     project_prefix = str(marker["project_path"]).rstrip("/") + "/"
     for line in status_lines:

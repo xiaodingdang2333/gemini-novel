@@ -291,6 +291,23 @@ class ServerBatchIntakeTests(unittest.TestCase):
             self.assertEqual(reasons,[])
             self.assertEqual(len(package["chapters"]),5); self.assertEqual(len(drafts),5)
 
+    def test_modified_tracked_project_file_preserves_porcelain_status_columns(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            repo, _, _ = self.make_repo(root)
+            marker = prepare_workspace(source_repo=repo, runner_root=root / "runner", project_id="BOOK-1")
+            workspace = Path(marker["workspace"])
+            self.write_batch(workspace, marker)
+            project = workspace / marker["project_path"]
+            # Make an allowed tracked planning file the first status row.
+            tracked = project / "00_PLANNING.md"
+            tracked.write_text("before", encoding="utf-8")
+            git(workspace, "add", str(tracked))
+            git(workspace, "commit", "-m", "planning fixture")
+            tracked.write_text("after", encoding="utf-8")
+            _, _, _, reasons = validate_package(workspace=workspace, marker=marker)
+            self.assertFalse(any(r.startswith("UNRELATED_WORKSPACE_CHANGE:") for r in reasons), reasons)
+
     def test_undeclared_failed_candidate_cannot_be_committed_with_approved_batch(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); repo,_,_=self.make_repo(root)
