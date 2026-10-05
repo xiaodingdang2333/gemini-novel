@@ -137,6 +137,8 @@ CURRENT_ADDITIONS = {
     "scripts/novel_automation/agy_author_session.py": "runtime",
     "scripts/novel_automation/agy_batch_intake.py": "runtime",
     "scripts/novel_automation/agy_batch_evidence.py": "runtime",
+    "scripts/novel_automation/agy_calibration_archive.py": "runtime",
+    "tests/novel_automation/test_agy_calibration_archive.py": "test",
     "tests/novel_automation/test_agy_batch_evidence.py": "test",
     "scripts/novel_quality_runtime/agy_isolated_process.py": "runtime",
     "scripts/novel_quality_runtime/isolated_agy_cli.py": "runtime",

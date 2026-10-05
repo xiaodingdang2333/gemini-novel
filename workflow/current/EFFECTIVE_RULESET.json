@@ -21,7 +21,7 @@
     "server-integration/schemas/server-write-request.schema.json",
     "server-integration/schemas/project-upload-fields.schema.json"
   ],
-  "required_rule_file_count": 252,
+  "required_rule_file_count": 254,
   "required_rule_files": [
     {
       "path": ".agents/agents/novel-author.md",
@@ -131,17 +131,22 @@
     {
       "path": "scripts/novel_automation/agy_author_session.py",
       "role": "runtime",
-      "git_blob_sha": "c145302a98b46a7e79a5e72898f0da7b578849e1"
+      "git_blob_sha": "96d595360c058a709ad538f95c7bff604c492e23"
     },
     {
       "path": "scripts/novel_automation/agy_batch_evidence.py",
       "role": "runtime",
-      "git_blob_sha": "222f8e7572490363e176e80d9cbee556b0945c63"
+      "git_blob_sha": "efe1ce336e947ec62fb35e4be9642fbc6e92c204"
     },
     {
       "path": "scripts/novel_automation/agy_batch_intake.py",
       "role": "runtime",
       "git_blob_sha": "f31508a4cc4f10143e60958a2f930e391f872103"
+    },
+    {
+      "path": "scripts/novel_automation/agy_calibration_archive.py",
+      "role": "runtime",
+      "git_blob_sha": "b9036bed7566d89396e446e722744361bacbf4ee"
     },
     {
       "path": "scripts/novel_automation/ai_texture.py",
@@ -261,7 +266,7 @@
     {
       "path": "scripts/novel_automation/server_batch_intake.py",
       "role": "runtime",
-      "git_blob_sha": "8ae506b483ace3b1c486b7ce050aa2446eefb324"
+      "git_blob_sha": "80e8b537640f8d125f39547080f390b00bf6e7e3"
     },
     {
       "path": "scripts/novel_automation/server_entrypoint.py",
@@ -356,7 +361,7 @@
     {
       "path": "scripts/novel_quality_runtime/rebuild_effective_ruleset.py",
       "role": "runtime",
-      "git_blob_sha": "44b0d58a2bb83541ebed65a880f5ef7f60c7bb6a"
+      "git_blob_sha": "2a950ed433e823fa51dfcc68137fb7b7e91073ef"
     },
     {
       "path": "scripts/novel_quality_runtime/review_evidence.py",
@@ -416,7 +421,7 @@
     {
       "path": "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
       "role": "runtime",
-      "git_blob_sha": "2c16495a58f9c2baf2f083f2dc61385ea3df3e1c"
+      "git_blob_sha": "a130a5d0e4c11e761c912fd413c28338a53dd115"
     },
     {
       "path": "scripts/novel_quality_runtime/validate_character_name_gate.py",
@@ -616,12 +621,17 @@
     {
       "path": "tests/novel_automation/test_agy_author_contract.py",
       "role": "test",
-      "git_blob_sha": "3496aafadb2c622a8219d25e7e57eafb701441cc"
+      "git_blob_sha": "88b3a6770871697bac0606edcdee8abb9c5412c0"
     },
     {
       "path": "tests/novel_automation/test_agy_batch_evidence.py",
       "role": "test",
       "git_blob_sha": "f57e6f2465516f119ef18c04b1e4a79411ba82be"
+    },
+    {
+      "path": "tests/novel_automation/test_agy_calibration_archive.py",
+      "role": "test",
+      "git_blob_sha": "d30da5e14a40431b23fb59298f9f3db0a84e450d"
     },
     {
       "path": "tests/novel_automation/test_agy_isolated_process.py",
@@ -776,7 +786,7 @@
     {
       "path": "tests/novel_automation/test_server_batch_intake.py",
       "role": "test",
-      "git_blob_sha": "6e95e855b45f4f44d4699f87240d1e088f5cb358"
+      "git_blob_sha": "33b3049366be7a66555d4659d4d6e0249486d3df"
     },
     {
       "path": "tests/novel_automation/test_server_entrypoint_stdout_contract.py",
@@ -901,7 +911,7 @@
     {
       "path": "workflow/current/CHAPTER_PIPELINE.json",
       "role": "chapter_pipeline_config",
-      "git_blob_sha": "112971f4fa801731d7a814cc143872ef140765df"
+      "git_blob_sha": "75c0a804225dd8bfe74f9843068eb80b841a7a3d"
     },
     {
       "path": "workflow/current/CHAPTER_TITLE_GATE.json",
