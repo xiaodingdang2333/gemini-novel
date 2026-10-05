@@ -4,13 +4,13 @@ import json
 import re
 import sys
 from pathlib import Path
-from scripts.novel_quality_runtime.quality_priority_length_exception import valid_quality_priority_length_exception
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts.novel_quality_runtime.quality_priority_length_exception import valid_quality_priority_length_exception
 from scripts.novel_automation.git_review_receipt import REQUIRED_DIMENSIONS, load_and_validate_receipt
 from scripts.novel_automation.quality_extensions import validate_quality_extension_evidence
 from scripts.novel_automation.workflow_400_cycle import effective_workflow_version, is_four_zero

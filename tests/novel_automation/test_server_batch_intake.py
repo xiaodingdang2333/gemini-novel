@@ -4,7 +4,7 @@ import hashlib
 import subprocess
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from pathlib import Path
 
 from scripts.novel_automation.quality_extension_common import ChapterInput, _load_chapters
@@ -12,6 +12,7 @@ from scripts.novel_automation.isolated_review import _review_profile
 from scripts.novel_automation.server_batch_intake import (
     BatchIntakeError, _classify_batch_error, _cross_window_triggers, _expected_chapters,
     _human_approval_request_path, _machine_check, _validate_human_review_briefing,
+    _refresh_native_derived_authorities,
     approve_human_gate, prepare_workspace, review_and_publish, validate_package,
 )
 
@@ -299,6 +300,84 @@ class ServerBatchIntakeTests(unittest.TestCase):
             extra.write_text("This was never declared or reviewed.",encoding="utf-8")
             _,_,_,reasons=validate_package(workspace=workspace,marker=marker)
             self.assertIn("UNDECLARED_CANDIDATE_FILE_MAY_NOT_ENTER_APPROVED_GIT:草稿/failed-unreviewed.md",reasons)
+
+    def test_title_scan_retry_recomputes_verdict_and_rejects_other_ranges(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            repo, _, _ = self.make_repo(root)
+            marker = prepare_workspace(source_repo=repo, runner_root=root / "runner", project_id="BOOK-1")
+            workspace = Path(marker["workspace"])
+            self.write_batch(workspace, marker)
+            project = workspace / marker["project_path"]
+            paths = sorted((project / "草稿").glob("CH*.md"))
+            scan_path = project / "audits/TITLE_DIRECTORY_RHYTHM_CH031_CH035.json"
+            with patch("scripts.novel_automation.server_batch_intake.scan_ai_texture",
+                       return_value={"result": "PASS", "hard_findings": []}):
+                _, _, first_reasons = _machine_check(
+                    project_root=project, draft_paths=paths, approved_until=30)
+                self.assertTrue(any(x.startswith("TITLE_DIRECTORY_STRUCTURE_CONCENTRATION")
+                                    for x in first_reasons), first_reasons)
+                scan_path.write_text(json.dumps({"blocking_reasons": []}))
+                _, _, _, package_reasons = validate_package(workspace=workspace, marker=marker)
+                self.assertEqual(package_reasons, [])
+                _, _, retry_reasons = _machine_check(
+                    project_root=project, draft_paths=paths, approved_until=30)
+                self.assertEqual(retry_reasons, first_reasons)
+                self.assertEqual(json.loads(scan_path.read_text())["blocking_reasons"], first_reasons)
+            other = project / "audits/TITLE_DIRECTORY_RHYTHM_CH001_CH005.json"
+            other.write_text("{}")
+            _, _, _, reasons = validate_package(workspace=workspace, marker=marker)
+            self.assertIn("AUTHOR_MAY_NOT_PREWRITE_SERVER_AUTHORITY:audits/" + other.name, reasons)
+
+    def test_native_derived_index_binds_blobs_and_rejects_tampered_prose(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            repo, project, _ = self.make_repo(root, approved=0)
+            state = {"project_id": "BOOK-1", "execution_owner": "antigravity", "formal_until": 5}
+            for number in range(1, 6):
+                chapter = f"CH{number:03d}"
+                prose = project / "正文" / f"{chapter}_测试.md"
+                prose.write_text("# 测试\n\n" + "正文" * 1300)
+                bundle = project / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json"
+                bundle.parent.mkdir(parents=True)
+                bundle.write_text(json.dumps({
+                    "result": "PASS", "formal_ref": prose.relative_to(project).as_posix(),
+                    "formal_utf8_sha256": hashlib.sha256(prose.read_bytes()).hexdigest(),
+                }))
+            with patch("scripts.novel_automation.agy_batch_evidence.validate_formal_batches", return_value=[]), \
+                 patch("scripts.novel_automation.server_batch_intake.subprocess.run",
+                       return_value=Mock(returncode=0, stdout="", stderr="")) as numeric:
+                _refresh_native_derived_authorities(
+                    source_repo=repo, workspace=repo, project_root=project, state=state)
+                index_path = project / "工程元数据/EVIDENCE_INDEX.json"
+                index_bytes = index_path.read_bytes()
+                index = json.loads(index_bytes)
+                continuity = json.loads((project / "工程元数据/CONTINUITY_STATE.json").read_text())
+                self.assertEqual(index["formal_until"], 5)
+                self.assertEqual(len(index["chapters"]), 5)
+                self.assertEqual(continuity["formal_until"], 5)
+                self.assertEqual(continuity["continuity_inputs"]["evidence_index_sha256"],
+                                 hashlib.sha256(index_bytes).hexdigest())
+                self.assertIn("--write-manifest", numeric.call_args.args[0])
+                first = project / index["chapters"][0]["formal_path"]
+                first.write_text(first.read_text() + "未审核变更")
+                with self.assertRaisesRegex(BatchIntakeError, "NATIVE_INDEX_FORMAL_BUNDLE_MISMATCH"):
+                    _refresh_native_derived_authorities(
+                        source_repo=repo, workspace=repo, project_root=project, state=state)
+                self.assertEqual(index_path.read_bytes(), index_bytes)
+
+    def test_native_derived_authorities_cannot_turn_failed_review_into_pass(self):
+        with tempfile.TemporaryDirectory() as td:
+            project = Path(td)
+            with patch("scripts.novel_automation.agy_batch_evidence.validate_formal_batches",
+                       return_value=["INDEPENDENT_REVIEW_NOT_PASS"]), \
+                 patch("scripts.novel_automation.server_batch_intake.subprocess.run") as numeric:
+                with self.assertRaisesRegex(BatchIntakeError, "NATIVE_DERIVED_AUTHORITIES_EVIDENCE_INVALID"):
+                    _refresh_native_derived_authorities(
+                        source_repo=project, workspace=project, project_root=project,
+                        state={"execution_owner": "antigravity", "formal_until": 5})
+                numeric.assert_not_called()
+                self.assertFalse((project / "工程元数据/EVIDENCE_INDEX.json").exists())
 
     def test_chinese_hanzi_minimum_is_independent_of_upstream_character_minimum(self):
         with tempfile.TemporaryDirectory() as td:

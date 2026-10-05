@@ -135,9 +135,26 @@ def validate_production_prerequisites(project: Path, project_id: str, state: dic
     """Reject a batch which can write prose but cannot later review or merge it."""
     manifest_path = project / "工程元数据/AUTOMATION_MANIFEST.json"
     memory_path = project / "工程元数据/长期记忆.json"
-    for path in (manifest_path, memory_path):
+    publication_path = project / "工程元数据/PUBLICATION_PACKAGE.json"
+    publication_lock_path = project / "工程元数据/PUBLICATION_PACKAGE_LOCK.json"
+    for path in (manifest_path, memory_path, publication_path, publication_lock_path):
         if not path.is_file():
             raise ValueError(f"AUTHOR_PRODUCTION_PREREQUISITE_MISSING:{path.name}")
+    publication = json.loads(publication_path.read_text(encoding="utf-8-sig"))
+    publication_lock = json.loads(publication_lock_path.read_text(encoding="utf-8-sig"))
+    if (publication_lock.get("project_id") != project_id
+            or publication_lock.get("status") not in {"LOCKED", "HUMAN_CONFIRMED_LOCKED"}
+            or publication_lock.get("package_sha256") != hashlib.sha256(publication_path.read_bytes()).hexdigest()
+            or publication.get("human_confirmed") is not True):
+        raise ValueError("AUTHOR_PUBLICATION_LOCK_NOT_BOUND_TO_CONFIRMED_PACKAGE")
+    files = publication_lock.get("confirmed_file_sha256") or {}
+    if files != (publication.get("confirmed_file_sha256") or {}):
+        raise ValueError("AUTHOR_PUBLICATION_LOCK_FILES_NOT_BOUND")
+    for ref, expected_sha in files.items():
+        path = project / ref
+        if (Path(ref).is_absolute() or ".." in Path(ref).parts or path.is_symlink()
+                or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected_sha):
+            raise ValueError(f"AUTHOR_CONFIRMED_PUBLICATION_FILE_CHANGED:{ref}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
     schema_path = Path(__file__).resolve().parents[2] / "workflow/current/AUTOMATION_MANIFEST.schema.json"
     jsonschema.validate(manifest, json.loads(schema_path.read_text(encoding="utf-8-sig")))

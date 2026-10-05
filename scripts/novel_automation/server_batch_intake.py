@@ -16,7 +16,7 @@ from .ai_texture import scan_ai_texture
 from .chapter_title_gate import analyze_directory_rhythm
 from .isolated_review_resilience import run_resilient_isolated_review
 from .project_requirements import collect_project_requirements
-from .quality_extension_common import ChapterInput, _load_chapters
+from .quality_extension_common import ChapterInput, _canonical_sha256, _load_chapters
 from .workflow_400_cycle import merge_working_memory
 from .promotion_finalize import _state_after_chapter
 
@@ -462,6 +462,11 @@ def validate_package(*, workspace: Path, marker: dict[str, Any]) -> tuple[dict[s
             name = Path(rel).name
             server_review_artifact = (
                 name.startswith("AI_TEXTURE_SCAN_")
+                # This current-range scratch scan is always recomputed by
+                # _machine_check; its previous verdict grants no authority.
+                # Keep a failed check from rejecting its own output on retry.
+                or (bool(expected) and name ==
+                    f"TITLE_DIRECTORY_RHYTHM_{expected[0]}_{expected[-1]}.json")
                 or name.startswith("ISOLATED_AGY_REVIEW_")
                 or name.startswith("ISOLATED_REVIEW_CONVERGENCE_")
                 or name.startswith("SERVER_BATCH_REVIEW_")
@@ -512,6 +517,97 @@ def _machine_check(*, project_root: Path, draft_paths: list[Path], approved_unti
 
 def _result_path(runner_root: Path, project_id: str) -> Path:
     return _workspace_paths(runner_root, project_id)[2]
+
+
+def _refresh_native_derived_authorities(
+    *, source_repo: Path, workspace: Path, project_root: Path, state: dict[str, Any],
+) -> None:
+    """Derive numeric truth and the index from reviewed native formal blobs."""
+    if state.get("execution_owner") != "antigravity":
+        return
+    from .agy_batch_evidence import validate_formal_batches
+    reasons = validate_formal_batches(project_root, int(state["formal_until"]))
+    if reasons:
+        raise BatchIntakeError(f"NATIVE_DERIVED_AUTHORITIES_EVIDENCE_INVALID:{reasons}")
+    entries = []
+    for number in range(1, int(state["formal_until"]) + 1):
+        chapter = f"CH{number:03d}"
+        matches = sorted((project_root / "正文").glob(f"{chapter}_*.md"))
+        if len(matches) != 1:
+            raise BatchIntakeError(f"NATIVE_INDEX_FORMAL_RANGE_INVALID:{chapter}")
+        prose = matches[0]
+        bundle_path = project_root / "evidence" / chapter / "CHAPTER_EVIDENCE_BUNDLE.json"
+        bundle = _json(bundle_path)
+        formal_ref = prose.relative_to(project_root).as_posix()
+        if (bundle.get("result") != "PASS" or bundle.get("formal_ref") != formal_ref
+                or bundle.get("formal_utf8_sha256") != _sha(prose)):
+            raise BatchIntakeError(f"NATIVE_INDEX_FORMAL_BUNDLE_MISMATCH:{chapter}")
+        entries.append({
+            "chapter": chapter, "formal_path": formal_ref,
+            "formal_utf8_sha256": _sha(prose),
+            "bundle_ref": bundle_path.relative_to(project_root).as_posix(),
+            "bundle_sha256": _sha(bundle_path), "result": "PASS",
+        })
+    validator = source_repo / "scripts/novel_quality_runtime/validate_any_project_integrity.py"
+    result = subprocess.run(
+        [sys.executable, str(validator), str(workspace),
+         project_root.relative_to(workspace).as_posix(), "--write-manifest"],
+        capture_output=True, text=True, check=False,
+    )
+    if result.returncode:
+        raise BatchIntakeError(f"NATIVE_EXACT_NUMERIC_INTEGRITY_FAILED:{result.stdout}:{result.stderr}")
+    index_path = project_root / "工程元数据/EVIDENCE_INDEX.json"
+    index = {
+        "schema_version": "1.1", "index_model": "ONE_BUNDLE_PER_CHAPTER",
+        "evidence_model": "4.2", "project_id": state["project_id"],
+        "workflow_version": WORKFLOW_VERSION, "formal_until": state["formal_until"],
+        "chapters": entries, "status": "CURRENT",
+    }
+    _write_json(index_path, index)
+    inputs = {
+        "evidence_index_sha256": _sha(index_path),
+        "formal_blob_set_sha256": _canonical_sha256(entries),
+        "long_term_memory_sha256": _sha(project_root / LONG_TERM_REL),
+    }
+    _write_json(project_root / "工程元数据/CONTINUITY_STATE.json", {
+        "schema_version": "1.1", "evidence_model": "4.2",
+        "project_id": state["project_id"], "formal_until": state["formal_until"],
+        "current_volume": state.get("current_volume_id"),
+        "current_story_stage": state.get("current_story_stage_id"),
+        "content_review_model": "LONG_TERM_MEMORY_PLUS_ISOLATED_AGY_BATCH_REVIEW",
+        "continuity_inputs": inputs, "ready_root": _canonical_sha256(inputs),
+        "status": "CURRENT",
+    })
+    for original, human in (
+        ("BOOK_VOICE_CARD.json", "作品声纹卡.json"),
+        ("PUBLICATION_PACKAGE_LOCK.json", "发布资料锁.json"),
+    ):
+        original_path = project_root / "工程元数据" / original
+        human_path = project_root / "工程元数据" / human
+        if original_path.is_file():
+            if original_path.is_symlink() or human_path.is_symlink():
+                raise BatchIntakeError(f"NATIVE_HUMAN_ALIAS_SYMLINK:{human}")
+            labels = {
+                "schema_version": "结构版本", "workflow_version": "流程版本",
+                "project_id": "项目编号", "status": "锁定状态", "actor": "确认者",
+                "source_range": "来源章节范围", "narrative_distance": "叙述距离",
+                "explanation_boundary": "解释边界",
+                "character_observation_differences": "人物观察差异",
+                "dialogue_boundaries": "对白边界", "forbidden_generic_patterns": "禁止通用模式",
+                "locked_at": "锁定时间", "package_ref": "资料包路径",
+                "package_sha256": "资料包SHA256", "confirmed_file_sha256": "已确认文件SHA256",
+                "original_confirmation_at": "原确认时间",
+                "confirmation_authority_ref": "确认授权路径",
+                "confirmation_authority_sha256": "确认授权SHA256",
+                "independent_review_ref": "独立审稿路径",
+                "independent_review_sha256": "独立审稿SHA256",
+                "record_type": "记录类型", "public_upload_authorized": "公开上传已授权",
+            }
+            _write_json(human_path, {
+                **{labels.get(key, key): value for key, value in _json(original_path).items()},
+                "机器权威文件": original_path.relative_to(project_root).as_posix(),
+                "机器权威SHA256": _sha(original_path),
+            })
 
 
 def _write_result(runner_root: Path, project_id: str, payload: dict[str, Any]) -> dict[str, Any]:
@@ -975,6 +1071,10 @@ def approve_human_gate(
     state["next_action"] = f"WRITE_CH{after+1:03d}_CH{after+BATCH_SIZE:03d}_AGY_BATCH"
     state["updated_at"] = _now()
     _write_json(state_path, state)
+
+    _refresh_native_derived_authorities(
+        source_repo=source_repo, workspace=workspace, project_root=project_root, state=state,
+    )
 
     project_prefix = str(row["project_path"])
     _git(workspace, "config", "user.name", "Server Novel Review")

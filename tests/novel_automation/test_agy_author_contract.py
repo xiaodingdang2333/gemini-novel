@@ -1,4 +1,5 @@
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
@@ -30,6 +31,12 @@ class AuthorContractTests(unittest.TestCase):
                   **{key: [] for key in ("facts", "character_states", "relationships", "knowledge_boundaries",
                      "open_tasks", "open_debts", "foreshadowing", "promises", "causal_chains", "history_index")}}
         (project / "工程元数据/长期记忆.json").write_text(json.dumps(memory))
+        publication = project / "工程元数据/PUBLICATION_PACKAGE.json"
+        publication.write_text(json.dumps({"project_id": "BOOK", "human_confirmed": True}))
+        (project / "工程元数据/PUBLICATION_PACKAGE_LOCK.json").write_text(json.dumps({
+            "project_id": "BOOK", "status": "LOCKED",
+            "package_sha256": hashlib.sha256(publication.read_bytes()).hexdigest(),
+        }))
         (project / "volume.md").write_text("CH001｜3000—3500字：fixture plan only\n")
         (project / "stage.json").write_text(json.dumps({"chapter_range": {"from": 1, "to": 5}}))
         (runner / "state").mkdir()
@@ -198,7 +205,7 @@ class LockedPlanningContextTests(unittest.TestCase):
 class PromotionPrerequisiteTests(unittest.TestCase):
     prepared_fixture = AuthorContractTests.prepared_fixture
     def test_missing_manifest_or_memory_blocks_before_model(self):
-        for name in ['AUTOMATION_MANIFEST.json','长期记忆.json']:
+        for name in ['AUTOMATION_MANIFEST.json','长期记忆.json','PUBLICATION_PACKAGE_LOCK.json']:
             with self.subTest(name=name), tempfile.TemporaryDirectory() as td:
                 runner=Path(td);project=self.prepared_fixture(runner)
                 (project/'工程元数据'/name).unlink()
@@ -206,6 +213,18 @@ class PromotionPrerequisiteTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError,'PRODUCTION_PREREQUISITE_MISSING'):
                         author_turn(source_repo=runner,runner_root=runner,project_id='BOOK',instruction='fixture')
                     native.assert_not_called()
+
+    def test_changed_publication_package_cannot_invoke_author(self):
+        with tempfile.TemporaryDirectory() as td:
+            runner = Path(td)
+            project = self.prepared_fixture(runner)
+            publication = project / "工程元数据/PUBLICATION_PACKAGE.json"
+            publication.write_text(json.dumps({"project_id": "BOOK", "human_confirmed": True,
+                                               "synopsis": "unapproved change"}))
+            with patch('scripts.novel_automation.agy_author_session.run_stream_turn') as native:
+                with self.assertRaisesRegex(ValueError, 'PUBLICATION_LOCK_NOT_BOUND'):
+                    author_turn(source_repo=runner,runner_root=runner,project_id='BOOK',instruction='fixture')
+                native.assert_not_called()
 
     def test_memory_with_unapproved_formal_boundary_blocks_before_model(self):
         with tempfile.TemporaryDirectory() as td:
