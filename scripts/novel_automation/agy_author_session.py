@@ -18,6 +18,8 @@ from .server_batch_intake import (
 )
 from scripts.novel_quality_runtime.agy_isolated_process import parse_judgment, run_stream_turn, native_agy_binary
 from scripts.novel_quality_runtime.validate_chapter_pipeline import parse_plan_chapters
+from .project_requirements import collect_project_requirements
+from .workflow_400_cycle import validate_long_term_memory
 
 FACT_FIELDS = (
     "facts_added", "debts_opened", "debts_resolved", "character_state_changes",
@@ -129,9 +131,32 @@ def write_json(path: Path, data: dict) -> None:
     pending.replace(path)
 
 
+def validate_production_prerequisites(project: Path, project_id: str, state: dict) -> None:
+    """Reject a batch which can write prose but cannot later review or merge it."""
+    manifest_path = project / "工程元数据/AUTOMATION_MANIFEST.json"
+    memory_path = project / "工程元数据/长期记忆.json"
+    for path in (manifest_path, memory_path):
+        if not path.is_file():
+            raise ValueError(f"AUTHOR_PRODUCTION_PREREQUISITE_MISSING:{path.name}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+    schema_path = Path(__file__).resolve().parents[2] / "workflow/current/AUTOMATION_MANIFEST.schema.json"
+    jsonschema.validate(manifest, json.loads(schema_path.read_text(encoding="utf-8-sig")))
+    if (manifest.get("project_id") != project_id
+            or manifest.get("semantic_review_executor") != "SERVER_AGY_CONTEXT_ISOLATED"
+            or manifest.get("semantic_review_mode") != "AGY_ISOLATED_BATCH"):
+        raise ValueError("AUTHOR_PRODUCTION_MANIFEST_PROJECT_OR_REVIEW_AUTHORITY_INVALID")
+    memory = json.loads(memory_path.read_text(encoding="utf-8-sig"))
+    errors = validate_long_term_memory(memory, project_id=project_id,
+                                       formal_until=int(state.get("formal_until", 0)))
+    errors.extend(collect_project_requirements(project_root=project, manifest=manifest).get("blocking_reasons", []))
+    if errors:
+        raise ValueError("AUTHOR_PRODUCTION_PREREQUISITES_INVALID:" + ";".join(errors))
+
+
 def context_packet(project: Path, marker: dict, rows: list[dict]) -> dict:
     files: dict[str, str] = {}
-    planning_dirs = {"L0_全书", "L1_卷层", "L2_故事阶段", "设定", "大纲", "项目级要求"}
+    planning_dirs = {"L0_全书", "L0_全书层", "L1_卷层", "L2_故事阶段", "L2_读者体验",
+                     "设定", "大纲", "项目级要求"}
     metadata_names = {
         "PROJECT_STATE.json", "长期记忆.json", "CREATIVE_CORE.json", "BOOK_VOICE_CARD.json",
         "MASTER_PLAN_LOCK.json", "FIRST_100K_STORY_ENGINE.json", "PUBLICATION_PACKAGE.json",
@@ -144,6 +169,7 @@ def context_packet(project: Path, marker: dict, rows: list[dict]) -> dict:
             continue
         rel = p.relative_to(project)
         if len(rel.parts) == 1 or rel.parts[0] in planning_dirs or (
+                rel.parts[:2] == ("工程元数据", "开局设计")) or (
                 rel.parts[0] == "工程元数据" and p.name in metadata_names):
             files[rel.as_posix()] = p.read_text(encoding="utf-8-sig")
     state = json.loads(files["工程元数据/PROJECT_STATE.json"])
@@ -189,6 +215,7 @@ def _author_turn(*, source_repo: Path, runner_root: Path, project_id: str, instr
         raise ValueError("AUTHOR_CHAPTER_PRODUCTION_NOT_AUTHORIZED")
     if project_state.get("execution_owner") != "antigravity" or project_state.get("execution_origin") != "antigravity":
         raise ValueError("AUTHOR_PROJECT_EXECUTION_AUTHORITY_INVALID")
+    validate_production_prerequisites(project, project_id, project_state)
     session_dir = runner_root / "authors" / _safe_name(project_id) / marker["base_main_commit"]
     session_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
     session_file = session_dir / "session.json"

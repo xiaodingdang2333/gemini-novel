@@ -228,6 +228,7 @@ def _find_optional_context(
         project_root / "工程元数据/批次工作记忆.json", project_root / "全书总纲.md",
         project_root / "工程元数据/FIRST_100K_STORY_ENGINE.json",
         project_root / "L1_卷层/CURRENT_VOLUME.json",
+        project_root / "工程元数据/开局设计/LONGFORM_OPENING_DESIGN.json",
         project_root / "发布资料/简介.md", project_root / "发布资料/书名与作者.md",
     ]
     if four_zero_project:
@@ -269,6 +270,19 @@ def _find_optional_context(
             volume_ref = _safe_context_ref(project_root, str(state.get("current_volume_ref") or ""))
             if volume_ref is not None:
                 candidates.append(volume_ref)
+                if volume_ref.suffix.lower() == ".json":
+                    try:
+                        volume_pointer = _load_json(volume_ref)
+                        current_volume = volume_pointer.get("current_volume") or {}
+                        plan_ref = current_volume.get("plan_ref") if isinstance(current_volume, dict) else None
+                    except (OSError, ValueError, json.JSONDecodeError):
+                        plan_ref = None
+                    if not isinstance(plan_ref, str) or not plan_ref:
+                        raise ValueError("ISOLATED_REVIEW_CURRENT_VOLUME_PLAN_REF_MISSING")
+                    volume_plan = _safe_context_ref(project_root, plan_ref)
+                    if volume_plan is None or not volume_plan.is_file():
+                        raise ValueError("ISOLATED_REVIEW_CURRENT_VOLUME_PLAN_REF_INVALID")
+                    candidates.append(volume_plan)
 
             stage_ref = _safe_context_ref(project_root, str(state.get("current_story_stage_ref") or ""))
             include_stage = stage_ref is not None

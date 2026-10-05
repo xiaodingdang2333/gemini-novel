@@ -20,6 +20,16 @@ class AuthorContractTests(unittest.TestCase):
                  "execution_owner": "antigravity", "execution_origin": "antigravity",
                  "current_volume_ref": "volume.md", "current_story_stage_ref": "stage.json"}
         (project / "工程元数据/PROJECT_STATE.json").write_text(json.dumps(state))
+        manifest = json.loads((Path(__file__).resolve().parents[2] /
+                               "workflow/current/NEW_PROJECT_AUTOMATION_MANIFEST.template.json").read_text())
+        manifest.update(project_id="BOOK", project_path="novels/test", title="fixture",
+                        production_branch=None)
+        (project / "工程元数据/AUTOMATION_MANIFEST.json").write_text(json.dumps(manifest))
+        (project / "项目级要求").mkdir()
+        memory = {"schema_version": "1.0", "project_id": "BOOK", "formal_until": 0,
+                  **{key: [] for key in ("facts", "character_states", "relationships", "knowledge_boundaries",
+                     "open_tasks", "open_debts", "foreshadowing", "promises", "causal_chains", "history_index")}}
+        (project / "工程元数据/长期记忆.json").write_text(json.dumps(memory))
         (project / "volume.md").write_text("CH001｜3000—3500字：fixture plan only\n")
         (project / "stage.json").write_text(json.dumps({"chapter_range": {"from": 1, "to": 5}}))
         (runner / "state").mkdir()
@@ -167,3 +177,42 @@ class AuthorContractTests(unittest.TestCase):
             configure_reviewer()
             self.assertIn(str(Path(__file__).resolve().parents[2]), os.environ["NOVEL_ISOLATED_REVIEW_COMMAND"])
             self.assertNotIn("old-pass", os.environ["NOVEL_ISOLATED_REVIEW_CALIBRATION_RECEIPT"])
+
+class LockedPlanningContextTests(unittest.TestCase):
+    def test_author_receives_locked_reader_cards_and_opening_without_research(self):
+        with tempfile.TemporaryDirectory() as td:
+            project = Path(td)
+            originals = {
+                '工程元数据/PROJECT_STATE.json': '{}',
+                'L0_全书层/全书总纲.md': 'locked master original',
+                'L2_读者体验/V01_STAGE01.json': '{"reader_question":"locked reader question"}',
+                '工程元数据/开局设计/LONGFORM_OPENING_DESIGN.json': '{"first_200_abnormal_fact":"locked opening event"}',
+            }
+            for ref, content in {**originals, '工程元数据/P2_NATIVE_RESEARCH.json': 'excluded raw research'}.items():
+                path = project / ref; path.parent.mkdir(parents=True, exist_ok=True);path.write_text(content)
+            packet = context_packet(project, {'base_main_commit': 'a'*40}, [])
+            for ref, content in originals.items():
+                self.assertEqual(packet['files'][ref], content)
+            self.assertNotIn('工程元数据/P2_NATIVE_RESEARCH.json', packet['files'])
+
+class PromotionPrerequisiteTests(unittest.TestCase):
+    prepared_fixture = AuthorContractTests.prepared_fixture
+    def test_missing_manifest_or_memory_blocks_before_model(self):
+        for name in ['AUTOMATION_MANIFEST.json','长期记忆.json']:
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as td:
+                runner=Path(td);project=self.prepared_fixture(runner)
+                (project/'工程元数据'/name).unlink()
+                with patch('scripts.novel_automation.agy_author_session.run_stream_turn') as native:
+                    with self.assertRaisesRegex(ValueError,'PRODUCTION_PREREQUISITE_MISSING'):
+                        author_turn(source_repo=runner,runner_root=runner,project_id='BOOK',instruction='fixture')
+                    native.assert_not_called()
+
+    def test_memory_with_unapproved_formal_boundary_blocks_before_model(self):
+        with tempfile.TemporaryDirectory() as td:
+            runner=Path(td);project=self.prepared_fixture(runner)
+            path=project/'工程元数据/长期记忆.json';memory=json.loads(path.read_text());memory['formal_until']=1
+            path.write_text(json.dumps(memory))
+            with patch('scripts.novel_automation.agy_author_session.run_stream_turn') as native:
+                with self.assertRaisesRegex(ValueError,'FORMAL_BOUNDARY_MISMATCH'):
+                    author_turn(source_repo=runner,runner_root=runner,project_id='BOOK',instruction='fixture')
+                native.assert_not_called()

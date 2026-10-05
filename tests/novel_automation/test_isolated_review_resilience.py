@@ -635,3 +635,33 @@ class WarningOnlyNormalizationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class CurrentVolumePointerContextTests(unittest.TestCase):
+    def test_full_locked_volume_is_read_with_pointer_reader_card_and_opening(self):
+        from scripts.novel_automation.isolated_review import _find_optional_context
+        with tempfile.TemporaryDirectory() as td:
+            project = Path(td)
+            contents = {
+                '工程元数据/PROJECT_STATE.json': json.dumps({'current_volume_ref': 'L1_卷层/CURRENT_VOLUME.json', 'current_story_stage_ref': 'L2_故事阶段/V01_STAGE01.json', 'current_story_stage_id': 'V01_STAGE01'}),
+                'L1_卷层/CURRENT_VOLUME.json': json.dumps({'current_volume': {'plan_ref': 'L1_卷层/V01_当前卷.md'}}),
+                'L1_卷层/V01_当前卷.md': 'locked chapter-level plan',
+                'L2_故事阶段/V01_STAGE01.json': '{}',
+                'L2_读者体验/V01_STAGE01.json': 'locked reader card',
+                '工程元数据/开局设计/LONGFORM_OPENING_DESIGN.json': 'locked opening design',
+            }
+            for ref, text in contents.items():
+                path=project/ref;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text)
+            paths=_find_optional_context(project,chapters=[],receipt_directory='audits',four_zero_project=True)
+            for ref in contents:self.assertIn(project/ref,paths)
+            self.assertEqual((project/'L1_卷层/V01_当前卷.md').read_text(),'locked chapter-level plan')
+
+    def test_invalid_pointer_does_not_silently_review_without_volume_plan(self):
+        from scripts.novel_automation.isolated_review import _find_optional_context
+        with tempfile.TemporaryDirectory() as td:
+            project=Path(td);(project/'工程元数据').mkdir();(project/'L1_卷层').mkdir()
+            (project/'工程元数据/PROJECT_STATE.json').write_text(json.dumps({'current_volume_ref':'L1_卷层/CURRENT_VOLUME.json'}))
+            pointer=project/'L1_卷层/CURRENT_VOLUME.json'
+            for ref in ['../../outside.md','L1_卷层/missing.md']:
+                pointer.write_text(json.dumps({'current_volume':{'plan_ref':ref}}))
+                with self.assertRaisesRegex(ValueError,'CURRENT_VOLUME_PLAN_REF_INVALID'):
+                    _find_optional_context(project,chapters=[],receipt_directory='audits',four_zero_project=True)
