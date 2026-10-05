@@ -8,10 +8,75 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
+import signal
 import sqlite3
+import subprocess
+import threading
 
-from scripts.novel_quality_runtime.agy_isolated_process import run_stream_turn as strict_turn
+from scripts.novel_quality_runtime.agy_isolated_process import parse_stream_turn
+
+
+def strict_turn(command, prompt, *, timeout, env=None, cwd=None, raw_path=None, on_init=None):
+    """Snapshot after native loading and before sending any user content.
+
+    Keep stdin open to the terminal event, exactly as the reviewer transport
+    does. The author needs an init callback; reviewer runtime stays unchanged.
+    """
+    proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                            stderr=subprocess.DEVNULL, text=True, env=env, cwd=cwd,
+                            start_new_session=True)
+    rows, errors = [], []
+    done = threading.Event()
+
+    def read():
+        try:
+            first = proc.stdout.readline()
+            rows.append(first)
+            if not first or json.loads(first).get("event") != "init":
+                raise ValueError("AGY_STREAM_INIT_MISSING")
+            if on_init:
+                on_init()
+            blocks = [{"type": "text", "text": prompt[i:i + 6000]}
+                      for i in range(0, len(prompt), 6000)]
+            proc.stdin.write(json.dumps({"event": "user", "message": {"content": blocks}},
+                                       ensure_ascii=False) + "\n")
+            proc.stdin.flush()
+            for line in proc.stdout:
+                rows.append(line)
+                if json.loads(line).get("event") == "result":
+                    proc.stdin.close()
+                    rows.extend(proc.stdout)
+                    break
+        except BaseException as exc:
+            errors.append(exc)
+        finally:
+            done.set()
+
+    reader = threading.Thread(target=read, daemon=True)
+    reader.start()
+    try:
+        if not done.wait(timeout):
+            raise RuntimeError("AGY_STREAM_TURN_TIMEOUT")
+        proc.wait(timeout=20)
+        if errors:
+            raise ValueError("AGY_STREAM_PROTOCOL_ERROR") from errors[0]
+        if proc.returncode:
+            raise RuntimeError(f"AGY_STREAM_EXIT:{proc.returncode}")
+        raw = "".join(rows)
+        return parse_stream_turn(raw), raw
+    finally:
+        if proc.poll() is None:
+            os.killpg(proc.pid, signal.SIGKILL)
+            proc.wait()
+        reader.join(timeout=2)
+        for pipe in (proc.stdin, proc.stdout):
+            if pipe is not None and not pipe.closed:
+                pipe.close()
+        if raw_path is not None:
+            raw_path.write_text("".join(rows), encoding="utf-8")
+            raw_path.chmod(0o600)
 
 
 def trajectory_snapshot(path: Path) -> dict:
@@ -88,17 +153,33 @@ def run_stream_turn(command: list[str], prompt: str, **kwargs) -> tuple[dict, st
     raw_path = kwargs.get("raw_path")
     if conversation and "/" not in conversation and ".." not in conversation:
         db_path = Path.home() / ".gemini/antigravity-cli/conversations" / (conversation + ".db")
-        try:
-            before = trajectory_snapshot(db_path)
-        except (ValueError, sqlite3.Error):
-            pass  # Strict native SUCCESS remains sufficient; fallback requires a snapshot.
+    def capture():
+        nonlocal before
+        if conversation and "/" not in conversation and ".." not in conversation:
+            try:
+                before = trajectory_snapshot(db_path)
+                if raw_path:
+                    safe = [{k: v for k, v in row.items() if k != "quota_error"}
+                            for row in before["rows"]]
+                    p = Path(raw_path).with_suffix(".before-user-trajectory.json")
+                    p.write_text(json.dumps({"last_index": before["last_index"], "rows": safe}, indent=2) + "\n")
+                    p.chmod(0o600)
+            except (ValueError, sqlite3.Error):
+                pass  # Strict SUCCESS still works; fallback requires native proof.
     try:
-        return strict_turn(command, prompt, **kwargs)
+        return strict_turn(command, prompt, on_init=capture, **kwargs)
     except ValueError as exc:
         if str(exc) != "AGY_STREAM_EMPTY_OR_FAILED_RESULT" or before is None or raw_path is None:
             raise
         raw = Path(raw_path).read_text()
-        proof = verify_current_turn(raw, before, trajectory_snapshot(db_path), conversation)
+        after = trajectory_snapshot(db_path)
+        if raw_path:
+            safe = [{k: v for k, v in row.items() if k != "quota_error"}
+                    for row in after["rows"]]
+            p = Path(raw_path).with_suffix(".after-user-trajectory.json")
+            p.write_text(json.dumps({"last_index": after["last_index"], "rows": safe}, indent=2) + "\n")
+            p.chmod(0o600)
+        proof = verify_current_turn(raw, before, after, conversation)
         proof_path = Path(raw_path).with_suffix(".current-turn-proof.json")
         proof_path.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + "\n")
         proof_path.chmod(0o600)
