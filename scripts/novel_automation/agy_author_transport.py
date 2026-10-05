@@ -170,13 +170,26 @@ def verify_current_turn(raw: str, before: dict, after: dict, conversation: str,
     fresh = [row for row in after["rows"] if row["index"] > before["last_index"]]
     changed = [index for index, row in previous.items() if current.get(index) != row]
     cleared = []
+    checkpoint = next((row for row in fresh if row["type"] == 23 and row["status"] == 3), None)
+    checkpoint_scope = "CURRENT_TURN" if checkpoint else "NOT_NEEDED"
+    if checkpoint is None and changed:
+        # Native compaction can finish after the adjacent planning checkpoint.
+        # Require its complete contiguous tail, unchanged in the actual archive
+        # and after snapshot. An arbitrary older checkpoint cannot authorize this.
+        tail = before["rows"][-4:]
+        if (len(tail) == 4 and [row["type"] for row in tail] == [14, 101, 23, 15]
+                and [row["index"] for row in tail] == list(range(before["last_index"] - 3, before["last_index"] + 1))
+                and all(row["status"] == 3 and not row["has_error_details"]
+                        and not row["quota_error"] and current.get(row["index"]) == row for row in tail)):
+            checkpoint = tail[2]
+            checkpoint_scope = "IMMEDIATELY_PRECEDING_DONE_TURN"
     if changed:
         # Pinned native protobuf: DONE=3, CLEARED=5. Its checkpoint marks old
         # context cleared; archive those rows rather than changing the live DB.
         # Error clearing additionally requires exact native message/status identity.
         if (history_backup is None or not history_backup.is_file()
                 or trajectory_snapshot(history_backup) != before
-                or not any(row["type"] == 23 and row["status"] == 3 for row in fresh)):
+                or checkpoint is None):
             raise ValueError("AUTHOR_NATIVE_HISTORY_CHANGED")
         for index in changed:
             old_row, new_row = previous[index], current.get(index)
@@ -224,6 +237,8 @@ def verify_current_turn(raw: str, before: dict, after: dict, conversation: str,
             "historical_error_payload_archived": bool(history_backup),
             "native_checkpoint_cleared_error_indices": [i for i in cleared if previous[i]["type"] == 17],
             "native_checkpoint_cleared_old_indices": cleared,
+            "native_checkpoint_scope": checkpoint_scope,
+            "native_checkpoint_index": checkpoint["index"] if checkpoint else None,
             "history_backup_ref": str(history_backup) if history_backup else None,
             "history_backup_sha256": hashlib.sha256(history_backup.read_bytes()).hexdigest() if history_backup else None,
             "raw_sha256": hashlib.sha256(raw.encode()).hexdigest()}

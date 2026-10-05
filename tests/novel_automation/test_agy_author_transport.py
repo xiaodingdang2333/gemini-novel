@@ -171,6 +171,41 @@ class NativeCheckpointArchiveTests(CurrentTurnProofTests):
                 after['rows'][-2]['type']=17 if fresh_error else 101
                 with self.assertRaises(ValueError):verify_current_turn(self.raw(events),before,after,'same',backup)
 
+    def delayed_fixture(self, folder):
+        import sqlite3
+        from scripts.novel_automation.agy_author_transport import archive_trajectory
+        events,before,after,source,backup=self.clear_fixture(folder)
+        backup.unlink()
+        with sqlite3.connect(source) as db:
+            for index,kind in [(43,14),(44,101),(45,23),(46,15)]:
+                db.execute('INSERT INTO steps VALUES(?,?,3,NULL,?)',(index,kind,str(index).encode()))
+        before=archive_trajectory(source,backup)
+        after=copy.deepcopy(before);after['last_index']=48
+        after['rows'][0].update(status=5,payload_sha256='native-cleared')
+        after['rows'] += [{'index':i,'type':t,'status':3,'has_error_details':False,'payload_sha256':str(i),'quota_error':b''} for i,t in [(47,14),(48,15)]]
+        events,_,_=self.fixture()
+        events[1]['step_update']['step_index']=47;events[2]['step_update']['step_index']=48
+        return events,before,after,backup
+
+    def test_delayed_clear_accepts_only_adjacent_complete_archived_checkpoint(self):
+        with tempfile.TemporaryDirectory() as folder:
+            events,before,after,backup=self.delayed_fixture(folder)
+            proof=verify_current_turn(self.raw(events),before,after,'same',backup)
+            self.assertEqual(proof['native_checkpoint_scope'],'IMMEDIATELY_PRECEDING_DONE_TURN')
+            self.assertEqual(proof['native_checkpoint_index'],45)
+            self.assertEqual(proof['native_checkpoint_cleared_old_indices'],[41])
+            self.assertFalse(proof['history_unchanged'])
+
+    def test_delayed_clear_rejects_changed_tail_missing_archive_and_fresh_error(self):
+        for case in ['changed','incomplete','tool','missing_archive','fresh_error']:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as folder:
+                events,before,after,backup=self.delayed_fixture(folder)
+                if case=='changed':after['rows'][-3]['payload_sha256']='changed-checkpoint'
+                if case=='incomplete':after['rows'][-3]['status']=1
+                if case=='tool':after['rows'][-3]['type']=7
+                if case=='fresh_error':after['rows'][-1]['type']=17
+                with self.assertRaises(ValueError):verify_current_turn(self.raw(events),before,after,'same',None if case=='missing_archive' else backup)
+
     def test_native_error_trace_clearing_preserves_identity_and_archive(self):
         import sqlite3,hashlib
         from scripts.novel_automation.agy_author_transport import archive_trajectory,native_quota_error_identity
