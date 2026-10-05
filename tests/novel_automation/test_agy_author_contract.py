@@ -14,6 +14,13 @@ from scripts.novel_automation.agy_batch_intake import configure_reviewer
 
 
 class AuthorContractTests(unittest.TestCase):
+    def setUp(self):
+        # These tests mock native execution; the real live prerequisite failure
+        # is exercised independently below before any model invocation.
+        gate = patch('scripts.novel_automation.agy_author_session.validate_live_review_prerequisites')
+        gate.start()
+        self.addCleanup(gate.stop)
+
     def prepared_fixture(self, runner):
         project = runner / "worktrees/BOOK/novels/test"
         (project / "工程元数据").mkdir(parents=True)
@@ -231,6 +238,21 @@ class LockedPlanningContextTests(unittest.TestCase):
 
 class PromotionPrerequisiteTests(unittest.TestCase):
     prepared_fixture = AuthorContractTests.prepared_fixture
+    def test_missing_live_calibration_and_stale_formal_proof_block_before_native_call(self):
+        for reason in ['ISOLATED_REVIEW_CALIBRATION_RECEIPT_MISSING',
+                       'ISOLATED_REVIEW_EXECUTOR_NOT_CALIBRATED']:
+            with self.subTest(reason=reason), tempfile.TemporaryDirectory() as td:
+                runner = Path(td)
+                self.prepared_fixture(runner)
+                with patch('scripts.novel_automation.agy_author_session.subprocess.run',
+                           return_value=SimpleNamespace(returncode=0, stdout='', stderr='')), \
+                     patch('scripts.novel_automation.agy_batch_evidence.validate_formal_batches',
+                           return_value=[reason]), \
+                     patch('scripts.novel_automation.agy_author_session.run_stream_turn') as native:
+                    with self.assertRaisesRegex(ValueError, 'AUTHOR_LIVE_REVIEW_PREREQUISITES_FAILED'):
+                        author_turn(source_repo=runner, runner_root=runner, project_id='BOOK', instruction='fixture')
+                    native.assert_not_called()
+
     def test_missing_manifest_or_memory_blocks_before_model(self):
         for name in ['AUTOMATION_MANIFEST.json','长期记忆.json','PUBLICATION_PACKAGE_LOCK.json']:
             with self.subTest(name=name), tempfile.TemporaryDirectory() as td:

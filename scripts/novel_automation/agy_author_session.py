@@ -243,6 +243,14 @@ def context_packet(project: Path, marker: dict, rows: list[dict], *, revision_ta
                                      for row in rows if not revision_target or row.get("chapter") != revision_target]}
 
 
+def validate_live_review_prerequisites(project: Path, state: dict) -> None:
+    """Portable historical proof is not permission to consume native model quota."""
+    from .agy_batch_evidence import validate_formal_batches
+    reasons = validate_formal_batches(project, int(state.get("formal_until", 0) or 0))
+    if reasons:
+        raise ValueError(f"AUTHOR_LIVE_REVIEW_PREREQUISITES_FAILED:{reasons}")
+
+
 def _author_turn(*, source_repo: Path, runner_root: Path, project_id: str, instruction: str,
                  revise_chapter: str | None = None) -> dict:
     workspace, marker_path, result_path = _workspace_paths(runner_root, project_id)
@@ -288,6 +296,9 @@ def _author_turn(*, source_repo: Path, runner_root: Path, project_id: str, instr
     if preflight.returncode:
         (session_dir / "preflight.log").write_text(preflight.stdout + preflight.stderr)
         raise ValueError("AUTHOR_ORIGINAL_WORKFLOW_PREFLIGHT_FAILED")
+    # Read-only CI can verify archives without this server's runtime. Actual
+    # writing must still be able to review and promote on the live native host.
+    validate_live_review_prerequisites(project, project_state)
     packet = context_packet(project, marker, rows, revision_target=revise_chapter)
     planning = prewrite_plan(project, project_state, chapter)
     packet["current_chapter_prewrite_plan"] = planning
