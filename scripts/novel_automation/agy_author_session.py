@@ -195,7 +195,7 @@ def validate_first_three_before_ch004(project: Path, project_id: str, rows: list
         raise ValueError("AUTHOR_FIRST_THREE_AUDIT_EXACT_DRAFT_SHA_MISMATCH")
 
 
-def context_packet(project: Path, marker: dict, rows: list[dict]) -> dict:
+def context_packet(project: Path, marker: dict, rows: list[dict], *, revision_target: str | None = None) -> dict:
     files: dict[str, str] = {}
     planning_dirs = {"L0_全书", "L0_全书层", "L1_卷层", "L2_故事阶段", "L2_读者体验",
                      "设定", "大纲", "项目级要求"}
@@ -233,10 +233,14 @@ def context_packet(project: Path, marker: dict, rows: list[dict]) -> dict:
         p = project / row["draft_ref"]
         if hashlib.sha256(p.read_bytes()).hexdigest() != row["draft_sha256"]:
             raise ValueError("AUTHOR_PRIOR_CANDIDATE_CHANGED")
+        # A rejected revision target is not prior-story authority. Feeding its
+        # erroneous delta back as working memory anchors the requested errors.
+        if revision_target and row.get("chapter") == revision_target:
+            continue
         files[row["draft_ref"]] = p.read_text(encoding="utf-8-sig")
     return {"base_main_commit": marker["base_main_commit"], "files": files,
             "batch_working_memory": [{"chapter": row["chapter"], "fact_delta": row["fact_delta"]}
-                                     for row in rows]}
+                                     for row in rows if not revision_target or row.get("chapter") != revision_target]}
 
 
 def _author_turn(*, source_repo: Path, runner_root: Path, project_id: str, instruction: str,
@@ -284,7 +288,7 @@ def _author_turn(*, source_repo: Path, runner_root: Path, project_id: str, instr
     if preflight.returncode:
         (session_dir / "preflight.log").write_text(preflight.stdout + preflight.stderr)
         raise ValueError("AUTHOR_ORIGINAL_WORKFLOW_PREFLIGHT_FAILED")
-    packet = context_packet(project, marker, rows)
+    packet = context_packet(project, marker, rows, revision_target=revise_chapter)
     planning = prewrite_plan(project, project_state, chapter)
     packet["current_chapter_prewrite_plan"] = planning
     prompt = (

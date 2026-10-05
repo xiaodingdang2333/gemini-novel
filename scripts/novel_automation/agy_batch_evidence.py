@@ -11,14 +11,20 @@ from .quality_extension_common import _canonical_sha256, _load_chapters
 from .server_batch_intake import _validate_human_review_briefing, _validate_confirmation_actor
 
 
-def validate_formal_batches(project: Path, formal_until: int) -> list[str]:
+def validate_formal_batches(project: Path, formal_until: int, *, committed_evidence_only: bool = False) -> list[str]:
     errors: list[str] = []
     if formal_until % 5:
         return ["FORMAL_RANGE_NOT_FIVE_CHAPTER_BOUNDARY"]
     root = Path(__file__).resolve().parents[2]
-    configure_reviewer()
-    import os
-    reasons, calibration = _calibration_receipt(os.environ["NOVEL_ISOLATED_REVIEW_COMMAND"])
+    if committed_evidence_only:
+        if not formal_until:
+            return []
+        from .agy_calibration_archive import verify_formal_calibration_archive
+        reasons, calibration = verify_formal_calibration_archive(project, root)
+    else:
+        configure_reviewer()
+        import os
+        reasons, calibration = _calibration_receipt(os.environ["NOVEL_ISOLATED_REVIEW_COMMAND"])
     if reasons:
         return reasons
 

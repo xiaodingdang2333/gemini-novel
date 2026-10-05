@@ -683,7 +683,9 @@ def main() -> None:
     if project_workflow_version == "4.2.0" and state.get("execution_owner") == "antigravity":
         from scripts.novel_automation.agy_batch_evidence import validate_formal_batches
         formal_until = int(state.get("formal_until", 0) or 0)
-        reasons = validate_formal_batches(project, formal_until)
+        # This command verifies committed formal evidence on any checkout.
+        # Actual review and promotion still require live native calibration.
+        reasons = validate_formal_batches(project, formal_until, committed_evidence_only=True)
         if reasons:
             fail("AGY_FIVE_CHAPTER_EVIDENCE_INVALID", reasons)
         print(json.dumps({"result": "PASS", "workflow_version": "4.2.0",

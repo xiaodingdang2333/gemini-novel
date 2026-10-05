@@ -186,6 +186,33 @@ class AuthorContractTests(unittest.TestCase):
             self.assertNotIn("old-pass", os.environ["NOVEL_ISOLATED_REVIEW_CALIBRATION_RECEIPT"])
 
 class LockedPlanningContextTests(unittest.TestCase):
+    def test_revision_does_not_reintroduce_rejected_target_as_prior_fact(self):
+        with tempfile.TemporaryDirectory() as td:
+            project = Path(td)
+            state = project / '工程元数据/PROJECT_STATE.json'
+            state.parent.mkdir(parents=True)
+            state.write_text('{}')
+            rows = []
+            for chapter, text in [('CH005', 'prior candidate fixture'),
+                                  ('CH006', 'rejected target fixture')]:
+                ref = f'草稿/{chapter}_fixture.md'
+                path = project / ref
+                path.parent.mkdir(exist_ok=True)
+                path.write_text(text)
+                rows.append({'chapter': chapter, 'draft_ref': ref,
+                    'draft_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+                    'fact_delta': {'facts_added': [text]}})
+            packet = context_packet(project, {'base_main_commit': 'a' * 40}, rows,
+                                    revision_target='CH006')
+            self.assertIn(rows[0]['draft_ref'], packet['files'])
+            self.assertNotIn(rows[1]['draft_ref'], packet['files'])
+            self.assertEqual([row['chapter'] for row in packet['batch_working_memory']], ['CH005'])
+            # Excluding rejected facts must still catch unexplained file edits.
+            (project / rows[1]['draft_ref']).write_text('unrecorded mutation')
+            with self.assertRaisesRegex(ValueError, 'PRIOR_CANDIDATE_CHANGED'):
+                context_packet(project, {'base_main_commit': 'a' * 40}, rows,
+                               revision_target='CH006')
+
     def test_author_receives_locked_reader_cards_and_opening_without_research(self):
         with tempfile.TemporaryDirectory() as td:
             project = Path(td)

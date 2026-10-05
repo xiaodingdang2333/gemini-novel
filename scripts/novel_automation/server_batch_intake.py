@@ -529,6 +529,13 @@ def _refresh_native_derived_authorities(
     reasons = validate_formal_batches(project_root, int(state["formal_until"]))
     if reasons:
         raise BatchIntakeError(f"NATIVE_DERIVED_AUTHORITIES_EVIDENCE_INVALID:{reasons}")
+    from .agy_batch_intake import configure_reviewer
+    from .agy_calibration_archive import archive_runtime_calibration
+    calibration_path = configure_reviewer()
+    archive_runtime_calibration(
+        project=project_root, root=source_repo,
+        command=os.environ["NOVEL_ISOLATED_REVIEW_COMMAND"], receipt_path=calibration_path,
+    )
     entries = []
     for number in range(1, int(state["formal_until"]) + 1):
         chapter = f"CH{number:03d}"

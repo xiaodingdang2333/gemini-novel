@@ -345,6 +345,7 @@ class ServerBatchIntakeTests(unittest.TestCase):
                     "formal_utf8_sha256": hashlib.sha256(prose.read_bytes()).hexdigest(),
                 }))
             with patch("scripts.novel_automation.agy_batch_evidence.validate_formal_batches", return_value=[]), \
+                 patch("scripts.novel_automation.agy_calibration_archive.archive_runtime_calibration"), \
                  patch("scripts.novel_automation.server_batch_intake.subprocess.run",
                        return_value=Mock(returncode=0, stdout="", stderr="")) as numeric:
                 _refresh_native_derived_authorities(
