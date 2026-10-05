@@ -135,6 +135,8 @@ CURRENT_ADDITIONS = {
     ".agents/agents/novel-author.md": "agent_contract",
     ".agents/agents/novel-planner.md": "agent_contract",
     "scripts/novel_automation/agy_author_session.py": "runtime",
+    "scripts/novel_automation/agy_author_transport.py": "runtime",
+    "tests/novel_automation/test_agy_author_transport.py": "test",
     "scripts/novel_automation/agy_batch_intake.py": "runtime",
     "scripts/novel_automation/agy_batch_evidence.py": "runtime",
     "scripts/novel_automation/agy_calibration_archive.py": "runtime",

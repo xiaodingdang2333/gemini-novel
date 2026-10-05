@@ -89,5 +89,22 @@
     "live_native_calibration_required_before_actual_review_and_promotion": true,
     "live_native_calibration_and_current_formal_proof_required_before_actual_author_turn": true,
     "review_policy_and_helper_runtime_changes_require_formal_rebaseline": true
+  },
+  "native_author_current_turn_proof": {
+    "runtime": "scripts/novel_automation/agy_author_transport.py",
+    "scope": "RESUMED_AUTHOR_ONLY_HISTORICAL_QUOTA_ERROR",
+    "requires": [
+      "pre_call_readonly_native_trajectory_snapshot",
+      "same_conversation_model_and_author",
+      "single_new_native_user_and_agent_turn",
+      "all_new_native_steps_DONE",
+      "no_fresh_errors_tools_or_subagents",
+      "unchanged_historical_rows",
+      "exact_generated_text_matches_terminal_response",
+      "original_scene_plan_and_prose_schema_validation"
+    ],
+    "preserves_original_cli_ERROR": true,
+    "permits_database_mutation": false,
+    "permits_reviewer_fallback": false
   }
 }
