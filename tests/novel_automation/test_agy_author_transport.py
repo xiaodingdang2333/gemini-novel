@@ -87,7 +87,11 @@ class CurrentTurnProofTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             raw_path = Path(folder) / "raw.ndjson"
             raw_path.write_text(self.raw(events))
-            with patch("scripts.novel_automation.agy_author_transport.trajectory_snapshot", side_effect=[before, after]), \
+            def archived(source, target):
+                target.write_bytes(b"fixture backup")
+                return before
+            with patch("scripts.novel_automation.agy_author_transport.archive_trajectory", side_effect=archived), \
+                 patch("scripts.novel_automation.agy_author_transport.trajectory_snapshot", return_value=after), \
                  patch("scripts.novel_automation.agy_author_transport.strict_turn", side_effect=lambda *a, **k: self.fail_after_init(k)):
                 result, raw = run_stream_turn(["agy", "--conversation", "same"], "prompt", raw_path=raw_path)
             self.assertEqual(result["status"], "ERROR")
@@ -122,3 +126,47 @@ print(json.dumps({'event':'result','result':{'conversation_id':'same','status':'
             result,raw=strict_turn([sys.executable,'-c',program,str(marker),hashlib.sha256(prompt.encode()).hexdigest()],prompt,timeout=10,raw_path=raw_path,on_init=lambda:marker.write_text('before-input'))
             self.assertEqual(result['status'],'SUCCESS')
             self.assertEqual(raw,raw_path.read_text())
+
+
+class NativeCheckpointArchiveTests(CurrentTurnProofTests):
+    def clear_fixture(self, folder):
+        import sqlite3
+        from scripts.novel_automation.agy_author_transport import archive_trajectory
+        events,_,_=self.fixture()
+        source=Path(folder)/'live.db';backup=Path(folder)/'history.db'
+        with sqlite3.connect(source) as db:
+            db.execute('CREATE TABLE steps(idx integer,step_type integer,status integer,error_details blob,step_payload blob)')
+            db.execute('INSERT INTO steps VALUES(41,15,3,NULL,?)',(b'prior actual prose',))
+            db.execute('INSERT INTO steps VALUES(42,17,3,NULL,?)',(events[-1]['result']['error'].encode(),))
+        before=archive_trajectory(source,backup)
+        after=copy.deepcopy(before);after['last_index']=45
+        after['rows'][0].update(status=5,payload_sha256='native-cleared')
+        after['rows'] += [{'index':i,'type':t,'status':3,'has_error_details':False,'payload_sha256':str(i),'quota_error':b''} for i,t in [(43,14),(44,23),(45,15)]]
+        events[2]['step_update']['step_index']=45
+        events.insert(2,{'event':'step_update','step_update':{'conversation_id':'same','step_index':44,'step_type':'checkpoint','state':'DONE','text_delta':''}})
+        return events,before,after,source,backup
+
+    def test_native_clear_requires_exact_archived_history(self):
+        with tempfile.TemporaryDirectory() as folder:
+            events,before,after,source,backup=self.clear_fixture(folder)
+            proof=verify_current_turn(self.raw(events),before,after,'same',backup)
+            self.assertEqual(proof['native_checkpoint_cleared_old_indices'],[41])
+            self.assertFalse(proof['history_unchanged'])
+            self.assertTrue(proof['historical_error_unchanged'])
+            self.assertEqual(backup.stat().st_mode & 0o777,0o400)
+            import sqlite3
+            with sqlite3.connect(source) as db:self.assertEqual(db.execute('SELECT status FROM steps WHERE idx=41').fetchone()[0],3)
+
+    def test_clear_without_backup_and_with_changed_error_remains_blocked(self):
+        with tempfile.TemporaryDirectory() as folder:
+            events,before,after,source,backup=self.clear_fixture(folder)
+            with self.assertRaises(ValueError):verify_current_turn(self.raw(events),before,after,'same')
+            after['rows'][1]['payload_sha256']='changed-error'
+            with self.assertRaises(ValueError):verify_current_turn(self.raw(events),before,after,'same',backup)
+
+    def test_clear_without_current_checkpoint_or_with_fresh_error_blocks(self):
+        for fresh_error in [False,True]:
+            with tempfile.TemporaryDirectory() as folder:
+                events,before,after,source,backup=self.clear_fixture(folder)
+                after['rows'][-2]['type']=17 if fresh_error else 101
+                with self.assertRaises(ValueError):verify_current_turn(self.raw(events),before,after,'same',backup)
