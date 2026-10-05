@@ -16,7 +16,8 @@ from .server_batch_intake import (
     DEFAULT_RUNNER_ROOT, DEFAULT_SOURCE_REPO, PACKAGE_REL,
     _safe_name, _validate_fact_delta, _workspace_paths,
 )
-from scripts.novel_quality_runtime.agy_isolated_process import parse_judgment, run_stream_turn, native_agy_binary
+from scripts.novel_quality_runtime.agy_isolated_process import parse_judgment, native_agy_binary
+from .agy_author_transport import run_stream_turn
 from scripts.novel_quality_runtime.validate_chapter_pipeline import parse_plan_chapters
 from .project_requirements import collect_project_requirements
 from .workflow_400_cycle import validate_long_term_memory
@@ -345,6 +346,8 @@ def _author_turn(*, source_repo: Path, runner_root: Path, project_id: str, instr
         + json.dumps(scene_plan_schema(chapter), ensure_ascii=False)
         + "\n全部权威资料：\n" + json.dumps(packet, ensure_ascii=False)
         + "\n操作者要求：" + instruction
+        + "\n本轮交付只包含场景规划。返修要求是下一轮正文的约束。现在以场景规划schema的15个字段"
+          "给出下一轮如何修改的具体方案：chapter为当前章，其余字段为字符串，本回合交付规划对象。"
     )
     plan_input = session_dir / f"attempt-{session['attempts']:03d}-plan-input.json"
     write_json(plan_input, {"chapter": chapter, "prompt": plan_prompt,
@@ -386,7 +389,9 @@ def _author_turn(*, source_repo: Path, runner_root: Path, project_id: str, instr
     if envelope.get("conversation_id"):
         session["conversation_id"] = envelope["conversation_id"]
         write_json(session_file, session)
-    if envelope.get("status") != "SUCCESS":
+    if (envelope.get("status") != "SUCCESS"
+            and not (envelope.get("native_current_turn_state") == "DONE"
+                     and envelope.get("current_turn_proof_ref"))):
         raise ValueError("AUTHOR_AGY_TURN_FAILED_ATTEMPT_PRESERVED")
     try:
         payload, _ = parse_judgment(envelope["response"], output_schema(chapter))
