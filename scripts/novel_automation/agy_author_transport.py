@@ -79,6 +79,49 @@ def strict_turn(command, prompt, *, timeout, env=None, cwd=None, raw_path=None, 
             raw_path.chmod(0o600)
 
 
+def native_quota_error_identity(payload: bytes) -> str | None:
+    """Pinned native error message/status fields, excluding archived HTTP traces."""
+    def fields(data):
+        pos = 0
+        result = {}
+        def varint():
+            nonlocal pos
+            value = 0
+            for shift in range(0, 70, 7):
+                if pos >= len(data): raise ValueError("truncated protobuf")
+                byte = data[pos]; pos += 1
+                value |= (byte & 127) << shift
+                if byte < 128: return value
+            raise ValueError("invalid protobuf")
+        while pos < len(data):
+            tag = varint(); number, wire = tag >> 3, tag & 7
+            if not number: raise ValueError("invalid protobuf")
+            if wire == 0: value = varint()
+            elif wire == 2:
+                size = varint()
+                if size > len(data) - pos: raise ValueError("truncated protobuf")
+                value = data[pos:pos + size]; pos += size
+            elif wire in (1, 5):
+                size = 8 if wire == 1 else 4
+                if size > len(data) - pos: raise ValueError("truncated protobuf")
+                value = data[pos:pos + size]; pos += size
+            else: raise ValueError("unsupported protobuf")
+            result.setdefault(number, []).append(value)
+        return result
+    try:
+        def one(values):
+            if len(values) != 1: raise ValueError("ambiguous identity")
+            return values[0]
+        error = fields(one(fields(one(fields(payload)[24]))[3]))
+        message, status = one(error[1]), one(error[2])
+        if (not message.startswith(b"Individual quota reached.")
+                or not status.startswith(b"RESOURCE_EXHAUSTED (code 429): ")
+                or status.split(b": ", 1)[1] != message): return None
+        return hashlib.sha256(message + b"\0" + status).hexdigest()
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
 def trajectory_snapshot(path: Path) -> dict:
     if not path.is_file() or path.is_symlink():
         raise ValueError("AUTHOR_NATIVE_TRAJECTORY_UNAVAILABLE")
@@ -87,7 +130,8 @@ def trajectory_snapshot(path: Path) -> dict:
     return {"last_index": max((r[0] for r in rows), default=-1), "rows": [
         {"index": i, "type": t, "status": s, "has_error_details": bool(e),
          "payload_sha256": hashlib.sha256(bytes(p or b"")).hexdigest(),
-         "quota_error": bytes(p or b"") if t == 17 else b""}
+         "quota_error": bytes(p or b"") if t == 17 else b"",
+         "quota_error_identity": native_quota_error_identity(bytes(p or b"")) if t == 17 else None}
         for i, t, s, e, p in rows]}
 
 
@@ -129,17 +173,20 @@ def verify_current_turn(raw: str, before: dict, after: dict, conversation: str,
     if changed:
         # Pinned native protobuf: DONE=3, CLEARED=5. Its checkpoint marks old
         # context cleared; archive those rows rather than changing the live DB.
+        # Error clearing additionally requires exact native message/status identity.
         if (history_backup is None or not history_backup.is_file()
                 or trajectory_snapshot(history_backup) != before
                 or not any(row["type"] == 23 and row["status"] == 3 for row in fresh)):
             raise ValueError("AUTHOR_NATIVE_HISTORY_CHANGED")
         for index in changed:
             old_row, new_row = previous[index], current.get(index)
-            if (not new_row or old_row["type"] not in {14, 15, 101, 23}
+            if (not new_row or old_row["type"] not in {14, 15, 17, 101, 23}
                     or new_row["type"] != old_row["type"]
                     or old_row["status"] not in {3, 5} or new_row["status"] != 5
                     or old_row["has_error_details"] or new_row["has_error_details"]
-                    or old_row["quota_error"] or new_row["quota_error"]):
+                    or (old_row["type"] != 17 and (old_row["quota_error"] or new_row["quota_error"]))
+                    or (old_row["type"] == 17 and (not old_row.get("quota_error_identity")
+                        or old_row["quota_error_identity"] != new_row.get("quota_error_identity")))):
                 raise ValueError("AUTHOR_NATIVE_HISTORY_CHANGED")
             cleared.append(index)
     steps: dict[int, dict] = {}
@@ -172,7 +219,10 @@ def verify_current_turn(raw: str, before: dict, after: dict, conversation: str,
     return {"native_current_turn_state": "DONE", "cumulative_cli_status": "ERROR",
             "historical_error_indices": [row["index"] for row in old],
             "current_native_indices": sorted(steps), "history_unchanged": not cleared,
-            "historical_error_unchanged": True,
+            "historical_error_unchanged": not any(previous[i]["type"] == 17 for i in cleared),
+            "historical_error_identity_unchanged": True,
+            "historical_error_payload_archived": bool(history_backup),
+            "native_checkpoint_cleared_error_indices": [i for i in cleared if previous[i]["type"] == 17],
             "native_checkpoint_cleared_old_indices": cleared,
             "history_backup_ref": str(history_backup) if history_backup else None,
             "history_backup_sha256": hashlib.sha256(history_backup.read_bytes()).hexdigest() if history_backup else None,
