@@ -9,9 +9,81 @@ from unittest.mock import patch
 
 import jsonschema
 
-from scripts.novel_quality_runtime.agy_isolated_process import parse_judgment, parse_stream_turn, run_stream_turn, native_agy_binary
+from scripts.novel_quality_runtime.agy_isolated_process import parse_judgment, parse_stream_turn, run_stream_turn, native_agy_binary, parse_or_native_format_repair
 from scripts.novel_quality_runtime.calibrate_isolated_reviewer import invoke, CASES, native_runtime_hashes
 from scripts.novel_automation.isolated_review import _calibration_receipt
+
+
+class NativePromptContractTests(unittest.TestCase):
+    def test_production_shape_precedes_full_unmodified_packet(self):
+        from scripts.novel_quality_runtime import isolated_agy_cli as cli
+        schema = {"type": "object", "required": ["structural_audit"],
+                  "properties": {"structural_audit": {"type": "object"}}}
+        packet = "ANONYMIZED_TEXT全文：一段不可删除的待审文本。"
+        native = SimpleNamespace(run_agy=lambda **kwargs: {"judgment": {"structural_audit": {}}})
+        with patch.dict(sys.modules, {"agy_isolated_process": native}), patch.object(native, "run_agy", wraps=native.run_agy) as run:
+            cli.invoke_agy(root=Path("."), schema=schema, prompt=packet)
+        prompt = run.call_args.kwargs["prompt"]
+        self.assertTrue(prompt.endswith(packet))
+        encoded = prompt.split("以下Schema是本轮唯一输出格式：\n", 1)[1].split("\n\n", 1)[0]
+        self.assertEqual(json.loads(encoded), schema)
+        self.assertIn("structural_audit必须是对象，", prompt)
+        self.assertIn("chapter_ledger数组与macro_repetition对象", prompt)
+        self.assertNotIn("structural_audit必须是对象数组", prompt)
+
+    def test_calibration_keeps_its_own_contract_without_production_fields(self):
+        from scripts.novel_quality_runtime import isolated_agy_cli as cli
+        schema = {"type": "object", "properties": {"choice": {"enum": ["A", "B"]}}}
+        native = SimpleNamespace(run_agy=lambda **kwargs: {"judgment": {"choice": "A"}})
+        with patch.dict(sys.modules, {"agy_isolated_process": native}), patch.object(native, "run_agy", wraps=native.run_agy) as run:
+            cli.invoke_agy(root=Path("."), schema=schema, prompt="实际A/B样本")
+        prompt = run.call_args.kwargs["prompt"]
+        self.assertNotIn("chapter_ledger", prompt)
+        self.assertTrue(prompt.endswith("实际A/B样本"))
+
+
+class NativeFormatRepairTests(unittest.TestCase):
+    schema = {"type": "object", "required": ["choice"], "additionalProperties": False,
+              "properties": {"choice": {"enum": ["A", "B"]}}}
+
+    def envelope(self, response):
+        return {"response": response, "status": "SUCCESS", "conversation_id": "fixture",
+                "stream_init": {"model": "gemini-3.1-pro-high", "agent": "novel-independent-review"}}
+
+    def test_fenced_output_is_not_normalized_and_native_followup_supplies_verdict(self):
+        initial = self.envelope('```json\n{"choice":"A"}\n```')
+        with tempfile.TemporaryDirectory() as td, patch(
+                "scripts.novel_quality_runtime.agy_isolated_process.run_stream_turn",
+                return_value=(self.envelope('{"choice":"B"}'), "raw")) as run:
+            judgment, _, proof = parse_or_native_format_repair(
+                initial, self.schema, ["agy", "--new-project"], timeout=10, env={}, raw_directory=Path(td))
+        self.assertEqual(judgment, {"choice": "B"})
+        self.assertTrue(proof["format_repair_performed"])
+        self.assertEqual(run.call_count, 1)
+        self.assertEqual(run.call_args.args[0], ["agy", "--conversation", "fixture"])
+
+    def test_valid_output_does_not_start_another_turn(self):
+        with patch("scripts.novel_quality_runtime.agy_isolated_process.run_stream_turn") as run:
+            judgment, _, proof = parse_or_native_format_repair(
+                self.envelope('{"choice":"A"}'), self.schema, ["agy"], timeout=10, env={}, raw_directory=Path("."))
+        self.assertFalse(proof["format_repair_performed"])
+        run.assert_not_called()
+
+    def test_second_invalid_output_fails_without_a_third_attempt(self):
+        with tempfile.TemporaryDirectory() as td, patch(
+                "scripts.novel_quality_runtime.agy_isolated_process.run_stream_turn",
+                return_value=(self.envelope('```json\n{"choice":"A"}\n```'), "raw")) as run:
+            with self.assertRaises(json.JSONDecodeError):
+                parse_or_native_format_repair(self.envelope("invalid"), self.schema,
+                    ["agy"], timeout=10, env={}, raw_directory=Path(td))
+        self.assertEqual(run.call_count, 1)
+
+    def test_conflicting_valid_judgments_are_rejected_without_format_repair(self):
+        with patch("scripts.novel_quality_runtime.agy_isolated_process.run_stream_turn") as run:
+            with self.assertRaisesRegex(ValueError, "CONFLICTING_JUDGMENTS"):
+                parse_or_native_format_repair(self.envelope('{"choice":"A"}{"choice":"B"}'),
+                    self.schema, ["agy"], timeout=10, env={}, raw_directory=Path("."))
+        run.assert_not_called()
 
 
 class NativeExecutablePinTests(unittest.TestCase):

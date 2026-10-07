@@ -213,7 +213,19 @@ def invoke_agy(*, root: Path, schema: dict[str, Any], prompt: str) -> dict[str, 
     import jsonschema
     timeout = int(os.environ.get("NOVEL_ISOLATED_REVIEW_TIMEOUT_SECONDS", "900"))
     try:
-        result = run_agy(packet=root, schema=schema, prompt=prompt, timeout=timeout)
+        prefix = (
+            "输出格式硬约束：只返回一个裸JSON对象，不能输出Markdown代码围栏。"
+            "先遵守下方JSON Schema，再完整阅读待审正文并独立判断。"
+            "响应第一个字符必须为{，最后一个字符必须为}。"
+        )
+        if "structural_audit" in schema.get("properties", {}):
+            prefix += (
+                "structural_audit必须是对象，且仅有chapter_ledger数组与macro_repetition对象；"
+                "chapter_ledger每章一个完整对象。每个对象必须逐一填写全部required字段。"
+                "dimensions每项按Schema完整填写；不可用正文表面合规或作者意图代替查错。"
+            )
+        prefix += "以下Schema是本轮唯一输出格式：\n" + json.dumps(schema, ensure_ascii=False) + "\n\n"
+        result = run_agy(packet=root, schema=schema, prompt=prefix + prompt, timeout=timeout)
         jsonschema.Draft202012Validator(schema).validate(result["judgment"])
     except (RuntimeError, ValueError, subprocess.TimeoutExpired, jsonschema.ValidationError) as exc:
         # Preserve stable failure codes without echoing arbitrary model/auth
