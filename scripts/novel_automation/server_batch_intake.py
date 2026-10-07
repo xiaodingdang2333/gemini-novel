@@ -634,6 +634,14 @@ def _formalize(
     after = before + BATCH_SIZE
     if [c.number for c in chapters] != list(range(before + 1, after + 1)):
         raise BatchIntakeError("FINALIZE_CHAPTER_RANGE_CHANGED")
+    # Validate the complete target range and next chapter transition before
+    # moving any drafts or applying their memory. A bad rollover must leave
+    # the reviewed candidates and their prior formal state recoverable.
+    new_state = _state_after_chapter(project_root, state, after)
+    for row in package["chapters"]:
+        target = project_root / "正文" / Path(row["draft_ref"]).name
+        if target.exists():
+            raise BatchIntakeError(f"FORMAL_TARGET_ALREADY_EXISTS:{row['chapter']}")
     long_path = project_root / LONG_TERM_REL
     if not long_path.is_file():
         raise BatchIntakeError("LONG_TERM_MEMORY_MISSING")
@@ -697,7 +705,6 @@ def _formalize(
         "schema_version": "1.0", "project_id": package["project_id"],
         "base_formal_until": after, "chapters": [], "status": "EMPTY_AFTER_SERVER_BATCH_PROMOTION",
     })
-    new_state = _state_after_chapter(project_root, state, after)
     new_state.update({
         "workflow_migration_version": WORKFLOW_VERSION,
         "ruleset_id": _json(Path(__file__).resolve().parents[2] / "VERSION.json")["effective_ruleset_id"],
