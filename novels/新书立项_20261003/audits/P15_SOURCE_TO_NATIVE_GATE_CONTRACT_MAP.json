@@ -1,0 +1,502 @@
+{
+  "ROUTING": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "ANY_WORK"
+    }
+  },
+  "PROJECT_BRIEF": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "RESEARCH"
+    }
+  },
+  "PROJECT_BOOTSTRAP": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "RESEARCH",
+      "applies_when": [
+        "new_project_p1_confirmed_at_or_after_2026_08_12T18_51_PLUS08"
+      ]
+    }
+  },
+  "RESEARCH": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "BOOK_DIRECTION_OPTIONS"
+    }
+  },
+  "BOOK_DIRECTION": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "SELECTED_DIRECTION_MASTER_PLAN"
+    }
+  },
+  "PROJECT_REQUIREMENTS_DIRECTORY": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": [
+        "CH001_TASK",
+        "NEW_PROSE"
+      ],
+      "applies_when": [
+        "project_created_under_3.1.0"
+      ]
+    }
+  },
+  "PROJECT_REQUIREMENTS_COMPLIANCE": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "FORMAL_PROMOTION",
+      "applies_when": [
+        "project_requirements_directory_contains_active_files"
+      ]
+    }
+  },
+  "MASTER_PLAN": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": [
+        "FINAL_PUBLICATION_PACKAGE",
+        "CH001_TASK",
+        "NEW_PROSE"
+      ]
+    }
+  },
+  "STORY_STAGE": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "CHAPTER_TASKS_FOR_STAGE"
+    }
+  },
+  "BOOK_OPENING_DESIGN": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": [
+        "CH001_TASK",
+        "CH001_WRITE_AUTHORIZATION"
+      ],
+      "applies_when": [
+        "new_project",
+        "project_before_ch001_write_authorization"
+      ]
+    }
+  },
+  "PUBLICATION_PACKAGE": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": [
+        "BOOK_CREATION_OR_UPLOAD",
+        "CH001_TASK",
+        "CHAPTER_PRODUCTION"
+      ]
+    }
+  },
+  "CHAPTER_WRITE": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": [
+        "chapter_present_in_current_volume_plan",
+        "chapter_production_authorized_true",
+        "chapter_within_current_story_stage_range",
+        "complete_author_context_packet_loaded",
+        "native_scene_plan_persisted_before_prose_in_same_conversation",
+        "original_phase_and_planning_validation_pass",
+        "prior_candidate_exact_hash_matches_session_journal",
+        "same_batch_agy_author_conversation"
+      ]
+    },
+    "actual_applicability": {
+      "before": "DRAFT_PROSE"
+    }
+  },
+  "CHAPTER_FAST_CHECK": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "FORMAL_PROMOTION"
+    }
+  },
+  "AI_TEXTURE_SCAN": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "FORMAL_PROMOTION",
+      "applies_when": [
+        "any_candidate_batch"
+      ]
+    }
+  },
+  "ISOLATED_CODEX_REVIEW": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "FIVE_CHAPTER_SERVER_BATCH_PROMOTION",
+      "applies_when": [
+        "exact_five_chapter_server_batch_machine_checks_pass"
+      ]
+    }
+  },
+  "ENGLISH_NATIVE_REVIEW": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "FORMAL_PROMOTION",
+      "applies_when_any": [
+        "00_PROJECT.language_is_English",
+        "00_PROJECT.primary_language_is_English",
+        "PROJECT_STATE.native_english_style_gate_is_active"
+      ]
+    }
+  },
+  "BOOK_OPENING_AUDIT": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "FIRST_FIVE_CHAPTER_SERVER_BATCH_REVIEW",
+      "applies_when": [
+        "new_project",
+        "project_before_ch001_write_authorization",
+        "project_with_ch001_to_ch003_only"
+      ]
+    }
+  },
+  "FIRST_THREE_CHAPTER_PAYOFF": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "WITHIN_FIRST_FIVE_CHAPTER_WEB_WRITING",
+      "applies_when": [
+        "new_project",
+        "project_with_ch001_to_ch003_only"
+      ]
+    }
+  },
+  "VOLUME_OPENING_LIGHT_GATE": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "NEW_VOLUME_FIRST_CHAPTER_FORMAL_PROMOTION",
+      "applies_when": [
+        "existing_project_after_ch003",
+        "new_volume_first_chapter"
+      ]
+    }
+  },
+  "FORMAL_PROMOTION": {
+    "source_to_native_requirement_renames": {
+      "removed": [
+        "five_chapter_isolated_codex_review_pass"
+      ],
+      "added": [
+        "explicit_human_batch_approval_receipt_bound_to_exact_chapter_hashes",
+        "five_chapter_isolated_agy_review_pass"
+      ]
+    },
+    "actual_applicability": {
+      "applies_when": [
+        "complete_five_chapter_server_quality_cycle"
+      ]
+    }
+  },
+  "PROJECT_INTEGRITY_BEFORE_QUALITY_CLAIM_OR_MERGE": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": [
+        "RANGE_QUALITY_PASS",
+        "READY_FOR_REVIEW",
+        "MERGE_TO_MAIN"
+      ]
+    }
+  },
+  "RETROSPECTIVE_ARTIFACTS": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {}
+  },
+  "UPLOAD": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {}
+  },
+  "MAJOR_CHANGE": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {}
+  },
+  "LEGACY_PROJECT_MIGRATION": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "NEXT_NEW_CHAPTER_TASK"
+    }
+  },
+  "CREATIVE_CORE": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": [
+        "MASTER_PLAN_LOCK",
+        "NEW_PROSE"
+      ],
+      "applies_when": [
+        "PROJECT_CREATED_UNDER_3_1_0"
+      ]
+    }
+  },
+  "BOOK_VOICE_CARD": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "CH004_WRITE_AUTHORIZATION",
+      "applies_when": [
+        "PROJECT_CREATED_UNDER_3_1_0"
+      ]
+    }
+  },
+  "WEB_SESSION_HANDOFF": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "NEXT_WEB_SESSION_AFTER_CONFIGURED_BOUNDARY",
+      "applies_when": [
+        "PROJECT_CREATED_UNDER_3_1_0",
+        "BOUNDARY_CROSSED"
+      ]
+    }
+  },
+  "EDITORIAL_READINESS": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": [
+        "UPLOAD_AUTHORIZATION",
+        "SUBMISSION_PACKAGE"
+      ]
+    }
+  },
+  "CHARACTER_NAME": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": [
+        "MASTER_PLAN_LOCK",
+        "P5_STORY_STAGE"
+      ],
+      "applies_when_any": [
+        "new_project_p1_confirmed_at_or_after_2026_08_13T11_28_PLUS08",
+        "00_PROJECT.character_name_gate_required_is_true"
+      ]
+    }
+  },
+  "CHAPTER_TITLE_QUALITY": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": [
+        "FIVE_CHAPTER_SERVER_BATCH_PASS"
+      ],
+      "applies_when": [
+        "4.2_server_batch"
+      ]
+    }
+  },
+  "STORY_STAGE_READER_EXPERIENCE": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "CHAPTER_TASKS_FOR_STAGE",
+      "applies_when": [
+        "story_stage_workflow_version_4_1_0_or_later"
+      ]
+    }
+  },
+  "QUALITY_POLICY_REBASELINE": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": [
+        "NEXT_NEW_CHAPTER_TASK",
+        "NEW_PROSE"
+      ],
+      "applies_when": [
+        "workflow_4x",
+        "formal_until_gte_1",
+        "quality_policy_epoch_changed_or_receipt_missing_or_stale"
+      ]
+    }
+  },
+  "FORMAL_EDIT_REVALIDATION": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "MERGE_ANY_EDIT_TO_EXISTING_FORMAL_CHAPTER"
+    }
+  },
+  "FIVE_CHAPTER_SERVER_BATCH_GATE": {
+    "source_to_native_requirement_renames": {
+      "removed": [
+        "all_five_web_self_check_declarations_pass",
+        "context_isolated_gpt_6_luna_max_review_pass",
+        "web_did_not_mutate_server_formal_authority"
+      ],
+      "added": [
+        "all_five_author_self_check_declarations_pass",
+        "author_did_not_mutate_server_formal_authority",
+        "context_isolated_agy_pro_high_review_pass"
+      ]
+    },
+    "actual_applicability": {
+      "before": "WRITE_NEXT_FIVE_CHAPTER_BATCH",
+      "applies_when": [
+        "workflow_4_2_0",
+        "five_chapter_agy_batch_ready"
+      ]
+    }
+  },
+  "CROSS_WINDOW_STRUCTURAL_REVIEW": {
+    "source_to_native_requirement_renames": {
+      "removed": [
+        "cross_window_luna_max_review_pass"
+      ],
+      "added": [
+        "cross_window_agy_pro_high_review_pass"
+      ]
+    },
+    "actual_applicability": {
+      "before": "FIVE_CHAPTER_FORMALIZATION_AND_GIT_PUSH",
+      "applies_when_any": [
+        "chapter_number_multiple_of_20",
+        "current_story_stage_ends_on_this_five_chapter_boundary"
+      ]
+    }
+  },
+  "HUMAN_FIVE_CHAPTER_CHECKPOINT": {
+    "source_to_native_requirement_renames": {
+      "removed": [
+        "web_displayed_current_five_chapter_summaries_with_actual_char_counts",
+        "web_displayed_next_five_plan",
+        "web_displayed_previous_story_summary"
+      ],
+      "added": [
+        "operator_displayed_current_five_chapter_summaries_with_actual_char_counts",
+        "operator_displayed_next_five_plan",
+        "operator_displayed_previous_story_summary"
+      ]
+    },
+    "actual_applicability": {
+      "before": "NEXT_FIVE_CHAPTER_PREPARE",
+      "applies_when": [
+        "previous_five_chapter_batch_pass_and_pushed"
+      ]
+    }
+  },
+  "HISTORICAL_REBASELINE_HUMAN_CHECKPOINT": {
+    "source_to_native_requirement_renames": {
+      "removed": [
+        "web_displayed_full_five_chapter_text",
+        "web_displayed_three_part_briefing"
+      ],
+      "added": [
+        "operator_displayed_full_five_chapter_text",
+        "operator_displayed_three_part_briefing"
+      ]
+    },
+    "actual_applicability": {
+      "before": "NEXT_HISTORICAL_FIVE_CHAPTER_REBASELINE_WINDOW",
+      "applies_when": [
+        "workflow_version_4_2_0",
+        "previous_historical_five_chapter_window_pass"
+      ]
+    }
+  },
+  "MAINTENANCE_CODEX_SESSION_GUARD": {
+    "source_to_native_requirement_renames": {
+      "removed": [],
+      "added": []
+    },
+    "actual_applicability": {
+      "before": "NOVEL_WORKFLOW_OR_RUNTIME_MAINTENANCE_USING_CODEX",
+      "applies_when": [
+        "maintenance_session_uses_server_codex_cli",
+        "task_may_modify_novel_workflow_runtime_tests_or_policy"
+      ]
+    }
+  }
+}
