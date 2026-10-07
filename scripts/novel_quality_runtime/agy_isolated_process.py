@@ -16,6 +16,8 @@ import tempfile
 import threading
 import signal
 import jsonschema
+import uuid
+import time
 
 AGENT = "novel-independent-review"
 REVIEW_MODEL = "gemini-3.1-pro-high"
@@ -149,6 +151,43 @@ def parse_judgment(response: str, schema: dict) -> tuple[dict, int]:
     return values[0], len(values)
 
 
+def parse_or_native_format_repair(envelope: dict, schema: dict, command: list[str],
+                                 *, timeout: int, env: dict, raw_directory: Path) -> tuple[dict, int, dict]:
+    """One native repair of format only; never strip fences or manufacture fields."""
+    try:
+        judgment, count = parse_judgment(envelope["response"], schema)
+        return judgment, count, {"format_repair_performed": False}
+    except (json.JSONDecodeError, jsonschema.ValidationError) as error:
+        detail = error.message if isinstance(error, jsonschema.ValidationError) else type(error).__name__
+    prompt = (
+        "上一轮审核输出未通过结构校验：" + detail[:1000] + "。"
+        "请在同一隔离会话中依据已读完整资料核对并重新输出审核判断。"
+        "不能因为修复格式而忽略实际问题或强迫PASS；不得调用工具。"
+        "只输出一个裸JSON对象，不要Markdown或代码围栏。structural_audit若存在，"
+        "必须是含chapter_ledger数组和macro_repetition对象的对象。"
+        "逐一满足以下完整Schema的required、类型和枚举，不得自行另造字段：\n"
+        + json.dumps(schema, ensure_ascii=False)
+    )
+    repair_command = [value for value in command if value != "--new-project"]
+    repair_command += ["--conversation", envelope["conversation_id"]]
+    repaired, _ = run_stream_turn(repair_command, prompt, timeout=timeout, env=env,
+                                 raw_path=raw_directory / "format-repair.ndjson")
+    if (repaired.get("status") != "SUCCESS"
+            or repaired.get("conversation_id") != envelope["conversation_id"]
+            or repaired["stream_init"].get("model") != REVIEW_MODEL
+            or repaired["stream_init"].get("agent") != AGENT):
+        raise ValueError("AGY_ISOLATED_REPAIR_IDENTITY_MISMATCH")
+    judgment, count = parse_judgment(repaired["response"], schema)
+    return judgment, count, {
+        "format_repair_performed": True,
+        "format_repair_prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
+        "format_repair_prompt_utf8_bytes": len(prompt.encode()),
+        "initial_response_sha256": hashlib.sha256(envelope["response"].encode()).hexdigest(),
+        "final_response_sha256": hashlib.sha256(repaired["response"].encode()).hexdigest(),
+        "format_repair_duration_seconds": repaired.get("duration_seconds") or 0,
+    }
+
+
 def native_agy_binary() -> str | None:
     """Use a deployment-pinned native executable when configured."""
     pin = Path.home() / ".local/state/gemini-novel/agy-executable.json"
@@ -207,7 +246,7 @@ def run_agy(*, packet: Path, prompt: str, schema: dict, timeout: int = 900) -> d
                     "--ro-bind", str(schema_path), "/review-schema.json",
                     "--chdir", "/packet", "--", "/novel-agy",
                     "--agent", AGENT, "--new-project", "--disable-slash-commands",
-                    "--model", REVIEW_MODEL,
+                    "--model", REVIEW_MODEL, "--effort", REVIEW_EFFORT,
                     "--input-format", "stream-json", "--output-format", "stream-json",
                     "--print-timeout", f"{timeout}s"]
         full_prompt = prompt + "\nReturn one JSON object matching this schema; no Markdown or extra text:\n" + json.dumps(schema, ensure_ascii=False)
@@ -232,7 +271,21 @@ print('BOUNDARY_VERIFIED')
                                   capture_output=True, text=True, timeout=20, env=env)
         if boundary.returncode or boundary.stdout.strip() != "BOUNDARY_VERIFIED":
             raise RuntimeError("AGY_FILESYSTEM_BOUNDARY_PROBE_FAILED")
-        envelope, _ = run_stream_turn(command, full_prompt, timeout=timeout + 60, env=env)
+        raw_directory = Path.home() / ".local/state/gemini-novel/agy-review-native-runs" / uuid.uuid4().hex
+        raw_directory.mkdir(parents=True, mode=0o700)
+        binding = raw_directory / "input-binding.json"
+        binding.write_text(json.dumps({
+            "created_at": time.time(), "owner_pid": os.getpid(),
+            "requested_model": REVIEW_MODEL, "requested_effort": REVIEW_EFFORT,
+            "agent": AGENT, "input_prompt_sha256": hashlib.sha256(full_prompt.encode()).hexdigest(),
+            "input_prompt_utf8_bytes": len(full_prompt.encode()),
+            "schema_sha256": hashlib.sha256(json.dumps(schema, ensure_ascii=False).encode()).hexdigest(),
+            "packet_metadata_sha256": hashlib.sha256((packet / "PACKET_METADATA.json").read_bytes()).hexdigest()
+                if (packet / "PACKET_METADATA.json").is_file() else None,
+        }, ensure_ascii=False, indent=2) + "\n")
+        binding.chmod(0o600)
+        envelope, _ = run_stream_turn(command, full_prompt, timeout=timeout + 60, env=env,
+                                     raw_path=raw_directory / "initial.ndjson")
         init = envelope["stream_init"]
         if init.get("model") != REVIEW_MODEL or init.get("agent") != AGENT:
             raise RuntimeError("AGY_ISOLATED_EFFECTIVE_IDENTITY_MISMATCH")
@@ -241,8 +294,13 @@ print('BOUNDARY_VERIFIED')
         response = envelope.get("response")
         if not isinstance(response, str):
             raise ValueError("AGY_ISOLATED_RESPONSE_MISSING")
-        judgment, identical_outputs = parse_judgment(response, schema)
+        judgment, identical_outputs, repair_proof = parse_or_native_format_repair(
+            envelope, schema, command, timeout=timeout + 60, env=env, raw_directory=raw_directory)
         return {"judgment": judgment, "conversation_id": envelope["conversation_id"],
+                **repair_proof,
+                "native_raw_directory": str(raw_directory),
+                "native_raw_sha256": {path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+                                      for path in raw_directory.glob("*.ndjson")},
                 "identical_schema_outputs": identical_outputs,
                 "runtime_model_setting": settings.get("model"),
                 "requested_model": REVIEW_MODEL, "requested_effort": REVIEW_EFFORT,
@@ -255,4 +313,5 @@ print('BOUNDARY_VERIFIED')
                 "input_transport": "STDIN_NDJSON_OPEN_UNTIL_TERMINAL_RESULT",
                 "input_prompt_sha256": hashlib.sha256(full_prompt.encode("utf-8")).hexdigest(),
                 "input_prompt_utf8_bytes": len(full_prompt.encode("utf-8")),
-                "duration_seconds": envelope.get("duration_seconds")}
+                "duration_seconds": (envelope.get("duration_seconds") or 0)
+                    + repair_proof.get("format_repair_duration_seconds", 0)}
