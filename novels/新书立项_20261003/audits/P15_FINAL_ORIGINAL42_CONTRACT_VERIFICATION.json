@@ -1,0 +1,1329 @@
+{
+  "scope": "FINAL_ORIGINAL_4_2_SOURCE_CONTRACT_AND_CURRENT_FORMAL_EVIDENCE_VERIFICATION",
+  "result": "PASS",
+  "verified_at": "2026-10-07T10:48:04.125986+00:00",
+  "remote_main_commit": "6a092eed4e986313991c4013c9f3a286c58021bc",
+  "source_gate_count": 39,
+  "source_gate_contracts": [
+    {
+      "source_gate": "ROUTING",
+      "target_gate": "ROUTING",
+      "source_requires": [
+        "version_current_match",
+        "current_route_match",
+        "ruleset_closure_pass",
+        "active_project_pointer_valid"
+      ],
+      "actual_native_requires": [
+        "version_current_match",
+        "current_route_match",
+        "ruleset_closure_pass",
+        "active_project_pointer_valid"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "ANY_WORK"
+      }
+    },
+    {
+      "source_gate": "PROJECT_BRIEF",
+      "target_gate": "PROJECT_BRIEF",
+      "source_requires": [
+        "workflow_version",
+        "channel",
+        "genre",
+        "target_platform",
+        "main_line",
+        "romance_level",
+        "forbidden_elements",
+        "success_definition",
+        "human_confirmed"
+      ],
+      "actual_native_requires": [
+        "workflow_version",
+        "channel",
+        "genre",
+        "target_platform",
+        "main_line",
+        "romance_level",
+        "forbidden_elements",
+        "success_definition",
+        "human_confirmed"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "RESEARCH"
+      }
+    },
+    {
+      "source_gate": "PROJECT_BOOTSTRAP",
+      "target_gate": "PROJECT_BOOTSTRAP",
+      "source_requires": [
+        "stable_project_id",
+        "repository_project_directory_present",
+        "static_project_present",
+        "project_state_present",
+        "project_brief_present_and_human_confirmed",
+        "plain_status_card_present",
+        "project_requirements_directory_present",
+        "project_registry_entry_present",
+        "project_bootstrap_receipt_pass",
+        "bootstrap_receipt_matches_project_id_path_and_refs"
+      ],
+      "actual_native_requires": [
+        "stable_project_id",
+        "repository_project_directory_present",
+        "static_project_present",
+        "project_state_present",
+        "project_brief_present_and_human_confirmed",
+        "plain_status_card_present",
+        "project_requirements_directory_present",
+        "project_registry_entry_present",
+        "project_bootstrap_receipt_pass",
+        "bootstrap_receipt_matches_project_id_path_and_refs"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "RESEARCH",
+        "applies_when": [
+          "new_project_p1_confirmed_at_or_after_2026_08_12T18_51_PLUS08"
+        ]
+      }
+    },
+    {
+      "source_gate": "RESEARCH",
+      "target_gate": "RESEARCH",
+      "source_requires": [
+        "risk_receipt",
+        "research_coverage_receipt",
+        "legal_sources",
+        "verifiable_scope",
+        "effective_material_coverage",
+        "deduplication",
+        "structure_teardown",
+        "collision_review",
+        "model_native_brainstorm_lane",
+        "teardown_functional_recombination_lane",
+        "recent_public_news_abstraction_lane",
+        "news_creative_seed_receipt",
+        "all_three_lanes_compared_under_same_originality_and_longform_gate"
+      ],
+      "actual_native_requires": [
+        "risk_receipt",
+        "research_coverage_receipt",
+        "legal_sources",
+        "verifiable_scope",
+        "effective_material_coverage",
+        "deduplication",
+        "structure_teardown",
+        "collision_review",
+        "model_native_brainstorm_lane",
+        "teardown_functional_recombination_lane",
+        "recent_public_news_abstraction_lane",
+        "news_creative_seed_receipt",
+        "all_three_lanes_compared_under_same_originality_and_longform_gate"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "BOOK_DIRECTION_OPTIONS"
+      }
+    },
+    {
+      "source_gate": "BOOK_DIRECTION",
+      "target_gate": "BOOK_DIRECTION",
+      "source_requires": [
+        "two_to_three_materially_distinct_complete_options",
+        "creative_core_complete",
+        "replaceability_test_pass",
+        "human_selection"
+      ],
+      "actual_native_requires": [
+        "two_to_three_materially_distinct_complete_options",
+        "creative_core_complete",
+        "replaceability_test_pass",
+        "human_selection"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "SELECTED_DIRECTION_MASTER_PLAN"
+      }
+    },
+    {
+      "source_gate": "PROJECT_REQUIREMENTS_DIRECTORY",
+      "target_gate": "PROJECT_REQUIREMENTS_DIRECTORY",
+      "source_requires": [
+        "project_requirements_directory_present",
+        "empty_directory_allowed",
+        "non_degradable_override_absent"
+      ],
+      "actual_native_requires": [
+        "project_requirements_directory_present",
+        "empty_directory_allowed",
+        "non_degradable_override_absent"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": [
+          "CH001_TASK",
+          "NEW_PROSE"
+        ],
+        "applies_when": [
+          "project_created_under_3.1.0"
+        ]
+      }
+    },
+    {
+      "source_gate": "PROJECT_REQUIREMENTS_COMPLIANCE",
+      "target_gate": "PROJECT_REQUIREMENTS_COMPLIANCE",
+      "source_requires": [
+        "effective_requirements_snapshot",
+        "requirements_file_hashes",
+        "batch_compliance_receipt",
+        "receipt_bound_to_requirements_sha",
+        "receipt_bound_to_all_candidate_sha",
+        "result_pass"
+      ],
+      "actual_native_requires": [
+        "effective_requirements_snapshot",
+        "requirements_file_hashes",
+        "batch_compliance_receipt",
+        "receipt_bound_to_requirements_sha",
+        "receipt_bound_to_all_candidate_sha",
+        "result_pass"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "FORMAL_PROMOTION",
+        "applies_when": [
+          "project_requirements_directory_contains_active_files"
+        ]
+      }
+    },
+    {
+      "source_gate": "MASTER_PLAN",
+      "target_gate": "MASTER_PLAN",
+      "source_requires": [
+        "selected_direction_binding",
+        "whole_book_core_without_total_count_gate",
+        "first_100k_story_engine_pass",
+        "current_volume_near_term_plan",
+        "next_volume_group_plan_when_known",
+        "future_volume_directions_when_known",
+        "human_confirmation"
+      ],
+      "actual_native_requires": [
+        "selected_direction_binding",
+        "whole_book_core_without_total_count_gate",
+        "first_100k_story_engine_pass",
+        "current_volume_near_term_plan",
+        "next_volume_group_plan_when_known",
+        "future_volume_directions_when_known",
+        "human_confirmation"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": [
+          "FINAL_PUBLICATION_PACKAGE",
+          "CH001_TASK",
+          "NEW_PROSE"
+        ]
+      }
+    },
+    {
+      "source_gate": "STORY_STAGE",
+      "target_gate": "STORY_STAGE",
+      "source_requires": [
+        "seven_group_structure",
+        "current_volume_match",
+        "chapter_range_valid",
+        "source_collision_status"
+      ],
+      "actual_native_requires": [
+        "seven_group_structure",
+        "current_volume_match",
+        "chapter_range_valid",
+        "source_collision_status"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "CHAPTER_TASKS_FOR_STAGE"
+      }
+    },
+    {
+      "source_gate": "BOOK_OPENING_DESIGN",
+      "target_gate": "BOOK_OPENING_DESIGN",
+      "source_requires": [
+        "first_200_abnormal_fact",
+        "chapter_1_core_problem",
+        "chapter_1_protagonist_goal",
+        "chapter_1_core_selling_point",
+        "chapter_1_reader_question",
+        "first_3_chapters_first_material_change",
+        "mainline_causal_relevance"
+      ],
+      "actual_native_requires": [
+        "first_200_abnormal_fact",
+        "chapter_1_core_problem",
+        "chapter_1_protagonist_goal",
+        "chapter_1_core_selling_point",
+        "chapter_1_reader_question",
+        "first_3_chapters_first_material_change",
+        "mainline_causal_relevance"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": [
+          "CH001_TASK",
+          "CH001_WRITE_AUTHORIZATION"
+        ],
+        "applies_when": [
+          "new_project",
+          "project_before_ch001_write_authorization"
+        ]
+      }
+    },
+    {
+      "source_gate": "PUBLICATION_PACKAGE",
+      "target_gate": "PUBLICATION_PACKAGE",
+      "source_requires": [
+        "master_plan_locked",
+        "title",
+        "synopsis",
+        "tags",
+        "lead_display",
+        "cover_direction",
+        "human_confirmation",
+        "publication_directory_present",
+        "human_readable_publication_files_present",
+        "publication_package_lock_present"
+      ],
+      "actual_native_requires": [
+        "master_plan_locked",
+        "title",
+        "synopsis",
+        "tags",
+        "lead_display",
+        "cover_direction",
+        "human_confirmation",
+        "publication_directory_present",
+        "human_readable_publication_files_present",
+        "publication_package_lock_present"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": [
+          "BOOK_CREATION_OR_UPLOAD",
+          "CH001_TASK",
+          "CHAPTER_PRODUCTION"
+        ]
+      }
+    },
+    {
+      "source_gate": "CHAPTER_WRITE",
+      "target_gate": "CHAPTER_WRITE",
+      "source_requires": [
+        "volume_plan_ref",
+        "story_stage_ref",
+        "target_length_min",
+        "target_length_max",
+        "effective_project_requirements_read_when_enabled",
+        "latest_long_term_memory_read",
+        "current_batch_working_memory_read"
+      ],
+      "actual_native_requires": [
+        "volume_plan_ref",
+        "story_stage_ref",
+        "target_length_min",
+        "target_length_max",
+        "effective_project_requirements_read_when_enabled",
+        "latest_long_term_memory_read",
+        "current_batch_working_memory_read",
+        "original_phase_and_planning_validation_pass",
+        "chapter_production_authorized_true",
+        "same_batch_agy_author_conversation",
+        "prior_candidate_exact_hash_matches_session_journal",
+        "complete_author_context_packet_loaded",
+        "chapter_present_in_current_volume_plan",
+        "chapter_within_current_story_stage_range",
+        "native_scene_plan_persisted_before_prose_in_same_conversation"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "DRAFT_PROSE"
+      }
+    },
+    {
+      "source_gate": "CHAPTER_FAST_CHECK",
+      "target_gate": "CHAPTER_FAST_CHECK",
+      "source_requires": [
+        "task_completed",
+        "continuity_pass",
+        "character_pass",
+        "source_risk_pass",
+        "readability_pass",
+        "exact_body_non_whitespace_metrics",
+        "exact_metrics_match_current_formal_blob",
+        "length_metrics_recorded",
+        "quality_over_length_priority_pass",
+        "padding_only_content_absent"
+      ],
+      "actual_native_requires": [
+        "task_completed",
+        "continuity_pass",
+        "character_pass",
+        "source_risk_pass",
+        "readability_pass",
+        "exact_body_non_whitespace_metrics",
+        "exact_metrics_match_current_formal_blob",
+        "length_metrics_recorded",
+        "quality_over_length_priority_pass",
+        "padding_only_content_absent"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "FORMAL_PROMOTION"
+      }
+    },
+    {
+      "source_gate": "AI_TEXTURE_SCAN",
+      "target_gate": "AI_TEXTURE_SCAN",
+      "source_requires": [
+        "server_deterministic_scan",
+        "all_candidate_hashes_bound",
+        "recent_formal_window_recorded",
+        "no_prompt_leak",
+        "no_long_paragraph_reuse",
+        "configured_project_warning_escalations_applied",
+        "no_internal_chapter_id_in_fiction_body",
+        "no_production_control_metadata_in_fiction_body"
+      ],
+      "actual_native_requires": [
+        "server_deterministic_scan",
+        "all_candidate_hashes_bound",
+        "recent_formal_window_recorded",
+        "no_prompt_leak",
+        "no_long_paragraph_reuse",
+        "configured_project_warning_escalations_applied",
+        "no_internal_chapter_id_in_fiction_body",
+        "no_production_control_metadata_in_fiction_body"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "FORMAL_PROMOTION",
+        "applies_when": [
+          "any_candidate_batch"
+        ]
+      }
+    },
+    {
+      "source_gate": "ISOLATED_CODEX_REVIEW",
+      "target_gate": "ISOLATED_AGY_REVIEW",
+      "source_requires": [
+        "all_deterministic_preflight_pass",
+        "exact_current_five_chapter_hash_binding",
+        "long_term_memory_binding",
+        "current_batch_fact_delta_binding",
+        "review_scope_includes_long_range_consistency",
+        "chapter_title_quality_dimension_pass",
+        "pass_result",
+        "review_policy_runtime_instruction_context_contract_hashes_bound",
+        "every_dimension_has_nonempty_evidence",
+        "complete_per_chapter_structural_audit_ledger",
+        "macro_repetition_verdict_pass",
+        "no_dominant_training_report_product_casebook_or_investigation_dossier_loop",
+        "no_production_metadata_leakage"
+      ],
+      "actual_native_requires": [
+        "all_deterministic_preflight_pass",
+        "exact_current_five_chapter_hash_binding",
+        "long_term_memory_binding",
+        "current_batch_fact_delta_binding",
+        "review_scope_includes_long_range_consistency",
+        "chapter_title_quality_dimension_pass",
+        "pass_result",
+        "review_policy_runtime_instruction_context_contract_hashes_bound",
+        "every_dimension_has_nonempty_evidence",
+        "complete_per_chapter_structural_audit_ledger",
+        "macro_repetition_verdict_pass",
+        "no_dominant_training_report_product_casebook_or_investigation_dossier_loop",
+        "no_production_metadata_leakage"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "FIVE_CHAPTER_SERVER_BATCH_PROMOTION",
+        "applies_when": [
+          "exact_five_chapter_server_batch_machine_checks_pass"
+        ]
+      }
+    },
+    {
+      "source_gate": "ENGLISH_NATIVE_REVIEW",
+      "target_gate": "ENGLISH_NATIVE_REVIEW",
+      "source_requires": [
+        "direct_english_conception",
+        "independent_native_review_artifact",
+        "grammar_and_punctuation_pass",
+        "idiomatic_collocation_pass",
+        "natural_dialogue_pass",
+        "native_narrative_rhythm_pass",
+        "no_chinese_syntax_transfer",
+        "no_sentence_by_sentence_translation_trace",
+        "pov_and_tense_consistency_pass",
+        "genre_register_fit_pass",
+        "mobile_serial_readability_pass",
+        "character_voice_consistency_pass"
+      ],
+      "actual_native_requires": [
+        "direct_english_conception",
+        "independent_native_review_artifact",
+        "grammar_and_punctuation_pass",
+        "idiomatic_collocation_pass",
+        "natural_dialogue_pass",
+        "native_narrative_rhythm_pass",
+        "no_chinese_syntax_transfer",
+        "no_sentence_by_sentence_translation_trace",
+        "pov_and_tense_consistency_pass",
+        "genre_register_fit_pass",
+        "mobile_serial_readability_pass",
+        "character_voice_consistency_pass"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "FORMAL_PROMOTION",
+        "applies_when_any": [
+          "00_PROJECT.language_is_English",
+          "00_PROJECT.primary_language_is_English",
+          "PROJECT_STATE.native_english_style_gate_is_active"
+        ]
+      }
+    },
+    {
+      "source_gate": "BOOK_OPENING_AUDIT",
+      "target_gate": "BOOK_OPENING_AUDIT",
+      "source_requires": [
+        "first_200_gate_pass",
+        "first_1000_gate_pass",
+        "chapter_1_end_gate_pass",
+        "score_at_least_80",
+        "mainline_causal_relevance",
+        "source_originality_pass"
+      ],
+      "actual_native_requires": [
+        "first_200_gate_pass",
+        "first_1000_gate_pass",
+        "chapter_1_end_gate_pass",
+        "score_at_least_80",
+        "mainline_causal_relevance",
+        "source_originality_pass"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "FIRST_FIVE_CHAPTER_SERVER_BATCH_REVIEW",
+        "applies_when": [
+          "new_project",
+          "project_before_ch001_write_authorization",
+          "project_with_ch001_to_ch003_only"
+        ]
+      }
+    },
+    {
+      "source_gate": "FIRST_THREE_CHAPTER_PAYOFF",
+      "target_gate": "FIRST_THREE_CHAPTER_PAYOFF",
+      "source_requires": [
+        "core_selling_point_materially_demonstrated",
+        "real_cognition_or_situation_change",
+        "opening_promise_not_abandoned",
+        "web_opening_self_review_pass",
+        "opening_deterministic_machine_checkpoint_pass"
+      ],
+      "actual_native_requires": [
+        "core_selling_point_materially_demonstrated",
+        "real_cognition_or_situation_change",
+        "opening_promise_not_abandoned",
+        "web_opening_self_review_pass",
+        "opening_deterministic_machine_checkpoint_pass"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "WITHIN_FIRST_FIVE_CHAPTER_WEB_WRITING",
+        "applies_when": [
+          "new_project",
+          "project_with_ch001_to_ch003_only"
+        ]
+      }
+    },
+    {
+      "source_gate": "VOLUME_OPENING_LIGHT_GATE",
+      "target_gate": "VOLUME_OPENING_LIGHT_GATE",
+      "source_requires": [],
+      "actual_native_requires": [],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "NEW_VOLUME_FIRST_CHAPTER_FORMAL_PROMOTION",
+        "applies_when": [
+          "existing_project_after_ch003",
+          "new_volume_first_chapter"
+        ]
+      }
+    },
+    {
+      "source_gate": "FORMAL_PROMOTION",
+      "target_gate": "FORMAL_PROMOTION",
+      "source_requires": [
+        "exact_server_received_blob",
+        "exact_five_chapter_range",
+        "server_machine_check_pass",
+        "five_chapter_isolated_codex_review_pass",
+        "server_review_receipt_hash_bound",
+        "atomic_state_and_long_term_memory_update",
+        "server_commit_created_after_pass",
+        "origin_main_contains_approved_commit",
+        "origin_main_exact_reviewed_blobs_verified"
+      ],
+      "actual_native_requires": [
+        "exact_server_received_blob",
+        "exact_five_chapter_range",
+        "server_machine_check_pass",
+        "five_chapter_isolated_agy_review_pass",
+        "server_review_receipt_hash_bound",
+        "atomic_state_and_long_term_memory_update",
+        "server_commit_created_after_pass",
+        "origin_main_contains_approved_commit",
+        "origin_main_exact_reviewed_blobs_verified",
+        "explicit_human_batch_approval_receipt_bound_to_exact_chapter_hashes"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "applies_when": [
+          "complete_five_chapter_server_quality_cycle"
+        ]
+      }
+    },
+    {
+      "source_gate": "PROJECT_INTEGRITY_BEFORE_QUALITY_CLAIM_OR_MERGE",
+      "target_gate": "PROJECT_INTEGRITY_BEFORE_QUALITY_CLAIM_OR_MERGE",
+      "source_requires": [
+        "explicit_target_project_path",
+        "all_formal_chapters_checked",
+        "per_chapter_numeric_manifest",
+        "zero_blocked_chapters",
+        "publication_package_complete",
+        "receipt_bound_to_current_formal_blob_set",
+        "validator_bound_in_receipt",
+        "required_language_review_artifacts_present",
+        "required_quality_extension_evidence_present"
+      ],
+      "actual_native_requires": [
+        "explicit_target_project_path",
+        "all_formal_chapters_checked",
+        "per_chapter_numeric_manifest",
+        "zero_blocked_chapters",
+        "publication_package_complete",
+        "receipt_bound_to_current_formal_blob_set",
+        "validator_bound_in_receipt",
+        "required_language_review_artifacts_present",
+        "required_quality_extension_evidence_present"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": [
+          "RANGE_QUALITY_PASS",
+          "READY_FOR_REVIEW",
+          "MERGE_TO_MAIN"
+        ]
+      }
+    },
+    {
+      "source_gate": "RETROSPECTIVE_ARTIFACTS",
+      "target_gate": "RETROSPECTIVE_ARTIFACTS",
+      "source_requires": [
+        "marked_retrospective",
+        "cannot_impersonate_prewrite_authorization",
+        "fresh_exact_numeric_revalidation",
+        "no_automatic_pass"
+      ],
+      "actual_native_requires": [
+        "marked_retrospective",
+        "cannot_impersonate_prewrite_authorization",
+        "fresh_exact_numeric_revalidation",
+        "no_automatic_pass"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {}
+    },
+    {
+      "source_gate": "UPLOAD",
+      "target_gate": "UPLOAD",
+      "source_requires": [
+        "formal_current_blob",
+        "upload_authorization",
+        "idempotent_target",
+        "project_integrity_receipt_pass"
+      ],
+      "actual_native_requires": [
+        "formal_current_blob",
+        "upload_authorization",
+        "idempotent_target",
+        "project_integrity_receipt_pass"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {}
+    },
+    {
+      "source_gate": "MAJOR_CHANGE",
+      "target_gate": "MAJOR_CHANGE",
+      "source_requires": [],
+      "actual_native_requires": [],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {}
+    },
+    {
+      "source_gate": "LEGACY_PROJECT_MIGRATION",
+      "target_gate": "LEGACY_PROJECT_MIGRATION",
+      "source_requires": [
+        "migration_boundary",
+        "current_route_migrated",
+        "dynamic_state_migrated",
+        "current_volume_pointer",
+        "plain_status_card",
+        "story_stage_files",
+        "explicit_project_integrity_scan"
+      ],
+      "actual_native_requires": [
+        "migration_boundary",
+        "current_route_migrated",
+        "dynamic_state_migrated",
+        "current_volume_pointer",
+        "plain_status_card",
+        "story_stage_files",
+        "explicit_project_integrity_scan"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "NEXT_NEW_CHAPTER_TASK"
+      }
+    },
+    {
+      "source_gate": "CREATIVE_CORE",
+      "target_gate": "CREATIVE_CORE",
+      "source_requires": [
+        "human_confirmed_locked",
+        "reader_promise",
+        "story_engine",
+        "unique_relationship_pressure",
+        "irreversible_cost",
+        "distinct_win_condition",
+        "replaceability_test_pass"
+      ],
+      "actual_native_requires": [
+        "human_confirmed_locked",
+        "reader_promise",
+        "story_engine",
+        "unique_relationship_pressure",
+        "irreversible_cost",
+        "distinct_win_condition",
+        "replaceability_test_pass"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": [
+          "MASTER_PLAN_LOCK",
+          "NEW_PROSE"
+        ],
+        "applies_when": [
+          "PROJECT_CREATED_UNDER_3_1_0"
+        ]
+      }
+    },
+    {
+      "source_gate": "BOOK_VOICE_CARD",
+      "target_gate": "BOOK_VOICE_CARD",
+      "source_requires": [
+        "source_range_ch001_ch003",
+        "narrative_distance",
+        "explanation_boundary",
+        "character_observation_differences",
+        "dialogue_boundaries",
+        "forbidden_generic_patterns"
+      ],
+      "actual_native_requires": [
+        "source_range_ch001_ch003",
+        "narrative_distance",
+        "explanation_boundary",
+        "character_observation_differences",
+        "dialogue_boundaries",
+        "forbidden_generic_patterns"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "CH004_WRITE_AUTHORIZATION",
+        "applies_when": [
+          "PROJECT_CREATED_UNDER_3_1_0"
+        ]
+      }
+    },
+    {
+      "source_gate": "WEB_SESSION_HANDOFF",
+      "target_gate": "WEB_SESSION_HANDOFF",
+      "source_requires": [
+        "exact_candidate_batch_sha256",
+        "requirements_sha256",
+        "book_voice_card_ref",
+        "current_volume_ref",
+        "current_story_stage_ref",
+        "next_action",
+        "recent_chapter_refs",
+        "open_debts",
+        "character_state_summary"
+      ],
+      "actual_native_requires": [
+        "exact_candidate_batch_sha256",
+        "requirements_sha256",
+        "book_voice_card_ref",
+        "current_volume_ref",
+        "current_story_stage_ref",
+        "next_action",
+        "recent_chapter_refs",
+        "open_debts",
+        "character_state_summary"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "NEXT_WEB_SESSION_AFTER_CONFIGURED_BOUNDARY",
+        "applies_when": [
+          "PROJECT_CREATED_UNDER_3_1_0",
+          "BOUNDARY_CROSSED"
+        ]
+      }
+    },
+    {
+      "source_gate": "EDITORIAL_READINESS",
+      "target_gate": "EDITORIAL_READINESS",
+      "source_requires": [
+        "calibrated_context_isolated_review_pass",
+        "opening_middle_and_latest_formal_sample",
+        "exact_formal_sha256",
+        "project_requirements_sha256",
+        "human_editor_certificate_claim_forbidden"
+      ],
+      "actual_native_requires": [
+        "calibrated_context_isolated_review_pass",
+        "opening_middle_and_latest_formal_sample",
+        "exact_formal_sha256",
+        "project_requirements_sha256",
+        "human_editor_certificate_claim_forbidden"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": [
+          "UPLOAD_AUTHORIZATION",
+          "SUBMISSION_PACKAGE"
+        ]
+      }
+    },
+    {
+      "source_gate": "CHARACTER_NAME",
+      "target_gate": "CHARACTER_NAME",
+      "source_requires": [
+        "character_name_decision_pass",
+        "candidate_pool_at_least_20_per_core_role",
+        "selected_name_from_candidate_pool",
+        "full_name_unique_across_other_novel_projects",
+        "given_name_unique_across_registered_core_or_major_characters",
+        "temporary_style_reset_patterns_clear",
+        "own_novels_repository_scan_clear",
+        "selected_core_names_registered"
+      ],
+      "actual_native_requires": [
+        "character_name_decision_pass",
+        "candidate_pool_at_least_20_per_core_role",
+        "selected_name_from_candidate_pool",
+        "full_name_unique_across_other_novel_projects",
+        "given_name_unique_across_registered_core_or_major_characters",
+        "temporary_style_reset_patterns_clear",
+        "own_novels_repository_scan_clear",
+        "selected_core_names_registered"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": [
+          "MASTER_PLAN_LOCK",
+          "P5_STORY_STAGE"
+        ],
+        "applies_when_any": [
+          "new_project_p1_confirmed_at_or_after_2026_08_13T11_28_PLUS08",
+          "00_PROJECT.character_name_gate_required_is_true"
+        ]
+      }
+    },
+    {
+      "source_gate": "CHAPTER_TITLE_QUALITY",
+      "target_gate": "CHAPTER_TITLE_QUALITY",
+      "source_requires": [
+        "final_title_matches_candidate_filename_and_chapter_h1",
+        "no_title_metadata_leak",
+        "chapter_title_quality_dimension_pass_in_five_chapter_isolated_review"
+      ],
+      "actual_native_requires": [
+        "final_title_matches_candidate_filename_and_chapter_h1",
+        "no_title_metadata_leak",
+        "chapter_title_quality_dimension_pass_in_five_chapter_isolated_review"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": [
+          "FIVE_CHAPTER_SERVER_BATCH_PASS"
+        ],
+        "applies_when": [
+          "4.2_server_batch"
+        ]
+      }
+    },
+    {
+      "source_gate": "STORY_STAGE_READER_EXPERIENCE",
+      "target_gate": "STORY_STAGE_READER_EXPERIENCE",
+      "source_requires": [
+        "paired_story_stage",
+        "exact_stage_volume_and_chapter_range_binding",
+        "core_expectation",
+        "expectation_mode",
+        "progression_signals",
+        "emotional_arc",
+        "stage_payoff",
+        "next_expectation",
+        "anti_formula"
+      ],
+      "actual_native_requires": [
+        "paired_story_stage",
+        "exact_stage_volume_and_chapter_range_binding",
+        "core_expectation",
+        "expectation_mode",
+        "progression_signals",
+        "emotional_arc",
+        "stage_payoff",
+        "next_expectation",
+        "anti_formula"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "CHAPTER_TASKS_FOR_STAGE",
+        "applies_when": [
+          "story_stage_workflow_version_4_1_0_or_later"
+        ]
+      }
+    },
+    {
+      "source_gate": "QUALITY_POLICY_REBASELINE",
+      "target_gate": "QUALITY_POLICY_REBASELINE",
+      "source_requires": [
+        "first_100k_story_engine_present",
+        "current_quality_policy_epoch_bound",
+        "exact_formal_sha_map_bound",
+        "all_existing_formal_five_chapter_windows_ai_texture_pass",
+        "all_existing_formal_five_chapter_windows_server_full_review_pass",
+        "review_contract_hashes_current"
+      ],
+      "actual_native_requires": [
+        "first_100k_story_engine_present",
+        "current_quality_policy_epoch_bound",
+        "exact_formal_sha_map_bound",
+        "all_existing_formal_five_chapter_windows_ai_texture_pass",
+        "all_existing_formal_five_chapter_windows_server_full_review_pass",
+        "review_contract_hashes_current"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": [
+          "NEXT_NEW_CHAPTER_TASK",
+          "NEW_PROSE"
+        ],
+        "applies_when": [
+          "workflow_4x",
+          "formal_until_gte_1",
+          "quality_policy_epoch_changed_or_receipt_missing_or_stale"
+        ]
+      }
+    },
+    {
+      "source_gate": "FORMAL_EDIT_REVALIDATION",
+      "target_gate": "FORMAL_EDIT_REVALIDATION",
+      "source_requires": [
+        "formal_edit_approval_v2",
+        "approval_evidence_ref_is_repository_json_not_conversation",
+        "proposed_formal_sha256_exact",
+        "fresh_ai_texture_receipt_pass_bound_to_proposed_sha",
+        "fresh_isolated_review_pass_bound_to_proposed_sha",
+        "isolated_review_contract_sha_current",
+        "formal_edit_revalidation_receipt_hash_bound"
+      ],
+      "actual_native_requires": [
+        "formal_edit_approval_v2",
+        "approval_evidence_ref_is_repository_json_not_conversation",
+        "proposed_formal_sha256_exact",
+        "fresh_ai_texture_receipt_pass_bound_to_proposed_sha",
+        "fresh_isolated_review_pass_bound_to_proposed_sha",
+        "isolated_review_contract_sha_current",
+        "formal_edit_revalidation_receipt_hash_bound"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "MERGE_ANY_EDIT_TO_EXISTING_FORMAL_CHAPTER"
+      }
+    },
+    {
+      "source_gate": "FIVE_CHAPTER_SERVER_BATCH_GATE",
+      "target_gate": "FIVE_CHAPTER_SERVER_BATCH_GATE",
+      "source_requires": [
+        "exact_five_consecutive_candidate_chapters",
+        "all_five_web_self_check_declarations_pass",
+        "base_main_commit_matches_current_origin_main",
+        "web_did_not_mutate_server_formal_authority",
+        "all_candidate_files_complete",
+        "all_exact_metrics_pass",
+        "deterministic_scan_pass",
+        "context_isolated_gpt_6_luna_max_review_pass",
+        "exactly_five_server_chapter_pass_results",
+        "origin_main_contains_exact_reviewed_formal_blobs"
+      ],
+      "actual_native_requires": [
+        "exact_five_consecutive_candidate_chapters",
+        "all_five_author_self_check_declarations_pass",
+        "base_main_commit_matches_current_origin_main",
+        "author_did_not_mutate_server_formal_authority",
+        "all_candidate_files_complete",
+        "all_exact_metrics_pass",
+        "deterministic_scan_pass",
+        "context_isolated_agy_pro_high_review_pass",
+        "exactly_five_server_chapter_pass_results",
+        "origin_main_contains_exact_reviewed_formal_blobs"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "WRITE_NEXT_FIVE_CHAPTER_BATCH",
+        "applies_when": [
+          "workflow_4_2_0",
+          "five_chapter_agy_batch_ready"
+        ]
+      }
+    },
+    {
+      "source_gate": "CROSS_WINDOW_STRUCTURAL_REVIEW",
+      "target_gate": "CROSS_WINDOW_STRUCTURAL_REVIEW",
+      "source_requires": [
+        "current_five_chapter_local_review_pass",
+        "latest_up_to_twenty_complete_chapters_loaded",
+        "cross_window_luna_max_review_pass",
+        "macro_structure_progression_pass",
+        "first_100k_engine_health_pass_when_applicable"
+      ],
+      "actual_native_requires": [
+        "current_five_chapter_local_review_pass",
+        "latest_up_to_twenty_complete_chapters_loaded",
+        "cross_window_agy_pro_high_review_pass",
+        "macro_structure_progression_pass",
+        "first_100k_engine_health_pass_when_applicable"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "FIVE_CHAPTER_FORMALIZATION_AND_GIT_PUSH",
+        "applies_when_any": [
+          "chapter_number_multiple_of_20",
+          "current_story_stage_ends_on_this_five_chapter_boundary"
+        ]
+      }
+    },
+    {
+      "source_gate": "HUMAN_FIVE_CHAPTER_CHECKPOINT",
+      "target_gate": "HUMAN_FIVE_CHAPTER_CHECKPOINT",
+      "source_requires": [
+        "web_displayed_previous_story_summary",
+        "web_displayed_current_five_chapter_summaries_with_actual_char_counts",
+        "web_displayed_next_five_plan",
+        "explicit_user_confirmation",
+        "server_human_approval_receipt_bound_to_approved_batch_commit"
+      ],
+      "actual_native_requires": [
+        "operator_displayed_previous_story_summary",
+        "operator_displayed_current_five_chapter_summaries_with_actual_char_counts",
+        "operator_displayed_next_five_plan",
+        "explicit_user_confirmation",
+        "server_human_approval_receipt_bound_to_approved_batch_commit"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "NEXT_FIVE_CHAPTER_PREPARE",
+        "applies_when": [
+          "previous_five_chapter_batch_pass_and_pushed"
+        ]
+      }
+    },
+    {
+      "source_gate": "HISTORICAL_REBASELINE_HUMAN_CHECKPOINT",
+      "target_gate": "HISTORICAL_REBASELINE_HUMAN_CHECKPOINT",
+      "source_requires": [
+        "previous_window_reviewed_exact_five_chapters",
+        "reviewed_window_pushed_to_git",
+        "web_displayed_full_five_chapter_text",
+        "web_displayed_three_part_briefing",
+        "explicit_user_confirmation",
+        "server_human_rebaseline_approval_receipt"
+      ],
+      "actual_native_requires": [
+        "previous_window_reviewed_exact_five_chapters",
+        "reviewed_window_pushed_to_git",
+        "operator_displayed_full_five_chapter_text",
+        "operator_displayed_three_part_briefing",
+        "explicit_user_confirmation",
+        "server_human_rebaseline_approval_receipt"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "NEXT_HISTORICAL_FIVE_CHAPTER_REBASELINE_WINDOW",
+        "applies_when": [
+          "workflow_version_4_2_0",
+          "previous_historical_five_chapter_window_pass"
+        ]
+      }
+    },
+    {
+      "source_gate": "MAINTENANCE_CODEX_SESSION_GUARD",
+      "target_gate": "MAINTENANCE_CODEX_SESSION_GUARD",
+      "source_requires": [
+        "fresh_codex_exec_not_resume",
+        "no_shared_codex_daemon",
+        "pre_attempt_git_checkpoint",
+        "single_global_maintenance_agent_lock",
+        "heartbeat_every_10_seconds",
+        "terminate_after_240_seconds_without_output_cpu_or_io_activity",
+        "at_most_one_automatic_fresh_retry",
+        "reread_current_file_after_first_patch_context_mismatch",
+        "stop_same_edit_after_second_patch_context_mismatch"
+      ],
+      "actual_native_requires": [
+        "fresh_codex_exec_not_resume",
+        "no_shared_codex_daemon",
+        "pre_attempt_git_checkpoint",
+        "single_global_maintenance_agent_lock",
+        "heartbeat_every_10_seconds",
+        "terminate_after_240_seconds_without_output_cpu_or_io_activity",
+        "at_most_one_automatic_fresh_retry",
+        "reread_current_file_after_first_patch_context_mismatch",
+        "stop_same_edit_after_second_patch_context_mismatch"
+      ],
+      "result": "SOURCE_QUALITY_REQUIREMENTS_PRESERVED_WITH_AUTHORIZED_EXECUTOR_OR_OPERATOR_SUBSTITUTIONS",
+      "actual_trigger_conditions": {
+        "before": "NOVEL_WORKFLOW_OR_RUNTIME_MAINTENANCE_USING_CODEX",
+        "applies_when": [
+          "maintenance_session_uses_server_codex_cli",
+          "task_may_modify_novel_workflow_runtime_tests_or_policy"
+        ]
+      }
+    }
+  ],
+  "quality_policy_snapshots": [
+    {
+      "path": "workflow/current/AI_TEXTURE_SCAN_POLICY.json",
+      "current_sha256": "5370f5cf4f6fe039b641412f85266ba0a47051a91f80a6b8dda3a31ef326afec",
+      "original_sha256": "5370f5cf4f6fe039b641412f85266ba0a47051a91f80a6b8dda3a31ef326afec",
+      "byte_identical": true
+    },
+    {
+      "path": "workflow/current/CHAPTER_TITLE_GATE.json",
+      "current_sha256": "c86474b9da9eb4afd71a584a0cd40b9ed34f75e68e821c470d635cbfed4f47d1",
+      "original_sha256": "59d37cf1976b254c8c57d7c819ad20f9c5c7f9325cee991eac770a17cb364e89",
+      "byte_identical": false
+    },
+    {
+      "path": "workflow/current/LONGFORM_OPENING_TRACTION_POLICY.json",
+      "current_sha256": "ae5deb3d44f9e30a6939c6347942c4f0394c3934386e0acdf5be21749c3d4dcd",
+      "original_sha256": "ae5deb3d44f9e30a6939c6347942c4f0394c3934386e0acdf5be21749c3d4dcd",
+      "byte_identical": true
+    },
+    {
+      "path": "workflow/current/FIRST_100K_STORY_ENGINE_POLICY.json",
+      "current_sha256": "d09374498da8b8e09e12dd2d4748383fbb502b4c825f4242e99e1774432ce2d6",
+      "original_sha256": "d09374498da8b8e09e12dd2d4748383fbb502b4c825f4242e99e1774432ce2d6",
+      "byte_identical": true
+    },
+    {
+      "path": "workflow/current/RESEARCH_RISK_POLICY.json",
+      "current_sha256": "1747e7429bfda392e1c4ebbe2ac44499bdfb3f0bd49f50287ae15df4b87f214b",
+      "original_sha256": "1747e7429bfda392e1c4ebbe2ac44499bdfb3f0bd49f50287ae15df4b87f214b",
+      "byte_identical": true
+    },
+    {
+      "path": "workflow/current/MARKET_KB_COVERAGE_GATE.json",
+      "current_sha256": "ae5af4c54a202b66c5fc9e9e6f5dfe9083d14ba5e0e6b6ebe21d3da0aaa13cfd",
+      "original_sha256": "ae5af4c54a202b66c5fc9e9e6f5dfe9083d14ba5e0e6b6ebe21d3da0aaa13cfd",
+      "byte_identical": true
+    },
+    {
+      "path": "workflow/current/MARKET_KB_RETRIEVAL_AND_REUSE_GATE.json",
+      "current_sha256": "a740f6bba7ec8fb24953853fb1b8e7a6cc947edf8ebae343fe9684e2f3b7140a",
+      "original_sha256": "a740f6bba7ec8fb24953853fb1b8e7a6cc947edf8ebae343fe9684e2f3b7140a",
+      "byte_identical": true
+    },
+    {
+      "path": "workflow/current/ROLLING_PLAN_POLICY.json",
+      "current_sha256": "37027e93bb486b1c68f12047dfa6acaaf477f5594cf075c1a084e2155c503bb7",
+      "original_sha256": "37027e93bb486b1c68f12047dfa6acaaf477f5594cf075c1a084e2155c503bb7",
+      "byte_identical": true
+    },
+    {
+      "path": "workflow/current/NUMERIC_AND_PUBLICATION_INTEGRITY_POLICY.json",
+      "current_sha256": "b132bdcb3754fc4cfd7fc3580e0712fc3b911d731175a89503548cf71d1e34e1",
+      "original_sha256": "b132bdcb3754fc4cfd7fc3580e0712fc3b911d731175a89503548cf71d1e34e1",
+      "byte_identical": true
+    },
+    {
+      "path": "workflow/current/SYNOPSIS_GATE.json",
+      "current_sha256": "aea543b2f7a1b0b73a3ce7fae98329bf44ae486fbc0a573d53b95489588d882e",
+      "original_sha256": "aea543b2f7a1b0b73a3ce7fae98329bf44ae486fbc0a573d53b95489588d882e",
+      "byte_identical": true
+    },
+    {
+      "path": "workflow/current/ENGLISH_NATIVE_REVIEW_POLICY.json",
+      "current_sha256": "3ef3671100ed78978cf922dcd491973d65ceee91c7e77e5693da5aaaf537efce",
+      "original_sha256": "3ef3671100ed78978cf922dcd491973d65ceee91c7e77e5693da5aaaf537efce",
+      "byte_identical": true
+    }
+  ],
+  "formal_batch_evidence_errors": [],
+  "project_requirements": {
+    "schema_version": "1.0",
+    "policy_version": "project-requirements-1.0.0",
+    "status": "PASS",
+    "enabled": true,
+    "is_empty": false,
+    "requirements_sha256": "f690011c16129fbc26f53d6ef9b2a1e62dd56dcb54f09c1a41aff5ca1340d207",
+    "source_files": [
+      {
+        "path": "项目级要求/读者与正文要求.md",
+        "sha256": "d9eabe0217fd25a8b1bb3446898445d43070feced25e7accba45caf880fbc16b",
+        "byte_count": 1045
+      }
+    ],
+    "structured_overrides": {},
+    "blocking_reasons": [],
+    "priority": "PROJECT_CREATIVE_RULES_OVERRIDE_GENERIC_RULES_EXCEPT_NON_DEGRADABLE_BASELINE",
+    "project_id": "FANQIE-FEMALE-AGY-20261003-R1"
+  },
+  "exact_review_bindings": [
+    {
+      "ref": "novels/新书立项_20261003/audits/ISOLATED_AGY_REVIEW_CH001_CH005.json",
+      "sha256": "d316ff16b20cae2264c7c95dcd94ba263096aa6a09234605e4308700ec97e814",
+      "requirements_sha256": "f690011c16129fbc26f53d6ef9b2a1e62dd56dcb54f09c1a41aff5ca1340d207",
+      "chapter_sha256": {
+        "CH001": "9fce3a0614669a32542742122adbbc67429d94197f7648df7b99e1446ad975fb",
+        "CH002": "79fde3f9dcbe957377d736a3a460be6d909c389eeeb2795150a6f847e72cb9ff",
+        "CH003": "bd48ca1d7985e1452446e8d023cb40b3b8c73f3d3c4da57a8431c46de9212cea",
+        "CH004": "675b34c11e7b6bddcf558fd95923b033bbf5ff7ad584cd13c19603c1f0ec7ff7",
+        "CH005": "757129d20c95dcd6a41192949a38ee314e72f3fb7a29c1c2b721deae64d6c4b2"
+      }
+    },
+    {
+      "ref": "novels/新书立项_20261003/audits/ISOLATED_AGY_REVIEW_CH006_CH010.json",
+      "sha256": "a94d4243b1f7029a6fc94a31e6c52cdc7fca0ecbaf155807ac102170aa559bff",
+      "requirements_sha256": "f690011c16129fbc26f53d6ef9b2a1e62dd56dcb54f09c1a41aff5ca1340d207",
+      "chapter_sha256": {
+        "CH006": "a92a52136a6fe095676b48deb29b5f5219df21c31d52b31e8833a821d5956c8f",
+        "CH007": "ce38a1bb9d2741234066bceb21641cdaf260b2ebf65e30a3dc38799f7ca298dc",
+        "CH008": "98ff4145f613f96c0d7bbe048e2e1ddc48cf8d4397ead6e3635f96d38b442560",
+        "CH009": "8d657a9c2ab560798d9b38f3869e7c93f50643b8eab0663992235e4ef5d10dda",
+        "CH010": "7f97f92dcaec3e7a8ab782e9ec3a15fb8c85c3ceb129d5105e94b85b6c759200"
+      }
+    },
+    {
+      "ref": "novels/新书立项_20261003/audits/ISOLATED_AGY_REVIEW_CH001_CH010.json",
+      "sha256": "f5eb1b78ce36f8c9fe1be6867634dedee608d3c0eac9ff684595d43ac48f1c89",
+      "requirements_sha256": "f690011c16129fbc26f53d6ef9b2a1e62dd56dcb54f09c1a41aff5ca1340d207",
+      "chapter_sha256": {
+        "CH001": "9fce3a0614669a32542742122adbbc67429d94197f7648df7b99e1446ad975fb",
+        "CH002": "79fde3f9dcbe957377d736a3a460be6d909c389eeeb2795150a6f847e72cb9ff",
+        "CH003": "bd48ca1d7985e1452446e8d023cb40b3b8c73f3d3c4da57a8431c46de9212cea",
+        "CH004": "675b34c11e7b6bddcf558fd95923b033bbf5ff7ad584cd13c19603c1f0ec7ff7",
+        "CH005": "757129d20c95dcd6a41192949a38ee314e72f3fb7a29c1c2b721deae64d6c4b2",
+        "CH006": "a92a52136a6fe095676b48deb29b5f5219df21c31d52b31e8833a821d5956c8f",
+        "CH007": "ce38a1bb9d2741234066bceb21641cdaf260b2ebf65e30a3dc38799f7ca298dc",
+        "CH008": "98ff4145f613f96c0d7bbe048e2e1ddc48cf8d4397ead6e3635f96d38b442560",
+        "CH009": "8d657a9c2ab560798d9b38f3869e7c93f50643b8eab0663992235e4ef5d10dda",
+        "CH010": "7f97f92dcaec3e7a8ab782e9ec3a15fb8c85c3ceb129d5105e94b85b6c759200"
+      }
+    }
+  ],
+  "exact_remote_ten_metrics": [
+    {
+      "chapter": "CH001",
+      "ref": "novels/新书立项_20261003/正文/CH001_舍弃遗物的五步距离.md",
+      "sha256": "9fce3a0614669a32542742122adbbc67429d94197f7648df7b99e1446ad975fb",
+      "hanzi": 3400
+    },
+    {
+      "chapter": "CH002",
+      "ref": "novels/新书立项_20261003/正文/CH002_不如喊救命.md",
+      "sha256": "79fde3f9dcbe957377d736a3a460be6d909c389eeeb2795150a6f847e72cb9ff",
+      "hanzi": 4576
+    },
+    {
+      "chapter": "CH003",
+      "ref": "novels/新书立项_20261003/正文/CH003_下个月什么都没有.md",
+      "sha256": "bd48ca1d7985e1452446e8d023cb40b3b8c73f3d3c4da57a8431c46de9212cea",
+      "hanzi": 3666
+    },
+    {
+      "chapter": "CH004",
+      "ref": "novels/新书立项_20261003/正文/CH004_泥灰里的半寸空隙.md",
+      "sha256": "675b34c11e7b6bddcf558fd95923b033bbf5ff7ad584cd13c19603c1f0ec7ff7",
+      "hanzi": 3871
+    },
+    {
+      "chapter": "CH005",
+      "ref": "novels/新书立项_20261003/正文/CH005_她为何不逃进那条窄巷？.md",
+      "sha256": "757129d20c95dcd6a41192949a38ee314e72f3fb7a29c1c2b721deae64d6c4b2",
+      "hanzi": 4021
+    },
+    {
+      "chapter": "CH006",
+      "ref": "novels/新书立项_20261003/正文/CH006_六步外的布条.md",
+      "sha256": "a92a52136a6fe095676b48deb29b5f5219df21c31d52b31e8833a821d5956c8f",
+      "hanzi": 3287
+    },
+    {
+      "chapter": "CH007",
+      "ref": "novels/新书立项_20261003/正文/CH007_这趟登门会让武馆关门吗？.md",
+      "sha256": "ce38a1bb9d2741234066bceb21641cdaf260b2ebf65e30a3dc38799f7ca298dc",
+      "hanzi": 3706
+    },
+    {
+      "chapter": "CH008",
+      "ref": "novels/新书立项_20261003/正文/CH008_三十天的白工契书.md",
+      "sha256": "98ff4145f613f96c0d7bbe048e2e1ddc48cf8d4397ead6e3635f96d38b442560",
+      "hanzi": 3686
+    },
+    {
+      "chapter": "CH009",
+      "ref": "novels/新书立项_20261003/正文/CH009_漫天白纸与三息空隙.md",
+      "sha256": "8d657a9c2ab560798d9b38f3869e7c93f50643b8eab0663992235e4ef5d10dda",
+      "hanzi": 4346
+    },
+    {
+      "chapter": "CH010",
+      "ref": "novels/新书立项_20261003/正文/CH010_半个时辰的腰斩.md",
+      "sha256": "7f97f92dcaec3e7a8ab782e9ec3a15fb8c85c3ceb129d5105e94b85b6c759200",
+      "hanzi": 4240
+    }
+  ],
+  "post_promotion_literary_review_ref": "audits/P15_POST_PROMOTION_COMPLETE_TEN_LITERARY_NATIVE.json",
+  "post_promotion_memory_review_ref": "audits/P15_POST_PROMOTION_MEMORY_RECONCILIATION_REVIEW.json",
+  "literary_low_risk_registered_ref": "audits/P15_POST_PROMOTION_LITERARY_OPERATOR_READ.json",
+  "engineering_method": "Original requirement sets checked against actual native contracts, current deterministic validators and exact source/batch/requirements/body evidence; supplemental native engineering opinions are not an authority over actual source contracts. No future-trigger gate or transport substituted for original quality requirement.",
+  "scope_limits": [
+    "No public-platform upload or publication performed",
+    "No claim of human-editor certificate, plagiarism immunity or guaranteed future literary quality"
+  ],
+  "supplemental_native_engineering_audits_not_accepted": [
+    "Group1 wrongly declares actual included opening design absent and overlooks requirements in native review payload",
+    "Group2 wrongly treats quality-claim integrity as not applicable; actual integrity validator passed",
+    "Group3 uses original retired Luna executor names instead of actual target contract and reports missing exact metrics elsewhere provided"
+  ]
+}
