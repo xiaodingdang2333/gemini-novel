@@ -86,6 +86,30 @@ class AgyBatchEvidenceTests(unittest.TestCase):
                          "next_five_plan": "这是后五章规划的测试文本，仅检验数据格式和状态机。"},
         }, ensure_ascii=False))
 
+    def test_invalid_rollover_leaves_five_drafts_and_memory_unchanged(self) -> None:
+        fixture = intake_fixture.ServerBatchIntakeTests()
+        fixture.write_batch(self.project.parents[1], {
+            "project_path": self.project.relative_to(self.project.parents[1]).as_posix(),
+            "expected_chapters": [f"CH{i:03d}" for i in range(6, 11)],
+            "base_main_commit": "a" * 40, "base_approved_until": 5,
+        })
+        pointer = self.project / "工程元数据/CURRENT_VOLUME.json"
+        pointer.write_text(json.dumps({
+            "current_volume": {"volume_id": "V1", "chapter_to": 10},
+            "next_volume": {"volume_id": "V2", "plan_ref": "next.md"},
+        }))
+        package = json.loads((self.project / "工程元数据/AGY_BATCH_PACKAGE.json").read_text())
+        chapters = _load_chapters([self.project / r["draft_ref"] for r in package["chapters"]])
+        before = {f.relative_to(self.project).as_posix(): f.read_bytes()
+                  for f in self.project.rglob("*") if f.is_file()}
+        from scripts.novel_automation.promotion_finalize import PromotionFinalizeError
+        with self.assertRaisesRegex(PromotionFinalizeError, "NEXT_VOLUME_POINTER_INVALID"):
+            _formalize(project_root=self.project, package=package, chapters=chapters,
+                       isolated_evidence={}, base_commit="a" * 40)
+        after = {f.relative_to(self.project).as_posix(): f.read_bytes()
+                 for f in self.project.rglob("*") if f.is_file()}
+        self.assertEqual(before, after)
+
     def validate(self) -> list[str]:
         with patch("scripts.novel_automation.agy_batch_evidence._calibration_receipt", return_value=([], calibration())):
             return validate_formal_batches(self.project, 5)
