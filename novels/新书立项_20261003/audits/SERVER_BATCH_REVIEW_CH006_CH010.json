@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "4.2.0",
+  "project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "range": "CH006_CH010",
+  "base_main_commit": "71a4c371e0da77c36c3a79926ddb50aab81817f6",
+  "chapter_sha256": {
+    "CH006": "a92a52136a6fe095676b48deb29b5f5219df21c31d52b31e8833a821d5956c8f",
+    "CH007": "ce38a1bb9d2741234066bceb21641cdaf260b2ebf65e30a3dc38799f7ca298dc",
+    "CH008": "98ff4145f613f96c0d7bbe048e2e1ddc48cf8d4397ead6e3635f96d38b442560",
+    "CH009": "8d657a9c2ab560798d9b38f3869e7c93f50643b8eab0663992235e4ef5d10dda",
+    "CH010": "7f97f92dcaec3e7a8ab782e9ec3a15fb8c85c3ceb129d5105e94b85b6c759200"
+  },
+  "machine_check": "PASS",
+  "isolated_review": {
+    "ref": "audits/ISOLATED_AGY_REVIEW_CH006_CH010.json",
+    "sha256": "a94d4243b1f7029a6fc94a31e6c52cdc7fca0ecbaf155807ac102170aa559bff",
+    "result": "PASS",
+    "review_reason": "SERVER_FIVE_CHAPTER_BATCH_CH006_CH010",
+    "executor": "agy:5f9c16b286895f8f7fdecd423883ca256a85077b8acf9a6bc1111761d34df164:gemini-3.1-pro-high:effort-high"
+  },
+  "cross_window_review": {
+    "result": "PASS",
+    "triggers": [
+      "STORY_STAGE_END"
+    ],
+    "range": "CH001_CH010",
+    "editable_revision_scope": [
+      "CH006",
+      "CH007",
+      "CH008",
+      "CH009",
+      "CH010"
+    ],
+    "frozen_history_read_only": [
+      "CH001",
+      "CH002",
+      "CH003",
+      "CH004",
+      "CH005"
+    ],
+    "historical_findings_policy": "ADVISORY_ONLY_UNLESS_EXPLICIT_USER_UNLOCK",
+    "reasons": [],
+    "evidence": {
+      "ref": "audits/ISOLATED_AGY_REVIEW_CH001_CH010.json",
+      "sha256": "f5eb1b78ce36f8c9fe1be6867634dedee608d3c0eac9ff684595d43ac48f1c89",
+      "result": "PASS",
+      "review_reason": "CROSS_WINDOW_CH001_CH010_EDITABLE_CH006_CH010_STORY_STAGE_END",
+      "executor": "agy:5f9c16b286895f8f7fdecd423883ca256a85077b8acf9a6bc1111761d34df164:gemini-3.1-pro-high:effort-high"
+    }
+  },
+  "pre_review_story_stage_ref": "L2_故事阶段/V01_STAGE02.json",
+  "pre_review_story_stage_sha256": "4b6e72e4939e2d4b56a5b2a4172996b99d48be14cfa272ddd97566a20615a652",
+  "result": "PASS",
+  "reviewed_at": "2026-10-07T09:38:18.547839+00:00"
+}
