@@ -41,12 +41,36 @@ def _changed_formal_chapters(repo: Path, old_sha: str, new_sha: str) -> dict[str
     changed: dict[str, set[str]] = {}
     for line in rows.splitlines():
         cols = line.split("\t")
-        for raw in cols[1:]:
-            match = FORMAL_RE.match(raw)
-            if not match:
-                continue
-            project, chapter = match.groups()
-            changed.setdefault(project, set()).add(chapter)
+        if not cols:
+            continue
+        status = cols[0]
+        if status.startswith("R"):
+            old_path = cols[1] if len(cols) > 1 else ""
+            new_path = cols[2] if len(cols) > 2 else ""
+            old_match = FORMAL_RE.match(old_path)
+            new_match = FORMAL_RE.match(new_path)
+
+            if new_match:
+                new_project, new_chapter = new_match.groups()
+                changed.setdefault(new_project, set()).add(new_chapter)
+
+            if old_match:
+                old_project, old_chapter = old_match.groups()
+                if not new_match or new_match.groups()[1] != old_chapter:
+                    changed.setdefault(old_project, set()).add(old_chapter)
+        elif status.startswith("C"):
+            target_path = cols[2] if len(cols) > 2 else ""
+            target_match = FORMAL_RE.match(target_path)
+            if target_match:
+                p, c = target_match.groups()
+                changed.setdefault(p, set()).add(c)
+        else:
+            for raw in cols[1:]:
+                match = FORMAL_RE.match(raw)
+                if not match:
+                    continue
+                project, chapter = match.groups()
+                changed.setdefault(project, set()).add(chapter)
     return changed
 
 

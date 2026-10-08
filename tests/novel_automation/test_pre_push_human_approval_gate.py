@@ -210,6 +210,39 @@ class PrePushHumanApprovalGateTests(unittest.TestCase):
             head = git(repo, "rev-parse", "HEAD")
             self.assertEqual(validate_update(repo, base, head), [])
 
+    def test_allows_project_rename_when_receipt_is_carried_over(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            repo, base = self.make_repo(Path(td))
+            project = repo / "novels/测试书"
+            target = project / "正文/CH001_旧版.md"
+            target.write_text("# 第一章\n\n已经展示并人工确认的新正文。\n", encoding="utf-8")
+            sha = hashlib.sha256(target.read_bytes()).hexdigest()
+            receipt = project / "audits/HUMAN_BATCH_APPROVAL_CH001_CH005.json"
+            receipt.parent.mkdir(parents=True)
+            receipt.write_text(json.dumps({
+                "schema_version": "1.0",
+                "result": "APPROVED",
+                "batch_range": "CH001_CH005",
+                "chapter_sha256": {"CH001": sha},
+                "user_confirmation": {
+                    "result": "APPROVED",
+                    "explicit": True,
+                    "briefing_displayed_before_confirmation": True,
+                    "full_text_displayed_before_confirmation": True,
+                    "confirmation_text": "用户已看完并明确确认。",
+                },
+            }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            git(repo, "add", "-A")
+            git(repo, "commit", "-qm", "approved base")
+            approved_base = git(repo, "rev-parse", "HEAD")
+
+            # Rename novel folder
+            new_project = repo / "novels/新书名"
+            git(repo, "mv", str(project), str(new_project))
+            git(repo, "commit", "-qm", "rename novel folder")
+            head = git(repo, "rev-parse", "HEAD")
+            self.assertEqual(validate_update(repo, approved_base, head), [])
+
 
 if __name__ == "__main__":
     unittest.main()
