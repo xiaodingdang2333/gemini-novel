@@ -1,24 +1,7 @@
 name: Market KB Clickable Navigation
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'market-kb/01_SAMPLE_REGISTRY.json'
-      - 'market-kb/books/**/README.md'
-      - 'scripts/market_kb_book_navigation.py'
-      - '.github/workflows/market-kb-clickable-navigation.yml'
-      - 'workflow/current/RESEARCH_RISK_POLICY.json'
-      - 'workflow/current/RESEARCH_COVERAGE.schema.json'
-  pull_request:
-    paths:
-      - 'market-kb/01_SAMPLE_REGISTRY.json'
-      - 'market-kb/books/**/README.md'
-      - 'scripts/market_kb_book_navigation.py'
-      - '.github/workflows/market-kb-clickable-navigation.yml'
-      - 'workflow/current/RESEARCH_RISK_POLICY.json'
-      - 'workflow/current/RESEARCH_COVERAGE.schema.json'
+  workflow_dispatch:
 
 permissions:
   contents: write
