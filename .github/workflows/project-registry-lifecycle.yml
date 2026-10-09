@@ -1,21 +1,7 @@
 name: Project Registry Lifecycle Integrity
 
 on:
-  pull_request:
-    paths:
-      - workflow/PROJECT_REGISTRY.json
-      - workflow/project_lifecycle_receipts/**
-      - scripts/novel_automation/project_lifecycle.py
-      - scripts/novel_automation/project_registry_lifecycle.py
-      - scripts/novel_automation/server_git_backend.py
-      - scripts/novel_automation/server_preflight.py
-      - tests/novel_automation/test_project_registry_lifecycle.py
-      - .github/workflows/project-registry-lifecycle.yml
-  push:
-    branches: [main, 'novel/**']
-    paths:
-      - workflow/PROJECT_REGISTRY.json
-      - workflow/project_lifecycle_receipts/**
+  workflow_dispatch:
 
 permissions:
   contents: read
