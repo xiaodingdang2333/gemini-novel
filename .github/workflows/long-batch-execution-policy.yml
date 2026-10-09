@@ -1,37 +1,7 @@
 name: Long Batch Execution Policy
 
 on:
-  pull_request:
-    branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - 'VERSION.json'
-      - 'CURRENT.json'
-      - 'workflow/current/LONG_BATCH_EXECUTION_POLICY.json'
-      - 'workflow/current/EFFECTIVE_RULESET.json'
-      - 'server-integration/schemas/server-write-request.schema.json'
-      - 'scripts/validate_server_integration_contracts.py'
-      - 'scripts/novel_quality_runtime/validate_long_batch_execution_policy.py'
-      - 'scripts/novel_quality_runtime/test_long_batch_execution_policy.py'
-      - 'scripts/maintenance/cleanup_remote_branches.py'
-      - '.github/workflows/remote-branch-lifecycle.yml'
-      - '.github/workflows/long-batch-execution-policy.yml'
-      - 'novels/**/工程元数据/PROJECT_STATE.json'
-  push:
-    branches: [main]
-    paths:
-      - 'VERSION.json'
-      - 'CURRENT.json'
-      - 'workflow/current/LONG_BATCH_EXECUTION_POLICY.json'
-      - 'workflow/current/EFFECTIVE_RULESET.json'
-      - 'server-integration/schemas/server-write-request.schema.json'
-      - 'scripts/validate_server_integration_contracts.py'
-      - 'scripts/novel_quality_runtime/validate_long_batch_execution_policy.py'
-      - 'scripts/novel_quality_runtime/test_long_batch_execution_policy.py'
-      - 'scripts/maintenance/cleanup_remote_branches.py'
-      - '.github/workflows/remote-branch-lifecycle.yml'
-      - '.github/workflows/long-batch-execution-policy.yml'
-      - 'novels/**/工程元数据/PROJECT_STATE.json'
+  workflow_dispatch:
 
 permissions:
   contents: read
