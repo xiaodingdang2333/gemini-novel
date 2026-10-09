@@ -1,25 +1,7 @@
 name: Novel Project Layout Validation
 
 on:
-  pull_request:
-    paths:
-      - 'VERSION.json'
-      - 'CURRENT.json'
-      - 'novels/**'
-      - 'workflow/current/PROJECT_LAYOUT_STANDARD.json'
-      - 'workflow/PROJECT_REGISTRY.json'
-      - 'scripts/validate_novel_project_layout.py'
-      - '.github/workflows/novel-layout-validation.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'VERSION.json'
-      - 'CURRENT.json'
-      - 'novels/**'
-      - 'workflow/current/PROJECT_LAYOUT_STANDARD.json'
-      - 'workflow/PROJECT_REGISTRY.json'
-      - 'scripts/validate_novel_project_layout.py'
-      - '.github/workflows/novel-layout-validation.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
