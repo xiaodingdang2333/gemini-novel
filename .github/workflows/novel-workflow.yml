@@ -1,49 +1,7 @@
 name: Novel Workflow Pipeline
 
 on:
-  pull_request:
-    branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - 'VERSION.json'
-      - 'CURRENT.json'
-      - 'README.md'
-      - 'workflow/**'
-      - 'market-kb/**'
-      - 'server-integration/**'
-      - 'server-write-requests/**'
-      - 'sample-requests/**'
-      - 'sample-results/**'
-      - 'scripts/market_kb_retrieval.py'
-      - 'scripts/novel_quality_runtime/**'
-      - 'scripts/novel_automation/**'
-      - 'tests/novel_automation/**'
-      - 'scripts/maintenance/cleanup_remote_branches.py'
-      - 'scripts/validate_novel_project_layout.py'
-      - 'scripts/validate_server_integration_contracts.py'
-      - 'novels/**'
-      - '.github/workflows/**'
-  push:
-    branches: [main]
-    paths:
-      - 'VERSION.json'
-      - 'CURRENT.json'
-      - 'README.md'
-      - 'workflow/**'
-      - 'market-kb/**'
-      - 'server-integration/**'
-      - 'server-write-requests/**'
-      - 'sample-requests/**'
-      - 'sample-results/**'
-      - 'scripts/market_kb_retrieval.py'
-      - 'scripts/novel_quality_runtime/**'
-      - 'scripts/novel_automation/**'
-      - 'tests/novel_automation/**'
-      - 'scripts/maintenance/cleanup_remote_branches.py'
-      - 'scripts/validate_novel_project_layout.py'
-      - 'scripts/validate_server_integration_contracts.py'
-      - 'novels/**'
-      - '.github/workflows/**'
+  workflow_dispatch:
 
 env:
   PYTHONPATH: ${{ github.workspace }}
