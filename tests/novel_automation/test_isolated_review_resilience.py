@@ -76,7 +76,7 @@ class IsolatedReviewSingleInstanceLockTests(unittest.TestCase):
                 _release_review_lock(second)
                 _release_review_lock(first)
 
-    def test_global_lock_blocks_different_projects(self) -> None:
+    def test_global_lock_is_exclusive_per_novel_not_across_novels(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             chapters=[make_chapter(root, n) for n in range(1,6)]
@@ -85,8 +85,11 @@ class IsolatedReviewSingleInstanceLockTests(unittest.TestCase):
                 first=_acquire_global_review_lock(chapters=chapters,requirements={"project_id":"BOOK-A"})
                 self.assertIsNotNone(first)
                 try:
+                    same_book=_acquire_global_review_lock(chapters=chapters,requirements={"project_id":"BOOK-A"})
+                    self.assertIsNone(same_book)
                     second=_acquire_global_review_lock(chapters=chapters,requirements={"project_id":"BOOK-B"})
-                    self.assertIsNone(second)
+                    self.assertIsNotNone(second)
+                    _release_review_lock(second)
                 finally:
                     _release_review_lock(first)
                 third=_acquire_global_review_lock(chapters=chapters,requirements={"project_id":"BOOK-B"})
@@ -110,7 +113,7 @@ class IsolatedReviewSingleInstanceLockTests(unittest.TestCase):
                         reasons,evidence=run_resilient_isolated_review(
                             project_root=root,
                             chapters=chapters,
-                            requirements={"project_id":"BOOK-B"},
+                            requirements={"project_id":"BOOK-A"},
                             receipt_directory="audits",
                             review_reason="TEST",
                             four_zero_project=True,

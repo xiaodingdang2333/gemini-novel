@@ -37,6 +37,20 @@ def validate_editorial_readiness(*, project: Path) -> dict[str, Any]:
         reasons.append("EDITORIAL_READINESS_PROJECT_MISMATCH")
     if readiness.get("result") != "PASS":
         reasons.append("EDITORIAL_READINESS_NOT_PASS")
+    if readiness.get("quality_version") == "4.2.1":
+        full_map = readiness.get("all_formal_sha256")
+        if not isinstance(full_map, dict) or not full_map:
+            reasons.append("EDITORIAL_READINESS_FULL_MANUSCRIPT_BINDING_MISSING")
+        else:
+            formal_root = project / str(manifest.get("formal_directory") or "正文")
+            actual = {}
+            for path in sorted(formal_root.glob("CH[0-9][0-9][0-9]_*.md")):
+                ch = path.name.split("_", 1)[0]
+                if ch in actual:
+                    reasons.append(f"EDITORIAL_READINESS_DUPLICATE_FORMAL:{ch}")
+                actual[ch] = _sha256(path)
+            if full_map != actual:
+                reasons.append("EDITORIAL_READINESS_FULL_MANUSCRIPT_SHA_MISMATCH")
     selected = readiness.get("selected_chapters")
     formal_hashes = readiness.get("formal_sha256")
     if not isinstance(selected, list) or not selected or not isinstance(formal_hashes, dict):

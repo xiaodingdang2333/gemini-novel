@@ -152,6 +152,7 @@ def main() -> None:
         rolling_detail_horizon = range_semantics in {
             "ROLLING_DETAIL_HORIZON_NOT_VOLUME_LENGTH_QUOTA",
             "ROLLING_DETAIL_HORIZON_ONLY",
+            "ROLLING_ESTIMATE_NOT_QUOTA",  # 4.2.0 owner-approved compressed volume plan
         }
         if rank >= 7 and not _next_chapter_within_scope(
             phase=phase, formal_until=progress_until, first=volume_from, last=volume_to,
@@ -204,7 +205,18 @@ def main() -> None:
         ):
             fail("NEXT_CHAPTER_OUTSIDE_CURRENT_STORY_STAGE", {"next": formal_until + 1, "range": chapter_range})
         seven_keys = [f"step_{i}_{name}" for i, name in [(1,"goal"),(2,"obstacles"),(3,"effort"),(4,"payoff"),(5,"surprise"),(6,"reversal"),(7,"ending")]]
-        if any(key not in stage for key in seven_keys) or stage.get("status") != "STORY_STAGE_LOCKED": fail("STORY_STAGE_SEVEN_STEP_INCOMPLETE", seven_keys)
+        # Existing 4.2.0 stage artifacts are goal/chapter_plan/payoff packets.
+        # Keep their human-approved shape intact across the forward-only patch.
+        migrated_420 = project / "工程元数据/WORKFLOW_4_2_0_MIGRATION.json"
+        stage_420 = False
+        if workflow_version == "4.2.1" and state_version == "4.2.0" and migrated_420.is_file():
+            mig = read_json(migrated_420)
+            stage_420 = mig.get("project_id") == state.get("project_id") and mig.get("result") == "PASS"
+        if stage_420:
+            if not all(stage.get(k) for k in ("stage_id", "volume_id", "goal", "chapter_plan", "payoff")):
+                fail("STORY_STAGE_420_CHAPTER_PLAN_INCOMPLETE")
+        elif any(key not in stage for key in seven_keys) or stage.get("status") != "STORY_STAGE_LOCKED":
+            fail("STORY_STAGE_SEVEN_STEP_INCOMPLETE", seven_keys)
 
     boundary = state.get("migration_boundary"); origin_ref = state.get("current_origin_receipt_ref"); origin = None
     if boundary:

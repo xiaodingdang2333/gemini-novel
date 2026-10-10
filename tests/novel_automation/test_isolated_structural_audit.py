@@ -68,7 +68,14 @@ def good_payload() -> dict:
         "result": "PASS",
         "dimensions": dimensions,
         "structural_audit": {
-            "chapter_ledger": [good_row(ch) for ch in m["chapter_sha256"]],
+            "chapter_ledger": [
+                {
+                    **good_row(ch),
+                    "material_event": f"{ch}发生独特的外部事件，角色现场做出无法撤销的决定。",
+                    "story_state_change": f"{ch}的社会地位与目标路径出现独立变化。",
+                    "reader_payoff": f"{ch}的期待兑现方式具有具体差异。",
+                } for ch in m["chapter_sha256"]
+            ],
             "macro_repetition": {
                 "result": "PASS",
                 "repeated_pattern_chapters": [],

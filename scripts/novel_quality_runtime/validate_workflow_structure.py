@@ -1,12 +1,11 @@
 from __future__ import annotations
 
-import argparse
 import json
 import re
 import sys
 from pathlib import Path
 
-from workflow_common import active_project_record, git_blob_sha_file, load_version, load_registry, read_json
+from workflow_common import active_project_record, git_blob_sha_file, load_version, read_json
 
 
 def _leaf_paths(value: object, prefix: str = "") -> dict[str, object]:
@@ -115,14 +114,10 @@ def validate_chinese_first_policy(root: Path, version: dict[str, object]) -> Non
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("root", nargs="?", default=".")
-    parser.add_argument("--repository-only", action="store_true", help="Validate a fresh repository with no active novel; never a production preflight")
-    args = parser.parse_args()
-    root = Path(args.root).resolve()
+    root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     version = load_version(root)
     workflow_version = version.get("canonical_workflow_version")
-    if not isinstance(workflow_version, str) or not (re.fullmatch(r"3\.1\.\d+", workflow_version) or re.fullmatch(r"4\.[012]\.0", workflow_version)):
+    if not isinstance(workflow_version, str) or not (re.fullmatch(r"3\.1\.\d+", workflow_version) or re.fullmatch(r"4\.[012]\.\d+", workflow_version)):
         fail("WORKFLOW_VERSION_FAMILY_MISMATCH", workflow_version)
 
     expected = {
@@ -136,17 +131,7 @@ def main() -> None:
 
     validate_chinese_first_policy(root, version)
 
-    if args.repository_only:
-        current = read_json(root / "CURRENT.json")
-        registry = load_registry(root, current)
-        system = current.get("system") or {}
-        if any(system.get(key) is not None for key in ("active_project_id", "active_project_path", "project_state_ref")):
-            fail("REPOSITORY_ONLY_REQUIRES_NO_ACTIVE_PROJECT")
-        if registry.get("projects"):
-            fail("REPOSITORY_ONLY_REQUIRES_EMPTY_PROJECT_REGISTRY")
-        active = {}
-    else:
-        current, registry, active = active_project_record(root)
+    current, registry, active = active_project_record(root)
     validate_current_policy(root, current)
     system = current.get("system") or {}
     current_expected = {
@@ -248,26 +233,22 @@ def main() -> None:
     if stale:
         fail("RULESET_BLOB_BINDING_STALE", stale)
 
+    active_project = root / active["project_path"]
     authoritative_paths = [
         root / "VERSION.json", root / "CURRENT.json", root / "README.md", root / "workflow/PROJECT_REGISTRY.json",
         root / ".github/workflows/novel-workflow.yml", root / ".github/workflows/novel-layout-validation.yml",
-        root / "scripts/validate_novel_project_layout.py",
+        root / "scripts/validate_novel_project_layout.py", active_project / "00_PROJECT.json",
+        active_project / "00_作品总控.md", active_project / "工程元数据/PROJECT_STATE.json",
+        active_project / "工程元数据/PROJECT_LAYOUT.json", active_project / "工程元数据/PUBLICATION_PROFILE.json",
+        active_project / "状态卡/PROJECT_STATUS_CARD.json",
     ]
-    if not args.repository_only:
-        active_project = root / active["project_path"]
-        authoritative_paths.extend(active_project / ref for ref in (
-            "00_PROJECT.json", "00_作品总控.md", "工程元数据/PROJECT_STATE.json",
-            "工程元数据/PROJECT_LAYOUT.json", "工程元数据/PUBLICATION_PROFILE.json",
-            "状态卡/PROJECT_STATUS_CARD.json",
-        ))
     authoritative_paths.extend(path for path in (root / "workflow/current").glob("*") if path.is_file())
     authoritative_paths.extend(root / item["path"] for item in required if str(item.get("path", "")).startswith("scripts/novel_quality_runtime/"))
     forbidden_patterns = [r"workflow/v2\.2-LTS", r"validate_v16", r"V2_2_LTS_EFFECTIVE_RULESET", r"V16_SINGLE_DYNAMIC_SOURCE"]
     forbidden_hits = []
     self_path = Path(__file__).resolve()
-    target_self_path = (root / "scripts/novel_quality_runtime/validate_workflow_structure.py").resolve()
     for path in dict.fromkeys(authoritative_paths):
-        if path.resolve() in {self_path, target_self_path}:
+        if path.resolve() == self_path:
             continue
         if not path.is_file() or path.suffix.lower() not in {".json", ".md", ".py", ".yml", ".yaml"}:
             continue
@@ -281,8 +262,7 @@ def main() -> None:
     print(json.dumps({
         "result": "PASS", "workflow_version": workflow_version, "ruleset_id": ruleset.get("ruleset_id"),
         "required_rule_files_checked": len(required), "active_project_id": system.get("active_project_id"),
-        "validation_scope": "REPOSITORY_ONLY_NO_NOVEL" if args.repository_only else "FULL_ACTIVE_PROJECT",
-        "active_project_authorities_scanned": 0 if args.repository_only else 6, "quality_extension": "BOUND_AND_ACTIVE",
+        "active_project_authorities_scanned": 6, "quality_extension": "BOUND_AND_ACTIVE",
         "reliability_hardening": f"{workflow_version}_ACTIVE", "中文优先规范": "已启用",
     }, ensure_ascii=False, indent=2))
 

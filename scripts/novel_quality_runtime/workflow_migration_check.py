@@ -164,6 +164,33 @@ def assess_record(
             "compatible_versions": sorted(compatible_versions),
         }
 
+    # 4.2.1 is a prospective QUALITY patch. A novel already explicitly
+    # migrated to 4.2.0 must not be retroactively subjected to old
+    # integrity-receipt rebuilds or re-approval of frozen prose.
+    # This bypass is narrowly restricted to a matching verified migration
+    # identity; missing/bad migrations still follow the normal rules.
+    if current_version == "4.2.1" and project_version != current_version:
+        migrated_path = root / project_path / "工程元数据/WORKFLOW_4_2_0_MIGRATION.json"
+        if migrated_path.is_file():
+            try:
+                migrated = read_json(migrated_path)
+            except (OSError, ValueError, json.JSONDecodeError):
+                migrated = {}
+            if (migrated.get("result") == "PASS"
+                    and migrated.get("workflow_version") == "4.2.0"
+                    and migrated.get("project_id") == project_id
+                    and state.get("formal_until", 0) >= migrated.get("approved_formal_until", 0)):
+                return {
+                    "result": "PASS",
+                    "mode": "COMPATIBLE_421_FORWARD_ONLY_NO_RETROACTIVE_PROJECT_MUTATION",
+                    "project_id": project_id,
+                    "project_path": project_path,
+                    "project_workflow_version": project_version,
+                    "target_workflow_version": current_version,
+                    "historical_migration_evidence_ref": "工程元数据/WORKFLOW_4_2_0_MIGRATION.json",
+                    "project_workflow_version_preserved": True,
+                }
+
     standard_id = str(layout_standard.get("standard_id") or "")
     integrity_ref = str((layout_standard.get("authority") or {}).get("integrity_receipt") or "audits/EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY.json")
     formal_until = int(state.get("formal_until", 0) or 0)

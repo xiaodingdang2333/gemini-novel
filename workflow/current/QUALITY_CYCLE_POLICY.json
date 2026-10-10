@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "workflow_version": "4.2.0",
+  "workflow_version": "4.2.1",
   "status": "CANONICAL_ACTIVE",
   "policy_id": "SERVER_FIVE_CHAPTER_QUALITY_CYCLE_4_2_0",
   "author_chapter_cycle": [
@@ -104,5 +104,15 @@
     "approval_receipt_required_before_git_publication": true,
     "approval_receipt_required_before_next_prepare": true,
     "per_chapter_actual_char_count_required": true
+  },
+  "quality_421": {
+    "applies_from": "NEXT_PREPARED_BATCH_ONLY",
+    "grandfather_approved_bodies_and_receipts": true,
+    "reader_contract_required": true,
+    "repeated_identical_story_claims_block": true,
+    "isolated_review_warning_only_auto_pass": false,
+    "production_pause_preserved": true,
+    "editorial_submission_review_is_distinct_and_whole_manuscript_bound": true,
+    "no_extra_default_model_calls": true
   }
 }

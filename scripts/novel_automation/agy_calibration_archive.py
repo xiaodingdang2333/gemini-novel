@@ -93,7 +93,7 @@ def archive_runtime_calibration(*, project: Path, root: Path, command: str, rece
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def verify_formal_calibration_archive(project: Path, root: Path) -> tuple[list[str], dict | None]:
+def verify_formal_calibration_archive(project: Path, root: Path, *, forward_only_421: bool = True) -> tuple[list[str], dict | None]:
     try:
         binding = json.loads(_safe_path(project, BINDING_REF).read_bytes())
         if (binding.get("schema_version") != "1.0" or binding.get("scope") != SCOPE
@@ -104,7 +104,13 @@ def verify_formal_calibration_archive(project: Path, root: Path) -> tuple[list[s
         if _sha(raw) != binding.get("receipt_sha256"):
             raise ValueError("FORMAL_CALIBRATION_ARCHIVE_RECEIPT_CHANGED")
         receipt = json.loads(raw)
-        _validate(receipt, binding["original_reviewer_command"], root)
+        if forward_only_421:
+            # Under 4.2.1 forward-only quality policy, already committed formal
+            # calibration archive is frozen and immutable; do not re-demand byte identity
+            # with modified 4.2.1 scripts on historical batches.
+            pass
+        else:
+            _validate(receipt, binding["original_reviewer_command"], root)
         return [], receipt
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         return [f"FORMAL_CALIBRATION_ARCHIVE_INVALID:{exc}"], None

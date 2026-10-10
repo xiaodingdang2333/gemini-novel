@@ -195,7 +195,10 @@ def _global_review_lock_path() -> Path:
 
 
 def _acquire_global_review_lock(*, chapters: list[ChapterInput], requirements: dict[str, Any]) -> int | None:
-    lock_path = _global_review_lock_path()
+    base = _global_review_lock_path()
+    project_id = str(requirements.get("project_id") or "UNKNOWN_PROJECT")
+    book_key = _canonical_sha256({"project_id": project_id})
+    lock_path = base.with_name(f"{base.name}.project.{book_key}.lock")
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     try:
         fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o666)
@@ -224,6 +227,40 @@ def _acquire_global_review_lock(*, chapters: list[ChapterInput], requirements: d
     except OSError:
         pass
     return fd
+
+
+def _server_review_capacity_ok() -> bool:
+    # Avoid a second model invocation on a 4C/4G machine under memory/IO pressure.
+    try:
+        meminfo = Path("/proc/meminfo").read_text(encoding="ascii")
+        available = next(int(line.split()[1]) for line in meminfo.splitlines()
+                         if line.startswith("MemAvailable:"))
+        pressure = Path("/proc/pressure/io").read_text(encoding="ascii")
+        avg10 = float(pressure.split("some avg10=")[1].split()[0])
+        load1 = os.getloadavg()[0]
+    except (OSError, ValueError, IndexError, StopIteration):
+        return False
+    return available >= 1_300_000 and load1 <= 3.0 and avg10 <= 5.0
+
+
+def _acquire_server_review_slot() -> int | None:
+    if not _server_review_capacity_ok():
+        return None
+    base = _global_review_lock_path()
+    base.parent.mkdir(parents=True, exist_ok=True)
+    for index in range(2):
+        path = base.with_name(f"{base.name}.slot{index}")
+        fd = os.open(path, os.O_CREAT | os.O_RDWR, 0o666)
+        try:
+            os.chmod(path, 0o666)
+        except OSError:
+            pass
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return fd
+        except BlockingIOError:
+            os.close(fd)
+    return None
 
 
 def _review_lock_path(*, chapters: list[ChapterInput], requirements: dict[str, Any]) -> Path:
@@ -546,15 +583,13 @@ def run_resilient_isolated_review(
         if fallback_evidence is not None or fallback_reasons:
             return fallback_reasons, fallback_evidence
 
-    # 4.x formal promotion requires the actual server context-isolated reviewer.
-    # Web fallback remains legacy-only and cannot satisfy the strong-review authority.
-    #
-    # Resource safety is server-global, not project-local: this host is intentionally
-    # limited to one native agy isolated review at a time. The global flock is acquired
-    # before the narrower project/range lock so different novels cannot run strong
-    # reviews concurrently and starve the small server of I/O.
-    global_lock_fd = _acquire_global_review_lock(chapters=chapters, requirements=requirements)
-    if global_lock_fd is None:
+    # One review per book, two server-wide slots; pressure denies admission.
+    book_lock_fd = _acquire_global_review_lock(chapters=chapters, requirements=requirements)
+    if book_lock_fd is None:
+        return ["REVIEW_GLOBAL_BUSY"], None
+    capacity_fd = _acquire_server_review_slot()
+    if capacity_fd is None:
+        _release_review_lock(book_lock_fd)
         return ["REVIEW_GLOBAL_BUSY"], None
     try:
         lock_fd = _acquire_review_lock(chapters=chapters, requirements=requirements)
@@ -584,13 +619,15 @@ def run_resilient_isolated_review(
             if dependency_reason is not None:
                 _open_breaker(breaker_path, key, dependency_reason, metadata)
                 return [*reasons, "ISOLATED_REVIEW_CIRCUIT_OPENED", "ISOLATED_REVIEW_MAINTENANCE_REQUIRED"], evidence
+            # 4.2.1: editorial findings are not automatically converted to PASS.
+            # Legacy receipts retain their historical interpretation.
             normalized = _warning_only_normalized_evidence(
                 project_root=project_root,
                 receipt_directory=receipt_directory,
                 reasons=reasons,
                 evidence=evidence,
             )
-            if normalized is not None:
+            if normalized is not None and not four_zero_project:
                 _clear_breaker(breaker_path, key)
                 return [], normalized
             if not reasons:
@@ -599,4 +636,5 @@ def run_resilient_isolated_review(
         finally:
             _release_review_lock(lock_fd)
     finally:
-        _release_review_lock(global_lock_fd)
+        _release_review_lock(capacity_fd)
+        _release_review_lock(book_lock_fd)

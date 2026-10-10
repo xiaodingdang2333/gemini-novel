@@ -228,6 +228,7 @@ def _find_optional_context(
         project_root / "工程元数据/批次工作记忆.json", project_root / "全书总纲.md",
         project_root / "工程元数据/FIRST_100K_STORY_ENGINE.json",
         project_root / "L1_卷层/CURRENT_VOLUME.json",
+        project_root / "工程元数据/RECENT_APPROVED_CONTEXT.json",
         project_root / "工程元数据/开局设计/LONGFORM_OPENING_DESIGN.json",
         project_root / "发布资料/简介.md", project_root / "发布资料/书名与作者.md",
     ]
@@ -323,6 +324,8 @@ def _find_optional_context(
 def _review_profile(chapters: list[ChapterInput], four_zero_project: bool, review_reason: str = "") -> str:
     if not four_zero_project:
         return "LEGACY"
+    if review_reason == "EDITORIAL_READINESS_BEFORE_SUBMISSION":
+        return "FOUR_X_EDITORIAL"
     if review_reason.startswith("CROSS_WINDOW_"):
         return "FOUR_X_CROSS_WINDOW"
     # 4.2.0 uses a five-chapter cadence, but a re-chaptered terminal window can
@@ -369,7 +372,9 @@ def _review_instruction(
     if review_profile == "FOUR_X_FIVE_CHAPTER":
         cadence = "4.2.0 当前流程采用每五章一个服务器独立审稿批次"
     elif review_profile == "FOUR_X_CROSS_WINDOW":
-        cadence = "4.2.0 当前流程的跨窗口结构强审，直接审查最近最多二十章的整体结构"
+        cadence = "4.2.1 当前流程的跨窗口结构强审，直接审查最近最多二十章的整体结构"
+    elif review_profile == "FOUR_X_EDITORIAL":
+        cadence = "4.2.1 投稿前商业编辑审查：连续阅读开篇、风险中段和结尾"
     else:
         cadence = "当前资料包按其声明的历史兼容审稿范围执行"
     base = f"""# 隔离式商业小说审稿任务
@@ -394,6 +399,15 @@ def _review_instruction(
 这是对已经人工批准并进入 main 的正式历史章做显式解锁后的精确复审。当前唯一允许整改、也唯一允许以普通质量问题阻断本轮的章节是：{editable}。
 同一资料包中的其他章节全部属于 HUMAN_APPROVED_FROZEN_CONTEXT，只用于检查这次修改是否破坏连续性、人物状态、知识边界和前后因果。除生产元信息泄漏、来源污染/抄袭、或这次修改直接造成的明确新回归等不可冻结硬底线外，不得因为其他冻结章节原有的普通文风、节奏、承诺兑现、局部因果或措辞问题返回 TARGETED_REVISION_REQUIRED；此类问题只能作为 advisory 写入维度说明。
 finding 的 minimal_revision 必须限定在 {editable}；若问题只能通过修改其他冻结章解决，本轮应说明需要另行显式解锁，但不得因此要求自动改动其他章节。
+"""
+    if four_zero_project and review_profile == "FOUR_X_EDITORIAL":
+        base += """
+## 4.2.1 投稿前编辑审查
+这是连续章节阅读和整稿绑定的投稿前审查，不是签约保证。
+必须评估前十章的具体追读动力、人物自主性、情感触发、差异化、
+连续场景的疲劳程度、中段的冲突变式和结尾的兑现。
+对说明/调查/训练的重复必须给出连续章节证据。
+只要存在严重拖沓、重复说明、人物僵硬或者缺乏实质兑现，不得PASS。
 """
     if four_zero_project and review_profile == "FOUR_X_FIVE_CHAPTER":
         base += """
@@ -606,6 +620,7 @@ def _build_review_packet(
     )
     metadata = {
         "schema_version": "2.0", "policy_version": ISOLATED_REVIEW_POLICY_VERSION,
+        "project_id": str(requirements.get("project_id") or "UNKNOWN_PROJECT"),
         **_current_metadata(
             chapters=chapters, requirements=requirements, review_reason=review_reason,
             contract_metadata=contract_metadata,
@@ -745,6 +760,19 @@ def _validate_isolated_payload(
                     reasons.append(f"ISOLATED_REVIEW_REPEATED_STRUCTURAL_SIGNATURE:{signature}")
                 if any(signatures[i] == signatures[i + 1] == signature for i in range(max(0, len(signatures) - 1))):
                     reasons.append(f"ISOLATED_REVIEW_CONSECUTIVE_STRUCTURAL_SIGNATURE:{signature}")
+            # 4.2.1 rejects a homogeneous self-declared ledger with generic
+            # identical event/payoff claims, regardless of the claimed mode.
+            if four_zero_project and len(ledger) >= 5:
+                for field in ("material_event", "story_state_change", "reader_payoff"):
+                    claim_counts: dict[str, int] = {}
+                    for row in ledger:
+                        if not isinstance(row, dict) or row.get("chapter") not in blocking_chapters:
+                            continue
+                        claim = re.sub(r"\s+", "", str(row.get(field) or ""))
+                        if claim:
+                            claim_counts[claim] = claim_counts.get(claim, 0) + 1
+                    if any(count >= 3 for count in claim_counts.values()):
+                        reasons.append(f"ISOLATED_REVIEW_GENERIC_REPEATED_CLAIM:{field}")
             if len(modes) >= 5 and sum(mode in _ANALYSIS_DOMINANT_MODES for mode in modes) * 2 >= len(modes):
                 code = (
                     "ISOLATED_REVIEW_ANALYSIS_DOMINANT_FIVE_CHAPTER_WINDOW"

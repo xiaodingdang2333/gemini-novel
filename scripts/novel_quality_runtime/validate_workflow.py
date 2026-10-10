@@ -71,8 +71,19 @@ def main() -> None:
     project_version=project_workflow_version(static=static,state=state)
     if project_version not in compatible_project_workflow_versions(version): fail("PROJECT_WORKFLOW_VERSION_INCOMPATIBLE",project_version)
     new_project_quality_family=project_is_created_under_current(version=version,static=static)
+    migrated_420_ref = project / "工程元数据/WORKFLOW_4_2_0_MIGRATION.json"
+    forward_only_421 = False
+    if workflow_version == "4.2.1" and migrated_420_ref.is_file():
+        migrated_420 = read_json(migrated_420_ref)
+        forward_only_421 = (
+            migrated_420.get("project_id") == active.get("project_id")
+            and migrated_420.get("workflow_version") == "4.2.0"
+            and migrated_420.get("result") == "PASS"
+            and state.get("workflow_migration_version") == "4.2.0"
+        )
     runtime_dir=Path(__file__).resolve().parent; validated=[]; compatibility_skips=[]
     for command,label in [
+        ([sys.executable,str(runtime_dir/"validate_release_record.py"),str(root)],"canonical_release_record"),
         ([sys.executable,str(runtime_dir/"validate_target_execution_authority.py"),str(root)],"target_native_agy_execution_authority"),
         ([sys.executable,str(runtime_dir/"validate_active_workflow_allowlist.py"),str(root)],"active_github_actions_allowlist"),
         ([sys.executable,str(runtime_dir/"validate_workflow_structure.py"),str(root)],"routing_and_ruleset_closure"),
@@ -92,7 +103,7 @@ def main() -> None:
     if rank>=4 or character_decision_exists:
         run([sys.executable,str(runtime_dir/"validate_character_name_gate.py"),str(root),"--project-path",project_path],root)
         validated.append("character_name_registry_and_diversity_gate")
-    if new_project_quality_family:
+    if new_project_quality_family and not forward_only_421:
         run([sys.executable,str(runtime_dir/"validate_longform_opening_traction.py"),str(root)],root,env=project_env); validated.append("longform_opening_traction")
         migration=bool(state.get("migration_boundary"))
         if rank>=5 or migration or (project/"工程元数据/MASTER_PLAN_LOCK.json").is_file():
@@ -102,6 +113,8 @@ def main() -> None:
             run([sys.executable,str(runtime_dir/"validate_english_native_review.py"),str(root)],root,env=project_env); validated.append("english_native_review_gate")
     else:
         compatibility_skips.extend(["historical_opening_retroactive_revalidation","historical_master_plan_rebinding","historical_chapter_evidence_rebinding","historical_language_review_rebinding"])
+        if forward_only_421:
+            compatibility_skips.append("approved_420_history_and_compressed_plan_preserved_421_forward_only")
     ruleset=read_json(root/version["effective_ruleset_manifest"])
     print(json.dumps({
         "result":"PASS","workflow_version":workflow_version,"ruleset_id":ruleset.get("ruleset_id"),

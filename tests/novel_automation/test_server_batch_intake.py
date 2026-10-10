@@ -127,8 +127,15 @@ class ServerBatchIntakeTests(unittest.TestCase):
                 "chapter":ch,"draft_ref":ref,"title":title,
                 "author_self_check":{"result":"PASS","completed_before_advance":True},
                 "fact_delta":delta,
+                "reader_contract": {
+                    "material_event": f"{ch}面对外人主动制造的不同难题与冲突。",
+                    "character_choice": f"{ch}主角做出带有明确代价的独立选择。",
+                    "story_state_change": f"{ch}人物所拥有的资源格局与关系发生实质转变。",
+                    "reader_payoff": f"{ch}之前埋下的期待获得具体且有力的回报。",
+                    "next_reader_question": f"{ch}留下与核心主线紧密相关的新悬念。",
+                },
             })
-        package={"schema_version":"1.0","workflow_version":"4.2.0","project_id":"BOOK-1",
+        package={"schema_version":"1.0","workflow_version":"4.2.0","quality_version":"4.2.1","project_id":"BOOK-1",
                  "base_main_commit":marker["base_main_commit"],
                  "base_approved_until":marker["base_approved_until"],
                  "chapters":rows,"created_at":"2026-09-24T10:00:00Z"}

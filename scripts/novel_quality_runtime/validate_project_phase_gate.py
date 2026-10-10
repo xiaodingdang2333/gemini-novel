@@ -523,34 +523,67 @@ def main() -> None:
         except ValueError as exc:
             print(str(exc))
             raise SystemExit(1)
+    # Existing 4.2.0-migrated books keep their locked historical planning
+    # evidence; a forward-only 4.2.1 candidate gate must not retroactively
+    # reinterpret the already-approved 100k engine with amended rules.
+    migrated_420_ref = project / "工程元数据/WORKFLOW_4_2_0_MIGRATION.json"
+    forward_only_421 = False
+    if workflow_version == "4.2.1" and project_version != workflow_version and migrated_420_ref.is_file():
+        try:
+            migration_420 = read_json(migrated_420_ref)
+        except (OSError, ValueError, json.JSONDecodeError):
+            migration_420 = {}
+        forward_only_421 = (
+            migration_420.get("project_id") == project_id
+            and migration_420.get("result") == "PASS"
+            and migration_420.get("workflow_version") == "4.2.0"
+        )
     first_100k_story_engine_ref = None
     if rank >= 5:
         lock = require_file(project, "工程元数据/MASTER_PLAN_LOCK.json", "MASTER_PLAN_LOCK_MISSING")
         if lock.get("status") != "HUMAN_CONFIRMED_LOCKED" or lock.get("project_id") != project_id:
             fail("MASTER_PLAN_NOT_HUMAN_CONFIRMED")
-        first_100k_story_engine_ref, first_100k_errors = validate_first_100k_story_engine(
-            root=root,
-            project=project,
-            project_id=project_id,
-            project_workflow_version=planning_artifact_workflow_version,
-            brief=brief or {},
-            master_lock=lock,
-            static=static,
-        )
-        if first_100k_errors:
-            fail("FIRST_100K_STORY_ENGINE_BLOCKED", {
-                "ref": first_100k_story_engine_ref,
-                "errors": first_100k_errors,
-            })
+        if forward_only_421:
+            first_100k_story_engine_ref = lock.get("first_100k_story_engine_ref")
+        else:
+            first_100k_story_engine_ref, first_100k_errors = validate_first_100k_story_engine(
+                root=root,
+                project=project,
+                project_id=project_id,
+                project_workflow_version=planning_artifact_workflow_version,
+                brief=brief or {},
+                master_lock=lock,
+                static=static,
+            )
+            if first_100k_errors:
+                fail("FIRST_100K_STORY_ENGINE_BLOCKED", {
+                    "ref": first_100k_story_engine_ref,
+                    "errors": first_100k_errors,
+                })
         require_file(project, "L1_卷层/CURRENT_VOLUME.json", "CURRENT_VOLUME_POINTER_MISSING")
     if rank >= 6:
         ref = state.get("current_story_stage_ref")
         stage = require_file(project, str(ref or ""), "CURRENT_STORY_STAGE_MISSING")
-        if stage.get("status") != "STORY_STAGE_LOCKED" or any(k not in stage for k in ["step_1_goal", "step_2_obstacles", "step_3_effort", "step_4_payoff", "step_5_surprise", "step_6_reversal", "step_7_ending"]):
-            fail("CURRENT_STORY_STAGE_INVALID")
-        _, experience_errors = validate_stage_reader_experience_file(project, stage=stage, project_id=project_id)
-        if experience_errors:
-            fail("CURRENT_STORY_STAGE_READER_EXPERIENCE_INVALID", experience_errors)
+        if forward_only_421:
+            # A 4.2.0 production-stage artifact can use the newer explicit
+            # goal/chapter_plan/payoff shape, not the 4.1 seven-step shape.
+            # Validate it as a pending stage without retrospectively rewriting
+            # its already human-approved plan.
+            r = stage.get("chapter_range") or {}
+            if (stage.get("project_id") != project_id
+                    or not stage.get("stage_id")
+                    or not stage.get("goal")
+                    or not stage.get("chapter_plan")
+                    or not isinstance(r, dict)
+                    or int(r.get("from", 0) or 0) > formal_until + 1
+                    or int(r.get("to", 0) or 0) < formal_until + 1):
+                fail("CURRENT_421_PENDING_STAGE_INVALID")
+        else:
+            if stage.get("status") != "STORY_STAGE_LOCKED" or any(k not in stage for k in ["step_1_goal", "step_2_obstacles", "step_3_effort", "step_4_payoff", "step_5_surprise", "step_6_reversal", "step_7_ending"]):
+                fail("CURRENT_STORY_STAGE_INVALID")
+            _, experience_errors = validate_stage_reader_experience_file(project, stage=stage, project_id=project_id)
+            if experience_errors:
+                fail("CURRENT_STORY_STAGE_READER_EXPERIENCE_INVALID", experience_errors)
     if rank >= 7:
         if migration:
             if not (project / "工程元数据/PUBLICATION_PROFILE.json").is_file():

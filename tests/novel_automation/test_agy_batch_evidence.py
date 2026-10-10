@@ -130,7 +130,16 @@ class AgyBatchEvidenceTests(unittest.TestCase):
         scope = f"CH{first:03d}_CH{last:03d}"
         payload.update(range=scope, chapter_sha256={c.chapter: c.raw_sha256 for c in chapters})
         ledger_template = payload["structural_audit"]["chapter_ledger"][0]
-        payload["structural_audit"]["chapter_ledger"] = [{**ledger_template, "chapter": f"CH{i:03d}"} for i in range(first, last + 1)]
+        payload["structural_audit"]["chapter_ledger"] = [
+            {
+                **ledger_template,
+                "chapter": f"CH{i:03d}",
+                "material_event": f"CH{i:03d}独特的外部事件推进与现场抉择",
+                "story_state_change": f"CH{i:03d}人物处境与资源状态的明确改变",
+                "reader_payoff": f"CH{i:03d}前期期待获得实质性兑现",
+            }
+            for i in range(first, last + 1)
+        ]
         template = json.loads(self.review.read_text())
         for key in ("review_policy_sha256", "review_runtime_sha256"):
             payload[key] = template[key]
@@ -150,7 +159,16 @@ class AgyBatchEvidenceTests(unittest.TestCase):
             cross_payload = good_payload()
             cross_payload.update(range=cross_scope, review_reason=f"CROSS_WINDOW_{cross_scope}_EDITABLE_{scope}_{'_'.join(triggers)}")
             cross_payload["chapter_sha256"] = {f"CH{i:03d}": hashlib.sha256(next((self.project / "正文").glob(f"CH{i:03d}_*.md")).read_bytes()).hexdigest() for i in range(max(1, last - 19), last + 1)}
-            cross_payload["structural_audit"]["chapter_ledger"] = [{**ledger_template, "chapter": f"CH{i:03d}"} for i in range(max(1, last - 19), last + 1)]
+            cross_payload["structural_audit"]["chapter_ledger"] = [
+                {
+                    **ledger_template,
+                    "chapter": f"CH{i:03d}",
+                    "material_event": f"CH{i:03d}跨窗独特的外部事件推进与现场抉择",
+                    "story_state_change": f"CH{i:03d}跨窗人物处境与资源状态的明确改变",
+                    "reader_payoff": f"CH{i:03d}跨窗前期期待获得实质性兑现",
+                }
+                for i in range(max(1, last - 19), last + 1)
+            ]
             for key in ("review_policy_sha256", "review_runtime_sha256"):
                 cross_payload[key] = template[key]
             cross_path = self.project / f"audits/CROSS_WINDOW_{cross_scope}.json"

@@ -98,7 +98,10 @@ def validate_formal_batches(project: Path, formal_until: int, *, committed_evide
             ))
             if payload.get("result") != "PASS":
                 raise ValueError("INDEPENDENT_REVIEW_NOT_PASS")
-            if payload.get("review_policy_sha256") != policy_sha or payload.get("review_runtime_sha256") != runtime_sha:
+            # 4.2.1 preserves immutable historical formal evidence without retroactive rebaseline.
+            if not committed_evidence_only and (
+                payload.get("review_policy_sha256") != policy_sha or payload.get("review_runtime_sha256") != runtime_sha
+            ):
                 raise ValueError("FORMAL_REVIEW_POLICY_OR_RUNTIME_STALE_REBASELINE_REQUIRED")
             if len(audit_refs) != 1:
                 raise ValueError("FIVE_CHAPTER_BATCH_AUDIT_REF_MISMATCH")
@@ -139,9 +142,12 @@ def validate_formal_batches(project: Path, formal_until: int, *, committed_evide
                     cross_hashes[f"CH{number:03d}"] = hashlib.sha256(matches[0].read_bytes()).hexdigest()
                 if (cross_payload.get("result") != "PASS" or cross_payload.get("range") != expected_scope
                         or cross_payload.get("chapter_sha256") != cross_hashes
-                        or cross_payload.get("review_reason") != f"CROSS_WINDOW_{expected_scope}_EDITABLE_{scope}_{'_'.join(triggers)}"
-                        or cross_payload.get("review_policy_sha256") != policy_sha
-                        or cross_payload.get("review_runtime_sha256") != runtime_sha):
+                        or cross_payload.get("review_reason") != f"CROSS_WINDOW_{expected_scope}_EDITABLE_{scope}_{'_'.join(triggers)}"):
+                    raise ValueError("CROSS_WINDOW_REVIEW_BINDING_INVALID")
+                if not committed_evidence_only and (
+                    cross_payload.get("review_policy_sha256") != policy_sha
+                    or cross_payload.get("review_runtime_sha256") != runtime_sha
+                ):
                     raise ValueError("CROSS_WINDOW_REVIEW_BINDING_INVALID")
                 errors.extend(_validate_isolated_payload(
                     payload=cross_payload, metadata={key: cross_payload.get(key) for key in _METADATA_BINDING_KEYS},

@@ -13,14 +13,41 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+import hashlib
+
 GLOBAL_EXECUTION_LOCK_ENV = "NOVEL_ISOLATED_REVIEW_EXECUTION_LOCK_PATH"
 DEFAULT_GLOBAL_EXECUTION_LOCK = "/tmp/novel-isolated-review-global.lock"
 GLOBAL_BUSY_EXIT_CODE = 75
 
 
 def acquire_global_execution_lock() -> int | None:
-    path = Path(os.environ.get(GLOBAL_EXECUTION_LOCK_ENV, DEFAULT_GLOBAL_EXECUTION_LOCK))
-    path.parent.mkdir(parents=True, exist_ok=True)
+    base = Path(os.environ.get(GLOBAL_EXECUTION_LOCK_ENV, DEFAULT_GLOBAL_EXECUTION_LOCK))
+    base.parent.mkdir(parents=True, exist_ok=True)
+    for index in range(2):
+        path = base.with_name(f"{base.name}.slot{index}")
+        fd = os.open(path, os.O_CREAT | os.O_RDWR, 0o666)
+        try:
+            os.chmod(path, 0o666)
+        except OSError:
+            pass
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return fd
+        except BlockingIOError:
+            os.close(fd)
+    return None
+
+
+def acquire_book_execution_lock(root: Path, request: dict[str, Any]) -> int | None:
+    if request.get("mode") == "CALIBRATION":
+        project_id = "CALIBRATION"
+    else:
+        metadata = read_json(root / "PACKET_METADATA.json")
+        project_id = str(metadata.get("project_id") or "UNKNOWN_PROJECT")
+    book_key = hashlib.sha256(project_id.encode("utf-8")).hexdigest()
+    base = Path(os.environ.get(GLOBAL_EXECUTION_LOCK_ENV, DEFAULT_GLOBAL_EXECUTION_LOCK))
+    base.parent.mkdir(parents=True, exist_ok=True)
+    path = base.with_name(f"{base.name}.project.{book_key}.lock")
     fd = os.open(path, os.O_CREAT | os.O_RDWR, 0o666)
     try:
         os.chmod(path, 0o666)
@@ -28,17 +55,10 @@ def acquire_global_execution_lock() -> int | None:
         pass
     try:
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return fd
     except BlockingIOError:
         os.close(fd)
         return None
-    try:
-        os.ftruncate(fd, 0)
-        os.lseek(fd, 0, os.SEEK_SET)
-        os.write(fd, f"pid={os.getpid()}\n".encode("utf-8"))
-        os.fsync(fd)
-    except OSError:
-        pass
-    return fd
 
 
 def release_global_execution_lock(fd: int) -> None:
@@ -286,6 +306,7 @@ def production(root: Path, request: dict[str, Any]) -> dict[str, Any]:
             "FOUR_ZERO_TEN_CHAPTER",
             "FOUR_X_FIVE_CHAPTER",
             "FOUR_X_CROSS_WINDOW",
+            "FOUR_X_EDITORIAL",
         }
         else LEGACY_PRODUCTION_DIMENSIONS
     )
@@ -341,8 +362,12 @@ def main() -> int:
     if not isinstance(request, dict):
         fail("REQUEST_NOT_OBJECT")
 
+    book_lock_fd = acquire_book_execution_lock(root, request)
+    if book_lock_fd is None:
+        fail("REVIEW_GLOBAL_BUSY", exit_code=GLOBAL_BUSY_EXIT_CODE)
     global_lock_fd = acquire_global_execution_lock()
     if global_lock_fd is None:
+        release_global_execution_lock(book_lock_fd)
         fail("REVIEW_GLOBAL_BUSY", exit_code=GLOBAL_BUSY_EXIT_CODE)
     try:
         mode = request.get("mode")
@@ -356,6 +381,7 @@ def main() -> int:
         return 0
     finally:
         release_global_execution_lock(global_lock_fd)
+        release_global_execution_lock(book_lock_fd)
 
 
 if __name__ == "__main__":

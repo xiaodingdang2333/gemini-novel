@@ -9,10 +9,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from scripts.novel_automation.quality_extensions import (
-    collect_project_requirements,
-    run_isolated_review,
-)
+from scripts.novel_automation.project_requirements import collect_project_requirements
+from scripts.novel_automation.isolated_review_resilience import run_resilient_isolated_review
+from scripts.novel_automation.quality_extension_common import _load_chapters
 
 
 def load_json(path: Path) -> dict:
@@ -24,10 +23,14 @@ def sha256(path: Path) -> str:
 
 
 def selected_numbers(last: int) -> list[int]:
-    candidates = {1, 2, 3, max(1, last - 2), max(1, last - 1), last}
-    if last > 9:
-        candidates.update({max(1, round(last * .25)), max(1, round(last * .5)), max(1, round(last * .75))})
-    return sorted(n for n in candidates if 1 <= n <= last)[:9]
+    # Continuous opening, a contiguous middle-risk window, and the closing arc.
+    # The sample remains bounded at twenty chapters to limit model cost.
+    candidates = set(range(1, min(last, 10) + 1))
+    if last > 15:
+        mid = max(11, min(last - 9, last // 2 - 2))
+        candidates.update(range(mid, min(last, mid + 5)))
+    candidates.update(range(max(1, last - 4), last + 1))
+    return sorted(n for n in candidates if 1 <= n <= last)[:20]
 
 
 def main() -> int:
@@ -43,6 +46,27 @@ def main() -> int:
     if last < 3:
         print(json.dumps({"result":"BLOCKED","reasons":["EDITORIAL_READINESS_REQUIRES_AT_LEAST_THREE_FORMAL_CHAPTERS"]}, ensure_ascii=False))
         return 1
+    formal_root = project / str(manifest["formal_directory"])
+    # Bind the complete frozen manuscript before asking a model to review it.
+    # A concurrent edit must invalidate the receipt, never silently be
+    # certified by computing hashes only after the model has finished.
+    def full_manuscript_hashes():
+        result = {}
+        all_paths = sorted(formal_root.glob("CH[0-9][0-9][0-9]_*.md"))
+        if len(all_paths) != last:
+            raise ValueError("EDITORIAL_FULL_MANUSCRIPT_CHAPTER_COUNT_MISMATCH")
+        for number in range(1, last + 1):
+            matches = [path for path in all_paths if path.name.startswith(f"CH{number:03d}_")]
+            if len(matches) != 1:
+                raise ValueError(f"EDITORIAL_FULL_MANUSCRIPT_INVALID:CH{number:03d}")
+            result[f"CH{number:03d}"] = sha256(matches[0])
+        return result
+
+    try:
+        full_hashes = full_manuscript_hashes()
+    except ValueError as exc:
+        print(json.dumps({"result": "BLOCKED", "reasons": [str(exc)]}, ensure_ascii=False))
+        return 1
     paths = []
     for number in selected_numbers(last):
         matches = sorted((project / str(manifest["formal_directory"])).glob(f"CH{number:03d}_*.md"))
@@ -50,20 +74,30 @@ def main() -> int:
             print(json.dumps({"result":"BLOCKED","reasons":[f"FORMAL_CHAPTER_INVALID:CH{number:03d}"]}, ensure_ascii=False))
             return 1
         paths.append(matches[0])
-    from scripts.novel_automation.quality_extensions import _load_chapters
     chapters = _load_chapters(paths)
     requirements = collect_project_requirements(project_root=project, manifest=manifest)
-    reasons, evidence = run_isolated_review(
+    if requirements.get("blocking_reasons"):
+        print(json.dumps({"result": "BLOCKED", "reasons": requirements["blocking_reasons"]}, ensure_ascii=False))
+        return 1
+    reasons, evidence = run_resilient_isolated_review(
         project_root=project,
         chapters=chapters,
         requirements=requirements,
         receipt_directory=str(manifest["receipt_directory"]),
         review_reason="EDITORIAL_READINESS_BEFORE_SUBMISSION",
+        four_zero_project=True,
     )
+    try:
+        if full_manuscript_hashes() != full_hashes:
+            reasons = [*reasons, "EDITORIAL_MANUSCRIPT_CHANGED_DURING_REVIEW"]
+    except ValueError as exc:
+        reasons = [*reasons, str(exc)]
     output = project / str(manifest["receipt_directory"]) / "EDITORIAL_READINESS_REVIEW.json"
     payload = {
         "schema_version":"1.0",
+        "quality_version":"4.2.1",
         "project_id":manifest["project_id"],
+        "all_formal_sha256":full_hashes,
         "selected_chapters":[chapter.chapter for chapter in chapters],
         "formal_sha256":{chapter.chapter:chapter.raw_sha256 for chapter in chapters},
         "requirements_sha256":requirements.get("requirements_sha256"),

@@ -1,6 +1,6 @@
 {
   "schema_version": "2.3",
-  "workflow_version": "4.2.0",
+  "workflow_version": "4.2.1",
   "status": "CANONICAL_ACTIVE",
   "version_authority": "VERSION.json",
   "human_entry": "workflow/current/当前流程.md",
@@ -347,7 +347,7 @@
     "human_checkpoint": {
       "after_every_five_chapter_server_pass_before_push": true,
       "operator_briefing_required": true,
-      "full_five_chapter_text_required": true,
+      "full_five_chapter_text_required": false,
       "explicit_user_confirmation_required": true,
       "server_approval_receipt_required_before_git_publication": true,
       "server_approval_receipt_required_before_next_batch": true
@@ -481,5 +481,12 @@
   "isolated_agy_review_policy": "workflow/current/ISOLATED_AGY_REVIEW_POLICY.json",
   "target_execution_authority": "workflow/current/TARGET_EXECUTION_AUTHORITY.json",
   "author_runtime": "scripts/novel_automation/agy_author_session.py",
-  "agy_batch_package_schema": "workflow/current/AGY_BATCH_PACKAGE.schema.json"
+  "agy_batch_package_schema": "workflow/current/AGY_BATCH_PACKAGE.schema.json",
+  "quality_421": {
+    "applies_from": "NEXT_PREPARED_BATCH",
+    "historical_formal_prose_preserved": true,
+    "new_quality_version": "4.2.1",
+    "legacy_transport_version": "4.2.0",
+    "version_record_ref": "workflow/releases/4.2.1/CHANGELOG.md"
+  }
 }

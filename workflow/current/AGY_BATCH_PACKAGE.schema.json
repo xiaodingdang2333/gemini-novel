@@ -43,6 +43,12 @@
       "items": {
         "$ref": "#/$defs/chapter"
       }
+    },
+    "quality_version": {
+      "type": "string",
+      "enum": [
+        "4.2.1"
+      ]
     }
   },
   "$defs": {
@@ -197,6 +203,39 @@
                 "type": "string",
                 "minLength": 1
               }
+            }
+          }
+        },
+        "reader_contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "material_event",
+            "character_choice",
+            "story_state_change",
+            "reader_payoff",
+            "next_reader_question"
+          ],
+          "properties": {
+            "material_event": {
+              "type": "string",
+              "minLength": 8
+            },
+            "character_choice": {
+              "type": "string",
+              "minLength": 8
+            },
+            "story_state_change": {
+              "type": "string",
+              "minLength": 8
+            },
+            "reader_payoff": {
+              "type": "string",
+              "minLength": 8
+            },
+            "next_reader_question": {
+              "type": "string",
+              "minLength": 8
             }
           }
         }

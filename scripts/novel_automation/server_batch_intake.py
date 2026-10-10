@@ -297,6 +297,8 @@ def prepare_workspace(*, source_repo: Path, runner_root: Path, project_id: str) 
     project_path = str(row["project_path"])
     state = _json(source_repo / project_path / STATE_REL)
     _require_previous_human_gate_clear(state)
+    if (state.get("production_pause") or {}).get("status") == "PAUSED_BY_USER":
+        raise BatchIntakeError("PRODUCTION_PAUSED_BY_USER_EXPLICIT_RESUME_REQUIRED")
     approved = _approved_until(state)
     try:
         batch_anchor = int(state.get("five_chapter_batch_anchor", 1) or 1)
@@ -338,6 +340,7 @@ def prepare_workspace(*, source_repo: Path, runner_root: Path, project_id: str) 
         "expected_chapters": _expected_chapters(approved),
         "workspace": str(workspace), "prepared_at": _now(),
     }
+    marker["quality_version"] = "4.2.1"  # New batches only; historical markers remain valid.
     _write_json(marker_path, marker)
     if result_path.exists():
         result_path.unlink()
@@ -376,6 +379,9 @@ def validate_package(*, workspace: Path, marker: dict[str, Any]) -> tuple[dict[s
         reasons.append("AGY_BATCH_PACKAGE_BASE_COMMIT_MISMATCH")
     if package.get("base_approved_until") != marker.get("base_approved_until"):
         reasons.append("AGY_BATCH_PACKAGE_BASE_BOUNDARY_MISMATCH")
+    quality_421 = marker.get("quality_version") == "4.2.1"
+    if quality_421 and package.get("quality_version") != "4.2.1":
+        reasons.append("WEB_BATCH_421_QUALITY_VERSION_REQUIRED")
     rows = package.get("chapters")
     if not isinstance(rows, list) or len(rows) != BATCH_SIZE:
         reasons.append("AGY_BATCH_PACKAGE_MUST_HAVE_EXACTLY_FIVE_CHAPTERS")
@@ -386,6 +392,7 @@ def validate_package(*, workspace: Path, marker: dict[str, Any]) -> tuple[dict[s
         reasons.append(f"AGY_BATCH_CHAPTER_RANGE_INVALID:{actual}:{expected}")
 
     draft_paths: list[Path] = []
+    contract_rows: list[tuple[str, dict[str, str]]] = []
     for row in rows:
         if not isinstance(row, dict):
             reasons.append("AGY_BATCH_CHAPTER_ROW_INVALID")
@@ -419,8 +426,28 @@ def validate_package(*, workspace: Path, marker: dict[str, Any]) -> tuple[dict[s
             reasons.append(f"AUTHOR_SELF_CHECK_PASS_REQUIRED:{chapter}")
         text = path.read_text(encoding="utf-8-sig")
         lines = text.splitlines()
-        if not lines or not lines[0].lstrip().startswith("#") or title not in lines[0]:
+        # Match the actual chapter number and complete title, not a title substring.
+        if not lines or not lines[0].lstrip().startswith("#"):
             reasons.append(f"TITLE_H1_MISMATCH:{chapter}")
+        else:
+            h1 = lines[0].lstrip("#").strip()
+            parsed = re.fullmatch(r"第\s*0*(\d+)\s*章\s*(.+)", h1)
+            if parsed is None:
+                parsed = re.fullmatch(r"CH\s*0*(\d+)\s*(?:[｜|:：\-]\s*)?(.+)", h1, re.I)
+            expected_num = int(chapter[2:]) if re.fullmatch(r"CH\d{3}", chapter) else -1
+            if not parsed or int(parsed.group(1)) != expected_num or parsed.group(2).strip() != title:
+                reasons.append(f"TITLE_H1_MISMATCH:{chapter}")
+
+        if quality_421:
+            # This is prospective. Do not require contracts for already approved prose.
+            contract = row.get("reader_contract")
+            keys = ("material_event", "character_choice", "story_state_change", "reader_payoff", "next_reader_question")
+            if not isinstance(contract, dict) or any(
+                not isinstance(contract.get(k), str) or len(contract[k].strip()) < 8 for k in keys
+            ):
+                reasons.append(f"READER_CONTRACT_421_REQUIRED:{chapter}")
+            else:
+                contract_rows.append((chapter, contract))
 
         # Workflow 4.2.0 separates an advisory target range from a mandatory
         # minimum floor for *new candidates*.  The target range must never cause
@@ -442,6 +469,15 @@ def validate_package(*, workspace: Path, marker: dict[str, Any]) -> tuple[dict[s
             reasons.append(f"DRAFT_CHINESE_HANZI_BELOW_2500:{chapter}:{hanzi}")
         reasons.extend(_validate_fact_delta(row.get("fact_delta"), chapter))
         draft_paths.append(path)
+
+    if quality_421 and len(contract_rows) >= 3:
+        for field in ("material_event", "reader_payoff"):
+            counts: dict[str, int] = {}
+            for _chapter, contract in contract_rows:
+                claim = re.sub(r"\s+", "", contract[field])
+                counts[claim] = counts.get(claim, 0) + 1
+            if any(count >= 3 for count in counts.values()):
+                reasons.append(f"READER_CONTRACT_REPEATED_CLAIM:{field}")
 
     # Porcelain's leading status columns are significant. _git's text mode
     # strips the first line's leading space, shifting its path by one byte.

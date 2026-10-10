@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "workflow_version": "4.2.0",
+  "workflow_version": "4.2.1",
   "status": "CANONICAL_ACTIVE",
   "policy_id": "SERVER_LOCAL_AGY_FIVE_CHAPTER_BATCH_4_2_0",
   "transport": {
@@ -153,5 +153,22 @@
     "may_modify_after_server_findings": true,
     "writes_five_chapters_in_same_author_context": true,
     "review_observation": "POLL_CONFIRMED_LIVE_LOCAL_HANDLE_OR_STATUS_UNTIL_TERMINAL; DO_NOT_RESTART_ON_OBSERVATION_TIMEOUT"
+  },
+  "quality_upgrade_421": {
+    "transport_protocol_version": "4.2.0",
+    "prospective_quality_version": "4.2.1",
+    "new_batch_automatically_uses_421": true,
+    "historical_approved_chapters_mutable": false,
+    "old_candidate_marker_grandfathered": true,
+    "review_contract_fields": [
+      "material_event",
+      "character_choice",
+      "story_state_change",
+      "reader_payoff",
+      "next_reader_question"
+    ],
+    "human_review_briefing_full_text_required": false,
+    "approved_history_read_only": true,
+    "pause_state_must_be_preserved": true
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1",
-  "workflow_version": "4.2.0",
+  "workflow_version": "4.2.1",
   "policy_id": "ISOLATED_AGY_REVIEW",
   "runtime_policy_version": "isolated-agy-review-4.2.0-fresh-private-runtime-stream-v2",
   "purpose": "Run one independent strong review for each current 4.2 local batch. Normal production uses exact five-chapter batches; a rechaptered terminal tail may contain 1-4 chapters and remains on the current 4.2 profile.",
@@ -310,12 +310,12 @@
   },
   "global_serialization": {
     "enabled": true,
-    "max_concurrent_isolated_reviews_per_server": 1,
+    "max_concurrent_isolated_reviews_per_server": 2,
     "scope": "ALL_NOVELS_AND_ALL_REVIEW_RANGES_ON_THIS_SERVER",
     "lock_mechanism": "NONBLOCKING_FLOCK",
     "busy_result": "REVIEW_GLOBAL_BUSY",
     "model_must_not_start_when_busy": true,
-    "reason": "Prevent concurrent GPT-6.1 Sol/low reviews from saturating I/O and destabilizing the small production server.",
+    "reason": "Prevent concurrent reviews from saturating I/O and destabilizing the server.",
     "scheduler_lock_path": "/tmp/novel-isolated-review-scheduler.lock",
     "execution_lock_path": "/tmp/novel-isolated-review-global.lock",
     "wrapper_busy_exit_code": 75
@@ -331,7 +331,8 @@
   },
   "chapter_length_quality_priority": {
     "applies_to_workflow_versions": [
-      "4.2.0"
+      "4.2.0",
+      "4.2.1"
     ],
     "target_length_is_advisory": true,
     "do_not_fail_only_for_below_or_above_target": true,

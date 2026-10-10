@@ -1,15 +1,15 @@
 {
   "schema_version": "3.0",
-  "canonical_workflow_version": "4.2.0",
-  "release_type": "MINOR",
-  "released_at": "2026-09-24",
+  "canonical_workflow_version": "4.2.1",
+  "release_type": "PATCH",
+  "released_at": "2026-10-09",
   "version_authority": "VERSION.json",
   "workflow_storage_path": "workflow/current",
   "human_entry": "workflow/current/当前流程.md",
   "machine_entry": "workflow/current/WORKFLOW_CURRENT.json",
   "machine_entry_中文说明": "当前流程机器定义，仅供程序兼容；用户默认阅读 workflow/current/当前流程.md",
   "effective_ruleset_manifest": "workflow/current/EFFECTIVE_RULESET.json",
-  "effective_ruleset_id": "NOVEL_WORKFLOW_4_2_0_AGY_EFFECTIVE_RULESET_20260930",
+  "effective_ruleset_id": "NOVEL_WORKFLOW_4_2_1_QUALITY_ENHANCED_FORWARD_ONLY",
   "chinese_first_policy": "workflow/current/中文优先规范.json",
   "chinese_first_policy_human": "workflow/current/中文优先规范.md",
   "chinese_first_policy_effective_at": "2026-09-03T09:51:00+08:00",
@@ -18,11 +18,11 @@
   "canonical_runtime_entry": "scripts/novel_quality_runtime/validate_workflow.py",
   "canonical_chapter_runtime": "scripts/novel_quality_runtime/validate_chapter_pipeline.py",
   "canonical_project_state_runtime": "scripts/novel_quality_runtime/validate_project_state.py",
-  "previous_canonical_version": "4.1.0",
-  "compatibility": "CURRENT_TRANSPORT_REDESIGN_WITH_LEGACY_4X_HISTORY_COMPATIBILITY",
+  "previous_canonical_version": "4.2.0",
+  "compatibility": "4_2_1_FORWARD_ONLY_QUALITY_GATES_WITH_4_2_0_TRANSPORT_AND_FROZEN_HISTORICAL_EVIDENCE",
   "intent_routing": {
     "long_novel": {
-      "workflow_version": "4.2.0",
+      "workflow_version": "4.2.1",
       "pointer": "CURRENT.json",
       "status": "CANONICAL_ACTIVE",
       "status_中文": "当前正式启用"
@@ -95,7 +95,8 @@
     "require current-policy exact-byte rebaseline before any 4.x project with formal prose continues production",
     "forbid Web fallback from satisfying 4.x server isolated-review authority",
     "require exact-byte AI-texture and isolated-review revalidation after any post-promotion formal-text edit",
-    "run novel workflow maintenance Codex tasks as fresh bounded exec sessions with checkpoints, heartbeat, four-minute inactivity termination and one fresh retry"
+    "run novel workflow maintenance Codex tasks as fresh bounded exec sessions with checkpoints, heartbeat, four-minute inactivity termination and one fresh retry",
+    "4.2.1: prospective reader contracts, exact headings, safe review failures, editorial review, immutable-history compatibility, and mandatory release documentation"
   ],
   "historical_records_policy": "Existing project receipts, past audit filenames and committed chapter evidence are immutable historical records and are not renamed, including for localization.",
   "completed_task_workflow_policy": "Completed project-specific, chapter-range, batch, migration, export and hotfix workflows are archived by Git history and do not remain active GitHub Actions.",
@@ -110,7 +111,8 @@
     "3.1.4",
     "4.0.0",
     "4.1.0",
-    "4.2.0"
+    "4.2.0",
+    "4.2.1"
   ],
   "new_project_quality_workflow_versions": [
     "3.1.0",
@@ -120,11 +122,11 @@
     "3.1.4",
     "4.0.0",
     "4.1.0",
-    "4.2.0"
+    "4.2.0",
+    "4.2.1"
   ],
   "compatible_project_ruleset_ids": [
     "NOVEL_WORKFLOW_3_0_1_EFFECTIVE_RULESET_20260724",
-    "NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260731",
     "NOVEL_WORKFLOW_3_1_0_EFFECTIVE_RULESET_20260803",
     "NOVEL_WORKFLOW_3_1_1_EFFECTIVE_RULESET_20260804",
     "NOVEL_WORKFLOW_3_1_2_EFFECTIVE_RULESET_20260805",
@@ -135,9 +137,10 @@
     "NOVEL_WORKFLOW_4_1_0_EFFECTIVE_RULESET_20260913_READER_EXPERIENCE",
     "NOVEL_WORKFLOW_4_1_0_EFFECTIVE_RULESET_20260924_MACRO_STRUCTURAL_HARDENING",
     "NOVEL_WORKFLOW_4_2_0_DRC_SERVER_REVIEW_FIVE_CHAPTER",
-    "NOVEL_WORKFLOW_4_2_0_AGY_EFFECTIVE_RULESET_20260930"
+    "NOVEL_WORKFLOW_4_2_0_AGY_EFFECTIVE_RULESET_20260930",
+    "NOVEL_WORKFLOW_4_2_1_QUALITY_ENHANCED_FORWARD_ONLY"
   ],
-  "project_compatibility_policy": "Historical prose and receipts remain immutable records, but 4.x projects with existing formal prose must pass current-policy exact-byte rebaseline before new production; old quality PASS does not automatically carry across a quality-policy epoch.",
+  "project_compatibility_policy": "4.2.1 applies to new batches prepared after activation, not approved prose or previously prepared packets. Historical 4.2.0 metadata and receipts remain immutable.",
   "major_features": [
     "web_writer_owns_story_planning_prose_and_per_chapter_light_self_review",
     "each_web_chapter_self_check_must_pass_before_the_next_chapter_or_batch_submission",
@@ -153,5 +156,7 @@
     "historical_receipts_and_legacy_projects_remain_readable_without_rewriting_history"
   ],
   "repository": "xiaodingdang2333/gemini-novel",
-  "target_execution_authority": "workflow/current/TARGET_EXECUTION_AUTHORITY.json"
+  "target_execution_authority": "workflow/current/TARGET_EXECUTION_AUTHORITY.json",
+  "release_record_ref": "workflow/releases/4.2.1/CHANGELOG.md",
+  "release_record_policy": "EVERY_NEW_CANONICAL_VERSION_REQUIRES_VERIFIABLE_RELEASE_RECORD"
 }
