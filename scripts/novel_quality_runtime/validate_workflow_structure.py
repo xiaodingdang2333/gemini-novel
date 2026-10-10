@@ -246,9 +246,9 @@ def main() -> None:
     authoritative_paths.extend(root / item["path"] for item in required if str(item.get("path", "")).startswith("scripts/novel_quality_runtime/"))
     forbidden_patterns = [r"workflow/v2\.2-LTS", r"validate_v16", r"V2_2_LTS_EFFECTIVE_RULESET", r"V16_SINGLE_DYNAMIC_SOURCE"]
     forbidden_hits = []
-    self_path = Path(__file__).resolve()
+    self_name = Path(__file__).name
     for path in dict.fromkeys(authoritative_paths):
-        if path.resolve() == self_path:
+        if path.name == self_name:
             continue
         if not path.is_file() or path.suffix.lower() not in {".json", ".md", ".py", ".yml", ".yaml"}:
             continue
