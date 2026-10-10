@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "workflow_version": "4.2.0",
+  "project_id": "FANQIE-FEMALE-AGY-20261003-R1",
+  "range": "CH011_CH015",
+  "base_main_commit": "0404a6b9b4e36075d5eae224e8e3362248fd8eef",
+  "chapter_sha256": {
+    "CH011": "f5f4536434626393b0144b8925ada1a71dbbc6a5edb9ac88cd3f7f8a18195327",
+    "CH012": "0efaa8022dd64910776454e67c536898fe59e8c1a14ddd4548d91b57f9f0a76b",
+    "CH013": "31805c2eeb050299134efcb99f788f7ba1820f97083d2bff1b59198762e8ac80",
+    "CH014": "79334893bc2d708ad332e0b4a941f954a034debf3a1110f64e74dd71d43c8212",
+    "CH015": "a1d1066ed0f5b18ee80c2a63466a69ea8e46ea29718e7a083fa2a2419921d66a"
+  },
+  "machine_check": "PASS",
+  "isolated_review": {
+    "ref": "audits/ISOLATED_AGY_REVIEW_CH011_CH015.json",
+    "sha256": "2e725804d31e0c88e8806fc63485b0f34b3ca6edb2be3d868ab9ae46a4e372f8",
+    "result": "PASS",
+    "review_reason": "SERVER_FIVE_CHAPTER_BATCH_CH011_CH015",
+    "executor": "agy:5f9c16b286895f8f7fdecd423883ca256a85077b8acf9a6bc1111761d34df164:gemini-3.1-pro-high:effort-high"
+  },
+  "cross_window_review": {
+    "result": "PASS",
+    "triggers": [
+      "STORY_STAGE_END"
+    ],
+    "range": "CH001_CH015",
+    "editable_revision_scope": [
+      "CH011",
+      "CH012",
+      "CH013",
+      "CH014",
+      "CH015"
+    ],
+    "frozen_history_read_only": [
+      "CH001",
+      "CH002",
+      "CH003",
+      "CH004",
+      "CH005",
+      "CH006",
+      "CH007",
+      "CH008",
+      "CH009",
+      "CH010"
+    ],
+    "historical_findings_policy": "ADVISORY_ONLY_UNLESS_EXPLICIT_USER_UNLOCK",
+    "reasons": [],
+    "evidence": {
+      "ref": "audits/ISOLATED_AGY_REVIEW_CH001_CH015.json",
+      "sha256": "8c75641a91cb35dd3b85329ac8c0cd6a655498945cad9b76ec396c5125e9fb26",
+      "result": "PASS",
+      "review_reason": "CROSS_WINDOW_CH001_CH015_EDITABLE_CH011_CH015_STORY_STAGE_END",
+      "executor": "agy:5f9c16b286895f8f7fdecd423883ca256a85077b8acf9a6bc1111761d34df164:gemini-3.1-pro-high:effort-high"
+    }
+  },
+  "pre_review_story_stage_ref": "L2_故事阶段/V02_STAGE01.json",
+  "pre_review_story_stage_sha256": "c098801010319af4af7e8b1d768ae3cb5597e33ab9766fd10553576ceb75e8b9",
+  "result": "PASS",
+  "reviewed_at": "2026-10-10T07:16:11.652754+00:00"
+}
