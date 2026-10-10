@@ -564,7 +564,7 @@ def _refresh_native_derived_authorities(
     if state.get("execution_owner") != "antigravity":
         return
     from .agy_batch_evidence import validate_formal_batches
-    reasons = validate_formal_batches(project_root, int(state["formal_until"]))
+    reasons = validate_formal_batches(project_root, int(state["formal_until"]), committed_evidence_only=True)
     if reasons:
         raise BatchIntakeError(f"NATIVE_DERIVED_AUTHORITIES_EVIDENCE_INVALID:{reasons}")
     from .agy_batch_intake import configure_reviewer
