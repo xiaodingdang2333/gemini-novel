@@ -14,6 +14,7 @@ from typing import Any
 
 from .ai_texture import scan_ai_texture
 from .chapter_title_gate import analyze_directory_rhythm
+from .paragraph_formatting_gate import check_paragraph_formatting
 from .isolated_review_resilience import run_resilient_isolated_review
 from .project_requirements import collect_project_requirements
 from .quality_extension_common import ChapterInput, _canonical_sha256, _load_chapters
@@ -505,6 +506,8 @@ def validate_package(*, workspace: Path, marker: dict[str, Any]) -> tuple[dict[s
                 # Keep a failed check from rejecting its own output on retry.
                 or (bool(expected) and name ==
                     f"TITLE_DIRECTORY_RHYTHM_{expected[0]}_{expected[-1]}.json")
+                or (bool(expected) and name ==
+                    f"PARAGRAPH_FORMATTING_{expected[0]}_{expected[-1]}.json")
                 or name.startswith("ISOLATED_AGY_REVIEW_")
                 or name.startswith("ISOLATED_REVIEW_CONVERGENCE_")
                 or name.startswith("SERVER_BATCH_REVIEW_")
@@ -550,6 +553,17 @@ def _machine_check(*, project_root: Path, draft_paths: list[Path], approved_unti
     )
     _write_json(audit_dir / f"TITLE_DIRECTORY_RHYTHM_{range_name}.json", title_rhythm)
     reasons.extend(str(code) for code in title_rhythm.get("blocking_reasons", []))
+
+    paragraph_audits: dict[str, Any] = {}
+    for chapter in chapters:
+        text = chapter.path.read_text(encoding="utf-8-sig")
+        num = int(chapter.chapter[2:]) if re.fullmatch(r"CH\d{3}", chapter.chapter) else 1
+        p_check = check_paragraph_formatting(text, chapter_num=num)
+        paragraph_audits[chapter.chapter] = p_check
+        if p_check.get("result") != "PASS":
+            reasons.extend(f"{chapter.chapter}:{code}" for code in p_check.get("blocking_reasons", []))
+    _write_json(audit_dir / f"PARAGRAPH_FORMATTING_{range_name}.json", paragraph_audits)
+
     return scan, chapters, list(dict.fromkeys(reasons))
 
 

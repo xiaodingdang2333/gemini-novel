@@ -223,6 +223,25 @@ def _rolling_structure_blockers(titles: list[str], *, protected_prefix_count: in
             blockers.append(
                 f"TITLE_DIRECTORY_DECLARATIVE_TEMPLATE_CONCENTRATION:{start + 1}-{start + 5}:{declarative_family}/5"
             )
+
+        # Compound multi-clause long title concentration: no more than 2 in a 5-chapter window
+        compound_flags = [
+            bool(re.search(r"[，,]", title) or (_visible_length(title) >= 11 and re.search(r"[？?！!]", title)))
+            for title in window
+        ]
+        if sum(compound_flags) > 2 and any(compound_flags[local] for local in unprotected_local):
+            blockers.append(
+                f"TITLE_DIRECTORY_COMPOUND_RUN_CONCENTRATION:{start + 1}-{start + 5}:{sum(compound_flags)}/5"
+            )
+
+    # Individual title length check: max 12 chars, chapter 1 allows up to 14 chars
+    for idx, title in enumerate(titles):
+        if idx < protected_prefix_count:
+            continue
+        vlen = _visible_length(title)
+        max_allowed = 14 if idx == 0 else 12
+        if vlen > max_allowed:
+            blockers.append(f"TITLE_LENGTH_EXCEEDS_MAXIMUM:{idx + 1}:{title}:{vlen}>{max_allowed}")
     return list(dict.fromkeys(blockers))
 
 
