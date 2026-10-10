@@ -73,6 +73,8 @@ def _safe_title_slug(title: str) -> str:
     normalized = unicodedata.normalize("NFC", title).strip()
     if not normalized:
         raise ProjectIdentityError("CONFIRMED_BOOK_TITLE_MISSING")
+    if len(normalized) > 15:
+        raise ProjectIdentityError(f"BOOK_TITLE_EXCEEDS_PLATFORM_MAXIMUM:{normalized}:{len(normalized)}>15")
     if "/" in normalized or normalized in {".", ".."}:
         raise ProjectIdentityError(f"INVALID_CONFIRMED_BOOK_TITLE_FOR_BRANCH:{title}")
     if normalized.isascii():
