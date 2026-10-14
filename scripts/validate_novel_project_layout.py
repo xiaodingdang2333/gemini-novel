@@ -206,10 +206,12 @@ def validate_project(project: Path, standard: dict[str, Any], workflow_version: 
     if layout_path.is_file():
         layout = load_json(layout_path)
         if profile_name == "CURRENT":
-            expected = {"project_root": f"novels/{project.name}", "story_stage_dir": "L2_故事阶段", "status_card_dir": "状态卡"}
-            if created_under_current: expected.update({"layout_standard_id": standard["standard_id"], "layout_standard_ref": "workflow/current/PROJECT_LAYOUT_STANDARD.json", "project_requirements_dir": "项目级要求"})
+            expected = {"project_root": f"novels/{project.name}"}
+            if created_under_current:
+                expected.update({"layout_standard_id": standard["standard_id"], "layout_standard_ref": "workflow/current/PROJECT_LAYOUT_STANDARD.json"})
             for field, value in expected.items():
-                if layout.get(field) != value: issues.append(f"PROJECT_LAYOUT_FIELD_MISMATCH:{field}")
+                if layout.get(field) != value:
+                    issues.append(f"PROJECT_LAYOUT_FIELD_MISMATCH:{field}")
     chinese_first_applies = False
     chinese_missing: list[str] = []
     if profile_name == "CURRENT":

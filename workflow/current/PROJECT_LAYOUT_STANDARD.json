@@ -28,34 +28,44 @@
         "00_作品总控.md"
       ],
       "required_root_directories": [
-        "L1_卷层",
-        "L2_故事阶段",
+        "正文",
+        "草稿",
+        "audits",
+        "evidence",
+        "工程元数据",
+        "发布资料",
+        "L1_卷层"
+      ],
+      "removed_concurrency_and_distributed_directories": [
         "章节合同",
         "章节授权",
-        "草稿",
-        "正文",
         "章节事实账本",
         "提交事务",
-        "evidence",
-        "audits",
+        "检查点",
+        "状态快照",
+        "状态卡"
+      ],
+      "optional_legacy_directories": [
+        "L2_故事阶段",
+        "L2_读者体验",
+        "章节合同",
+        "章节授权",
+        "章节事实账本",
+        "提交事务",
         "检查点",
         "状态快照",
         "状态卡",
-        "工程元数据",
-        "发布资料"
+        "项目级要求"
       ],
       "required_root_directories_中文说明": {
         "evidence": "证据机器目录，因现有运行时兼容暂保留英文名",
         "audits": "审查/审计机器目录，因现有运行时兼容暂保留英文名"
       },
-      "new_project_required_root_directories": [
-        "项目级要求"
-      ],
+      "new_project_required_root_directories": [],
       "new_project_directory_condition": "00_PROJECT.workflow_version is in VERSION.json.new_project_quality_workflow_versions; compatible historical projects are not retroactively rewritten.",
       "required_files": [
         "工程元数据/PROJECT_STATE.json",
-        "工程元数据/PROJECT_LAYOUT.json",
-        "状态卡/PROJECT_STATUS_CARD.json"
+        "工程元数据/PROJECT_LAYOUT.json"
       ],
       "required_files_中文说明": "上述英文文件是当前机器兼容层；新项目还必须按中文优先规范创建对应中文可读文件。",
       "new_project_chinese_human_layer_effective_at": "2026-09-03T09:51:00+08:00",
@@ -66,7 +76,6 @@
         "core_files": [
           "工程元数据/项目状态.json",
           "工程元数据/项目立项说明.json",
-          "状态卡/项目状态卡.json",
           "工程元数据/项目创建回执.json"
         ],
         "phase_dependent_files": {
@@ -78,11 +87,8 @@
             "L1_卷层/当前卷.json"
           ],
           "发布资料确认后": [
-            "工程元数据/发布资料包.json",
-            "工程元数据/发布资料锁.json"
-          ],
-          "前三章后": [
-            "工程元数据/作品声纹卡.json"
+            "发布资料/书名与作者.md",
+            "发布资料/简介.md"
           ]
         },
         "machine_compatibility_mirrors_allowed": true,
@@ -95,12 +101,8 @@
           "工程元数据/MASTER_PLAN_LOCK.json",
           "L1_卷层/CURRENT_VOLUME.json"
         ],
-        "STORY_STAGE_OR_LATER": [
-          "L2_故事阶段/*.json"
-        ],
+        "STORY_STAGE_OR_LATER": [],
         "PUBLICATION_PACKAGE_OR_LATER": [
-          "工程元数据/PUBLICATION_PACKAGE.json",
-          "工程元数据/PUBLICATION_PACKAGE_LOCK.json",
           "发布资料/README.md",
           "发布资料/书名与作者.md",
           "发布资料/简介.md",
@@ -108,30 +110,20 @@
           "发布资料/主角展示位.json",
           "发布资料/封面要求.md"
         ],
-        "AFTER_FIRST_FORMAL_CHAPTER": [
-          "工程元数据/EVIDENCE_INDEX.json",
-          "工程元数据/CONTINUITY_STATE.json",
-          "audits/EXACT_NUMERIC_AND_PUBLICATION_INTEGRITY.json"
-        ],
+        "AFTER_FIRST_FORMAL_CHAPTER": [],
         "CHAPTER_PRODUCTION_OR_LATER_4_X": [
-          "工程元数据/长期记忆.json",
-          "工程元数据/批次工作记忆.json"
+          "工程元数据/长期记忆.json"
         ]
       },
       "publication_cover_binary_required_before_chapter_production": false,
-      "required_story_stage_when_next_chapter": true,
-      "quality_claim_requires_explicit_project_integrity_receipt": true,
+      "required_story_stage_when_next_chapter": false,
+      "quality_claim_requires_explicit_project_integrity_receipt": false,
       "new_project_phase_dependent_files": {
         "BOOK_DIRECTION_OR_LATER": [
           "工程元数据/CREATIVE_CORE.json"
-        ],
-        "AFTER_CH003": [
-          "工程元数据/BOOK_VOICE_CARD.json"
         ]
       },
-      "current_version_required_root_directories": [
-        "L2_读者体验"
-      ]
+      "current_version_required_root_directories": []
     },
     "LEGACY": {
       "selection": "Any project not yet migrated to current active authority",
