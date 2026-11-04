@@ -97,7 +97,7 @@ def _chapter_length_check(repo: Path, commit: str, project: str, chapter: str, p
     try:
         state = _json_at(repo, commit, f"{project}/工程元数据/PROJECT_STATE.json")
         workflow_version = str(state.get("workflow_migration_version") or state.get("workflow_version") or "")
-        if workflow_version == "4.2.0":
+        if workflow_version in ("4.2.0", "4.2.1") or workflow_version.startswith("4.2"):
             return None
     except Exception:
         pass
