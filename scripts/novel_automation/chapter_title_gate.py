@@ -234,7 +234,7 @@ def _rolling_structure_blockers(titles: list[str], *, protected_prefix_count: in
                 f"TITLE_DIRECTORY_COMPOUND_RUN_CONCENTRATION:{start + 1}-{start + 5}:{sum(compound_flags)}/5"
             )
 
-    # Individual title length check: max 12 chars, chapter 1 allows up to 14 chars
+    # Individual title length check: default <= 5 chars, hard limit <= 8 chars. Strictly block visible length > 8.
     for idx, title in enumerate(titles):
         if idx < protected_prefix_count:
             continue
