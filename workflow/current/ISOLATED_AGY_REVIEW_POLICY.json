@@ -5,6 +5,13 @@
   "runtime_policy_version": "isolated-agy-review-4.2.0-fresh-private-runtime-stream-v2",
   "purpose": "Run one independent strong review for each current 4.2 local batch. Normal production uses exact five-chapter batches; a rechaptered terminal tail may contain 1-4 chapters and remains on the current 4.2 profile.",
   "preferred_reviewer": "SERVER_AGY_CONTEXT_ISOLATED",
+  "model_and_effort_parity_rule": {
+    "required": true,
+    "model": "inherit_parent_session_exact_model",
+    "reasoning_effort": "inherit_parent_session_exact_effort",
+    "forbidden_downgrades": ["flash", "flash_lite", "lower_reasoning_effort"],
+    "description": "Blind review and cross-window structural audit subagents MUST use the exact same model and reasoning effort level as the current parent session (e.g., if the current session uses Gemini 4 Hydrogen Medium, the blind reviewer MUST also use Gemini 4 Hydrogen Medium via Model='inherit')."
+  },
   "isolation_boundary": {
     "type": "BWRAP_PRIVATE_ROOT_PACKET_READ_ONLY",
     "guarantees": [

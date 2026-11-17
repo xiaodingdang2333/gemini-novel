@@ -24,7 +24,7 @@
 python3 -m scripts.novel_automation.agy_batch_intake calibrate
 ```
 
-校准采用原版十组题，每组正反顺序分别独立调用，全部通过才允许正式审稿。默认审稿模型为 `gemini-3.1-pro-high`，使用模型自身的高推理档；不传与它冲突的 `--effort=max`。回执记录实际调用请求、CLI二进制哈希与独立会话标识，不能冒充 Luna、Codex 或人工读者。
+校准采用原版十组题，每组正反顺序分别独立调用，全部通过才允许正式审稿。**独立盲审与跨窗口结构强审子智能体使用的模型与推理强度必须与当前主会话保持完全一致**（例如当前会话使用 Gemini 4 Hydrogen 中等强度，则盲审必须继承同一模型与同等推理强度，严禁降级使用轻量模型或低强度档位；通过 `invoke_subagent` 调度时 `Model` 必须固定为 `'inherit'`）。回执记录实际调用请求、CLI二进制哈希与独立会话标识，不能冒充 Luna、Codex 或人工读者。
 
 在 `prepare` 前，项目必须已有按 `NEW_PROJECT_AUTOMATION_MANIFEST.template.json` 填写并通过 schema 的 `工程元数据/AUTOMATION_MANIFEST.json`，明确本机 agy 的创作与隔离审核角色；保留 `项目级要求/`。新项目的 `工程元数据/长期记忆.json` 从正式边界0开始，各事实与历史索引为空，不得提前把规划写成已发生的正文事实。已有正式历史则必须维护真实章号、事实与来源索引。作者入口现在会先检查这些晋级前提，缺失或边界不一致时在调用模型前阻断。旧生产分支控制面已停用，原生本地批次允许 `production_branch=null`，不能为填写模板复活 Git 轮询。
 
