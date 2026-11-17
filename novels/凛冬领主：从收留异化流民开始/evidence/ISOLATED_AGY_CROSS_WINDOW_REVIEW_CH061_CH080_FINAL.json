@@ -1,0 +1,86 @@
+{
+  "audit_type": "ISOLATED_CROSS_WINDOW_STRUCTURAL_REVIEW",
+  "novel_title": "凛冬领主：从收留异化流民开始",
+  "trigger_milestone": [
+    "MOD_20_GATE_CH080",
+    "VOLUME_3_FINALE",
+    "BOOK_COMPLETION_CH080"
+  ],
+  "review_scope": {
+    "cross_window_chapters": "CH061-CH080",
+    "cross_window_count": 20,
+    "full_book_chapters": "CH001-CH080",
+    "full_book_count": 80
+  },
+  "model_consistency": {
+    "policy": "inherit_parent_model_and_reasoning_effort",
+    "read_only_isolated": true
+  },
+  "verdict": "PASS",
+  "physical_metrics": {
+    "full_book": {
+      "chapter_count": 80,
+      "total_hanzi": 285690,
+      "total_non_whitespace_chars": 318643,
+      "avg_hanzi_per_chapter": 3571.1,
+      "avg_non_whitespace_per_chapter": 3983.0,
+      "min_hanzi_chapter": {
+        "chapter": "CH073",
+        "hanzi": 2506
+      },
+      "max_hanzi_chapter": {
+        "chapter": "CH054",
+        "hanzi": 5057
+      },
+      "chapters_under_2500_hanzi": 0,
+      "compliance_rate_2500_hanzi": 1.0
+    },
+    "volumes": {
+      "volume_1_CH001_CH025": {
+        "chapters": 25,
+        "total_hanzi": 95847,
+        "avg_hanzi": 3833.9
+      },
+      "volume_2_CH026_CH055": {
+        "chapters": 30,
+        "total_hanzi": 121505,
+        "avg_hanzi": 4050.2
+      },
+      "volume_3_CH056_CH080": {
+        "chapters": 25,
+        "total_hanzi": 68338,
+        "avg_hanzi": 2733.5
+      }
+    },
+    "cross_window_CH061_CH080": {
+      "chapters": 20,
+      "total_hanzi": 51443,
+      "total_non_whitespace_chars": 56227,
+      "avg_hanzi": 2572.2,
+      "avg_non_whitespace": 2811.4,
+      "chapters_under_2500_hanzi": 0
+    },
+    "title_and_formatting_gates": {
+      "filename_h1_mismatch_count": 0,
+      "title_over_8_chars_count": 0,
+      "max_title_visible_chars": 7,
+      "five_chapter_pattern_isomorphism_violations": 0,
+      "four_beat_rhythm_verified_in_CH061_CH080": true
+    }
+  },
+  "narrative_and_foreshadowing_audit": {
+    "three_volume_arc_integrity": "PASS",
+    "ch061_ch080_climax_and_resolution": "PASS",
+    "foreshadowing_ledger_closure": {
+      "FB-001": "CLOSED_100_PERCENT",
+      "FB-002": "CLOSED_100_PERCENT",
+      "FB-003": "CLOSED_100_PERCENT",
+      "FB-004": "CLOSED_100_PERCENT",
+      "FB-005": "CLOSED_100_PERCENT",
+      "FB-006": "CLOSED_100_PERCENT"
+    },
+    "style_and_de_ai_quality": "PASS"
+  },
+  "blocking_issues": [],
+  "target_evidence_path": "evidence/ISOLATED_AGY_CROSS_WINDOW_REVIEW_CH061_CH080_FINAL.json"
+}
