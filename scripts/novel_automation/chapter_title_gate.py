@@ -234,14 +234,38 @@ def _rolling_structure_blockers(titles: list[str], *, protected_prefix_count: in
                 f"TITLE_DIRECTORY_COMPOUND_RUN_CONCENTRATION:{start + 1}-{start + 5}:{sum(compound_flags)}/5"
             )
 
-    # Individual title length check: default <= 5 chars, hard limit <= 8 chars. Strictly block visible length > 8.
+    # Guard against the 5-chapter periodic punctuation cycle (e.g. every 5 chapters repeating
+    # [PLAIN, QUESTION, DIALOGUE, EXCLAMATION, PLAIN]) and repetitive "谁在/谁敢...？" titles.
+    unprotected_titles = titles[protected_prefix_count:]
+    who_questions = [
+        idx + 1 for idx, title in enumerate(titles)
+        if idx >= protected_prefix_count and re.match(r"^谁(?:在|敢|能|是|把|去|动|偷|给)", re.sub(r"\s+", "", title))
+    ]
+    if len(who_questions) >= 3:
+        blockers.append(f"TITLE_DIRECTORY_WHO_QUESTION_REPETITION:count={len(who_questions)}:chapters={who_questions[:5]}")
+
+    if len(titles) >= 10:
+        punct_families = {"QUESTION", "DIALOGUE", "EXCLAMATION"}
+        for batch_start in range(0, len(titles) - 9, 5):
+            w1 = [_structure_signature(t) for t in titles[batch_start:batch_start + 5]]
+            w2 = [_structure_signature(t) for t in titles[batch_start + 5:batch_start + 10]]
+            if (
+                w1 == w2
+                and sum(1 for sig in w1 if sig in punct_families) >= 2
+                and (batch_start + 9) >= protected_prefix_count
+            ):
+                blockers.append(
+                    f"TITLE_DIRECTORY_PERIODIC_PUNCTUATION_CYCLE:{batch_start + 1}-{batch_start + 10}:{'-'.join(w1)}"
+                )
+
+    # Individual title length check: normally 2-8 chars, hard upper limit 12 chars for hook sentences.
     for idx, title in enumerate(titles):
         if idx < protected_prefix_count:
             continue
         vlen = _visible_length(title)
-        max_allowed = 8
+        max_allowed = 12
         if vlen > max_allowed:
-            blockers.append(f"TITLE_LENGTH_EXCEEDS_MAXIMUM:{idx + 1}:{title}:{vlen}>8")
+            blockers.append(f"TITLE_LENGTH_EXCEEDS_MAXIMUM:{idx + 1}:{title}:{vlen}>{max_allowed}")
     return list(dict.fromkeys(blockers))
 
 

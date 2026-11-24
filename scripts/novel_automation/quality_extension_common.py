@@ -37,12 +37,16 @@ _HARD_LEAK_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("PRODUCTION_LEAK_REVIEW_FLOW", re.compile(r'(?:先审|审完再|重新审一遍|先审核|审核完再).{0,36}(?:章|剧情|正文|标题|器材|继续|下一步)', re.I)),
     ("PRODUCTION_LEAK_AUTHORING_CONTROL", re.compile(r'(?:下一章|上一章|本章|正文).{0,24}(?:审核|审稿|复核|晋级|入库|门禁|批次|继续写|重写)', re.I)),
     ("PRODUCTION_LEAK_INTERNAL_TERM", re.compile(r'(?:正式入库|正式晋级|质量门禁|标题门禁|十章强审|隔离强审|批次工作记忆|长期记忆基线|审核回执|质量回执|AI_TEXTURE_SCAN|ISOLATED_CODEX_REVIEW|ISOLATED_AGY_REVIEW|QUALITY_EXTENSION)', re.I)),
+    ("PRODUCTION_LEAK_FORESHADOW_ID", re.compile(r'(?:(?<![A-Za-z0-9])FB-\d{2,4}(?![A-Za-z0-9])|(?:主线|核心)?伏笔.{0,20}(?:全面|100%|圆满|阶段)?(?:闭环|收束|解锁))', re.I)),
+    ("PRODUCTION_LEAK_BATCH_OR_MODULO", re.compile(r'(?:Batch\s*\d+|第[一二三四五六七八九十\d]+\s*批次|模\s*(?:20|40|60|80|100)\s*大?节点)', re.I)),
+    ("PRODUCTION_LEAK_VOLUME_OR_BOOK_META", re.compile(r'(?:第[一二三四五六七八九十]+卷.{0,24}(?:收官|终局|大圆满|序幕|落幕|里程碑|考核|科技树预载|核心矛盾)|全书(?:迄今|最燃|最高|终极|前所未有)|阶段性大?圆满收官|大圆满(?:收官|终局|终曲|达成)|核心矛盾.{0,12}闭环|主线里程碑)', re.I)),
 )
 
 _WARNING_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("OVEREXPLAINED_EMOTION", re.compile(r'(?:这说明|这意味着|显然|毫无疑问|他之所以|她之所以).{0,40}(?:因为|所以|就是)', re.I)),
     ("GENERIC_EMOTION_LABEL", re.compile(r'(?:心中|心里)(?:一阵|涌起|升起)(?:复杂|莫名|难以言说)的(?:情绪|感觉)', re.I)),
     ("MECHANICAL_HOOK", re.compile(r'(?:他不知道的是|她不知道的是|所有人都不知道|真正的好戏才刚刚开始)[。！!…]*$', re.I)),
+    ("AI_CLICHE_POKER_FACE", re.compile(r'(?:(?:嘴角|唇角)(?:扯出|勾起|扬起)一抹(?:极淡|意味深长|冰冷|残忍|讥诮)的(?:冷笑|弧度)|(?:眼神|眸光|目光)如手术刀般(?:冰冷|精准|刺骨)|以肉眼可见的速度)', re.I)),
 )
 
 _RESERVED_OUTPUT_KEYS = {"score", "rating", "probability", "hit_probability", "viral_probability"}

@@ -61,6 +61,20 @@ class TextureTests(unittest.TestCase):
             codes = {row["code"] for row in report["hard_findings"]}
             self.assertNotIn("PRODUCTION_LEAK_CHAPTER_ID", codes)
 
+    def test_foreshadow_id_batch_modulo_and_volume_finale_leaks_block(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = write_chapter(
+                root, "草稿", 25,
+                "“伏笔FB-004已经闭环。”他在心里默念。\n\n全书 Batch 05 至此迎来了第一卷大圆满收官！模60大节点达成！",
+            )
+            report = scan_ai_texture(project_root=root, candidate_chapters=[chapter(path)])
+            codes = {row["code"] for row in report["hard_findings"]}
+            self.assertEqual(report["result"], "BLOCKED")
+            self.assertIn("PRODUCTION_LEAK_FORESHADOW_ID", codes)
+            self.assertIn("PRODUCTION_LEAK_BATCH_OR_MODULO", codes)
+            self.assertIn("PRODUCTION_LEAK_VOLUME_OR_BOOK_META", codes)
+
     def test_warning_only_does_not_block_unless_escalated(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

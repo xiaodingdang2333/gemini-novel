@@ -96,6 +96,12 @@ def _prose_structure_metrics(chapter: ChapterInput) -> tuple[dict[str, Any], lis
             qa_run = []
 
     ratio = dialogue_count / max(len(paragraphs), 1)
+    total_non_ws = max(_non_ws_len(body), 1)
+    de_per_1k = round(body.count("的") / total_non_ws * 1000.0, 2)
+    long_para_count = sum(1 for _, p in paragraphs if _non_ws_len(p) >= 80)
+    long_para_ratio = round(long_para_count / max(len(paragraphs), 1), 4)
+    avg_para_len = round(sum(_non_ws_len(p) for _, p in paragraphs) / max(len(paragraphs), 1), 1)
+    exclamation_ending = bool(paragraphs and re.search(r'[！!][”\"\'’）\)]*\s*\*?\*?\s*$', paragraphs[-1][1]))
     if max_dialogue_run >= 8:
         findings.append({
             "code": "DIALOGUE_FRAGMENTATION", "severity": "HARD", "chapter": chapter.chapter,
@@ -121,9 +127,25 @@ def _prose_structure_metrics(chapter: ChapterInput) -> tuple[dict[str, Any], lis
             "location": "chapter", "evidence": f"dialogue_paragraph_ratio={ratio:.4f}",
             "message": "对白段落占比超过45%；该指标不单独阻塞，但必须结合对白记录稿与叙事承重做语义复核。",
         })
+    if total_non_ws >= 1500 and de_per_1k > 35.0:
+        warnings.append({
+            "code": "MODIFIER_DENSITY_HIGH", "severity": "WARNING", "chapter": chapter.chapter,
+            "location": "chapter", "evidence": f"de_per_1k_chars={de_per_1k}",
+            "message": "每千字“的”字修饰密度超过35（真人爆款基线约22~28），存在AI定语堆砌风险，应脱水精简修饰语。",
+        })
+    if len(paragraphs) >= 15 and long_para_ratio > 0.18:
+        warnings.append({
+            "code": "BLOATED_LONG_PARAGRAPH_RATIO", "severity": "WARNING", "chapter": chapter.chapter,
+            "location": "chapter", "evidence": f"long_paragraph_ge_80_ratio={long_para_ratio};avg_paragraph_chars={avg_para_len}",
+            "message": "80字以上大段块占比超过18%（真人网文基线<8%），段落呼吸感沉闷，应拆解臃肿环境与说明书式旁白。",
+        })
 
     metrics = {
         "paragraphs": len(paragraphs),
+        "avg_paragraph_chars": avg_para_len,
+        "de_per_1k_chars": de_per_1k,
+        "long_paragraph_ge_80_ratio": long_para_ratio,
+        "exclamation_ending": exclamation_ending,
         "dialogue_only_paragraphs": dialogue_count,
         "dialogue_paragraph_ratio": round(ratio, 4),
         "max_dialogue_only_short_run": max_dialogue_run,

@@ -279,6 +279,31 @@ class ChapterTitleGateTests(unittest.TestCase):
         self.assertEqual(result["blocking_reasons"], [])
         self.assertGreaterEqual(result["structure_type_count"], 3)
 
+    def test_periodic_punctuation_cycle_and_who_question_repetition_are_hard_blocked(self) -> None:
+        titles = [
+            "白发小厮",
+            "谁敢扣饷？",
+            "“第一封信”",
+            "火刑柱前！",
+            "断骨女囚",
+            "掌管冷库",
+            "谁在撒谎？",
+            "“挑断它”",
+            "尸变！",
+            "第二封信",
+            "零号暗室",
+            "谁在敲门？",
+        ]
+        result = analyze_directory_rhythm(titles)
+        self.assertTrue(any(
+            code.startswith("TITLE_DIRECTORY_PERIODIC_PUNCTUATION_CYCLE")
+            for code in result["blocking_reasons"]
+        ))
+        self.assertTrue(any(
+            code.startswith("TITLE_DIRECTORY_WHO_QUESTION_REPETITION")
+            for code in result["blocking_reasons"]
+        ))
+
 
 if __name__ == "__main__":
     unittest.main()
