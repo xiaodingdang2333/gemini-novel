@@ -146,13 +146,19 @@ def _structure_signature(title: str) -> str:
         return "COMMA_TWO_CLAUSE" if comma_count == 1 else "MULTI_CLAUSE"
     if re.search(r"[、；;]", compact):
         return "LIST_OR_PARALLEL"
+    if re.match(
+        r"^(?:\d+|[一二三四五六七八九十百千万半两]+(?:个|只|头|具|件|次|天|夜|更|丈|尺|寸|步|里|小时|分钟|円|元|两|文|折|成|票|人|招|掌|刀|剑|年|月|日|座|口|道|根|枚|颗))",
+        compact,
+    ) or re.search(r"(?:\d+|[一二三四五六七八九十百千]+(?:丈|尺|寸|步|里|更|夜|天|两|人|只|头))", compact):
+        return "NUMBER_OR_TIME_PLAIN"
+    if re.search(r"(?:不|没|无|非|未|别|莫|勿|假|伪|断|残|破|瞎)", compact):
+        return "CONTRAST_OR_NEGATION_PLAIN"
+    if re.search(r"(?:的|之|里|内|外|上|下|前|后|底|中)", compact):
+        return "LOCATIVE_OR_MODIFIER_IMAGE"
+    if re.search(r"(?:吞|吃|嚼|咬|撕|杀|斩|劈|砸|拔|掀|拦|截|闯|探|借|讨|送|开|封|镇|拜|叩)", compact):
+        return "VERB_ACTION_PLAIN"
     if _visible_length(title) <= 6:
         return "SHORT_PLAIN"
-    if re.match(
-        r"^(?:\d+|[一二三四五六七八九十百千]+(?:个|件|次|天|小时|分钟|円|元|折|成|票|人|步|招|掌|刀|剑|年|月|日))",
-        compact,
-    ):
-        return "NUMBER_OR_TIME_PLAIN"
     return "PLAIN"
 
 
@@ -246,9 +252,12 @@ def _rolling_structure_blockers(titles: list[str], *, protected_prefix_count: in
 
     if len(titles) >= 10:
         punct_families = {"QUESTION", "DIALOGUE", "EXCLAMATION"}
+        def _punct_cycle_sig(t: str) -> str:
+            sig = _structure_signature(t)
+            return sig if sig in punct_families or sig in {"COLON", "COMMA_CONTRAST", "COMMA_TWO_CLAUSE", "MULTI_CLAUSE"} else "PLAIN"
         for batch_start in range(0, len(titles) - 9, 5):
-            w1 = [_structure_signature(t) for t in titles[batch_start:batch_start + 5]]
-            w2 = [_structure_signature(t) for t in titles[batch_start + 5:batch_start + 10]]
+            w1 = [_punct_cycle_sig(t) for t in titles[batch_start:batch_start + 5]]
+            w2 = [_punct_cycle_sig(t) for t in titles[batch_start + 5:batch_start + 10]]
             if (
                 w1 == w2
                 and sum(1 for sig in w1 if sig in punct_families) >= 2
