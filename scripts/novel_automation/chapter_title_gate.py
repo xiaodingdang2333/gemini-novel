@@ -240,6 +240,33 @@ def _rolling_structure_blockers(titles: list[str], *, protected_prefix_count: in
                 f"TITLE_DIRECTORY_COMPOUND_RUN_CONCENTRATION:{start + 1}-{start + 5}:{sum(compound_flags)}/5"
             )
 
+        # Guard against uniform title length within a 5-chapter rolling window
+        # (e.g. 4/5 or 5/5 titles having the exact same character count, or all 5 titles compressed into a 1-char span like 6-7 chars).
+        w_lengths = [_visible_length(title) for title in window]
+        len_counts = {l: w_lengths.count(l) for l in set(w_lengths)}
+        dom_len, dom_len_count = max(len_counts.items(), key=lambda item: item[1])
+        if (
+            (dom_len_count >= 4 or (max(w_lengths) - min(w_lengths) <= 1 and min(w_lengths) >= 5))
+            and any(w_lengths[local] == dom_len for local in unprotected_local)
+        ):
+            blockers.append(
+                f"TITLE_DIRECTORY_WINDOW_LENGTH_CONCENTRATION:{start + 1}-{start + 5}:len={dom_len}:count={dom_len_count}/5:span={min(w_lengths)}-{max(w_lengths)}"
+            )
+
+    # Guard against single-length dominance across a multi-batch directory (e.g. 58% of all titles being 7-char zhanghui phrases).
+    if len(titles) >= 15:
+        all_lengths = [_visible_length(t) for t in titles]
+        overall_counts = {l: all_lengths.count(l) for l in set(all_lengths)}
+        top_len, top_count = max(overall_counts.items(), key=lambda item: item[1])
+        if (
+            top_len >= 5
+            and top_count / len(titles) > 0.35
+            and any(all_lengths[idx] == top_len for idx in range(protected_prefix_count, len(titles)))
+        ):
+            blockers.append(
+                f"TITLE_DIRECTORY_SINGLE_LENGTH_DOMINANCE:len={top_len}:count={top_count}/{len(titles)}"
+            )
+
     # Guard against the 5-chapter periodic punctuation cycle (e.g. every 5 chapters repeating
     # [PLAIN, QUESTION, DIALOGUE, EXCLAMATION, PLAIN]) and repetitive "谁在/谁敢...？" titles.
     unprotected_titles = titles[protected_prefix_count:]

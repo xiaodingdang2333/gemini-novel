@@ -304,6 +304,20 @@ class ChapterTitleGateTests(unittest.TestCase):
             for code in result["blocking_reasons"]
         ))
 
+    def test_uniform_seven_char_title_length_is_hard_blocked(self) -> None:
+        titles = [
+            "城隍庙里香灰白",
+            "七月半水陆法会",
+            "砸穿金身无正神",
+            "活吞白骨老观主",
+            "三百伏魔骑压境",
+        ]
+        result = analyze_directory_rhythm(titles)
+        self.assertTrue(any(
+            code.startswith("TITLE_DIRECTORY_WINDOW_LENGTH_CONCENTRATION")
+            for code in result["blocking_reasons"]
+        ))
+
 
 if __name__ == "__main__":
     unittest.main()
